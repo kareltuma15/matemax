@@ -8,9 +8,12 @@ import { tydenSbirky, type SbirkaStav } from "@/lib/sbirka";
 import { odkazyReportu } from "@/lib/emaily/rodice";
 import { adresaOdpovedi, posliResend } from "@/lib/zpravy-log";
 import { behCronu } from "@/lib/system-log";
+import { DNI_OBDOBI, normalizujFrekvenci, obdobiReportu, posilatReport, posunDen, zmenaZaMesic, type FrekvenceReportu } from "@/lib/report-frekvence";
 
-// Každé pondělí 06:00 UTC (≈ 08:00 SEČ) přes Vercel Cron.
-// Týdenní e-mail rodičům s ověřeným propojením: odhad bodů u přijímaček, vývoj po týdnech, témata, tip.
+// Každé pondělí 06:00 UTC (7:00 v zimě, 8:00 v létě v Praze) přes Vercel Cron.
+// E-mail rodičům s ověřeným propojením: odhad bodů u přijímaček, vývoj po týdnech, témata, tip.
+// Jak často podle parent_settings.report_frequency (src/lib/report-frekvence.ts): weekly = každé pondělí,
+// monthly = první pondělí v měsíci se shrnutím za 4 týdny, vypnuto = nic.
 
 /**
  * Odesílání schválil Karel 15. 11. 2026 (podoba e-mailu i to, že jde jen rodičům dětí s Premium).
@@ -26,7 +29,7 @@ const ODMENY_V_REPORTU = false;
 function krestniJmeno(user: User | null | undefined): string {
   const meta = (user?.user_metadata ?? {}) as Record<string, unknown>;
   const full = String(meta.full_name ?? meta.name ?? "").trim();
-  if (full) return full.split(/s+/)[0];
+  if (full) return full.split(/\s+/)[0];
   return (user?.email ?? "").split("@")[0] || "vaše dítě";
 }
 
@@ -48,36 +51,51 @@ async function handler() {
   if (linksError) return NextResponse.json({ error: linksError.message }, { status: 500 });
   if (!links || links.length === 0) return NextResponse.json({ ok: true, sent: 0 });
 
-  const weekAgo = pragueDateStr(new Date(Date.now() - 7 * 24 * 60 * 60 * 1000));
   const weekDate = new Date().toLocaleDateString("cs-CZ", { day: "numeric", month: "long", year: "numeric" });
 
   let sent = 0;
   let failed = 0;
   let preskoceno = 0;
   let pripraveno = 0;
+  let odhlaseno = 0;
+  let mimoTermin = 0;
 
   const dnes = pragueDateStr(new Date());
-  const twoWeeksAgo = pragueDateStr(new Date(Date.now() - 14 * 24 * 60 * 60 * 1000));
   const zpracovaneDeti = new Set<string>();
 
-  // Rodiče, kteří report odhlásili (odkaz „Odhlásit jedním klikem“ → parent_settings.report_frequency = vypnuto)
-  const { data: vypnuti } = await supabaseAdmin.from("parent_settings").select("parent_email").eq("report_frequency", "vypnuto");
-  const odhlaseni = new Set((vypnuti ?? []).map((v: { parent_email: string }) => v.parent_email.toLowerCase()));
+  // Volba rodiče z /rodice/nastaveni nebo z odkazu „Odhlásit jedním klikem“ (bez řádku = týdně).
+  const { data: nastaveni, error: nastaveniErr } = await supabaseAdmin.from("parent_settings").select("parent_email, report_frequency");
+  // Bez nastavení nic neposílat: radši jeden vynechaný report než e-mail někomu, kdo ho odhlásil.
+  if (nastaveniErr) return NextResponse.json({ error: nastaveniErr.message }, { status: 500 });
+  const frekvence = new Map<string, FrekvenceReportu>(
+    ((nastaveni ?? []) as { parent_email: string; report_frequency: string | null }[])
+      .map((s) => [s.parent_email.toLowerCase(), normalizujFrekvenci(s.report_frequency)]),
+  );
 
   for (const link of links as { id: string; parent_email: string; child_user_id: string }[]) {
     try {
       const parentEmail = link.parent_email;
-      if (!parentEmail || odhlaseni.has(parentEmail.toLowerCase())) continue;
+      if (!parentEmail) continue;
       const { data: childAuth } = await supabaseAdmin.auth.admin.getUserById(link.child_user_id);
       const child = childAuth?.user;
       if (!child) continue;
 
       const odhad = await odhadDitete(supabaseAdmin, child, dnes);
-      // Týdenní odhad zapsat jednou za dítě (víc rodičů = stejné dítě).
+      // Týdenní odhad zapsat jednou za dítě (víc rodičů = stejné dítě), i když rodič report tento týden nedostane:
+      // měsíční report a graf „Vývoj odhadu po týdnech“ potřebují záznam z každého pondělí.
       if (!zpracovaneDeti.has(child.id)) {
         zpracovaneDeti.add(child.id);
         await ulozTydenniOdhad(supabaseAdmin, child, odhad, dnes);
       }
+
+      const f = frekvence.get(parentEmail.toLowerCase()) ?? "weekly";
+      if (f === "vypnuto") { odhlaseno++; continue; }
+      if (!posilatReport(f, dnes)) { mimoTermin++; continue; }
+      const obdobi = obdobiReportu(f);
+      const dni = DNI_OBDOBI[obdobi];
+      const odZacatku = posunDen(dnes, -dni);
+      const odPredchozi = posunDen(dnes, -2 * dni);
+      if (obdobi === "mesic") odhad.zmena = odhad.bezDat ? null : zmenaZaMesic(odhad.tydny, odhad.celkem, dnes);
 
       if (JEN_PREMIUM) {
         const { data: prem } = await supabaseAdmin
@@ -88,12 +106,12 @@ async function handler() {
       }
 
       const { data: sessions } = await supabaseAdmin
-        .from("sessions").select("date, correct, total").eq("user_id", child.id).gte("date", twoWeeksAgo);
+        .from("sessions").select("date, correct, total").eq("user_id", child.id).gte("date", odPredchozi);
       const rows = (sessions ?? []) as { date: string; correct: number; total: number }[];
-      const tento = rows.filter((r) => r.date >= weekAgo);
+      const tento = rows.filter((r) => r.date >= odZacatku);
       const weekTotal = tento.reduce((s, r) => s + r.total, 0);
       const weekCorrect = tento.reduce((s, r) => s + r.correct, 0);
-      const lastWeekTotal = rows.filter((r) => r.date < weekAgo).reduce((s, r) => s + r.total, 0);
+      const lastWeekTotal = rows.filter((r) => r.date < odZacatku).reduce((s, r) => s + r.total, 0);
       const accuracy = weekTotal > 0 ? Math.round((weekCorrect / weekTotal) * 100) : null;
 
       const { data: allDates } = await supabaseAdmin
@@ -112,20 +130,22 @@ async function handler() {
 
       // Odměny za učení z Hexíkovy Sbírky za uplynulý týden (cron běží v pondělí, týden končí včera).
       // Vypnuto, dokud Karel neschválí nový blok e-mailu (návrh v MS Dashboardu).
+      // Měsíční report blok nemá: tydenSbirky počítá jen poslední týden.
       let odmeny = null;
-      if (ODMENY_V_REPORTU) {
+      if (ODMENY_V_REPORTU && obdobi === "tyden") {
         const { data: sb } = await supabaseAdmin.from("user_sbirka").select("state").eq("user_id", child.id).maybeSingle();
         odmeny = tydenSbirky((sb?.state ?? null) as Partial<SbirkaStav> | null, pragueDateStr(new Date(Date.now() - 86400000)));
       }
 
       const childName = krestniJmeno(child);
-      const html = buildReportHtml({ childName, weekDate, weekTotal, lastWeekTotal, streak, accuracy, odhad, odmeny, odhlasitHref: odkazyReportu(link.id).odhlasit });
+      const html = buildReportHtml({ obdobi, childName, weekDate, weekTotal, lastWeekTotal, streak, accuracy, odhad, odmeny, odhlasitHref: odkazyReportu(link.id).odhlasit });
 
       if (!ODESILAT) { pripraveno++; continue; }
 
+      const nazev = obdobi === "mesic" ? "Měsíční přehled" : "Týdenní přehled";
       const subject = odhad.bezDat
-        ? `Týdenní přehled: ${childName} a příprava na přijímačky`
-        : `Týdenní přehled: ${childName} má odhad ${odhad.celkem} z ${odhad.max} bodů`;
+        ? `${nazev}: ${childName} a příprava na přijímačky`
+        : `${nazev}: ${childName} má odhad ${odhad.celkem} z ${odhad.max} bodů`;
       // Odeslání + log zpráv (admin → Zprávy, u dítěte i rodiče)
       const r = await posliResend({
         from: "MateMax <noreply@matematika-snadno.cz>",
@@ -146,8 +166,8 @@ async function handler() {
     }
   }
 
-  console.log(`[weekly-parent-report] odesláno=${sent} připraveno=${pripraveno} bez Premium=${preskoceno} chyby=${failed}`);
-  return NextResponse.json({ ok: true, odesilani: ODESILAT, sent, pripraveno, preskoceno, failed });
+  console.log(`[weekly-parent-report] odesláno=${sent} připraveno=${pripraveno} bez Premium=${preskoceno} odhlášeno=${odhlaseno} měsíční mimo termín=${mimoTermin} chyby=${failed}`);
+  return NextResponse.json({ ok: true, odesilani: ODESILAT, sent, pripraveno, preskoceno, odhlaseno, mimoTermin, failed });
 }
 
 export async function GET(req: NextRequest) {

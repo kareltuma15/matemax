@@ -8,6 +8,8 @@ import type { TydenSbirky } from "./sbirka";
 import { ADRESA_FIRMY } from "./emaily/sablona";
 
 export interface ReportData {
+  /** Týdenní (výchozí) nebo měsíční report: měsíční shrnuje 4 týdny (parent_settings.report_frequency = monthly). */
+  obdobi?: "tyden" | "mesic";
   childName: string;
   weekDate: string;
   weekTotal: number;
@@ -39,13 +41,19 @@ function bodySlovo(n: number): string {
   return "bodů";
 }
 
-function pilulkaZmeny(zmena: number | null): string {
+/** Texty, které se liší podle období reportu (týden / 4 týdny). */
+const TEXTY = {
+  tyden: { nazev: "Týdenní přehled", zaObdobi: "za poslední týden", stat: "příkladů za týden", odMinula: "od minulého týdne", stejne: "stejně jako minulý týden", minule: "minulý týden", tento: "Tento týden" },
+  mesic: { nazev: "Měsíční přehled", zaObdobi: "za poslední 4 týdny", stat: "příkladů za 4 týdny", odMinula: "za poslední 4 týdny", stejne: "stejně jako před 4 týdny", minule: "předchozí 4 týdny", tento: "Poslední 4 týdny" },
+} as const;
+
+function pilulkaZmeny(zmena: number | null, t: (typeof TEXTY)[keyof typeof TEXTY]): string {
   if (zmena === null) return "";
   const [bg, fg, text] = zmena > 0
-    ? ["#E2F4E9", GREEN, `▲ +${zmena} ${bodySlovo(zmena)} od minulého týdne`]
+    ? ["#E2F4E9", GREEN, `▲ +${zmena} ${bodySlovo(zmena)} ${t.odMinula}`]
     : zmena < 0
-    ? ["#FDECEC", "#B4232F", `▼ ${zmena} ${bodySlovo(zmena)} od minulého týdne`]
-    : ["#EEF0F6", MUTED, "stejně jako minulý týden"];
+    ? ["#FDECEC", "#B4232F", `▼ ${zmena} ${bodySlovo(zmena)} ${t.odMinula}`]
+    : ["#EEF0F6", MUTED, t.stejne];
   return `<span style="display:inline-block;background:${bg};color:${fg};font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;">${text}</span>`;
 }
 
@@ -117,6 +125,7 @@ export function buildReportHtml(r: ReportData): string {
   const cilPct = o.cil ? Math.round((o.cil / o.max) * 100) : null;
   const doCile = o.cil ? o.cil - o.celkem : null;
   const trend = weekTotal - lastWeekTotal;
+  const t = TEXTY[r.obdobi ?? "tyden"];
 
   const cilText = o.cil === null
     ? ""
@@ -139,7 +148,7 @@ export function buildReportHtml(r: ReportData): string {
             <td width="${Math.max(3, pct)}%" style="background:${GOLD};height:10px;border-radius:6px;font-size:0;line-height:0;">&nbsp;</td><td style="font-size:0;line-height:0;">&nbsp;</td>
           </tr></table>
           ${cilPct !== null ? `<p style="margin:4px 0 0;font-size:11px;color:#C9C7F5;text-align:right;">cíl ${o.cil} b.</p>` : ""}
-          <p style="margin:12px 0 0;">${pilulkaZmeny(o.zmena)}</p>
+          <p style="margin:12px 0 0;">${pilulkaZmeny(o.zmena, t)}</p>
           ${cilText}
         </td></tr></table>
       </td></tr>
@@ -158,12 +167,12 @@ export function buildReportHtml(r: ReportData): string {
     </td>`;
 
   const trendText = weekTotal === 0 && lastWeekTotal === 0
-    ? `Tento týden ${jmeno} netrénoval/a. Krátké připomenutí u večeře většinou stačí.`
+    ? `${t.tento} ${jmeno} netrénoval/a. Krátké připomenutí u večeře většinou stačí.`
     : trend > 0
-    ? `O ${trend} příkladů víc než minulý týden.`
+    ? `O ${trend} příkladů víc než ${t.minule}.`
     : trend < 0
-    ? `O ${-trend} příkladů méně než minulý týden.`
-    : `Stejně jako minulý týden.`;
+    ? `O ${-trend} příkladů méně než ${t.minule}.`
+    : `Stejně jako ${t.minule}.`;
 
   return `<!DOCTYPE html>
 <html lang="cs">
@@ -173,7 +182,7 @@ export function buildReportHtml(r: ReportData): string {
   <meta name="color-scheme" content="light only">
   <meta name="supported-color-schemes" content="light only">
   <style>:root{color-scheme:light only}</style>
-  <title>Týdenní přehled MateMax</title>
+  <title>${t.nazev} MateMax</title>
 </head>
 <body style="margin:0;padding:0;background:#EEF0F8;font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#EEF0F8;padding:32px 12px;">
@@ -183,16 +192,16 @@ export function buildReportHtml(r: ReportData): string {
         <table width="100%" cellpadding="0" cellspacing="0">
           <tr><td style="background:${NAVY};padding:14px 22px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="width:34px;height:34px;background:#ffffff;border-radius:9px;text-align:center;font-weight:900;font-size:14px;color:${NAVY};line-height:34px;">M²</td><td style="padding-left:10px;color:#ffffff;font-weight:800;font-size:17px">MateMax</td></tr></table></td></tr>
           <tr><td style="padding:28px 32px 0;">
-            <p style="margin:0 0 6px;font-size:12px;font-weight:800;color:${VIOLET};text-transform:uppercase;letter-spacing:0.08em;">Týdenní přehled · ${esc(weekDate)}</p>
+            <p style="margin:0 0 6px;font-size:12px;font-weight:800;color:${VIOLET};text-transform:uppercase;letter-spacing:0.08em;">${t.nazev} · ${esc(weekDate)}</p>
             <h1 style="margin:0;font-size:25px;font-weight:900;color:${NAVY};letter-spacing:-0.3px;">Jak se daří: ${jmeno}</h1>
-            <p style="margin:8px 0 0;font-size:15px;color:${MUTED};line-height:1.6;">Dobrý den, tady je shrnutí přípravy na přijímačky z matematiky za poslední týden.</p>
+            <p style="margin:8px 0 0;font-size:15px;color:${MUTED};line-height:1.6;">Dobrý den, tady je shrnutí přípravy na přijímačky z matematiky ${t.zaObdobi}.</p>
           </td></tr>
 
           ${odhadBlok}
 
           <tr><td style="padding:0 32px 8px;">
             <table width="100%" cellpadding="0" cellspacing="0" style="border-radius:14px;background:#F7F8FC;border:1px solid ${LINE};"><tr>
-              ${stat(String(weekTotal), "příkladů za týden")}
+              ${stat(String(weekTotal), t.stat)}
               ${stat(String(streak), "dní v řadě", streak >= 7 ? "#E8590C" : NAVY)}
               ${stat(accuracy !== null ? `${accuracy}&thinsp;%` : "–", "úspěšnost", accuracy === null ? "#A0A8BD" : accuracy >= 70 ? GREEN : accuracy >= 50 ? "#B7791F" : "#B4232F", false)}
             </tr></table>

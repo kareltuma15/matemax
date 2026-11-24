@@ -5,36 +5,26 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import SouhlasZaDite from "@/components/SouhlasZaDite";
+import { MOZNOSTI_FREKVENCE, normalizujFrekvenci, type FrekvenceReportu } from "@/lib/report-frekvence";
+
+// Nabízí jen to, co pondělní cron opravdu umí (src/lib/report-frekvence.ts, hlídá e2e/report-frekvence.spec.ts).
+// „Dvakrát týdně“ a výběr dne odeslání zmizely: cron běží jednou týdně v pondělí ráno.
 
 type Settings = {
-  report_frequency: "weekly" | "twice" | "monthly";
-  send_day: string;
+  report_frequency: FrekvenceReportu;
   inactive_alert: boolean;
 };
-
-const FREQUENCY_OPTIONS = [
-  { value: "weekly", label: "Týdně" },
-  { value: "twice", label: "Dvakrát týdně" },
-  { value: "monthly", label: "Měsíčně" },
-] as const;
-
-const DAY_OPTIONS = [
-  { value: "sunday", label: "Neděle 18:00" },
-  { value: "monday", label: "Pondělí 8:00" },
-  { value: "wednesday", label: "Středa 18:00" },
-  { value: "friday", label: "Pátek 18:00" },
-];
 
 export default function RodiceNastaveni() {
   const router = useRouter();
   const [settings, setSettings] = useState<Settings>({
     report_frequency: "weekly",
-    send_day: "sunday",
     inactive_alert: true,
   });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [saveError, setSaveError] = useState(false);
   const [unlinkConfirm, setUnlinkConfirm] = useState(false);
   const [unlinking, setUnlinking] = useState(false);
   const [token, setToken] = useState<string | null>(null);
@@ -50,8 +40,11 @@ export default function RodiceNastaveni() {
           headers: { Authorization: `Bearer ${session.access_token}` },
         });
         if (res.ok) {
-          const json = (await res.json()) as Partial<Settings>;
-          setSettings((prev) => ({ ...prev, ...json }));
+          const json = (await res.json()) as { report_frequency?: string; inactive_alert?: boolean };
+          setSettings((prev) => ({
+            report_frequency: normalizujFrekvenci(json.report_frequency),
+            inactive_alert: typeof json.inactive_alert === "boolean" ? json.inactive_alert : prev.inactive_alert,
+          }));
         }
       } catch { /* use defaults */ }
       setLoading(false);
@@ -62,9 +55,10 @@ export default function RodiceNastaveni() {
     e.preventDefault();
     if (!token) return;
     setSaving(true);
+    setSaveError(false);
 
     try {
-      await fetch("/api/parent-settings", {
+      const res = await fetch("/api/parent-settings", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -72,8 +66,11 @@ export default function RodiceNastaveni() {
         },
         body: JSON.stringify(settings),
       });
+      if (!res.ok) throw new Error(String(res.status));
       setSaved(true);
       setTimeout(() => setSaved(false), 3000);
+    } catch {
+      setSaveError(true);
     } finally {
       setSaving(false);
     }
@@ -115,7 +112,7 @@ export default function RodiceNastaveni() {
           ← Dashboard
         </Link>
         <h1 className="text-2xl font-extrabold" style={{ color: "var(--text-primary)" }}>Nastavení reportů</h1>
-        <p className="text-sm text-slate-500 mt-1">Přizpůsobte si, jak a kdy dostávat přehledy.</p>
+        <p className="text-sm text-slate-500 mt-1">Vyberte si, jak často vám má chodit přehled e-mailem.</p>
       </div>
 
       {/* Souhlas za dítě mladší 15 let s připomínkami a tipy (Karel 3. 12. 2026) */}
@@ -126,9 +123,9 @@ export default function RodiceNastaveni() {
         {/* Report frequency */}
         <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 flex flex-col gap-3">
           <p className="text-sm font-bold" style={{ color: "var(--text-primary)" }}>Frekvence reportů</p>
-          <div className="flex flex-col gap-2">
-            {FREQUENCY_OPTIONS.map(({ value, label }) => (
-              <label key={value} className="flex items-center gap-3 cursor-pointer py-1">
+          <div className="flex flex-col gap-2" data-testid="frekvence-moznosti">
+            {MOZNOSTI_FREKVENCE.map(({ value, label, popis }) => (
+              <label key={value} className="flex items-center gap-3 cursor-pointer py-1" data-testid={`frekvence-${value}`}>
                 <div
                   className="w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-colors"
                   style={{
@@ -141,7 +138,10 @@ export default function RodiceNastaveni() {
                     <span className="w-2 h-2 rounded-full bg-white block" />
                   )}
                 </div>
-                <span className="text-sm text-slate-700">{label}</span>
+                <span className="text-sm text-slate-700 min-w-0">
+                  {label}
+                  <span className="block text-xs text-slate-400 leading-snug">{popis}</span>
+                </span>
                 <input
                   type="radio"
                   name="frequency"
@@ -152,24 +152,6 @@ export default function RodiceNastaveni() {
                 />
               </label>
             ))}
-          </div>
-        </div>
-
-        {/* Send day */}
-        <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 flex flex-col gap-3">
-          <p className="text-sm font-bold" style={{ color: "var(--text-primary)" }}>Den odeslání</p>
-          <div className="relative">
-            <select
-              value={settings.send_day}
-              onChange={(e) => setSettings((s) => ({ ...s, send_day: e.target.value }))}
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-blue-400 appearance-none bg-white pr-10"
-              style={{ color: "var(--text-primary)" }}
-            >
-              {DAY_OPTIONS.map(({ value, label }) => (
-                <option key={value} value={value}>{label}</option>
-              ))}
-            </select>
-            <span className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">▾</span>
           </div>
         </div>
 
@@ -205,6 +187,11 @@ export default function RodiceNastaveni() {
         >
           {saving ? "Ukládám…" : saved ? "✅ Uloženo" : "Uložit nastavení"}
         </button>
+        {saveError && (
+          <p className="text-sm text-red-600 text-center -mt-2" role="alert">
+            Uložení se nepovedlo. Zkuste to prosím znovu.
+          </p>
+        )}
       </form>
 
       {/* Danger zone */}
