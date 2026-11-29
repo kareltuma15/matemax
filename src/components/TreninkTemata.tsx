@@ -26,6 +26,8 @@ interface Radek {
   dovednosti: number;
   uloh: number;
   podil: number;
+  /** Žák v tématu už aspoň jednou odpověděl. Bez toho se místo „0 %“ ukáže „Nezačato“. */
+  zacato: boolean;
 }
 
 /**
@@ -41,6 +43,11 @@ export default function TreninkTemata({ trida, isPremium, onOpenTopic, onStartMi
   useEffect(() => {
     const poradi = (trida === 5 ? TEMATA_ORDER_5 : TEMATA_ORDER) as readonly string[];
     const priklady = examplesFor(trida);
+    const temaUlohy = new Map(priklady.map((e) => [e.id, e.tema]));
+    const karty = localLoadCards();
+    // Karta s lastQuality -1 = jen připravená diagnostikou, žák na ni ještě neodpověděl
+    const zacata = new Set(karty.filter((c) => c.lastQuality >= 0).map((c) => temaUlohy.get(c.exampleId)));
+    const statsT = loadGamification().topicStats;
     setRadky(poradi.map((tema) => {
       const postup = Object.values(computeDovednostProgress(tema));
       const hotovo = postup.reduce((a, p) => a + p.done, 0);
@@ -50,9 +57,10 @@ export default function TreninkTemata({ trida, isPremium, onOpenTopic, onStartMi
         dovednosti: dovednostiTematu(tema).length,
         uloh: priklady.filter((e) => e.tema === tema).length,
         podil: celkem ? hotovo / celkem : 0,
+        zacato: hotovo > 0 || zacata.has(tema) || (statsT[tema]?.total ?? 0) > 0,
       };
     }));
-    setChyby(localLoadCards().filter((c) => c.repetitions > 0 && c.lastQuality <= 2).length);
+    setChyby(karty.filter((c) => c.repetitions > 0 && c.lastQuality <= 2).length);
     const dnes = dnesniTrenink(trida, isPremium);
     let diag = false;
     try { diag = localStorage.getItem("matemax-diag-done") === "1"; } catch { /* nic */ }
@@ -141,11 +149,13 @@ export default function TreninkTemata({ trida, isPremium, onOpenTopic, onStartMi
                     className="flex-1 h-2 rounded-full overflow-hidden"
                     style={{ background: g5 ? "rgba(255,255,255,.8)" : "var(--tema-tint)" }}
                     role="img"
-                    aria-label={`Zvládnuto ${pct} %`}
+                    aria-label={r.zacato ? `Zvládnuto ${pct} %` : "Nezačato"}
                   >
-                    <i className="block h-full rounded-full" style={{ width: `${Math.max(3, pct)}%`, background: "var(--tema-barva)" }} />
+                    {r.zacato && <i className="block h-full rounded-full" style={{ width: `${Math.max(3, pct)}%`, background: "var(--tema-barva)" }} />}
                   </span>
-                  <span className="text-xs font-bold tabular-nums tema-text w-9 text-right">{pct} %</span>
+                  {r.zacato
+                    ? <span className="text-xs font-bold tabular-nums tema-text w-9 text-right">{pct} %</span>
+                    : <span data-testid="nezacato" className="text-xs font-bold text-right" style={{ color: "#5F6982" }}>Nezačato</span>}
                 </span>
               </span>
               <span className="mm-sipka text-2xl leading-none" style={{ color: "#A0A8BD" }} aria-hidden>›</span>

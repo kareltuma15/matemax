@@ -10,6 +10,7 @@ import { kontrolyUloh, potlaceneUlohy } from "@/lib/admin2/kontroly";
 import { nactiSbirky, stavHry } from "@/lib/admin2/hra";
 import { podil } from "@/lib/admin2/mala-cisla";
 import { pragueDateStr } from "@/lib/date";
+import { statTreninku } from "@/lib/admin2/trenink";
 import { ChybiMigraceUceni, MERI_SE_OD, NAZVY_PRIZNAKU, POPISY_PRIZNAKU, mrizka, nactiKarty, nactiOdpovedi, opakovani, statTemat, statUloh, type Odpoved, type Karta, type Priznak } from "@/lib/admin2/uceni";
 
 /**
@@ -18,7 +19,7 @@ import { ChybiMigraceUceni, MERI_SE_OD, NAZVY_PRIZNAKU, POPISY_PRIZNAKU, mrizka,
  */
 export const metadata = { title: "Učení · MateMax Admin" };
 type SP = Promise<Record<string, string | string[] | undefined>>;
-const TABY = [["temata", "Témata"], ["ulohy", "Úlohy"], ["mrizka", "Žáci × témata"], ["opakovani", "Opakování"], ["hra", "Hra a krystaly"]] as const;
+const TABY = [["temata", "Témata"], ["ulohy", "Úlohy"], ["trenink", "Trénink"],["mrizka", "Žáci × témata"], ["opakovani", "Opakování"], ["hra", "Hra a krystaly"]] as const;
 const OBDOBI = [["30", "30 dní"], ["90", "90 dní"], ["vse", "Od začátku"]] as const;
 const sek = (ms: number | null) => (ms === null ? "–" : ms < 60000 ? `${Math.round(ms / 1000)} s` : `${Math.floor(ms / 60000)} min ${Math.round((ms % 60000) / 1000)} s`);
 const ton = (u: number | null) => (u === null ? "seda" : u >= 75 ? "ok" : u >= 50 ? "pozor" : "spatne");
@@ -93,6 +94,49 @@ export default async function Uceni({ searchParams }: { searchParams: SP }) {
             {malyVzorek(x.pokusy) && <span className="a2-maly">malý vzorek</span>}
           </Link>
         ))}
+      </section>
+    );
+  } else if (tab === "trenink") {
+    const t = statTreninku(odp);
+    const maxD = Math.max(1, ...t.delky.map((d) => d.pocet));
+    telo = !t.sad ? prazdno : (
+      <section className="a2-dva" data-testid="a2-trenink">
+        <div className="a2-sekce">
+          <h2 className="a2-h2"><span>Dokončují sady?</span><Info>Sada = jeden trénink (7 úloh) od otevření do konce. Počítá se trénink a opakování chyb, ne testy ani diagnostika.</Info></h2>
+          <div className="a2-karta">
+            <span className="a2-radek" style={{ gap: 16 }}>
+              <span><b style={{ fontSize: 22 }} data-testid="a2-trenink-sad">{t.sad}</b><br /><span className="a2-s">sad</span></span>
+              <span><b style={{ fontSize: 22 }}>{podil(t.dokoncenych, t.sad)}</b><br /><span className="a2-s">dokončeno celých</span></span>
+            </span>
+            {malyVzorek(t.sad) && <span className="a2-maly">malý vzorek</span>}
+          </div>
+          <div className="a2-karta">
+            <b>Kolik úloh v sadě udělají</b>
+            {t.delky.map((d) => <span key={d.nazev} className="a2-radek" style={{ flexWrap: "nowrap" }}><span className="a2-s" style={{ width: 96, flex: "none" }}>{d.nazev}</span><span className="a2-pruh" style={{ flex: 1 }}><span style={{ width: `${(d.pocet / maxD) * 100}%` }} /></span><b style={{ width: 32, textAlign: "right" }}>{d.pocet}</b></span>)}
+            {t.nedokoncenych > 0 && <span className="a2-s">Z nedokončených sad skončilo hned po chybě nebo přeskočení <b>{podil(t.odchodPoChybe, t.nedokoncenych)}</b>.</span>}
+          </div>
+        </div>
+        <div className="a2-sekce">
+          <h2 className="a2-h2"><span>Nejsou úlohy moc lehké?</span><Info>Rychlá = správně na první pokus za méně než polovinu očekávaného času úlohy. Podle stejného pravidla bude nový trénink posouvat žáka o úroveň výš. Odpovědi s časem pod 1,5 s jsou chyba měření (opraveno 29. 11.) a nepočítají se.</Info></h2>
+          <div className="a2-karta">
+            {t.urovne.map((u) => (
+              <span key={u.uroven} className="a2-radek a2-mezi" data-testid="a2-trenink-uroven">
+                <b>{u.uroven ? `Úroveň ${u.uroven}` : "Bez úrovně"}</b>
+                <span className="a2-s">{u.pokusy} odpovědí · správně napoprvé {podil(u.spravne, u.pokusy)} · rychlých {podil(u.rychlych, u.merenych)} · medián {sek(u.medianMs)}{u.ocekavanoMs ? ` (čeká se ${sek(u.ocekavanoMs)})` : ""}</span>
+              </span>
+            ))}
+            {t.nemereno > 0 && <span className="a2-s">{t.nemereno} odpovědí bez platného času.</span>}
+          </div>
+          <div className="a2-karta">
+            <b>Témata podle podílu rychlých odpovědí</b>
+            {t.temata.slice(0, 12).map((x) => (
+              <Link key={x.tema} href={odkaz({ tab: "ulohy", tema: x.tema })} className="a2-radek a2-mezi" style={{ color: "inherit" }}>
+                <span>{x.nazev}</span>
+                <span className="a2-s">rychlých {podil(x.rychlych, x.merenych)} · správně {podil(x.spravne, x.pokusy)}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
       </section>
     );
   } else if (tab === "mrizka") {

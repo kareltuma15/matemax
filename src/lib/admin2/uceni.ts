@@ -16,7 +16,7 @@ import { denZ, dnyMezi, posunDen, type DnyAktivity } from "./metriky";
 
 export interface Odpoved {
   user_id: string; uloha_id: string; tema: string | null; dovednost: string | null; uroven: number | null; trida: number | null;
-  rezim: string; poradi: number | null; pokus: number | null; spravne: boolean | null; spravne_napoprve: boolean | null;
+  rezim: string; sada_id?: string | null; poradi: number | null; pokus: number | null; spravne: boolean | null; spravne_napoprve: boolean | null;
   odpoved: string | null; cas_ms: number | null; napoveda: boolean; postup: boolean; preskoceno: boolean; created_at: string;
 }
 export interface Karta { user_id: string; example_id: string; interval: number; ease: number; next_review: string; repetitions: number; last_quality: number | null }
@@ -50,7 +50,7 @@ export async function nactiOdpovedi(k: Kontext, o: { od?: string; userId?: strin
   if (!supabaseAdmin) return [];
   const out: Odpoved[] = [];
   for (let i = 0; i < 100_000; i += 1000) {
-    let q = supabaseAdmin.from("odpovedi").select("user_id, uloha_id, tema, dovednost, uroven, trida, rezim, poradi, pokus, spravne, spravne_napoprve, odpoved, cas_ms, napoveda, postup, preskoceno, created_at").order("created_at", { ascending: true }).range(i, i + 999);
+    let q = supabaseAdmin.from("odpovedi").select("user_id, uloha_id, tema, dovednost, uroven, trida, rezim, sada_id, poradi, pokus, spravne, spravne_napoprve, odpoved, cas_ms, napoveda, postup, preskoceno, created_at").order("created_at", { ascending: true }).range(i, i + 999);
     if (o.od) q = q.gte("created_at", o.od);
     if (o.userId) q = q.eq("user_id", o.userId);
     if (o.ulohaId) q = q.eq("uloha_id", o.ulohaId);
@@ -296,7 +296,7 @@ export function demoUceni() {
           const spatna = uloha === "ZLO2_14" ? (r() < 0.7 ? "0,75" : "6/8") : String(Math.floor(r() * 30));
           odpovedi.push({
             user_id: uid(zi), uloha_id: uloha, tema, dovednost: null, uroven: Number(uloha.match(/(\d)_/)?.[1] ?? 2), trida: p5 ? 5 : 9, rezim: p > 0 && r() < 0.5 ? "opakovani" : "trenink",
-            poradi: ui + 1, pokus: p + 1, spravne: presk ? null : ok, spravne_napoprve: presk ? null : ok, odpoved: presk ? null : ok ? "správně" : spatna,
+            sada_id: `demo-${zi}-${tema}-${p}`, poradi: ui + 1, pokus: p + 1, spravne: presk ? null : ok, spravne_napoprve: presk ? null : ok, odpoved: presk ? null : ok ? "správně" : spatna,
             cas_ms: Math.round((uloha === "SLO3_06" ? 150000 : 40000) * (0.4 + r() * 1.4)), napoveda: r() < 0.15, postup: r() < 0.1, preskoceno: presk, created_at: kdy,
           });
         }
