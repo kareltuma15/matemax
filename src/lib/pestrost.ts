@@ -51,12 +51,16 @@ export function stejnyTyp(a: U, b: U): boolean {
  * Vybere `n` úloh z `serazene` (pořadí = priorita) tak, aby jeden typ nebyl víc než 2×
  * a jedno podtéma nezabralo celou sadu (nejvýš polovinu, když je z čeho míchat).
  * Když pestrých úloh není dost, doplní se zbytkem, ať sada není kratší.
+ * `uz` = úlohy, které v sadě už jsou (přizpůsobivý trénink plánuje zbytek sady): počítají se do limitů,
+ * ale vrací se jen nově vybrané.
  */
-export function vyberPestre<T extends U>(serazene: T[], n: number): T[] {
-  const vybrane: T[] = [];
-  const pouzite = new Set<string>();
+export function vyberPestre<T extends U>(serazene: T[], n: number, uz: T[] = []): T[] {
+  const vybrane: T[] = [...uz];
+  const pouzite = new Set<string>(uz.map((e) => e.id));
   const podtemata = new Map<string, number>();
-  const maxPodtema = new Set(serazene.map((e) => e.podtema)).size >= 2 ? Math.ceil(n / 2) : n;
+  for (const e of uz) podtemata.set(e.podtema, (podtemata.get(e.podtema) ?? 0) + 1);
+  const cil = uz.length + n;
+  const maxPodtema = new Set([...uz, ...serazene].map((e) => e.podtema)).size >= 2 ? Math.ceil(cil / 2) : cil;
   // Podobnost není tranzitivní (A≈B, A≈C, ale B≉C): hlídá se i to, aby už vybraná podobná úloha nepřekročila limit.
   const podobne = (ex: T) => vybrane.filter((v) => v.id !== ex.id && stejnyTyp(v, ex));
   const vejdeSe = (ex: T) => { const p = podobne(ex); return p.length < MAX_STEJNY_TYP && p.every((v) => podobne(v).length < MAX_STEJNY_TYP - 1); };
@@ -68,14 +72,14 @@ export function vyberPestre<T extends U>(serazene: T[], n: number): T[] {
   ];
   for (const smi of kola) {
     for (const ex of serazene) {
-      if (vybrane.length >= n) return vybrane;
+      if (vybrane.length >= cil) return vybrane.slice(uz.length);
       if (pouzite.has(ex.id) || !smi(ex)) continue;
       vybrane.push(ex);
       pouzite.add(ex.id);
       podtemata.set(ex.podtema, (podtemata.get(ex.podtema) ?? 0) + 1);
     }
   }
-  return vybrane;
+  return vybrane.slice(uz.length);
 }
 
 /**

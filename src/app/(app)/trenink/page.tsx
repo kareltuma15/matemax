@@ -70,8 +70,14 @@ import DoporuceniPoTestu, { type DarekSezeni } from "@/components/DoporuceniPoTe
 import { nactiPlan, type PlanPoTestu } from "@/lib/plan-po-testu";
 import { zapocitejDarek, zbyva, DAREK_NA_TEMA } from "@/lib/ochutnavka";
 import OchutnavkaKonec from "@/components/OchutnavkaKonec";
-import { nastavRezim, ukonciRezim } from "@/lib/odpovedi-log";
+import { nastavRezim, ukonciRezim, posledniOdpoved } from "@/lib/odpovedi-log";
 import { vyberPestre, rozhazTypy } from "@/lib/pestrost";
+import {
+  klicUrovne, nactiUroven, ulozUroven, novyStav, vyhodnotOdpoved, chciTezsi, zeptatSe, predvybranaUroven,
+  naplanuj, testovaUloha, type StavUrovne, type Uroven, type Zmena,
+} from "@/lib/adaptivni";
+import JakTiToJde from "@/components/trenink/JakTiToJde";
+import UrovenTreninku, { ZpravaUrovne, HodnoceniTreninku, type Hodnoceni } from "@/components/trenink/UrovenTreninku";
 
 /** Třída z prohlížeče pro první sestavení sezení (hook se v tu chvíli ještě nemusel načíst). */
 function readTridaForSession(): Trida {
@@ -226,6 +232,40 @@ function unlockedLevelInPool(pool: DBExample[], cards: SM2Card[], diag: number):
   return lvl;
 }
 
+// ── Přizpůsobivý trénink (src/lib/adaptivni.ts) ─────────────────────────────
+// Běží v tréninku jednoho tématu nebo dovednosti. Mix, opakování, chyby, testové příklady, podtéma,
+// boss a plán po testu zůstávají jako dřív.
+function jeAdaptivni(tema?: string | null, rezim?: string | null, dovednost?: string | null, podtema?: string | null): tema is string {
+  return !!tema && !rezim && !podtema && dovednost !== TESTOVE;
+}
+
+/** Úlohy, ze kterých přizpůsobivý trénink vybírá (bez testových, ty přijdou až po zvládnutí nejvyšší úrovně). */
+function poolAdaptivni(tema: string, dovednost: string | null | undefined, guestOnly: boolean): DBExample[] {
+  const zaklad = tema.startsWith("p5_") ? examples5 : examples;
+  let pool = zaklad.filter((ex) => ex.tema === tema && dovednostUlohy(ex) !== TESTOVE);
+  if (dovednost) pool = pool.filter((ex) => dovednostUlohy(ex) === dovednost);
+  if (guestOnly) pool = pool.filter((ex) => GUEST_FREE_TOPICS.has(ex.tema));
+  return pool;
+}
+
+function testoveTematu(tema: string): DBExample[] {
+  return (tema.startsWith("p5_") ? examples5 : examples).filter((ex) => ex.tema === tema && dovednostUlohy(ex) === TESTOVE);
+}
+
+function odpovezenoVPoolu(pool: DBExample[], cards: SM2Card[]): boolean {
+  const ids = new Set(pool.map((e) => e.id));
+  return cards.some((c) => ids.has(c.exampleId) && c.lastQuality >= 0);
+}
+
+/** Uložená úroveň, jinak odvozená ze zvládnutých úloh a diagnostiky (stejná pravidla jako dřív). */
+function vychoziStav(tema: string, dovednost: string | null | undefined, pool: DBExample[], cards: SM2Card[]): StavUrovne {
+  const ulozena = nactiUroven(klicUrovne(tema, dovednost));
+  if (ulozena) return ulozena;
+  const diag = loadDiagScores();
+  const u: Uroven = dovednost ? unlockedLevelInPool(pool, cards, diag[tema] ?? 0) : unlockedMaxLevel(tema, cards, exById(), diag);
+  return novyStav(u, "karty");
+}
+
 function buildSession(
   cards: SM2Card[],
   temaFilter?: string | null,
@@ -233,8 +273,16 @@ function buildSession(
   guestOnly = false,
   podtemaFilter?: string | null,
   trida: Trida = 9,
-  dovednostFilter?: string | null
+  dovednostFilter?: string | null,
+  startUroven?: Uroven
 ): string[] {
+  if (jeAdaptivni(temaFilter, rezim, dovednostFilter, podtemaFilter)) {
+    const poolA = poolAdaptivni(temaFilter, dovednostFilter, guestOnly);
+    if (poolA.length > 0) {
+      const u = startUroven ?? vychoziStav(temaFilter, dovednostFilter, poolA, cards).u;
+      return naplanuj(poolA, u, [], SESSION_SIZE, new Map(cards.map((c) => [c.exampleId, c]))).map((ex) => ex.id);
+    }
+  }
   // Základ losování: téma určuje třídu samo (p5_ = 5. třída); bez tématu rozhoduje třída žáka.
   const zaklad = temaFilter ? (temaFilter.startsWith("p5_") ? examples5 : examples) : (trida === 5 ? examples5 : examples);
   let pool = temaFilter ? zaklad.filter((ex) => ex.tema === temaFilter) : zaklad;
@@ -444,6 +492,101 @@ function TreningPageInner() {
   const comboRef                        = useRef<StavComba>(VYCHOZI_COMBO);
   const [odmenaKonec, setOdmenaKonec]   = useState<{ krystaly: number; denni: boolean; zlata: boolean; doporuceni: boolean; mise: number } | null>(null);
 
+  // Přizpůsobivý trénink: úroveň dovednosti, zpráva o změně, otázka „Jak ti to jde?“ (src/lib/adaptivni.ts)
+  const adaptivni = jeAdaptivni(temaFilter, rezimFilter, dovednostFilter, podtemaFilter) && !urlBoss && !darek;
+  const klicU = adaptivni && temaFilter ? klicUrovne(temaFilter, dovednostFilter) : null;
+  const [uroven, setUroven]             = useState<StavUrovne | null>(null);
+  /** Úroveň na začátku tréninku (na konci se ukáže posun „Lehká → Střední“). */
+  const [urovenOd, setUrovenOd]         = useState<Uroven | null>(null);
+  /** Pro jakou dovednost je úroveň načtená (při změně se načte znovu, už při vykreslení, ne v efektu). */
+  const [urovenPro, setUrovenPro]       = useState<string | null>(null);
+  const [zpravaU, setZpravaU]           = useState<{ zmena: Exclude<Zmena, null>; u: Uroven; rucne?: boolean } | null>(null);
+  const [volbaU, setVolbaU]             = useState<"ptat" | "zmenit" | null>(null);
+  const maSadu = sessionIds.length > 0;
+  const nacistPro = klicU && temaFilter && maSadu && isGuest !== null ? klicU : null;
+  if (nacistPro !== urovenPro) {
+    setUrovenPro(nacistPro);
+    if (!nacistPro || !temaFilter) { setUroven(null); setUrovenOd(null); }
+    else {
+      const pool = poolAdaptivni(temaFilter, dovednostFilter, !!isGuest);
+      const stav = vychoziStav(temaFilter, dovednostFilter, pool, cards);
+      setUroven(stav);
+      setUrovenOd(stav.u);
+      setZpravaU(null);
+      if (currentIdx === 0 && zeptatSe(nactiUroven(nacistPro), odpovezenoVPoolu(pool, cards))) setVolbaU("ptat");
+    }
+  }
+
+  /** Zbytek sady (za aktuální úlohou) znovu na úrovni u; testová = první z nich je úloha z přijímaček. */
+  function preplanuj(u: Uroven, testova: boolean): string[] {
+    if (!temaFilter) return sessionIds;
+    const hotove = sessionIds.slice(0, currentIdx + 1).map((id) => exById().get(id)).filter((e): e is DBExample => !!e);
+    const zbyva = sessionIds.length - hotove.length;
+    if (zbyva <= 0) return sessionIds;
+    const pool = poolAdaptivni(temaFilter, dovednostFilter, !!isGuest);
+    const dalsi: DBExample[] = [];
+    if (testova && !isGuest) { const t = testovaUloha(testoveTematu(temaFilter), hotove); if (t) dalsi.push(t); }
+    dalsi.push(...naplanuj(pool, u, [...hotove, ...dalsi], zbyva - dalsi.length, new Map(cards.map((c) => [c.exampleId, c]))));
+    if (dalsi.length < zbyva) return sessionIds;
+    const ids = [...hotove.map((e) => e.id), ...dalsi.map((e) => e.id)];
+    setSessionIds(ids);
+    return ids;
+  }
+
+  /** Po odpovědi: nová úroveň podle rychlosti a správnosti; při změně se přeplánuje zbytek sady. Vrací sadu, se kterou se pokračuje. */
+  function prizpusob(exId: string, wasCorrect: boolean, preskoceno: boolean): string[] {
+    if (!klicU || !uroven) return sessionIds;
+    const ex = exById().get(exId);
+    if (!ex) return sessionIds;
+    const po = posledniOdpoved(exId);
+    const { stav, zmena } = vyhodnotOdpoved(uroven, {
+      napoprve: preskoceno ? null : po ? po.napoprve : wasCorrect,
+      preskoceno: preskoceno || !!po?.preskoceno,
+      napoveda: po?.napoveda,
+      ms: vyhodnocenoMsRef.current,
+      ocekavanoMs: ex.cas_sekund ? ex.cas_sekund * 1000 : null,
+    });
+    ulozUroven(klicU, stav);
+    setUroven(stav);
+    setZpravaU(zmena ? { zmena, u: stav.u } : null);
+    return zmena ? preplanuj(stav.u, zmena === "testova") : sessionIds;
+  }
+
+  function zvolUroven(v: Uroven | "zkouska") {
+    if (!klicU || !temaFilter) return;
+    const stav = v === "zkouska" ? novyStav(2, "zkouska") : novyStav(v, "volba");
+    ulozUroven(klicU, stav);
+    setUroven(stav);
+    const naZacatku = volbaU === "ptat" || (currentIdx === 0 && odpovediRef.current.length === 0);
+    if (naZacatku) {
+      setUrovenOd(stav.u);
+      clearSessionDraft();
+      setSessionIds(buildSession(cards, temaFilter, null, !!isGuest, null, trida, dovednostFilter, stav.u));
+    } else {
+      setZpravaU(null);
+      preplanuj(stav.u, false);
+    }
+    setVolbaU(null);
+  }
+
+  const nazevU = temaFilter ? (dovednostFilter ? nazevDovednosti(temaFilter, dovednostFilter) : undefined) ?? TEMA_LABELS[temaFilter] ?? temaFilter : "";
+
+  function hodnotTrenink(h: Hodnoceni) {
+    const vlastnosti = { hodnoceni: h, tema: temaFilter, dovednost: dovednostFilter ?? null, uroven_od: urovenOd, uroven_do: uroven?.u ?? null, trida, spravne: correct, celkem: sessionIds.length - skipped };
+    if (supabase) void supabase.auth.getSession().then(({ data }) => { if (data.session) void trackEvent(data.session.user.id, "training_rated", vlastnosti); });
+    // „Lehké“ = příště o úroveň výš
+    if (h === "lehke" && klicU && uroven && uroven.u < 3) { const s = chciTezsi(uroven); ulozUroven(klicU, s); setUroven(s); }
+  }
+
+  function chciTezsiUlohy() {
+    if (!klicU || !uroven) return;
+    const stav = chciTezsi(uroven);
+    ulozUroven(klicU, stav);
+    setUroven(stav);
+    setZpravaU({ zmena: "nahoru", u: stav.u, rucne: true });
+    preplanuj(stav.u, false);
+  }
+
   useEffect(() => {
     kartaStartRef.current = Date.now();
     vyhodnocenoMsRef.current = null;
@@ -591,6 +734,8 @@ function TreningPageInner() {
         ulohyRef.current = [];
         trackEvent(data.session.user.id, "training_completed", {
           correct, total: answered, accuracy, topics: practiceTopics, u,
+          // Přizpůsobivý trénink: z jaké úrovně na jakou se žák posunul
+          ...(adaptivni && urovenOd !== null && uroven ? { uroven_od: urovenOd, uroven_do: uroven.u, dovednost: dovednostFilter ?? null } : {}),
         }).catch(() => {});
 
         // Count total sessions from localStorage for Loops personalization
@@ -836,10 +981,12 @@ function TreningPageInner() {
 
       if (wasCorrect) setCorrect((n) => n + 1);
 
+      // Přizpůsobivý trénink: úroveň po odpovědi, případně nový zbytek sady (délka sady se nemění)
+      const idsDal = prizpusob(exId, wasCorrect, false);
       const isLastAnswer = currentIdx + 1 >= sessionIds.length;
       if (!isLastAnswer) {
         saveSessionDraft({
-          sessionIds,
+          sessionIds: idsDal,
           currentIdx: currentIdx + 1,
           correct: wasCorrect ? correct + 1 : correct,
           skipped,
@@ -901,7 +1048,7 @@ function TreningPageInner() {
         setCurrentIdx((i) => i + 1);
       }
     },
-    [cards, sessionIds, currentIdx, correct, gamState, wrongAnswers, darek, isPremium]
+    [cards, sessionIds, currentIdx, correct, gamState, wrongAnswers, darek, isPremium, uroven, klicU, isGuest, temaFilter, dovednostFilter]
   );
 
   function restart(rezim?: "chyby" | "sm2" | null) {
@@ -918,6 +1065,8 @@ function TreningPageInner() {
     krystalySezeniRef.current = 0;
     misePocetRef.current = 0;
     setOdmenaKonec(null);
+    setZpravaU(null);
+    setUrovenOd(uroven?.u ?? null);
     sessionStartRef.current = new Date();
     odpovediRef.current = [];
     ulohyRef.current = [];
@@ -1166,6 +1315,9 @@ function TreningPageInner() {
           <UrovenModal urovne={noveUrovne} trida={trida} onClose={() => setUrovneVidel(true)} />
         )}
         {darek && !isPremium && <OchutnavkaKonec darek={darek} trida={trida} />}
+        {adaptivni && uroven && urovenOd !== null && (
+          <HodnoceniTreninku nazev={nazevU} od={urovenOd} doU={uroven.u} onHodnot={hodnotTrenink} />
+        )}
         <SessionSummary
           correct={correct}
           total={sessionIds.length - skipped}
@@ -1193,6 +1345,20 @@ function TreningPageInner() {
 
   const currentExample = allExamples.find((ex) => ex.id === sessionIds[currentIdx]);
   if (!currentExample) return null;
+
+  // „Jak ti to jde?“ při prvním vstupu do dovednosti, nebo „změnit“ z čipu úrovně
+  if (adaptivni && volbaU && temaFilter) {
+    return (
+      <JakTiToJde
+        tema={temaFilter}
+        nazev={nazevU}
+        predvybrano={volbaU === "zmenit" ? uroven?.u ?? null : predvybranaUroven(nactiUroven(klicU ?? ""), diagScores[temaFilter])}
+        zmena={volbaU === "zmenit"}
+        onVyber={zvolUroven}
+        onZavrit={() => setVolbaU(null)}
+      />
+    );
+  }
 
   // Boss týdne: úvodní obrazovka před soubojem (jeden pokus za týden, bez časového limitu)
   if (urlBoss && !bossZacal && currentIdx === 0) {
@@ -1227,9 +1393,10 @@ function TreningPageInner() {
   function handleSkip() {
     const isLast = currentIdx + 1 >= sessionIds.length;
     if (sessionIds[currentIdx]) ulohyRef.current.push([sessionIds[currentIdx], 2]);
+    const idsDal = sessionIds[currentIdx] ? prizpusob(sessionIds[currentIdx], false, true) : sessionIds;
     if (!isLast) {
       saveSessionDraft({
-        sessionIds,
+        sessionIds: idsDal,
         currentIdx: currentIdx + 1,
         correct,
         skipped: skipped + 1,
@@ -1318,6 +1485,11 @@ function TreningPageInner() {
 
       {/* Pro e2e testy: která úloha je na řadě a z čeho se sezení skládá. */}
       <span hidden data-testid="sezeni" data-aktualni={currentExample.id} data-ulohy={sessionIds.join(",")} data-darek={darek?.temata.join(",") ?? ""} />
+
+      {adaptivni && uroven && (
+        <UrovenTreninku u={uroven.u} onZmenit={() => setVolbaU("zmenit")} onTezsi={uroven.u < 3 ? chciTezsiUlohy : undefined} />
+      )}
+      {adaptivni && zpravaU && <ZpravaUrovne zmena={zpravaU.zmena} u={zpravaU.u} rucne={zpravaU.rucne} />}
 
       {/* Hexík stojí na horní hraně karty, proto těsně nad ní */}
       <HexikParta trida={trida} />

@@ -5,16 +5,16 @@
  * Pravidla:
  * - Sada = odpovědi se stejným sada_id v režimu trénink (bez opakování, testů a diagnostiky).
  * - Rychlá odpověď = správně na první pokus za méně než polovinu očekávaného času úlohy (cas_sekund).
- *   Stejné pravidlo bude v T2 posouvat žáka o úroveň výš.
+ *   Stejné pravidlo posouvá žáka o úroveň výš v přizpůsobivém tréninku (src/lib/adaptivni.ts).
  * - Čas pod 1,5 s je chyba měření (první úloha sady do 29. 11. 2026 měla čas 0), do rychlých se nepočítá.
  */
 import { getExampleById } from "@/data/examples";
 import { temaLabel } from "@/types";
 import type { Odpoved } from "./uceni";
+import { RYCHLE_POD, NEMERENO_POD_MS } from "@/lib/adaptivni";
+export { RYCHLE_POD, NEMERENO_POD_MS };
 
 export const VELIKOST_SADY = 7;
-export const RYCHLE_POD = 0.5;
-export const NEMERENO_POD_MS = 1500;
 const REZIMY_SADY = new Set(["trenink", "chyby"]);
 
 export interface Sada { id: string; user_id: string; tema: string | null; uloh: number; spravne: number; preskoceno: number; posledniSpatne: boolean; urovne: number[] }
@@ -105,4 +105,43 @@ export function statTreninku(odp: Odpoved[]): StatTreninku {
     temata: [...temata.values()].filter((t) => t.merenych > 0).sort((a, b) => b.rychlych / b.merenych - a.rychlych / a.merenych),
     nemereno,
   };
+}
+
+// ── Přizpůsobivý trénink (krok T2): jak se žákům posouvá úroveň a jak trénink hodnotí ──
+
+export interface UdalostTreninku { event_name: string; user_id: string | null; created_at: string; properties: Record<string, unknown> | null }
+export interface StatPrizpusobeni {
+  treninku: number;
+  nahoru: number;
+  stejne: number;
+  dolu: number;
+  hodnoceni: { lehke: number; akorat: number; tezke: number };
+  /** Hodnocení podle úrovně, na které trénink skončil (0 Začínám až 3 Těžká). */
+  poUrovni: { uroven: number; lehke: number; akorat: number; tezke: number }[];
+}
+
+const cislo = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
+
+export function statPrizpusobeni(ev: UdalostTreninku[], pocitane?: Set<string>): StatPrizpusobeni {
+  const vlastni = ev.filter((e) => !pocitane || (e.user_id !== null && pocitane.has(e.user_id)));
+  const konce = vlastni.filter((e) => e.event_name === "training_completed" && cislo(e.properties?.uroven_od) !== null && cislo(e.properties?.uroven_do) !== null);
+  let nahoru = 0, stejne = 0, dolu = 0;
+  for (const e of konce) {
+    const d = cislo(e.properties!.uroven_do)! - cislo(e.properties!.uroven_od)!;
+    if (d > 0) nahoru++; else if (d < 0) dolu++; else stejne++;
+  }
+  const hodnoceni = { lehke: 0, akorat: 0, tezke: 0 };
+  const poU = new Map<number, { lehke: number; akorat: number; tezke: number }>();
+  for (const e of vlastni) {
+    if (e.event_name !== "training_rated") continue;
+    const h = e.properties?.hodnoceni;
+    if (h !== "lehke" && h !== "akorat" && h !== "tezke") continue;
+    hodnoceni[h]++;
+    const u = cislo(e.properties?.uroven_do);
+    if (u === null) continue;
+    const r = poU.get(u) ?? { lehke: 0, akorat: 0, tezke: 0 };
+    r[h]++;
+    poU.set(u, r);
+  }
+  return { treninku: konce.length, nahoru, stejne, dolu, hodnoceni, poUrovni: [...poU].sort((a, b) => a[0] - b[0]).map(([uroven, r]) => ({ uroven, ...r })) };
 }

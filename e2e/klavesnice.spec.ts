@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { nastavUroven } from "./pomoc-uroven";
 import { checkAnswer } from "../src/lib/normalize";
 import { klavesnice } from "../src/lib/klavesnice";
 
@@ -59,6 +60,7 @@ test("klávesnice: výrazy a slovní odpovědi mají celou klávesnici a navíc 
 
 test("klávesa navíc vloží znak na pozici kurzoru a pole drží fokus", async ({ page }) => {
   test.setTimeout(60_000);
+  await nastavUroven(page, "zlomky:*");
   await page.goto("/trenink?tema=zlomky");
   const input = page.getByPlaceholder("Tvoje odpověď");
   const skip = page.getByRole("button", { name: /Přeskočit úlohu/ });
@@ -86,6 +88,7 @@ test("klávesa navíc vloží znak na pozici kurzoru a pole drží fokus", async
 });
 
 test("během série zmizí horní lišta i spodní navigace, nahoře je jen zavřít a postup", async ({ page }) => {
+  await nastavUroven(page, "zlomky:*");
   await page.goto("/trenink?tema=zlomky");
   await expect(page.getByTestId("serie-hlava")).toBeVisible({ timeout: 20_000 });
   await expect(page.getByRole("button", { name: "Ukončit sérii" })).toBeVisible();

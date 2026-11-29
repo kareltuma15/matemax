@@ -51,8 +51,17 @@ export function oznacOdeslani(spravne: boolean, odpoved?: string): void {
   if (odpoved !== undefined) uloha.odpoved = cistaOdpoved(odpoved);
 }
 
+/** Výsledek naposledy dokončené úlohy pro přizpůsobivý trénink (správně napoprvé, nápověda). */
+export interface PosledniOdpoved { id: string; napoprve: boolean | null; preskoceno: boolean; napoveda: boolean }
+let posledni: PosledniOdpoved | null = null;
+export function posledniOdpoved(id: string): PosledniOdpoved | null { return posledni && posledni.id === id ? posledni : null; }
+
 /** Zapíše odpověď na úlohu (jednou za zobrazení úlohy). */
 export function dokonciUlohu(p: Priklad, v: { spravne: boolean | null; odpoved?: string; preskoceno?: boolean }): void {
+  if (uloha && uloha.id === p.id && !uloha.zapsano) {
+    const bezOdpovedi = !!v.preskoceno && uloha.odeslani === 0;
+    posledni = { id: p.id, napoprve: bezOdpovedi ? null : uloha.prvni ?? v.spravne, preskoceno: bezOdpovedi, napoveda: uloha.napoveda || uloha.postup };
+  }
   if (!kontext || !supabase) return;
   if (!uloha || uloha.id !== p.id) zacniUlohu(p.id);
   const u = uloha;

@@ -52,14 +52,14 @@ export default function TemaDovednosti({ tema, onStart, onBack }: Props) {
             <polygon points={HEX_BODY} fill="currentColor" />
           </svg>
           <h1 className="relative text-[26px] font-extrabold leading-tight">{TEMA_LABELS[tema] ?? tema}</h1>
-          <p className="relative text-sm font-semibold">Co chceš procvičit? Začneš lehčími příklady.</p>
+          <p className="relative text-sm font-semibold">Co chceš procvičit? Úlohy se přizpůsobí tomu, jak ti jdou.</p>
         </div>
       ) : (
         <div className="flex items-center gap-3">
           <HexIkona tema={tema} velikost={56} />
           <div className="min-w-0">
             <h1 className="text-2xl font-extrabold leading-tight" style={{ color: "var(--text-primary)" }}>{TEMA_LABELS[tema] ?? tema}</h1>
-            <p className="text-sm" style={{ color: "var(--text-secondary)" }}>Vyber, co chceš procvičit. Začneš lehčími příklady, těžší přibývají.</p>
+            <p className="text-sm" style={{ color: "var(--text-secondary)" }}>Vyber, co chceš procvičit. Úlohy se přizpůsobí tomu, jak ti jdou.</p>
           </div>
         </div>
       )}

@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { nastavUroven } from "./pomoc-uroven";
 import { VIDEOLEKCE, najdiVideolekci } from "../src/data/videolekce";
 
 // Po chybě se nabízí videolekce k tématu. Seznam lekcí je jedna tabulka (src/data/videolekce.ts).
@@ -25,6 +26,7 @@ test("videolekce: každá lekce má jedinečné id a veřejný odkaz na YouTube"
 
 test("videolekce: po špatné odpovědi ve zlomcích se nabídne lekce na YouTube", async ({ page }) => {
   test.setTimeout(90_000);
+  await nastavUroven(page, "zlomky:*");
   await page.goto("/trenink?tema=zlomky");
   const input = page.locator("input[type=text]").first();
   await input.or(page.getByRole("button", { name: /Přeskočit úlohu/ }).first()).waitFor({ timeout: 20_000 }); // karta se načetla

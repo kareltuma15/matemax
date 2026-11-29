@@ -12,6 +12,7 @@ import { temaLabel } from "@/types";
 import { pragueDateStr } from "@/lib/date";
 import type { Kontext } from "./data";
 import type { Zak } from "./typy";
+import type { UdalostTreninku } from "./trenink";
 import { denZ, dnyMezi, posunDen, type DnyAktivity } from "./metriky";
 
 export interface Odpoved {
@@ -308,4 +309,33 @@ export function demoUceni() {
   const d = { odpovedi, karty };
   demoCache = { den, d };
   return d;
+}
+
+/** Konce a hodnocení tréninků z analytics_events (přizpůsobivý trénink, krok T2). */
+export async function nactiUdalostiTreninku(k: Kontext, od?: string): Promise<UdalostTreninku[]> {
+  if (k.demo) return demoUdalostiTreninku();
+  if (!supabaseAdmin) return [];
+  const out: UdalostTreninku[] = [];
+  for (let i = 0; i < 50_000; i += 1000) {
+    let q = supabaseAdmin.from("analytics_events").select("event_name, user_id, created_at, properties").in("event_name", ["training_completed", "training_rated"]).order("created_at").range(i, i + 999);
+    if (od) q = q.gte("created_at", od);
+    const { data, error } = await q;
+    if (error) return out;
+    out.push(...((data ?? []) as UdalostTreninku[]));
+    if ((data ?? []).length < 1000) break;
+  }
+  return out;
+}
+
+function demoUdalostiTreninku(): UdalostTreninku[] {
+  const ids = demoUceni().odpovedi.map((r) => r.user_id);
+  const zaci = [...new Set(ids)].slice(0, 6);
+  const out: UdalostTreninku[] = [];
+  const hodn = ["akorat", "lehke", "akorat", "tezke", "akorat", "lehke"] as const;
+  zaci.forEach((u, i) => {
+    const od = i % 3, doU = od + (i % 2 ? 1 : 0);
+    out.push({ event_name: "training_completed", user_id: u, created_at: "2026-11-28T15:00:00Z", properties: { uroven_od: od, uroven_do: doU } });
+    out.push({ event_name: "training_rated", user_id: u, created_at: "2026-11-28T15:01:00Z", properties: { hodnoceni: hodn[i], uroven_od: od, uroven_do: doU } });
+  });
+  return out;
 }

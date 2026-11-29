@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { nastavUroven } from "./pomoc-uroven";
 import { examples, examples5 } from "../src/data/examples";
 import { DOVEDNOSTI, TESTOVE, dovednostUlohy, dovednostiTematu } from "../src/lib/dovednosti";
 import { TEMATA_ORDER, TEMATA_ORDER_5 } from "../src/types";
@@ -50,6 +51,7 @@ test("výběr dovedností: zlomky mají pět dovedností, testové příklady a 
 test("trénink dovednosti dává jen úlohy z ní", async ({ page }) => {
   // Zlomky jsou zdarma i bez přihlášení, takže jde trénink otevřít rovnou odkazem.
   await page.addInitScript(() => localStorage.setItem("matemax-trida", "9"));
+  await nastavUroven(page, "zlomky:nasobeni_deleni");
   await page.goto("/trenink?tema=zlomky&dovednost=nasobeni_deleni");
   await expect(page.getByTestId("nazev-dovednosti")).toHaveText("· Násobení a dělení");
   const ids = (await page.getByTestId("sezeni").getAttribute("data-ulohy"))!.split(",");

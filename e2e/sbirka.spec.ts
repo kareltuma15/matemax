@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { nastavUroven } from "./pomoc-uroven";
 import {
   ODMENY, TRUHLY, vychoziStav, krystaly, krystalyZaOdpoved, pripis, dokoncenyTrenink, zapocitejOdhad,
   otevriTruhlu, kupOdmenu, nasadOdmenu, nasazena, slucSbirku, dostupnostTruhly, etapaHexika,
@@ -173,6 +174,7 @@ test("stránka Hexík: páťák vidí jen odměny 5. třídy", async ({ page }) 
 test("Hexík u příkladu: po správné odpovědi zajásá a připíše krystaly", async ({ page }) => {
   test.setTimeout(60_000);
   await page.addInitScript(() => localStorage.setItem("matemax-trida", "9"));
+  await nastavUroven(page, "zlomky:*");
   await page.goto("/trenink?tema=zlomky");
   await expect(page.getByTestId("hexik-parta")).toBeVisible({ timeout: 20_000 });
   await expect(page.getByTestId("hexik-krystaly")).toHaveText("0");

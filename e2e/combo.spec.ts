@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { nastavUroven } from "./pomoc-uroven";
 import { krokComba, stupenComba, bonusZaMilnik, VYCHOZI_COMBO, type StavComba } from "../src/lib/combo";
 import { vychoziStav, slucSbirku, TROFEJE } from "../src/lib/sbirka";
 
@@ -50,6 +51,7 @@ test.describe("Combo", () => {
 test("v tréninku: tři správně za sebou rozsvítí combo u Hexíka", async ({ page }) => {
   test.setTimeout(90_000);
   await page.addInitScript(() => localStorage.setItem("matemax-trida", "9"));
+  await nastavUroven(page, "zlomky:*");
   await page.goto("/trenink?tema=zlomky");
   await expect(page.getByTestId("hexik-parta")).toBeVisible({ timeout: 20_000 });
   const input = page.getByPlaceholder("Tvoje odpověď");

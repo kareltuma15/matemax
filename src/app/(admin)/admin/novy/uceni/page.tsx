@@ -10,8 +10,8 @@ import { kontrolyUloh, potlaceneUlohy } from "@/lib/admin2/kontroly";
 import { nactiSbirky, stavHry } from "@/lib/admin2/hra";
 import { podil } from "@/lib/admin2/mala-cisla";
 import { pragueDateStr } from "@/lib/date";
-import { statTreninku } from "@/lib/admin2/trenink";
-import { ChybiMigraceUceni, MERI_SE_OD, NAZVY_PRIZNAKU, POPISY_PRIZNAKU, mrizka, nactiKarty, nactiOdpovedi, opakovani, statTemat, statUloh, type Odpoved, type Karta, type Priznak } from "@/lib/admin2/uceni";
+import { statTreninku, statPrizpusobeni, type UdalostTreninku } from "@/lib/admin2/trenink";
+import { ChybiMigraceUceni, MERI_SE_OD, NAZVY_PRIZNAKU, POPISY_PRIZNAKU, mrizka, nactiKarty, nactiOdpovedi, nactiUdalostiTreninku, opakovani, statTemat, statUloh, type Odpoved, type Karta, type Priznak } from "@/lib/admin2/uceni";
 
 /**
  * Učení (fáze B3, UC-01 až UC-06, UC-10): témata od nejslabšího, úlohy s příznaky, mřížka žáci × témata, opakování.
@@ -34,10 +34,15 @@ export default async function Uceni({ searchParams }: { searchParams: SP }) {
   const z = await bezMigrace(() => nactiZaklad(demo));
   if (!z) return <Stranka sekce="uceni" titulek="Učení" demo={demo}><ChybaMigrace /></Stranka>;
 
-  let data: { odp: Odpoved[]; karty: Karta[] } | null = null;
+  let data: { odp: Odpoved[]; karty: Karta[]; udalosti: UdalostTreninku[] } | null = null;
   try {
-    const [odp, karty] = await Promise.all([nactiOdpovedi(z.k, { od: obdobi === "vse" ? undefined : isoPred(Number(obdobi)) }), tab === "opakovani" ? nactiKarty(z.k) : Promise.resolve([] as Karta[])]);
-    data = { odp, karty };
+    const od = obdobi === "vse" ? undefined : isoPred(Number(obdobi));
+    const [odp, karty, udalosti] = await Promise.all([
+      nactiOdpovedi(z.k, { od }),
+      tab === "opakovani" ? nactiKarty(z.k) : Promise.resolve([] as Karta[]),
+      tab === "trenink" ? nactiUdalostiTreninku(z.k, od) : Promise.resolve([] as UdalostTreninku[]),
+    ]);
+    data = { odp, karty, udalosti };
   } catch (e) { if (!(e instanceof ChybiMigraceUceni)) throw e; }
 
   const pocitane = new Set(z.zaci.map((x) => x.id));
@@ -98,6 +103,8 @@ export default async function Uceni({ searchParams }: { searchParams: SP }) {
     );
   } else if (tab === "trenink") {
     const t = statTreninku(odp);
+    const pz = statPrizpusobeni(data.udalosti, pocitane);
+    const hodnoceno = pz.hodnoceni.lehke + pz.hodnoceni.akorat + pz.hodnoceni.tezke;
     const maxD = Math.max(1, ...t.delky.map((d) => d.pocet));
     telo = !t.sad ? prazdno : (
       <section className="a2-dva" data-testid="a2-trenink">
@@ -116,8 +123,29 @@ export default async function Uceni({ searchParams }: { searchParams: SP }) {
             {t.nedokoncenych > 0 && <span className="a2-s">Z nedokončených sad skončilo hned po chybě nebo přeskočení <b>{podil(t.odchodPoChybe, t.nedokoncenych)}</b>.</span>}
           </div>
         </div>
+        <div className="a2-sekce" data-testid="a2-prizpusobeni">
+          <h2 className="a2-h2"><span>Trefuje trénink úroveň?</span><Info>Od 29. 11. se úroveň v tréninku tématu nebo dovednosti mění podle odpovědí: 2× rychle a správně = výš, 2 chyby po sobě = níž. Na konci tréninku žák klepne Lehké / Akorát / Těžké.</Info></h2>
+          {!pz.treninku && !hodnoceno ? <span className="a2-s">Zatím žádný přizpůsobivý trénink.</span> : (
+            <>
+              <div className="a2-karta">
+                <b>Úroveň během tréninku ({pz.treninku} tréninků)</b>
+                <span className="a2-radek a2-mezi"><span>Šla nahoru</span><b>{podil(pz.nahoru, pz.treninku)}</b></span>
+                <span className="a2-radek a2-mezi"><span>Zůstala</span><b>{podil(pz.stejne, pz.treninku)}</b></span>
+                <span className="a2-radek a2-mezi"><span>Šla dolů</span><b>{podil(pz.dolu, pz.treninku)}</b></span>
+                {malyVzorek(pz.treninku) && <span className="a2-maly">malý vzorek</span>}
+              </div>
+              <div className="a2-karta" data-testid="a2-hodnoceni">
+                <b>Jaké to bylo? ({hodnoceno} hodnocení)</b>
+                <span className="a2-radek a2-mezi"><span>Lehké</span><b>{podil(pz.hodnoceni.lehke, hodnoceno)}</b></span>
+                <span className="a2-radek a2-mezi"><span>Akorát</span><b>{podil(pz.hodnoceni.akorat, hodnoceno)}</b></span>
+                <span className="a2-radek a2-mezi"><span>Těžké</span><b>{podil(pz.hodnoceni.tezke, hodnoceno)}</b></span>
+                {pz.poUrovni.map((r) => <span key={r.uroven} className="a2-s">Skončil na úrovni {["Začínám", "Lehká", "Střední", "Těžká"][r.uroven] ?? r.uroven}: lehké {r.lehke} · akorát {r.akorat} · těžké {r.tezke}</span>)}
+              </div>
+            </>
+          )}
+        </div>
         <div className="a2-sekce">
-          <h2 className="a2-h2"><span>Nejsou úlohy moc lehké?</span><Info>Rychlá = správně na první pokus za méně než polovinu očekávaného času úlohy. Podle stejného pravidla bude nový trénink posouvat žáka o úroveň výš. Odpovědi s časem pod 1,5 s jsou chyba měření (opraveno 29. 11.) a nepočítají se.</Info></h2>
+          <h2 className="a2-h2"><span>Nejsou úlohy moc lehké?</span><Info>Rychlá = správně na první pokus za méně než polovinu očekávaného času úlohy. Podle stejného pravidla posouvá přizpůsobivý trénink žáka o úroveň výš. Odpovědi s časem pod 1,5 s jsou chyba měření (opraveno 29. 11.) a nepočítají se.</Info></h2>
           <div className="a2-karta">
             {t.urovne.map((u) => (
               <span key={u.uroven} className="a2-radek a2-mezi" data-testid="a2-trenink-uroven">
