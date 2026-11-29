@@ -24,16 +24,21 @@ let uloha: Uloha | null = null;
 
 const uuid = () => (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : null);
 
-/** Začátek sady (trénink, diagnostika, test). Každé volání = nová sada. */
+/**
+ * Začátek sady (trénink, diagnostika, test). Každé volání = nová sada.
+ * Rozpracovaná nezapsaná úloha zůstává: React spouští efekt karty (zacniUlohu) dřív než efekt stránky (nastavRezim),
+ * takže první úloha sady už se měří. Dřív se tu mazala a první úloha každého tréninku měla čas 0 s a bez nápovědy.
+ */
 export function nastavRezim(rezim: RezimOdpovedi): void {
   kontext = { rezim, sadaId: uuid() ?? "", poradi: 0 };
-  uloha = null;
+  if (uloha?.zapsano) uloha = null;
 }
 /** Konec sady (odchod ze stránky). */
 export function ukonciRezim(): void { kontext = null; uloha = null; }
 
+/** Začátek úlohy: měří se vždy (i před nastavením režimu), zapisuje se jen v režimu. */
 export function zacniUlohu(id: string): void {
-  if (!kontext || (uloha && uloha.id === id && !uloha.zapsano)) return;
+  if (uloha && uloha.id === id && !uloha.zapsano) return;
   uloha = { id, od: Date.now(), napoveda: false, postup: false, odeslani: 0, prvni: null, odpoved: null, zapsano: false };
 }
 export function oznacNapovedu(): void { if (uloha) uloha.napoveda = true; }

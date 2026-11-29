@@ -71,6 +71,7 @@ import { nactiPlan, type PlanPoTestu } from "@/lib/plan-po-testu";
 import { zapocitejDarek, zbyva, DAREK_NA_TEMA } from "@/lib/ochutnavka";
 import OchutnavkaKonec from "@/components/OchutnavkaKonec";
 import { nastavRezim, ukonciRezim } from "@/lib/odpovedi-log";
+import { vyberPestre, rozhazTypy } from "@/lib/pestrost";
 
 /** Třída z prohlížeče pro první sestavení sezení (hook se v tu chvíli ještě nemusel načíst). */
 function readTridaForSession(): Trida {
@@ -260,10 +261,7 @@ function buildSession(
     );
     const mistakePool = pool.filter((ex) => badIds.has(ex.id));
     if (mistakePool.length === 0) return [];
-    return mistakePool
-      .sort(() => Math.random() - 0.5)
-      .slice(0, SESSION_SIZE)
-      .map((ex) => ex.id);
+    return vyberPestre([...mistakePool].sort(() => Math.random() - 0.5), SESSION_SIZE).map((ex) => ex.id);
   }
 
   const cardMap = new Map(cards.map((c) => [c.exampleId, c]));
@@ -328,8 +326,9 @@ function buildSession(
     return { ex, sort: diagScore + jitter };
   });
   scored.sort((a, b) => a.sort - b.sort);
-  const chosen = scored.slice(0, SESSION_SIZE).map((s) => s.ex.id);
-  return rampSort(chosen);
+  // Pestrost: nejvýš 2 úlohy stejného typu a nikdy dvě stejné za sebou (src/lib/pestrost.ts)
+  const chosen = vyberPestre(scored.map((s) => s.ex), SESSION_SIZE).map((ex) => ex.id);
+  return rozhazTypy(rampSort(chosen).map((id) => exById.get(id)!)).map((ex) => ex.id);
 }
 
 function enqueueBadges(
@@ -1237,6 +1236,7 @@ function TreningPageInner() {
         wrongAnswers,
         temaFilter,
         podtemaFilter: podtemaFilter ?? null,
+        dovednostFilter: dovednostFilter ?? null,
         rezimFilter: rezimFilter ?? null,
         darek,
       });
