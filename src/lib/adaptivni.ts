@@ -133,13 +133,17 @@ export function predvybranaUroven(stav: StavUrovne | null, diagSkore: number | u
   return diagSkore >= 0.6 ? 2 : 1;
 }
 
-type U = Pick<DBExample, "id" | "zadani" | "tema" | "podtema" | "obtiznost" | "cas_sekund">;
+type U = Pick<DBExample, "id" | "zadani" | "tema" | "podtema" | "obtiznost" | "cas_sekund" | "zaklad">;
 
-/** Úlohy dané úrovně. Úroveň 0 = nejkratší polovina úloh úrovně 1 (podle očekávaného času, pak délky zadání). */
+/**
+ * Úlohy dané úrovně. Úroveň 0 = úlohy označené `zaklad` (Začínám, dodává Gemini), doplněné nejkratšími
+ * úlohami úrovně 1 (podle očekávaného času, pak délky zadání) na stejný počet jako dřív.
+ */
 export function ulohyUrovne<T extends U>(pool: T[], u: Uroven): T[] {
   if (u > 0) return pool.filter((e) => e.obtiznost === u);
-  const l1 = pool.filter((e) => e.obtiznost === 1).sort((a, b) => a.cas_sekund - b.cas_sekund || a.zadani.length - b.zadani.length);
-  return l1.slice(0, Math.max(Math.ceil(l1.length / 2), Math.min(l1.length, 7)));
+  const l1 = pool.filter((e) => e.obtiznost === 1).sort((a, b) => Number(!!b.zaklad) - Number(!!a.zaklad) || a.cas_sekund - b.cas_sekund || a.zadani.length - b.zadani.length);
+  const zaklad = l1.filter((e) => e.zaklad).length;
+  return l1.slice(0, Math.max(zaklad, Math.ceil(l1.length / 2), Math.min(l1.length, 7)));
 }
 
 /** Pořadí sousedních úrovní, ze kterých se doplňuje, když úloh dané úrovně je málo. */

@@ -224,3 +224,12 @@ test("admin: Učení → Trénink ukáže posuny úrovní a hodnocení (demo)", 
   const w = await page.evaluate(() => ({ s: document.documentElement.scrollWidth, c: document.documentElement.clientWidth }));
   expect(w.s).toBeLessThanOrEqual(w.c + 1);
 });
+
+test("Začínám: úlohy označené jako základ mají přednost před nejkratšími lehkými", () => {
+  const pool = examples.filter((e) => e.tema === "zlomky" && e.obtiznost === 1 && dovednostUlohy(e) !== TESTOVE);
+  const nejdelsi = [...pool].sort((a, b) => b.cas_sekund - a.cas_sekund).slice(0, 2).map((e) => ({ ...e, zaklad: true }));
+  const upraveny = [...pool.filter((e) => !nejdelsi.some((z) => z.id === e.id)), ...nejdelsi];
+  const l0 = ulohyUrovne(upraveny, 0);
+  for (const z of nejdelsi) expect(l0.some((e) => e.id === z.id), z.id).toBe(true);
+  expect(l0.length).toBe(ulohyUrovne(pool, 0).length);
+});

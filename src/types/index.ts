@@ -223,6 +223,8 @@ export interface DBExample {
    */
   dovednost?: string;
   obtiznost: 1 | 2 | 3;
+  /** Úloha pro úroveň Začínám (jeden krok, bez úvahy): přizpůsobivý trénink ji tam dá přednostně (src/lib/adaptivni.ts). */
+  zaklad?: boolean;
   zadani: string;
   odpoved: string;
   reseni_kroky: string[];
