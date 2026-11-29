@@ -9,12 +9,23 @@
     "trofeje": 23,
     "sady": 21,
     "odznaky": 47,
-    "cvicne_testy": 2,
+    "cvicne_testy": 3,
     "diagnostika": 2,
     "videolekce": 2,
     "vyzvy": 30
   },
   "zapisy": [
+    {
+      "datum": "2026-11-29",
+      "oblast": "testy",
+      "popis": "Krátký cvičný test pro 5. i 9. třídu: 3 vybraná témata, 6 úloh na úrovni přijímaček, 25 minut (u 9. třídy nahradil dřívější test 15 úloh). Celý test 5. třídy (70 minut) zůstává jako generálka. U obou čas běží jen při otevřeném testu, jde přerušit.",
+      "novinka": {
+        "nadpis": "Cvičný test na 25 minut",
+        "text": "Vyber si 3 témata a dostaneš 6 úloh jako u přijímaček. Body a řešení hned po odevzdání.",
+        "vizual": "test",
+        "odkaz": "/cermat-test"
+      }
+    },
     {
       "datum": "2026-11-29",
       "oblast": "priklady9",
