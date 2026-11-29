@@ -2983,7 +2983,7 @@
       "id": "P5_TEL_08",
       "tema": "p5_telesa",
       "podtema": "p5_kvadr",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Kvádr má rozměry 4 cm, 3 cm a 2 cm. Kolik krychliček o hraně 1 cm se do něj vejde?",
       "odpoved": "24",
       "reseni_kroky": [
@@ -3513,7 +3513,7 @@
       "id": "P5_JED_21",
       "tema": "p5_jednotky",
       "podtema": "p5_prevody",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Do cíle zbývá kilometr. Kolik metrů zbývá, když už jsi ušel 650 metrů?",
       "odpoved": "350",
       "reseni_kroky": [
@@ -4613,7 +4613,7 @@
       "id": "P5_POC_37",
       "tema": "p5_pocitani",
       "podtema": "doplnit_cislo",
-      "obtiznost": 2,
+      "obtiznost": 3,
       "latex": true,
       "moznosti": [
         "4",
@@ -6586,7 +6586,7 @@
       "id": "P5_GRA_24",
       "tema": "p5_grafy",
       "podtema": "p5_vzory",
-      "obtiznost": 2,
+      "obtiznost": 3,
       "moznosti": [
         "40",
         "45",
@@ -6823,7 +6823,7 @@
       "id": "P5_TEL_21",
       "tema": "p5_telesa",
       "podtema": "p5_krychlicky",
-      "obtiznost": 2,
+      "obtiznost": 3,
       "image": {
         "kind": "static",
         "url": "/obrazky/p5/tel2-pismeno-l.svg",
@@ -6845,7 +6845,7 @@
       "id": "P5_TEL_22",
       "tema": "p5_telesa",
       "podtema": "p5_krychlicky",
-      "obtiznost": 2,
+      "obtiznost": 3,
       "image": {
         "kind": "static",
         "url": "/obrazky/p5/tel2-pismeno-t.svg",
@@ -6910,7 +6910,7 @@
       "id": "P5_TEL_26",
       "tema": "p5_telesa",
       "podtema": "p5_krychlicky",
-      "obtiznost": 2,
+      "obtiznost": 3,
       "image": {
         "kind": "static",
         "url": "/obrazky/p5/tel2-krychle3.svg",
@@ -7174,7 +7174,7 @@
       "id": "P5_JED_40",
       "tema": "p5_jednotky",
       "podtema": "p5_mince",
-      "obtiznost": 2,
+      "obtiznost": 3,
       "zadani": "V peněžence jsou jen pětikorunové a desetikorunové mince, od každého druhu stejný počet. Všechny mince mají dohromady hodnotu 90 korun. Kolik mincí je v peněžence?",
       "odpoved": "12",
       "reseni_kroky": [
@@ -9539,7 +9539,7 @@
       "id": "P5_ZLO_39",
       "tema": "p5_zlomky",
       "podtema": "p5_zbytek",
-      "obtiznost": 2,
+      "obtiznost": 3,
       "zadani": "Tři pětiny žáků školy jsou dívky. Chlapců je 80. Kolik žáků má škola?",
       "odpoved": "200",
       "reseni_kroky": [
@@ -9726,7 +9726,7 @@
       "id": "P5_OBS_36",
       "tema": "p5_obsah",
       "podtema": "p5_obsah",
-      "obtiznost": 2,
+      "obtiznost": 3,
       "image": {
         "kind": "static",
         "url": "/obrazky/p5/obs3-l-zahrada.svg",
@@ -9748,7 +9748,7 @@
       "id": "P5_OBS_37",
       "tema": "p5_obsah",
       "podtema": "p5_obsah",
-      "obtiznost": 2,
+      "obtiznost": 3,
       "zadani": "Obdélník má obvod 34 cm. Jeho delší strana je o 3 cm delší než kratší strana. Jaký je obsah obdélníku v cm²?",
       "odpoved": "70",
       "reseni_kroky": [
@@ -9763,7 +9763,7 @@
       "id": "P5_OBS_38",
       "tema": "p5_obsah",
       "podtema": "p5_obvod",
-      "obtiznost": 2,
+      "obtiznost": 3,
       "moznosti": [
         "1 cm × 9 cm",
         "2 cm × 8 cm",
@@ -9786,7 +9786,7 @@
       "id": "P5_OBS_39",
       "tema": "p5_obsah",
       "podtema": "p5_obvod",
-      "obtiznost": 2,
+      "obtiznost": 3,
       "zadani": "Kolem zahrady tvaru obdélníku 18 m × 12 m chceme postavit plot. Uprostřed jedné strany bude brána široká 4 m, tam plot nebude. Jeden metr plotu stojí 250 Kč. Kolik korun zaplatíme za plot?",
       "odpoved": "14000",
       "reseni_kroky": [
@@ -9801,7 +9801,7 @@
       "id": "P5_OBS_40",
       "tema": "p5_obsah",
       "podtema": "p5_obvod",
-      "obtiznost": 2,
+      "obtiznost": 3,
       "zadani": "Čtverec o straně 8 cm rozstříhneme na dva stejné obdélníky. O kolik centimetrů je součet obvodů obou obdélníků větší než obvod čtverce?",
       "odpoved": "16",
       "reseni_kroky": [
@@ -10076,7 +10076,7 @@
       "id": "P5_GRA_38",
       "tema": "p5_grafy",
       "podtema": "p5_vzory",
-      "obtiznost": 2,
+      "obtiznost": 3,
       "image": {
         "kind": "static",
         "url": "/obrazky/p5/gra3-pravidlo.svg",
@@ -10098,7 +10098,7 @@
       "id": "P5_GRA_39",
       "tema": "p5_grafy",
       "podtema": "p5_vzory",
-      "obtiznost": 2,
+      "obtiznost": 3,
       "image": {
         "kind": "static",
         "url": "/obrazky/p5/gra3-ctverce.svg",
@@ -10345,7 +10345,7 @@
       "id": "P5_TEL_36",
       "tema": "p5_telesa",
       "podtema": "p5_krychlicky",
-      "obtiznost": 2,
+      "obtiznost": 3,
       "image": {
         "kind": "static",
         "url": "/obrazky/p5/tel3-kvader-5-4-3.svg",
@@ -10389,7 +10389,7 @@
       "id": "P5_TEL_38",
       "tema": "p5_telesa",
       "podtema": "p5_soumernost",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "moznosti": [
         "A",
         "H",
@@ -10455,7 +10455,7 @@
       "id": "P5_TEL_41",
       "tema": "p5_telesa",
       "podtema": "p5_krychlicky",
-      "obtiznost": 2,
+      "obtiznost": 3,
       "image": {
         "kind": "static",
         "url": "/obrazky/p5/tel3-kvader-4-3-2.svg",
@@ -12940,7 +12940,7 @@
       "id": "P5_JED_07",
       "tema": "p5_jednotky",
       "podtema": "p5_cas",
-      "obtiznost": 2,
+      "obtiznost": 3,
       "zadani": "Každý díl pořadu trvá 50 minut a mezi dvěma díly je vždy přestávka 10 minut. Kolik nejvíce celých dílů lze zhlédnout za 4 hodiny?",
       "odpoved": "4",
       "reseni_kroky": [
@@ -13020,7 +13020,7 @@
       "id": "P5_POC_46",
       "tema": "p5_pocitani",
       "podtema": "p5_hvezdicky",
-      "obtiznost": 2,
+      "obtiznost": 3,
       "image": {
         "kind": "static",
         "url": "/obrazky/p5/poc-hvezdy4.svg",
@@ -13132,7 +13132,7 @@
       "id": "P5_POC_51",
       "tema": "p5_pocitani",
       "podtema": "p5_retezec",
-      "obtiznost": 2,
+      "obtiznost": 3,
       "image": {
         "kind": "static",
         "url": "/obrazky/p5/poc-sipky3.svg",
@@ -13154,7 +13154,7 @@
       "id": "P5_POC_52",
       "tema": "p5_pocitani",
       "podtema": "p5_retezec",
-      "obtiznost": 2,
+      "obtiznost": 3,
       "image": {
         "kind": "static",
         "url": "/obrazky/p5/poc-sipky4.svg",

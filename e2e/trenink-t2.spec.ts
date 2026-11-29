@@ -128,13 +128,16 @@ test.describe("výběr úloh podle úrovně (bez prohlížeče)", () => {
 /** Špatná odpověď a přeskočení (tlačítko Přeskočit se v kartě ukáže až po první chybě). */
 async function odpovezSpatne(page: import("@playwright/test").Page) {
   const pred = await page.getByTestId("sezeni").getAttribute("data-aktualni");
-  const input = page.getByPlaceholder("Tvoje odpověď");
-  if (await input.count()) { await input.fill("987654"); await input.press("Enter"); }
-  await page.getByRole("button", { name: /Přeskočit úlohu/ }).first().click();
-  await expect(async () => {
-    const ted = await page.getByTestId("sezeni").getAttribute("data-aktualni", { timeout: 500 }).catch(() => null);
-    expect(ted).not.toBe(pred);
-  }).toPass({ timeout: 10_000 });
+  const skip = page.getByRole("button", { name: /Přeskočit úlohu/ }).first();
+  // Karta s psaním ukáže Přeskočit až po první chybě, karty s výběrem ho mají hned
+  if (!(await skip.isVisible())) {
+    const input = page.locator("input[type=text]:visible").first();
+    await input.fill("987654");
+    await input.press("Enter");
+    await skip.waitFor({ state: "visible", timeout: 5_000 });
+  }
+  await skip.click();
+  await expect.poll(() => page.getByTestId("sezeni").getAttribute("data-aktualni", { timeout: 300 }).catch(() => null), { timeout: 10_000 }).not.toBe(pred);
 }
 
 const ulohy = async (page: import("@playwright/test").Page) =>
@@ -208,7 +211,8 @@ test.describe("trénink v prohlížeči", () => {
     await expect(page.getByTestId("hodnoceni-posun")).toContainText("Lehká → Začínám");
     // Okno „První trénink dokončen!“ se ukáže jen poprvé a hodnocení překryje
     const prvni = page.getByRole("button", { name: "Pokračovat v tréninku" });
-    if (await prvni.isVisible().catch(() => false)) await prvni.click();
+    // načítá se se zpožděním, proto počkat až 5 s
+    await prvni.click({ timeout: 5_000 }).catch(() => {});
     await page.getByTestId("hodnoceni-lehke").click();
     await expect(page.getByTestId("hodnoceni-dik")).toBeVisible();
     const u = await page.evaluate(() => JSON.parse(localStorage.getItem("matemax-urovne")!)["zlomky:*"].u);

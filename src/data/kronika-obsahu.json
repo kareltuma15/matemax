@@ -17,6 +17,16 @@
   "zapisy": [
     {
       "datum": "2026-11-29",
+      "oblast": "priklady9",
+      "popis": "Přeřazení úrovní, dávka 2: 47 úloh 9. třídy na jednu operaci (zlomky, mocniny a odmocniny, jednoduché rovnice) ze střední do lehké úrovně"
+    },
+    {
+      "datum": "2026-11-29",
+      "oblast": "priklady5",
+      "popis": "Přeřazení úrovní, dávka 2: 20 úloh 5. třídy s úvahou jako u přijímaček ze střední do těžké úrovně (obvod a obsah, stavby z krychliček, doplň číslo, vzory, zlomky, jednotky), 3 jednoduché do lehké"
+    },
+    {
+      "datum": "2026-11-29",
       "oblast": "testy",
       "popis": "Krátký cvičný test pro 5. i 9. třídu: 3 vybraná témata, 6 úloh na úrovni přijímaček, 25 minut (u 9. třídy nahradil dřívější test 15 úloh). Celý test 5. třídy (70 minut) zůstává jako generálka. U obou čas běží jen při otevřeném testu, jde přerušit.",
       "novinka": {

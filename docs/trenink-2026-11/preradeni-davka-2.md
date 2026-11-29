@@ -5,7 +5,7 @@ Navazuje na dávku 1 (geometrie, nasazeno 29. 11.). Definice úrovní jsou v `do
 - **Střední** = 2–3 kroky, obrácená úloha nebo kontext jako u přijímaček;
 - **Těžká** = úroveň přijímaček, jeden „trik“ nebo úvaha.
 
-**Zatím nic není změněné. Úlohy přeřadím až po tvém „schvaluji“.**
+**Karel schválil 29. 11., přeřazeno a nasazeno týž den.**
 
 ## A) 9. třída: ze Střední do Lehké (47 úloh)
 

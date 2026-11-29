@@ -177,7 +177,7 @@
       "id": "ZLO_011",
       "tema": "zlomky",
       "podtema": "scitani",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $\\frac{2}{3} + \\frac{3}{4}$",
       "odpoved": "17/12",
       "reseni_kroky": [
@@ -193,7 +193,7 @@
       "id": "ZLO_012",
       "tema": "zlomky",
       "podtema": "scitani",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $\\frac{1}{4} + \\frac{2}{5}$",
       "odpoved": "13/20",
       "reseni_kroky": [
@@ -209,7 +209,7 @@
       "id": "ZLO_013",
       "tema": "zlomky",
       "podtema": "scitani",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $\\frac{5}{6} + \\frac{3}{4}$",
       "odpoved": "19/12",
       "reseni_kroky": [
@@ -257,7 +257,7 @@
       "id": "ZLO_016",
       "tema": "zlomky",
       "podtema": "odcitani",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $\\frac{5}{6} - \\frac{2}{3}$",
       "odpoved": "1/6",
       "reseni_kroky": [
@@ -273,7 +273,7 @@
       "id": "ZLO_017",
       "tema": "zlomky",
       "podtema": "odcitani",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $\\frac{7}{8} - \\frac{3}{4}$",
       "odpoved": "1/8",
       "reseni_kroky": [
@@ -289,7 +289,7 @@
       "id": "ZLO_018",
       "tema": "zlomky",
       "podtema": "odcitani",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $\\frac{5}{4} - \\frac{2}{3}$",
       "odpoved": "7/12",
       "reseni_kroky": [
@@ -305,7 +305,7 @@
       "id": "ZLO_019",
       "tema": "zlomky",
       "podtema": "nasobeni",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $\\frac{3}{5} \\times \\frac{5}{6}$",
       "odpoved": "1/2",
       "reseni_kroky": [
@@ -320,7 +320,7 @@
       "id": "ZLO_020",
       "tema": "zlomky",
       "podtema": "nasobeni",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $\\frac{4}{7} \\times \\frac{7}{8}$",
       "odpoved": "1/2",
       "reseni_kroky": [
@@ -335,7 +335,7 @@
       "id": "ZLO_021",
       "tema": "zlomky",
       "podtema": "nasobeni",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $\\frac{2}{3} \\times \\frac{9}{10}$",
       "odpoved": "3/5",
       "reseni_kroky": [
@@ -350,7 +350,7 @@
       "id": "ZLO_022",
       "tema": "zlomky",
       "podtema": "deleni",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $\\frac{3}{4} \\div \\frac{1}{2}$",
       "odpoved": "3/2",
       "reseni_kroky": [
@@ -366,7 +366,7 @@
       "id": "ZLO_023",
       "tema": "zlomky",
       "podtema": "deleni",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $\\frac{2}{3} \\div \\frac{4}{9}$",
       "odpoved": "3/2",
       "reseni_kroky": [
@@ -382,7 +382,7 @@
       "id": "ZLO_024",
       "tema": "zlomky",
       "podtema": "deleni",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $\\frac{5}{8} \\div \\frac{5}{4}$",
       "odpoved": "1/2",
       "reseni_kroky": [
@@ -398,7 +398,7 @@
       "id": "ZLO_025",
       "tema": "zlomky",
       "podtema": "smisena_cisla",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Převeď na zlomek: $2\\frac{3}{4}$",
       "odpoved": "11/4",
       "reseni_kroky": [
@@ -414,7 +414,7 @@
       "id": "ZLO_026",
       "tema": "zlomky",
       "podtema": "smisena_cisla",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Převeď na zlomek: $3\\frac{2}{5}$",
       "odpoved": "17/5",
       "reseni_kroky": [
@@ -429,7 +429,7 @@
       "id": "ZLO_027",
       "tema": "zlomky",
       "podtema": "smisena_cisla",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Převeď na smíšené číslo: $\\frac{7}{3}$",
       "odpoved": "2 1/3",
       "reseni_kroky": [
@@ -445,7 +445,7 @@
       "id": "ZLO_028",
       "tema": "zlomky",
       "podtema": "smisena_cisla",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Převeď na smíšené číslo: $\\frac{11}{4}$",
       "odpoved": "2 3/4",
       "reseni_kroky": [
@@ -461,7 +461,7 @@
       "id": "ZLO_029",
       "tema": "zlomky",
       "podtema": "zkracovani",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Zkrať zlomek: $\\frac{12}{18}$",
       "odpoved": "2/3",
       "reseni_kroky": [
@@ -477,7 +477,7 @@
       "id": "ZLO_030",
       "tema": "zlomky",
       "podtema": "zkracovani",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Zkrať zlomek: $\\frac{15}{25}$",
       "odpoved": "3/5",
       "reseni_kroky": [
@@ -606,7 +606,7 @@
       "id": "ZLO_038",
       "tema": "zlomky",
       "podtema": "zkracovani",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Zkrať: $\\frac{24}{36}$",
       "odpoved": "2/3",
       "reseni_kroky": [
@@ -621,7 +621,7 @@
       "id": "ZLO_039",
       "tema": "zlomky",
       "podtema": "nasobeni",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $\\frac{5}{6} \\times \\frac{12}{25}$",
       "odpoved": "2/5",
       "reseni_kroky": [
@@ -635,7 +635,7 @@
       "id": "ZLO_040",
       "tema": "zlomky",
       "podtema": "deleni",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $\\frac{7}{8} \\div \\frac{7}{4}$",
       "odpoved": "1/2",
       "reseni_kroky": [
@@ -649,7 +649,7 @@
       "id": "ZLO_041",
       "tema": "zlomky",
       "podtema": "scitani",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $\\frac{3}{8} + \\frac{5}{12}$",
       "odpoved": "19/24",
       "reseni_kroky": [
@@ -664,7 +664,7 @@
       "id": "ZLO_042",
       "tema": "zlomky",
       "podtema": "odcitani",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $\\frac{11}{12} - \\frac{3}{8}$",
       "odpoved": "13/24",
       "reseni_kroky": [
@@ -735,7 +735,7 @@
       "id": "ZLO_047",
       "tema": "zlomky",
       "podtema": "scitani",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $\\frac{5}{9} + \\frac{2}{3}$",
       "odpoved": "11/9",
       "reseni_kroky": [
@@ -750,7 +750,7 @@
       "id": "ZLO_048",
       "tema": "zlomky",
       "podtema": "odcitani",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $\\frac{4}{5} - \\frac{3}{10}$",
       "odpoved": "1/2",
       "reseni_kroky": [
@@ -765,7 +765,7 @@
       "id": "ZLO_049",
       "tema": "zlomky",
       "podtema": "zkracovani",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Zkrať: $\\frac{48}{72}$",
       "odpoved": "2/3",
       "reseni_kroky": [
@@ -780,7 +780,7 @@
       "id": "ZLO_050",
       "tema": "zlomky",
       "podtema": "nasobeni",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $\\frac{3}{4} \\times \\frac{8}{9}$",
       "odpoved": "2/3",
       "reseni_kroky": [
@@ -2628,7 +2628,7 @@
       "id": "ROV_043",
       "tema": "rovnice",
       "podtema": "linearni",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vyřeš: 0,5x + 1,5 = 3,5",
       "odpoved": "x = 4",
       "reseni_kroky": [
@@ -2642,7 +2642,7 @@
       "id": "ROV_044",
       "tema": "rovnice",
       "podtema": "linearni",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vyřeš: 1,2x - 2,4 = 3,6",
       "odpoved": "x = 5",
       "reseni_kroky": [
@@ -2828,7 +2828,7 @@
       "id": "ROV_058",
       "tema": "rovnice",
       "podtema": "zlomkova",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vyřeš: $\\frac{3}{x} = 6$ (podmínka $x \\neq 0$)",
       "odpoved": "x = 1/2",
       "reseni_kroky": [
@@ -2900,7 +2900,7 @@
       "id": "ROV_064",
       "tema": "rovnice",
       "podtema": "zlomkova",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vyřeš: $\\frac{x-2}{3} = 2$",
       "odpoved": "x = 8",
       "reseni_kroky": [
@@ -2915,7 +2915,7 @@
       "id": "ROV_065",
       "tema": "rovnice",
       "podtema": "zlomkova",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vyřeš: $\\frac{3x+1}{4} = 4$",
       "odpoved": "x = 5",
       "reseni_kroky": [
@@ -5123,7 +5123,7 @@
       "id": "MOC_016",
       "tema": "vyrazy",
       "podtema": "mocniny",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $2^{3}$",
       "odpoved": "8",
       "reseni_kroky": [
@@ -5138,7 +5138,7 @@
       "id": "MOC_017",
       "tema": "vyrazy",
       "podtema": "mocniny",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $3^{3}$",
       "odpoved": "27",
       "reseni_kroky": [
@@ -5153,7 +5153,7 @@
       "id": "MOC_018",
       "tema": "vyrazy",
       "podtema": "mocniny",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $2^{4}$",
       "odpoved": "16",
       "reseni_kroky": [
@@ -5168,7 +5168,7 @@
       "id": "MOC_019",
       "tema": "vyrazy",
       "podtema": "mocniny",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $(-3)^{2}$",
       "odpoved": "9",
       "reseni_kroky": [
@@ -5183,7 +5183,7 @@
       "id": "MOC_020",
       "tema": "vyrazy",
       "podtema": "mocniny",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $(-2)^{3}$",
       "odpoved": "-8",
       "reseni_kroky": [
@@ -5198,7 +5198,7 @@
       "id": "MOC_021",
       "tema": "vyrazy",
       "podtema": "odmocniny",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $\\sqrt{121}$",
       "odpoved": "11",
       "reseni_kroky": [
@@ -5215,7 +5215,7 @@
       "id": "MOC_022",
       "tema": "vyrazy",
       "podtema": "odmocniny",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $\\sqrt{144}$",
       "odpoved": "12",
       "reseni_kroky": [
@@ -5291,7 +5291,7 @@
       "id": "MOC_027",
       "tema": "vyrazy",
       "podtema": "mocniny",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $2^{5}$",
       "odpoved": "32",
       "reseni_kroky": [
@@ -5338,7 +5338,7 @@
       "id": "MOC_030",
       "tema": "vyrazy",
       "podtema": "odmocniny",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $\\sqrt{169}$",
       "odpoved": "13",
       "reseni_kroky": [
@@ -7363,7 +7363,7 @@
       "id": "MOC_041",
       "tema": "vyrazy",
       "podtema": "mocniny",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $4^{3}$",
       "odpoved": "64",
       "reseni_kroky": [
@@ -7378,7 +7378,7 @@
       "id": "MOC_042",
       "tema": "vyrazy",
       "podtema": "mocniny",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $(−4)^{2}$",
       "odpoved": "16",
       "reseni_kroky": [
@@ -7393,7 +7393,7 @@
       "id": "MOC_043",
       "tema": "vyrazy",
       "podtema": "odmocniny",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Vypočítej: $\\sqrt{225}$",
       "odpoved": "15",
       "reseni_kroky": [
@@ -8633,7 +8633,7 @@
       "id": "SES_ROV_08",
       "tema": "rovnice",
       "podtema": "linearni_se_zlomky",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "latex": true,
       "zadani": "Vyřeš: $\\frac{5x - 3}{2} = 11$",
       "odpoved": "x = 5",
@@ -21693,7 +21693,7 @@
       "id": "ROV2_01",
       "tema": "rovnice",
       "podtema": "linearni_se_zlomky",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "latex": true,
       "zadani": "Řešte rovnici: $\\dfrac{x + 2}{3} = 4$",
       "odpoved": "10",
