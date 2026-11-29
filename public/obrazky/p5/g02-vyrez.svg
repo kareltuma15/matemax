@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 304 194" width="304" height="194" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Obdélník 10 cm × 6 cm, uvnitř vyříznutý čtverec 4 cm × 4 cm; vybarvená je část mimo čtverec</title>
+  <rect x="0" y="0" width="304" height="194" fill="#ffffff"/>
+  <polygon points="40,28 260,28 260,160 40,160" fill="#cfe3f7" stroke="#0D1B3E" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="106" y="50" width="88" height="88" fill="#ffffff" stroke="#0D1B3E" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="150" y="20.3" font-size="14" font-weight="600" fill="#0D1B3E" text-anchor="middle">10 cm</text>
+  <text x="265.5" y="98.4" font-size="14" font-weight="600" fill="#0D1B3E" text-anchor="start">6 cm</text>
+  <text x="150" y="98.4" font-size="14" font-weight="600" fill="#0D1B3E" text-anchor="middle">4 cm</text>
+</svg>

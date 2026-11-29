@@ -13349,6 +13349,1176 @@
       "cas_sekund": 180,
       "sm2_interval": 1,
       "dovednost": "testove"
+    },
+    {
+      "id": "P5_G02_01",
+      "tema": "p5_jednotky",
+      "podtema": "p5_cas",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Kolik minut má půl hodiny?",
+      "odpoved": "30",
+      "reseni_kroky": [
+        "Celá hodina má 60 minut.",
+        "Polovina z 60 minut je 60 : 2 = 30 minut."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_02",
+      "tema": "p5_jednotky",
+      "podtema": "p5_cas",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Vlak vyjel v 8:15 a cesta trvala 40 minut. V kolik hodin vlak přijel? Napiš čas ve tvaru hodiny:minuty.",
+      "odpoved": "8:55",
+      "reseni_kroky": [
+        "K minutám přičteme 40: 15 + 40 = 55 minut.",
+        "Hodina zůstává 8, vlak přijel v 8:55."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_03",
+      "tema": "p5_jednotky",
+      "podtema": "p5_cas",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Trénink začal v 16:00 a skončil v 17:30. Kolik minut trval?",
+      "odpoved": "90",
+      "reseni_kroky": [
+        "Od 16:00 do 17:00 je 60 minut, od 17:00 do 17:30 je 30 minut.",
+        "Celkem 60 + 30 = 90 minut."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_04",
+      "tema": "p5_jednotky",
+      "podtema": "p5_cas",
+      "obtiznost": 3,
+      "zadani": "Autobus odjíždí ze zastávky každých 25 minut. První jel v 6:10. V kolik hodin pojede pátý autobus? Napiš čas ve tvaru hodiny:minuty.",
+      "odpoved": "7:50",
+      "reseni_kroky": [
+        "Mezi prvním a pátým autobusem jsou jen 4 mezery: 4 · 25 = 100 minut.",
+        "100 minut je 1 hodina a 40 minut.",
+        "6:10 + 1 h 40 min = 7:50."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_05",
+      "tema": "p5_jednotky",
+      "podtema": "p5_cas",
+      "obtiznost": 3,
+      "zadani": "Film skončil ve 20:15. Trval 1 hodinu a 50 minut a před ním běželo 15 minut reklam. V kolik hodin začal program i s reklamami? Napiš čas ve tvaru hodiny:minuty.",
+      "odpoved": "18:10",
+      "reseni_kroky": [
+        "Film a reklamy dohromady: 1 h 50 min + 15 min = 2 h 5 min.",
+        "Od 20:15 odečteme 2 hodiny: 18:15.",
+        "Odečteme ještě 5 minut: 18:10."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_06",
+      "tema": "p5_jednotky",
+      "podtema": "p5_cas",
+      "obtiznost": 3,
+      "moznosti": [
+        "9:30",
+        "9:50",
+        "10:10",
+        "10:20",
+        "11:00"
+      ],
+      "spravna": 1,
+      "zadani": "Honza doběhl do cíle v 11:20. Běžel 45 minut, pak si 10 minut odpočinul a znovu běžel 35 minut. V kolik hodin vyběhl?",
+      "odpoved": "9:50",
+      "reseni_kroky": [
+        "Celý čas od startu: 45 + 10 + 35 = 90 minut, tedy 1 hodina a 30 minut.",
+        "11:20 − 1 h = 10:20, 10:20 − 30 min = 9:50.",
+        "Správně je B)."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_07",
+      "tema": "p5_jednotky",
+      "podtema": "p5_cas",
+      "obtiznost": 3,
+      "zadani": "Rychlík měl podle jízdního řádu přijet ve 14:12. Z nádraží ale vyjel pozdě, a proto přijel o 18 minut později. Cesta mu trvala jako vždy 55 minut. V kolik hodin vyjel? Napiš čas ve tvaru hodiny:minuty.",
+      "odpoved": "13:35",
+      "reseni_kroky": [
+        "Skutečně přijel ve 14:12 + 18 min = 14:30.",
+        "Od příjezdu odečteme dobu cesty: 14:30 − 30 min = 14:00, 14:00 − 25 min = 13:35.",
+        "Rychlík vyjel ve 13:35."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_08",
+      "tema": "p5_jednotky",
+      "podtema": "p5_ceny",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Sešit stojí 18 korun. Kolik korun zaplatíš za 3 stejné sešity?",
+      "odpoved": "54",
+      "reseni_kroky": [
+        "Cenu jednoho sešitu vynásobíme počtem kusů: 18 · 3 = 54 korun."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_09",
+      "tema": "p5_jednotky",
+      "podtema": "p5_ceny",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Klára platila nákup za 65 korun stokorunou. Kolik korun jí pokladní vrátí?",
+      "odpoved": "35",
+      "reseni_kroky": [
+        "Od zaplacené částky odečteme cenu nákupu: 100 − 65 = 35 korun."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_10",
+      "tema": "p5_jednotky",
+      "podtema": "p5_ceny",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Čtyři stejné rohlíky stojí dohromady 24 korun. Kolik korun stojí jeden rohlík?",
+      "odpoved": "6",
+      "reseni_kroky": [
+        "Celkovou cenu vydělíme počtem rohlíků: 24 : 4 = 6 korun."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_11",
+      "tema": "p5_jednotky",
+      "podtema": "p5_ceny",
+      "obtiznost": 3,
+      "zadani": "Mikina stojí 600 korun. V obchodě je na každou mikinu sleva 150 korun a při koupi dvou kusů dostaneš navíc slevu 100 korun na celý nákup. Kolik korun zaplatíš za 2 mikiny?",
+      "odpoved": "800",
+      "reseni_kroky": [
+        "Jedna mikina po slevě: 600 − 150 = 450 korun.",
+        "Dvě mikiny: 2 · 450 = 900 korun.",
+        "Sleva na celý nákup: 900 − 100 = 800 korun."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_12",
+      "tema": "p5_jednotky",
+      "podtema": "p5_ceny",
+      "obtiznost": 3,
+      "zadani": "Petr koupil 3 stejná pera a 2 stejné bloky a zaplatil celkem 140 korun. Jeden blok stojí 40 korun. Kolik korun stojí jedno pero?",
+      "odpoved": "20",
+      "reseni_kroky": [
+        "Dva bloky stojí 2 · 40 = 80 korun.",
+        "Tři pera stojí 140 − 80 = 60 korun.",
+        "Jedno pero stojí 60 : 3 = 20 korun."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_13",
+      "tema": "p5_jednotky",
+      "podtema": "p5_ceny",
+      "obtiznost": 3,
+      "moznosti": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "spravna": 1,
+      "zadani": "Eliška měla v peněžence jen padesátikoruny a dvacetikoruny. Zaplatila 120 korun a zbylo jí 50 korun. Kolik nejméně mincí mohla mít na začátku?",
+      "odpoved": "4",
+      "reseni_kroky": [
+        "Na začátku měla 120 + 50 = 170 korun.",
+        "Nejméně mincí bude, když vezme co nejvíc padesátikorun: 3 · 50 = 150 korun, zbylých 20 korun je jedna dvacetikoruna.",
+        "Celkem 3 + 1 = 4 mince. Správně je B)."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_14",
+      "tema": "p5_jednotky",
+      "podtema": "p5_ceny",
+      "obtiznost": 3,
+      "zadani": "Balení 6 jogurtů stojí 90 korun. Jeden jogurt samostatně stojí 18 korun. O kolik korun ušetříš, když koupíš 12 jogurtů v baleních místo po kusech?",
+      "odpoved": "36",
+      "reseni_kroky": [
+        "Dvě balení po 6 kusech: 2 · 90 = 180 korun.",
+        "Dvanáct jogurtů po kusech: 12 · 18 = 216 korun.",
+        "Ušetříš 216 − 180 = 36 korun."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_15",
+      "tema": "p5_jednotky",
+      "podtema": "p5_prevody",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Kolik centimetrů mají 4 metry?",
+      "odpoved": "400",
+      "reseni_kroky": [
+        "Jeden metr má 100 centimetrů: 4 · 100 = 400 cm."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_16",
+      "tema": "p5_jednotky",
+      "podtema": "p5_prevody",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Kolik gramů mají 2 kilogramy?",
+      "odpoved": "2000",
+      "reseni_kroky": [
+        "Jeden kilogram má 1000 gramů: 2 · 1000 = 2000 g."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_17",
+      "tema": "p5_jednotky",
+      "podtema": "p5_prevody",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Kolik mililitrů mají 3 litry?",
+      "odpoved": "3000",
+      "reseni_kroky": [
+        "Jeden litr má 1000 mililitrů: 3 · 1000 = 3000 ml."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_18",
+      "tema": "p5_jednotky",
+      "podtema": "p5_prevody",
+      "obtiznost": 3,
+      "zadani": "Nákladní auto vezlo 2 tuny a 350 kilogramů nákladu. Ve skladu vyložilo 800 kilogramů. Kolik gramů váží náklad, který zůstal v autě?",
+      "odpoved": "1550000",
+      "reseni_kroky": [
+        "Náklad na začátku: 2 t 350 kg = 2350 kg.",
+        "Po vyložení zbývá 2350 − 800 = 1550 kg.",
+        "Převedeme na gramy: 1550 · 1000 = 1 550 000 g."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_19",
+      "tema": "p5_jednotky",
+      "podtema": "p5_prevody",
+      "obtiznost": 3,
+      "zadani": "Ze zahradní hadice teklo 2 hodiny vody, každou minutu 500 mililitrů. Kolik litrů vody vyteklo celkem?",
+      "odpoved": "60",
+      "reseni_kroky": [
+        "2 hodiny jsou 2 · 60 = 120 minut.",
+        "Vyteklo 120 · 500 = 60 000 ml.",
+        "60 000 ml = 60 litrů."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_20",
+      "tema": "p5_jednotky",
+      "podtema": "p5_prevody",
+      "obtiznost": 3,
+      "moznosti": [
+        "Matěj o 200 m",
+        "Sofie o 200 m",
+        "Matěj o 100 m",
+        "Sofie o 100 m",
+        "oba stejně"
+      ],
+      "spravna": 1,
+      "zadani": "Stezka měří 3 kilometry. Matěj ušel 1450 metrů a Sofie 1650 metrů. Kdo ušel dál a o kolik metrů?",
+      "odpoved": "Sofie o 200 m",
+      "reseni_kroky": [
+        "Délka stezky tady není potřeba, porovnáme jen ušlé metry.",
+        "Sofie ušla víc: 1650 − 1450 = 200 m.",
+        "Správně je B)."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_21",
+      "tema": "p5_jednotky",
+      "podtema": "p5_prevody",
+      "obtiznost": 2,
+      "zadani": "V kbelíku je 1 litr a 250 mililitrů vody. Kolik mililitrů vody musíme dolít, abychom měli přesně 2 litry?",
+      "odpoved": "750",
+      "reseni_kroky": [
+        "2 litry jsou 2000 ml, v kbelíku je 1250 ml.",
+        "Dolít musíme 2000 − 1250 = 750 ml."
+      ],
+      "cas_sekund": 120,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_22",
+      "tema": "p5_zlomky",
+      "podtema": "p5_cast_celku",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Kolik je polovina z 10 jablek?",
+      "odpoved": "5",
+      "reseni_kroky": [
+        "Polovina znamená vydělit dvěma: 10 : 2 = 5 jablek."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_23",
+      "tema": "p5_zlomky",
+      "podtema": "p5_cast_celku",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Na stole leží 12 bonbonů. Třetina z nich je ovocných. Kolik je ovocných bonbonů?",
+      "odpoved": "4",
+      "reseni_kroky": [
+        "Třetina znamená vydělit třemi: 12 : 3 = 4 bonbony."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_24",
+      "tema": "p5_zlomky",
+      "podtema": "p5_cast_celku",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Ve třídě je 20 žáků. Čtvrtina z nich dnes chybí. Kolik žáků chybí?",
+      "odpoved": "5",
+      "reseni_kroky": [
+        "Čtvrtina znamená vydělit čtyřmi: 20 : 4 = 5 žáků."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_25",
+      "tema": "p5_zlomky",
+      "podtema": "p5_cast_celku",
+      "obtiznost": 3,
+      "zadani": "V krabici je 36 kuliček. Třetina z nich je červených. Ze zbývajících kuliček je čtvrtina modrých. Kolik je modrých kuliček?",
+      "odpoved": "6",
+      "reseni_kroky": [
+        "Červených je 36 : 3 = 12.",
+        "Zbývá 36 − 12 = 24 kuliček.",
+        "Modrých je čtvrtina ze zbytku: 24 : 4 = 6."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_26",
+      "tema": "p5_zlomky",
+      "podtema": "p5_cast_celku",
+      "obtiznost": 3,
+      "zadani": "Na školní výlet jelo 48 dětí. Dvě šestiny dětí si vzaly kšiltovku. Kolik dětí si kšiltovku nevzalo?",
+      "odpoved": "32",
+      "reseni_kroky": [
+        "Jedna šestina ze 48 je 48 : 6 = 8 dětí.",
+        "Kšiltovku má 2 · 8 = 16 dětí.",
+        "Bez kšiltovky je 48 − 16 = 32 dětí."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_27",
+      "tema": "p5_zlomky",
+      "podtema": "p5_cast_celku",
+      "obtiznost": 3,
+      "moznosti": [
+        "24 stran",
+        "48 stran",
+        "72 stran",
+        "80 stran",
+        "96 stran"
+      ],
+      "spravna": 1,
+      "zadani": "Jakub přečetl tři pětiny knihy, která má 120 stran. Kolik stran mu ještě zbývá dočíst?",
+      "odpoved": "48 stran",
+      "reseni_kroky": [
+        "Jedna pětina ze 120 je 120 : 5 = 24 stran.",
+        "Přečetl 3 · 24 = 72 stran, zbývá 120 − 72 = 48 stran.",
+        "Správně je B)."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_28",
+      "tema": "p5_zlomky",
+      "podtema": "p5_cast_celku",
+      "obtiznost": 3,
+      "zadani": "V pokladničce je 180 korun. Osm dvanáctin této částky je ve dvacetikorunách a zbytek v desetikorunách. Kolik je v pokladničce desetikorun?",
+      "odpoved": "6",
+      "reseni_kroky": [
+        "Jedna dvanáctina ze 180 je 180 : 12 = 15 korun, osm dvanáctin je 8 · 15 = 120 korun.",
+        "V desetikorunách je 180 − 120 = 60 korun.",
+        "To je 60 : 10 = 6 desetikorun."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_29",
+      "tema": "p5_zlomky",
+      "podtema": "p5_o_zlomek",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Které číslo je o polovinu větší než 10?",
+      "odpoved": "15",
+      "reseni_kroky": [
+        "Polovina z 10 je 5.",
+        "O 5 větší než 10 je 10 + 5 = 15."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_30",
+      "tema": "p5_zlomky",
+      "podtema": "p5_o_zlomek",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Které číslo je o třetinu menší než 9?",
+      "odpoved": "6",
+      "reseni_kroky": [
+        "Třetina z 9 je 3.",
+        "O 3 menší než 9 je 9 − 3 = 6."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_31",
+      "tema": "p5_zlomky",
+      "podtema": "p5_o_zlomek",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Kniha stála 20 korun. Zdražila o čtvrtinu. Kolik korun stojí teď?",
+      "odpoved": "25",
+      "reseni_kroky": [
+        "Čtvrtina z 20 je 5 korun.",
+        "Kniha stojí 20 + 5 = 25 korun."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_32",
+      "tema": "p5_zlomky",
+      "podtema": "p5_o_zlomek",
+      "obtiznost": 3,
+      "zadani": "Číslo 80 nejdřív zvětšíme o jeho čtvrtinu. Výsledek pak zmenšíme o jeho čtvrtinu. Jaké číslo dostaneme?",
+      "odpoved": "75",
+      "reseni_kroky": [
+        "Čtvrtina z 80 je 20, po zvětšení máme 80 + 20 = 100.",
+        "Čtvrtina ze 100 je 25, po zmenšení máme 100 − 25 = 75.",
+        "Pozor: nevyjde zase 80, protože podruhé počítáme čtvrtinu z většího čísla."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_33",
+      "tema": "p5_zlomky",
+      "podtema": "p5_o_zlomek",
+      "obtiznost": 3,
+      "zadani": "Cena vstupenky se snížila o třetinu a teď stojí 240 korun. Kolik korun stála vstupenka před slevou?",
+      "odpoved": "360",
+      "reseni_kroky": [
+        "Po snížení o třetinu zbyly dvě třetiny původní ceny.",
+        "Jedna třetina je 240 : 2 = 120 korun.",
+        "Původní cena jsou tři třetiny: 3 · 120 = 360 korun."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_34",
+      "tema": "p5_zlomky",
+      "podtema": "p5_o_zlomek",
+      "obtiznost": 3,
+      "moznosti": [
+        "35 kg",
+        "36 kg",
+        "37 kg",
+        "38 kg",
+        "42 kg"
+      ],
+      "spravna": 1,
+      "zadani": "Balík vážil 36 kg. Jeho hmotnost se zvětšila o šestinu. Potom se nová hmotnost zmenšila o sedminu. Kolik kilogramů váží balík teď?",
+      "odpoved": "36 kg",
+      "reseni_kroky": [
+        "Šestina z 36 je 6, nová hmotnost je 36 + 6 = 42 kg.",
+        "Sedmina ze 42 je 6, po zmenšení 42 − 6 = 36 kg.",
+        "Správně je B)."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_35",
+      "tema": "p5_zlomky",
+      "podtema": "p5_o_zlomek",
+      "obtiznost": 3,
+      "zadani": "Závodník dnes uběhl o čtvrtinu více kilometrů než včera. Dnes uběhl 15 km. Kolik kilometrů uběhl včera?",
+      "odpoved": "12",
+      "reseni_kroky": [
+        "Dnešní trasa je pět čtvrtin včerejší.",
+        "Jedna čtvrtina je 15 : 5 = 3 km.",
+        "Včera uběhl čtyři čtvrtiny: 4 · 3 = 12 km."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_36",
+      "tema": "p5_zlomky",
+      "podtema": "p5_zlomek_obrazku",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g02-ctvrtina.svg",
+        "width": 188,
+        "height": 108,
+        "alt": "Obdélník rozdělený na 4 stejné díly, vybarvený je levý horní"
+      },
+      "zadani": "Jaká část obdélníku je vybarvená? Napiš zlomek.",
+      "odpoved": "1/4",
+      "reseni_kroky": [
+        "Obdélník má 4 stejné díly, vybarvený je 1.",
+        "Vybarvená je 1/4 obdélníku."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_37",
+      "tema": "p5_zlomky",
+      "podtema": "p5_zlomek_obrazku",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g02-tretiny.svg",
+        "width": 148,
+        "height": 148,
+        "alt": "Čtverec rozdělený na 3 stejné svislé pruhy, vybarvené jsou 2 vlevo"
+      },
+      "zadani": "Jaká část čtverce je vybarvená? Napiš zlomek.",
+      "odpoved": "2/3",
+      "reseni_kroky": [
+        "Čtverec má 3 stejné pruhy, vybarvené jsou 2.",
+        "Vybarvené jsou 2/3 čtverce."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_38",
+      "tema": "p5_zlomky",
+      "podtema": "p5_zlomek_obrazku",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g02-petiny.svg",
+        "width": 208,
+        "height": 100,
+        "alt": "Obdélník rozdělený na 5 stejných sloupců, vybarvené jsou 3 prostřední"
+      },
+      "zadani": "Kolik pětin obdélníku je vybarveno? Napiš zlomek.",
+      "odpoved": "3/5",
+      "reseni_kroky": [
+        "Obdélník má 5 stejných sloupců, vybarvené jsou 3.",
+        "Vybarveny jsou 3/5 obdélníku."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_39",
+      "tema": "p5_zlomky",
+      "podtema": "p5_zlomek_obrazku",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g02-tri-ctvrtiny.svg",
+        "width": 164,
+        "height": 164,
+        "alt": "Čtverec: levá polovina vybarvená celá, pravá polovina rozdělená vodorovně na dvě části a vybarvená je horní"
+      },
+      "zadani": "Jaká část celého čtverce je vybarvená? Napiš zlomek v základním tvaru.",
+      "odpoved": "3/4",
+      "reseni_kroky": [
+        "Levou polovinu si rozdělíme také vodorovně, celý čtverec má pak 4 stejné čtvrtiny.",
+        "Vybarvené jsou 2 čtvrtiny vlevo a 1 čtvrtina vpravo nahoře.",
+        "Celkem 3/4."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_40",
+      "tema": "p5_zlomky",
+      "podtema": "p5_zlomek_obrazku",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g02-trojuhelniky.svg",
+        "width": 178,
+        "height": 128,
+        "alt": "Obdélník ze 6 stejných čtverečků (2 řady po 3); dva čtverečky v horní řadě jsou rozdělené úhlopříčkou a vybarvený je u obou jen levý horní trojúhelník"
+      },
+      "moznosti": [
+        "1/6",
+        "1/3",
+        "1/4",
+        "1/12",
+        "1/2"
+      ],
+      "spravna": 0,
+      "zadani": "Jaká část celého obdélníku je vybarvená?",
+      "odpoved": "1/6",
+      "reseni_kroky": [
+        "Obdélník má 6 stejných čtverečků.",
+        "Dva vybarvené trojúhelníky jsou poloviny čtverečků, dohromady tedy 1 celý čtvereček.",
+        "To je 1 ze 6 čtverečků, tedy 1/6. Správně je A)."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_41",
+      "tema": "p5_zlomky",
+      "podtema": "p5_zlomek_obrazku",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g02-sestnactina.svg",
+        "width": 188,
+        "height": 188,
+        "alt": "Čtverec rozdělený na 4 menší čtverce; levý horní je rozdělený úhlopříčkami na 4 trojúhelníky a vybarvený je horní z nich"
+      },
+      "zadani": "Jaká část velkého čtverce je vybarvená? Napiš zlomek.",
+      "odpoved": "1/16",
+      "reseni_kroky": [
+        "Velký čtverec tvoří 4 malé čtverce.",
+        "Každý malý čtverec by šel rozdělit na 4 takové trojúhelníky, celkem 4 · 4 = 16 trojúhelníků.",
+        "Vybarvený je 1 z 16, tedy 1/16."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_42",
+      "tema": "p5_zlomky",
+      "podtema": "p5_zlomek_obrazku",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g02-osminy.svg",
+        "width": 204,
+        "height": 116,
+        "alt": "Obdélník ze 4 svislých pruhů: první celý vybarvený, druhý rozdělený na dvě části a vybarvená je horní, třetí a čtvrtý bílé"
+      },
+      "zadani": "Jaká část celého obdélníku je vybarvená? Napiš zlomek.",
+      "odpoved": "3/8",
+      "reseni_kroky": [
+        "Každý ze 4 pruhů rozdělíme na 2 části, celý obdélník má 8 stejných dílů.",
+        "První pruh jsou 2 osminy, horní půlka druhého pruhu je 1 osmina.",
+        "Celkem 3/8."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_43",
+      "tema": "p5_obsah",
+      "podtema": "p5_obsah",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g02-obdelnik-5x3.svg",
+        "width": 234,
+        "height": 152,
+        "alt": "Obdélník se stranami 5 cm a 3 cm"
+      },
+      "zadani": "Jaký je obsah obdélníku na obrázku v cm²?",
+      "odpoved": "15",
+      "reseni_kroky": [
+        "Obsah obdélníku je délka krát šířka: 5 · 3 = 15 cm²."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_44",
+      "tema": "p5_obsah",
+      "podtema": "p5_obsah",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g02-ctverec-4.svg",
+        "width": 204,
+        "height": 182,
+        "alt": "Čtverec se stranou 4 cm"
+      },
+      "zadani": "Jaký je obsah čtverce na obrázku v cm²?",
+      "odpoved": "16",
+      "reseni_kroky": [
+        "Obsah čtverce je strana krát strana: 4 · 4 = 16 cm²."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_45",
+      "tema": "p5_obsah",
+      "podtema": "p5_obsah",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g02-rady-2x6.svg",
+        "width": 204,
+        "height": 84,
+        "alt": "Obdélník ze 2 řad po 6 čtverečcích o straně 1 cm"
+      },
+      "zadani": "Obdélník je složený ze čtverečků o straně 1 cm. Jaký je jeho obsah v cm²?",
+      "odpoved": "12",
+      "reseni_kroky": [
+        "Obdélník má 2 řady po 6 čtverečcích: 2 · 6 = 12 čtverečků.",
+        "Každý má obsah 1 cm², celkem 12 cm²."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_46",
+      "tema": "p5_obsah",
+      "podtema": "p5_obsah",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g02-l-obsah.svg",
+        "width": 276,
+        "height": 206,
+        "alt": "Obrazec tvaru L: levá strana 6 cm, horní strana 3 cm, spodní strana 8 cm, pravá strana 2 cm"
+      },
+      "zadani": "Obrazec se skládá ze dvou obdélníků, všechny úhly jsou pravé. Jaký je jeho obsah v cm²?",
+      "odpoved": "28",
+      "reseni_kroky": [
+        "Obrazec rozdělíme na spodní obdélník 8 cm × 2 cm a horní obdélník 3 cm × (6 − 2) cm.",
+        "Spodní: 8 · 2 = 16 cm², horní: 3 · 4 = 12 cm².",
+        "Celkem 16 + 12 = 28 cm²."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_47",
+      "tema": "p5_obsah",
+      "podtema": "p5_obsah",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g02-vyrez.svg",
+        "width": 304,
+        "height": 194,
+        "alt": "Obdélník 10 cm × 6 cm, uvnitř vyříznutý čtverec 4 cm × 4 cm; vybarvená je část mimo čtverec"
+      },
+      "moznosti": [
+        "16 cm²",
+        "24 cm²",
+        "44 cm²",
+        "56 cm²",
+        "60 cm²"
+      ],
+      "spravna": 2,
+      "zadani": "Z obdélníku 10 cm × 6 cm vyřízneme uprostřed čtverec o straně 4 cm. Jaký obsah má vybarvená část, která zůstala?",
+      "odpoved": "44 cm²",
+      "reseni_kroky": [
+        "Obsah obdélníku: 10 · 6 = 60 cm².",
+        "Obsah vyříznutého čtverce: 4 · 4 = 16 cm².",
+        "Zůstalo 60 − 16 = 44 cm². Správně je C)."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_48",
+      "tema": "p5_obsah",
+      "podtema": "p5_obsah",
+      "obtiznost": 2,
+      "zadani": "Obdélník má obsah 36 cm² a jeho delší strana měří 9 cm. Jaký je obvod obdélníku v cm?",
+      "odpoved": "26",
+      "reseni_kroky": [
+        "Kratší strana: 36 : 9 = 4 cm.",
+        "Obvod: 2 · (9 + 4) = 26 cm."
+      ],
+      "cas_sekund": 120,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_49",
+      "tema": "p5_obsah",
+      "podtema": "p5_obsah",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g02-odstrizeny-roh.svg",
+        "width": 228,
+        "height": 206,
+        "alt": "Čtverec 8 cm × 8 cm, v pravém horním rohu odstřižený čtverec 3 cm × 3 cm (čárkovaně); vybarvená je zbylá plocha"
+      },
+      "zadani": "Ze čtverce o straně 8 cm odstřihneme v jednom rohu čtverec o straně 3 cm. Jaký obsah v cm² má obrazec, který zůstal?",
+      "odpoved": "55",
+      "reseni_kroky": [
+        "Obsah velkého čtverce: 8 · 8 = 64 cm².",
+        "Obsah odstřiženého čtverce: 3 · 3 = 9 cm².",
+        "Zůstalo 64 − 9 = 55 cm²."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_50",
+      "tema": "p5_obsah",
+      "podtema": "p5_obvod",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g02-ctverec-5.svg",
+        "width": 214,
+        "height": 192,
+        "alt": "Čtverec se stranou 5 cm"
+      },
+      "zadani": "Jaký je obvod čtverce na obrázku v cm?",
+      "odpoved": "20",
+      "reseni_kroky": [
+        "Čtverec má 4 stejně dlouhé strany: 4 · 5 = 20 cm."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_51",
+      "tema": "p5_obsah",
+      "podtema": "p5_obvod",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g02-obdelnik-6x2.svg",
+        "width": 264,
+        "height": 122,
+        "alt": "Obdélník se stranami 6 cm a 2 cm"
+      },
+      "zadani": "Jaký je obvod obdélníku na obrázku v cm?",
+      "odpoved": "16",
+      "reseni_kroky": [
+        "Obvod je součet všech čtyř stran: 6 + 2 + 6 + 2 = 16 cm."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_52",
+      "tema": "p5_obsah",
+      "podtema": "p5_obvod",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Zahrada má tvar čtverce o straně 7 metrů. Kolik metrů plotu je potřeba kolem celé zahrady?",
+      "odpoved": "28",
+      "reseni_kroky": [
+        "Čtverec má 4 stejné strany: 4 · 7 = 28 m."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_53",
+      "tema": "p5_obsah",
+      "podtema": "p5_obvod",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g02-schod.svg",
+        "width": 304,
+        "height": 238,
+        "alt": "Obrazec tvaru schodu, všechny úhly pravé: spodní strana 10 cm, levá strana 8 cm, pravý schod je vysoký 3 cm a široký 4 cm"
+      },
+      "zadani": "Obrazec tvaru schodu má všechny úhly pravé. Jaký je jeho obvod v cm?",
+      "odpoved": "36",
+      "reseni_kroky": [
+        "Vodorovné úseky nahoře dají dohromady stejně jako spodní strana: 10 cm, takže vodorovně je to 10 + 10 = 20 cm.",
+        "Svislé úseky vpravo dají dohromady stejně jako levá strana: 8 cm, svisle je to 8 + 8 = 16 cm.",
+        "Obvod je 20 + 16 = 36 cm (jako u obdélníku 10 × 8)."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_54",
+      "tema": "p5_obsah",
+      "podtema": "p5_obvod",
+      "obtiznost": 2,
+      "zadani": "Obdélníkový rám obrazu je široký 30 cm a jeho obvod je 100 cm. Jak vysoký je rám v cm?",
+      "odpoved": "20",
+      "reseni_kroky": [
+        "Šířka a výška dohromady jsou polovina obvodu: 100 : 2 = 50 cm.",
+        "Výška: 50 − 30 = 20 cm."
+      ],
+      "cas_sekund": 120,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_55",
+      "tema": "p5_obsah",
+      "podtema": "p5_obvod",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g02-dva-ctverce.svg",
+        "width": 324,
+        "height": 182,
+        "alt": "Dva čtverce o straně 6 cm přiložené vedle sebe; společná strana je čárkovaně"
+      },
+      "moznosti": [
+        "24 cm",
+        "30 cm",
+        "36 cm",
+        "48 cm",
+        "72 cm"
+      ],
+      "spravna": 2,
+      "zadani": "Dva stejné čtverce o straně 6 cm přiložíme k sobě tak, že vznikne obdélník. Jaký je obvod tohoto obdélníku?",
+      "odpoved": "36 cm",
+      "reseni_kroky": [
+        "Společná strana uvnitř se do obvodu nepočítá.",
+        "Obdélník má strany 6 + 6 = 12 cm a 6 cm.",
+        "Obvod: 2 · (12 + 6) = 36 cm. Správně je C)."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_56",
+      "tema": "p5_obsah",
+      "podtema": "p5_obvod",
+      "obtiznost": 2,
+      "zadani": "Zahrada má tvar obdélníku 12 m × 8 m. Kolem celé zahrady má vést plot, jen brána široká 4 m bude bez plotu. Kolik metrů plotu je potřeba?",
+      "odpoved": "36",
+      "reseni_kroky": [
+        "Obvod zahrady: 2 · (12 + 8) = 40 m.",
+        "Bez brány: 40 − 4 = 36 m."
+      ],
+      "cas_sekund": 120,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G02_57",
+      "tema": "p5_obsah",
+      "podtema": "p5_obsah",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g02-sit-obdelnik.svg",
+        "width": 174,
+        "height": 144,
+        "alt": "Čtvercová síť 5 × 4, vybarvený obdélník 3 × 2 čtverečky vlevo nahoře"
+      },
+      "zadani": "Z kolika čtverečků sítě se skládá vybarvený obdélník?",
+      "odpoved": "6",
+      "reseni_kroky": [
+        "Obdélník má 2 řady po 3 čtverečcích: 2 · 3 = 6 čtverečků."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1,
+      "dovednost": "sit"
+    },
+    {
+      "id": "P5_G02_58",
+      "tema": "p5_obsah",
+      "podtema": "p5_obsah",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g02-sit-sloupec.svg",
+        "width": 144,
+        "height": 144,
+        "alt": "Čtvercová síť 4 × 4, vybarvený je celý pravý sloupec"
+      },
+      "zadani": "Kolik čtverečků sítě je vybarveno?",
+      "odpoved": "4",
+      "reseni_kroky": [
+        "Vybarvený je celý pravý sloupec a ten má 4 čtverečky."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1,
+      "dovednost": "sit"
+    },
+    {
+      "id": "P5_G02_59",
+      "tema": "p5_obsah",
+      "podtema": "p5_obsah",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g02-sit-t.svg",
+        "width": 174,
+        "height": 144,
+        "alt": "Čtvercová síť 5 × 4, obrazec tvaru T: nahoře 3 čtverečky, pod prostředním 2 čtverečky"
+      },
+      "zadani": "Z kolika čtverečků sítě se skládá obrazec tvaru T?",
+      "odpoved": "5",
+      "reseni_kroky": [
+        "Nahoře jsou 3 čtverečky, dole 2.",
+        "Celkem 3 + 2 = 5 čtverečků."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1,
+      "dovednost": "sit"
+    },
+    {
+      "id": "P5_G02_60",
+      "tema": "p5_obsah",
+      "podtema": "p5_obsah",
+      "obtiznost": 2,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g02-sit-l.svg",
+        "width": 204,
+        "height": 174,
+        "alt": "Čtvercová síť 6 × 5, obrazec tvaru L: spodní řada 5 čtverečků, nad dvěma levými ještě 2 řady po 2 čtverečcích"
+      },
+      "zadani": "Kolik čtverečků sítě má vybarvený obrazec?",
+      "odpoved": "9",
+      "reseni_kroky": [
+        "Spodní řada má 5 čtverečků.",
+        "Nad levými dvěma jsou ještě 2 řady po 2, tedy 4 čtverečky.",
+        "Celkem 5 + 4 = 9 čtverečků."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1,
+      "dovednost": "sit"
+    },
+    {
+      "id": "P5_G02_61",
+      "tema": "p5_obsah",
+      "podtema": "p5_obsah",
+      "obtiznost": 2,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g02-sit-pripojeny.svg",
+        "width": 204,
+        "height": 174,
+        "alt": "Čtvercová síť 6 × 5, vybarvený obdélník 5 × 2 čtverečky; jeho levou část tvoří čtverec 2 × 2"
+      },
+      "moznosti": [
+        "4",
+        "5",
+        "6",
+        "8",
+        "10"
+      ],
+      "spravna": 2,
+      "zadani": "Vybarvený obrazec má 10 čtverečků. Skládá se ze čtverce 2 × 2 vlevo a připojeného obdélníku vpravo. Kolik čtverečků má připojený obdélník?",
+      "odpoved": "6",
+      "reseni_kroky": [
+        "Čtverec 2 × 2 má 4 čtverečky.",
+        "Připojený obdélník má 10 − 4 = 6 čtverečků. Správně je C)."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1,
+      "dovednost": "sit"
+    },
+    {
+      "id": "P5_G02_62",
+      "tema": "p5_obsah",
+      "podtema": "p5_obvod",
+      "obtiznost": 1,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g02-sit-ctverec.svg",
+        "width": 174,
+        "height": 174,
+        "alt": "Čtvercová síť 5 × 5, vybarvený čtverec 3 × 3 v levém horním rohu"
+      },
+      "zadani": "Strana jednoho čtverečku sítě měří 1 cm. Jaký je obvod vybarveného čtverce v cm?",
+      "odpoved": "12",
+      "reseni_kroky": [
+        "Strana vybarveného čtverce jsou 3 čtverečky, tedy 3 cm.",
+        "Obvod: 4 · 3 = 12 cm."
+      ],
+      "cas_sekund": 60,
+      "sm2_interval": 1,
+      "dovednost": "sit"
+    },
+    {
+      "id": "P5_G02_63",
+      "tema": "p5_obsah",
+      "podtema": "p5_obvod",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g02-sit-u.svg",
+        "width": 204,
+        "height": 174,
+        "alt": "Čtvercová síť 6 × 5, obrazec tvaru U ze 7 čtverečků: dvě ramena vysoká 3 čtverečky spojená dole řadou 3 čtverečků"
+      },
+      "zadani": "Strana jednoho čtverečku sítě měří 1 cm. Jaký je obvod vybarveného obrazce tvaru U v cm?",
+      "odpoved": "16",
+      "reseni_kroky": [
+        "Kdyby výřez uprostřed nebyl, byl by to čtverec 3 × 3 s obvodem 12 cm.",
+        "Výřez přidá dvě vnitřní svislé stěny po 2 cm: 2 + 2 = 4 cm (vodorovná strana výřezu nahrazuje chybějící horní kus).",
+        "Obvod je 12 + 4 = 16 cm."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1,
+      "dovednost": "sit"
     }
   ]
 }

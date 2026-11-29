@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 204 116" width="204" height="116" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Obdélník ze 4 svislých pruhů: první celý vybarvený, druhý rozdělený na dvě části a vybarvená je horní, třetí a čtvrtý bílé</title>
+  <rect x="0" y="0" width="204" height="116" fill="#ffffff"/>
+  <polygon points="14,14 58,14 58,102 14,102" fill="#cfe3f7" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="58,14 102,14 102,58 58,58" fill="#cfe3f7" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="58,58 102,58 102,102 58,102" fill="#ffffff" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="102,14 146,14 146,102 102,102" fill="#ffffff" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="146,14 190,14 190,102 146,102" fill="#ffffff" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="14,14 190,14 190,102 14,102" fill="none" stroke="#0D1B3E" stroke-width="3" stroke-linejoin="round"/>
+</svg>

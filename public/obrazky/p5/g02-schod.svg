@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 304 238" width="304" height="238" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Obrazec tvaru schodu, všechny úhly pravé: spodní strana 10 cm, levá strana 8 cm, pravý schod je vysoký 3 cm a široký 4 cm</title>
+  <rect x="0" y="0" width="304" height="238" fill="#ffffff"/>
+  <polygon points="40,28 172,28 172,138 260,138 260,204 40,204" fill="#cfe3f7" stroke="#0D1B3E" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="150" y="221.6" font-size="14" font-weight="600" fill="#0D1B3E" text-anchor="middle">10 cm</text>
+  <text x="33.4" y="122.6" font-size="14" font-weight="600" fill="#0D1B3E" text-anchor="end">8 cm</text>
+  <text x="216" y="129.2" font-size="14" font-weight="600" fill="#0D1B3E" text-anchor="middle">4 cm</text>
+  <text x="265.5" y="175.4" font-size="14" font-weight="600" fill="#0D1B3E" text-anchor="start">3 cm</text>
+</svg>

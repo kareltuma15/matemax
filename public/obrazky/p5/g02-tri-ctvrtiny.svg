@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 164" width="164" height="164" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Čtverec: levá polovina vybarvená celá, pravá polovina rozdělená vodorovně na dvě části a vybarvená je horní</title>
+  <rect x="0" y="0" width="164" height="164" fill="#ffffff"/>
+  <polygon points="14,14 82,14 82,150 14,150" fill="#cfe3f7" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="82,14 150,14 150,82 82,82" fill="#cfe3f7" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="82,82 150,82 150,150 82,150" fill="#ffffff" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="14,14 150,14 150,150 14,150" fill="none" stroke="#0D1B3E" stroke-width="3" stroke-linejoin="round"/>
+</svg>

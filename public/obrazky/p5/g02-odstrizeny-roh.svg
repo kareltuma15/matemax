@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 228 206" width="228" height="206" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Čtverec 8 cm × 8 cm, v pravém horním rohu odstřižený čtverec 3 cm × 3 cm (čárkovaně); vybarvená je zbylá plocha</title>
+  <rect x="0" y="0" width="228" height="206" fill="#ffffff"/>
+  <polygon points="40,28 130,28 130,82 184,82 184,172 40,172" fill="#cfe3f7" stroke="#0D1B3E" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="130" y="28" width="54" height="54" fill="none" stroke="#0D1B3E" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="112" y="187.3" font-size="14" font-weight="600" fill="#0D1B3E" text-anchor="middle">8 cm</text>
+  <text x="34.6" y="105.4" font-size="14" font-weight="600" fill="#0D1B3E" text-anchor="end">8 cm</text>
+  <text x="157" y="21.7" font-size="14" font-weight="600" fill="#0D1B3E" text-anchor="middle">3 cm</text>
+  <text x="189.4" y="60.4" font-size="14" font-weight="600" fill="#0D1B3E" text-anchor="start">3 cm</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 276 206" width="276" height="206" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Obrazec tvaru L: levá strana 6 cm, horní strana 3 cm, spodní strana 8 cm, pravá strana 2 cm</title>
+  <rect x="0" y="0" width="276" height="206" fill="#ffffff"/>
+  <polygon points="40,28 112,28 112,124 232,124 232,172 40,172" fill="#cfe3f7" stroke="#0D1B3E" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="76" y="19.6" font-size="14" font-weight="600" fill="#0D1B3E" text-anchor="middle">3 cm</text>
+  <text x="34" y="104.8" font-size="14" font-weight="600" fill="#0D1B3E" text-anchor="end">6 cm</text>
+  <text x="136" y="190" font-size="14" font-weight="600" fill="#0D1B3E" text-anchor="middle">8 cm</text>
+  <text x="238" y="152.8" font-size="14" font-weight="600" fill="#0D1B3E" text-anchor="start">2 cm</text>
+</svg>

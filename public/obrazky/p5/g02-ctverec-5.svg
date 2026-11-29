@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 214 192" width="214" height="192" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Čtverec se stranou 5 cm</title>
+  <rect x="0" y="0" width="214" height="192" fill="#ffffff"/>
+  <polygon points="40,28 170,28 170,158 40,158" fill="#cfe3f7" stroke="#0D1B3E" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="105" y="18.9" font-size="14" font-weight="600" fill="#0D1B3E" text-anchor="middle">5 cm</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 188 108" width="188" height="108" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Obdélník rozdělený na 4 stejné díly, vybarvený je levý horní</title>
+  <rect x="0" y="0" width="188" height="108" fill="#ffffff"/>
+  <polygon points="14,14 94,14 94,54 14,54" fill="#cfe3f7" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="94,14 174,14 174,54 94,54" fill="#ffffff" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="14,54 94,54 94,94 14,94" fill="#ffffff" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="94,54 174,54 174,94 94,94" fill="#ffffff" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="14,14 174,14 174,94 14,94" fill="none" stroke="#0D1B3E" stroke-width="3" stroke-linejoin="round"/>
+</svg>

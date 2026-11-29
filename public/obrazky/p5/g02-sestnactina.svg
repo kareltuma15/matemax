@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 188 188" width="188" height="188" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Čtverec rozdělený na 4 menší čtverce; levý horní je rozdělený úhlopříčkami na 4 trojúhelníky a vybarvený je horní z nich</title>
+  <rect x="0" y="0" width="188" height="188" fill="#ffffff"/>
+  <polygon points="14,14 94,14 54,54" fill="#cfe3f7" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="94,14 94,94 54,54" fill="#ffffff" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="94,94 14,94 54,54" fill="#ffffff" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="14,94 14,14 54,54" fill="#ffffff" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="94,14 174,14 174,94 94,94" fill="#ffffff" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="14,94 94,94 94,174 14,174" fill="#ffffff" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="94,94 174,94 174,174 94,174" fill="#ffffff" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="14,14 174,14 174,174 14,174" fill="none" stroke="#0D1B3E" stroke-width="3" stroke-linejoin="round"/>
+</svg>
