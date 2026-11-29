@@ -17,6 +17,11 @@
   "zapisy": [
     {
       "datum": "2026-11-29",
+      "oblast": "priklady9",
+      "popis": "Přeřazení úrovní (nový trénink): 27 úloh geometrie 9. třídy, které jsou jen dosazení do jednoho vzorce (objem a povrch těles, kruh, Pythagorova věta, obvod a obsah), přesunuto ze střední do lehké úrovně"
+    },
+    {
+      "datum": "2026-11-29",
       "oblast": "priklady5",
       "popis": "+45 slovních úloh pro 5. třídu (kolik za hodinu, kolik dohromady, věk a hmotnost; 15 lehkých, 17 středních, 13 těžkých na úrovni CERMAT); sada od Gemini, výsledky přepočítané"
     },

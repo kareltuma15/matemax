@@ -6,7 +6,7 @@ Návrh nového tréninku, krok 2. Podle definic úrovní (docs/gemini/urovne.md)
 
 Dnes je ve Střední hodně úloh, které jsou jen dosazení do jednoho vzorce. Kvůli nim žák na Střední úrovni dostává lehké úlohy.
 
-**Zatím nic není změněné. Úlohy přeřadím až po tvém „schvaluji“.**
+**Karel schválil 29. 11., přeřazeno a nasazeno týž den.**
 
 ## Navrhuju přesunout do Lehké (27 úloh)
 

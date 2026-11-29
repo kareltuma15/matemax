@@ -4027,7 +4027,7 @@
       "id": "GEO_012",
       "tema": "geometrie",
       "podtema": "rovinne",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Pravoúhlý trojúhelník: přepona 10 cm, jedna odvěsna 6 cm. Druhá odvěsna?",
       "odpoved": "8 cm",
       "reseni_kroky": [
@@ -4069,7 +4069,7 @@
       "id": "GEO_015",
       "tema": "geometrie",
       "podtema": "rovinne",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Kruh s průměrem 14 cm. Obsah (π≈3,14)?",
       "odpoved": "153,86 cm²",
       "reseni_kroky": [
@@ -4083,7 +4083,7 @@
       "id": "GEO_016",
       "tema": "geometrie",
       "podtema": "rovinne",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Kruh s průměrem 20 cm. Obvod (π≈3,14)?",
       "odpoved": "62,8 cm",
       "reseni_kroky": [
@@ -4097,7 +4097,7 @@
       "id": "GEO_017",
       "tema": "geometrie",
       "podtema": "prostorova",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Krychle se stranou 4 cm. Objem?",
       "odpoved": "64 cm³",
       "reseni_kroky": [
@@ -4110,7 +4110,7 @@
       "id": "GEO_018",
       "tema": "geometrie",
       "podtema": "prostorova",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Krychle se stranou 4 cm. Povrch?",
       "odpoved": "96 cm²",
       "reseni_kroky": [
@@ -4123,7 +4123,7 @@
       "id": "GEO_019",
       "tema": "geometrie",
       "podtema": "prostorova",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Kvádr 5×4×3 cm. Objem?",
       "odpoved": "60 cm³",
       "reseni_kroky": [
@@ -4136,7 +4136,7 @@
       "id": "GEO_020",
       "tema": "geometrie",
       "podtema": "prostorova",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Kvádr 5×4×3 cm. Povrch?",
       "odpoved": "94 cm²",
       "reseni_kroky": [
@@ -4149,7 +4149,7 @@
       "id": "GEO_021",
       "tema": "geometrie",
       "podtema": "prostorova",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Válec: r=3 cm, h=10 cm. Objem (π≈3,14)?",
       "odpoved": "282,6 cm³",
       "reseni_kroky": [
@@ -4162,7 +4162,7 @@
       "id": "GEO_022",
       "tema": "geometrie",
       "podtema": "prostorova",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Válec: r=4 cm, h=7 cm. Povrch (π≈3,14)?",
       "odpoved": "276,32 cm²",
       "reseni_kroky": [
@@ -4175,7 +4175,7 @@
       "id": "GEO_023",
       "tema": "geometrie",
       "podtema": "rovinne",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Zkontroluj: Je trojúhelník se stranami 6, 8, 10 pravoúhlý?",
       "odpoved": "Ano",
       "reseni_kroky": [
@@ -4189,7 +4189,7 @@
       "id": "GEO_024",
       "tema": "geometrie",
       "podtema": "rovinne",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Zkontroluj: Je trojúhelník 5, 7, 8 pravoúhlý?",
       "odpoved": "Ne",
       "reseni_kroky": [
@@ -4259,7 +4259,7 @@
       "id": "GEO_031",
       "tema": "geometrie",
       "podtema": "prostorova",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Jehlan se čtvercovou základnou 4 cm a výškou 3 cm. Objem?",
       "odpoved": "16 cm³",
       "reseni_kroky": [
@@ -4272,7 +4272,7 @@
       "id": "GEO_032",
       "tema": "geometrie",
       "podtema": "prostorova",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Kužel: r=3 cm, h=4 cm. Objem (π≈3,14)?",
       "odpoved": "37,68 cm³",
       "reseni_kroky": [
@@ -4285,7 +4285,7 @@
       "id": "GEO_033",
       "tema": "geometrie",
       "podtema": "rovinne",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "V obdélníku 12×5 cm. Délka úhlopříčky?",
       "odpoved": "13 cm",
       "reseni_kroky": [
@@ -4462,7 +4462,7 @@
       "id": "GEO_049",
       "tema": "geometrie",
       "podtema": "rovinne",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Plot obklopuje pozemek 60×40 m. Kolik metrů plotu?",
       "odpoved": "200 m",
       "reseni_kroky": [
@@ -7830,7 +7830,7 @@
       "id": "GEO_082",
       "tema": "geometrie",
       "podtema": "rovinne",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Pravý trojúhelník: přepona 13 cm, odvěsna 5 cm. Druhá odvěsna?",
       "odpoved": "12 cm",
       "reseni_kroky": [
@@ -7859,7 +7859,7 @@
       "id": "GEO_084",
       "tema": "geometrie",
       "podtema": "rovinne",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Kosočtverec má úhlopříčky 12 cm a 16 cm. Obsah?",
       "odpoved": "96 cm²",
       "reseni_kroky": [
@@ -7887,7 +7887,7 @@
       "id": "GEO_086",
       "tema": "geometrie",
       "podtema": "rovinne",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Kružnice má průměr 14 cm. Obsah? (pi = 3,14)",
       "odpoved": "153,86 cm²",
       "reseni_kroky": [
@@ -7902,7 +7902,7 @@
       "id": "GEO_087",
       "tema": "geometrie",
       "podtema": "prostorova",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "zadani": "Válec: polomer 5 cm, výška 8 cm. Objem? (pi = 3,14)",
       "odpoved": "628 cm³",
       "reseni_kroky": [
@@ -9449,7 +9449,7 @@
       "id": "GEO_L1",
       "tema": "geometrie",
       "podtema": "rovinne",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "image": {
         "kind": "parametric",
         "diagram": {
@@ -9473,7 +9473,7 @@
       "id": "GEO_L2",
       "tema": "geometrie",
       "podtema": "rovinne",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "image": {
         "kind": "parametric",
         "diagram": {
@@ -9498,7 +9498,7 @@
       "id": "GEO_K1",
       "tema": "geometrie",
       "podtema": "rovinne",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "image": {
         "kind": "parametric",
         "diagram": {
@@ -9521,7 +9521,7 @@
       "id": "GEO_K2",
       "tema": "geometrie",
       "podtema": "rovinne",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "image": {
         "kind": "parametric",
         "diagram": {
@@ -9544,7 +9544,7 @@
       "id": "GEO_K3",
       "tema": "geometrie",
       "podtema": "rovinne",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "image": {
         "kind": "parametric",
         "diagram": {
@@ -10122,7 +10122,7 @@
       "id": "TEL_1",
       "tema": "geometrie",
       "podtema": "prostorova",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "image": {
         "kind": "parametric",
         "diagram": {
@@ -10170,7 +10170,7 @@
       "id": "TEL_3",
       "tema": "geometrie",
       "podtema": "prostorova",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "image": {
         "kind": "parametric",
         "diagram": {
@@ -10193,7 +10193,7 @@
       "id": "TEL_4",
       "tema": "geometrie",
       "podtema": "prostorova",
-      "obtiznost": 2,
+      "obtiznost": 1,
       "image": {
         "kind": "parametric",
         "diagram": {
