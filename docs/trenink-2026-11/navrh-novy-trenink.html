@@ -1,0 +1,303 @@
+<title>Nový trénink MateMaxu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700;9..40,800&display=swap">
+<style>
+/* Rozvržení: zjištění → návrh po bodech → mockupy obrazovek žáka v telefonech → plán a rozhodnutí. Barvy MateMaxu. */
+:root {
+  --bg: #F3F5FA; --plocha: #FFFFFF; --text: #0D1B3E; --tlum: #5A6480; --linka: #E2E5EE;
+  --navy: #0D1B3E; --oranz: #F5A623; --fialova: #5B55D6; --fialova-sv: #EEEDFC; --modra: #2E6DA4;
+  --ok: #1F8A4C; --ok-sv: #E5F5EC; --pozor: #B45309; --pozor-sv: #FFF3E0; --spatne: #B4232F; --spatne-sv: #FDECEC;
+  --tel: #F7F8FC; --ram: #0D1B3E;
+  --pismo: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0B1020; --plocha: #151B2E; --text: #E8EBF5; --tlum: #A4ACC4; --linka: #2A3350;
+  --fialova: #9C97F2; --fialova-sv: #25234A; --modra: #7FB2E5;
+  --ok: #5CCB8A; --ok-sv: #12301F; --pozor: #F0A85A; --pozor-sv: #33240F; --spatne: #F07A84; --spatne-sv: #3A1519;
+  --ram: #2A3350; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0B1020; --plocha: #151B2E; --text: #E8EBF5; --tlum: #A4ACC4; --linka: #2A3350;
+  --fialova: #9C97F2; --fialova-sv: #25234A; --modra: #7FB2E5;
+  --ok: #5CCB8A; --ok-sv: #12301F; --pozor: #F0A85A; --pozor-sv: #33240F; --spatne: #F07A84; --spatne-sv: #3A1519;
+  --ram: #2A3350; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font-family: var(--pismo); font-size: 15px; line-height: 1.55; }
+.s { max-width: 1180px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 32px; }
+h1 { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.12; margin: 0; letter-spacing: -.015em; text-wrap: balance; }
+h2 { font-size: 22px; margin: 0; text-wrap: balance; }
+h3 { font-size: 16px; margin: 0; }
+p { margin: 0; }
+.tlum { color: var(--tlum); }
+.stitek { display: inline-flex; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 10px; background: var(--fialova-sv); color: var(--fialova); align-self: flex-start; }
+.st-ok { background: var(--ok-sv); color: var(--ok); } .st-pozor { background: var(--pozor-sv); color: var(--pozor); } .st-spatne { background: var(--spatne-sv); color: var(--spatne); }
+.uvod { display: flex; flex-direction: column; gap: 12px; max-width: 72ch; }
+.blok { background: var(--plocha); border: 1px solid var(--linka); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.mriz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px; }
+.zjisteni { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+.zj { border-left: 4px solid var(--pozor); }
+.zj.cervene { border-left-color: var(--spatne); }
+.zj b.cislo { font-size: 28px; line-height: 1; }
+ul.sez, ol.sez { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.bod { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: start; }
+.bod > .p { width: 40px; height: 40px; border-radius: 12px; background: var(--navy); color: #fff; display: grid; place-items: center; font-weight: 800; }
+.tab { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tab th, .tab td { text-align: left; padding: 8px 10px; border-top: 1px solid var(--linka); vertical-align: top; }
+.tab th { color: var(--tlum); font-size: 12.5px; font-weight: 700; border-top: 0; }
+.skrol { overflow-x: auto; }
+.urovne { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 8px; }
+.urovne > div { border-radius: 12px; padding: 10px 12px; background: var(--tel); border: 1px solid var(--linka); display: flex; flex-direction: column; gap: 4px; }
+.urovne b { font-size: 15px; }
+.urovne small { color: var(--tlum); font-size: 13px; line-height: 1.4; }
+.novy { box-shadow: inset 0 0 0 2px var(--fialova); }
+
+/* Telefony s obrazovkami žáka (vždy ve světlých barvách appky) */
+.telefony { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 22px; }
+.tel { display: flex; flex-direction: column; gap: 8px; }
+.tel > figcaption { font-size: 13.5px; color: var(--tlum); }
+.tel > figcaption b { color: var(--text); display: block; font-size: 15px; }
+.ram { background: var(--ram); border-radius: 28px; padding: 9px; }
+.obr { background: #F7F8FC; border-radius: 21px; overflow: hidden; min-height: 560px; padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; color: #0D1B3E; font-size: 14px; position: relative; }
+.obr .k { background: #fff; border: 1px solid #E4E6EF; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.obr .hl { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: #5A6480; }
+.obr .cip { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #E8F0FA; color: #2E6DA4; }
+.obr .zad { font-size: 17px; font-weight: 800; line-height: 1.35; }
+.obr .vol { border: 1.5px solid #E4E6EF; border-radius: 14px; padding: 11px 12px; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: center; background: #fff; }
+.obr .vol i { font-style: normal; width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; font-weight: 800; background: #EEEDFC; color: #5B55D6; }
+.obr .vol b { font-size: 14.5px; }
+.obr .vol small { display: block; color: #5A6480; font-size: 12px; line-height: 1.35; }
+.obr .vol.vyb { border-color: #5B55D6; background: #F6F5FF; }
+.obr .btn { border-radius: 14px; padding: 12px; text-align: center; font-weight: 800; background: #F5A623; color: #0D1B3E; }
+.obr .btn.nav { background: #0D1B3E; color: #fff; }
+.obr .btn.sek { background: transparent; border: 1.5px solid #E4E6EF; color: #0D1B3E; font-weight: 700; }
+.obr .maly { font-size: 12px; color: #8A93AA; text-align: center; }
+.obr .pole { border: 1.5px solid #E4E6EF; border-radius: 12px; padding: 11px; font-size: 18px; font-weight: 700; color: #8A93AA; background: #fff; }
+.obr .urb { display: flex; gap: 4px; align-items: center; }
+.obr .urb i { height: 8px; flex: 1; border-radius: 99px; background: #E4E6EF; }
+.obr .urb i.on { background: #5B55D6; }
+.obr .bub { background: #fff; border: 1px solid #E4E6EF; border-radius: 14px 14px 14px 4px; padding: 10px 12px; font-size: 13.5px; line-height: 1.45; }
+.obr .hx { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 10px; align-items: end; }
+.obr .ok { background: #E2F4E9; color: #14753A; border-radius: 14px; padding: 10px 12px; font-weight: 700; font-size: 13.5px; }
+.obr .krok { display: flex; gap: 6px; }
+.obr .krok i { width: 22px; height: 6px; border-radius: 9px; background: #E4E6EF; }
+.obr .krok i.on { background: #5B55D6; }
+.obr .hod { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.obr .hod div { border: 1.5px solid #E4E6EF; border-radius: 12px; padding: 9px 4px; text-align: center; font-weight: 700; font-size: 13px; background: #fff; }
+.obr .tema { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px; align-items: center; font-size: 13.5px; padding: 6px 0; border-top: 1px solid #EEF0F5; }
+.obr .tema:first-child { border-top: 0; }
+.obr .ur { font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+.u0 { background: #FDECEC; color: #B4232F; } .u1 { background: #FFF3E0; color: #B45309; } .u2 { background: #E8F0FA; color: #2E6DA4; } .u3 { background: #E2F4E9; color: #14753A; }
+.ukazka { font-size: 11px; font-weight: 700; color: #B45309; background: #FFF3E0; border-radius: 8px; padding: 4px 8px; align-self: flex-start; }
+.rozh > div { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: start; padding: 10px 0; border-top: 1px solid var(--linka); }
+.rozh > div:first-child { border-top: 0; }
+.rozh .c { width: 30px; height: 30px; border-radius: 9px; background: var(--fialova); color: #fff; display: grid; place-items: center; font-weight: 800; }
+.faze { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px; }
+.faze > div { border: 1px solid var(--linka); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 6px; background: var(--plocha); }
+code { font-size: 13px; background: var(--tel); border: 1px solid var(--linka); border-radius: 6px; padding: 0 5px; color: var(--text); }
+</style>
+
+<div class="s">
+  <header class="uvod">
+    <span class="stitek">Návrh ke schválení · 29. 11. 2026</span>
+    <h1>Nový trénink: rychle k úloze, která žáka posune</h1>
+    <p class="tlum">Prošel jsem kód tréninku, celou databázi úloh (1 666 úloh) a data z logu odpovědí. Tvoje zkušenost z víkendu sedí s tím, co jsem našel. Trénink dnes nepozná, že je žákovi úloha moc lehká, úroveň se během tréninku nemění a v 5. třídě chybí most mezi lehkými úlohami a testy CERMAT. Níž je co jsem zjistil, co navrhuju (tvoje body a pár mých), mockupy obrazovek a plán.</p>
+  </header>
+
+  <section class="blok" style="gap:14px">
+    <h2>Co jsem zjistil</h2>
+    <div class="zjisteni">
+      <div class="blok zj cervene"><b class="cislo">0</b><b>úrovní změny během tréninku</b><p class="tlum">Trénink se při startu poskládá ze 7 úloh a pak už se nemění. I když žák odpoví na první 3 úlohy za 5 sekund, zbylé 4 jsou stejně lehké. Čas odpovědi dnes ovlivní jen krystaly.</p></div>
+      <div class="blok zj cervene"><b class="cislo">15 / 128</b><b>propast v 5. třídě</b><p class="tlum">Úloh úrovně 3 v dovednostech je jen 15 (páteční pořadí počítání), testových CERMAT úrovně 3 je 128. Žák jde z lehkých rovnou do přijímaček.</p></div>
+      <div class="blok zj"><b class="cislo">60 s</b><b>úroveň 3 v 9. třídě není těžší</b><p class="tlum">Úlohy úrovně 3 v dovednostech mají odhad 60 s, úroveň 2 má 90 s, testové 180 s. Úroveň 3 je často jen jiná, ne bližší CERMAT.</p></div>
+      <div class="blok zj"><b class="cislo">1 zadání</b><b>desítky úloh se stejným zadáním</b><p class="tlum">Objem kvádru, sčítání zlomků, mocniny, pořadí operací: v jedné úrovni až 34 úloh, které se liší jen čísly. Trénink je nijak nehlídá, proto přijde 5× kvádr po sobě.</p></div>
+      <div class="blok zj"><b class="cislo">L1</b><b>start vždy od nejlehčího</b><p class="tlum">Úroveň 2 se odemkne až po 4 správných úlohách úrovně 1 nebo po 2 ze 2 v diagnostice. Diagnostika má na téma jen 2 úlohy. „0 %“ ukáže i tomu, kdo téma umí, jen ho ještě netrénoval.</p></div>
+      <div class="blok zj cervene"><b class="cislo">0 s</b><b>chyba v měření času</b><p class="tlum">U první úlohy každého tréninku se čas uloží jako 0 s a ztratí se i nápověda a postup. Pro algoritmus podle rychlosti to musím opravit jako první.</p></div>
+      <div class="blok zj"><b class="cislo">5 z 8</b><b>tréninků skončilo po 1–2 úlohách</b><p class="tlum">Malý vzorek: od 26. 11. je v logu jen 27 odpovědí od 3 účtů. Víkendový trénink se do logu skoro nepropsal (nejspíš bez přihlášení). I tak to sedí s tvým pozorováním.</p></div>
+      <div class="blok zj"><b class="cislo">0</b><b>vysvětlení před úlohou</b><p class="tlum">Nápověda, postup, AI a video přijdou až po chybě. Kdo téma vůbec nezná, nemá kde začít. A rozpracovaný trénink zvolené dovednosti se po návratu neobnoví (chyba).</p></div>
+    </div>
+  </section>
+
+  <section class="blok" style="gap:16px">
+    <h2>Co navrhuju</h2>
+    <div class="bod"><span class="p">A</span><div><h3>Trénink, který se přizpůsobuje (tvůj bod 1)</h3>
+      <p class="tlum">Po každé odpovědi appka porovná čas s očekávaným časem úlohy a rozhodne, jakou úroveň dát dál. Očekávaný čas je zatím odhad z katalogu, po pár týdnech ho nahradí skutečný medián žáků.</p>
+      <div class="skrol"><table class="tab" style="margin-top:8px">
+        <thead><tr><th>Odpověď</th><th>Co appka udělá</th></tr></thead>
+        <tbody>
+          <tr><td><b>Správně a rychle</b> (do poloviny očekávaného času)</td><td>Ještě jedna úloha stejné úrovně. Když je i ta rychlá, hned o úroveň výš.</td></tr>
+          <tr><td><b>Správně, ale pomalu</b></td><td>Stejná úroveň, nikam nespěchá. Jakmile je odpověď rychlá, při další rychlé jde výš.</td></tr>
+          <tr><td><b>Špatně nebo přeskočeno</b></td><td>Stejná úroveň. Po 2 chybách po sobě o úroveň níž a nabídne „Vysvětli mi to“.</td></tr>
+          <tr><td><b>Nejvyšší úroveň zvládnutá rychle</b></td><td>Přimíchá testovou úlohu CERMAT z téhož tématu.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="tlum" style="margin-top:6px">Úroveň se ukládá pro každou dovednost zvlášť, příští trénink začne tam, kde žák skončil. Žák vidí ukazatel úrovně a krátkou zprávu od Hexíka, když jde výš. Trénink může skončit dřív, když žák dovednost zvládne, a nabídne další.</p>
+    </div></div>
+    <div class="bod"><span class="p">B</span><div><h3>Otázka „Jak ti to jde?“ při prvním vstupu do dovednosti (tvůj bod 2)</h3>
+      <p class="tlum">Jen poprvé, pak už rozhoduje algoritmus. Čtyři volby: Začínám úplně od začátku · Základy umím · Jde mi to · Chci rovnou těžké (jako u přijímaček). Pátá možnost „Nevím, vyzkoušej mě“ dá 3 rozřazovací úlohy. Kdo má výsledek z diagnostiky, má volbu předvybranou.</p>
+    </div></div>
+    <div class="bod"><span class="p">C</span><div><h3>Nová úroveň 0 „Úplné základy“ (tvůj bod 3) a jasné definice úrovní</h3>
+      <div class="urovne" style="margin-top:8px">
+        <div class="novy"><span class="stitek">nová</span><b>0 · Úplné základy</b><small>Jeden krok, žák to má umět zpaměti (ANO/NE jako 7 · 8 = 54). Jen pro volbu „Začínám“ nebo po 2 chybách na úrovni 1. Nikdy automaticky na začátku.</small></div>
+        <div><b>1 · Lehká</b><small>Jeden pojem, 1–2 kroky. Bez dělení dvojciferným (5. tř.).</small></div>
+        <div><b>2 · Střední</b><small>2–3 kroky, čísla a kontext blízko přijímaček.</small></div>
+        <div><b>3 · Těžká</b><small>Úroveň CERMAT, ale jen jedna dovednost.</small></div>
+        <div><b>Testové</b><small>Celé úlohy z přijímaček, víc dovedností najednou.</small></div>
+      </div>
+    </div></div>
+    <div class="bod"><span class="p">D</span><div><h3>Přehodnocení obsahu a doplnění mezer (tvůj bod 5)</h3>
+      <ul class="sez tlum">
+        <li>Skript navrhne přeřazení: úlohy, které žáci řeší pod 10 s nebo jsou jen jedna operace, do úrovně 0. Úroveň 3 bez znaků CERMAT o úroveň níž. Ty schválíš po dávkách v náhledu.</li>
+        <li>Doplnit úroveň 3 v dovednostech 5. třídy (most k testovým úlohám). Tady pomůže Gemini: zadání 02 připravím po schválení.</li>
+        <li>Každé úloze přidám „šablonu“ (typ zadání), aby trénink poznal úlohy, které se liší jen čísly.</li>
+      </ul>
+    </div></div>
+    <div class="bod"><span class="p">E</span><div><h3>Pestrost v jednom tréninku (můj návrh)</h3>
+      <p class="tlum">Nejvýš 2 úlohy stejné šablony za trénink a nikdy dvě po sobě. Střídat podtémata dovednosti (kvádr, krychle, válec). To samo odstraní „5× kvádr po sobě“, i než doplníme obsah.</p>
+    </div></div>
+    <div class="bod"><span class="p">F</span><div><h3>Hexík vysvětluje (tvůj bod 6)</h3>
+      <p class="tlum">Krátké interaktivní vysvětlení ke každé dovednosti: 3–5 kroků s obrázkem, Hexík mluví v bublině a poslední krok je „zkus sám“ s okamžitou odezvou. U testových úloh navíc „klíčový trik“ (lichoběžník: čtvrtá strana je stejná jako výška, pak Pythagorova věta). Spouští se při volbě „Začínám“, po 2 chybách po sobě a kdykoli tlačítkem „Vysvětli mi to“. Začal bych 10 dovednostmi, ve kterých žáci chybují nejvíc. Texty můžeš psát ty nebo Gemini podle šablony, obrázky a interakci udělám já.</p>
+    </div></div>
+    <div class="bod"><span class="p">G</span><div><h3>Diagnostika, která rozřadí (tvůj bod 4)</h3>
+      <p class="tlum">Adaptivní: u každého tématu začne střední úlohou, po správné dá těžší, po chybě lehčí. 2–3 úlohy na téma. Výsledkem není procento, ale úroveň 0–3 pro každé téma, ze které trénink začne. Žák na konci uvidí „kde začneš“.</p>
+    </div></div>
+    <div class="bod"><span class="p">H</span><div><h3>Sledovat, jestli to funguje (můj návrh)</h3>
+      <ul class="sez tlum">
+        <li>Oprava měření času první úlohy a obnova rozpracovaného tréninku.</li>
+        <li>Na konci tréninku jedno klepnutí: Bylo to lehké · akorát · těžké. Nejrychlejší přímý signál, jestli trefujeme úroveň.</li>
+        <li>V adminu nová záložka Učení → Trénink: kolik tréninků žáci dokončí, po kolikáté úloze odcházejí, jak rychle stoupají úrovně, úlohy vyřešené „moc rychle“ (kandidáti na úroveň 0) a hodnocení lehké / akorát / těžké.</li>
+        <li>„0 %“ u netrénovaného tématu nahradit textem „Nezačato“.</li>
+      </ul>
+    </div></div>
+  </section>
+
+  <section class="blok" style="gap:16px">
+    <h2>Mockupy obrazovek žáka</h2>
+    <p class="tlum">Ukázkové texty a čísla. Vzhled podle současné appky, s Hexíkem.</p>
+    <div class="telefony">
+      <figure class="tel" style="margin:0">
+        <div class="ram"><div class="obr">
+          <span class="ukazka">Ukázka</span>
+          <div class="hl"><span>9. třída · Geometrie</span><span>Objem a povrch</span></div>
+          <div class="hx"><svg viewBox="0 0 54 54" width="54" height="54" aria-hidden="true"><polygon points="27,3 49,15 49,39 27,51 5,39 5,15" fill="#B9B2FF" stroke="#8C84F0" stroke-width="2"/><circle cx="20" cy="25" r="3.2" fill="#0D1B3E"/><circle cx="34" cy="25" r="3.2" fill="#0D1B3E"/><path d="M20 34 Q27 40 34 34" stroke="#0D1B3E" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><div class="bub"><b>Jak ti to jde s objemem?</b> Podle toho vyberu úlohy. Pak už to poznám sám.</div></div>
+          <div class="vol"><i>0</i><div><b>Začínám úplně od začátku</b><small>Nejdřív ti to krátce vysvětlím.</small></div></div>
+          <div class="vol"><i>1</i><div><b>Základy umím</b><small>Lehké úlohy, rychle přidám.</small></div></div>
+          <div class="vol vyb"><i>2</i><div><b>Jde mi to</b><small>Úlohy blízko přijímaček.</small></div></div>
+          <div class="vol"><i>3</i><div><b>Chci rovnou těžké</b><small>Úroveň přijímaček CERMAT.</small></div></div>
+          <div class="btn">Začít trénink</div>
+          <span class="maly">Nevím, vyzkoušej mě (3 úlohy)</span>
+        </div></div>
+        <figcaption><b>1 · Jak ti to jde?</b>Jen při prvním vstupu do dovednosti. Z diagnostiky je volba předvybraná.</figcaption>
+      </figure>
+
+      <figure class="tel" style="margin:0">
+        <div class="ram"><div class="obr">
+          <span class="ukazka">Ukázka</span>
+          <div class="hl"><span>Úroveň 2 ze 3</span><span>3 / 7</span></div>
+          <div class="urb" aria-label="Úroveň 2 ze 3"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+          <div class="k">
+            <div class="hl"><span class="cip">Objem a povrch</span><span>⭐⭐</span></div>
+            <div class="zad">Akvárium tvaru kvádru má dno 60 cm × 30 cm. Kolik litrů vody v něm je, když voda sahá do výšky 25 cm?</div>
+            <div class="pole">45</div>
+            <div class="ok">Správně a rychle! Ještě jedna takhle a jdeme výš.</div>
+          </div>
+          <div class="btn">Další příklad →</div>
+          <span class="maly">Moc lehké? <u>Chci těžší</u></span>
+        </div></div>
+        <figcaption><b>2 · Trénink se přizpůsobuje</b>Ukazatel úrovně, po rychlé správné odpovědi zpráva, co bude dál. Žák si může sám říct o těžší.</figcaption>
+      </figure>
+
+      <figure class="tel" style="margin:0">
+        <div class="ram"><div class="obr">
+          <span class="ukazka">Ukázka</span>
+          <div class="hl"><span>Úroveň 3 ze 3</span><span>5 / 7</span></div>
+          <div class="urb"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+          <div class="hx" style="margin-top:30px"><svg viewBox="0 0 54 54" width="54" height="54" aria-hidden="true"><polygon points="27,3 49,15 49,39 27,51 5,39 5,15" fill="#B9B2FF" stroke="#8C84F0" stroke-width="2"/><circle cx="20" cy="24" r="3.2" fill="#0D1B3E"/><circle cx="34" cy="24" r="3.2" fill="#0D1B3E"/><path d="M18 32 Q27 42 36 32" stroke="#0D1B3E" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><div class="bub"><b>Tohle ti jde rychle!</b> Přidávám úroveň 3. Další úloha je jako u přijímaček.</div></div>
+          <div class="k" style="margin-top:8px"><div class="hl"><span class="cip">Testová úloha CERMAT</span><span>⭐⭐⭐</span></div><div class="zad" style="font-size:15px">Bazén tvaru kvádru se plní dvěma přítoky…</div></div>
+          <div class="btn" style="margin-top:auto">Pokračovat →</div>
+        </div></div>
+        <figcaption><b>3 · Přechod o úroveň výš</b>Krátká zpráva od Hexíka. Po zvládnutí nejvyšší úrovně přijde testová úloha.</figcaption>
+      </figure>
+
+      <figure class="tel" style="margin:0">
+        <div class="ram"><div class="obr">
+          <span class="ukazka">Ukázka</span>
+          <div class="hl"><span>Hexík vysvětluje · Lichoběžník</span><span>✕</span></div>
+          <div class="krok"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+          <svg viewBox="0 0 260 150" width="100%" role="img" aria-label="Pravoúhlý lichoběžník s vyznačenou výškou">
+            <polygon points="30,120 230,120 170,30 30,30" fill="#EEEDFC" stroke="#5B55D6" stroke-width="3"/>
+            <line x1="170" y1="30" x2="170" y2="120" stroke="#F5A623" stroke-width="3" stroke-dasharray="6 5"/>
+            <rect x="30" y="106" width="14" height="14" fill="none" stroke="#5B55D6" stroke-width="2"/>
+            <text x="12" y="80" font-size="15" font-weight="700" fill="#F5A623">d</text>
+            <text x="176" y="82" font-size="15" font-weight="700" fill="#F5A623">v</text>
+            <text x="120" y="142" font-size="13" fill="#0D1B3E">a = 20 cm</text>
+            <text x="85" y="22" font-size="13" fill="#0D1B3E">c = 14 cm</text>
+            <text x="205" y="78" font-size="13" fill="#0D1B3E">b = 10</text>
+          </svg>
+          <div class="hx"><svg viewBox="0 0 54 54" width="54" height="54" aria-hidden="true"><polygon points="27,3 49,15 49,39 27,51 5,39 5,15" fill="#B9B2FF" stroke="#8C84F0" stroke-width="2"/><circle cx="20" cy="25" r="3.2" fill="#0D1B3E"/><circle cx="34" cy="25" r="3.2" fill="#0D1B3E"/><path d="M20 34 Q27 39 34 34" stroke="#0D1B3E" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><div class="bub"><b>Všimni si:</b> levá strana <b>d</b> svírá se základnou pravý úhel. Je tedy stejně dlouhá jako výška <b>v</b>. Výšku najdeme v trojúhelníku vpravo.</div></div>
+          <div class="k"><span style="font-weight:700">Zkus sám: jak dlouhá je spodní odvěsna toho trojúhelníku?</span><div class="hod"><div>6 cm</div><div>14 cm</div><div>20 cm</div></div></div>
+          <div class="btn nav">Další krok</div>
+        </div></div>
+        <figcaption><b>4 · Hexík vysvětluje</b>3–5 kroků s obrázkem a „zkus sám“. Při volbě Začínám, po 2 chybách, nebo tlačítkem Vysvětli mi to.</figcaption>
+      </figure>
+
+      <figure class="tel" style="margin:0">
+        <div class="ram"><div class="obr">
+          <span class="ukazka">Ukázka</span>
+          <div class="k" style="align-items:center;text-align:center;gap:6px">
+            <span style="font-size:13px;font-weight:700;color:#5A6480">Trénink hotový</span>
+            <b style="font-size:22px">6 ze 7 správně</b>
+            <span style="color:#5A6480;font-size:13.5px">Objem a povrch: úroveň 1 → <b style="color:#14753A">úroveň 3</b></span>
+            <div class="urb" style="width:100%"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+          </div>
+          <div class="k"><b>Jaké to bylo?</b><div class="hod"><div>Lehké</div><div style="border-color:#5B55D6;background:#F6F5FF">Akorát</div><div>Těžké</div></div><span class="maly">Jedno klepnutí, pomůže to vybírat úlohy.</span></div>
+          <div class="btn">Ještě jeden trénink</div>
+          <div class="btn sek">Zkusit testové úlohy</div>
+          <div class="btn sek">Jiná dovednost</div>
+        </div></div>
+        <figcaption><b>5 · Konec tréninku</b>Kam se žák posunul a jedno klepnutí „lehké / akorát / těžké“.</figcaption>
+      </figure>
+
+      <figure class="tel" style="margin:0">
+        <div class="ram"><div class="obr">
+          <span class="ukazka">Ukázka</span>
+          <div class="hl"><span>Diagnostika hotová</span><span>9. třída</span></div>
+          <b style="font-size:19px">Tady začneš</b>
+          <div class="k" style="gap:0">
+            <div class="tema"><span>Zlomky</span><span class="ur u2">Střední</span></div>
+            <div class="tema"><span>Výrazy</span><span class="ur u3">Těžká</span></div>
+            <div class="tema"><span>Rovnice</span><span class="ur u1">Lehká</span></div>
+            <div class="tema"><span>Geometrie</span><span class="ur u0">Úplné základy</span></div>
+            <div class="tema"><span>Slovní úlohy</span><span class="ur u2">Střední</span></div>
+            <div class="tema"><span>Úhly</span><span class="ur u1">Lehká</span></div>
+          </div>
+          <div class="hx"><svg viewBox="0 0 54 54" width="54" height="54" aria-hidden="true"><polygon points="27,3 49,15 49,39 27,51 5,39 5,15" fill="#B9B2FF" stroke="#8C84F0" stroke-width="2"/><circle cx="20" cy="25" r="3.2" fill="#0D1B3E"/><circle cx="34" cy="25" r="3.2" fill="#0D1B3E"/><path d="M20 34 Q27 40 34 34" stroke="#0D1B3E" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><div class="bub">Geometrii začneme od základů a vysvětlím ti ji. Výrazy ti jdou, tam rovnou na těžké.</div></div>
+          <div class="btn">Začít s geometrií</div>
+        </div></div>
+        <figcaption><b>6 · Diagnostika rozřadí</b>Místo procent úroveň pro každé téma, odkud trénink začne.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="mriz">
+    <div class="blok">
+      <h2>Plán</h2>
+      <div class="faze">
+        <div><span class="stitek st-ok">hned, bez změny vzhledu</span><b>T1 · Opravy a měření</b><span class="tlum" style="font-size:14px">Měření času první úlohy, obnova tréninku, pestrost (max 2 stejné šablony, střídání podtémat), „Nezačato“ místo 0 %, admin Učení → Trénink. Asi 1 den.</span></div>
+        <div><span class="stitek">po schválení</span><b>T2 · Přizpůsobivý trénink</b><span class="tlum" style="font-size:14px">Algoritmus podle času, okno „Jak ti to jde?“, úroveň 0, konec tréninku s hodnocením, první dávka přeřazení obsahu. Asi 3 dny.</span></div>
+        <div><span class="stitek">po schválení</span><b>T3 · Hexík vysvětluje</b><span class="tlum" style="font-size:14px">Engine vysvětlení a prvních 10 dovedností. Texty ty nebo Gemini, obrázky a interakci já. Asi 3–4 dny a obsah.</span></div>
+        <div><span class="stitek">po schválení</span><b>T4 · Nová diagnostika</b><span class="tlum" style="font-size:14px">Adaptivní diagnostika s výsledkem „tady začneš“. Asi 2 dny.</span></div>
+      </div>
+      <p class="tlum" style="font-size:14px">Souběžně Gemini: úroveň 0 a úroveň 3 pro 5. třídu (zadání 02 připravím po schválení). Online test 12. 12. má přednost, T2 a T3 stihnu do Vánoc. Admin fáze C se posune o tyto dny, termín 22. 2. platí.</p>
+    </div>
+    <div class="blok">
+      <h2>Co potřebuju rozhodnout</h2>
+      <div class="rozh">
+        <div><span class="c">1</span><div><b>Schválit pravidla algoritmu A</b><p class="tlum">Hlavně „rychle = do poloviny očekávaného času“ a „2 chyby po sobě = o úroveň níž“. Hodnoty půjdou ladit v adminu.</p></div></div>
+        <div><span class="c">2</span><div><b>„Jak ti to jde?“ jen poprvé</b><p class="tlum">Doporučuju jen při prvním vstupu do dovednosti, ne před každým tréninkem.</p></div></div>
+        <div><span class="c">3</span><div><b>Název úrovně 0</b><p class="tlum">„Úplné základy“ (doporučuju), nebo „Začínám“.</p></div></div>
+        <div><span class="c">4</span><div><b>Začít T1 hned</b><p class="tlum">T1 je oprava a měření, vzhled se skoro nemění. Můžu začít, zatímco schvaluješ zbytek.</p></div></div>
+        <div><span class="c">5</span><div><b>Kdo píše texty vysvětlení</b><p class="tlum">Ty, Gemini podle šablony, nebo já s tvou kontrolou.</p></div></div>
+      </div>
+    </div>
+  </section>
+</div>
