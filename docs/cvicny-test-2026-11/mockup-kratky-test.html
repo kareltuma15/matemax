@@ -1,0 +1,206 @@
+<title>Krátký cvičný test MateMax</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800;900&display=swap">
+<style>
+/* Rozvržení: co se mění → obrazovky žáka v telefonech → co rozhodnout. Barvy MateMaxu. */
+:root {
+  --bg: #F3F5FA; --plocha: #FFFFFF; --text: #0D1B3E; --tlum: #5A6480; --linka: #E2E5EE;
+  --navy: #0D1B3E; --oranz: #F5A623; --fialova: #5B55D6; --fialova-sv: #EEEDFC; --modra: #2E6DA4;
+  --ok: #1F8A4C; --ok-sv: #E5F5EC; --pozor: #B45309; --pozor-sv: #FFF3E0; --ram: #0D1B3E;
+  --pismo: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0B1020; --plocha: #151B2E; --text: #E8EBF5; --tlum: #A4ACC4; --linka: #2A3350;
+  --fialova: #9C97F2; --fialova-sv: #25234A; --modra: #7FB2E5; --ok: #5CCB8A; --ok-sv: #12301F;
+  --pozor: #F0A85A; --pozor-sv: #33240F; --ram: #2A3350; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0B1020; --plocha: #151B2E; --text: #E8EBF5; --tlum: #A4ACC4; --linka: #2A3350;
+  --fialova: #9C97F2; --fialova-sv: #25234A; --modra: #7FB2E5; --ok: #5CCB8A; --ok-sv: #12301F;
+  --pozor: #F0A85A; --pozor-sv: #33240F; --ram: #2A3350; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font-family: var(--pismo); font-size: 15px; line-height: 1.55; }
+.s { max-width: 1180px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 30px; }
+h1 { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.12; margin: 0; letter-spacing: -.015em; text-wrap: balance; }
+h2 { font-size: 22px; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.tlum { color: var(--tlum); }
+.stitek { display: inline-flex; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 10px; background: var(--fialova-sv); color: var(--fialova); align-self: flex-start; }
+.uvod { display: flex; flex-direction: column; gap: 12px; max-width: 72ch; }
+.porovnani { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px; }
+.blok { background: var(--plocha); border: 1px solid var(--linka); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.blok.novy { box-shadow: inset 0 0 0 2px var(--fialova); }
+.fakta { display: flex; flex-wrap: wrap; gap: 6px; }
+.fakta span { font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--bg); border: 1px solid var(--linka); }
+ul.sez { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.telefony { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 22px; }
+.tel { display: flex; flex-direction: column; gap: 8px; margin: 0; }
+.tel > figcaption { font-size: 13.5px; color: var(--tlum); }
+.tel > figcaption b { color: var(--text); display: block; font-size: 15px; }
+.ram { background: var(--ram); border-radius: 28px; padding: 9px; }
+/* Obrazovky žáka jsou vždy ve světlých barvách appky */
+.obr { background: #F7F8FC; border-radius: 21px; overflow: hidden; min-height: 580px; padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; color: #0D1B3E; font-size: 14px; }
+.obr .k { background: #fff; border: 1px solid #E4E6EF; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.obr .k.hl { border: 2px solid #5B55D6; }
+.obr .nad { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #5A6480; }
+.obr .nazev { font-size: 17px; font-weight: 900; line-height: 1.25; }
+.obr .mal { font-size: 12.5px; color: #5A6480; line-height: 1.4; }
+.obr .cipy { display: flex; flex-wrap: wrap; gap: 5px; }
+.obr .cipy i { font-style: normal; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #EEF1F7; color: #3A4563; }
+.obr .zdarma { background: #E2F4E9 !important; color: #14753A !important; }
+.obr .btn { border-radius: 14px; padding: 12px; text-align: center; font-weight: 800; background: #F5A623; color: #0D1B3E; }
+.obr .btn.sek { background: #fff; border: 1.5px solid #E4E6EF; font-weight: 700; }
+.obr .ok { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px; align-items: center; border: 1.5px solid #E4E6EF; background: #fff; border-radius: 14px; padding: 10px 12px; }
+.obr .ok.vyb { border-color: #5B55D6; background: #F6F5FF; }
+.obr .ok .z { width: 22px; height: 22px; border-radius: 7px; border: 2px solid #C9CEDC; display: grid; place-items: center; font-size: 13px; font-weight: 900; color: #fff; }
+.obr .ok.vyb .z { background: #5B55D6; border-color: #5B55D6; }
+.obr .ok b { font-size: 14px; }
+.obr .ok small { font-size: 11px; font-weight: 800; color: #B45309; background: #FFF3E0; border-radius: 999px; padding: 2px 7px; }
+.obr .lista { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 800; color: #5A6480; }
+.obr .cas { font-variant-numeric: tabular-nums; background: #0D1B3E; color: #fff; border-radius: 999px; padding: 3px 10px; }
+.obr .postup { display: flex; gap: 4px; }
+.obr .postup i { flex: 1; height: 6px; border-radius: 9px; background: #E4E6EF; }
+.obr .postup i.on { background: #5B55D6; }
+.obr .zad { font-size: 16px; font-weight: 800; line-height: 1.4; }
+.obr .ae { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: center; border: 1.5px solid #E4E6EF; border-radius: 12px; padding: 9px 11px; background: #fff; font-weight: 700; }
+.obr .ae i { font-style: normal; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: #EEEDFC; color: #5B55D6; font-weight: 900; }
+.obr .velke { font-size: 40px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+.obr .radek { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: 13.5px; padding: 7px 0; border-top: 1px solid #EEF0F5; }
+.obr .radek:first-child { border-top: 0; }
+.obr .pruh { height: 6px; border-radius: 9px; background: #E4E6EF; overflow: hidden; grid-column: 1 / -1; }
+.obr .pruh i { display: block; height: 100%; border-radius: 9px; }
+.ukazka { font-size: 11px; font-weight: 700; color: #B45309; background: #FFF3E0; border-radius: 8px; padding: 4px 8px; align-self: flex-start; }
+.rozh > div { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px 0; border-top: 1px solid var(--linka); }
+.rozh > div:first-child { border-top: 0; }
+.rozh .c { width: 30px; height: 30px; border-radius: 9px; background: var(--fialova); color: #fff; display: grid; place-items: center; font-weight: 800; }
+.rozh b { display: block; }
+</style>
+
+<main class="s">
+  <header class="uvod">
+    <span class="stitek">Mockup ke schválení · 29. 11. 2026</span>
+    <h1>Krátký cvičný test: tři témata za 25 minut</h1>
+    <p class="tlum">Dnes je cvičný test pro 5. třídu celý test přijímaček (70 minut) a skoro nikdo ho nedopíše. Navrhuju, aby se „cvičný test“ v MateMaxu stal krátkým testem na vybraná témata. Celý test zůstane jako generálka.</p>
+  </header>
+
+  <section class="porovnani" aria-label="Dva testy">
+    <div class="blok novy">
+      <span class="stitek">Nové · hlavní volba</span>
+      <h2>Cvičný test</h2>
+      <p>Žák si vybere 3 témata (appka navrhne nejslabší podle diagnostiky). Úlohy jsou ve formátech jako u přijímaček, s body a řešením hned po odevzdání.</p>
+      <div class="fakta"><span>3 témata</span><span>6 úloh</span><span>25 minut</span><span>body jako u přijímaček</span><span>zdarma</span></div>
+      <ul class="sez tlum">
+        <li>Na každý týden, vejde se mezi úkoly.</li>
+        <li>Pro 5. i 9. třídu (u 9. třídy nahradí dnešních 15 úloh bez formátů přijímaček).</li>
+        <li>Výsledek ukáže body za každé téma a pošle do tréninku toho nejslabšího.</li>
+      </ul>
+    </div>
+    <div class="blok">
+      <span class="stitek">Zůstává</span>
+      <h2>Celý test doma (generálka)</h2>
+      <p>Celý test jako u přijímaček. Před zkouškou ho dítě potřebuje aspoň jednou, protože si vyzkouší, jak vydrží celý čas.</p>
+      <div class="fakta"><span>5. tř.: 14 úloh</span><span>9. tř.: 16 úloh</span><span>70 minut</span><span>50 bodů</span></div>
+      <ul class="sez tlum">
+        <li>Novinka: půjde přerušit a dokončit později.</li>
+        <li>Rozepsaný test se po vypršení času nezapíše jako 0 bodů.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <h2>Obrazovky žáka</h2>
+    <div class="telefony">
+      <figure class="tel">
+        <div class="ram"><div class="obr">
+          <span class="ukazka">Ukázka · 5. třída</span>
+          <p class="nad">Testy</p>
+          <div class="k hl">
+            <p class="nad">Zkoušej na čas</p>
+            <p class="nazev">⏱️ Cvičný test</p>
+            <p class="mal">Vyber si 3 témata. Úlohy jako u přijímaček, body a řešení hned.</p>
+            <div class="cipy"><i>3 témata</i><i>6 úloh</i><i>25 minut</i><i class="zdarma">Zdarma</i></div>
+            <span class="btn">Vybrat témata</span>
+          </div>
+          <div class="k">
+            <p class="nad">Generálka</p>
+            <p class="nazev">🏁 Celý test doma</p>
+            <p class="mal">Celý test jako u přijímaček. Jde přerušit a dokončit později.</p>
+            <div class="cipy"><i>14 úloh</i><i>70 minut</i><i>50 bodů</i></div>
+            <span class="btn sek">Spustit celý test</span>
+          </div>
+          <div class="k">
+            <p class="nad">Zjisti, kde jsi</p>
+            <p class="nazev">🧭 Krátká diagnostika</p>
+          </div>
+        </div></div>
+        <figcaption><b>1 · Stránka Testy</b>Cvičný test nahoře jako hlavní volba, celý test pod ním.</figcaption>
+      </figure>
+
+      <figure class="tel">
+        <div class="ram"><div class="obr">
+          <span class="ukazka">Ukázka</span>
+          <p class="nazev">Která 3 témata?</p>
+          <p class="mal">Předvybral jsem ta, kde ti diagnostika šla nejmíň. Klidně je změň.</p>
+          <div class="ok vyb"><span class="z">✓</span><b>Zlomky</b><small>slabší</small></div>
+          <div class="ok vyb"><span class="z">✓</span><b>Slovní úlohy</b><small>slabší</small></div>
+          <div class="ok vyb"><span class="z">✓</span><b>Obsah a obvod</b><small>slabší</small></div>
+          <div class="ok"><span class="z"></span><b>Počítání s čísly</b><span></span></div>
+          <div class="ok"><span class="z"></span><b>Jednotky, čas a peníze</b><span></span></div>
+          <div class="ok"><span class="z"></span><b>Tělesa</b><span></span></div>
+          <div class="ok"><span class="z"></span><b>Rýsování</b><span></span></div>
+          <div class="ok"><span class="z"></span><b>Grafy a tabulky</b><span></span></div>
+          <span class="btn">Začít test · 25 minut</span>
+        </div></div>
+        <figcaption><b>2 · Výběr témat</b>Přesně 3. Bez diagnostiky nic předvybrané není.</figcaption>
+      </figure>
+
+      <figure class="tel">
+        <div class="ram"><div class="obr">
+          <span class="ukazka">Ukázka</span>
+          <div class="lista"><span>Úloha 3 ze 6 · Slovní úlohy</span><span class="cas">18:42</span></div>
+          <div class="postup"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+          <div class="k">
+            <p class="nad">2 body</p>
+            <p class="zad">Turistický oddíl ušel za 3 hodiny 12 km. Kolik kilometrů ujde za 5 hodin, když půjde stejně rychle?</p>
+            <div class="ae"><i>A</i>15 km</div>
+            <div class="ae"><i>B</i>18 km</div>
+            <div class="ae"><i>C</i>20 km</div>
+            <div class="ae"><i>D</i>24 km</div>
+            <div class="ae"><i>E</i>jiný počet</div>
+          </div>
+          <p class="mal" style="text-align:center">Mezi úlohami jde přeskakovat. Řešení uvidíš až po odevzdání, jako u přijímaček.</p>
+        </div></div>
+        <figcaption><b>3 · Průběh testu</b>Čas běží, formáty jako u přijímaček (otevřená odpověď, A–E, ANO/NE, přiřazování).</figcaption>
+      </figure>
+
+      <figure class="tel">
+        <div class="ram"><div class="obr">
+          <span class="ukazka">Ukázka</span>
+          <p class="nad">Cvičný test hotový · 21 minut</p>
+          <p class="velke">11 <span style="font-size:18px;color:#5A6480">z 15 bodů</span></p>
+          <div class="k">
+            <div class="radek"><span>Zlomky</span><b>5 / 5</b><span class="pruh"><i style="width:100%;background:#1F8A4C"></i></span></div>
+            <div class="radek"><span>Slovní úlohy</span><b>4 / 5</b><span class="pruh"><i style="width:80%;background:#1F8A4C"></i></span></div>
+            <div class="radek"><span>Obsah a obvod</span><b>2 / 5</b><span class="pruh"><i style="width:40%;background:#B45309"></i></span></div>
+          </div>
+          <div class="k">
+            <p class="mal"><b style="color:#0D1B3E">Nejvíc bodů ti uteklo v obsahu a obvodu.</b> Projdi si řešení a pak pár úloh na trénink.</p>
+          </div>
+          <span class="btn">Trénovat obsah a obvod</span>
+          <span class="btn sek">Projít řešení</span>
+          <span class="btn sek">Jiná 3 témata</span>
+        </div></div>
+        <figcaption><b>4 · Výsledek</b>Body za každé téma a rovnou trénink toho nejslabšího.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="blok">
+    <h2>Co potřebuju rozhodnout</h2>
+    <div class="rozh">
+      <div><span class="c">1</span><p><b>Délka: 3 témata, 6 úloh, 25 minut</b><span class="tlum">U přijímaček připadá na jednu úlohu zhruba 5 minut (70 minut na 14 úloh), tak to sedí. Body podle úloh, celkem obvykle kolem 15.</span></p></div>
+      <div><span class="c">2</span><p><b>Výběr témat: žák vybírá, appka navrhne</b><span class="tlum">Předvybraná jsou 3 nejslabší podle diagnostiky. Bez diagnostiky si vybere sám.</span></p></div>
+      <div><span class="c">3</span><p><b>Obě třídy, zdarma</b><span class="tlum">U 9. třídy nahradí dnešní test 15 úloh za 25 minut, ve kterém nejsou formáty přijímaček.</span></p></div>
+      <div><span class="c">4</span><p><b>Celý test zůstává</b><span class="tlum">Jako generálka doma. Půjde přerušit a nedopsaný test se nezapíše jako 0 bodů.</span></p></div>
+    </div>
+  </section>
+</main>
