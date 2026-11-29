@@ -2,8 +2,8 @@
   "metadata": {
     "source": "Vlastní úlohy MateMaxu pro 5. třídu ve stylu přijímaček CERMAT (okruhy: docs/CERMAT-5-ROZBOR.md)",
     "description": "Úlohy pro 5. třídu mají vlastní témata s předponou p5_ a nikdy se nemíchají s úlohami pro 9. třídu.",
-    "total": 447,
-    "updated": "2026-11-27"
+    "total": 492,
+    "updated": "2026-11-29"
   },
   "examples": [
     {
@@ -12168,6 +12168,657 @@
       "cas_sekund": 240,
       "sm2_interval": 1,
       "dovednost": "testove"
+    },
+    {
+      "id": "P5_SLV_01",
+      "tema": "p5_slovni",
+      "podtema": "p5_tempo",
+      "obtiznost": 1,
+      "zadani": "Cukrář upeče každou hodinu 16 koláčů. Kolik koláčů upeče za 6 hodin?",
+      "odpoved": "96",
+      "reseni_kroky": [
+        "16 × 6 = 96."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_02",
+      "tema": "p5_slovni",
+      "podtema": "p5_tempo",
+      "obtiznost": 1,
+      "zadani": "Cyklistka Nela ujede za 4 hodiny 48 km. Kolik km ujede stejnou rychlostí za 5 hodin?",
+      "odpoved": "60",
+      "reseni_kroky": [
+        "Za hodinu: 48 : 4 = 12 km.",
+        "Za 5 hodin: 12 × 5 = 60 km."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_03",
+      "tema": "p5_slovni",
+      "podtema": "p5_tempo",
+      "obtiznost": 1,
+      "zadani": "Kancelářská tiskárna vytiskne 9 listů za minutu. Za kolik minut vytiskne 81 listů?",
+      "odpoved": "9",
+      "reseni_kroky": [
+        "81 : 9 = 9."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_04",
+      "tema": "p5_slovni",
+      "podtema": "p5_tempo",
+      "obtiznost": 1,
+      "zadani": "Čerpadlo napustí do sudu 84 litrů vody za 6 minut. Kolik litrů vody napustí za 1 minutu?",
+      "odpoved": "14",
+      "reseni_kroky": [
+        "84 : 6 = 14."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_05",
+      "tema": "p5_slovni",
+      "podtema": "p5_tempo",
+      "obtiznost": 1,
+      "zadani": "Skladový robot přemístí 15 palet za hodinu. Kolik palet bude mít přemístěno po 4 hodinách, když jich 18 přemístil už ráno?",
+      "odpoved": "78",
+      "reseni_kroky": [
+        "Za 4 hodiny: 15 × 4 = 60 palet.",
+        "Celkem: 60 + 18 = 78 palet."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_06",
+      "tema": "p5_slovni",
+      "podtema": "p5_tempo",
+      "obtiznost": 2,
+      "zadani": "Pekařka Petra uplete 45 vánoček za 3 hodiny. Kolik vánoček uplete za 3 dny, když každý den peče 6 hodin?",
+      "odpoved": "270",
+      "reseni_kroky": [
+        "Za hodinu: 45 : 3 = 15 vánoček.",
+        "Celkem hodin: 3 × 6 = 18.",
+        "Celkem: 15 × 18 = 270."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_07",
+      "tema": "p5_slovni",
+      "podtema": "p5_tempo",
+      "obtiznost": 2,
+      "zadani": "Balička v továrně zabalí 360 čokolád za 15 minut. Kolik čokolád zabalí stejným tempem za 40 minut?",
+      "odpoved": "960",
+      "reseni_kroky": [
+        "Za minutu: 360 : 15 = 24 čokolád.",
+        "Za 40 minut: 24 × 40 = 960."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_08",
+      "tema": "p5_slovni",
+      "podtema": "p5_tempo",
+      "obtiznost": 2,
+      "zadani": "Chodec Martin ujde za 5 hodin 20 km. Za kolik hodin ujde stejným tempem trasu dlouhou 48 km?",
+      "odpoved": "12",
+      "reseni_kroky": [
+        "Za hodinu: 20 : 5 = 4 km.",
+        "Čas na 48 km: 48 : 4 = 12 hodin."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_09",
+      "tema": "p5_slovni",
+      "podtema": "p5_tempo",
+      "obtiznost": 2,
+      "zadani": "3D tiskárna vyrobí 168 součástek za 14 hodin. Kolik součástek vyrobí za 10 hodin, pokud 2 hodiny z toho probíhala údržba?",
+      "odpoved": "96",
+      "reseni_kroky": [
+        "Za hodinu: 168 : 14 = 12 kusů.",
+        "Čas provozu: 10 - 2 = 8 hodin.",
+        "Celkem: 12 × 8 = 96."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_10",
+      "tema": "p5_slovni",
+      "podtema": "p5_tempo",
+      "obtiznost": 2,
+      "zadani": "Kombajn sklidí 180 arů pole za 6 hodin. Za kolik hodin sklidí stejným tempem pole o rozloze 450 arů?",
+      "odpoved": "15",
+      "reseni_kroky": [
+        "Za hodinu: 180 : 6 = 30 arů.",
+        "Celkový čas: 450 : 30 = 15 hodin."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_11",
+      "tema": "p5_slovni",
+      "podtema": "p5_tempo",
+      "obtiznost": 3,
+      "zadani": "První čerpadlo vyčerpá bazén s 1200 litry vody za 15 hodin, druhé za 30 hodin. Za kolik hodin bazén vyčerpají obě čerpadla současně?",
+      "odpoved": "10",
+      "reseni_kroky": [
+        "První za hodinu: 1200 : 15 = 80 l.",
+        "Druhé: 1200 : 30 = 40 l.",
+        "Společně: 80 + 40 = 120 l.",
+        "Čas: 1200 : 120 = 10 hodin."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_12",
+      "tema": "p5_slovni",
+      "podtema": "p5_tempo",
+      "obtiznost": 3,
+      "zadani": "Dva roboti skládají 320 krabic. První složí 25 krabic za hodinu a pracoval 2 hodiny sám, pak se přidal druhý s tempem 20 krabic za hodinu. Za kolik hodin bylo všech 320 krabic složeno?",
+      "odpoved": "8",
+      "reseni_kroky": [
+        "První sám: 2 × 25 = 50 krabic.",
+        "Zbývá: 320 - 50 = 270.",
+        "Společně za hodinu: 25 + 20 = 45.",
+        "Společný čas: 270 : 45 = 6 hodin.",
+        "Celkem: 2 + 6 = 8 hodin."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_13",
+      "tema": "p5_slovni",
+      "podtema": "p5_tempo",
+      "obtiznost": 2,
+      "zadani": "Cyklista Adam má ujet 84 km. První 3 hodiny jel rychlostí 16 km za hodinu, pak zrychlil na 18 km za hodinu. Za kolik hodin ujel celou trasu?",
+      "odpoved": "5",
+      "reseni_kroky": [
+        "První část: 3 × 16 = 48 km.",
+        "Zbývá: 84 - 48 = 36 km.",
+        "Druhá část: 36 : 18 = 2 hodiny.",
+        "Celkem: 3 + 2 = 5 hodin."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_14",
+      "tema": "p5_slovni",
+      "podtema": "p5_tempo",
+      "obtiznost": 3,
+      "zadani": "Dvě pekárny upečou za den dohromady 460 chlebů. Větší pekárna upeče denně o 60 chlebů více než menší. Kolik chlebů upeče větší pekárna za 4 dny?",
+      "odpoved": "1040",
+      "reseni_kroky": [
+        "Menší za den: (460 - 60) : 2 = 200 chlebů.",
+        "Větší za den: 200 + 60 = 260 chlebů.",
+        "Za 4 dny: 260 × 4 = 1040."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_15",
+      "tema": "p5_slovni",
+      "podtema": "p5_tempo",
+      "obtiznost": 2,
+      "zadani": "Do prázdné kašny přitéká 50 litrů vody za minutu, ale odtokem uniká 20 litrů za minutu. Za kolik minut se naplní kašna o objemu 450 litrů?",
+      "odpoved": "15",
+      "reseni_kroky": [
+        "Čistý přítok za minutu: 50 - 20 = 30 l.",
+        "Čas naplnění: 450 : 30 = 15 minut."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_16",
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 1,
+      "zadani": "Vítek koupil 4 rohlíky po 4 korunách a jogurt za 23 korun. Kolik korun zaplatil celkem?",
+      "odpoved": "39",
+      "reseni_kroky": [
+        "Rohlíky: 4 × 4 = 16 Kč.",
+        "Celkem: 16 + 23 = 39 Kč."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_17",
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 1,
+      "zadani": "Ve volejbalu získala Zuzka 21 bodů a její spoluhráčka Nela o 6 bodů méně. Kolik bodů získaly dohromady?",
+      "odpoved": "36",
+      "reseni_kroky": [
+        "Nela: 21 - 6 = 15 bodů.",
+        "Dohromady: 21 + 15 = 36 bodů."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_18",
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 1,
+      "zadani": "Na kroužek programování chodí 16 chlapců a o 4 dívky více. Kolik dětí chodí na kroužek celkem?",
+      "odpoved": "36",
+      "reseni_kroky": [
+        "Dívky: 16 + 4 = 20.",
+        "Celkem: 16 + 20 = 36 dětí."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_19",
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 1,
+      "zadani": "Kuba ujel na koloběžce v pátek 7 km a v sobotu třikrát tolik. O kolik km ujel v sobotu více než v pátek?",
+      "odpoved": "14",
+      "reseni_kroky": [
+        "V sobotu: 7 × 3 = 21 km.",
+        "Rozdíl: 21 - 7 = 14 km."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_20",
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 1,
+      "zadani": "Karolína měla 80 korun. Koupila si zmrzlinu za 35 korun a za pomoc doma dostala 50 korun. Kolik korun má teď?",
+      "odpoved": "95",
+      "reseni_kroky": [
+        "Po nákupu: 80 - 35 = 45 Kč.",
+        "Po odměně: 45 + 50 = 95 Kč."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_21",
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 2,
+      "zadani": "Třída koupila 3 velké pizzy po 220 korunách a 4 džusy po 45 korunách. Kolik korun jim vrátí z tisícikoruny?",
+      "odpoved": "160",
+      "reseni_kroky": [
+        "Pizzy: 3 × 220 = 660 Kč.",
+        "Džusy: 4 × 45 = 180 Kč.",
+        "Útrata: 660 + 180 = 840 Kč.",
+        "Vrátí: 1000 - 840 = 160 Kč."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_22",
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 2,
+      "zadani": "Žáci 5. A ušli při výzvě 280 km a 5. B o 65 km více. Třída 5. C ušla o 90 km méně než 5. B. Kolik km ušla 5. C?",
+      "odpoved": "255",
+      "reseni_kroky": [
+        "5.",
+        "B: 280 + 65 = 345 km.",
+        "5.",
+        "C: 345 - 90 = 255 km."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_23",
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 2,
+      "zadani": "Třídenní vodácký výlet má celkem 72 km. První den sjeli vodáci 22 km a druhý den o 6 km více. Kolik km jim zbývá na třetí den?",
+      "odpoved": "22",
+      "reseni_kroky": [
+        "Druhý den: 22 + 6 = 28 km.",
+        "První dva dny: 22 + 28 = 50 km.",
+        "Třetí den: 72 - 50 = 22 km."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_24",
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 2,
+      "zadani": "Veronika si šetří na kytaru za 3200 korun. Má už našetřeno 1400 korun a každý měsíc si odloží 150 korun. Za kolik měsíců bude mít na kytaru?",
+      "odpoved": "12",
+      "reseni_kroky": [
+        "Chybí: 3200 - 1400 = 1800 Kč.",
+        "Měsíců: 1800 : 150 = 12."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_25",
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 2,
+      "zadani": "V kině prodali v pátek 145 lístků, v sobotu o 55 lístků více a v neděli polovinu sobotního počtu. Kolik lístků prodali v neděli?",
+      "odpoved": "100",
+      "reseni_kroky": [
+        "V sobotu: 145 + 55 = 200 lístků.",
+        "V neděli: 200 : 2 = 100 lístků."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_26",
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 3,
+      "zadani": "Matyáš a Laura mají dohromady 640 korun. Laura má o 120 korun více než Matyáš. Kolik korun má Laura?",
+      "odpoved": "380",
+      "reseni_kroky": [
+        "Dva Matyášovy díly: 640 - 120 = 520 Kč.",
+        "Matyáš: 520 : 2 = 260 Kč.",
+        "Laura: 260 + 120 = 380 Kč."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_27",
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 3,
+      "zadani": "Tři družstva získala v soutěži celkem 240 bodů. Modří měli dvakrát tolik co Zelení a Zelení třikrát tolik co Žlutí. Kolik bodů získali Modří?",
+      "odpoved": "144",
+      "reseni_kroky": [
+        "Díly: Žlutí 1, Zelení 3, Modří 6 (celkem 10 dílů).",
+        "Jeden díl: 240 : 10 = 24 bodů.",
+        "Modří: 6 × 24 = 144 bodů."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_28",
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 3,
+      "zadani": "Dominik utratil polovinu svých peněz za sluchátka. Ze zbytku zaplatil 150 korun za oběd a zůstalo mu 110 korun. Kolik korun měl původně?",
+      "odpoved": "520",
+      "reseni_kroky": [
+        "Před obědem (polovina): 110 + 150 = 260 Kč.",
+        "Původně: 260 × 2 = 520 Kč."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_29",
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 3,
+      "zadani": "Sofie měla o 50 samolepek více než Ema. Pak dala Sofie Emě 18 samolepek. O kolik samolepek má Sofie stále více?",
+      "odpoved": "14",
+      "reseni_kroky": [
+        "Rozdíl klesne o dvojnásobek: 2 × 18 = 36.",
+        "Nový rozdíl: 50 - 36 = 14 samolepek."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_30",
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 3,
+      "zadani": "Batoh stojí pětkrát tolik co penál. Zároveň je batoh o 720 korun dražší než penál. Kolik korun stojí batoh?",
+      "odpoved": "900",
+      "reseni_kroky": [
+        "Rozdíl jsou 4 díly (5 - 1 = 4).",
+        "Penál (1 díl): 720 : 4 = 180 Kč.",
+        "Batoh: 5 × 180 = 900 Kč."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_31",
+      "tema": "p5_slovni",
+      "podtema": "p5_vek",
+      "obtiznost": 1,
+      "zadani": "Amálce je 12 let a její bratr Jonáš je o 5 let mladší. Kolik let bude Jonášovi za 8 let?",
+      "odpoved": "15",
+      "reseni_kroky": [
+        "Jonáš dnes: 12 - 5 = 7 let.",
+        "Za 8 let: 7 + 8 = 15 let."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_32",
+      "tema": "p5_slovni",
+      "podtema": "p5_vek",
+      "obtiznost": 1,
+      "zadani": "Strejdovi je 39 let a tetě je 34 let. O kolik let byl strejda starší než teta před 7 lety?",
+      "odpoved": "5",
+      "reseni_kroky": [
+        "Věkový rozdíl se nemění: 39 - 34 = 5 let."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_33",
+      "tema": "p5_slovni",
+      "podtema": "p5_hmotnosti",
+      "obtiznost": 1,
+      "zadani": "Plný kufr váží 4200 gramů a prázdný kufr váží 900 gramů. Kolik gramů váží oblečení v kufru?",
+      "odpoved": "3300",
+      "reseni_kroky": [
+        "4200 - 900 = 3300 g."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_34",
+      "tema": "p5_slovni",
+      "podtema": "p5_hmotnosti",
+      "obtiznost": 1,
+      "zadani": "Pět stejných banánů váží dohromady 850 gramů. Kolik gramů váží jeden banán?",
+      "odpoved": "170",
+      "reseni_kroky": [
+        "850 : 5 = 170 g."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_35",
+      "tema": "p5_slovni",
+      "podtema": "p5_vek",
+      "obtiznost": 1,
+      "zadani": "Dědečkovi bylo před 4 lety 66 let. Kolik let mu bude za 7 let?",
+      "odpoved": "77",
+      "reseni_kroky": [
+        "Dnes: 66 + 4 = 70 let.",
+        "Za 7 let: 70 + 7 = 77 let."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_36",
+      "tema": "p5_slovni",
+      "podtema": "p5_vek",
+      "obtiznost": 2,
+      "zadani": "Babičce je 64 let a jejímu vnukovi Tadeášovi je 10 let. Za kolik let bude součet jejich věků přesně 90 let?",
+      "odpoved": "8",
+      "reseni_kroky": [
+        "Součet dnes: 64 + 10 = 74 let.",
+        "Chybí: 90 - 74 = 16 let.",
+        "Oba stárnou současně (o 2 roky za rok): 16 : 2 = 8 let."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_37",
+      "tema": "p5_slovni",
+      "podtema": "p5_hmotnosti",
+      "obtiznost": 2,
+      "zadani": "Košík s 15 stejnými broskvemi váží celkem 2550 gramů. Prázdný košík váží 300 gramů. Kolik gramů váží jedna broskev?",
+      "odpoved": "150",
+      "reseni_kroky": [
+        "Samotné broskve: 2550 - 300 = 2250 g.",
+        "Jedna broskev: 2250 : 15 = 150 g."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_38",
+      "tema": "p5_slovni",
+      "podtema": "p5_vek",
+      "obtiznost": 2,
+      "zadani": "Tři sestry mají dohromady 36 let. Nejstarší je 17 let a nejmladší 8 let. Kolik let bude prostřední sestře za 5 let?",
+      "odpoved": "16",
+      "reseni_kroky": [
+        "Dvě sestry: 17 + 8 = 25 let.",
+        "Prostřední dnes: 36 - 25 = 11 let.",
+        "Za 5 let: 11 + 5 = 16 let."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_39",
+      "tema": "p5_slovni",
+      "podtema": "p5_hmotnosti",
+      "obtiznost": 2,
+      "zadani": "Tři stejné dýně a jeden celer váží dohromady 7400 gramů. Celer váží 800 gramů. Kolik gramů váží jedna dýně?",
+      "odpoved": "2200",
+      "reseni_kroky": [
+        "Tři dýně: 7400 - 800 = 6600 g.",
+        "Jedna dýně: 6600 : 3 = 2200 g."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_40",
+      "tema": "p5_slovni",
+      "podtema": "p5_vek",
+      "obtiznost": 2,
+      "zadani": "Natálce je 11 let a její maminka je čtyřikrát starší. Kolik let jim bylo dohromady před 4 lety?",
+      "odpoved": "47",
+      "reseni_kroky": [
+        "Maminka dnes: 11 × 4 = 44 let.",
+        "Dohromady dnes: 11 + 44 = 55 let.",
+        "Před 4 lety (obě o 4 méně): 55 - 8 = 47 let."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_41",
+      "tema": "p5_slovni",
+      "podtema": "p5_hmotnosti",
+      "obtiznost": 3,
+      "zadani": "Batoh a spacák váží dohromady 2600 gramů. Batoh je o 400 gramů těžší než spacák. Kolik gramů váží spacák?",
+      "odpoved": "1100",
+      "reseni_kroky": [
+        "Dvě hmotnosti spacáku: 2600 - 400 = 2200 g.",
+        "Spacák: 2200 : 2 = 1100 g."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_42",
+      "tema": "p5_slovni",
+      "podtema": "p5_vek",
+      "obtiznost": 3,
+      "zadani": "Tatínkovi je 38 let a synovi Štěpánovi 10 let. Za kolik let bude tatínek přesně třikrát starší než Štěpán?",
+      "odpoved": "4",
+      "reseni_kroky": [
+        "Věkový rozdíl je stále 38 - 10 = 28 let.",
+        "Až bude 3× starší, rozdíl jsou 2 díly.",
+        "Štěpán (1 díl): 28 : 2 = 14 let.",
+        "Za kolik let: 14 - 10 = 4 roky."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_43",
+      "tema": "p5_slovni",
+      "podtema": "p5_hmotnosti",
+      "obtiznost": 3,
+      "zadani": "Plná konvice s čajem váží 1500 gramů. Když se polovina čaje vypije, váží konvice se zbytkem čaje 950 gramů. Kolik gramů váží prázdná konvice?",
+      "odpoved": "400",
+      "reseni_kroky": [
+        "Polovina čaje: 1500 - 950 = 550 g.",
+        "Celý čaj: 550 × 2 = 1100 g.",
+        "Prázdná konvice: 1500 - 1100 = 400 g."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_44",
+      "tema": "p5_slovni",
+      "podtema": "p5_vek",
+      "obtiznost": 3,
+      "zadani": "Dnes je mamince a dceři dohromady 46 let. Za 5 let bude maminka třikrát starší než dcera. Kolik let je dceři dnes?",
+      "odpoved": "9",
+      "reseni_kroky": [
+        "Součet za 5 let: 46 + 5 + 5 = 56 let.",
+        "Součet tvoří 4 díly, dcera za 5 let (1 díl): 56 : 4 = 14 let.",
+        "Dnes: 14 - 5 = 9 let."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SLV_45",
+      "tema": "p5_slovni",
+      "podtema": "p5_hmotnosti",
+      "obtiznost": 3,
+      "zadani": "Krabice s 5 stejnými hrnky váží 1950 gramů. Stejná krabice s 8 takovými hrnky váží 2850 gramů. Kolik gramů váží prázdná krabice?",
+      "odpoved": "450",
+      "reseni_kroky": [
+        "3 hrnky navíc: 2850 - 1950 = 900 g.",
+        "Jeden hrnek: 900 : 3 = 300 g.",
+        "Pět hrnků: 5 × 300 = 1500 g.",
+        "Prázdná krabice: 1950 - 1500 = 450 g."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
     },
     {
       "id": "P5_VIC_24",
