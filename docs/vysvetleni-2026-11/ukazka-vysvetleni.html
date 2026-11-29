@@ -1,0 +1,271 @@
+<title>Hexík vysvětluje</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800;900&display=swap">
+<style>
+/* Rozvržení: úvod → telefon s vysvětlením (přepínání tří ukázek) → jak to bude fungovat → rozhodnutí. Barvy MateMaxu. */
+:root {
+  --bg: #F3F5FA; --plocha: #FFFFFF; --text: #0D1B3E; --tlum: #5A6480; --linka: #E2E5EE;
+  --navy: #0D1B3E; --oranz: #F5A623; --fialova: #5B55D6; --fialova-sv: #EEEDFC; --ram: #0D1B3E;
+  --pismo: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0B1020; --plocha: #151B2E; --text: #E8EBF5; --tlum: #A4ACC4; --linka: #2A3350;
+  --fialova: #9C97F2; --fialova-sv: #25234A; --ram: #2A3350; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0B1020; --plocha: #151B2E; --text: #E8EBF5; --tlum: #A4ACC4; --linka: #2A3350;
+  --fialova: #9C97F2; --fialova-sv: #25234A; --ram: #2A3350; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font-family: var(--pismo); font-size: 15px; line-height: 1.55; }
+.s { max-width: 1100px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 28px; }
+h1 { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.12; margin: 0; letter-spacing: -.015em; text-wrap: balance; }
+h2 { font-size: 21px; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.tlum { color: var(--tlum); }
+.stitek { display: inline-flex; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 10px; background: var(--fialova-sv); color: var(--fialova); align-self: flex-start; }
+.uvod { display: flex; flex-direction: column; gap: 12px; max-width: 70ch; }
+.hlavni { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 820px) { .hlavni { grid-template-columns: minmax(0, 1fr); } }
+.taby { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab { font: inherit; font-weight: 800; font-size: 14px; border-radius: 999px; padding: 7px 14px; border: 1.5px solid var(--linka); background: var(--plocha); color: var(--text); cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.tab:focus-visible, .btn:focus-visible, .vol:focus-visible { outline: 3px solid var(--oranz); outline-offset: 2px; }
+.ram { background: var(--ram); border-radius: 30px; padding: 10px; max-width: 380px; width: 100%; }
+/* Obrazovka žáka je vždy ve světlých barvách appky */
+.obr { background: #F7F8FC; border-radius: 22px; overflow: hidden; min-height: 640px; padding: 16px 14px 18px; display: flex; flex-direction: column; gap: 12px; color: #0D1B3E; }
+.hlava { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hlava b { font-size: 13px; font-weight: 800; color: #5A6480; }
+.zavrit { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: #EDEFF5; color: #5A6480; font-weight: 900; }
+.tecky { display: flex; gap: 5px; }
+.tecky i { width: 20px; height: 6px; border-radius: 9px; background: #E4E6EF; }
+.tecky i.on { background: #5B55D6; }
+.platno { background: #fff; border: 1px solid #E4E6EF; border-radius: 18px; padding: 8px; }
+.platno svg { width: 100%; height: auto; display: block; }
+.hx { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; align-items: end; }
+.bub { background: #fff; border: 1px solid #E4E6EF; border-radius: 16px 16px 16px 4px; padding: 11px 13px; font-size: 15px; line-height: 1.45; font-weight: 600; min-height: 72px; }
+.bub b { color: #5B55D6; }
+.otazka { display: flex; flex-direction: column; gap: 8px; }
+.volby { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.vol { font: inherit; font-weight: 800; font-size: 16px; padding: 11px 6px; border-radius: 12px; border: 1.5px solid #E4E6EF; background: #fff; color: #0D1B3E; cursor: pointer; }
+.vol.ok { border-color: #1F8A4C; background: #E2F4E9; color: #14753A; }
+.vol.ne { border-color: #D14343; background: #FDECEC; color: #B4232F; }
+.zpet { font-size: 13px; font-weight: 700; padding: 9px 12px; border-radius: 12px; }
+.odezva { font-size: 14px; font-weight: 700; border-radius: 12px; padding: 9px 12px; }
+.odezva.ok { background: #E2F4E9; color: #14753A; }
+.odezva.ne { background: #FFF3E0; color: #8A4B00; }
+.ovl { display: grid; grid-template-columns: auto 1fr; gap: 8px; margin-top: auto; }
+.btn { font: inherit; border: 0; border-radius: 14px; padding: 13px 16px; font-weight: 900; font-size: 16px; cursor: pointer; }
+.btn.hl { background: #F5A623; color: #0D1B3E; }
+.btn.sek { background: #fff; border: 1.5px solid #E4E6EF; color: #0D1B3E; font-weight: 700; }
+.btn:disabled { opacity: .45; cursor: default; }
+.hlas { font-size: 12.5px; color: #5A6480; text-align: center; }
+.nove { animation: objev .55s ease both; }
+.cara.nove { stroke-dasharray: 400; animation: kresli .8s ease both; }
+@keyframes objev { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes kresli { from { stroke-dashoffset: 400; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .nove, .cara.nove { animation: none; } }
+.info { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.blok { background: var(--plocha); border: 1px solid var(--linka); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+ul.sez { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.rozh > div { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start; padding: 10px 0; border-top: 1px solid var(--linka); }
+.rozh > div:first-child { border-top: 0; }
+.rozh .c { width: 28px; height: 28px; border-radius: 9px; background: var(--fialova); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+.rozh b { display: block; }
+</style>
+
+<main class="s">
+  <header class="uvod">
+    <span class="stitek">Ukázka ke schválení · 29. 11. 2026</span>
+    <h1>Hexík vysvětluje: tři vysvětlení na zkoušku</h1>
+    <p class="tlum">Obrázek se kreslí po krocích a Hexík ke každému kroku řekne jednu větu. Jeden krok je vždy „zkus sám“. Funguje to bez zvuku, tvůj hlas půjde pustit navíc. Klikej na Další.</p>
+  </header>
+
+  <section class="hlavni">
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="taby" role="tablist" aria-label="Vysvětlení">
+        <button class="tab" role="tab" id="tab-0" aria-selected="true">Lichoběžník</button>
+        <button class="tab" role="tab" id="tab-1" aria-selected="false">Objem kvádru</button>
+        <button class="tab" role="tab" id="tab-2" aria-selected="false">Sčítání zlomků</button>
+      </div>
+      <div class="ram">
+        <div class="obr" role="tabpanel" aria-live="polite">
+          <div class="hlava"><b id="nadpis"></b><span class="zavrit" aria-hidden="true">✕</span></div>
+          <div class="tecky" id="tecky"></div>
+          <div class="platno" id="platno"></div>
+          <div class="hx">
+            <svg viewBox="0 0 52 60" width="52" height="60" aria-hidden="true"><polygon points="26,2 50,15 50,43 26,56 2,43 2,15" fill="#B9B4F5"/><polygon points="26,8 44,18 44,40 26,50 8,40 8,18" fill="#D9D6FB"/><circle cx="19" cy="28" r="3.6" fill="#1E1A4A"/><circle cx="33" cy="28" r="3.6" fill="#1E1A4A"/><circle cx="20" cy="27" r="1.1" fill="#fff"/><circle cx="34" cy="27" r="1.1" fill="#fff"/><path d="M19 36 Q26 42 33 36" stroke="#1E1A4A" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="13" cy="35" r="2.6" fill="#F4A7C0" opacity=".7"/><circle cx="39" cy="35" r="2.6" fill="#F4A7C0" opacity=".7"/></svg>
+            <p class="bub" id="bublina"></p>
+          </div>
+          <div class="otazka" id="otazka" hidden></div>
+          <div class="ovl">
+            <button class="btn sek" id="zpet">Zpět</button>
+            <button class="btn hl" id="dal">Další krok</button>
+          </div>
+          <p class="hlas">🔊 Hlas: namluví Karel (text v bublině slouží jako titulky)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="info">
+      <div class="blok">
+        <h2>Kdy se vysvětlení ukáže</h2>
+        <ul class="sez">
+          <li>Při volbě <b>Začínám</b> v otázce „Jak ti to jde?“ ještě před první úlohou.</li>
+          <li>Po <b>2 chybách po sobě</b>, kdy trénink sníží úroveň. Hexík nabídne „Vysvětli mi to“.</li>
+          <li>Kdykoli tlačítkem <b>Vysvětli mi to</b> u úlohy z dané dovednosti.</li>
+        </ul>
+      </div>
+      <div class="blok">
+        <h2>Jak vznikne každé další</h2>
+        <ul class="sez">
+          <li><b>Gemini</b> napíše scénář podle šablony: 4–6 kroků, jedna věta na krok, co se má v obrázku objevit, jeden krok „zkus sám“ se třemi možnostmi.</li>
+          <li><b>Ty</b> scénář schválíš a když chceš, namluvíš věty, zhruba 10 minut na jedno vysvětlení.</li>
+          <li><b>Já</b> nakreslím obrázky ze souřadnic (aby seděla čísla), animaci a zapojím to do tréninku.</li>
+        </ul>
+      </div>
+      <div class="blok">
+        <h2>Měření</h2>
+        <p class="tlum">V adminu bude vidět, kolik žáků vysvětlení otevře, kolik dojde do konce a jestli pak správně vyřeší další úlohu. Podle toho se rozhodne, která vysvětlení dělat dál.</p>
+      </div>
+      <div class="blok">
+        <h2>Co potřebuju rozhodnout</h2>
+        <div class="rozh">
+          <div><span class="c">1</span><p><b>Styl vysvětlení</b><span class="tlum">Sedí takhle (kreslení po krocích, věta od Hexíka, „zkus sám“)? Nebo chceš víc, nebo míň kroků?</span></p></div>
+          <div><span class="c">2</span><p><b>Hlas</b><span class="tlum">Namluvíš věty sám? Stačí nahrát na telefon, jednu větu = jeden soubor, pojmenovat podle kroku.</span></p></div>
+          <div><span class="c">3</span><p><b>Další vysvětlení</b><span class="tlum">Po těchhle třech navrhuju dalších 7 do dovedností, kde žáci chybují nejvíc. Vybral bych je podle dat z logu odpovědí.</span></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  // ── Kreslení: každý krok vrací celé SVG, nové prvky mají třídu „nove“ (objeví se nebo nakreslí) ──
+  const T = (x, y, t, o) => `<text x="${x}" y="${y}" font-family="DM Sans, sans-serif" font-size="${(o && o.s) || 15}" font-weight="${(o && o.w) || 800}" fill="${(o && o.f) || "#0D1B3E"}" text-anchor="${(o && o.a) || "middle"}" class="${(o && o.n) ? "nove" : ""}">${t}</text>`;
+  const svg = (vb, obsah) => `<svg viewBox="${vb}" role="img" aria-label="Obrázek k vysvětlení">${obsah}</svg>`;
+
+  // Lichoběžník: měřítko 10 px = 1 cm. A(60,170) B(260,170) C(200,90) D(60,90); pata výšky P(200,170).
+  // a = 20, c = 14, b = |BC| = √(60² + 80²) = 100 px = 10 cm, v = 8 cm, PB = 6 cm. Obsah (20 + 14) / 2 · 8 = 136 cm².
+  function lich(k) {
+    let o = `<polygon points="60,170 260,170 200,90 60,90" fill="#EEF1FA" stroke="#0D1B3E" stroke-width="3" stroke-linejoin="round"/>`;
+    o += T(160, 192, "a = 20 cm") + T(130, 80, "c = 14 cm") + T(250, 124, "b = 10 cm", { a: "start" });
+    if (k >= 1) o += `<g class="${k === 1 ? "nove" : ""}"><line x1="60" y1="170" x2="60" y2="90" stroke="#5B55D6" stroke-width="6" stroke-linecap="round"/><rect x="60" y="156" width="14" height="14" fill="none" stroke="#5B55D6" stroke-width="2"/>${T(44, 134, "d", { f: "#5B55D6", a: "end" })}</g>`;
+    if (k >= 2) o += `<g class="${k === 2 ? "nove" : ""}"><polygon points="200,90 200,170 260,170" fill="#FFE7B8" stroke="none"/><line class="cara ${k === 2 ? "nove" : ""}" x1="200" y1="90" x2="200" y2="170" stroke="#E08A00" stroke-width="3" stroke-dasharray="6 5"/><rect x="186" y="156" width="14" height="14" fill="none" stroke="#E08A00" stroke-width="2"/>${T(190, 134, "v", { f: "#E08A00", a: "end" })}<line x1="200" y1="90" x2="260" y2="170" stroke="#0D1B3E" stroke-width="3"/></g>`;
+    if (k >= 3) o += `<g class="${k === 3 ? "nove" : ""}"><line x1="200" y1="176" x2="260" y2="176" stroke="#1F8A4C" stroke-width="5" stroke-linecap="round"/>${T(230, 212, "20 − 14 = 6 cm", { f: "#1F8A4C", s: 14 })}</g>`;
+    if (k >= 4) o += `<g class="${k === 4 ? "nove" : ""}">${T(160, 30, "v² = 10² − 6² = 64", { s: 16 })}${T(160, 52, "v = 8 cm", { f: "#E08A00", s: 17 })}</g>`;
+    if (k >= 5) o += `<g class="${k === 5 ? "nove" : ""}"><rect x="10" y="8" width="300" height="52" rx="12" fill="#E2F4E9"/>${T(160, 30, "S = (a + c) · v : 2", { s: 16 })}${T(160, 52, "S = 34 · 8 : 2 = 136 cm²", { f: "#14753A", s: 17 })}</g>`;
+    return svg("0 0 320 220", o);
+  }
+
+  // Kvádr z krychliček (izometrie): bod (i, j, k) → X = ox + (i − j)·s·0,866, Y = oy + (i + j)·s/2 − k·s
+  function kvadr(a, b, c, pocet, novaOd) {
+    const s = 26, ox = 150, oy = 70;
+    const P = (i, j, k) => `${(ox + (i - j) * s * 0.866).toFixed(1)},${(oy + (i + j) * s * 0.5 - k * s + c * s).toFixed(1)}`;
+    const kostky = [];
+    for (let k = 0; k < c; k++) for (let j = 0; j < b; j++) for (let i = 0; i < a; i++) kostky.push([i, j, k]);
+    const vid = kostky.slice(0, pocet).map((x, idx) => ({ x, idx })).sort((p, q) => p.x[2] - q.x[2] || (p.x[0] + p.x[1]) - (q.x[0] + q.x[1]));
+    let o = "";
+    for (const { x: [i, j, k], idx } of vid) {
+      const n = idx >= novaOd ? "nove" : "";
+      o += `<g class="${n}" style="animation-delay:${n ? Math.min(idx - novaOd, 12) * 40 : 0}ms">`;
+      o += `<polygon points="${P(i, j + 1, k)} ${P(i + 1, j + 1, k)} ${P(i + 1, j + 1, k + 1)} ${P(i, j + 1, k + 1)}" fill="#9AC2EA" stroke="#2E6DA4" stroke-width="1.2"/>`;
+      o += `<polygon points="${P(i + 1, j, k)} ${P(i + 1, j + 1, k)} ${P(i + 1, j + 1, k + 1)} ${P(i + 1, j, k + 1)}" fill="#6FA4D8" stroke="#2E6DA4" stroke-width="1.2"/>`;
+      o += `<polygon points="${P(i, j, k + 1)} ${P(i + 1, j, k + 1)} ${P(i + 1, j + 1, k + 1)} ${P(i, j + 1, k + 1)}" fill="#D3E5F7" stroke="#2E6DA4" stroke-width="1.2"/></g>`;
+    }
+    return o;
+  }
+  function objem(k) {
+    const kroky = [[1, 0], [4, 1], [12, 4], [24, 12], [24, 24], [24, 24]];
+    const [pocet, novaOd] = kroky[Math.min(k, kroky.length - 1)];
+    let o = kvadr(4, 3, 2, pocet, novaOd);
+    // Popisky u hran: řada 4 krychliček vede vlevo dolů, 3 řady vpravo dolů, 2 vrstvy nahoru (pravá svislá hrana)
+    if (k >= 1) o += T(110, 208, "4", { f: "#5B55D6", s: 16 });
+    if (k >= 2) o += T(228, 214, "3", { f: "#5B55D6", s: 16 });
+    if (k >= 3) o += T(256, 154, "2", { f: "#5B55D6", s: 16, a: "start" });
+    if (k === 2) o += T(160, 24, "1 vrstva: 4 · 3 = 12 krychliček", { n: true, s: 15 });
+    if (k === 3) o += T(160, 24, "2 vrstvy: 12 · 2 = 24 krychliček", { n: true, s: 15 });
+    if (k >= 4) o += `<g class="${k === 4 ? "nove" : ""}"><rect x="40" y="6" width="240" height="30" rx="10" fill="#E2F4E9"/>${T(160, 27, "V = a · b · c = 4 · 3 · 2 = 24", { f: "#14753A", s: 15 })}</g>`;
+    return svg("0 0 320 220", o);
+  }
+
+  // Zlomky: dva pruhy po 240 px; třetiny a čtvrtiny, pak dvanáctiny (20 px), pak součet 7/12.
+  function pruh(y, dily, plne, barva, n) {
+    const w = 240 / dily; let o = "";
+    for (let d = 0; d < dily; d++) o += `<rect x="${40 + d * w}" y="${y}" width="${w}" height="34" fill="${d < plne ? barva : "#fff"}" stroke="#0D1B3E" stroke-width="${n ? 1.2 : 2}" class="${n ? "nove" : ""}"/>`;
+    return o;
+  }
+  function zlomky(k) {
+    let o = "";
+    if (k <= 1) {
+      o += pruh(40, 3, 1, "#9AC2EA") + T(300, 64, "1/3", { a: "start" });
+      o += pruh(110, 4, 1, "#F7C77A") + T(300, 134, "1/4", { a: "start" });
+      if (k === 1) o += `<g class="nove"><line x1="40" y1="90" x2="120" y2="90" stroke="#D14343" stroke-width="3"/><line x1="40" y1="160" x2="100" y2="160" stroke="#D14343" stroke-width="3"/>${T(160, 200, "Díly nejsou stejně velké", { f: "#B4232F", s: 15 })}</g>`;
+    } else if (k <= 3) {
+      o += pruh(40, 12, 4, "#9AC2EA", k === 2) + T(300, 64, "4/12", { a: "start", s: 14 });
+      o += pruh(110, 12, 3, "#F7C77A", k === 2) + T(300, 134, "3/12", { a: "start", s: 14 });
+      o += T(160, 200, k === 2 ? "Každý pruh na 12 stejných dílů" : "1/3 = 4/12   a   1/4 = 3/12", { n: true, s: 15 });
+    } else {
+      let r = ""; for (let d = 0; d < 12; d++) r += `<rect x="${40 + d * 20}" y="70" width="20" height="40" fill="${d < 4 ? "#9AC2EA" : d < 7 ? "#F7C77A" : "#fff"}" stroke="#0D1B3E" stroke-width="1.2"/>`;
+      o += `<g class="${k === 4 ? "nove" : ""}">${r}</g>` + T(160, 150, "4/12 + 3/12 = 7/12", { s: 18, f: "#14753A", n: k === 4 });
+      if (k >= 5) o += T(160, 186, "Jmenovatele sjednoť, čitatele sečti.", { s: 14, n: k === 5, f: "#5A6480", w: 700 });
+    }
+    return svg("0 0 320 220", o);
+  }
+
+  const VYSVETLENI = [
+    { nadpis: "Lichoběžník · obsah", kresli: lich, kroky: [
+      { t: "Pravoúhlý lichoběžník: známe obě základny <b>a</b>, <b>c</b> a šikmé rameno <b>b</b>. Na obsah potřebujeme ještě <b>výšku</b>." },
+      { t: "Levé rameno <b>d</b> svírá se základnou pravý úhel. Je tedy stejně dlouhé jako výška." },
+      { t: "Výšku spustíme z vrcholu nahoře. Vpravo vznikne <b>pravoúhlý trojúhelník</b> a v něm výšku najdeme." },
+      { t: "Zkus sám: jak dlouhá je spodní odvěsna toho trojúhelníku?", otazka: { moznosti: ["6 cm", "14 cm", "20 cm"], spravna: 0, ok: "Přesně. Odvěsna je to, co dolní základně chybí do horní: 20 − 14 = 6 cm.", chyba: "Skoro. Podívej se, o kolik je dolní základna delší než horní." } },
+      { t: "Pythagorova věta: přepona je rameno b = 10 cm, odvěsna 6 cm. Výška vyjde <b>8 cm</b>." },
+      { t: "Teď už jen vzorec pro obsah lichoběžníku. Obsah je <b>136 cm²</b>. Hotovo!" },
+    ] },
+    { nadpis: "Objem kvádru", kresli: objem, kroky: [
+      { t: "Objem znamená, <b>kolik krychliček</b> o hraně 1 cm se do tělesa vejde. Tady je jedna." },
+      { t: "Do první řady se jich vejde <b>4</b>." },
+      { t: "Takových řad jsou <b>3</b>. Celá spodní vrstva má 4 · 3 = <b>12</b> krychliček." },
+      { t: "Vrstvy jsou <b>2</b>. Dohromady 12 · 2 = <b>24</b> krychliček, objem je 24 cm³." },
+      { t: "Proto se objem kvádru počítá <b>V = a · b · c</b>. Délka krát šířka krát výška." },
+      { t: "Zkus sám: kvádr má rozměry 5 cm, 2 cm a 3 cm. Jaký je jeho objem?", otazka: { moznosti: ["10 cm³", "30 cm³", "31 cm³"], spravna: 1, ok: "Výborně: 5 · 2 · 3 = 30 cm³.", chyba: "Pozor, rozměry se nesčítají, ale násobí: 5 · 2 · 3." } },
+    ] },
+    { nadpis: "Sčítání zlomků", kresli: zlomky, kroky: [
+      { t: "Chceme sečíst <b>1/3 + 1/4</b>. Nahoře je třetina pruhu, dole čtvrtina." },
+      { t: "Takhle je sečíst nejde: <b>díly nejsou stejně velké</b>. Třetina je větší než čtvrtina." },
+      { t: "Rozdělíme oba pruhy na <b>12 stejných dílů</b>. Dvanáctka jde dělit třemi i čtyřmi." },
+      { t: "Třetina jsou teď <b>4 dílky</b> z 12 a čtvrtina <b>3 dílky</b> z 12." },
+      { t: "Stejné dílky už sečíst jdou: 4 + 3 = 7. Výsledek je <b>7/12</b>." },
+      { t: "Zkus sám: kolik je 1/2 + 1/3?", otazka: { moznosti: ["2/5", "5/6", "2/6"], spravna: 1, ok: "Přesně: 1/2 = 3/6, 1/3 = 2/6, dohromady 5/6.", chyba: "Čitatele a jmenovatele zvlášť sčítat nejde. Převeď obojí na šestiny." } },
+    ] },
+  ];
+
+  let v = 0, k = 0, odpoved = null;
+  const $ = (id) => document.getElementById(id);
+
+  function vykresli() {
+    const x = VYSVETLENI[v], krok = x.kroky[k];
+    $("nadpis").textContent = `Hexík vysvětluje · ${x.nadpis}`;
+    $("tecky").innerHTML = x.kroky.map((_, i) => `<i class="${i <= k ? "on" : ""}"></i>`).join("");
+    $("platno").innerHTML = x.kresli(k);
+    $("bublina").innerHTML = krok.t;
+    const q = $("otazka");
+    if (krok.otazka) {
+      q.hidden = false;
+      q.innerHTML = `<div class="volby">${krok.otazka.moznosti.map((m, i) => `<button class="vol ${odpoved === null ? "" : i === krok.otazka.spravna ? "ok" : i === odpoved ? "ne" : ""}" data-i="${i}">${m}</button>`).join("")}</div>` +
+        (odpoved === null ? "" : `<p class="odezva ${odpoved === krok.otazka.spravna ? "ok" : "ne"}">${odpoved === krok.otazka.spravna ? krok.otazka.ok : krok.otazka.chyba}</p>`);
+      q.querySelectorAll(".vol").forEach((b) => b.addEventListener("click", () => { odpoved = Number(b.dataset.i); vykresli(); }));
+    } else { q.hidden = true; q.innerHTML = ""; }
+    $("zpet").disabled = k === 0;
+    const posledni = k === x.kroky.length - 1;
+    $("dal").textContent = posledni ? "Znovu od začátku" : krok.otazka && odpoved === null ? "Přeskočit" : "Další krok";
+  }
+  $("dal").addEventListener("click", () => { const n = VYSVETLENI[v].kroky.length; k = k === n - 1 ? 0 : k + 1; odpoved = null; vykresli(); });
+  $("zpet").addEventListener("click", () => { if (k > 0) { k--; odpoved = null; vykresli(); } });
+  document.querySelectorAll(".tab").forEach((t, i) => t.addEventListener("click", () => {
+    v = i; k = 0; odpoved = null;
+    document.querySelectorAll(".tab").forEach((x, j) => x.setAttribute("aria-selected", String(j === i)));
+    vykresli();
+  }));
+  vykresli();
+})();
+</script>
