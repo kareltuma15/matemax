@@ -29,7 +29,8 @@ function vstup(trida: Trida, sb: SbirkaStav): VstupOdznaku {
     napraveno: sb.napraveno ?? 0,
     perfektni: gam.perfectSessions ?? 0,
     diagnostika: nacti("matemax-diag-results", {}),
-    testu: (nacti<unknown[]>(trida === 5 ? "cvicny-test-5-historie" : "cermat-test-history", [])).length,
+    // 9. třída: krátký cvičný test se zapisuje i do cermat-test-history; 5. třída má celý a krátký test zvlášť
+    testu: (nacti<unknown[]>(trida === 5 ? "cvicny-test-5-historie" : "cermat-test-history", [])).length + (trida === 5 ? nacti<unknown[]>("kratky-test-historie-5", []).length : 0),
     rustOdhadu: odhady.length > 1 ? Math.max(...odhady.map((o) => o.b)) - odhady[0].b : 0,
     generalek: Object.keys(sb.testy ?? {}).length,
     stareOdznaky: gam.earnedBadges ?? [],

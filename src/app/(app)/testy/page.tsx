@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useTrida } from "@/lib/trida";
-import { nactiHistorii5, type VysledekCvicnehoTestu5 } from "@/components/CvicnyTest5";
+import { nactiHistorii5, nactiHistoriiKratkeho, type VysledekCvicnehoTestu5 } from "@/components/CvicnyTest5";
 
 type Stitek = "Zdarma" | "Zvlášť";
 
@@ -34,7 +34,6 @@ interface Moznost {
   testid: string;
 }
 
-interface CvicnyVysledek { date: string; score: number; total: number; pct: number }
 
 const TESTY_NANECISTO_WEB = "https://www.matematika-snadno.cz/prijimacky-nanecisto";
 
@@ -47,16 +46,15 @@ const TESTY_NANECISTO_WEB = "https://www.matematika-snadno.cz/prijimacky-nanecis
 export default function TestyPage() {
   const { trida, ready } = useTrida();
   const [diagHotova, setDiagHotova] = useState(false);
-  const [cvicny, setCvicny] = useState<CvicnyVysledek | null>(null);
-  const [cvicny5, setCvicny5] = useState<VysledekCvicnehoTestu5 | null>(null);
+  const [kratky, setKratky] = useState<VysledekCvicnehoTestu5 | null>(null);
+  const [cely5, setCely5] = useState<VysledekCvicnehoTestu5 | null>(null);
   useEffect(() => {
     try {
       setDiagHotova(localStorage.getItem("matemax-diag-done") === "1");
-      const h = JSON.parse(localStorage.getItem("cermat-test-history") ?? "[]") as CvicnyVysledek[];
-      if (Array.isArray(h) && h[0]) setCvicny(h[0]);
-      setCvicny5(nactiHistorii5()[0] ?? null);
+      setCely5(nactiHistorii5()[0] ?? null);
+      setKratky(nactiHistoriiKratkeho(trida)[0] ?? null);
     } catch { /* soukromé okno */ }
-  }, []);
+  }, [trida]);
 
   if (!ready) return null;
   const g5 = trida === 5;
@@ -108,43 +106,36 @@ export default function TestyPage() {
       },
     ],
   };
-  const polozky: Polozka[] = g5
-    ? [
-        diagnostika,
-        {
-          krok: "Zkoušej na čas",
-          ikona: "⏱️",
-          nazev: "Cvičný test",
-          popis: "Celý test jako u přijímaček na víceleté gymnázium, ale doma v appce. Body i řešení uvidíš hned po odevzdání.",
-          fakta: ["14 úloh", "70 minut", "50 bodů"],
-          stitek: "Zdarma",
-          barva: "#2E6DA4",
-          tint: "#E4EEF7",
-          href: "/cermat-test",
-          tlacitko: cvicny5 ? "Zkusit znovu" : "Spustit cvičný test",
-          stav: cvicny5 ? `Naposledy ${cvicny5.body} z ${cvicny5.max} bodů` : undefined,
-          testid: "testy-cermat",
-        },
-        nanecisto,
-      ]
-    : [
-        diagnostika,
-        {
-          krok: "Zkoušej na čas",
-          ikona: "⏱️",
-          nazev: "Cvičný test CERMAT",
-          popis: "Úlohy ze všech témat na čas. Na konci uvidíš, jak bys dopadl.",
-          fakta: ["15 úloh", "25 minut", "výsledek: kolik máš správně"],
-          stitek: "Zdarma",
-          barva: "#2E6DA4",
-          tint: "#E4EEF7",
-          href: "/cermat-test",
-          tlacitko: cvicny ? "Zkusit znovu" : "Spustit cvičný test",
-          stav: cvicny ? `Naposledy ${cvicny.score} z ${cvicny.total} (${cvicny.pct} %)` : undefined,
-          testid: "testy-cermat",
-        },
-        nanecisto,
-      ];
+  // Krátký cvičný test (3 témata, 25 minut) pro obě třídy; celý test na 70 minut jen 5. třída (Karel schválil 29. 11. 2026)
+  const cvicnyTest: Polozka = {
+    krok: "Zkoušej na čas",
+    ikona: "⏱️",
+    nazev: "Cvičný test",
+    popis: "Vybereš si 3 témata a dostaneš úlohy na úrovni přijímaček. Body a řešení uvidíš hned po odevzdání.",
+    fakta: ["3 témata", "6 úloh", "25 minut"],
+    stitek: "Zdarma",
+    barva: "#2E6DA4",
+    tint: "#E4EEF7",
+    href: "/cermat-test",
+    tlacitko: "Vybrat témata",
+    stav: kratky ? `Naposledy ${kratky.body} z ${kratky.max} bodů` : undefined,
+    testid: "testy-cermat",
+  };
+  const celyTest: Polozka = {
+    krok: "Generálka doma",
+    ikona: "🏁",
+    nazev: "Celý test doma",
+    popis: "Celý test jako u přijímaček na víceleté gymnázium. Jde přerušit a dokončit později.",
+    fakta: ["14 úloh", "70 minut", "50 bodů"],
+    stitek: "Zdarma",
+    barva: "#0D1B3E",
+    tint: "#E8EAF2",
+    href: "/cermat-test?cely=1",
+    tlacitko: cely5 ? "Zkusit znovu" : "Spustit celý test",
+    stav: cely5 ? `Naposledy ${cely5.body} z ${cely5.max} bodů` : undefined,
+    testid: "testy-cely",
+  };
+  const polozky: Polozka[] = g5 ? [diagnostika, cvicnyTest, celyTest, nanecisto] : [diagnostika, cvicnyTest, nanecisto];
 
   // Co je teď na řadě: bez diagnostiky diagnostika, potom cvičný test
   const doporuceno = !diagHotova ? "testy-diagnostika" : "testy-cermat";
@@ -154,11 +145,11 @@ export default function TestyPage() {
       <div>
         <h1 className="text-[26px] lg:text-[32px] font-extrabold leading-tight" style={{ color: "#0D1B3E" }}>Testy</h1>
         <p className="text-sm lg:text-base mt-1" style={{ color: "#5F6982" }}>
-          Tři kroky k přijímačkám: zjisti, kde jsi, zkoušej na čas a nakonec si napiš celý test nanečisto.
+          {g5 ? "Zjisti, kde jsi, zkoušej na čas po tématech, napiš si celý test doma a nakonec test nanečisto." : "Tři kroky k přijímačkám: zjisti, kde jsi, zkoušej na čas a nakonec si napiš celý test nanečisto."}
         </p>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className={`grid gap-4 ${polozky.length === 4 ? "lg:grid-cols-2" : "lg:grid-cols-3"}`}>
         {polozky.map((p, i) => {
           const doporucena = p.testid === doporuceno;
           return (

@@ -48,9 +48,13 @@ test("registrace: třídu je nutné vybrat a volba se zapamatuje", async ({ page
 });
 
 test.describe("stránky jen pro 9. třídu", () => {
-  test("žák 5. třídy dostane na cvičném testu vlastní test (14 úloh, 70 minut), ne test 9. třídy", async ({ page }) => {
+  test("žák 5. třídy dostane na cvičném testu jen témata 5. třídy a celý test 5. třídy, ne test 9. třídy", async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem("matemax-trida", "5"));
     await page.goto("/cermat-test");
+    await expect(page.getByTestId("kratky-test")).toBeVisible();
+    await expect(page.locator("[data-testid^=kratky-tema-]")).toHaveCount(8);
+    await expect(page.getByTestId("kratky-tema-zlomky")).toHaveCount(0);
+    await page.goto("/cermat-test?cely=1");
     await expect(page.getByTestId("cvicny-test-5")).toBeVisible();
     await expect(page.getByTestId("pro-5-pripravujeme")).toHaveCount(0);
     await expect(page.getByText("Simulace CERMAT testu")).toHaveCount(0);

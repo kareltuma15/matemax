@@ -78,7 +78,7 @@ test("body: všechno správně = 50, nic = 0, dílčí body poměrně dolů", ()
 
 test("obrazovka: úvod, test na 70 minut, rozpracovaný test přežije obnovení, odevzdání ukáže body", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("matemax-trida", "5"));
-  await page.goto("/cermat-test");
+  await page.goto("/cermat-test?cely=1");
   await expect(page.getByTestId("cvicny-test-5")).toContainText("14 úloh, 70 minut, 50 bodů");
   await page.getByTestId("cvicny-test-5-start").click();
 
@@ -105,26 +105,35 @@ test("obrazovka: úvod, test na 70 minut, rozpracovaný test přežije obnovení
 
   // výsledek se ukáže v Testech a rozpracovaný test je pryč
   await page.goto("/testy");
-  await expect(page.getByTestId("testy-cermat")).toContainText(/Naposledy \d+ z 50 bodů/);
-  await page.goto("/cermat-test");
+  await expect(page.getByTestId("testy-cely")).toContainText(/Naposledy \d+ z 50 bodů/);
+  await page.goto("/cermat-test?cely=1");
   await expect(page.getByTestId("cvicny-test-5")).toBeVisible();
   await expect(page.getByTestId("cvicny-test-5-posledni")).toContainText("z 50 bodů");
 });
 
-test("vypršení času test sám odevzdá", async ({ page }) => {
+test("čas běží jen při otevřeném testu: po přerušení pokračuje, po vypršení se test sám odevzdá", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("matemax-trida", "5"));
-  await page.goto("/cermat-test");
+  await page.goto("/cermat-test?cely=1");
   await page.getByTestId("cvicny-test-5-start").click();
   await expect(page.getByTestId("cvicny-test-5-bezi")).toBeVisible();
-  // čas vypršel, zatímco stránka nebyla otevřená: po načtení se test odevzdá s tím, co žák stihl
   await page.getByTestId("vstup-1.1").fill("7");
-  await page.evaluate(() => {
+  const nastavUbehlo = (ms: number) => page.evaluate((m) => {
     const k = "cvicny-test-5-rozpracovany";
     const u = JSON.parse(localStorage.getItem(k)!);
-    u.start = Date.now() - 71 * 60 * 1000;
+    u.ubehlo = m;
     localStorage.setItem(k, JSON.stringify(u));
-  });
-  await page.reload();
+  }, ms);
+  // Přerušení: test zavřený po 20 minutách pokračuje se zbylými 50, ať byl zavřený jakkoli dlouho
+  await page.getByTestId("test-prerusit").click();
+  await expect(page.getByTestId("testy")).toBeVisible();
+  await nastavUbehlo(20 * 60 * 1000);
+  await page.goto("/cermat-test?cely=1");
+  await expect(page.getByTestId("cvicny-test-5-cas")).toHaveText(/^(50:00|49:5\d)$/);
+  await expect(page.getByTestId("vstup-1.1")).toHaveValue("7");
+  // Celý čas vypršel: test se odevzdá s tím, co žák stihl
+  await page.goto("/testy");
+  await nastavUbehlo(70 * 60 * 1000);
+  await page.goto("/cermat-test?cely=1");
   await expect(page.getByTestId("cvicny-test-5-vysledky")).toBeVisible({ timeout: 10000 });
   await expect(page.getByText("Čas vypršel")).toBeVisible();
 });
