@@ -1,5 +1,5 @@
 /** Typy nového adminu (admin 2.1). Řádek žáka odpovídá SQL funkci admin_zaci(). */
-export type Premium = "stripe" | "rucne" | "zkusebni" | "zdarma";
+export type Premium = "stripe" | "pas" | "rucne" | "zkusebni" | "zdarma";
 
 export interface Zak {
   id: string;

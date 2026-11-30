@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { usePremium } from "@/lib/premium";
 import { EXAMPLES_LABEL } from "@/lib/site-stats";
+import { PAS_DO_TEXT, cenaPasu, prodejPasu } from "@/lib/pas";
 
 const FREE_FEATURES = [
   "✓ Diagnostický test (8 hlavních témat, cca 10 minut)",
@@ -33,7 +34,9 @@ function CenikContent() {
   const params = useSearchParams();
   const [checkoutState, setCheckoutState] = useState<"idle" | "loading" | "error">("idle");
   const [portalState, setPortalState] = useState<"idle" | "loading" | "error">("idle");
-  const { isPremium, loading: premiumLoading } = usePremium();
+  const { isPremium, pasDo, loading: premiumLoading } = usePremium();
+  const [pasCena] = useState(() => cenaPasu());
+  const [pasNaProdej] = useState(() => prodejPasu());
 
   const success = params.get("success") === "1";
   const canceled = params.get("canceled") === "1";
@@ -47,6 +50,22 @@ function CenikContent() {
       window.history.replaceState({}, "", url.toString());
     }
   }, [success, canceled]);
+
+  /** Pas do přijímaček: jednorázová platba (lib/pas, mockup schválený 30. 11. 2026) */
+  async function handlePas() {
+    if (!supabase) { router.push("/registrace?next=/premium"); return; }
+    const { data } = await supabase.auth.getSession();
+    if (!data.session) { router.push("/prihlaseni?next=/premium"); return; }
+    setCheckoutState("loading");
+    try {
+      const res = await fetch("/api/stripe/pas-checkout", { method: "POST", headers: { Authorization: `Bearer ${data.session.access_token}` } });
+      if (!res.ok) throw new Error("pas checkout failed");
+      const { url } = await res.json();
+      window.location.href = url;
+    } catch {
+      setCheckoutState("error");
+    }
+  }
 
   async function handleCheckout() {
     if (!supabase) { router.push("/registrace?next=/cenik"); return; }
@@ -221,7 +240,7 @@ function CenikContent() {
                     className="w-full py-3 rounded-xl text-center font-black text-sm"
                     style={{ background: "#f0fdf4", color: "#166534", border: "2px solid #bbf7d0" }}
                   >
-                    ✓ Premium aktivní
+                    {pasDo ? `✓ Pas do přijímaček do ${PAS_DO_TEXT}` : "✓ Premium aktivní"}
                   </div>
                   <button
                     onClick={handlePortal}
@@ -257,6 +276,19 @@ function CenikContent() {
             </div>
           </div>
         </div>
+
+        {pasNaProdej && !pasDo && (
+          <div className="mt-6 rounded-2xl border-2 p-6 flex flex-col sm:flex-row sm:items-center gap-4" style={{ borderColor: "#A66300", background: "#FFFBF3" }} data-testid="cenik-pas">
+            <div className="flex-1 min-w-0">
+              <p className="text-lg font-bold" style={{ color: "var(--text-primary)" }}>Pas do přijímaček</p>
+              <p className="mt-1"><span className="text-3xl font-extrabold" style={{ color: "var(--text-primary)" }}>{pasCena} Kč</span> <span className="text-slate-500">jednou platbou</span></p>
+              <p className="text-sm text-slate-500 mt-1">Stejné jako Premium. Platí do {PAS_DO_TEXT}, nic se neprodlužuje. Kdo platí měsíčně, tomu se předplatné samo zruší ke konci zaplaceného měsíce.</p>
+            </div>
+            <button onClick={handlePas} disabled={checkoutState === "loading" || premiumLoading} className="py-3.5 px-6 rounded-xl font-black text-base disabled:opacity-60" style={{ background: "#F5A623", color: "#0D1B3E" }}>
+              {checkoutState === "loading" ? "Přesměrovávám…" : `Koupit pas · ${pasCena} Kč`}
+            </button>
+          </div>
+        )}
 
         {/* Note */}
         <p className="text-center text-sm text-slate-400 mt-6">

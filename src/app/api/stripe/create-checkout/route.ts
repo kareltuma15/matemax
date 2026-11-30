@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { stripe } from "@/lib/stripe";
+import { pasPlati } from "@/lib/pas";
 
 const supabaseAdmin = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -28,9 +29,13 @@ export async function POST(req: Request) {
     // Find or create Stripe customer
     const { data: premiumRow } = await supabaseAdmin
       .from("user_premium")
-      .select("stripe_customer_id")
+      .select("*")
       .eq("user_id", user.id)
       .maybeSingle();
+    // S platným Pasem do přijímaček se měsíční Premium neprodává (platil by dvakrát)
+    if (pasPlati(premiumRow?.premium_do as string | null)) {
+      return NextResponse.json({ error: "Pas do přijímaček už máš, Premium ti platí do 30. 4. 2027." }, { status: 409 });
+    }
 
     let customerId = premiumRow?.stripe_customer_id as string | undefined;
 

@@ -76,12 +76,13 @@ test("přehled postupu: bez dat vyzve k diagnostice, s daty ukáže odhad, graf 
   await expect(page.locator('[data-tema="zlomky"]')).toContainText("6 / 6 b.");
 });
 
-test("Premium: pro tebe, pro rodiče, srovnání a cena 99 Kč", async ({ page }) => {
+test("Premium: pro tebe, pro rodiče, srovnání a cena 99 Kč (od 1. 12. 2026 i Pas do přijímaček, viz pas.spec.ts)", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("matemax-trida", "9"));
   await page.goto("/premium");
   await expect(page.getByTestId("premium")).toContainText("Pro tebe");
   await expect(page.getByTestId("premium")).toContainText("Pro rodiče");
   await expect(page.getByTestId("srovnani").locator("tbody tr")).toHaveCount(6);
+  await page.getByTestId("plan-mesicne").click();
   await expect(page.getByRole("button", { name: /Pokračovat k platbě · 99 Kč/ })).toBeVisible();
 });
 

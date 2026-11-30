@@ -94,8 +94,20 @@ async function odesli(req: NextRequest) {
     reminders = { ok: false, error: "exception" };
   }
 
+  // Pas do přijímaček: po 30. 4. 2027 Premium skončí (nové měsíční předplatné datum pasu smaže, viz webhook). Před migrací 20261201 se nic nestane.
+  let pasyUkonceno = 0;
+  try {
+    if (supabaseAdmin) {
+      const { data } = await supabaseAdmin.from("user_premium").update({ is_premium: false })
+        .lt("premium_do", new Date().toISOString()).eq("is_premium", true).select("user_id");
+      pasyUkonceno = data?.length ?? 0;
+    }
+  } catch (err) {
+    console.error("[daily-push] konec pasů selhal", err);
+  }
+
   if (!process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || !process.env.VAPID_PRIVATE_KEY) {
-    return NextResponse.json({ error: "VAPID keys not configured", reminders }, { status: 503 });
+    return NextResponse.json({ error: "VAPID keys not configured", reminders, pasyUkonceno }, { status: 503 });
   }
 
   if (!supabase) {

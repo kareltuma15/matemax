@@ -29,12 +29,16 @@ export function pozvankaRodice(jmenoDitete: string, odkazPotvrzeni: string): Obs
   };
 }
 
-export function premiumAktivni(): ObsahEmailu {
+/** Potvrzení Premium; s datem pasDo jde o Pas do přijímaček (jednorázově, nic se neprodlužuje). */
+export function premiumAktivni(pasDo?: string): ObsahEmailu {
   return {
-    predmet: "Vítejte v MateMax Premium 👑",
-    pre: "Co se odemklo a jak zapnout týdenní přehled.",
-    nadpis: "Děkujeme, Premium je aktivní",
-    odstavce: [
+    predmet: pasDo ? "Pas do přijímaček je aktivní 👑" : "Vítejte v MateMax Premium 👑",
+    pre: pasDo ? `Premium platí do ${pasDo}, nic se neprodlužuje.` : "Co se odemklo a jak zapnout týdenní přehled.",
+    nadpis: pasDo ? "Děkujeme, Pas do přijímaček je aktivní" : "Děkujeme, Premium je aktivní",
+    odstavce: pasDo ? [
+      `Dobrý den, děkujeme za důvěru. MateMax Premium teď platí do ${esc(pasDo)}, tedy i přes náhradní termín přijímaček.`,
+      "Platba byla jednorázová: nic se neprodlužuje a nic nemusíte rušit. Pokud jste dosud platili měsíčně, měsíční předplatné se samo zruší ke konci zaplaceného měsíce.",
+    ] : [
       "Dobrý den, děkujeme za důvěru. MateMax Premium je od teď aktivní.",
       "Předplatné můžete kdykoli zrušit v MateMaxu na stránce Ceník → Spravovat předplatné.",
     ],
@@ -44,7 +48,7 @@ export function premiumAktivni(): ObsahEmailu {
     img: "premium",
     rodic: true,
     bezOdhlaseni: true,
-    pata: "Tento e-mail dostáváte, protože jste zaplatili MateMax Premium.",
+    pata: pasDo ? "Tento e-mail dostáváte, protože jste zaplatili Pas do přijímaček v MateMaxu." : "Tento e-mail dostáváte, protože jste zaplatili MateMax Premium.",
   };
 }
 

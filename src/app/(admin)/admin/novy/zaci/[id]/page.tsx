@@ -127,7 +127,7 @@ export default async function KartaZaka({ params, searchParams }: { params: P; s
           <div className="a2-radek" style={{ gap: 8 }}>
             <span className={`a2-av t${vyber.trida}`}>{zz.jmeno.replace("Žák ", "").slice(0, 2)}</span>
             <div style={{ minWidth: 0, flex: 1 }}>
-              <div className="a2-radek" style={{ gap: 6 }}><b style={{ fontSize: 18 }}>{zz.jmeno}</b><span className={`a2-tr t${vyber.trida}`}>{vyber.trida}.</span><span className="a2-stitek">{NAZEV_STAVU[stav]}</span><span className={`a2-stitek ${vyber.premium === "zdarma" ? "seda" : "ok"}`}>{vyber.premium === "stripe" ? "Premium (Stripe)" : vyber.premium === "rucne" ? `Premium ručně${vyber.premium_do ? ` do ${new Date(vyber.premium_do).toLocaleDateString("cs-CZ")}` : ""}` : vyber.premium === "zkusebni" ? "Zkouší Premium" : "Zdarma"}</span>{deaktivovan && <span className="a2-stitek spatne">deaktivován</span>}</div>
+              <div className="a2-radek" style={{ gap: 6 }}><b style={{ fontSize: 18 }}>{zz.jmeno}</b><span className={`a2-tr t${vyber.trida}`}>{vyber.trida}.</span><span className="a2-stitek">{NAZEV_STAVU[stav]}</span><span className={`a2-stitek ${vyber.premium === "zdarma" ? "seda" : "ok"}`}>{vyber.premium === "stripe" ? "Premium (Stripe)" : vyber.premium === "pas" ? `Pas do přijímaček${vyber.premium_do ? ` do ${new Date(vyber.premium_do).toLocaleDateString("cs-CZ")}` : ""}` : vyber.premium === "rucne" ? `Premium ručně${vyber.premium_do ? ` do ${new Date(vyber.premium_do).toLocaleDateString("cs-CZ")}` : ""}` : vyber.premium === "zkusebni" ? "Zkouší Premium" : "Zdarma"}</span>{deaktivovan && <span className="a2-stitek spatne">deaktivován</span>}</div>
               {!z.k.sdileni && <span className="a2-s">{zz.email}{vyber.prezdivka || prezdivka ? ` · v žebříčku „${prezdivka}“${zebricekSkryty ? " (skrytý)" : ""}` : ""}</span>}
             </div>
           </div>
@@ -186,7 +186,7 @@ export default async function KartaZaka({ params, searchParams }: { params: P; s
         {zalozka === "platby" && (
           <section className="a2-sekce">
             <div className="a2-karta">
-              <b>{vyber.premium === "stripe" ? "Platí Premium přes Stripe" : vyber.premium === "rucne" ? "Ručně udělené Premium" : vyber.premium === "zkusebni" ? "Zkušební období" : "Bez Premium"}</b>
+              <b>{vyber.premium === "stripe" ? "Platí Premium přes Stripe" : vyber.premium === "pas" ? "Pas do přijímaček (jednorázově)" : vyber.premium === "rucne" ? "Ručně udělené Premium" : vyber.premium === "zkusebni" ? "Zkušební období" : "Bez Premium"}</b>
               {vyber.premium_do && <span className="a2-s">Do {new Date(vyber.premium_do).toLocaleDateString("cs-CZ")}</span>}
               {osa.navstevy.flatMap((n) => n.polozky).filter((p) => p.typ === "platby").map((p, i) => <span key={i} className="a2-s">{cas(p.cas)} · {p.text}</span>)}
               {platby.map((p, i) => <span key={`s${i}`} className="a2-s">{cas(p.cas)} · {p.druh === "zaplaceno" ? "Zaplaceno" : "Vráceno"} {p.castka.toLocaleString("cs-CZ")} {p.mena === "CZK" ? "Kč" : p.mena}</span>)}
