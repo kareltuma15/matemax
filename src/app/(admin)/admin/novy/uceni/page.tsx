@@ -10,7 +10,8 @@ import { kontrolyUloh, potlaceneUlohy } from "@/lib/admin2/kontroly";
 import { nactiSbirky, stavHry } from "@/lib/admin2/hra";
 import { podil } from "@/lib/admin2/mala-cisla";
 import { pragueDateStr } from "@/lib/date";
-import { statTreninku, statPrizpusobeni, type UdalostTreninku } from "@/lib/admin2/trenink";
+import { statTreninku, statPrizpusobeni, statVysvetleni, type UdalostTreninku } from "@/lib/admin2/trenink";
+import { VYSVETLENI } from "@/lib/vysvetleni";
 import { ChybiMigraceUceni, MERI_SE_OD, NAZVY_PRIZNAKU, POPISY_PRIZNAKU, mrizka, nactiKarty, nactiOdpovedi, nactiUdalostiTreninku, opakovani, statTemat, statUloh, type Odpoved, type Karta, type Priznak } from "@/lib/admin2/uceni";
 
 /**
@@ -104,6 +105,8 @@ export default async function Uceni({ searchParams }: { searchParams: SP }) {
   } else if (tab === "trenink") {
     const t = statTreninku(odp);
     const pz = statPrizpusobeni(data.udalosti, pocitane);
+    const vys = statVysvetleni(data.udalosti, pocitane);
+    const NAZVY_VYSVETLENI = Object.fromEntries(VYSVETLENI.map((v) => [v.id, v.nazev]));
     const hodnoceno = pz.hodnoceni.lehke + pz.hodnoceni.akorat + pz.hodnoceni.tezke;
     const maxD = Math.max(1, ...t.delky.map((d) => d.pocet));
     telo = !t.sad ? prazdno : (
@@ -143,6 +146,15 @@ export default async function Uceni({ searchParams }: { searchParams: SP }) {
               </div>
             </>
           )}
+          <div className="a2-karta" data-testid="a2-vysvetleni">
+            <b>Hexík vysvětluje</b>
+            {!vys.length ? <span className="a2-s">Zatím nikdo vysvětlení neotevřel.</span> : vys.map((r) => (
+              <span key={r.id} className="a2-radek a2-mezi">
+                <span>{NAZVY_VYSVETLENI[r.id] ?? r.id}</span>
+                <span className="a2-s">otevřeno {r.otevreno} · dokončeno {podil(r.dokonceno, r.otevreno)} · zkus sám správně {podil(r.spravne, r.zkusil)}</span>
+              </span>
+            ))}
+          </div>
         </div>
         <div className="a2-sekce">
           <h2 className="a2-h2"><span>Nejsou úlohy moc lehké?</span><Info>Rychlá = správně na první pokus za méně než polovinu očekávaného času úlohy. Podle stejného pravidla posouvá přizpůsobivý trénink žáka o úroveň výš. Odpovědi s časem pod 1,5 s jsou chyba měření (opraveno 29. 11.) a nepočítají se.</Info></h2>

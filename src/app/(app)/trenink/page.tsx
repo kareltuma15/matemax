@@ -77,6 +77,8 @@ import {
   naplanuj, testovaUloha, type StavUrovne, type Uroven, type Zmena,
 } from "@/lib/adaptivni";
 import JakTiToJde from "@/components/trenink/JakTiToJde";
+import Vysvetleni, { type ZdrojVysvetleni } from "@/components/trenink/Vysvetleni";
+import { vysvetleniPro, type Vysvetleni as VysvetleniData } from "@/lib/vysvetleni";
 import UrovenTreninku, { ZpravaUrovne, HodnoceniTreninku, type Hodnoceni } from "@/components/trenink/UrovenTreninku";
 
 /** Třída z prohlížeče pro první sestavení sezení (hook se v tu chvíli ještě nemusel načíst). */
@@ -502,6 +504,8 @@ function TreningPageInner() {
   const [urovenPro, setUrovenPro]       = useState<string | null>(null);
   const [zpravaU, setZpravaU]           = useState<{ zmena: Exclude<Zmena, null>; u: Uroven; rucne?: boolean } | null>(null);
   const [volbaU, setVolbaU]             = useState<"ptat" | "zmenit" | null>(null);
+  /** Otevřené vysvětlení od Hexíka (src/lib/vysvetleni.ts) a odkud se otevřelo. */
+  const [vysvetleni, setVysvetleni]     = useState<{ data: VysvetleniData; zdroj: ZdrojVysvetleni } | null>(null);
   const maSadu = sessionIds.length > 0;
   const nacistPro = klicU && temaFilter && maSadu && isGuest !== null ? klicU : null;
   if (nacistPro !== urovenPro) {
@@ -561,7 +565,14 @@ function TreningPageInner() {
     if (naZacatku) {
       setUrovenOd(stav.u);
       clearSessionDraft();
-      setSessionIds(buildSession(cards, temaFilter, null, !!isGuest, null, trida, dovednostFilter, stav.u));
+      const ids = buildSession(cards, temaFilter, null, !!isGuest, null, trida, dovednostFilter, stav.u);
+      setSessionIds(ids);
+      // Začínám: Hexík nejdřív vysvětlí, o co jde (když k dovednosti vysvětlení máme)
+      if (stav.u === 0) {
+        const prvni = exById().get(ids[0]);
+        const v = vysvetleniPro(temaFilter, dovednostFilter ?? (prvni ? dovednostUlohy(prvni) : null));
+        if (v) setVysvetleni({ data: v, zdroj: "zacinam" });
+      }
     } else {
       setZpravaU(null);
       preplanuj(stav.u, false);
@@ -1389,6 +1400,8 @@ function TreningPageInner() {
     );
   }
   const isWeakTopic = (diagScores[currentExample.tema] ?? 1) < DIAG_WEAK_BELOW;
+  // Vysvětlení k dovednosti aktuální úlohy (tlačítko „Vysvětli mi to“, po poklesu úrovně)
+  const vysvetleniUlohy = adaptivni ? vysvetleniPro(currentExample.tema, dovednostUlohy(currentExample) ?? null) : null;
 
   function handleSkip() {
     const isLast = currentIdx + 1 >= sessionIds.length;
@@ -1487,9 +1500,14 @@ function TreningPageInner() {
       <span hidden data-testid="sezeni" data-aktualni={currentExample.id} data-ulohy={sessionIds.join(",")} data-darek={darek?.temata.join(",") ?? ""} />
 
       {adaptivni && uroven && (
-        <UrovenTreninku u={uroven.u} onZmenit={() => setVolbaU("zmenit")} onTezsi={uroven.u < 3 ? chciTezsiUlohy : undefined} />
+        <UrovenTreninku u={uroven.u} onZmenit={() => setVolbaU("zmenit")} onTezsi={uroven.u < 3 ? chciTezsiUlohy : undefined}
+          onVysvetli={vysvetleniUlohy ? () => setVysvetleni({ data: vysvetleniUlohy, zdroj: "tlacitko" }) : undefined} />
       )}
-      {adaptivni && zpravaU && <ZpravaUrovne zmena={zpravaU.zmena} u={zpravaU.u} rucne={zpravaU.rucne} />}
+      {adaptivni && zpravaU && <ZpravaUrovne zmena={zpravaU.zmena} u={zpravaU.u} rucne={zpravaU.rucne}
+        onVysvetli={zpravaU.zmena === "dolu" && vysvetleniUlohy ? () => setVysvetleni({ data: vysvetleniUlohy, zdroj: "chyby" }) : undefined} />}
+      {vysvetleni && (
+        <Vysvetleni data={vysvetleni.data} zdroj={vysvetleni.zdroj} onZavrit={() => { setVysvetleni(null); kartaStartRef.current = Date.now(); }} />
+      )}
 
       {/* Hexík stojí na horní hraně karty, proto těsně nad ní */}
       <HexikParta trida={trida} />

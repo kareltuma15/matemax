@@ -317,7 +317,7 @@ export async function nactiUdalostiTreninku(k: Kontext, od?: string): Promise<Ud
   if (!supabaseAdmin) return [];
   const out: UdalostTreninku[] = [];
   for (let i = 0; i < 50_000; i += 1000) {
-    let q = supabaseAdmin.from("analytics_events").select("event_name, user_id, created_at, properties").in("event_name", ["training_completed", "training_rated"]).order("created_at").range(i, i + 999);
+    let q = supabaseAdmin.from("analytics_events").select("event_name, user_id, created_at, properties").in("event_name", ["training_completed", "training_rated", "explanation_opened", "explanation_completed", "explanation_tried"]).order("created_at").range(i, i + 999);
     if (od) q = q.gte("created_at", od);
     const { data, error } = await q;
     if (error) return out;
@@ -336,6 +336,9 @@ function demoUdalostiTreninku(): UdalostTreninku[] {
     const od = i % 3, doU = od + (i % 2 ? 1 : 0);
     out.push({ event_name: "training_completed", user_id: u, created_at: "2026-11-28T15:00:00Z", properties: { uroven_od: od, uroven_do: doU } });
     out.push({ event_name: "training_rated", user_id: u, created_at: "2026-11-28T15:01:00Z", properties: { hodnoceni: hodn[i], uroven_od: od, uroven_do: doU } });
+    out.push({ event_name: "explanation_opened", user_id: u, created_at: "2026-11-28T15:02:00Z", properties: { id: i % 2 ? "objem-kvadru" : "scitani-zlomku", zdroj: i % 3 ? "tlacitko" : "chyby" } });
+    if (i % 3) out.push({ event_name: "explanation_completed", user_id: u, created_at: "2026-11-28T15:04:00Z", properties: { id: i % 2 ? "objem-kvadru" : "scitani-zlomku" } });
+    out.push({ event_name: "explanation_tried", user_id: u, created_at: "2026-11-28T15:03:00Z", properties: { id: i % 2 ? "objem-kvadru" : "scitani-zlomku", spravne: i % 2 === 0 } });
   });
   return out;
 }

@@ -43,6 +43,9 @@ Platí od 26. 11. 2026 (admin 2.1, fáze A1). Kód plánu je v `src/lib/mereni-p
 | `app_heartbeat` | `/api/zive`, jednou za minutu, když je appka vidět | `cesta`, `zarizeni`, `v`. Je technická: na časovou osu žáka nepatří, jen se z ní počítá čas v appce a kdo je online. Admin se neukládá. |
 | `training_completed` | konec tréninku (klient) | `total`, `correct`, `accuracy`, `topics`, `u` (úlohy a výsledek); u přizpůsobivého tréninku navíc `uroven_od`, `uroven_do` (0 Začínám až 3 Těžká), `dovednost` |
 | `training_rated` | žák na konci tréninku klepne Jaké to bylo? (klient, jen přihlášený) | `hodnoceni` (lehke / akorat / tezke), `tema`, `dovednost`, `uroven_od`, `uroven_do`, `trida`, `spravne`, `celkem` |
+| `explanation_opened` | žák otevře vysvětlení od Hexíka (klient, jen přihlášený) | `id` (lichobeznik / objem-kvadru / scitani-zlomku), `zdroj` (zacinam / chyby / tlacitko) |
+| `explanation_completed` | žák dojde na poslední krok vysvětlení a klepne „Jdu na úlohy“ | `id`, `zdroj` |
+| `explanation_tried` | odpověď na krok „zkus sám“ ve vysvětlení | `id`, `krok`, `spravne` |
 | `diagnostic_completed` | konec diagnostiky (klient) | výsledky po tématech |
 | `diagnostic_training_started` | první trénink z výsledků diagnostiky | `tema`, `zdroj` |
 | `mock_test_completed` | konec cvičného testu (klient) | body |

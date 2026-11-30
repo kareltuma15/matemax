@@ -18,7 +18,7 @@ function Pruhy({ u }: { u: Uroven }) {
   );
 }
 
-export default function UrovenTreninku({ u, onZmenit, onTezsi }: { u: Uroven; onZmenit: () => void; onTezsi?: () => void }) {
+export default function UrovenTreninku({ u, onZmenit, onTezsi, onVysvetli }: { u: Uroven; onZmenit: () => void; onTezsi?: () => void; onVysvetli?: () => void }) {
   return (
     <div className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1.5" data-testid="uroven-cip" data-uroven={u}>
       <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-extrabold" style={{ background: "var(--surface-0)", border: "1px solid var(--border-color)", color: "var(--text-primary)" }}>
@@ -28,6 +28,11 @@ export default function UrovenTreninku({ u, onZmenit, onTezsi }: { u: Uroven; on
       <button type="button" onClick={onZmenit} className="text-xs font-bold underline underline-offset-2" style={{ color: "var(--text-secondary)" }} data-testid="uroven-zmenit">
         změnit
       </button>
+      {onVysvetli && (
+        <button type="button" onClick={onVysvetli} className="text-xs font-bold rounded-full px-3 py-1" style={{ background: "#EEEDFC", color: "#4B45C2" }} data-testid="vysvetli-mi-to">
+          💡 Vysvětli mi to
+        </button>
+      )}
       {onTezsi && (
         <button type="button" onClick={onTezsi} className="ml-auto text-xs font-bold rounded-full px-3 py-1" style={{ border: "1.5px solid var(--border-color)", color: "var(--text-primary)" }} data-testid="uroven-tezsi">
           Moc lehké? Chci těžší ↑
@@ -44,7 +49,7 @@ const ZPRAVY: Record<Exclude<Zmena, null>, (u: Uroven) => string> = {
 };
 
 /** `rucne` = žák si úroveň změnil sám („Chci těžší“), ne algoritmus. */
-export function ZpravaUrovne({ zmena, u, rucne }: { zmena: Exclude<Zmena, null>; u: Uroven; rucne?: boolean }) {
+export function ZpravaUrovne({ zmena, u, rucne, onVysvetli }: { zmena: Exclude<Zmena, null>; u: Uroven; rucne?: boolean; onVysvetli?: () => void }) {
   const nahoru = zmena !== "dolu";
   const text = rucne ? `Dobře, přidávám úroveň ${NAZEV_UROVNE[u]}. Další úloha bude těžší.` : ZPRAVY[zmena](u);
   return (
@@ -56,6 +61,9 @@ export function ZpravaUrovne({ zmena, u, rucne }: { zmena: Exclude<Zmena, null>;
       role="status"
     >
       {nahoru ? "🚀 " : "🤝 "}{text}
+      {onVysvetli && (
+        <button type="button" onClick={onVysvetli} className="ml-2 underline underline-offset-2 font-extrabold" data-testid="zprava-vysvetli">Vysvětli mi to</button>
+      )}
     </p>
   );
 }

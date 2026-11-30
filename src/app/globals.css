@@ -1141,3 +1141,9 @@ html[data-vzhled="lava"], .mm-swatch[data-vz="lava"] { --vz-pozadi: radial-gradi
   .chysta h3 { font-size: 24px; }
   .chysta-okenka { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; padding: 18px; background: rgba(0,0,0,.18); }
 }
+
+/* Hexík vysvětluje (src/components/trenink/Vysvetleni.tsx): nové prvky kroku se objeví, tučné slovo v bublině fialové */
+.vys-nove { animation: vys-objev .55s ease both; }
+@keyframes vys-objev { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.vys-bublina b { color: #5B55D6; }
+@media (prefers-reduced-motion: reduce) { .vys-nove { animation: none; } }

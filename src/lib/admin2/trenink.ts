@@ -145,3 +145,20 @@ export function statPrizpusobeni(ev: UdalostTreninku[], pocitane?: Set<string>):
   }
   return { treninku: konce.length, nahoru, stejne, dolu, hodnoceni, poUrovni: [...poU].sort((a, b) => a[0] - b[0]).map(([uroven, r]) => ({ uroven, ...r })) };
 }
+
+// ── Hexík vysvětluje (krok T3): otevření, dokončení a „zkus sám“ ──
+export interface RadekVysvetleni { id: string; otevreno: number; dokonceno: number; zkusil: number; spravne: number; zdroje: Record<string, number> }
+export function statVysvetleni(ev: UdalostTreninku[], pocitane?: Set<string>): RadekVysvetleni[] {
+  const m = new Map<string, RadekVysvetleni>();
+  for (const e of ev) {
+    if (pocitane && (e.user_id === null || !pocitane.has(e.user_id))) continue;
+    const id = typeof e.properties?.id === "string" ? e.properties.id : null;
+    if (!id || !e.event_name.startsWith("explanation_")) continue;
+    const r = m.get(id) ?? { id, otevreno: 0, dokonceno: 0, zkusil: 0, spravne: 0, zdroje: {} };
+    if (e.event_name === "explanation_opened") { r.otevreno++; const z = String(e.properties?.zdroj ?? "?"); r.zdroje[z] = (r.zdroje[z] ?? 0) + 1; }
+    if (e.event_name === "explanation_completed") r.dokonceno++;
+    if (e.event_name === "explanation_tried") { r.zkusil++; if (e.properties?.spravne === true) r.spravne++; }
+    m.set(id, r);
+  }
+  return [...m.values()].sort((a, b) => b.otevreno - a.otevreno);
+}
