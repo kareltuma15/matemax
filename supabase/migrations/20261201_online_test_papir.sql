@@ -68,8 +68,8 @@ SELECT v.title, v.od::timestamptz, v.do_::timestamptz, 70, 1000, v.cena, false, 
 FROM (VALUES
   ('Online test nanečisto 12. 12. – 9. třída', '2026-12-12 09:00:00+00', '2026-12-12 19:00:00+00', 199, 9, 'm9', '2026-12-12', false),
   ('Online test nanečisto 12. 12. – 5. třída', '2026-12-12 09:00:00+00', '2026-12-12 19:00:00+00', 199, 5, 'm5', '2026-12-12', false),
-  ('Zkouška online testu (1. test 14. 11.) – 9. třída', '2026-11-30 23:00:00+00', '2026-12-10 19:00:00+00', 0, 9, 'm9', '2026-11-14', true),
-  ('Zkouška online testu (1. test 14. 11.) – 5. třída', '2026-11-30 23:00:00+00', '2026-12-10 19:00:00+00', 0, 5, 'm5', '2026-11-14', true)
+  ('Zkouška online testu (1. test 14. 11.) – 9. třída', '2026-11-29 23:00:00+00', '2026-12-10 19:00:00+00', 0, 9, 'm9', '2026-11-14', true),
+  ('Zkouška online testu (1. test 14. 11.) – 5. třída', '2026-11-29 23:00:00+00', '2026-12-10 19:00:00+00', 0, 5, 'm5', '2026-11-14', true)
 ) AS v(title, od, do_, cena, trida, g, d, zkouska)
 WHERE NOT EXISTS (
   SELECT 1 FROM online_test_sessions s
