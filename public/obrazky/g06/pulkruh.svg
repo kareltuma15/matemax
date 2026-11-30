@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 170" width="280" height="170" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Půlkruh s vodorovným průměrem 10 cm dole a obloukem nahoře, obvod je označený O = ?</title>
+  <rect x="0" y="0" width="280" height="170" fill="#ffffff"/>
+  <path d="M 40 125 A 100 100 0 0 1 240 125 Z" fill="#eef4fb" stroke="#0D1B3E" stroke-width="2.2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="140" y="154" font-size="13" font-weight="700" fill="#0D1B3E" text-anchor="middle">d = 10 cm</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="140" y="56" font-size="16" font-weight="800" fill="#d9480f" text-anchor="middle">O = ?</text>
+</svg>

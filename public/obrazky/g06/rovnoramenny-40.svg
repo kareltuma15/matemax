@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 250" width="240" height="250" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Rovnoramenný trojúhelník ABC se základnou AB, úhel u vrcholu C je 40°, oba úhly při základně jsou označené otazníkem</title>
+  <rect x="0" y="0" width="240" height="250" fill="#ffffff"/>
+  <polygon points="50.85,220 189.15,220 120,30" fill="#eef4fb" stroke="#0D1B3E" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="91.06" y1="127.05" x2="79.78" y2="122.95" stroke="#0D1B3E" stroke-width="1.8"/>
+  <line x1="160.22" y1="122.95" x2="148.94" y2="127.05" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="39.05" y="235.81" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">A</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="200.95" y="235.81" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">B</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="120" y="19" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">C</text>
+  <path d="M 109.06 60.07 A 32 32 0 0 0 130.94 60.07" fill="none" stroke="#2E6DA4" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="120" y="82" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">40°</text>
+  <path d="M 78.85 220 A 28 28 0 0 0 60.42 193.69" fill="none" stroke="#d9480f" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="86.07" y="200.34" font-size="16" font-weight="800" fill="#d9480f" text-anchor="middle">?</text>
+  <path d="M 161.15 220 A 28 28 0 0 1 179.58 193.69" fill="none" stroke="#d9480f" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="153.93" y="200.34" font-size="16" font-weight="800" fill="#d9480f" text-anchor="middle">?</text>
+</svg>

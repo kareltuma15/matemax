@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" width="300" height="210" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Trojúhelník ABC s úhlem 55° u A, 65° u B a úhlem u C označeným otazníkem</title>
+  <rect x="0" y="0" width="300" height="210" fill="#ffffff"/>
+  <polygon points="62.51,180 237.49,180 167.54,30" fill="#eef4fb" stroke="#0D1B3E" stroke-width="2.2" stroke-linejoin="round"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="48.41" y="192.56" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">A</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="251.13" y="193.36" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">B</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="169.4" y="19.11" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">C</text>
+  <path d="M 92.51 180 A 30 30 0 0 0 79.72 155.43" fill="none" stroke="#2E6DA4" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="102.43" y="164.22" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">55°</text>
+  <path d="M 207.49 180 A 30 30 0 0 1 224.81 152.81" fill="none" stroke="#2E6DA4" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="199.54" y="160.82" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">65°</text>
+  <path d="M 152.63 51.3 A 26 26 0 0 0 178.53 53.56" fill="none" stroke="#d9480f" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="163.97" y="75.84" font-size="16" font-weight="800" fill="#d9480f" text-anchor="middle">?</text>
+</svg>

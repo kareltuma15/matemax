@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 190" width="320" height="190" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Rovnoběžník ABCD s ostrým úhlem 70° u vrcholu A a tupým úhlem u vrcholu B označeným otazníkem</title>
+  <rect x="0" y="0" width="320" height="190" fill="#ffffff"/>
+  <polygon points="30,155.05 246.29,155.05 290,34.95 73.71,34.95" fill="#eef4fb" stroke="#0D1B3E" stroke-width="2.2" stroke-linejoin="round"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="15.47" y="166.76" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">A</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="259.42" y="169.19" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">B</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="304.53" y="33.24" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">C</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="60.58" y="30.81" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">D</text>
+  <path d="M 60 155.05 A 30 30 0 0 0 40.26 126.86" fill="none" stroke="#2E6DA4" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="66.86" y="134.24" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">70°</text>
+  <path d="M 220.29 155.05 A 26 26 0 0 1 255.18 130.62" fill="none" stroke="#d9480f" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="222.77" y="126.46" font-size="16" font-weight="800" fill="#d9480f" text-anchor="middle">?</text>
+</svg>

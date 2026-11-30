@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 210" width="260" height="210" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Pravoúhlý trojúhelník PQR s pravým úhlem u vrcholu R, odvěsny p a q, přepona r</title>
+  <rect x="0" y="0" width="260" height="210" fill="#ffffff"/>
+  <polygon points="30,38.33 230,171.67 30,171.67" fill="#eef4fb" stroke="#0D1B3E" stroke-width="2.2" stroke-linejoin="round"/>
+  <polyline points="30,161.67 40,161.67 40,171.67" fill="none" stroke="#2E6DA4" stroke-width="1.8"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="20.4" y="30.53" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">P</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="245.18" y="181.73" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">Q</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="16.69" y="185.54" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">R</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="130" y="192.67" font-size="16" font-weight="700" fill="#0D1B3E" text-anchor="middle" font-style="italic">p</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="14" y="110" font-size="16" font-weight="700" fill="#0D1B3E" text-anchor="middle" font-style="italic">q</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="138.88" y="96.69" font-size="16" font-weight="700" fill="#0D1B3E" text-anchor="middle" font-style="italic">r</text>
+</svg>

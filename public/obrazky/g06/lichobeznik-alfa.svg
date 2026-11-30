@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 200" width="330" height="200" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Lichoběžník ABCD se základnami AB (dole) a CD (nahoře); úhel u vrcholu A je α, úhel u vrcholu D je α + 30°</title>
+  <rect x="0" y="0" width="330" height="200" fill="#ffffff"/>
+  <polygon points="30.41,170 299.59,170 218.76,30 67.93,30" fill="#eef4fb" stroke="#0D1B3E" stroke-width="2.2" stroke-linejoin="round"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="16.49" y="182.88" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">A</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="314" y="181.94" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">B</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="229.61" y="23.24" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">C</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="55.5" y="24.92" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">D</text>
+  <path d="M 60.41 170 A 30 30 0 0 0 38.18 141.02" fill="none" stroke="#2E6DA4" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="66.11" y="147.61" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">α</text>
+  <path d="M 61.2 55.11 A 26 26 0 0 0 93.93 30" fill="none" stroke="#d9480f" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="92.89" y="67.53" font-size="16" font-weight="800" fill="#d9480f" text-anchor="middle">α + 30°</text>
+</svg>

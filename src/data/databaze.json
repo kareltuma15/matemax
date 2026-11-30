@@ -23732,6 +23732,1435 @@
       "cas_sekund": 240,
       "sm2_interval": 1,
       "latex": true
+    },
+    {
+      "id": "G06_01",
+      "tema": "geometrie",
+      "podtema": "rovinne",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "parametric",
+        "diagram": {
+          "typ": "obdelnik",
+          "sirka": "6 cm",
+          "vyska": "4 cm"
+        }
+      },
+      "zadani": "Obdélník má strany dlouhé 6 cm a 4 cm. Jaký je jeho obsah?",
+      "odpoved": "24 cm²",
+      "reseni_kroky": [
+        "Obsah obdélníku je součin délek sousedních stran: S = a · b.",
+        "S = 6 · 4 = 24 cm²."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_02",
+      "tema": "geometrie",
+      "podtema": "rovinne",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g06/trojuhelnik-vyska.svg",
+        "width": 300,
+        "height": 200,
+        "alt": "Trojúhelník ABC se základnou AB 8 cm a čárkovanou výškou 5 cm z vrcholu C"
+      },
+      "zadani": "Trojúhelník má stranu dlouhou 8 cm a výšku k ní 5 cm. Jaký je jeho obsah?",
+      "odpoved": "20 cm²",
+      "reseni_kroky": [
+        "Obsah trojúhelníku je (strana · výška k ní) : 2.",
+        "(8 · 5) : 2 = 40 : 2 = 20 cm²."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_03",
+      "tema": "geometrie",
+      "podtema": "rovinne",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Čtverec má stranu dlouhou 7 cm. Jaký je jeho obvod?",
+      "odpoved": "28 cm",
+      "reseni_kroky": [
+        "Čtverec má 4 stejně dlouhé strany: O = 4 · a.",
+        "O = 4 · 7 = 28 cm."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_04",
+      "tema": "geometrie",
+      "podtema": "rovinne",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g06/obdelnik-vyrez.svg",
+        "width": 330,
+        "height": 240,
+        "alt": "Obdélník 12 cm × 8 cm, v pravém horním rohu je vyříznutý čtverec o straně 5 cm (čárkovaně), zbylá plocha je vybarvená a označená S = ?"
+      },
+      "moznosti": [
+        "71 cm²",
+        "96 cm²",
+        "25 cm²",
+        "40 cm²",
+        "76 cm²"
+      ],
+      "spravna": 0,
+      "zadani": "Z obdélníku 12 cm × 8 cm byl vyříznut čtverec o straně 5 cm tak, jak ukazuje obrázek. Jaký obsah má vybarvený obrazec?",
+      "odpoved": "71 cm²",
+      "reseni_kroky": [
+        "Obsah celého obdélníku: 12 · 8 = 96 cm².",
+        "Obsah vyříznutého čtverce: 5 · 5 = 25 cm².",
+        "Zbývá 96 − 25 = 71 cm². Správně je A)."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_05",
+      "tema": "geometrie",
+      "podtema": "rovinne",
+      "obtiznost": 2,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g06/rovnobeznik-vyska.svg",
+        "width": 340,
+        "height": 190,
+        "alt": "Rovnoběžník ABCD se stranou AB 14 cm, stranou BC 9 cm a čárkovanou výškou 6 cm"
+      },
+      "zadani": "Rovnoběžník má stranu dlouhou 14 cm, výšku k ní 6 cm a druhou stranu dlouhou 9 cm. Jaký je jeho obvod?",
+      "odpoved": "46 cm",
+      "reseni_kroky": [
+        "Do obvodu se počítají jen strany, výška ne.",
+        "O = 2 · (14 + 9) = 2 · 23 = 46 cm."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_06",
+      "tema": "geometrie",
+      "podtema": "rovinne",
+      "obtiznost": 1,
+      "zaklad": true,
+      "dovednost": "kruh",
+      "image": {
+        "kind": "parametric",
+        "diagram": {
+          "typ": "kruh",
+          "polomer": "r = 10 cm"
+        }
+      },
+      "zadani": "Kruh má poloměr 10 cm. Vypočítej jeho obvod (π ≈ 3,14).",
+      "odpoved": "62,8 cm",
+      "reseni_kroky": [
+        "Obvod kruhu: O = 2 · π · r.",
+        "O = 2 · 3,14 · 10 = 62,8 cm."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_07",
+      "tema": "geometrie",
+      "podtema": "rovinne",
+      "obtiznost": 1,
+      "zaklad": true,
+      "dovednost": "kruh",
+      "zadani": "Kruh má poloměr 5 cm. Jaký je jeho obsah (π ≈ 3,14)?",
+      "odpoved": "78,5 cm²",
+      "reseni_kroky": [
+        "Obsah kruhu: S = π · r².",
+        "S = 3,14 · 5 · 5 = 3,14 · 25 = 78,5 cm²."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_08",
+      "tema": "geometrie",
+      "podtema": "rovinne",
+      "obtiznost": 1,
+      "zaklad": true,
+      "dovednost": "kruh",
+      "image": {
+        "kind": "parametric",
+        "diagram": {
+          "typ": "kruh",
+          "prumer": "d = 20 cm"
+        }
+      },
+      "zadani": "Kružnice má průměr 20 cm. Jak dlouhý je její poloměr?",
+      "odpoved": "10 cm",
+      "reseni_kroky": [
+        "Poloměr je polovina průměru: r = d : 2.",
+        "r = 20 : 2 = 10 cm."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_09",
+      "tema": "geometrie",
+      "podtema": "rovinne",
+      "obtiznost": 3,
+      "dovednost": "kruh",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g06/pulkruh.svg",
+        "width": 280,
+        "height": 170,
+        "alt": "Půlkruh s vodorovným průměrem 10 cm dole a obloukem nahoře, obvod je označený O = ?"
+      },
+      "moznosti": [
+        "15,7 cm",
+        "25,7 cm",
+        "31,4 cm",
+        "41,4 cm",
+        "78,5 cm"
+      ],
+      "spravna": 1,
+      "zadani": "Na obrázku je půlkruh o průměru 10 cm. Jaký je jeho obvod (π ≈ 3,14)?",
+      "odpoved": "25,7 cm",
+      "reseni_kroky": [
+        "Oblouk je polovina obvodu kruhu: (3,14 · 10) : 2 = 15,7 cm.",
+        "K obvodu patří i rovný průměr 10 cm.",
+        "15,7 + 10 = 25,7 cm. Správně je B)."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_10",
+      "tema": "geometrie",
+      "podtema": "rovinne",
+      "obtiznost": 2,
+      "dovednost": "kruh",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g06/ctvrtkruh.svg",
+        "width": 220,
+        "height": 220,
+        "alt": "Čtvrtkruh (kruhová výseč se středovým úhlem 90°) s poloměrem 10 cm, obsah je označený S = ?"
+      },
+      "zadani": "Kruhová výseč má středový úhel 90° a poloměr 10 cm. Jaký je její obsah (π ≈ 3,14)?",
+      "odpoved": "78,5 cm²",
+      "reseni_kroky": [
+        "Úhel 90° je čtvrtina plného úhlu, výseč je čtvrtina kruhu.",
+        "Obsah kruhu: 3,14 · 10 · 10 = 314 cm².",
+        "Čtvrtina: 314 : 4 = 78,5 cm²."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_11",
+      "tema": "geometrie",
+      "podtema": "rovinne",
+      "obtiznost": 3,
+      "dovednost": "kruh",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g06/ctverec-pulkruh.svg",
+        "width": 250,
+        "height": 310,
+        "alt": "Čtverec o straně 10 cm, nad jeho horní stranou je půlkruh; obvod celého obrazce je označený O = ?"
+      },
+      "zadani": "Obrazec tvoří čtverec o straně 10 cm a půlkruh nad jeho horní stranou (viz obrázek). Jaký je obvod celého obrazce (π ≈ 3,14)?",
+      "odpoved": "45,7 cm",
+      "reseni_kroky": [
+        "Horní strana čtverce je uvnitř obrazce, do obvodu se nepočítá. Zbývají 3 strany: 3 · 10 = 30 cm.",
+        "Půlkruhový oblouk: (3,14 · 10) : 2 = 15,7 cm.",
+        "Obvod: 30 + 15,7 = 45,7 cm."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_12",
+      "tema": "geometrie",
+      "podtema": "pythagorova_veta",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g06/pravouhly-3-4.svg",
+        "width": 260,
+        "height": 210,
+        "alt": "Pravoúhlý trojúhelník ABC s pravým úhlem u C, odvěsny 3 cm a 4 cm, přepona AB označená x = ?"
+      },
+      "zadani": "Pravoúhlý trojúhelník má odvěsny dlouhé 3 cm a 4 cm. Jak dlouhá je jeho přepona?",
+      "odpoved": "5 cm",
+      "reseni_kroky": [
+        "Pythagorova věta: c² = a² + b².",
+        "c² = 3² + 4² = 9 + 16 = 25, tedy c = 5 cm."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_13",
+      "tema": "geometrie",
+      "podtema": "pythagorova_veta",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Pravoúhlý trojúhelník má přeponu 10 cm a jednu odvěsnu 6 cm. Jak dlouhá je druhá odvěsna?",
+      "odpoved": "8 cm",
+      "reseni_kroky": [
+        "Odvěsna: a² = c² − b².",
+        "a² = 10² − 6² = 100 − 36 = 64, tedy a = 8 cm."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_14",
+      "tema": "geometrie",
+      "podtema": "pythagorova_veta",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g06/pravouhly-pqr.svg",
+        "width": 260,
+        "height": 210,
+        "alt": "Pravoúhlý trojúhelník PQR s pravým úhlem u vrcholu R, odvěsny p a q, přepona r"
+      },
+      "moznosti": [
+        "p² + q² = r²",
+        "p² + r² = q²",
+        "q² + r² = p²",
+        "p + q = r",
+        "p² − q² = r²"
+      ],
+      "spravna": 0,
+      "zadani": "Který zápis platí pro trojúhelník na obrázku?",
+      "odpoved": "p² + q² = r²",
+      "reseni_kroky": [
+        "Přepona leží naproti pravému úhlu, tady je to strana r.",
+        "Součet druhých mocnin odvěsen se rovná druhé mocnině přepony: p² + q² = r². Správně je A)."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_15",
+      "tema": "geometrie",
+      "podtema": "pythagorova_veta",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g06/rovnoramenny-13.svg",
+        "width": 240,
+        "height": 250,
+        "alt": "Rovnoramenný trojúhelník ABC se základnou AB 10 cm, rameny 13 cm a čárkovanou výškou v = ?"
+      },
+      "moznosti": [
+        "60 cm²",
+        "65 cm²",
+        "120 cm²",
+        "130 cm²",
+        "50 cm²"
+      ],
+      "spravna": 0,
+      "zadani": "Rovnoramenný trojúhelník má ramena dlouhá 13 cm a základnu 10 cm. Jaký je jeho obsah?",
+      "odpoved": "60 cm²",
+      "reseni_kroky": [
+        "Výška k základně ji půlí na 5 cm a vzniknou dva pravoúhlé trojúhelníky.",
+        "v² = 13² − 5² = 169 − 25 = 144, tedy v = 12 cm.",
+        "S = (10 · 12) : 2 = 60 cm². Správně je A)."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_16",
+      "tema": "geometrie",
+      "podtema": "pythagorova_veta",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g06/obdelnik-uhlopricka.svg",
+        "width": 360,
+        "height": 190,
+        "alt": "Obdélník ABCD se stranou AB 12 cm a úhlopříčkou AC 13 cm, strana BC je označená x = ?"
+      },
+      "zadani": "Obdélník má jednu stranu dlouhou 12 cm a úhlopříčku 13 cm. Jaký je jeho obvod?",
+      "odpoved": "34 cm",
+      "reseni_kroky": [
+        "Úhlopříčka a dvě strany tvoří pravoúhlý trojúhelník.",
+        "b² = 13² − 12² = 169 − 144 = 25, tedy b = 5 cm.",
+        "O = 2 · (12 + 5) = 34 cm."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_17",
+      "tema": "geometrie",
+      "podtema": "pythagorova_veta",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g06/zebrik.svg",
+        "width": 300,
+        "height": 260,
+        "alt": "Svislá zeď a vodorovná zem. Žebřík 10 m stojí 6 m od zdi; čárkovaně stejný žebřík odtažený na 8 m od zdi. Posun horního konce po zdi je označený x = ?"
+      },
+      "zadani": "Žebřík dlouhý 10 m je opřený o svislou zeď, jeho dolní konec je 6 m od zdi. O kolik metrů sjede horní konec po zdi dolů, když dolní konec odtáhneme do vzdálenosti 8 m od zdi?",
+      "odpoved": "2 m",
+      "reseni_kroky": [
+        "Na začátku je horní konec ve výšce √(10² − 6²) = √64 = 8 m.",
+        "Potom ve výšce √(10² − 8²) = √36 = 6 m.",
+        "Horní konec sjede o 8 − 6 = 2 m."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_18",
+      "tema": "geometrie",
+      "podtema": "prostorova",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "parametric",
+        "diagram": {
+          "typ": "teleso",
+          "tvar": "krychle",
+          "a": "4 cm"
+        }
+      },
+      "zadani": "Krychle má hranu dlouhou 4 cm. Jaký je její objem?",
+      "odpoved": "64 cm³",
+      "reseni_kroky": [
+        "Objem krychle: V = a · a · a.",
+        "V = 4 · 4 · 4 = 64 cm³."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_19",
+      "tema": "geometrie",
+      "podtema": "prostorova",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "parametric",
+        "diagram": {
+          "typ": "teleso",
+          "tvar": "kvadr",
+          "a": "5 cm",
+          "b": "3 cm",
+          "c": "2 cm"
+        }
+      },
+      "zadani": "Kvádr má rozměry 5 cm, 3 cm a 2 cm. Jaký je jeho objem?",
+      "odpoved": "30 cm³",
+      "reseni_kroky": [
+        "Objem kvádru: V = a · b · c.",
+        "V = 5 · 3 · 2 = 30 cm³."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_20",
+      "tema": "geometrie",
+      "podtema": "prostorova",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Krychle má hranu dlouhou 3 cm. Jaký je její povrch?",
+      "odpoved": "54 cm²",
+      "reseni_kroky": [
+        "Krychle má 6 stejných čtvercových stěn: S = 6 · a².",
+        "S = 6 · 3 · 3 = 6 · 9 = 54 cm²."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_21",
+      "tema": "uhly",
+      "podtema": "vedlejsi_uhly",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g06/vedlejsi-65.svg",
+        "width": 320,
+        "height": 170,
+        "alt": "Přímka a polopřímka ze společného vrcholu: vlevo ostrý úhel 65°, vpravo tupý úhel označený otazníkem"
+      },
+      "zadani": "Úhel má velikost 65°. Kolik stupňů má jeho vedlejší úhel (na obrázku otazník)?",
+      "odpoved": "115°",
+      "reseni_kroky": [
+        "Vedlejší úhly mají dohromady 180°.",
+        "180° − 65° = 115°."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_22",
+      "tema": "uhly",
+      "podtema": "vrcholove_uhly",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g06/vrcholove-42.svg",
+        "width": 320,
+        "height": 220,
+        "alt": "Dvě přímky se protínají; vlevo je vyznačený úhel 42°, protější úhel vpravo je označený otazníkem"
+      },
+      "zadani": "Dvě přímky se protínají. Jeden z úhlů má 42°. Kolik stupňů má jeho vrcholový úhel?",
+      "odpoved": "42°",
+      "reseni_kroky": [
+        "Vrcholové úhly jsou stejně velké.",
+        "Vrcholový úhel má také 42°."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_23",
+      "tema": "uhly",
+      "podtema": "doplnkove_uhly",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Úhel má velikost 28°. Kolik stupňů mu chybí do pravého úhlu?",
+      "odpoved": "62°",
+      "reseni_kroky": [
+        "Pravý úhel má 90°.",
+        "90° − 28° = 62°."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_24",
+      "tema": "uhly",
+      "podtema": "vedlejsi_uhly",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g06/vedlejsi-alfa.svg",
+        "width": 320,
+        "height": 170,
+        "alt": "Přímka a polopřímka ze společného vrcholu: vlevo ostrý úhel α, vpravo tupý úhel 3α"
+      },
+      "moznosti": [
+        "30°",
+        "45°",
+        "60°",
+        "135°",
+        "75°"
+      ],
+      "spravna": 1,
+      "zadani": "Vedlejší úhel k úhlu α je třikrát větší než úhel α. Jakou velikost má úhel α?",
+      "odpoved": "45°",
+      "reseni_kroky": [
+        "Vedlejší úhly mají dohromady 180°: α + 3α = 180°.",
+        "4α = 180°, tedy α = 45°.",
+        "Správně je B). Možnost D) 135° je velikost vedlejšího úhlu."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_25",
+      "tema": "uhly",
+      "podtema": "stupne_minuty",
+      "obtiznost": 3,
+      "zadani": "Jakou velikost má vedlejší úhel k úhlu 112°25′? Zapiš ho ve stupních a minutách.",
+      "odpoved": "67°35′",
+      "reseni_kroky": [
+        "Vedlejší úhly mají dohromady 180°. Zapíšeme 180° jako 179°60′.",
+        "Minuty: 60′ − 25′ = 35′. Stupně: 179° − 112° = 67°.",
+        "Vedlejší úhel má 67°35′."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_26",
+      "tema": "uhly",
+      "podtema": "rovnobezky",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g06/souhlasne-75.svg",
+        "width": 350,
+        "height": 240,
+        "alt": "Vodorovné rovnoběžky p a q protnuté přímkou s; u přímky p vpravo nahoře úhel 75°, u přímky q ve stejné poloze úhel označený otazníkem"
+      },
+      "zadani": "Rovnoběžky p a q protíná přímka s. Úhel u přímky p má 75°. Kolik stupňů má souhlasný úhel u přímky q, na obrázku označený otazníkem?",
+      "odpoved": "75°",
+      "reseni_kroky": [
+        "Souhlasné úhly u rovnoběžek jsou stejně velké.",
+        "Hledaný úhel má 75°."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_27",
+      "tema": "uhly",
+      "podtema": "rovnobezky",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g06/stridave-58.svg",
+        "width": 350,
+        "height": 240,
+        "alt": "Vodorovné rovnoběžky a a b protnuté příčkou; u přímky a vpravo dole úhel 58°, u přímky b vlevo nahoře úhel označený otazníkem"
+      },
+      "zadani": "Rovnoběžky a a b protíná příčka. Kolik stupňů má úhel označený otazníkem, který je střídavý k úhlu 58°?",
+      "odpoved": "58°",
+      "reseni_kroky": [
+        "Střídavé úhly u rovnoběžek jsou stejně velké.",
+        "Hledaný úhel má 58°."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_28",
+      "tema": "uhly",
+      "podtema": "rovnobezky",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Rovnoběžky protíná příčka. Jeden z úhlů u první přímky má 110°. Kolik stupňů má jeho vedlejší úhel?",
+      "odpoved": "70°",
+      "reseni_kroky": [
+        "Vedlejší úhly mají dohromady 180°.",
+        "180° − 110° = 70°."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_29",
+      "tema": "uhly",
+      "podtema": "rovnobezky",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g06/vedlejsi-souhlasny-64.svg",
+        "width": 350,
+        "height": 240,
+        "alt": "Vodorovné rovnoběžky p a q protnuté příčkou t; u přímky p vlevo nahoře úhel 64°, u přímky q vpravo nahoře úhel γ"
+      },
+      "moznosti": [
+        "64°",
+        "116°",
+        "26°",
+        "126°",
+        "90°"
+      ],
+      "spravna": 1,
+      "zadani": "Rovnoběžky p a q protíná příčka t. Úhel u přímky p má 64°. Kolik stupňů má úhel γ označený na obrázku?",
+      "odpoved": "116°",
+      "reseni_kroky": [
+        "Úhel 64° u přímky p má u přímky q souhlasný úhel (vlevo nahoře) také 64°.",
+        "Úhel γ je k němu vedlejší: γ = 180° − 64° = 116°.",
+        "Správně je B)."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_30",
+      "tema": "uhly",
+      "podtema": "rovnobezky",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g06/dve-pricky.svg",
+        "width": 380,
+        "height": 300,
+        "alt": "Vodorovné rovnoběžky a (nahoře) a b (dole). Dvě příčky se protínají v bodě P na přímce a; levá příčka svírá s přímkou b úhel 50°, pravá úhel 70°, úhel příček v bodě P je δ"
+      },
+      "zadani": "Rovnoběžky a a b protínají dvě příčky, které se setkávají v bodě P na přímce a (viz obrázek). Levá příčka svírá s přímkou b úhel 50°, pravá úhel 70°. Jakou velikost má úhel δ, který příčky svírají v bodě P?",
+      "odpoved": "60°",
+      "reseni_kroky": [
+        "U bodu P svírá levá příčka s přímkou a úhel 50° (střídavý k úhlu 50° u přímky b), pravá příčka úhel 70°.",
+        "Tyto dva úhly a úhel δ leží vedle sebe na přímce a, dohromady mají 180°.",
+        "δ = 180° − 50° − 70° = 60°."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_31",
+      "tema": "uhly",
+      "podtema": "rovnobezky",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g06/stridave-vyrazy.svg",
+        "width": 350,
+        "height": 240,
+        "alt": "Vodorovné rovnoběžky k a l protnuté příčkou; u přímky k vlevo dole úhel 2x + 10°, u přímky l vpravo nahoře střídavý úhel 3x − 20°"
+      },
+      "zadani": "Rovnoběžky k a l protíná příčka. Úhel u přímky k má velikost 2x + 10° a jeho střídavý úhel u přímky l má velikost 3x − 20°. Jakou velikost mají tyto dva úhly?",
+      "odpoved": "70°",
+      "reseni_kroky": [
+        "Střídavé úhly jsou stejně velké: 2x + 10 = 3x − 20.",
+        "x = 30.",
+        "Úhel má 2 · 30 + 10 = 70°. Zkouška: 3 · 30 − 20 = 70°."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_32",
+      "tema": "uhly",
+      "podtema": "vnitrni_uhly",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g06/trojuhelnik-55-65.svg",
+        "width": 300,
+        "height": 210,
+        "alt": "Trojúhelník ABC s úhlem 55° u A, 65° u B a úhlem u C označeným otazníkem"
+      },
+      "zadani": "V trojúhelníku mají dva vnitřní úhly velikost 55° a 65°. Kolik stupňů má třetí úhel?",
+      "odpoved": "60°",
+      "reseni_kroky": [
+        "Součet vnitřních úhlů trojúhelníku je 180°.",
+        "180° − (55° + 65°) = 180° − 120° = 60°."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_33",
+      "tema": "uhly",
+      "podtema": "rovnoramenny_trojuhelnik",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g06/rovnoramenny-40.svg",
+        "width": 240,
+        "height": 250,
+        "alt": "Rovnoramenný trojúhelník ABC se základnou AB, úhel u vrcholu C je 40°, oba úhly při základně jsou označené otazníkem"
+      },
+      "zadani": "Rovnoramenný trojúhelník má úhel proti základně 40°. Kolik stupňů má každý z úhlů při základně?",
+      "odpoved": "70°",
+      "reseni_kroky": [
+        "Na oba úhly při základně zbývá 180° − 40° = 140°.",
+        "Jsou stejné: 140° : 2 = 70°."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_34",
+      "tema": "uhly",
+      "podtema": "vnejsi_uhel",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Vnější úhel trojúhelníku u jednoho vrcholu má 125°. Kolik stupňů má vnitřní úhel u téhož vrcholu?",
+      "odpoved": "55°",
+      "reseni_kroky": [
+        "Vnitřní a vnější úhel u stejného vrcholu jsou vedlejší, dohromady mají 180°.",
+        "180° − 125° = 55°."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_35",
+      "tema": "uhly",
+      "podtema": "vnitrni_uhly",
+      "obtiznost": 3,
+      "moznosti": [
+        "40°",
+        "60°",
+        "80°",
+        "100°",
+        "90°"
+      ],
+      "spravna": 2,
+      "zadani": "V trojúhelníku ABC mají vnitřní úhly velikosti α = x, β = 2x a γ = x + 20°. Jakou velikost má největší úhel trojúhelníku?",
+      "odpoved": "80°",
+      "reseni_kroky": [
+        "Součet úhlů je 180°: x + 2x + x + 20 = 180.",
+        "4x = 160, tedy x = 40.",
+        "Úhly jsou 40°, 80° a 60°. Největší je 80°, správně je C)."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_36",
+      "tema": "uhly",
+      "podtema": "vnejsi_uhel",
+      "obtiznost": 2,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g06/vnejsi-75.svg",
+        "width": 300,
+        "height": 330,
+        "alt": "Rovnoramenný trojúhelník ABC se základnou AB a úhly 75° u A i B; strana AC je prodloužená za vrchol C a vnější úhel u C je označený ε"
+      },
+      "zadani": "Rovnoramenný trojúhelník ABC se základnou AB má úhly při základně 75°. Jakou velikost má vnější úhel ε u vrcholu C?",
+      "odpoved": "150°",
+      "reseni_kroky": [
+        "Vnější úhel se rovná součtu vnitřních úhlů u zbylých dvou vrcholů.",
+        "ε = 75° + 75° = 150°. (Jinak: γ = 180° − 150° = 30°, vnější 180° − 30° = 150°.)"
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_37",
+      "tema": "uhly",
+      "podtema": "vnejsi_uhel",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g06/vnejsi-48-112.svg",
+        "width": 340,
+        "height": 240,
+        "alt": "Trojúhelník ABC s vnitřním úhlem 48° u A, vnějším úhlem 112° u B (prodloužená strana AB) a vnějším úhlem u C (prodloužená strana AC) označeným otazníkem"
+      },
+      "zadani": "V trojúhelníku ABC je vnitřní úhel α = 48° a vnější úhel u vrcholu B má 112°. Jakou velikost má vnější úhel u vrcholu C?",
+      "odpoved": "116°",
+      "reseni_kroky": [
+        "Vnitřní úhel u B: β = 180° − 112° = 68°.",
+        "Vnitřní úhel u C: γ = 180° − 48° − 68° = 64°.",
+        "Vnější úhel u C: 180° − 64° = 116° (je to i α + β = 48° + 68°)."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_38",
+      "tema": "uhly",
+      "podtema": "ctyruhelnik_soucet_uhl",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Kolik stupňů je součet všech vnitřních úhlů libovolného čtyřúhelníku?",
+      "odpoved": "360°",
+      "reseni_kroky": [
+        "Úhlopříčka rozdělí čtyřúhelník na dva trojúhelníky.",
+        "2 · 180° = 360°."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_39",
+      "tema": "uhly",
+      "podtema": "rovnobeznik",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g06/rovnobeznik-70.svg",
+        "width": 320,
+        "height": 190,
+        "alt": "Rovnoběžník ABCD s ostrým úhlem 70° u vrcholu A a tupým úhlem u vrcholu B označeným otazníkem"
+      },
+      "zadani": "Rovnoběžník má jeden vnitřní úhel 70°. Kolik stupňů má sousední vnitřní úhel?",
+      "odpoved": "110°",
+      "reseni_kroky": [
+        "Sousední úhly rovnoběžníku mají dohromady 180°.",
+        "180° − 70° = 110°."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_40",
+      "tema": "uhly",
+      "podtema": "mnohouhelnik_soucet_uhl",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Kolik stupňů je součet všech vnitřních úhlů pětiúhelníku?",
+      "odpoved": "540°",
+      "reseni_kroky": [
+        "Úhlopříčky z jednoho vrcholu rozdělí pětiúhelník na 3 trojúhelníky.",
+        "3 · 180° = 540°."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_41",
+      "tema": "uhly",
+      "podtema": "lichobeznik",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g06/lichobeznik-alfa.svg",
+        "width": 330,
+        "height": 200,
+        "alt": "Lichoběžník ABCD se základnami AB (dole) a CD (nahoře); úhel u vrcholu A je α, úhel u vrcholu D je α + 30°"
+      },
+      "moznosti": [
+        "105°",
+        "75°",
+        "150°",
+        "95°",
+        "120°"
+      ],
+      "spravna": 0,
+      "zadani": "V lichoběžníku ABCD se základnami AB a CD je úhel u vrcholu D o 30° větší než úhel u vrcholu A. Jakou velikost má úhel u vrcholu D?",
+      "odpoved": "105°",
+      "reseni_kroky": [
+        "Základny jsou rovnoběžné, proto úhly u ramene AD mají dohromady 180°: α + (α + 30°) = 180°.",
+        "2α = 150°, tedy α = 75°.",
+        "Úhel u D: 75° + 30° = 105°. Správně je A)."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_42",
+      "tema": "uhly",
+      "podtema": "pravidelny_mnohouhelnik",
+      "obtiznost": 2,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g06/sestiuhelnik.svg",
+        "width": 240,
+        "height": 220,
+        "alt": "Pravidelný šestiúhelník, jeden vnitřní úhel je označený otazníkem"
+      },
+      "zadani": "Všechny vnitřní úhly pravidelného šestiúhelníku jsou stejně velké. Kolik stupňů má jeden z nich?",
+      "odpoved": "120°",
+      "reseni_kroky": [
+        "Součet vnitřních úhlů šestiúhelníku: (6 − 2) · 180° = 720°.",
+        "Jeden úhel: 720° : 6 = 120°."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_43",
+      "tema": "slovni_ulohy",
+      "podtema": "procenta",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Ondra má v peněžence 250 Kč. Kolik korun je 20 % z této částky?",
+      "odpoved": "50 Kč",
+      "reseni_kroky": [
+        "10 % z 250 Kč je 25 Kč.",
+        "20 % je dvakrát víc: 2 · 25 = 50 Kč."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_44",
+      "tema": "slovni_ulohy",
+      "podtema": "procenta",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Batoh stál 600 Kč a zlevnil o 10 %. Kolik korun stojí po slevě?",
+      "odpoved": "540 Kč",
+      "reseni_kroky": [
+        "Sleva 10 % ze 600 Kč je 60 Kč.",
+        "600 − 60 = 540 Kč."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_45",
+      "tema": "slovni_ulohy",
+      "podtema": "procenta",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Vstupenka do kina stála 120 Kč a zdražila o 25 %. Kolik korun stojí teď?",
+      "odpoved": "150 Kč",
+      "reseni_kroky": [
+        "25 % je čtvrtina: 120 : 4 = 30 Kč.",
+        "120 + 30 = 150 Kč."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_46",
+      "tema": "slovni_ulohy",
+      "podtema": "pomer_meritko",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Na mapě v měřítku 1 : 50 000 měří úsek cesty 4 cm. Kolik kilometrů je to ve skutečnosti?",
+      "odpoved": "2 km",
+      "reseni_kroky": [
+        "Ve skutečnosti je to 4 · 50 000 = 200 000 cm.",
+        "200 000 cm = 2 000 m = 2 km."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_47",
+      "tema": "slovni_ulohy",
+      "podtema": "pomer_meritko",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Rozděl 60 jablek v poměru 2 : 3. Kolik jablek bude v menší části?",
+      "odpoved": "24",
+      "reseni_kroky": [
+        "Celkem je 2 + 3 = 5 dílů, jeden díl je 60 : 5 = 12 jablek.",
+        "Menší část má 2 díly: 2 · 12 = 24 jablek."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_48",
+      "tema": "slovni_ulohy",
+      "podtema": "umera",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Tři stejné sešity stojí 90 Kč. Kolik korun stojí 5 takových sešitů?",
+      "odpoved": "150 Kč",
+      "reseni_kroky": [
+        "Jeden sešit stojí 90 : 3 = 30 Kč.",
+        "Pět sešitů stojí 5 · 30 = 150 Kč."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_49",
+      "tema": "slovni_ulohy",
+      "podtema": "pohyb",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Cyklista jede 3 hodiny stálou rychlostí 18 km/h. Kolik kilometrů ujede?",
+      "odpoved": "54 km",
+      "reseni_kroky": [
+        "Dráha = rychlost · čas.",
+        "18 · 3 = 54 km."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_50",
+      "tema": "slovni_ulohy",
+      "podtema": "pohyb",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Vlak ujel 120 km stálou rychlostí 60 km/h. Kolik hodin jel?",
+      "odpoved": "2 h",
+      "reseni_kroky": [
+        "Čas = dráha : rychlost.",
+        "120 : 60 = 2 h."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_51",
+      "tema": "slovni_ulohy",
+      "podtema": "pohyb",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Běžec uběhl 12 km za 2 hodiny. Jakou měl průměrnou rychlost?",
+      "odpoved": "6 km/h",
+      "reseni_kroky": [
+        "Rychlost = dráha : čas.",
+        "12 : 2 = 6 km/h."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_52",
+      "tema": "slovni_ulohy",
+      "podtema": "spolecna_prace",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Jeden malíř vymaluje pokoj za 6 hodin. Za kolik hodin vymalují stejný pokoj dva stejně rychlí malíři?",
+      "odpoved": "3 h",
+      "reseni_kroky": [
+        "Dva stejně rychlí malíři pracují dvakrát rychleji.",
+        "Čas se zkrátí na polovinu: 6 : 2 = 3 h."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_53",
+      "tema": "slovni_ulohy",
+      "podtema": "spolecna_prace",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Petr natře plot za 8 hodin. Jakou část plotu natře za 2 hodiny? Zapiš ji zlomkem v základním tvaru.",
+      "odpoved": "1/4",
+      "reseni_kroky": [
+        "Za 1 hodinu natře 1/8 plotu.",
+        "Za 2 hodiny 2/8 plotu, to je po zkrácení 1/4."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_54",
+      "tema": "slovni_ulohy",
+      "podtema": "spolecna_prace",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Dva zahradníci společně posekají trávník za 4 hodiny. Kolik stejných trávníků posekají společně za 12 hodin?",
+      "odpoved": "3",
+      "reseni_kroky": [
+        "12 hodin je třikrát víc než 4 hodiny.",
+        "Posekají 12 : 4 = 3 trávníky."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_55",
+      "tema": "slovni_ulohy",
+      "podtema": "spolecna_prace",
+      "obtiznost": 3,
+      "moznosti": [
+        "1 h",
+        "1,5 h",
+        "2 h",
+        "2,5 h",
+        "3 h"
+      ],
+      "spravna": 1,
+      "zadani": "Klára uklidí byt sama za 6 hodin, její bratr Filip sám za 3 hodiny. Hodinu uklízeli spolu, pak Klára odešla. Kolik hodin ještě potřebuje Filip, aby sám dodělal zbytek?",
+      "odpoved": "1,5 h",
+      "reseni_kroky": [
+        "Za 1 hodinu udělají spolu 1/6 + 1/3 = 1/6 + 2/6 = 1/2 bytu.",
+        "Zbývá 1/2 bytu. Filip udělá za hodinu 1/3 bytu.",
+        "1/2 : 1/3 = 3/2 = 1,5 h. Správně je B)."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_56",
+      "tema": "slovni_ulohy",
+      "podtema": "spolecna_prace",
+      "obtiznost": 3,
+      "zadani": "První čerpadlo samo napustí nádrž za 6 hodin, druhé samo za 3 hodiny. Zapnou se společně, ale po 1 hodině se druhé porouchá a dál napouští jen první. Za kolik hodin od zapnutí bude nádrž plná?",
+      "odpoved": "4 h",
+      "reseni_kroky": [
+        "Za první hodinu napustí obě čerpadla 1/6 + 1/3 = 1/6 + 2/6 = 1/2 nádrže.",
+        "Zbývá 1/2 nádrže a první čerpadlo napustí 1/6 nádrže za hodinu: 1/2 : 1/6 = 3 h.",
+        "Celkem 1 + 3 = 4 h."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_57",
+      "tema": "grafy_logika",
+      "podtema": "cteni_grafu",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "parametric",
+        "diagram": {
+          "typ": "sloupce",
+          "nazev": "Trénink běhu",
+          "jednotka": "km",
+          "sloupce": [
+            {
+              "label": "Po",
+              "hodnota": 4
+            },
+            {
+              "label": "Út",
+              "hodnota": 6
+            },
+            {
+              "label": "St",
+              "hodnota": 8
+            },
+            {
+              "label": "Čt",
+              "hodnota": 6
+            }
+          ]
+        }
+      },
+      "zadani": "Graf ukazuje, kolik kilometrů uběhl Lukáš během týdne. Kolik kilometrů uběhl ve středu?",
+      "odpoved": "8 km",
+      "reseni_kroky": [
+        "Najdeme sloupec St (středa).",
+        "Jeho výška je 8 km."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_58",
+      "tema": "grafy_logika",
+      "podtema": "cteni_grafu",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "parametric",
+        "diagram": {
+          "typ": "kolac",
+          "nazev": "Volný čas",
+          "casti": [
+            {
+              "label": "sport",
+              "procenta": 40
+            },
+            {
+              "label": "čtení",
+              "procenta": 25
+            },
+            {
+              "label": "hry",
+              "procenta": 20
+            },
+            {
+              "label": "hudba",
+              "procenta": 15
+            }
+          ]
+        }
+      },
+      "zadani": "Kolik procent volného času tvoří podle grafu čtení?",
+      "odpoved": "25 %",
+      "reseni_kroky": [
+        "Najdeme výseč „čtení“.",
+        "Má 25 %."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_59",
+      "tema": "grafy_logika",
+      "podtema": "tabulka",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "tabulka",
+        "nazev": "Sklizeň jablek (ks)",
+        "hlavicka": [
+          "Den",
+          "Počet jablek"
+        ],
+        "radky": [
+          [
+            "Středa",
+            15
+          ],
+          [
+            "Čtvrtek",
+            22
+          ],
+          [
+            "Pátek",
+            18
+          ],
+          [
+            "Sobota",
+            25
+          ]
+        ]
+      },
+      "zadani": "Kolik jablek sklidili podle tabulky v pátek?",
+      "odpoved": "18",
+      "reseni_kroky": [
+        "Najdeme řádek Pátek.",
+        "Je v něm 18 jablek."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_60",
+      "tema": "grafy_logika",
+      "podtema": "cteni_grafu",
+      "obtiznost": 1,
+      "image": {
+        "kind": "parametric",
+        "diagram": {
+          "typ": "kolac",
+          "nazev": "Oblíbená aktivita",
+          "casti": [
+            {
+              "label": "sport",
+              "procenta": 35
+            },
+            {
+              "label": "hudba",
+              "procenta": 25
+            },
+            {
+              "label": "výtvarná výchova",
+              "procenta": 20
+            },
+            {
+              "label": "cizí jazyky",
+              "procenta": 20
+            }
+          ]
+        }
+      },
+      "zadani": "V anketě odpovědělo 200 žáků. Kolik z nich podle grafu zvolilo sport?",
+      "odpoved": "70",
+      "reseni_kroky": [
+        "Sport zvolilo 35 % žáků.",
+        "35 % z 200 je 0,35 · 200 = 70 žáků."
+      ],
+      "cas_sekund": 75,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_61",
+      "tema": "grafy_logika",
+      "podtema": "tabulka",
+      "obtiznost": 1,
+      "image": {
+        "kind": "tabulka",
+        "nazev": "Evina útrata (Kč)",
+        "hlavicka": [
+          "Den",
+          "Jídelna",
+          "Svačina"
+        ],
+        "radky": [
+          [
+            "Pondělí",
+            65,
+            25
+          ],
+          [
+            "Úterý",
+            70,
+            30
+          ],
+          [
+            "Středa",
+            60,
+            20
+          ]
+        ]
+      },
+      "zadani": "O kolik korun víc utratila Eva za tyto tři dny v jídelně než za svačiny?",
+      "odpoved": "120 Kč",
+      "reseni_kroky": [
+        "Jídelna celkem: 65 + 70 + 60 = 195 Kč.",
+        "Svačiny celkem: 25 + 30 + 20 = 75 Kč.",
+        "Rozdíl: 195 − 75 = 120 Kč."
+      ],
+      "cas_sekund": 75,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_62",
+      "tema": "grafy_logika",
+      "podtema": "cteni_grafu",
+      "obtiznost": 3,
+      "image": {
+        "kind": "parametric",
+        "diagram": {
+          "typ": "kolac",
+          "nazev": "Výsledky kvízu",
+          "casti": [
+            {
+              "label": "80–100 bodů",
+              "procenta": 15
+            },
+            {
+              "label": "60–79 bodů",
+              "procenta": 45
+            },
+            {
+              "label": "méně než 60 bodů",
+              "procenta": 40,
+              "skryta": true
+            }
+          ]
+        }
+      },
+      "moznosti": [
+        "60",
+        "160",
+        "180",
+        "240",
+        "40"
+      ],
+      "spravna": 1,
+      "zadani": "Ve školním kvízu odpovídalo 400 žáků. Kolik z nich získalo podle grafu méně než 60 bodů?",
+      "odpoved": "160",
+      "reseni_kroky": [
+        "Na skupinu „méně než 60 bodů“ zbývá 100 % − 15 % − 45 % = 40 %.",
+        "40 % ze 400 je 0,4 · 400 = 160 žáků.",
+        "Správně je B)."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G06_63",
+      "tema": "grafy_logika",
+      "podtema": "cteni_grafu",
+      "obtiznost": 3,
+      "image": {
+        "kind": "parametric",
+        "diagram": {
+          "typ": "sloupce",
+          "nazev": "Prodej lístků na ples",
+          "jednotka": "ks",
+          "sloupce": [
+            {
+              "label": "Po",
+              "hodnota": 30
+            },
+            {
+              "label": "Út",
+              "hodnota": 45
+            },
+            {
+              "label": "St",
+              "hodnota": 55
+            },
+            {
+              "label": "Čt",
+              "hodnota": 50
+            },
+            {
+              "label": "Pá",
+              "hodnota": 60,
+              "skryta": true
+            }
+          ]
+        }
+      },
+      "zadani": "Graf ukazuje, kolik lístků na školní ples se prodalo v jednotlivých dnech. Celkem se prodalo 240 lístků. Kolik lístků se prodalo v pátek?",
+      "odpoved": "60",
+      "reseni_kroky": [
+        "Pondělí až čtvrtek: 30 + 45 + 55 + 50 = 180 lístků.",
+        "Na pátek zbývá 240 − 180 = 60 lístků."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
     }
   ]
 }

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 300" width="380" height="300" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Vodorovné rovnoběžky a (nahoře) a b (dole). Dvě příčky se protínají v bodě P na přímce a; levá příčka svírá s přímkou b úhel 50°, pravá úhel 70°, úhel příček v bodě P je δ</title>
+  <rect x="0" y="0" width="380" height="300" fill="#ffffff"/>
+  <line x1="20" y1="67.13" x2="360" y2="67.13" stroke="#0D1B3E" stroke-width="2.2"/>
+  <line x1="20" y1="250" x2="360" y2="250" stroke="#0D1B3E" stroke-width="2.2"/>
+  <path d="M 340 62.13 L 348 67.13 L 340 72.13" fill="none" stroke="#0D1B3E" stroke-width="2"/>
+  <path d="M 340 245 L 348 250 L 340 255" fill="none" stroke="#0D1B3E" stroke-width="2"/>
+  <line x1="60.72" y1="272.98" x2="252.73" y2="44.15" stroke="#0D1B3E" stroke-width="2.2"/>
+  <line x1="310.26" y1="278.19" x2="223.18" y2="38.94" stroke="#0D1B3E" stroke-width="2.2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="20" y="58.13" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="start" font-style="italic">a</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="20" y="241" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="start" font-style="italic">b</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="249.44" y="56.13" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">P</text>
+  <path d="M 112 250 A 32 32 0 0 0 100.57 225.49" fill="none" stroke="#2E6DA4" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="122.6" y="235.14" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">50°</text>
+  <path d="M 268 250 A 32 32 0 0 1 289.06 219.93" fill="none" stroke="#2E6DA4" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="261.5" y="228.04" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">70°</text>
+  <path d="M 214.16 90.12 A 30 30 0 0 0 243.7 95.33" fill="none" stroke="#d9480f" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="225.63" y="116.45" font-size="16" font-weight="800" fill="#d9480f" text-anchor="middle">δ</text>
+</svg>

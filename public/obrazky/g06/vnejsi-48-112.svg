@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 240" width="340" height="240" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Trojúhelník ABC s vnitřním úhlem 48° u A, vnějším úhlem 112° u B (prodloužená strana AB) a vnějším úhlem u C (prodloužená strana AC) označeným otazníkem</title>
+  <rect x="0" y="0" width="340" height="240" fill="#ffffff"/>
+  <polygon points="51.67,210 227.47,210 173.02,75.22" fill="#eef4fb" stroke="#0D1B3E" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="227.47" y1="210" x2="288.33" y2="210" stroke="#0D1B3E" stroke-width="1.8"/>
+  <line x1="173.02" y1="75.22" x2="213.74" y2="30" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="37.1" y="221.61" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">A</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="223.47" y="235" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">B</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="157.02" y="80.22" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">C</text>
+  <path d="M 81.67 210 A 30 30 0 0 0 71.74 187.71" fill="none" stroke="#2E6DA4" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="92.78" y="196.7" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">48°</text>
+  <path d="M 253.47 210 A 26 26 0 0 0 217.73 185.89" fill="none" stroke="#2E6DA4" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="250.4" y="181.01" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">112°</text>
+  <path d="M 189.08 57.39 A 24 24 0 0 1 182.01 97.48" fill="none" stroke="#d9480f" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="211.43" y="87" font-size="16" font-weight="800" fill="#d9480f" text-anchor="middle">?</text>
+</svg>
