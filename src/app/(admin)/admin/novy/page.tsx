@@ -2,7 +2,7 @@ import Link from "next/link";
 import Stranka, { ChybaMigrace } from "@/components/admin2/Stranka";
 import KartaAkce from "@/components/admin2/KartaAkce";
 import ListaFiltru from "@/components/admin2/ListaFiltru";
-import { DlazdiceMetriky, Info, Prazdne, zaku } from "@/components/admin2/Prvky";
+import { DlazdiceMetriky, Prazdne, zaku } from "@/components/admin2/Prvky";
 import UpravitDlazdice from "@/components/admin2/UpravitDlazdice";
 import { UkolRadek, NovyUkol } from "@/components/admin2/Ukoly";
 import { nactiDoporuceni, nactiZaklad } from "@/lib/admin2/stranka";
@@ -13,6 +13,8 @@ import { zobraz } from "@/lib/admin2/sdileni";
 import { cislo } from "@/lib/admin2/mala-cisla";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { pragueDateStr } from "@/lib/date";
+import { Analytika, AktivitaFeed, TedVAppce } from "@/components/admin2/Domu";
+import { nactiAnalytiku, nactiFeed, obdobiZ, type ObdobiDomu } from "@/lib/admin2/domu";
 
 /**
  * Dnes (DN-01, DN-03, DN-04, DN-07, DN-08, DN-09): nahoře co čeká na mě (fronta akcí), pod tím
@@ -81,8 +83,20 @@ export default async function Dnes({ searchParams }: { searchParams: SP }) {
     const zdroje = [...new Set(z.zaci.map((x) => x.zdroj).filter(Boolean) as string[])].map((kod) => ({ kod, nazev: nazevZdroje(kod, z.nastaveni.kampane) }));
     const popisObdobi = f.obdobi === "dnes" ? "Dnes proti včerejšku" : `${new Date(f.od + "T12:00:00").toLocaleDateString("cs-CZ")} až ${new Date(f.do + "T12:00:00").toLocaleDateString("cs-CZ")} proti předchozím ${f.dni} dnům`;
     const fronta = aktivni.slice(0, 7);
+    // Horní část ve stylu Wixu (mockup 30. 11. 2026): období analytiky v adrese ?an= (filtr dlaždic níž má vlastní ?obdobi=)
+    const an = obdobiZ(sp.an);
+    const adresaAn = (o: ObdobiDomu) => { const p = new URLSearchParams(); for (const [k, v] of Object.entries(sp)) if (typeof v === "string" && k !== "an") p.set(k, v); if (o !== "30") p.set("an", o); const s = p.toString(); return s ? `/admin/novy?${s}` : "/admin/novy"; };
+    const [analytika, feed] = await Promise.all([nactiAnalytiku(an, z.zaci, z.aktivita, z.k.demo), nactiFeed(z.zaci, jm, z.k.demo)]);
     obsah = (
       <>
+        <div className="a2-dva">
+          <div className="a2-sekce">
+            <TedVAppce zaci={onl.zaci.map((id) => ({ id, jmeno: jm(id), trida: podleId.get(id)?.trida ?? 9 }))} anonymne={onl.anonymne} sdileni={z.k.sdileni} />
+            <Analytika obdobi={an} r={analytika.r} metriky={analytika.metriky} adresa={adresaAn} />
+          </div>
+          <AktivitaFeed polozky={feed} />
+        </div>
+
         <section className="a2-sekce" aria-labelledby="h-fronta">
           <h2 className="a2-h2" id="h-fronta"><span>Na co se podívat ({aktivni.length})</span>{aktivni.length > 7 && <span>nejdůležitějších 7</span>}</h2>
           {fronta.length === 0 && <Prazdne titulek="Nic nehoří.">Všechno vyřízené. Mrkni na <Link href={`/admin/novy/plan${q}`} style={{ color: "var(--a-modra)", fontWeight: 700 }}>plán týdne</Link>.</Prazdne>}
@@ -153,13 +167,6 @@ export default async function Dnes({ searchParams }: { searchParams: SP }) {
               </div>
             </section>
 
-            <section className="a2-karta" aria-label="Teď v appce" data-testid="a2-online" style={{ flexDirection: "row", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-              <span className={`a2-stitek ${onl.zaci.length ? "ok" : "seda"}`}>● teď</span>
-              <span className="a2-s">
-                {onl.zaci.length ? onl.zaci.map((id) => <Link key={id} href={`/admin/novy/zaci/${id}`} style={{ color: "var(--a-modra)", fontWeight: 700, marginRight: 6 }}>{jm(id)}</Link>) : "Žádný žák v appce"}
-                {" · "}{onl.anonymne} {onl.anonymne === 1 ? "návštěvník" : "návštěvníků"} bez účtu <Info>Žák je online, když appka za poslední 2 minuty poslala signál. Návštěvníci bez účtu = různá zařízení na webu za posledních 5 minut. Admin se nepočítá.</Info>
-              </span>
-            </section>
           </div>
         </div>
         <p className="a2-s">Přepočítáno {new Date().toLocaleTimeString("cs-CZ", { timeZone: "Europe/Prague", hour: "2-digit", minute: "2-digit" })} · počítá se z {zaku(z.zaci.length)} (bez testovacích účtů a admina) · den {pragueDateStr()}</p>

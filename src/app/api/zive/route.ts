@@ -1,4 +1,5 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
+import { upozorniNaAktivitu } from "@/lib/admin-aktivita";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { rateLimit } from "@/lib/rate-limit";
 import { denniOtisk } from "@/lib/mereni-server";
@@ -33,5 +34,7 @@ export async function POST(req: NextRequest) {
     properties: { cesta, v: denniOtisk(req), zarizeni: /mobi|android|iphone/i.test(ua) ? "mobil" : "pocitac" },
   });
   if (error) console.error("[zive]", error.message);
+  // Upozornění pro Karla: žák začal trénovat / vrátil se po pauze (po odpovědi, nezdržuje appku)
+  else after(() => upozorniNaAktivitu(user, cesta).catch((e) => console.error("[zive] upozornění", e)));
   return new NextResponse(null, { status: 204 });
 }

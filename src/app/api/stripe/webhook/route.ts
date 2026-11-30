@@ -216,6 +216,11 @@ export async function POST(req: Request) {
               console.error("webhook: online_test enrollment update failed", enrollmentId, error);
             } else {
               await sendOnlineTestConfirmation(enrollmentId);
+              // Tržby a Aktivita v adminu + upozornění pro Karla
+              const { data: en } = await supabaseAdmin.from("online_test_enrollments").select("user_id, osloveni, session_id").eq("id", enrollmentId).maybeSingle();
+              await supabaseAdmin.from("analytics_events").insert({ user_id: en?.user_id ?? null, event_name: "online_test_zaplacen", properties: { castka: session.amount_total, mena: session.currency, platba: session.id } });
+              const { data: ts } = en ? await supabaseAdmin.from("online_test_sessions").select("trida").eq("id", en.session_id).maybeSingle() : { data: null };
+              await upozorniAdmina("online_test", `Online test: přihláška ${Math.round((session.amount_total ?? 0) / 100)} Kč`, `${en?.osloveni ?? "Žák"} (${ts?.trida ?? 9}. tř.)`, "/admin/testy/online");
             }
           } else {
             console.error("webhook: online_test checkout without enrollment_id", session.id);
