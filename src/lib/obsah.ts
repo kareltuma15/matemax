@@ -15,6 +15,7 @@ import vyzvy from "@/data/daily-challenges.json";
 import diagnostika9 from "@/data/diagnostika.json";
 import { DIAG5_IDS } from "@/data/diagnostika-5";
 import { VIDEOLEKCE } from "@/data/videolekce";
+import { VYSVETLENI } from "./vysvetleni";
 import { KRONIKA, dnyMezi, type OblastId, type ZapisKroniky, type Kronika } from "./obsah-kronika";
 export { KRONIKA, dnyMezi, type OblastId, type ZapisKroniky, type Kronika };
 import { ODMENY, TROFEJE, SADY, TRUHLY, SEZONY, TYP_NAZEV, type TypOdmeny } from "./sbirka";
@@ -51,7 +52,7 @@ export const CVICNE_TESTY: { nazev: string; trida: Trida }[] = [
 export const KLICE_POCTU: Record<string, OblastId> = {
   priklady9: "priklady9", priklady5: "priklady5",
   odmeny5: "odmeny", odmeny9: "odmeny", truhly: "odmeny", trofeje: "odmeny", sady: "odmeny",
-  odznaky: "odznaky", cvicne_testy: "testy", diagnostika: "diagnostika", videolekce: "videolekce", vyzvy: "vyzvy",
+  odznaky: "odznaky", cvicne_testy: "testy", diagnostika: "diagnostika", videolekce: "videolekce", vysvetleni: "videolekce", vyzvy: "vyzvy",
 };
 
 const realneOdmeny = (t: Trida) => ODMENY[t].filter((o) => o.klic !== "nic");
@@ -73,6 +74,8 @@ export function pocty(): Record<string, number> {
     cvicne_testy: CVICNE_TESTY.length,
     diagnostika: (diagnostika9.questions.length > 0 ? 1 : 0) + (Object.keys(DIAG5_IDS).length > 0 ? 1 : 0),
     videolekce: VIDEOLEKCE.length,
+    // Hexík vysvětluje po krocích (lib/vysvetleni.ts): stejný účel jako videolekce, nabízí se po chybách
+    vysvetleni: VYSVETLENI.length,
     vyzvy: (vyzvy as unknown[]).length,
   };
 }
