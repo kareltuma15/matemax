@@ -2,7 +2,7 @@
   "_info": "Kronika novinek MateMaxu (viz src/lib/obsah.ts). Při každé změně obsahu přidej zápis a přepiš stav. datum = den nasazení naostro, null = hotové a čeká na nasazení. Test e2e/obsah.spec.ts hlídá, že stav sedí s kódem.",
   "stav": {
     "priklady9": 1341,
-    "priklady5": 619,
+    "priklady5": 660,
     "odmeny5": 89,
     "odmeny9": 90,
     "truhly": 9,
@@ -16,6 +16,11 @@
     "vyzvy": 30
   },
   "zapisy": [
+    {
+      "datum": null,
+      "oblast": "priklady5",
+      "popis": "+41 úloh pro 5. třídu: první úlohy na úrovni Začínám ve slovních úlohách (12) a těžké úlohy ve čtvercové síti, grafech, převodech jednotek, velkých číslech, tempu a na číselné ose (20); 14 s obrázkem; sada od Gemini, výsledky přepočítané"
+    },
     {
       "datum": "2026-11-30",
       "oblast": "priklady9",
