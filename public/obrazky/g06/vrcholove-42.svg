@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Dvě přímky se protínají; vlevo je vyznačený úhel 42°, protější úhel vpravo je označený otazníkem</title>
+  <rect x="0" y="0" width="320" height="220" fill="#ffffff"/>
+  <line x1="20" y1="110" x2="300" y2="110" stroke="#0D1B3E" stroke-width="2.2"/>
+  <line x1="256.61" y1="23.01" x2="63.39" y2="196.99" stroke="#0D1B3E" stroke-width="2.2"/>
+  <path d="M 120 110 A 40 40 0 0 0 130.27 136.77" fill="none" stroke="#2E6DA4" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="108.65" y="134.71" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">42°</text>
+  <path d="M 200 110 A 40 40 0 0 0 189.73 83.23" fill="none" stroke="#d9480f" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="211.35" y="95.29" font-size="16" font-weight="800" fill="#d9480f" text-anchor="middle">?</text>
+</svg>

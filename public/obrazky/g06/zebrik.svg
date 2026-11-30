@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 260" width="300" height="260" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Svislá zeď a vodorovná zem. Žebřík 10 m stojí 6 m od zdi; čárkovaně stejný žebřík odtažený na 8 m od zdi. Posun horního konce po zdi je označený x = ?</title>
+  <rect x="0" y="0" width="300" height="260" fill="#ffffff"/>
+  <line x1="56.09" y1="226" x2="56.09" y2="34" stroke="#0D1B3E" stroke-width="4"/>
+  <line x1="56.09" y1="226" x2="243.91" y2="226" stroke="#0D1B3E" stroke-width="4"/>
+  <polyline points="68.09,226 68.09,214 56.09,214" fill="none" stroke="#2E6DA4" stroke-width="1.8"/>
+  <line x1="181.3" y1="226" x2="56.09" y2="59.04" stroke="#0D1B3E" stroke-width="3"/>
+  <line x1="223.04" y1="226" x2="56.09" y2="100.78" stroke="#2E6DA4" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="136.7" y="143.52" font-size="13" font-weight="700" fill="#0D1B3E" text-anchor="middle">10 m</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="118.7" y="249" font-size="13" font-weight="700" fill="#0D1B3E" text-anchor="middle">6 m</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="223.04" y="249" font-size="13" font-weight="700" fill="#2E6DA4" text-anchor="middle">8 m</text>
+  <line x1="42.09" y1="59.04" x2="42.09" y2="100.78" stroke="#d9480f" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="38.09" y="84.91" font-size="14" font-weight="800" fill="#d9480f" text-anchor="end">x = ?</text>
+</svg>

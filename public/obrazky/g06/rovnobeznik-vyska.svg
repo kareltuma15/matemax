@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 190" width="340" height="190" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Rovnoběžník ABCD se stranou AB 14 cm, stranou BC 9 cm a čárkovanou výškou 6 cm</title>
+  <rect x="0" y="0" width="340" height="190" fill="#ffffff"/>
+  <polygon points="30,135.56 219.3,135.56 310,54.44 120.7,54.44" fill="#eef4fb" stroke="#0D1B3E" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="120.7" y1="54.44" x2="120.7" y2="135.56" stroke="#2E6DA4" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <polyline points="130.7,135.56 130.7,125.56 120.7,125.56" fill="none" stroke="#2E6DA4" stroke-width="1.8"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="14.63" y="145.02" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">A</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="231.65" y="150.73" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">B</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="325.37" y="54.98" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">C</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="108.35" y="49.27" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">D</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="124.65" y="156.56" font-size="13" font-weight="700" fill="#0D1B3E" text-anchor="middle">14 cm</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="275.32" y="111.93" font-size="13" font-weight="700" fill="#0D1B3E" text-anchor="middle">9 cm</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="152.7" y="100" font-size="13" font-weight="700" fill="#0D1B3E" text-anchor="middle">v = 6 cm</text>
+</svg>

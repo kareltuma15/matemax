@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 240" width="330" height="240" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Obdélník 12 cm × 8 cm, v pravém horním rohu je vyříznutý čtverec o straně 5 cm (čárkovaně), zbylá plocha je vybarvená a označená S = ?</title>
+  <rect x="0" y="0" width="330" height="240" fill="#ffffff"/>
+  <polygon points="51,44 184,44 184,139 279,139 279,196 51,196" fill="#cfdff1" stroke="#0D1B3E" stroke-width="2.2" stroke-linejoin="round"/>
+  <polygon points="184,44 279,44 279,139 184,139" fill="none" stroke="#2E6DA4" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 4"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="165" y="217" font-size="13" font-weight="700" fill="#0D1B3E" text-anchor="middle">12 cm</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="29" y="125" font-size="13" font-weight="700" fill="#0D1B3E" text-anchor="middle">8 cm</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="231.5" y="130" font-size="13" font-weight="700" fill="#0D1B3E" text-anchor="middle">5 cm</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="206" y="96.5" font-size="13" font-weight="700" fill="#0D1B3E" text-anchor="middle">5 cm</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="117.5" y="125" font-size="16" font-weight="800" fill="#d9480f" text-anchor="middle">S = ?</text>
+</svg>
