@@ -16,6 +16,12 @@ const NAVY = "#0D1B3E", BLUE = "#2E6DA4", GOLD = "#A66300", CREAM = "#FDF0DA";
 const cas = (iso: string | number) => new Date(iso).toLocaleTimeString("cs-CZ", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Prague" });
 const den = (iso: string) => new Date(iso).toLocaleDateString("cs-CZ", { weekday: "long", day: "numeric", month: "numeric", timeZone: "Europe/Prague" });
 
+/** Čas, u vícedenního okna (zkouška) i s datem. */
+const kdy = (iso: string, oknoOd: string) => {
+  const d = (x: string) => new Date(x).toLocaleDateString("cs-CZ", { day: "numeric", month: "numeric", timeZone: "Europe/Prague" });
+  return d(iso) === d(oknoOd) ? cas(iso) : `${d(iso)} ${cas(iso)}`;
+};
+
 function mmss(ms: number) {
   const d = Math.max(0, ms);
   const h = Math.floor(d / 3_600_000), m = Math.floor((d % 3_600_000) / 60_000), s = Math.floor((d % 60_000) / 1000);
@@ -111,7 +117,7 @@ export default function PapirRoom({ data, reload }: { data: PapirRoomData; reloa
         <div className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: "#93c5fd" }}>{data.zkouska ? "Zkouška · test ze 14. 11." : "Online test nanečisto"} · {data.trida}. třída</div>
         <h1 className="text-xl font-black text-white mb-1">{data.zkouska ? "Zkouška online testu" : "Stejný test jako na gymnáziu v Týně"}</h1>
         <div className="text-sm" style={{ color: "#cbd5e1" }}>
-          <span className="capitalize">{den(data.oknoOd)}</span>, začít {cas(data.oknoOd)}–{cas(data.posledniStart)} · {data.tiskMin} min tisk + {data.psaniMin} min psaní + {data.nahraniMin} min fotky
+          <span className="capitalize">{den(data.oknoOd)}</span>, začít {cas(data.oknoOd)}–{kdy(data.posledniStart, data.oknoOd)} · {data.tiskMin} min tisk + {data.psaniMin} min psaní + {data.nahraniMin} min fotky
         </div>
       </div>
 
@@ -137,7 +143,7 @@ export default function PapirRoom({ data, reload }: { data: PapirRoomData; reloa
           <div className="rounded-2xl p-6 text-center" style={{ background: CREAM }}>
             <div className="text-xs font-bold uppercase tracking-widest" style={{ color: GOLD }}>Test je otevřený</div>
             <div className="text-2xl font-black my-1" style={{ color: NAVY }}>Můžeš začít</div>
-            <div className="text-sm" style={{ color: "#475569" }}>Začít můžeš do {cas(data.posledniStart)}. Psaní musí skončit do {cas(data.oknoDo)}.</div>
+            <div className="text-sm" style={{ color: "#475569" }}>Začít můžeš do {kdy(data.posledniStart, data.oknoOd)}. Psaní musí skončit do {kdy(data.oknoDo, data.oknoOd)}.</div>
           </div>
           {data.pripraveno
             ? <Tlacitko tone="gold" onClick={() => setPotvrdit("zacit")} testid="papir-zacit">Začít test</Tlacitko>

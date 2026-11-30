@@ -3,7 +3,7 @@
  * a jen do konce psaní: test nikdo nesmí vidět dřív (zadání od Vyhodnocení, 30. 11. 2026).
  */
 import { supabaseAdmin } from "./supabase-admin";
-import { casyTerminu, odkazNaPdf, type PapirTermin } from "./online-test-papir-server";
+import { casyTerminu, odkazNaPdf, stahniDefinici, type PapirTermin } from "./online-test-papir-server";
 import { posledniStart, stavMistnosti, uzaverkaNahrani, type ArchSoubor, type PapirFaze } from "./online-test-papir";
 
 export interface PapirRoomData {
@@ -42,8 +42,19 @@ type Sub = Record<string, unknown> | null;
 const ms = (v: unknown) => (typeof v === "string" ? new Date(v).getTime() : null);
 const iso = (v: number | null) => (v == null ? null : new Date(v).toISOString());
 
-export async function papirMistnost(s: PapirTermin, enrollment: { id: string }, sub: Sub): Promise<PapirRoomData> {
+export async function papirMistnost(puvodni: PapirTermin, enrollment: { id: string }, sub: Sub): Promise<PapirRoomData> {
   const ted = Date.now();
+  let s = puvodni;
+  // Zadání ještě není stažené: zkusit ho stáhnout hned (zkouška kdykoli, ostrý test v den před testem a v den testu).
+  // Nejvýš jednou za minutu, aby obnovování stránky nezahltilo Vyhodnocení. Jinak to dělá cron každých 5 minut.
+  const chybi = !s.zadani_pdf_url || !s.zaznamovy_arch_pdf_url;
+  const naRade = s.vysledky_zkouska || ted >= Date.parse(s.scheduled_at) - 24 * 60 * 60_000;
+  const posledniPokus = s.definice_chyba ? Date.parse(s.definice_chyba.split(" ")[0]) : 0;
+  if (chybi && naRade && !(ted - posledniPokus < 60_000) && supabaseAdmin) {
+    await stahniDefinici(s).catch(() => null);
+    const { data } = await supabaseAdmin.from("online_test_sessions").select("*").eq("id", s.id).maybeSingle();
+    if (data) s = data as PapirTermin;
+  }
   const c = casyTerminu(s);
   const st = stavMistnosti(c, {
     zacatek: ms(sub?.zacatek_at), psaniOd: ms(sub?.psani_od), psaniDo: ms(sub?.psani_do), odevzdano: ms(sub?.submitted_at),
