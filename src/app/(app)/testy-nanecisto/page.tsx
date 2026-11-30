@@ -246,7 +246,7 @@ export default function TestyNanecistoPage() {
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <div className="font-bold" style={{ color: "var(--text-primary)" }}>{s.title}</div>
-                    <div className="text-sm capitalize" style={{ color: "#64748b" }}>
+                    <div className="text-sm first-letter:uppercase" style={{ color: "#64748b" }}>
                       {formatDate(s.scheduled_at)}
                     </div>
                     {s.papir ? (
