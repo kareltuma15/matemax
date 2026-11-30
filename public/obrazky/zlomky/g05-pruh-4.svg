@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 82" width="240" height="82" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Pruh rozdělený na 4 stejné díly, 3 díly oranžové</title>
+  <rect x="0" y="0" width="240" height="82" fill="#ffffff"/>
+  <rect x="16" y="16" width="52" height="50" fill="#F7C77A" stroke="#0D1B3E" stroke-width="1.8"/>
+  <rect x="68" y="16" width="52" height="50" fill="#F7C77A" stroke="#0D1B3E" stroke-width="1.8"/>
+  <rect x="120" y="16" width="52" height="50" fill="#F7C77A" stroke="#0D1B3E" stroke-width="1.8"/>
+  <rect x="172" y="16" width="52" height="50" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+</svg>

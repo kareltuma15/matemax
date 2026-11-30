@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Kruh rozdělený na 4 stejné výseče, 3 výseče zelené, 1 bílá</title>
+  <rect x="0" y="0" width="180" height="180" fill="#ffffff"/>
+  <path d="M90 90 L90 20 A70 70 0 0 1 160 90 Z" fill="#8FD0A6" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M90 90 L160 90 A70 70 0 0 1 90 160 Z" fill="#8FD0A6" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M90 90 L90 160 A70 70 0 0 1 20 90 Z" fill="#8FD0A6" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M90 90 L20 90 A70 70 0 0 1 90 20 Z" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+</svg>
