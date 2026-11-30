@@ -57,7 +57,11 @@ export default function AdminOnlineTest() {
     setPracuji(klic); setZprava(null);
     const res = await fetch("/api/admin/online-test", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify(telo) });
     const j = await res.json().catch(() => ({}));
-    setZprava(j.ok || j.stav === "odeslano" ? "Hotovo." : `Nepovedlo se: ${j.chyba ?? j.error ?? res.status}`);
+    if (Array.isArray(j.kontroly)) {
+      setZprava(j.kontroly.map((k: { nazev: string; ok: boolean; detail: string }) => `${k.ok ? "✅" : "❌"} ${k.nazev}: ${k.detail}`).join("\n"));
+    } else {
+      setZprava(j.ok || j.stav === "odeslano" ? "Hotovo." : `Nepovedlo se: ${j.chyba ?? j.error ?? res.status}`);
+    }
     setPracuji(null);
     await nacti(token);
   }
@@ -77,7 +81,7 @@ export default function AdminOnlineTest() {
       </div>
 
       {chyba && <div className="rounded-xl p-4 text-sm font-bold" style={{ background: "#fef2f2", color: "#dc2626" }}>{chyba}</div>}
-      {zprava && <div className="rounded-xl p-3 text-sm" style={{ background: "#eff6ff", color: "#1e3a8a" }}>{zprava}</div>}
+      {zprava && <div className="rounded-xl p-3 text-sm whitespace-pre-line break-words" style={{ background: "#eff6ff", color: "#1e3a8a" }} data-testid="online-zprava">{zprava}</div>}
       {!terminy && !chyba && <div className="text-sm" style={{ color: "#94a3b8" }}>Načítám…</div>}
       {terminy?.length === 0 && <div className="text-sm" style={{ color: "#64748b" }}>Žádný online test na papír. Termíny vytvoří migrace 20261201_online_test_papir.sql.</div>}
 
@@ -93,9 +97,16 @@ export default function AdminOnlineTest() {
                 {t.pripraveno ? `Zadání a arch stažené od Vyhodnocení ${t.definiceStazena ? cas(t.definiceStazena) : ""} · arch ${t.archStran ?? "?"} stran` : `Zadání zatím nestažené${t.definiceChyba ? ` (${t.definiceChyba.replace(/^\S+\s/, "")})` : ""}. Stahuje se samo: zkouška hned, ostrý test od pátku.`}
               </div>
             </div>
-            <button type="button" onClick={() => akce({ akce: "stahnout", sessionId: t.id }, t.id)} disabled={pracuji === t.id} className="rounded-xl px-3 py-2 text-xs font-bold disabled:opacity-50" style={{ background: "#eff6ff", color: BLUE }}>
-              {pracuji === t.id ? "Stahuji…" : t.pripraveno ? "Stáhnout znovu" : "Stáhnout teď"}
-            </button>
+            <div className="flex gap-2 flex-wrap">
+              <button type="button" onClick={() => akce({ akce: "stahnout", sessionId: t.id }, t.id)} disabled={pracuji === t.id} className="rounded-xl px-3 py-2 text-xs font-bold disabled:opacity-50" style={{ background: "#eff6ff", color: BLUE }}>
+                {pracuji === t.id ? "Stahuji…" : t.pripraveno ? "Stáhnout znovu" : "Stáhnout teď"}
+              </button>
+              {t.zkouska && (
+                <button type="button" onClick={() => akce({ akce: "kontroly", sessionId: t.id }, `k-${t.id}`)} disabled={pracuji === `k-${t.id}`} className="rounded-xl px-3 py-2 text-xs font-bold disabled:opacity-50" style={{ background: "#FDF0DA", color: "#A66300" }} data-testid="online-kontroly">
+                  {pracuji === `k-${t.id}` ? "Kontroluji…" : "Kontroly s Vyhodnocením"}
+                </button>
+              )}
+            </div>
           </div>
 
           <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">

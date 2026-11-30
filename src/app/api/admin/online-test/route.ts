@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/admin-auth";
 import { supabaseAdmin } from "@/lib/supabase-admin";
-import { casyTerminu, jePapir, odesliCekajici, posliVysledek, stahniDefinici, type PapirTermin } from "@/lib/online-test-papir-server";
+import { casyTerminu, jePapir, kontrolyZkousky, odesliCekajici, posliVysledek, stahniDefinici, type PapirTermin } from "@/lib/online-test-papir-server";
 import { nahranoStran, posledniStart, stavMistnosti, type ArchSoubor, type PapirFaze } from "@/lib/online-test-papir";
 
 export const maxDuration = 120;
@@ -95,7 +95,8 @@ export async function GET(req: Request) {
   return NextResponse.json({ terminy }, { headers: { "Cache-Control": "no-store" } });
 }
 
-/** Akce: { akce: "poslat", submissionId } pošle hned do Vyhodnocení · { akce: "stahnout", sessionId } stáhne zadání a arch znovu. */
+/** Akce: { akce: "poslat", submissionId } pošle hned do Vyhodnocení · { akce: "stahnout", sessionId } stáhne zadání a arch znovu
+ *  · { akce: "kontroly", sessionId } kontroly ze zadání Vyhodnocení (jen zkouška). */
 export async function POST(req: Request) {
   const auth = await requireAdmin(req);
   if (!auth.ok) return NextResponse.json({ error: auth.error }, { status: auth.status });
@@ -107,6 +108,9 @@ export async function POST(req: Request) {
   if (b?.akce === "stahnout" && b.sessionId) {
     const { data } = await supabaseAdmin.from("online_test_sessions").select("*").eq("id", b.sessionId).maybeSingle();
     return NextResponse.json(await stahniDefinici(data as PapirTermin));
+  }
+  if (b?.akce === "kontroly" && b.sessionId) {
+    return NextResponse.json({ kontroly: await kontrolyZkousky(b.sessionId) });
   }
   return NextResponse.json({ error: "Neznámá akce" }, { status: 400 });
 }

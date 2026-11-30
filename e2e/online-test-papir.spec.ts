@@ -216,3 +216,30 @@ test("přihláška: jméno, e-mail rodiče, pomůcky, souhlas; zkouška zdarma v
   expect(telo).toEqual({ sessionId: "t1", osloveni: "Tomáš", rodicEmail: "rodic@example.cz", souhlas: true });
   await expect(page.getByText("Zkouška online testu")).toBeVisible();
 });
+
+test("admin přehled: počty, stav odeslání, režim sdílení skryje jména a e-maily", async ({ page, context }) => {
+  await falesnaRelace(context);
+  const ted = Date.now();
+  await page.route("**/api/admin/online-test", (r) => r.fulfill({ json: { terminy: [{
+    id: "t1", title: "Online test nanečisto 12. 12. – 9. třída", trida: 9, zkouska: false,
+    oknoOd: new Date(OD).toISOString(), oknoDo: new Date(DO).toISOString(), posledniStart: new Date(posledniStart(C)).toISOString(), cena: 199,
+    pripraveno: true, archStran: 4, definiceStazena: new Date(ted).toISOString(), definiceChyba: null,
+    pocty: { prihlaseno: 2, zaplaceno: 2, pise: 1, odevzdano: 1, veVyhodnoceni: 0, chyba: 0 },
+    radky: [
+      { submissionId: "s1", osloveni: "Tomáš", rodicEmail: "rodic@example.cz", zaplaceno: true, faze: "odevzdano", psaniKonec: null, odevzdano: new Date(ted).toISOString(), stran: 3, vysledkyStav: "ceka", vysledkyChyba: "stazeni_fotek", dalsiPokus: new Date(ted + 5 * MIN).toISOString() },
+      { submissionId: "s2", osloveni: "Eliška", rodicEmail: "mama@example.cz", zaplaceno: true, faze: "psani", psaniKonec: new Date(ted + 20 * MIN).toISOString(), odevzdano: null, stran: 0, vysledkyStav: null, vysledkyChyba: null, dalsiPokus: null },
+    ],
+  }] } }));
+  await page.goto("/admin/testy/online");
+  const t = page.getByTestId("online-termin");
+  await expect(t).toContainText("poslední start 18:35", { timeout: 20_000 });
+  await expect(t).toContainText("3/4");
+  await expect(t).toContainText("čeká, další pokus");
+  await expect(t).toContainText("Poslat hned");
+  await expect(t).toContainText("rodic@example.cz");
+  await page.getByTestId("online-sdileni").check();
+  await expect(t).not.toContainText("Tomáš");
+  await expect(t).not.toContainText("rodic@example.cz");
+  await expect(t).toContainText("Dítě 1");
+  await bezVodorovnehoPosunu(page);
+});

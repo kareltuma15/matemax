@@ -280,3 +280,43 @@ export async function posliPripominkyDne(ted = new Date()): Promise<{ odeslano: 
   }
   return { odeslano };
 }
+
+/**
+ * Kontroly ze zadání Vyhodnocení (zkouška do 3. 12.): špatný klíč → 401, opakované poslání se stejným id → 200,
+ * soubor HEIC → 400 foto_typ. Jen pro zkoušku (zkouska: true), nic se nezapíše k ostrým výsledkům.
+ */
+export async function kontrolyZkousky(sessionId: string): Promise<{ nazev: string; ok: boolean; detail: string }[]> {
+  const vysledky: { nazev: string; ok: boolean; detail: string }[] = [];
+  if (!supabaseAdmin) return [{ nazev: "databáze", ok: false, detail: "Not configured" }];
+  const { data: ses } = await supabaseAdmin.from("online_test_sessions").select("*").eq("id", sessionId).maybeSingle();
+  const s = ses as PapirTermin | null;
+  if (!jePapir(s) || !s.vysledky_zkouska) return [{ nazev: "termín", ok: false, detail: "kontroly jen u zkoušky" }];
+
+  const spatny = await volej(`/api/matemax/online-test?zkouska=1&g=${s.vysledky_g}`, { headers: { Authorization: "Bearer spatny-klic" } });
+  vysledky.push({ nazev: "špatný klíč", ok: spatny.status === 401, detail: `HTTP ${spatny.status ?? "bez odpovědi"} ${JSON.stringify(spatny.telo)}` });
+
+  const { data: prihlasky } = await supabaseAdmin.from("online_test_enrollments").select("id").eq("session_id", s.id);
+  const { data: sub } = (prihlasky ?? []).length
+    ? await supabaseAdmin.from("online_test_submissions").select("id").in("enrollment_id", prihlasky!.map((p) => p.id)).eq("vysledky_stav", "odeslano").limit(1).maybeSingle()
+    : { data: null };
+  if (sub) {
+    const v = await posliVysledek(sub.id as string);
+    vysledky.push({ nazev: "opakované poslání se stejným id", ok: v.stav === "odeslano", detail: v.chyba ?? "přijato" });
+  } else {
+    vysledky.push({ nazev: "opakované poslání se stejným id", ok: false, detail: "nejdřív odevzdej zkoušku v testové místnosti" });
+  }
+
+  const cesta = `kontrola/${s.id}/foto.heic`;
+  await supabaseAdmin.storage.from(BUCKET_ARCH).upload(cesta, new Uint8Array(2048).fill(7), { contentType: "image/heic", upsert: true });
+  const { data: odkaz } = await supabaseAdmin.storage.from(BUCKET_ARCH).createSignedUrl(cesta, 3600);
+  const heic = await volej("/api/matemax/online-vysledek", {
+    method: "POST", timeoutMs: 60_000,
+    body: JSON.stringify({
+      v: 1, id: crypto.randomUUID(), d: s.vysledky_d, g: s.vysledky_g, zak: { osloveni: "Kontrola" },
+      rodic: { email: "kontrola@example.com" }, link_id: null, arch: [odkaz?.signedUrl ?? ""], zkouska: true,
+    }),
+  });
+  const detail = (heic.telo as { detail?: string } | null)?.detail;
+  vysledky.push({ nazev: "fotka HEIC se odmítne", ok: heic.status === 400 && detail === "foto_typ", detail: `HTTP ${heic.status ?? "bez odpovědi"} ${JSON.stringify(heic.telo)}` });
+  return vysledky;
+}
