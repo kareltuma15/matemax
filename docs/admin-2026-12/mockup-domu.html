@@ -1,0 +1,258 @@
+<title>Admin Domů a upozornění</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,800;9..40,900&display=swap">
+<style>
+/* Layout: řada telefonů (Domů, Aktivita, zamčená obrazovka, nastavení), pod tím počítač a otázky. Barvy nového adminu, jen světlý vzhled jako admin. */
+:root {
+  --bg: #F5F6FA; --plocha: #FFFFFF; --text: #0D1B3E; --tlum: #5A6480; --slaby: #8A93AA; --linka: #E2E5EE;
+  --akcent: #5B55D6; --akcent-slaby: #EEEDFC; --modra: #2E6DA4;
+  --ok: #1F8A4C; --ok-slaby: #E5F5EC; --pozor: #B45309; --pozor-slaby: #FFF3E0; --spatne: #B4232F; --spatne-slaby: #FDECEC;
+  --t5: #0E8A7E; --t9: #5B55D6; --gold: #A66300; --cream: #FDF0DA;
+  --f: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: #EDEFF5; color: var(--text); font-family: var(--f); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px; }
+.wrap { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 34px; }
+h1 { font-size: clamp(26px, 4vw, 36px); font-weight: 900; margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: 20px; font-weight: 900; margin: 0; text-wrap: balance; }
+.lead { max-width: 70ch; color: var(--tlum); margin: 8px 0 0; }
+.tag { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--akcent); }
+.flow { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
+.step { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.step-t { font-weight: 800; font-size: 15px; }
+.when { font-size: 12.5px; color: var(--tlum); }
+.phone { background: var(--text); border-radius: 30px; padding: 9px; box-shadow: 0 10px 30px -14px rgba(13,27,62,.45); }
+.screen { background: var(--bg); border-radius: 22px; min-height: 600px; overflow: hidden; display: flex; flex-direction: column; }
+.top { display: flex; align-items: center; gap: 8px; padding: 12px 14px; background: var(--plocha); border-bottom: 1px solid var(--linka); }
+.top .logo { width: 26px; height: 26px; border-radius: 8px; background: var(--text); color: #fff; font-size: 11px; font-weight: 900; display: grid; place-items: center; }
+.top b { flex: 1; font-size: 15px; }
+.bell { position: relative; width: 30px; height: 30px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; font-size: 14px; }
+.bell i { position: absolute; top: -3px; right: -3px; background: var(--spatne); color: #fff; font-style: normal; font-size: 10px; font-weight: 800; border-radius: 999px; min-width: 16px; padding: 0 4px; line-height: 16px; text-align: center; }
+.in { padding: 12px; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; }
+.card { background: var(--plocha); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.live { display: flex; align-items: center; gap: 10px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,.18); flex: none; }
+.live b { flex: 1; font-size: 14.5px; }
+.av { display: flex; }
+.av span { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; margin-left: -8px; display: grid; place-items: center; font-size: 10.5px; font-weight: 800; color: #fff; }
+.chev { color: var(--slaby); font-weight: 800; }
+.chips { display: flex; gap: 6px; overflow-x: auto; }
+.chip { flex: none; border: 1.5px solid var(--linka); border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 700; color: var(--tlum); }
+.chip.on { border-color: var(--akcent); color: var(--akcent); background: var(--akcent-slaby); }
+.cmp { font-size: 11.5px; color: var(--slaby); }
+.row { display: grid; grid-template-columns: 1fr 92px; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid var(--linka); }
+.row .n { font-size: 12.5px; color: var(--tlum); }
+.row .v { font-size: 19px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.row .v small { font-size: 12px; font-weight: 800; margin-left: 5px; }
+.up { color: var(--ok); } .down { color: var(--spatne); }
+svg.sp { width: 92px; height: 30px; }
+.feed { display: flex; flex-direction: column; }
+.it { display: grid; grid-template-columns: 30px 1fr auto; gap: 9px; align-items: start; padding: 9px 0; border-top: 1px solid var(--linka); }
+.it:first-child { border-top: 0; }
+.ico { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-size: 14px; }
+.it b { display: block; font-size: 13px; }
+.it span { font-size: 12px; color: var(--tlum); }
+.it time { font-size: 11px; color: var(--slaby); white-space: nowrap; }
+.grp { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--slaby); padding-top: 4px; }
+.lock { background: linear-gradient(170deg, #26304f, #0b1124); min-height: 600px; border-radius: 22px; padding: 26px 12px 12px; display: flex; flex-direction: column; gap: 9px; color: #fff; }
+.clock { text-align: center; font-size: 54px; font-weight: 600; letter-spacing: -1px; line-height: 1; }
+.date { text-align: center; font-size: 14px; color: #c9d1e6; margin-bottom: 12px; }
+.push { background: rgba(255,255,255,.18); backdrop-filter: blur(8px); border-radius: 16px; padding: 10px 12px; display: grid; grid-template-columns: 28px 1fr auto; gap: 9px; }
+.push .pi { width: 28px; height: 28px; border-radius: 7px; background: var(--text); color: #fff; font-size: 10px; font-weight: 900; display: grid; place-items: center; }
+.push b { font-size: 13px; display: block; }
+.push span { font-size: 12.5px; color: #e6e9f3; }
+.push time { font-size: 11px; color: #c9d1e6; }
+.tg { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 9px 0; border-top: 1px solid var(--linka); }
+.tg:first-child { border-top: 0; }
+.tg b { display: block; font-size: 13px; }
+.tg span { font-size: 11.5px; color: var(--tlum); }
+.sw { width: 38px; height: 22px; border-radius: 999px; background: var(--linka); position: relative; flex: none; }
+.sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+.sw.on { background: var(--ok); } .sw.on::after { left: 19px; }
+.new { font-size: 10px; font-weight: 800; color: var(--akcent); background: var(--akcent-slaby); border-radius: 999px; padding: 1px 6px; margin-left: 4px; }
+.btn { display: block; text-align: center; font-weight: 800; border-radius: 12px; padding: 11px; font-size: 14px; background: var(--akcent); color: #fff; }
+.akce { display: grid; grid-template-columns: 8px 1fr; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--linka); font-size: 13px; }
+.akce i { width: 8px; height: 8px; border-radius: 50%; }
+/* počítač */
+.desk { background: var(--plocha); border-radius: 18px; border: 1px solid var(--linka); overflow: hidden; }
+.desk-bar { display: flex; gap: 6px; padding: 10px 14px; background: #F0F2F7; border-bottom: 1px solid var(--linka); }
+.desk-bar i { width: 10px; height: 10px; border-radius: 50%; background: #d4d8e3; }
+.desk-in { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; padding: 16px; background: var(--bg); }
+@media (max-width: 760px) { .desk-in { grid-template-columns: 1fr; } }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 520px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tile { background: var(--plocha); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.tile .n { font-size: 12px; color: var(--tlum); }
+.tile .v { font-size: 22px; font-weight: 900; }
+.tile svg { width: 100%; height: 28px; }
+.panel { background: var(--plocha); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.q { display: flex; flex-direction: column; gap: 10px; }
+.q div { border-left: 3px solid var(--gold); padding: 2px 0 2px 12px; font-size: 14px; }
+.q div b { display: block; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
+ol.bg { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.example { font-size: 11.5px; color: var(--slaby); font-style: italic; }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="tag">Mockup ke schválení · MateMax Admin</span>
+    <h1>Domů jako ve Wixu a upozornění na telefon</h1>
+    <p class="lead">Nová první stránka adminu: nahoře kdo je právě v MateMaxu, pod tím analytika s porovnáním období a grafem u každého čísla, pak „Čeká na tebe“ a živá Aktivita. K tomu upozornění na zamčenou obrazovku telefonu: nový žák, někdo právě trénuje, platba, online test. Všechna čísla níž jsou ukázková.</p>
+  </header>
+
+  <section class="flow">
+    <div class="step">
+      <span class="step-t">Domů</span>
+      <span class="when">První stránka adminu na telefonu. Obnovuje se sama každou minutu.</span>
+      <div class="phone"><div class="screen">
+        <div class="top"><span class="logo">M²</span><b>MateMax</b><span class="bell">🔔<i>4</i></span></div>
+        <div class="in">
+          <div class="card live"><span class="dot"></span><b>3 žáci teď v MateMaxu</b>
+            <span class="av"><span style="background:var(--t9)">T</span><span style="background:var(--t5)">E</span><span style="background:var(--t9)">J</span></span><span class="chev">›</span></div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:16px">Analytika</b><span style="font-size:12px;color:var(--modra);font-weight:700">Víc přehledů</span></div>
+            <div class="chips"><span class="chip on">30 dní</span><span class="chip">7 dní</span><span class="chip">Tento týden</span><span class="chip">Dnes</span></div>
+            <span class="cmp">1. 11.–30. 11. proti 2. 10.–31. 10.</span>
+            <div class="row"><div><div class="n">Návštěvy appky</div><div class="v">612<small class="up">+48 %</small></div></div>
+              <svg class="sp" viewBox="0 0 92 30"><path d="M0 22 L10 20 L20 23 L30 17 L40 19 L50 13 L60 16 L70 9 L80 12 L92 6" fill="none" stroke="#2E6DA4" stroke-width="2"/></svg></div>
+            <div class="row"><div><div class="n">Nové registrace</div><div class="v">41<small class="up">+64 %</small></div></div>
+              <svg class="sp" viewBox="0 0 92 30"><path d="M0 24 L10 25 L20 21 L30 22 L40 18 L50 20 L60 14 L70 15 L80 8 L92 10" fill="none" stroke="#2E6DA4" stroke-width="2"/></svg></div>
+            <div class="row"><div><div class="n">Trénovalo žáků</div><div class="v">27<small class="up">+35 %</small></div></div>
+              <svg class="sp" viewBox="0 0 92 30"><path d="M0 18 L10 21 L20 16 L30 19 L40 14 L50 17 L60 12 L70 16 L80 10 L92 12" fill="none" stroke="#2E6DA4" stroke-width="2"/></svg></div>
+            <div class="row"><div><div class="n">Vyřešené příklady</div><div class="v">3 418<small class="up">+52 %</small></div></div>
+              <svg class="sp" viewBox="0 0 92 30"><path d="M0 20 L10 17 L20 21 L30 12 L40 18 L50 10 L60 15 L70 8 L80 13 L92 5" fill="none" stroke="#2E6DA4" stroke-width="2"/></svg></div>
+            <div class="row"><div><div class="n">Tržby v MateMaxu</div><div class="v">1 485 Kč<small class="down">−8 %</small></div></div>
+              <svg class="sp" viewBox="0 0 92 30"><path d="M0 12 L10 14 L20 10 L30 18 L40 16 L50 20 L60 17 L70 22 L80 19 L92 21" fill="none" stroke="#B4232F" stroke-width="2"/></svg></div>
+            <div class="row"><div><div class="n">Přihlášky na online test</div><div class="v">6<small class="up">nové</small></div></div>
+              <svg class="sp" viewBox="0 0 92 30"><path d="M0 28 L60 28 L70 22 L80 18 L92 12" fill="none" stroke="#2E6DA4" stroke-width="2"/></svg></div>
+          </div>
+          <div class="card">
+            <b style="font-size:15px">Čeká na tebe</b>
+            <div class="akce"><i style="background:var(--spatne)"></i>2 zprávy od rodičů bez odpovědi</div>
+            <div class="akce"><i style="background:var(--pozor)"></i>Eliška netrénovala 6 dní</div>
+            <div class="akce"><i style="background:var(--akcent)"></i>Schválit FB post na čtvrtek</div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="step">
+      <span class="step-t">Aktivita</span>
+      <span class="when">Klepnutí na zvonek. Co se děje v MateMaxu, nejnovější nahoře.</span>
+      <div class="phone"><div class="screen">
+        <div class="top"><span>←</span><b>Aktivita</b><span class="chip on" style="font-size:11px">Vše</span></div>
+        <div class="in">
+          <div class="card feed">
+            <span class="grp">Dnes</span>
+            <div class="it"><span class="ico" style="background:var(--ok-slaby)">🟢</span><div><b>Tomáš právě trénuje</b><span>9. tř. · Zlomky · 8 příkladů, 7 správně</span></div><time>teď</time></div>
+            <div class="it"><span class="ico" style="background:var(--akcent-slaby)">👋</span><div><b>Nový žák: Eliška</b><span>5. tř. · přišla z Facebooku</span></div><time>před 12 min</time></div>
+            <div class="it"><span class="ico" style="background:var(--cream)">💳</span><div><b>Platba: Pas do přijímaček</b><span>399 Kč · rodič Jakuba</span></div><time>před 40 min</time></div>
+            <div class="it"><span class="ico" style="background:var(--cream)">📝</span><div><b>Přihláška na online test 12. 12.</b><span>9. tř. · 199 Kč</span></div><time>14:05</time></div>
+            <div class="it"><span class="ico" style="background:var(--ok-slaby)">🏁</span><div><b>Anna dokončila diagnostiku</b><span>9. tř. · odhad 31 bodů z 50</span></div><time>13:20</time></div>
+            <div class="it"><span class="ico" style="background:var(--spatne-slaby)">💬</span><div><b>Zpráva od rodiče</b><span>„Dobrý den, jak funguje…“</span></div><time>11:48</time></div>
+            <span class="grp">Včera</span>
+            <div class="it"><span class="ico" style="background:var(--ok-slaby)">🔥</span><div><b>Jakub má sérii 10 dní</b><span>9. tř.</span></div><time>19:02</time></div>
+          </div>
+          <span class="example">Ukázková data. V režimu sdílení místo jmen „Žák 9. tř.“</span>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="step">
+      <span class="step-t">Upozornění na telefonu</span>
+      <span class="when">Zamčená obrazovka. Klepnutí otevře žáka nebo platbu v adminu.</span>
+      <div class="phone"><div class="lock">
+        <div class="clock">16:42</div>
+        <div class="date">úterý 1. prosince</div>
+        <div class="push"><span class="pi">M²</span><div><b>Nový žák</b><span>Eliška (5. tř.) se právě zaregistrovala</span></div><time>teď</time></div>
+        <div class="push"><span class="pi">M²</span><div><b>Někdo trénuje</b><span>Tomáš (9. tř.) začal trénovat Zlomky</span></div><time>před 5 min</time></div>
+        <div class="push"><span class="pi">M²</span><div><b>Platba 399 Kč</b><span>Pas do přijímaček · rodič Jakuba</span></div><time>před 40 min</time></div>
+        <div class="push"><span class="pi">M²</span><div><b>Online test</b><span>Nová přihláška na 12. 12. (9. tř.)</span></div><time>14:05</time></div>
+      </div></div>
+    </div>
+
+    <div class="step">
+      <span class="step-t">Co mi má chodit</span>
+      <span class="when">Systém → Upozornění. Každý typ jde vypnout, v noci ticho.</span>
+      <div class="phone"><div class="screen">
+        <div class="top"><span>←</span><b>Upozornění</b><span></span></div>
+        <div class="in">
+          <div class="card">
+            <div class="tg"><div><b>Nový žák</b><span>hned po registraci</span></div><span class="sw on"></span></div>
+            <div class="tg"><div><b>Někdo právě trénuje <i class="new">nové</i></b><span>u každého žáka nejvýš 1× za 3 hodiny</span></div><span class="sw on"></span></div>
+            <div class="tg"><div><b>Žák se vrátil <i class="new">nové</i></b><span>po víc než 7 dnech bez tréninku</span></div><span class="sw on"></span></div>
+            <div class="tg"><div><b>Platba</b><span>Premium, pas, online test, selhaná platba</span></div><span class="sw on"></span></div>
+            <div class="tg"><div><b>Online test <i class="new">nové</i></b><span>přihláška, odevzdaný arch, chyba odeslání</span></div><span class="sw on"></span></div>
+            <div class="tg"><div><b>Zpráva a zpětná vazba</b><span>od žáka nebo rodiče</span></div><span class="sw on"></span></div>
+            <div class="tg"><div><b>Denní souhrn</b><span>ve 20:00</span></div><span class="sw on"></span></div>
+            <div class="tg"><div><b>Chyby a selhané úlohy</b><span>když se něco rozbije</span></div><span class="sw on"></span></div>
+          </div>
+          <div class="card"><b>Tiché hodiny</b><span style="font-size:12.5px;color:var(--tlum)">22:00–7:00 nic nechodí. Ráno přijde jedno shrnutí noci.</span></div>
+          <span class="btn">Zapnout na tomto telefonu</span>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="step">
+    <span class="step-t">Na počítači</span>
+    <span class="when">Stejný obsah ve dvou sloupcích: vlevo analytika jako dlaždice s grafem, vpravo Aktivita a Čeká na tebe.</span>
+    <div class="desk">
+      <div class="desk-bar"><i></i><i></i><i></i></div>
+      <div class="desk-in">
+        <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+          <div class="card live"><span class="dot"></span><b>3 žáci teď v MateMaxu · 2 návštěvníci bez účtu</b><span class="chev">›</span></div>
+          <div class="chips"><span class="chip on">30 dní</span><span class="chip">7 dní</span><span class="chip">Tento týden</span><span class="chip">Dnes</span></div>
+          <div class="tiles">
+            <div class="tile"><span class="n">Návštěvy appky</span><span class="v">612 <small class="up" style="font-size:12px">+48 %</small></span><svg viewBox="0 0 100 28" preserveAspectRatio="none"><path d="M0 22 L11 20 L22 23 L33 17 L44 19 L55 13 L66 16 L77 9 L88 12 L100 6" fill="none" stroke="#2E6DA4" stroke-width="2"/></svg></div>
+            <div class="tile"><span class="n">Nové registrace</span><span class="v">41 <small class="up" style="font-size:12px">+64 %</small></span><svg viewBox="0 0 100 28" preserveAspectRatio="none"><path d="M0 24 L11 25 L22 21 L33 22 L44 18 L55 20 L66 14 L77 15 L88 8 L100 10" fill="none" stroke="#2E6DA4" stroke-width="2"/></svg></div>
+            <div class="tile"><span class="n">Trénovalo žáků</span><span class="v">27 <small class="up" style="font-size:12px">+35 %</small></span><svg viewBox="0 0 100 28" preserveAspectRatio="none"><path d="M0 18 L11 21 L22 16 L33 19 L44 14 L55 17 L66 12 L77 16 L88 10 L100 12" fill="none" stroke="#2E6DA4" stroke-width="2"/></svg></div>
+            <div class="tile"><span class="n">Vyřešené příklady</span><span class="v">3 418 <small class="up" style="font-size:12px">+52 %</small></span><svg viewBox="0 0 100 28" preserveAspectRatio="none"><path d="M0 20 L11 17 L22 21 L33 12 L44 18 L55 10 L66 15 L77 8 L88 13 L100 5" fill="none" stroke="#2E6DA4" stroke-width="2"/></svg></div>
+            <div class="tile"><span class="n">Tržby v MateMaxu</span><span class="v">1 485 Kč <small class="down" style="font-size:12px">−8 %</small></span><svg viewBox="0 0 100 28" preserveAspectRatio="none"><path d="M0 12 L11 14 L22 10 L33 18 L44 16 L55 20 L66 17 L77 22 L88 19 L100 21" fill="none" stroke="#B4232F" stroke-width="2"/></svg></div>
+            <div class="tile"><span class="n">Online test 12. 12.</span><span class="v">6 <small style="font-size:12px;color:var(--tlum)">přihlášek</small></span><svg viewBox="0 0 100 28" preserveAspectRatio="none"><path d="M0 26 L66 26 L77 20 L88 16 L100 10" fill="none" stroke="#2E6DA4" stroke-width="2"/></svg></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+          <div class="card feed">
+            <b style="font-size:15px">Aktivita</b>
+            <div class="it"><span class="ico" style="background:var(--ok-slaby)">🟢</span><div><b>Tomáš právě trénuje</b><span>Zlomky · 8 příkladů</span></div><time>teď</time></div>
+            <div class="it"><span class="ico" style="background:var(--akcent-slaby)">👋</span><div><b>Nový žák: Eliška</b><span>5. tř. · Facebook</span></div><time>12 min</time></div>
+            <div class="it"><span class="ico" style="background:var(--cream)">💳</span><div><b>Pas do přijímaček</b><span>399 Kč</span></div><time>40 min</time></div>
+          </div>
+          <div class="card">
+            <b style="font-size:15px">Čeká na tebe</b>
+            <div class="akce"><i style="background:var(--spatne)"></i>2 zprávy od rodičů bez odpovědi</div>
+            <div class="akce"><i style="background:var(--pozor)"></i>Eliška netrénovala 6 dní</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="two">
+    <div class="panel">
+      <span class="tag">Co už existuje a co je nové</span>
+      <h2>Proč ti teď nic nechodí</h2>
+      <ol class="bg">
+        <li><b>Upozornění na telefon už v adminu jsou</b> (platba, zpráva, chyby, denní souhrn, nový žák), ale žádný telefon v nich není přidaný a „Nový žák“ je ve výchozím stavu vypnutý. Proto ti zatím nepřišlo nic.</li>
+        <li><b>Nové typy:</b> někdo právě trénuje, žák se vrátil, online test. U „trénuje“ nejvýš 1× za 3 hodiny na žáka, ať telefon nebzučí pořád.</li>
+        <li><b>Nová stránka Domů:</b> „teď v MateMaxu“, analytika s výběrem období, porovnáním a grafem, Aktivita jako ve Wixu. Současné „Čeká na tebe“ zůstane.</li>
+        <li><b>Data:</b> všechno z toho, co MateMax už měří (návštěvy, registrace, trénink, platby, testy). Nic nového se o žácích nesbírá.</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <span class="tag">Potřebuju od tebe</span>
+      <h2>Rozhodnutí</h2>
+      <div class="q">
+        <div><b>1. Jména v upozorněních</b>Na zamčené obrazovce ukazovat křestní jméno („Eliška se zaregistrovala“), nebo jen „Nový žák 5. tř.“? Kdo vezme telefon do ruky, jména uvidí.</div>
+        <div><b>2. „Někdo právě trénuje“</b>U každého žáka nejvýš 1× za 3 hodiny, nebo jen první trénink dne? V sobotu při online testu by to mohlo chodit často.</div>
+        <div><b>3. Šest čísel v Analytice</b>Návštěvy appky, nové registrace, trénovalo žáků, vyřešené příklady, tržby v MateMaxu, přihlášky na online test. Chceš něco vyměnit?</div>
+        <div><b>4. Tmavý vzhled</b>Wix máš v tmavém. Chceš admin taky tmavý (podle nastavení telefonu), nebo zůstat světlý?</div>
+      </div>
+    </div>
+  </section>
+</div>
