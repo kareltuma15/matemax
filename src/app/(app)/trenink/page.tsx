@@ -1363,7 +1363,7 @@ function TreningPageInner() {
       <JakTiToJde
         tema={temaFilter}
         nazev={nazevU}
-        predvybrano={volbaU === "zmenit" ? uroven?.u ?? null : predvybranaUroven(nactiUroven(klicU ?? ""), diagScores[temaFilter])}
+        predvybrano={volbaU === "zmenit" ? uroven?.u ?? null : predvybranaUroven(nactiUroven(klicU ?? ""), diagScores[temaFilter], nactiUroven(klicUrovne(temaFilter)))}
         zmena={volbaU === "zmenit"}
         onVyber={zvolUroven}
         onZavrit={() => setVolbaU(null)}

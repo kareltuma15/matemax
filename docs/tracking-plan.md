@@ -46,7 +46,7 @@ Platí od 26. 11. 2026 (admin 2.1, fáze A1). Kód plánu je v `src/lib/mereni-p
 | `explanation_opened` | žák otevře vysvětlení od Hexíka (klient, jen přihlášený) | `id` (lichobeznik / objem-kvadru / scitani-zlomku), `zdroj` (zacinam / chyby / tlacitko) |
 | `explanation_completed` | žák dojde na poslední krok vysvětlení a klepne „Jdu na úlohy“ | `id`, `zdroj` |
 | `explanation_tried` | odpověď na krok „zkus sám“ ve vysvětlení | `id`, `krok`, `spravne` |
-| `diagnostic_completed` | konec diagnostiky (klient) | výsledky po tématech |
+| `diagnostic_completed` | konec diagnostiky (klient) | `weak_topics`, `trida` (u 5. třídy), `urovne` (úroveň 0–3 každého tématu, od které začne trénink; krok T4) |
 | `diagnostic_training_started` | první trénink z výsledků diagnostiky | `tema`, `zdroj` |
 | `mock_test_completed` | konec cvičného testu (klient) | body |
 | `video_lesson_opened` | otevření videolekce po chybě | `lekce`, `tema`, `podtema` |
