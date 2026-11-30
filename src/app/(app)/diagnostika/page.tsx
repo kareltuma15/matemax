@@ -18,6 +18,8 @@ import { FREE_TOPICS, GUEST_FREE_TOPICS } from "@/lib/subscription";
 import { jenPro9 } from "@/components/JenPro9";
 import { useTrida } from "@/lib/trida";
 import Diagnostika5 from "@/components/Diagnostika5";
+import TadyZacnes from "@/components/diagnostika/TadyZacnes";
+import { ulozUrovneZDiagnostiky, urovenZDiagnostiky } from "@/lib/adaptivni";
 import { nastavRezim, ukonciRezim } from "@/lib/odpovedi-log";
 
 const CARDS_KEY = "matemax-cards";
@@ -108,11 +110,6 @@ function pickStartTopic(
   return hit ? { tema: hit.tema, label: RESULT_LABELS[hit.tema] ?? hit.tema } : null;
 }
 
-/** Popis výsledku tématu pro žáka (skóre 0–3 z 3; starší výsledky z 2 otázek se ukazují jako „x z y"). */
-function levelText(correct: number, total: number): string {
-  if (total !== SCORE_TOTAL) return `${correct} z ${total} správně`;
-  return ["Začneme od základů", "Základ ano, střední úlohy zatím ne", "Základy i střední úlohy sedí", "Zvládáš i úlohy na úrovni přijímaček"][Math.min(3, Math.max(0, correct))];
-}
 
 function DiagnostikaPage() {
   // Log odpovědí: tahle stránka je režim „diagnostika“
@@ -166,7 +163,7 @@ function DiagnostikaPage() {
           const token = data.session.access_token;
           remoteSyncDiagResults(uid, finalResults).catch(() => {});
           const weakCount = Object.values(finalResults).filter(v => v.total > 0 && v.correct / v.total < DIAG_WEAK_BELOW).length;
-          trackEvent(uid, "diagnostic_completed", { weak_topics: weakCount }).catch(() => {});
+          trackEvent(uid, "diagnostic_completed", { weak_topics: weakCount, urovne: Object.fromEntries(Object.entries(finalResults).map(([t, v]) => [t, urovenZDiagnostiky(v)])) }).catch(() => {});
           // Notify Loops so D+1/D+3/D+7 automations can branch on diagDone
           fetch("/api/loops-event", {
             method: "POST",
@@ -179,6 +176,8 @@ function DiagnostikaPage() {
 
     // Seed SM-2 karty: pro slabá témata (pod prahem) vytvoř karty s okamžitou prioritou
     seedCardsFromDiag(finalResults);
+    // Krok T4: úroveň každého tématu, od které začne přizpůsobivý trénink
+    ulozUrovneZDiagnostiky(finalResults);
 
     setFinished(true);
     setShowPlanModal(true);
@@ -246,7 +245,7 @@ function DiagnostikaPage() {
     return (
       <>
         {showPlanModal && <DiagPlanModal start={startTopic} onStart={() => { setShowPlanModal(false); startTraining(startTopic?.tema ?? null, "okno"); }} onClose={() => setShowPlanModal(false)} />}
-        <DiagResults start={startTopic} onStart={(tema) => startTraining(tema ?? startTopic?.tema ?? null, tema ? "tema" : "vysledky")} />
+        <DiagResults start={startTopic} dostupna={reachable} onStart={(tema) => startTraining(tema ?? startTopic?.tema ?? null, tema ? "tema" : "vysledky")} />
       </>
     );
   }
@@ -436,139 +435,23 @@ const RESULT_LABELS: Record<string, string> = {
   uhly:         "Úhly",
 };
 
-function DiagResults({ start, onStart }: { start: { tema: string; label: string } | null; onStart: (tema?: string) => void }) {
+/** Výsledek „Tady začneš“ (krok T4): úroveň každého tématu, od které začne trénink (src/components/diagnostika/TadyZacnes.tsx). */
+function DiagResults({ start, dostupna, onStart }: { start: { tema: string; label: string } | null; dostupna: Set<string>; onStart: (tema?: string) => void }) {
   let results: Record<string, { correct: number; total: number }> = {};
   try {
     const raw = localStorage.getItem("matemax-diag-results");
     if (raw) results = JSON.parse(raw);
   } catch { /* ignore */ }
-
-  const rows = Object.entries(results)
-    .filter(([, v]) => v.total > 0)
-    .map(([tema, v]) => ({
-      tema,
-      label: RESULT_LABELS[tema] ?? tema,
-      pct: Math.round((v.correct / v.total) * 100),
-      correct: v.correct,
-      total: v.total,
-    }))
-    .sort((a, b) => a.pct - b.pct); // nejslabší první
-
-  const procvicit = rows.filter((r) => r.pct < 50);
-  const posilit   = rows.filter((r) => r.pct >= 50 && r.pct < 80);
-  const zvladas   = rows.filter((r) => r.pct >= 80);
-
-  const topWeakest = procvicit[0] ?? posilit[0] ?? null;
-
   return (
-    <div className="flex flex-col gap-5">
-      <div>
-        <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text-primary)" }}>Tvoje mapa mezer</h2>
-        <p className="text-sm text-slate-500">Výsledky diagnostického testu</p>
-      </div>
-
-      {/* Procvičit — slabá místa */}
-      {procvicit.length > 0 && (
-        <div className="flex flex-col gap-2">
-          <p className="text-xs font-black uppercase tracking-widest px-1" style={{ color: "#dc2626" }}>
-            🔴 Procvičit — tady máš mezery
-          </p>
-          {procvicit.map((row) => (
-            <div
-              key={row.tema}
-              className="rounded-xl p-4 flex items-center justify-between gap-3"
-              style={{ background: "#fef2f2", border: "1.5px solid #fecaca" }}
-            >
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-bold" style={{ color: "#991b1b" }}>{row.label}</p>
-                <p className="text-xs mt-0.5" style={{ color: "#dc2626" }}>
-                  {levelText(row.correct, row.total)}
-                </p>
-              </div>
-              <button
-                onClick={() => onStart(row.tema)}
-                className="shrink-0 text-xs font-black px-3 py-2 rounded-lg text-white"
-                style={{ background: "#dc2626" }}
-              >
-                Procvičit →
-              </button>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Posílit — střed */}
-      {posilit.length > 0 && (
-        <div className="flex flex-col gap-2">
-          <p className="text-xs font-black uppercase tracking-widest px-1" style={{ color: "#d97706" }}>
-            🟡 Posílit — jde to, ale dá se zlepšit
-          </p>
-          {posilit.map((row) => (
-            <div
-              key={row.tema}
-              className="rounded-xl p-3 flex items-center justify-between gap-3"
-              style={{ background: "#fffbeb", border: "1.5px solid #fde68a" }}
-            >
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold" style={{ color: "#92400e" }}>{row.label}</p>
-                <div className="flex items-center gap-2 mt-1">
-                  <div className="flex-1 bg-amber-100 rounded-full h-1.5 overflow-hidden">
-                    <div className="h-1.5 rounded-full" style={{ width: `${row.pct}%`, background: "#f59e0b" }} />
-                  </div>
-                  <span className="text-xs font-bold shrink-0" style={{ color: "#d97706" }}>{levelText(row.correct, row.total)}</span>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Zvládáš — silná témata */}
-      {zvladas.length > 0 && (
-        <div className="flex flex-col gap-2">
-          <p className="text-xs font-black uppercase tracking-widest px-1" style={{ color: "#16a34a" }}>
-            🟢 Zvládáš — tohle ti jde
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {zvladas.map((row) => (
-              <span
-                key={row.tema}
-                className="text-xs font-semibold px-3 py-1.5 rounded-full flex items-center gap-1.5"
-                style={{ background: "#f0fdf4", border: "1px solid #bbf7d0", color: "#166534" }}
-              >
-                ✓ {row.label}
-              </span>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* CTA — začni od nejslabšího */}
-      {topWeakest && (
-        <div
-          className="rounded-xl p-4 flex items-center gap-3"
-          style={{ background: "#eff6ff", border: "1.5px solid #bfdbfe" }}
-        >
-          <span className="text-2xl shrink-0">🎯</span>
-          <div className="flex-1 min-w-0">
-            <p className="text-sm font-black" style={{ color: "#1e40af" }}>
-              Začni s: {topWeakest.label}
-            </p>
-            <p className="text-xs mt-0.5" style={{ color: "#3b82f6" }}>
-              Největší prostor pro zlepšení — MateMax připraví příklady přesně pro tebe
-            </p>
-          </div>
-        </div>
-      )}
-
-      <button
-        onClick={() => onStart()}
-        className="w-full py-3 text-white font-bold rounded-xl text-base"
-        style={{ background: "#0D1B3E" }}
-      >
-        {start ? `Začít první trénink: ${start.label} →` : "Začít trénovat →"}
-      </button>
-    </div>
+    <TadyZacnes
+      nadpis="Diagnostika hotová"
+      temata={STEPS.map((s) => ({ tema: s.tema, label: RESULT_LABELS[s.tema] ?? s.label }))}
+      vysledky={results}
+      dostupna={dostupna}
+      start={start?.tema ?? null}
+      onStart={(t) => onStart(t ?? undefined)}
+      tlacitkoStart={start ? `Začít první trénink: ${start.label} →` : "Začít trénovat →"}
+    />
   );
 }
 

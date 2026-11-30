@@ -37,7 +37,7 @@ export interface StavUrovne {
   chyby: number;
   /** Kolik rozřazovacích úloh ještě zbývá („Nevím, vyzkoušej mě“). */
   zkouska?: number;
-  zdroj: "volba" | "zkouska" | "karty" | "algoritmus";
+  zdroj: "volba" | "zkouska" | "karty" | "algoritmus" | "diagnostika";
 }
 
 export type Zmena = "nahoru" | "dolu" | "testova" | null;
@@ -127,10 +127,35 @@ export function zeptatSe(stav: StavUrovne | null, odpovezenoVPoolu: boolean, ted
 }
 
 /** Předvybraná volba: uložená úroveň, jinak z diagnostiky (nikdy Začínám). */
-export function predvybranaUroven(stav: StavUrovne | null, diagSkore: number | undefined): Uroven | null {
+export function predvybranaUroven(stav: StavUrovne | null, diagSkore: number | undefined, stavTematu?: StavUrovne | null): Uroven | null {
   if (stav) return stav.u;
+  // Úroveň tématu z diagnostiky (krok T4) platí i pro jeho dovednosti, dokud v nich žák nic neudělá
+  if (stavTematu?.zdroj === "diagnostika") return stavTematu.u;
   if (diagSkore === undefined) return null;
   return diagSkore >= 0.6 ? 2 : 1;
+}
+
+/**
+ * Diagnostika, která rozřadí (krok T4): v každém tématu nejdřív střední úloha, po správné těžká, po chybě lehká.
+ * Skóre 0–3 z 3 je rovnou úroveň, od které začne trénink tématu: 0 = Začínám (obě špatně), 1 = Lehká (střední špatně,
+ * lehká správně), 2 = Střední (střední správně, těžká špatně), 3 = Těžká (obě správně). Starší výsledky ze 2 pevných otázek
+ * (total ≠ 3) úroveň neurčují.
+ */
+export function urovenZDiagnostiky(v: { correct: number; total: number } | undefined): Uroven | null {
+  if (!v || v.total !== 3) return null;
+  return Math.min(3, Math.max(0, Math.round(v.correct))) as Uroven;
+}
+
+/** Uloží úrovně témat z diagnostiky (přepíše úroveň celého tématu, dovednosti nechá). Vrací uložené úrovně. */
+export function ulozUrovneZDiagnostiky(vysledky: Record<string, { correct: number; total: number }>, ted = Date.now()): Record<string, Uroven> {
+  const out: Record<string, Uroven> = {};
+  for (const [tema, v] of Object.entries(vysledky)) {
+    const u = urovenZDiagnostiky(v);
+    if (u === null) continue;
+    ulozUroven(klicUrovne(tema), novyStav(u, "diagnostika", ted));
+    out[tema] = u;
+  }
+  return out;
 }
 
 type U = Pick<DBExample, "id" | "zadani" | "tema" | "podtema" | "obtiznost" | "cas_sekund" | "zaklad">;

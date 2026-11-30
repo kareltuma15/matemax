@@ -74,6 +74,9 @@ async function runDiagnostic(page: Page, decide: (tema: string, phase: 1 | 2) =>
 test("diagnostika: všechno správně → 3/3 v každém tématu", async ({ page }) => {
   const r = await runDiagnostic(page, () => true);
   for (const tema of TEMA) expect(r[tema], tema).toEqual({ correct: 3, total: 3 });
+  // Krok T4: každé téma dostane úroveň Těžká, od které začne trénink
+  const urovne = await page.evaluate(() => JSON.parse(localStorage.getItem("matemax-urovne") ?? "{}"));
+  for (const tema of TEMA) expect(urovne[`${tema}:*`]?.u, tema).toBe(3);
 });
 
 test("diagnostika: všechno špatně → 0/3 v každém tématu", async ({ page }) => {
@@ -89,6 +92,9 @@ test("diagnostika: tlačítko prvního tréninku vede rovnou na trénink tématu
   await expect(modalButton).toBeVisible();
   // výsledková obrazovka: hlavní tlačítko i „Procvičit" u slabého tématu
   await page.getByRole("button", { name: /Zobrazit detailní výsledky/ }).click();
+  // Krok T4: výsledek „Tady začneš“ s úrovní každého tématu
+  await expect(page.getByTestId("tady-zacnes-zlomky")).toHaveAttribute("data-uroven", "0");
+  await expect(page.getByTestId("tady-zacnes-zlomky")).toContainText("Začínám");
   await expect(page.getByRole("button", { name: /Začít první trénink: Zlomky/ })).toBeVisible();
   await page.getByRole("button", { name: /^Procvičit →/ }).first().click();
   await expect(page).toHaveURL(/\/trenink\?tema=zlomky/);
@@ -98,6 +104,9 @@ test("diagnostika: tlačítko v okně „Tvůj plán“ spustí trénink nejslab
   await runDiagnostic(page, () => false);
   await page.getByRole("button", { name: /Spustit první trénink: Zlomky/ }).click();
   await expect(page).toHaveURL(/\/trenink\?tema=zlomky/);
+  // Krok T4: trénink začne na úrovni z diagnostiky (Začínám) a na úroveň se už neptá
+  await expect(page.getByTestId("uroven-cip")).toHaveAttribute("data-uroven", "0", { timeout: 20_000 });
+  await expect(page.getByTestId("jak-ti-to-jde")).toHaveCount(0);
 });
 
 test("diagnostika: L2 správně a L3 špatně = 2, L2 špatně a L1 správně = 1", async ({ page }) => {

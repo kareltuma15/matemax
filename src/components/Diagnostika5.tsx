@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { examples5, maVicOdpovedi } from "@/data/examples";
 import { diag5Question } from "@/data/diagnostika-5";
@@ -18,6 +17,8 @@ import VicOdpovediCard from "@/components/VicOdpovediCard";
 import PracticeCard from "@/components/PracticeCard";
 import ConstructionMarkCard from "@/components/ConstructionMarkCard";
 import { nastavRezim, ukonciRezim } from "@/lib/odpovedi-log";
+import TadyZacnes from "@/components/diagnostika/TadyZacnes";
+import { ulozUrovneZDiagnostiky, urovenZDiagnostiky } from "@/lib/adaptivni";
 
 type Vysledky = Record<string, { correct: number; total: number }>;
 
@@ -63,9 +64,6 @@ function seedCards(results: Vysledky) {
   if (added.length > 0) localStorage.setItem(CARDS_KEY, JSON.stringify([...cards, ...added]));
 }
 
-function levelText(correct: number): string {
-  return ["Začneme od základů", "Základ ano, střední úlohy zatím ne", "Základy i střední úlohy sedí", "Zvládáš i úlohy na úrovni přijímaček"][Math.min(3, Math.max(0, correct))];
-}
 
 function pickStart(results: Vysledky, reachable: Set<string>): string | null {
   const rows = Object.entries(results)
@@ -124,7 +122,7 @@ export default function Diagnostika5() {
         const uid = data.session.user.id;
         remoteSyncDiagResults(uid, final5).catch(() => {});
         const weak = Object.values(final5).filter((v) => v.correct / v.total < DIAG_WEAK_BELOW).length;
-        trackEvent(uid, "diagnostic_completed", { weak_topics: weak, trida: 5 }).catch(() => {});
+        trackEvent(uid, "diagnostic_completed", { weak_topics: weak, trida: 5, urovne: Object.fromEntries(Object.entries(final5).map(([t, v]) => [t, urovenZDiagnostiky(v)])) }).catch(() => {});
         fetch("/api/loops-event", {
           method: "POST",
           headers: { "Content-Type": "application/json", Authorization: `Bearer ${data.session.access_token}` },
@@ -133,6 +131,8 @@ export default function Diagnostika5() {
       });
     }
     seedCards(final5);
+    // Krok T4: úroveň každého okruhu, od které začne přizpůsobivý trénink
+    ulozUrovneZDiagnostiky(final5);
     setFinished(true);
     setAlreadyDone(false);
   }
@@ -157,42 +157,20 @@ export default function Diagnostika5() {
 
   if (finished || (alreadyDone && !finished)) {
     const shown = finished ? results : Object.fromEntries(Object.entries(readResults()).filter(([t]) => t.startsWith("p5_")));
-    const rows = STEPS.filter((s) => shown[s.tema]).map((s) => ({ ...s, correct: shown[s.tema].correct })).sort((a, b) => a.correct - b.correct);
     const start = pickStart(shown, reachable);
     const startLabel = start ? TEMA_LABELS[start] ?? start : null;
     return (
-      <div className="flex flex-col gap-5" data-testid="diagnostika-5-vysledky">
-        <div>
-          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text-primary)" }}>{finished ? "Tvoje mapa mezer" : "Diagnostiku jsi už udělal(a)"}</h2>
-          <p className="text-sm text-slate-500">Výsledky diagnostiky pro 5. třídu. Nejslabší okruhy jsou nahoře, tam začneme.</p>
-        </div>
-        <div className="flex flex-col gap-2">
-          {rows.map((r) => {
-            const slabe = r.correct < 2, dobre = r.correct === 3;
-            return (
-              <div key={r.tema} className="rounded-xl p-4 flex items-center justify-between gap-3 border" style={{ background: slabe ? "#fef2f2" : dobre ? "#f0fdf4" : "#fffbeb", borderColor: slabe ? "#fecaca" : dobre ? "#bbf7d0" : "#fde68a" }}>
-                <div className="min-w-0">
-                  <p className="text-sm font-bold" style={{ color: "var(--text-primary)" }}>{r.label}</p>
-                  <p className="text-xs text-slate-500 mt-0.5">{levelText(r.correct)}</p>
-                </div>
-                {reachable.has(r.tema) ? (
-                  <button onClick={() => startTraining(r.tema)} className="shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-white" style={{ background: "#0D1B3E" }}>Procvičit →</button>
-                ) : (
-                  <span className="shrink-0 text-xs text-slate-400">🔒 Premium</span>
-                )}
-              </div>
-            );
-          })}
-        </div>
-        <button onClick={() => startTraining(start)} className="w-full py-3.5 text-white font-black rounded-xl text-base" style={{ background: "linear-gradient(135deg, #0D1B3E 0%, #2E6DA4 100%)" }}>
-          {startLabel ? `Spustit první trénink: ${startLabel} →` : "Spustit první trénink →"}
-        </button>
-        {!finished && (
-          <button onClick={() => { const r = readResults(); for (const t of STEPS) delete r[t.tema]; localStorage.setItem(RESULTS_KEY, JSON.stringify(r)); setAlreadyDone(false); }} className="w-full py-2.5 text-slate-600 font-medium rounded-xl border border-slate-200 text-sm hover:bg-slate-50 transition-colors">
-            🔄 Opakovat diagnostiku
-          </button>
-        )}
-        <Link href="/trenink" className="text-center text-sm text-slate-500 underline">Nebo vyber okruh sám</Link>
+      <div data-testid="diagnostika-5-vysledky">
+        <TadyZacnes
+          nadpis={finished ? "Diagnostika hotová" : "Diagnostiku jsi už udělal(a)"}
+          temata={STEPS}
+          vysledky={shown}
+          dostupna={reachable}
+          start={start}
+          onStart={(t) => startTraining(t)}
+          tlacitkoStart={startLabel ? `Spustit první trénink: ${startLabel} →` : "Spustit první trénink →"}
+          onOpakovat={finished ? undefined : () => { const r = readResults(); for (const t of STEPS) delete r[t.tema]; localStorage.setItem(RESULTS_KEY, JSON.stringify(r)); setAlreadyDone(false); }}
+        />
       </div>
     );
   }
