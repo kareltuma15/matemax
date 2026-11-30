@@ -1,0 +1,322 @@
+/**
+ * Online test na papír: věci jen pro server. Volání Vyhodnocení testů (klíč MATEMAX_API_KEY jen ve Vercelu),
+ * neveřejné úložiště PDF, odeslání fotek archu s opakováním a připomínka rodičům v den testu.
+ */
+import { supabaseAdmin } from "./supabase-admin";
+import { pragueDateStr } from "./date";
+import { sendPapirPotvrzeni, sendPapirPripominka, type PapirEmailOpts } from "./online-test-emails";
+import {
+  MIN, dalsiPokus, minutPsani, posledniStart, stavMistnosti, vyhodnotOdpoved,
+  type ArchSoubor, type CasyTerminu, type VysledekProVyhodnoceni,
+} from "./online-test-papir";
+
+export const VYHODNOCENI = "https://vysledky.matematika-snadno.cz";
+const BUCKET_PDF = "test-sessions";
+const BUCKET_ARCH = "submissions";
+/** Odkazy na fotky pro Vyhodnocení: chtějí aspoň 24 h, dáváme 72 h kvůli opakování. */
+const ARCH_URL_TTL = 60 * 60 * 72;
+
+/** Termín z online_test_sessions (select "*", nové sloupce jsou volitelné kvůli době před migrací). */
+export interface PapirTermin {
+  id: string;
+  title: string;
+  scheduled_at: string;
+  duration_minutes: number;
+  price_czk: number;
+  capacity: number;
+  is_published: boolean;
+  trida?: number;
+  zadani_pdf_url: string | null;
+  zaznamovy_arch_pdf_url: string | null;
+  okno_do?: string | null;
+  tisk_minut?: number | null;
+  nahrani_minut?: number | null;
+  vysledky_g?: "m5" | "m9" | null;
+  vysledky_d?: string | null;
+  vysledky_n?: number | null;
+  vysledky_zkouska?: boolean | null;
+  arch_stran?: number | null;
+  max_bodu?: number | null;
+  definice_stazena_at?: string | null;
+  definice_chyba?: string | null;
+}
+
+/** Je to test na papír s Vyhodnocením (ne starý test s pevným startem)? */
+export const jePapir = (s: Partial<PapirTermin> | null | undefined): s is PapirTermin => !!s?.vysledky_g && !!s?.okno_do;
+
+export function casyTerminu(s: PapirTermin): CasyTerminu {
+  return {
+    oknoOd: new Date(s.scheduled_at).getTime(),
+    oknoDo: new Date(s.okno_do!).getTime(),
+    tiskMin: s.tisk_minut ?? 15,
+    psaniMin: s.duration_minutes || 70,
+    nahraniMin: s.nahrani_minut ?? 15,
+  };
+}
+
+export function emailOpts(s: PapirTermin, osloveni: string): PapirEmailOpts {
+  const c = casyTerminu(s);
+  return {
+    osloveni, sessionId: s.id, zkouska: !!s.vysledky_zkouska,
+    oknoOd: s.scheduled_at, oknoDo: s.okno_do!, posledniStart: new Date(posledniStart(c)).toISOString(),
+  };
+}
+
+const klic = () => process.env.MATEMAX_API_KEY ?? "";
+
+async function volej(cesta: string, init: RequestInit & { timeoutMs?: number } = {}): Promise<{ status: number | null; telo: unknown }> {
+  if (!klic()) return { status: null, telo: { error: "chybi_klic" } };
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), init.timeoutMs ?? 30_000);
+  try {
+    const res = await fetch(`${VYHODNOCENI}${cesta}`, {
+      ...init,
+      headers: { Authorization: `Bearer ${klic()}`, ...(init.body ? { "Content-Type": "application/json" } : {}), ...(init.headers ?? {}) },
+      signal: ctl.signal,
+      cache: "no-store",
+    });
+    const telo = await res.json().catch(() => null);
+    return { status: res.status, telo };
+  } catch {
+    return { status: null, telo: null };
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+interface Definice { v: number; d: string; n?: number; g: "m5" | "m9"; limit_minut: number; max: number; zadani_pdf: string; arch_pdf: string; arch_stran: number; zkouska?: boolean }
+
+/** Stáhne definici testu od Vyhodnocení a obě PDF uloží do neveřejného úložiště MateMaxu. */
+export async function stahniDefinici(s: PapirTermin): Promise<{ ok: boolean; chyba?: string }> {
+  if (!supabaseAdmin || !jePapir(s)) return { ok: false, chyba: "neni_papirovy_test" };
+  const dotaz = s.vysledky_zkouska ? `zkouska=1&g=${s.vysledky_g}` : `d=${s.vysledky_d}&g=${s.vysledky_g}`;
+  const { status, telo } = await volej(`/api/matemax/online-test?${dotaz}`);
+  const def = telo as Definice | null;
+  const zapisChybu = async (chyba: string) => {
+    await supabaseAdmin!.from("online_test_sessions").update({ definice_chyba: `${new Date().toISOString()} ${chyba}` }).eq("id", s.id);
+    return { ok: false, chyba };
+  };
+  if (status !== 200 || !def?.zadani_pdf || !def?.arch_pdf) {
+    const e = (telo as { error?: string } | null)?.error;
+    return zapisChybu(e ?? (status ? `HTTP ${status}` : "bez odpovědi"));
+  }
+  const ulozeno: Record<string, string> = {};
+  for (const [nazev, url] of [["zadani", def.zadani_pdf], ["arch", def.arch_pdf]] as const) {
+    try {
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) return zapisChybu(`stažení ${nazev}.pdf: HTTP ${res.status}`);
+      const data = await res.arrayBuffer();
+      if (data.byteLength < 100) return zapisChybu(`${nazev}.pdf je prázdné`);
+      const cesta = `online/${s.id}/${nazev}.pdf`;
+      const { error } = await supabaseAdmin.storage.from(BUCKET_PDF).upload(cesta, data, { contentType: "application/pdf", upsert: true });
+      if (error) return zapisChybu(`uložení ${nazev}.pdf: ${error.message}`);
+      ulozeno[nazev] = cesta;
+    } catch (e) {
+      return zapisChybu(`stažení ${nazev}.pdf: ${e instanceof Error ? e.message : "chyba"}`);
+    }
+  }
+  const { error } = await supabaseAdmin.from("online_test_sessions").update({
+    zadani_pdf_url: ulozeno.zadani,
+    zaznamovy_arch_pdf_url: ulozeno.arch,
+    arch_stran: def.arch_stran,
+    max_bodu: def.max,
+    vysledky_n: def.n ?? null,
+    vysledky_d: def.d,
+    duration_minutes: def.limit_minut || 70,
+    definice_stazena_at: new Date().toISOString(),
+    definice_chyba: null,
+  }).eq("id", s.id);
+  if (error) return { ok: false, chyba: error.message };
+  return { ok: true };
+}
+
+/** Stáhne chybějící definice: zkoušku hned, ostrý test od pátku před testem (Vyhodnocení ho uvolní nejpozději ve čtvrtek). */
+export async function stahniChybejiciDefinice(ted = new Date()): Promise<{ stazeno: number; chyby: number; neniPripraveno: number }> {
+  if (!supabaseAdmin) return { stazeno: 0, chyby: 0, neniPripraveno: 0 };
+  const { data } = await supabaseAdmin.from("online_test_sessions").select("*")
+    .not("vysledky_g", "is", null).is("zadani_pdf_url", null).gte("okno_do", ted.toISOString());
+  let stazeno = 0, chyby = 0, neniPripraveno = 0;
+  const dnes = pragueDateStr(ted);
+  for (const s of (data ?? []) as PapirTermin[]) {
+    if (!jePapir(s)) continue;
+    const denTestu = pragueDateStr(new Date(s.scheduled_at));
+    const patek = pragueDateStr(new Date(new Date(s.scheduled_at).getTime() - 24 * 60 * MIN));
+    if (!s.vysledky_zkouska && dnes < patek && dnes !== denTestu) continue;
+    const r = await stahniDefinici(s);
+    if (r.ok) stazeno++;
+    else if (r.chyba === "neni_pripraveno" || r.chyba === "zkusebni_test_neni") neniPripraveno++; // Vyhodnocení test ještě neuvolnilo, zkusí se za 5 minut
+    else chyby++;
+  }
+  return { stazeno, chyby, neniPripraveno };
+}
+
+/** Krátkodobý odkaz na PDF z neveřejného úložiště. */
+export async function odkazNaPdf(cesta: string | null, platnostS: number): Promise<string | null> {
+  if (!supabaseAdmin || !cesta) return null;
+  const { data } = await supabaseAdmin.storage.from(BUCKET_PDF).createSignedUrl(cesta, Math.max(60, Math.round(platnostS)));
+  return data?.signedUrl ?? null;
+}
+
+interface RadekOdevzdani {
+  id: string;
+  enrollment_id: string;
+  submitted_at: string | null;
+  zacatek_at: string | null;
+  psani_od: string | null;
+  psani_do: string | null;
+  arch_soubory: ArchSoubor[] | null;
+  vysledky_id: string | null;
+  vysledky_stav: string | null;
+  vysledky_pokusy: number | null;
+}
+
+/** Pošle jedno odevzdání do Vyhodnocení (stejné id při opakování). Výsledek zapíše k odevzdání. */
+export async function posliVysledek(submissionId: string): Promise<{ stav: string; chyba: string | null }> {
+  if (!supabaseAdmin) return { stav: "chyba", chyba: "Not configured" };
+  const { data: sub } = await supabaseAdmin.from("online_test_submissions").select("*").eq("id", submissionId).maybeSingle();
+  const o = sub as RadekOdevzdani | null;
+  if (!o?.arch_soubory?.length || !o.vysledky_id) return { stav: "chyba", chyba: "chybí soubory nebo id" };
+  const { data: enr } = await supabaseAdmin.from("online_test_enrollments").select("*").eq("id", o.enrollment_id).maybeSingle();
+  const { data: ses } = enr ? await supabaseAdmin.from("online_test_sessions").select("*").eq("id", enr.session_id).maybeSingle() : { data: null };
+  const s = ses as PapirTermin | null;
+  if (!enr || !jePapir(s)) return { stav: "chyba", chyba: "chybí přihláška nebo termín" };
+
+  const arch: string[] = [];
+  for (const f of o.arch_soubory) {
+    const { data } = await supabaseAdmin.storage.from(BUCKET_ARCH).createSignedUrl(f.cesta, ARCH_URL_TTL);
+    if (!data?.signedUrl) return ulozStav(o, { stav: "ceka", chyba: `odkaz na ${f.cesta} nevznikl` });
+    arch.push(data.signedUrl);
+  }
+  const { data: prop } = await supabaseAdmin.from("vysledky_propojeni").select("link_id, g").eq("user_id", enr.user_id).is("zruseno_at", null).maybeSingle();
+  const c = casyTerminu(s);
+  const odevzdano = o.submitted_at ? new Date(o.submitted_at).getTime() : null;
+  const st = stavMistnosti(c, {
+    zacatek: o.zacatek_at ? new Date(o.zacatek_at).getTime() : null,
+    psaniOd: o.psani_od ? new Date(o.psani_od).getTime() : null,
+    psaniDo: o.psani_do ? new Date(o.psani_do).getTime() : null,
+    odevzdano,
+  }, Date.now());
+  const minut = minutPsani(c, st, odevzdano);
+  const telo: VysledekProVyhodnoceni = {
+    v: 1,
+    id: o.vysledky_id,
+    d: s.vysledky_d!,
+    ...(s.vysledky_n ? { n: s.vysledky_n } : {}),
+    g: s.vysledky_g!,
+    zak: { osloveni: String(enr.osloveni ?? "").slice(0, 40) },
+    rodic: { email: String(enr.rodic_email ?? ""), ...(enr.souhlas_at ? { souhlas: new Date(enr.souhlas_at).toISOString() } : {}) },
+    link_id: prop && prop.g === s.vysledky_g ? prop.link_id : null,
+    cas: {
+      ...(st.psaniOd ? { start: new Date(st.psaniOd).toISOString() } : {}),
+      ...(odevzdano ? { odevzdano: new Date(odevzdano).toISOString() } : {}),
+      ...(minut != null ? { minut } : {}),
+    },
+    arch,
+    zkouska: !!s.vysledky_zkouska,
+  };
+  const { status, telo: odp } = await volej("/api/matemax/online-vysledek", { method: "POST", body: JSON.stringify(telo), timeoutMs: 60_000 });
+  return ulozStav(o, vyhodnotOdpoved(status, odp));
+}
+
+async function ulozStav(o: RadekOdevzdani, v: { stav: "odeslano" | "ceka" | "chyba"; chyba: string | null }) {
+  const pokusy = (o.vysledky_pokusy ?? 0) + 1;
+  await supabaseAdmin!.from("online_test_submissions").update({
+    vysledky_stav: v.stav,
+    vysledky_pokusy: pokusy,
+    vysledky_chyba: v.chyba,
+    vysledky_dalsi_pokus: v.stav === "ceka" ? new Date(dalsiPokus(pokusy, Date.now())).toISOString() : null,
+    ...(v.stav === "odeslano" ? { vysledky_odeslano_at: new Date().toISOString() } : {}),
+  }).eq("id", o.id);
+  return v;
+}
+
+/** Zopakuje odeslání, kterým nastal čas dalšího pokusu (volá cron každých 5 minut a admin přehled). */
+export async function odesliCekajici(limit = 15): Promise<{ odeslano: number; ceka: number; chyba: number }> {
+  const r = { odeslano: 0, ceka: 0, chyba: 0 };
+  if (!supabaseAdmin) return r;
+  const { data } = await supabaseAdmin.from("online_test_submissions").select("id")
+    .eq("vysledky_stav", "ceka").lte("vysledky_dalsi_pokus", new Date().toISOString())
+    .order("vysledky_dalsi_pokus", { ascending: true }).limit(limit);
+  for (const { id } of data ?? []) {
+    const v = await posliVysledek(id as string);
+    if (v.stav === "odeslano") r.odeslano++; else if (v.stav === "ceka") r.ceka++; else r.chyba++;
+  }
+  return r;
+}
+
+/** Potvrzení přihlášky rodiči (po platbě nebo u zkoušky hned). Hlídá se přes confirm_sent_at. */
+export async function posliPotvrzeniPapir(enrollmentId: string): Promise<boolean> {
+  if (!supabaseAdmin) return false;
+  const { data: e } = await supabaseAdmin.from("online_test_enrollments").select("*").eq("id", enrollmentId).maybeSingle();
+  if (!e || e.confirm_sent_at || !e.rodic_email) return false;
+  const { data: s } = await supabaseAdmin.from("online_test_sessions").select("*").eq("id", e.session_id).maybeSingle();
+  if (!jePapir(s as PapirTermin)) return false;
+  const ok = await sendPapirPotvrzeni(e.rodic_email, emailOpts(s as PapirTermin, e.osloveni ?? ""));
+  if (ok) await supabaseAdmin.from("online_test_enrollments").update({ confirm_sent_at: new Date().toISOString() }).eq("id", enrollmentId);
+  return ok;
+}
+
+/** Připomínka rodičům v den testu od 8:00 (jen ostrý test, ne zkouška). */
+export async function posliPripominkyDne(ted = new Date()): Promise<{ odeslano: number }> {
+  if (!supabaseAdmin) return { odeslano: 0 };
+  const hodina = Number(new Intl.DateTimeFormat("cs-CZ", { hour: "numeric", hour12: false, timeZone: "Europe/Prague" }).format(ted));
+  if (hodina < 8) return { odeslano: 0 };
+  const dnes = pragueDateStr(ted);
+  const { data } = await supabaseAdmin.from("online_test_sessions").select("*")
+    .not("vysledky_g", "is", null).eq("vysledky_zkouska", false).eq("is_published", true).gte("okno_do", ted.toISOString());
+  let odeslano = 0;
+  for (const s of (data ?? []) as PapirTermin[]) {
+    if (!jePapir(s) || pragueDateStr(new Date(s.scheduled_at)) !== dnes) continue;
+    if (ted.getTime() > posledniStart(casyTerminu(s))) continue;
+    const { data: prihlasky } = await supabaseAdmin.from("online_test_enrollments").select("id, osloveni, rodic_email")
+      .eq("session_id", s.id).eq("payment_status", "paid").is("pripominka_den_at", null);
+    for (const e of prihlasky ?? []) {
+      if (!e.rodic_email) continue;
+      if (await sendPapirPripominka(e.rodic_email, emailOpts(s, e.osloveni ?? ""))) {
+        await supabaseAdmin.from("online_test_enrollments").update({ pripominka_den_at: new Date().toISOString() }).eq("id", e.id);
+        odeslano++;
+      }
+    }
+  }
+  return { odeslano };
+}
+
+/**
+ * Kontroly ze zadání Vyhodnocení (zkouška do 3. 12.): špatný klíč → 401, opakované poslání se stejným id → 200,
+ * soubor HEIC → 400 foto_typ. Jen pro zkoušku (zkouska: true), nic se nezapíše k ostrým výsledkům.
+ */
+export async function kontrolyZkousky(sessionId: string): Promise<{ nazev: string; ok: boolean; detail: string }[]> {
+  const vysledky: { nazev: string; ok: boolean; detail: string }[] = [];
+  if (!supabaseAdmin) return [{ nazev: "databáze", ok: false, detail: "Not configured" }];
+  const { data: ses } = await supabaseAdmin.from("online_test_sessions").select("*").eq("id", sessionId).maybeSingle();
+  const s = ses as PapirTermin | null;
+  if (!jePapir(s) || !s.vysledky_zkouska) return [{ nazev: "termín", ok: false, detail: "kontroly jen u zkoušky" }];
+
+  const spatny = await volej(`/api/matemax/online-test?zkouska=1&g=${s.vysledky_g}`, { headers: { Authorization: "Bearer spatny-klic" } });
+  vysledky.push({ nazev: "špatný klíč", ok: spatny.status === 401, detail: `HTTP ${spatny.status ?? "bez odpovědi"} ${JSON.stringify(spatny.telo)}` });
+
+  const { data: prihlasky } = await supabaseAdmin.from("online_test_enrollments").select("id").eq("session_id", s.id);
+  const { data: sub } = (prihlasky ?? []).length
+    ? await supabaseAdmin.from("online_test_submissions").select("id").in("enrollment_id", prihlasky!.map((p) => p.id)).eq("vysledky_stav", "odeslano").limit(1).maybeSingle()
+    : { data: null };
+  if (sub) {
+    const v = await posliVysledek(sub.id as string);
+    vysledky.push({ nazev: "opakované poslání se stejným id", ok: v.stav === "odeslano", detail: v.chyba ?? "přijato" });
+  } else {
+    vysledky.push({ nazev: "opakované poslání se stejným id", ok: false, detail: "nejdřív odevzdej zkoušku v testové místnosti" });
+  }
+
+  const cesta = `kontrola/${s.id}/foto.heic`;
+  await supabaseAdmin.storage.from(BUCKET_ARCH).upload(cesta, new Uint8Array(2048).fill(7), { contentType: "image/heic", upsert: true });
+  const { data: odkaz } = await supabaseAdmin.storage.from(BUCKET_ARCH).createSignedUrl(cesta, 3600);
+  const heic = await volej("/api/matemax/online-vysledek", {
+    method: "POST", timeoutMs: 60_000,
+    body: JSON.stringify({
+      v: 1, id: crypto.randomUUID(), d: s.vysledky_d, g: s.vysledky_g, zak: { osloveni: "Kontrola" },
+      rodic: { email: "kontrola@example.com" }, link_id: null, arch: [odkaz?.signedUrl ?? ""], zkouska: true,
+    }),
+  });
+  const detail = (heic.telo as { detail?: string } | null)?.detail;
+  vysledky.push({ nazev: "fotka HEIC se odmítne", ok: heic.status === 400 && detail === "foto_typ", detail: `HTTP ${heic.status ?? "bez odpovědi"} ${JSON.stringify(heic.telo)}` });
+  return vysledky;
+}

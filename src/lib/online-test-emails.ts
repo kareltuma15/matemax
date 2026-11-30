@@ -195,3 +195,64 @@ export function sendSubmissionReceived(
   const { subject, html } = buildSubmissionReceived(o);
   return send(o.to, subject, html, "online_test_arch");
 }
+
+// ── Online test na papír (12. 12. 2026, zadání od Vyhodnocení) ──────────────
+// Píše se rodiči (rodic_email z přihlášky): sem přijde i hodnocení z Vyhodnocení.
+
+export interface PapirEmailOpts {
+  osloveni: string;
+  sessionId: string;
+  /** začátek okna, konec okna a poslední start (ISO) */
+  oknoOd: string;
+  oknoDo: string;
+  posledniStart: string;
+  zkouska?: boolean;
+}
+
+const fmtDen = (iso: string) => new Date(iso).toLocaleDateString("cs-CZ", { weekday: "long", day: "numeric", month: "numeric", timeZone: "Europe/Prague" });
+
+function papirPrubeh(o: PapirEmailOpts): string {
+  return box("#F8FAFF", "#e2e8f0", "#0D1B3E",
+    `<strong>Kdy:</strong> ${esc(fmtDen(o.oknoOd))}, začít jde kdykoli od ${esc(fmtTime(o.oknoOd))} do ${esc(fmtTime(o.posledniStart))}<br>` +
+    `<strong>Jak:</strong> po kliknutí na Začít se ukáže zadání a záznamový arch. 15 minut na tisk, 70 minut psaní na papír, pak 15 minut na vyfocení archu.`) +
+    p("<strong>Připravte:</strong> tiskárnu, propisku, tužku, rýsovací potřeby (pravítko, kružítko) a mobil na vyfocení archu. Test píše dítě samo.");
+}
+
+export function buildPapirPotvrzeni(o: PapirEmailOpts): BuiltEmail {
+  const html = shell({
+    badge: o.zkouska ? "Zkouška online testu" : "Přihláška potvrzena",
+    heading: "Online test nanečisto",
+    bodyHtml:
+      p(`Dobrý den, přihláška pro <strong>${esc(o.osloveni)}</strong> na online test nanečisto je ${o.zkouska ? "hotová" : "zaplacená"}. Je to stejný test, jaký se ten den píše na gymnáziu v Týně nad Vltavou.`) +
+      papirPrubeh(o) +
+      p("Zadání ani arch předem neuvidíte, ukážou se až po kliknutí na Začít. Doporučujeme si do mobilu předem připravit skenovací aplikaci (Google Disk, Adobe Scan, v iPhonu Poznámky → Skenovat dokumenty).") +
+      p("Test opraví Karel a hodnocení přijde na tento e-mail do pondělí 14. 12."),
+    ctaHref: `${APP_URL}/test/${o.sessionId}`,
+    ctaLabel: "Otevřít testovou místnost",
+  });
+  return { subject: o.zkouska ? "Zkouška online testu: přihláška hotová" : "Přihláška potvrzena: online test nanečisto 12. 12.", html };
+}
+
+export function buildPapirPripominka(o: PapirEmailOpts): BuiltEmail {
+  const html = shell({
+    badge: "Dnes je test",
+    heading: "Dnes je online test nanečisto",
+    bodyHtml:
+      p(`Dobrý den, dnes může <strong>${esc(o.osloveni)}</strong> napsat online test nanečisto. Začít jde od ${esc(fmtTime(o.oknoOd))} do ${esc(fmtTime(o.posledniStart))}, psaní musí skončit do ${esc(fmtTime(o.oknoDo))}.`) +
+      papirPrubeh(o) +
+      p("Testovou místnost otevřete v MateMaxu pod stejným účtem, přes který proběhla přihláška."),
+    ctaHref: `${APP_URL}/test/${o.sessionId}`,
+    ctaLabel: "Otevřít testovou místnost",
+  });
+  return { subject: `Dnes online test nanečisto (start ${fmtTime(o.oknoOd)}–${fmtTime(o.posledniStart)})`, html };
+}
+
+export function sendPapirPotvrzeni(to: string, o: PapirEmailOpts): Promise<boolean> {
+  const { subject, html } = buildPapirPotvrzeni(o);
+  return send(to, subject, html, "online_test_papir_prihlaska");
+}
+
+export function sendPapirPripominka(to: string, o: PapirEmailOpts): Promise<boolean> {
+  const { subject, html } = buildPapirPripominka(o);
+  return send(to, subject, html, "online_test_papir_den");
+}

@@ -48,9 +48,9 @@ test("Testy 5. třídy: jen věci pro 5. třídu", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("matemax-trida", "5"));
   await page.goto("/testy");
   await expect(page.getByTestId("testy-diagnostika")).toContainText("osmi okruhů");
-  await expect(page.getByTestId("testy-cermat")).toContainText("70 minut");
+  // od 29. 11. krátký cvičný test pro obě třídy (3 témata, 6 úloh, 25 minut)
+  await expect(page.getByTestId("testy-cermat")).toContainText("25 minut");
   await expect(page.getByTestId("testy-cermat")).toContainText("Zdarma");
-  await expect(page.getByTestId("testy-cermat")).not.toContainText("25 minut");
   // test nanečisto: stejné soboty jako 9. třída, přihláška na webu
   await expect(page.getByTestId("nanecisto-gymnazium").getByRole("link", { name: /Termíny a přihláška/ }))
     .toHaveAttribute("href", "https://www.matematika-snadno.cz/prijimacky-nanecisto");
