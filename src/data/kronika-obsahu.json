@@ -12,9 +12,15 @@
     "cvicne_testy": 3,
     "diagnostika": 2,
     "videolekce": 2,
+    "vysvetleni": 10,
     "vyzvy": 30
   },
   "zapisy": [
+    {
+      "datum": null,
+      "oblast": "videolekce",
+      "popis": "Hexík vysvětluje: +7 animovaných vysvětlení po krocích (5. třída: obvod schodovitého obrazce, číselná osa, plán stavby z krychliček, část celku; 9. třída: procenta, rovnice jako váhy, úhly v trojúhelníku), každé se „zkus sám“; celkem 10 vysvětlení"
+    },
     {
       "datum": "2026-11-30",
       "oblast": "priklady5",
