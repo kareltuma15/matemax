@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 254 192" width="254" height="192" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Tabulka: pes 10 žáků, kočka 8, žádné zvíře otazník, celkem 25</title>
+  <rect x="0" y="0" width="254" height="192" fill="#ffffff"/>
+  <text x="127" y="20" font-size="14" font-weight="800" fill="#0D1B3E" text-anchor="middle">Domácí mazlíčci ve třídě</text>
+  <rect x="12" y="30" width="120" height="30" fill="#eef4fb" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="72" y="50" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">Zvíře</text>
+  <rect x="132" y="30" width="110" height="30" fill="#eef4fb" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="187" y="50" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">Počet žáků</text>
+  <rect x="12" y="60" width="120" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="72" y="80" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">Pes</text>
+  <rect x="132" y="60" width="110" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="187" y="80" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">10</text>
+  <rect x="12" y="90" width="120" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="72" y="110" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">Kočka</text>
+  <rect x="132" y="90" width="110" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="187" y="110" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">8</text>
+  <rect x="12" y="120" width="120" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="72" y="140" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">Žádné</text>
+  <rect x="132" y="120" width="110" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="187" y="140" font-size="13" font-weight="600" fill="#C0392B" text-anchor="middle">?</text>
+  <rect x="12" y="150" width="120" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="72" y="170" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">Celkem</text>
+  <rect x="132" y="150" width="110" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="187" y="170" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">25</text>
+</svg>

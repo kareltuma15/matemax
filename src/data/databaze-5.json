@@ -14519,6 +14519,1323 @@
       "cas_sekund": 180,
       "sm2_interval": 1,
       "dovednost": "sit"
+    },
+    {
+      "id": "P5_G03_01",
+      "tema": "p5_pocitani",
+      "podtema": "poradi_operaci",
+      "obtiznost": 1,
+      "zaklad": true,
+      "latex": true,
+      "zadani": "Vypočítej: $5 + 3 \\cdot 4$",
+      "odpoved": "17",
+      "reseni_kroky": [
+        "Násobení má přednost: $3 \\cdot 4 = 12$.",
+        "Potom sčítáme: $5 + 12 = 17$."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_02",
+      "tema": "p5_pocitani",
+      "podtema": "poradi_operaci",
+      "obtiznost": 1,
+      "zaklad": true,
+      "latex": true,
+      "zadani": "Vypočítej: $(12 - 4) \\cdot 3$",
+      "odpoved": "24",
+      "reseni_kroky": [
+        "Nejdřív závorka: $12 - 4 = 8$.",
+        "Potom násobíme: $8 \\cdot 3 = 24$."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_03",
+      "tema": "p5_pocitani",
+      "podtema": "poradi_operaci",
+      "obtiznost": 1,
+      "zaklad": true,
+      "latex": true,
+      "zadani": "Vypočítej: $20 - 16 : 4$",
+      "odpoved": "16",
+      "reseni_kroky": [
+        "Dělení má přednost: $16 : 4 = 4$.",
+        "Potom odčítáme: $20 - 4 = 16$."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_04",
+      "tema": "p5_pocitani",
+      "podtema": "doplnit_cislo",
+      "obtiznost": 1,
+      "zaklad": true,
+      "latex": true,
+      "zadani": "Které číslo patří do čtverečku? $\\square + 18 = 45$",
+      "odpoved": "27",
+      "reseni_kroky": [
+        "Opačná operace: $45 - 18 = 27$.",
+        "Zkouška: $27 + 18 = 45$."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_05",
+      "tema": "p5_pocitani",
+      "podtema": "doplnit_cislo",
+      "obtiznost": 1,
+      "zaklad": true,
+      "latex": true,
+      "zadani": "Které číslo patří do čtverečku? $\\square \\cdot 6 = 42$",
+      "odpoved": "7",
+      "reseni_kroky": [
+        "Opačná operace: $42 : 6 = 7$.",
+        "Zkouška: $7 \\cdot 6 = 42$."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_06",
+      "tema": "p5_pocitani",
+      "podtema": "p5_retezec",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-sipky.svg",
+        "width": 330,
+        "height": 80,
+        "alt": "Řetězec: 15, šipka „+ 9“ do prázdného kroužku, šipka „: 3“ do kroužku s otazníkem"
+      },
+      "zadani": "Které číslo vyjde na konci řetězce šipek?",
+      "odpoved": "8",
+      "reseni_kroky": [
+        "První šipka: 15 + 9 = 24.",
+        "Druhá šipka: 24 : 3 = 8."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_07",
+      "tema": "p5_pocitani",
+      "podtema": "p5_logika",
+      "obtiznost": 3,
+      "zadani": "Petr myslí na číslo. Když ho vynásobí čtyřmi, přičte 15 a výsledek vydělí třemi, dostane 17. Na které číslo Petr myslí?",
+      "odpoved": "9",
+      "reseni_kroky": [
+        "Jdeme pozpátku: 17 · 3 = 51.",
+        "Odečteme 15: 51 − 15 = 36.",
+        "Vydělíme čtyřmi: 36 : 4 = 9."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_08",
+      "tema": "p5_pocitani",
+      "podtema": "p5_hvezdicky",
+      "obtiznost": 3,
+      "moznosti": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "spravna": 2,
+      "zadani": "V písemném sčítání jsou dvě stejné číslice nahrazené hvězdičkou: 3★4 + 2★8 = 632. Která číslice se skrývá pod hvězdičkou?",
+      "odpoved": "6",
+      "reseni_kroky": [
+        "Jednotky: 4 + 8 = 12, píšeme 2 a 1 přenášíme.",
+        "Desítky: ★ + ★ + 1 musí končit trojkou, tedy ★ + ★ = 12 a ★ = 6.",
+        "Zkouška: 364 + 268 = 632. Správně je C)."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_09",
+      "tema": "p5_pocitani",
+      "podtema": "p5_ciselna_osa",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-osa-16.svg",
+        "width": 340,
+        "height": 86,
+        "alt": "Číselná osa od 0 do 20 se značkami po 2, popsaná čísla 0, 10 a 20, otazník na třetí značce vpravo od 10"
+      },
+      "zadani": "Které číslo je na číselné ose u otazníku?",
+      "odpoved": "16",
+      "reseni_kroky": [
+        "Mezi 0 a 10 je 5 dílků, jeden dílek je 10 : 5 = 2.",
+        "Otazník je 3 dílky za číslem 10: 10 + 3 · 2 = 16."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_10",
+      "tema": "p5_pocitani",
+      "podtema": "p5_ciselna_osa",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-osa-30.svg",
+        "width": 340,
+        "height": 86,
+        "alt": "Číselná osa od 10 do 50 se značkami po 10, popsaná čísla 20 a 40, otazník uprostřed mezi nimi"
+      },
+      "zadani": "Které číslo leží na číselné ose přesně uprostřed mezi 20 a 40?",
+      "odpoved": "30",
+      "reseni_kroky": [
+        "Mezi 20 a 40 je vzdálenost 20, polovina je 10.",
+        "20 + 10 = 30."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_11",
+      "tema": "p5_pocitani",
+      "podtema": "p5_ciselna_osa",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-osa-dilky.svg",
+        "width": 340,
+        "height": 86,
+        "alt": "Číselná osa od 0 do 50 se značkami po 5, popsaná čísla 0, 15, 35 a 50"
+      },
+      "zadani": "Kolik dílků je na ose mezi čísly 15 a 35?",
+      "odpoved": "4",
+      "reseni_kroky": [
+        "Jeden dílek je 5 (od 0 do 15 jsou 3 dílky).",
+        "Rozdíl 35 − 15 = 20, to je 20 : 5 = 4 dílky."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_12",
+      "tema": "p5_pocitani",
+      "podtema": "p5_ciselna_osa",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-osa-abc.svg",
+        "width": 340,
+        "height": 86,
+        "alt": "Číselná osa s bodem A u čísla 120, bodem B u čísla 360 a bodem C mezi nimi, blíže k A"
+      },
+      "moznosti": [
+        "180",
+        "200",
+        "240",
+        "280",
+        "300"
+      ],
+      "spravna": 1,
+      "zadani": "Bod A je na čísle 120 a bod B na čísle 360. Bod C leží mezi nimi tak, že je od bodu A dvakrát blíž než od bodu B. Které číslo patří bodu C?",
+      "odpoved": "200",
+      "reseni_kroky": [
+        "Vzdálenost A a B je 360 − 120 = 240.",
+        "C dělí úsečku na 1 díl k A a 2 díly k B, celkem 3 díly: 240 : 3 = 80.",
+        "C = 120 + 80 = 200. Správně je B)."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_13",
+      "tema": "p5_pocitani",
+      "podtema": "p5_ciselna_osa",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-osa-48.svg",
+        "width": 340,
+        "height": 86,
+        "alt": "Číselná osa od 48 do 132 rozdělená na 7 stejných dílků, popsaná jen čísla 48 a 132, otazník na čtvrté značce zleva"
+      },
+      "zadani": "Úsek mezi čísly 48 a 132 je rozdělený na 7 stejných dílků. Které číslo je u otazníku?",
+      "odpoved": "96",
+      "reseni_kroky": [
+        "Rozdíl 132 − 48 = 84, jeden dílek je 84 : 7 = 12.",
+        "Otazník je na 4. značce: 48 + 4 · 12 = 96."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_14",
+      "tema": "p5_pocitani",
+      "podtema": "p5_ciselna_osa",
+      "obtiznost": 3,
+      "zadani": "Klára vyznačila na číselné ose čísla 250 a 410. Přesně uprostřed mezi nimi vyznačila bod X. Uprostřed mezi bodem X a číslem 410 vyznačila bod Y. Které číslo patří bodu Y?",
+      "odpoved": "370",
+      "reseni_kroky": [
+        "X je uprostřed: (250 + 410) : 2 = 330.",
+        "Y je uprostřed mezi 330 a 410: (330 + 410) : 2 = 370."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_15",
+      "tema": "p5_pocitani",
+      "podtema": "p5_ciselna_osa",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-osa-m.svg",
+        "width": 340,
+        "height": 86,
+        "alt": "Číselná osa: od čísla 80 je 5 stejných dílků k bodu M a odtud 3 dílky k číslu 200"
+      },
+      "zadani": "Všechny dílky na ose jsou stejně dlouhé. Které číslo patří bodu M?",
+      "odpoved": "155",
+      "reseni_kroky": [
+        "Mezi 80 a 200 je 5 + 3 = 8 dílků.",
+        "Jeden dílek je (200 − 80) : 8 = 15.",
+        "M = 80 + 5 · 15 = 155."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_16",
+      "tema": "p5_pocitani",
+      "podtema": "p5_velka_cisla",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Zapiš číslicemi číslo osmdesát šest.",
+      "odpoved": "86",
+      "reseni_kroky": [
+        "Osm desítek a šest jednotek: 86."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_17",
+      "tema": "p5_pocitani",
+      "podtema": "p5_zaokrouhlovani",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Zaokrouhli číslo 67 na desítky.",
+      "odpoved": "70",
+      "reseni_kroky": [
+        "Na místě jednotek je 7, zaokrouhlujeme nahoru: 70."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_18",
+      "tema": "p5_pocitani",
+      "podtema": "p5_velka_cisla",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Které z čísel 79, 97, 89, 78 je největší?",
+      "odpoved": "97",
+      "reseni_kroky": [
+        "Porovnáme desítky: 7, 9, 8, 7. Nejvíc desítek má 97."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_19",
+      "tema": "p5_pocitani",
+      "podtema": "p5_zaokrouhlovani",
+      "obtiznost": 3,
+      "moznosti": [
+        "4 499",
+        "4 504",
+        "4 549",
+        "4 550",
+        "4 599"
+      ],
+      "spravna": 2,
+      "zadani": "Číslo jsme zaokrouhlili na stovky a vyšlo 4 500. Jaké největší celé číslo to mohlo být?",
+      "odpoved": "4 549",
+      "reseni_kroky": [
+        "Na 4 500 se zaokrouhlují čísla od 4 450 do 4 549.",
+        "Číslo 4 550 by se už zaokrouhlilo na 4 600.",
+        "Největší je 4 549. Správně je C)."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_20",
+      "tema": "p5_pocitani",
+      "podtema": "p5_zaokrouhlovani",
+      "obtiznost": 3,
+      "zadani": "Z číslic 3, 0, 8, 5, 1 sestav nejmenší pěticiferné číslo (každou číslici použij jednou) a zaokrouhli ho na tisíce. Jaký je výsledek?",
+      "odpoved": "10000",
+      "reseni_kroky": [
+        "Nula nemůže být na začátku, nejmenší číslo je 10 358.",
+        "Na místě stovek je 3, zaokrouhlujeme dolů: 10 000."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_21",
+      "tema": "p5_pocitani",
+      "podtema": "p5_zaokrouhlovani",
+      "obtiznost": 2,
+      "zadani": "Stadion má 18 640 míst. Na zápas přišlo o 2 890 diváků méně, než je míst. Kolik diváků přišlo? Výsledek zaokrouhli na stovky.",
+      "odpoved": "15800",
+      "reseni_kroky": [
+        "Diváků přišlo 18 640 − 2 890 = 15 750.",
+        "Na místě desítek je 5, zaokrouhlujeme nahoru: 15 800."
+      ],
+      "cas_sekund": 120,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_22",
+      "tema": "p5_pocitani",
+      "podtema": "p5_zaokrouhlovani",
+      "obtiznost": 3,
+      "zadani": "Jaký je rozdíl mezi největším a nejmenším celým číslem, které se po zaokrouhlení na stovky rovná 7 000?",
+      "odpoved": "99",
+      "reseni_kroky": [
+        "Nejmenší takové číslo je 6 950, největší 7 049.",
+        "Rozdíl: 7 049 − 6 950 = 99."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_23",
+      "tema": "p5_telesa",
+      "podtema": "p5_pudorys",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-plan-23.svg",
+        "width": 112,
+        "height": 130,
+        "alt": "Plán stavby shora 2 × 2: vzadu 2 a 1, vpředu 1 a 1"
+      },
+      "zadani": "Na obrázku je plán stavby shora: číslo v políčku říká, kolik krychliček stojí na sobě. Z kolika krychliček je stavba?",
+      "odpoved": "5",
+      "reseni_kroky": [
+        "Sečteme čísla v plánu: 2 + 1 + 1 + 1 = 5 krychliček."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_24",
+      "tema": "p5_telesa",
+      "podtema": "p5_pudorys",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-plan-24.svg",
+        "width": 152,
+        "height": 130,
+        "alt": "Plán stavby shora 2 × 3: vzadu 1, 3, 2, vpředu 0, 2, 1"
+      },
+      "zadani": "Na obrázku je plán stavby shora: číslo v políčku říká, kolik krychliček stojí na sobě. Kolik krychliček má nejvyšší sloupec?",
+      "odpoved": "3",
+      "reseni_kroky": [
+        "Nejvyšší sloupec má největší číslo v plánu: 3."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_25",
+      "tema": "p5_telesa",
+      "podtema": "p5_pudorys",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-plan-25.svg",
+        "width": 152,
+        "height": 130,
+        "alt": "Plán stavby shora 2 × 3: vzadu 2, 0, 1, vpředu 1, 1, 0"
+      },
+      "zadani": "Na obrázku je plán stavby shora: číslo v políčku říká, kolik krychliček stojí na sobě. Na kolika políčkách stojí aspoň jedna krychlička?",
+      "odpoved": "4",
+      "reseni_kroky": [
+        "Spočítáme políčka, kde není nula: 2, 1, 1, 1.",
+        "Jsou to 4 políčka."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_26",
+      "tema": "p5_telesa",
+      "podtema": "p5_pudorys",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-plan-26.svg",
+        "width": 152,
+        "height": 170,
+        "alt": "Plán stavby shora 3 × 3: vzadu 3, 2, 1, uprostřed 2, 1, 0, vpředu 1, 0, 1"
+      },
+      "moznosti": [
+        "11",
+        "14",
+        "16",
+        "18",
+        "27"
+      ],
+      "spravna": 2,
+      "zadani": "Na obrázku je plán stavby shora: číslo v políčku říká, kolik krychliček stojí na sobě. Kolik krychliček musíme nejméně přidat, aby vznikla plná krychle 3 × 3 × 3?",
+      "odpoved": "16",
+      "reseni_kroky": [
+        "Plná krychle má 3 · 3 · 3 = 27 krychliček.",
+        "Ve stavbě je 3 + 2 + 1 + 2 + 1 + 0 + 1 + 0 + 1 = 11 krychliček.",
+        "Chybí 27 − 11 = 16. Správně je C)."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_27",
+      "tema": "p5_telesa",
+      "podtema": "p5_krychlicky",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-stavba-27.svg",
+        "width": 130,
+        "height": 96,
+        "alt": "Stavba z 9 krychliček: vzadu řada 3 sloupců po 2 krychličkách, vpředu řada 3 krychliček"
+      },
+      "zadani": "Stavbu z krychliček na obrázku celou ponoříme do modré barvy, i se spodní stranou. Kolik krychliček bude mít obarvené právě 4 stěny?",
+      "odpoved": "4",
+      "reseni_kroky": [
+        "Vzadu jsou dvě patra. Krajní krychličky nahoře se dotýkají jen soused vedle a krychličky pod sebou, mají tedy 4 obarvené stěny. Krajní dole vzadu se dotýkají souseda, krychličky nad sebou a krychličky vpředu, obarvené mají 3.",
+        "Vpředu se krajní krychličky dotýkají souseda a krychličky vzadu, obarvené mají 4 stěny.",
+        "Celkem 2 + 2 = 4 krychličky."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_28",
+      "tema": "p5_telesa",
+      "podtema": "p5_krychlicky",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-krychle-333.svg",
+        "width": 133,
+        "height": 122,
+        "alt": "Krychle 3 × 3 × 3 slepená z 27 malých krychliček"
+      },
+      "moznosti": [
+        "18",
+        "20",
+        "21",
+        "23",
+        "26"
+      ],
+      "spravna": 1,
+      "zadani": "Krychle na obrázku je slepená z 27 malých krychliček. Vyjmeme krychličku uprostřed každé stěny a také tu, která je úplně uprostřed krychle. Kolik krychliček zbude?",
+      "odpoved": "20",
+      "reseni_kroky": [
+        "Krychle má 6 stěn, z každé vyjmeme 1 krychličku: 6 krychliček.",
+        "K tomu ta úplně uprostřed: 6 + 1 = 7.",
+        "Zbude 27 − 7 = 20. Správně je B)."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_29",
+      "tema": "p5_telesa",
+      "podtema": "p5_kvadr",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-krychle.svg",
+        "width": 247,
+        "height": 200,
+        "alt": "Drátěný model krychle, skryté hrany čárkovaně"
+      },
+      "zadani": "Kolik stěn má krychle?",
+      "odpoved": "6",
+      "reseni_kroky": [
+        "Krychle má dolní a horní stěnu a 4 boční: 6 stěn."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_30",
+      "tema": "p5_telesa",
+      "podtema": "p5_kvadr",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-kvadr-vrcholy.svg",
+        "width": 257,
+        "height": 148,
+        "alt": "Drátěný model kvádru s vrcholy vyznačenými tečkami"
+      },
+      "zadani": "Kolik vrcholů má kvádr?",
+      "odpoved": "8",
+      "reseni_kroky": [
+        "Dole jsou 4 vrcholy a nahoře 4: celkem 8."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_31",
+      "tema": "p5_telesa",
+      "podtema": "p5_kvadr",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-krychle-5.svg",
+        "width": 229,
+        "height": 185,
+        "alt": "Krychle s hranou 5 cm"
+      },
+      "zadani": "Krychle má hranu 5 cm. Kolik centimetrů měří všechny její hrany dohromady?",
+      "odpoved": "60",
+      "reseni_kroky": [
+        "Krychle má 12 stejných hran.",
+        "12 · 5 = 60 cm."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_32",
+      "tema": "p5_telesa",
+      "podtema": "p5_kvadr",
+      "obtiznost": 2,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-kvadr-432.svg",
+        "width": 168,
+        "height": 104,
+        "alt": "Kvádr 4 × 3 × 2 složený z krychliček o hraně 1 cm"
+      },
+      "zadani": "Kvádr na obrázku má rozměry 4 cm, 3 cm a 2 cm. Z kolika krychliček o hraně 1 cm je složený?",
+      "odpoved": "24",
+      "reseni_kroky": [
+        "V jedné vrstvě je 4 · 3 = 12 krychliček.",
+        "Ve dvou vrstvách 12 · 2 = 24 krychliček."
+      ],
+      "cas_sekund": 120,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_33",
+      "tema": "p5_telesa",
+      "podtema": "p5_kvadr",
+      "obtiznost": 2,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-kvadr-854.svg",
+        "width": 342,
+        "height": 181,
+        "alt": "Kvádr s hranami 8 cm, 5 cm a 4 cm"
+      },
+      "zadani": "Krabice tvaru kvádru má délku 8 cm, šířku 5 cm a výšku 4 cm. Kolik centimetrů drátu potřebuje Adam na její kostru (všechny hrany)?",
+      "odpoved": "68",
+      "reseni_kroky": [
+        "Každá z délek se v kvádru opakuje čtyřikrát.",
+        "8 + 5 + 4 = 17 cm, celkem 4 · 17 = 68 cm."
+      ],
+      "cas_sekund": 120,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_34",
+      "tema": "p5_telesa",
+      "podtema": "p5_kvadr",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-sit-kostky.svg",
+        "width": 170,
+        "height": 216,
+        "alt": "Síť hrací kostky tvaru kříže: ve svislém pruhu shora 2, 6, otazník, 1; vlevo od šestky 3, vpravo 4"
+      },
+      "moznosti": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "spravna": 4,
+      "zadani": "Na obrázku je síť hrací kostky. Na protějších stěnách je součet teček vždy 7. Kolik teček bude na stěně s otazníkem?",
+      "odpoved": "5",
+      "reseni_kroky": [
+        "Ve svislém pruhu čtyř stěn jsou protější stěny ob jednu: 2 a otazník, 6 a 1.",
+        "Otazník leží naproti dvojce: 7 − 2 = 5.",
+        "Správně je E)."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_35",
+      "tema": "p5_telesa",
+      "podtema": "p5_kvadr",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-krychle-444.svg",
+        "width": 144,
+        "height": 132,
+        "alt": "Krychle 4 × 4 × 4 složená z malých krychliček"
+      },
+      "zadani": "Velká krychle 4 × 4 × 4 je složená z bílých krychliček o hraně 1 cm. Celý povrch velké krychle natřeme červeně. Kolik malých krychliček zůstane úplně bílých?",
+      "odpoved": "8",
+      "reseni_kroky": [
+        "Bílé zůstanou jen krychličky, které nejsou na povrchu.",
+        "Uvnitř je krychle o hraně 4 − 2 = 2.",
+        "2 · 2 · 2 = 8 krychliček."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_36",
+      "tema": "p5_telesa",
+      "podtema": "p5_kvadr",
+      "obtiznost": 3,
+      "zadani": "Do krabice tvaru kvádru s vnitřními rozměry 12 cm, 8 cm a 6 cm skládáme kostky o hraně 2 cm. Kolik kostek se do krabice vejde?",
+      "odpoved": "72",
+      "reseni_kroky": [
+        "Na délku se vejde 12 : 2 = 6 kostek, na šířku 8 : 2 = 4, na výšku 6 : 2 = 3.",
+        "Celkem 6 · 4 · 3 = 72 kostek."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_37",
+      "tema": "p5_telesa",
+      "podtema": "p5_kvadr",
+      "obtiznost": 3,
+      "zadani": "Součet délek všech hran kvádru je 96 cm. Jeho délka je 12 cm a šířka 7 cm. Jaká je výška kvádru v centimetrech?",
+      "odpoved": "5",
+      "reseni_kroky": [
+        "Každý rozměr je v kvádru čtyřikrát, délka + šířka + výška = 96 : 4 = 24 cm.",
+        "Výška: 24 − 12 − 7 = 5 cm."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_38",
+      "tema": "p5_telesa",
+      "podtema": "p5_soumernost",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-ctverec.svg",
+        "width": 150,
+        "height": 150,
+        "alt": "Čtverec"
+      },
+      "zadani": "Kolik os souměrnosti má čtverec?",
+      "odpoved": "4",
+      "reseni_kroky": [
+        "Dvě osy vedou středy protějších stran (svislá a vodorovná).",
+        "Dvě osy jsou úhlopříčky. Celkem 4."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_39",
+      "tema": "p5_telesa",
+      "podtema": "p5_soumernost",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-obdelnik.svg",
+        "width": 220,
+        "height": 130,
+        "alt": "Obdélník, delší strana je dvakrát delší než kratší"
+      },
+      "zadani": "Kolik os souměrnosti má obdélník, který není čtverec?",
+      "odpoved": "2",
+      "reseni_kroky": [
+        "Obdélník má jednu svislou a jednu vodorovnou osu.",
+        "Úhlopříčky osami nejsou. Celkem 2."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_40",
+      "tema": "p5_telesa",
+      "podtema": "p5_soumernost",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-osa-svisla.svg",
+        "width": 168,
+        "height": 134,
+        "alt": "Čtvercová síť 4 × 3 se svislou osou uprostřed; vlevo od osy jsou vybarvené 3 čtverečky, vpravo žádný"
+      },
+      "zadani": "Kolik čtverečků musíš ještě vybarvit, aby byl obrázek souměrný podle vyznačené osy?",
+      "odpoved": "3",
+      "reseni_kroky": [
+        "Vlevo od osy jsou vybarvené 3 čtverečky, vpravo žádný.",
+        "Ke každému doplníme zrcadlový čtvereček vpravo: 3."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_41",
+      "tema": "p5_telesa",
+      "podtema": "p5_soumernost",
+      "obtiznost": 3,
+      "moznosti": [
+        "písmeno T",
+        "písmeno E",
+        "písmeno H",
+        "písmeno N",
+        "písmeno M"
+      ],
+      "spravna": 2,
+      "zadani": "Které z velkých tiskacích písmen má právě dvě osy souměrnosti?",
+      "odpoved": "písmeno H",
+      "reseni_kroky": [
+        "T a M mají jen svislou osu, E jen vodorovnou, N nemá žádnou.",
+        "H má svislou i vodorovnou osu. Správně je C)."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_42",
+      "tema": "p5_telesa",
+      "podtema": "p5_soumernost",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-osa-sikma.svg",
+        "width": 168,
+        "height": 168,
+        "alt": "Čtvercová síť 4 × 4 se šikmou osou z levého horního do pravého dolního rohu a 5 vybarvenými čtverečky"
+      },
+      "zadani": "Kolik nejméně čtverečků musíš ještě vybarvit, aby byl obrazec souměrný podle šikmé osy?",
+      "odpoved": "2",
+      "reseni_kroky": [
+        "Čtvereček vpravo dole leží na ose, ten je v pořádku. Dva čtverečky u levého horního rohu jsou zrcadlem jeden druhého.",
+        "Zrcadlo chybí čtverečku v 1. řádku a 3. sloupci a čtverečku ve 3. řádku a 2. sloupci.",
+        "Vybarvit musíme 2 čtverečky."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_43",
+      "tema": "p5_telesa",
+      "podtema": "p5_soumernost",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-osy-obe.svg",
+        "width": 168,
+        "height": 168,
+        "alt": "Čtvercová síť 4 × 4 se svislou a vodorovnou osou uprostřed; vybarvené jsou 4 rohy a jeden čtvereček vlevo nahoře u středu"
+      },
+      "zadani": "Kolik nejméně dalších čtverečků musíme vybarvit, aby byl obrazec souměrný podle obou vyznačených os?",
+      "odpoved": "3",
+      "reseni_kroky": [
+        "Čtyři rohy jsou souměrné podle obou os.",
+        "Ke čtverečku u středu musíme doplnit jeho zrcadla: vpravo, dole a vpravo dole.",
+        "Celkem 3 čtverečky."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_44",
+      "tema": "p5_telesa",
+      "podtema": "p5_soumernost",
+      "obtiznost": 3,
+      "zadani": "Digitální hodiny ukazují 12:51. Za kolik minut nejdřív ukážou čas, ve kterém jsou všechny číslice souměrné podle vodorovné osy? (Souměrné jsou číslice 0, 1, 3 a 8.)",
+      "odpoved": "9",
+      "reseni_kroky": [
+        "Dokud je hodina 12, nejde to, protože dvojka souměrná není.",
+        "Nejbližší čas po 12:59 je 13:00 a číslice 1, 3, 0, 0 jsou všechny souměrné.",
+        "Od 12:51 do 13:00 uběhne 9 minut."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_45",
+      "tema": "p5_grafy",
+      "podtema": "p5_sloupcovy",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-graf-knihy.svg",
+        "width": 340,
+        "height": 230,
+        "alt": "Sloupcový graf přečtených knih: Eliška 7, Matěj 4, Sofie 9, Jakub 5"
+      },
+      "zadani": "Kolik knih přečetla Eliška?",
+      "odpoved": "7",
+      "reseni_kroky": [
+        "Sloupec Elišky sahá na svislé ose k číslu 7."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_46",
+      "tema": "p5_grafy",
+      "podtema": "p5_sloupcovy",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-pikto-krouzky.svg",
+        "width": 330,
+        "height": 206,
+        "alt": "Obrázkový graf, jeden smajlík jsou 2 děti: fotbal 4 smajlíky, plavání 3, keramika 5"
+      },
+      "zadani": "Kolik dětí chodí na plavání?",
+      "odpoved": "6",
+      "reseni_kroky": [
+        "U plavání jsou 3 smajlíky, jeden znamená 2 děti.",
+        "3 · 2 = 6 dětí."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_47",
+      "tema": "p5_grafy",
+      "podtema": "p5_tabulka",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-tab-cukrarna.svg",
+        "width": 244,
+        "height": 192,
+        "alt": "Ceník cukrárny: větrník 45 Kč, zmrzlina 30 Kč, limonáda 35 Kč, čaj 25 Kč"
+      },
+      "zadani": "Kolik korun stojí jeden větrník a jedna limonáda dohromady?",
+      "odpoved": "80",
+      "reseni_kroky": [
+        "Větrník stojí 45 Kč, limonáda 35 Kč.",
+        "45 + 35 = 80 Kč."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_48",
+      "tema": "p5_grafy",
+      "podtema": "p5_tabulka",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-tab-pekarna.svg",
+        "width": 264,
+        "height": 192,
+        "alt": "Ceník pekárny: chléb 48 Kč, rohlík 4 Kč, koláč 26 Kč, houska 5 Kč"
+      },
+      "moznosti": [
+        "196 Kč",
+        "218 Kč",
+        "228 Kč",
+        "232 Kč",
+        "248 Kč"
+      ],
+      "spravna": 2,
+      "zadani": "Kolik korun zaplatí paní Nováková za 3 chleby, 8 rohlíků a 2 koláče?",
+      "odpoved": "228 Kč",
+      "reseni_kroky": [
+        "Chleby: 3 · 48 = 144 Kč, rohlíky: 8 · 4 = 32 Kč, koláče: 2 · 26 = 52 Kč.",
+        "Celkem 144 + 32 + 52 = 228 Kč. Správně je C)."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_49",
+      "tema": "p5_grafy",
+      "podtema": "p5_sloupcovy",
+      "obtiznost": 2,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-graf-papir.svg",
+        "width": 340,
+        "height": 230,
+        "alt": "Sloupcový graf sběru papíru v kg: 5. A 145, 5. B 180, 5. C 210, 5. D 165"
+      },
+      "zadani": "O kolik kilogramů papíru nasbíraly třídy 5. A a 5. B dohromady víc než třída 5. C?",
+      "odpoved": "115",
+      "reseni_kroky": [
+        "5. A a 5. B dohromady: 145 + 180 = 325 kg.",
+        "Rozdíl proti 5. C: 325 − 210 = 115 kg."
+      ],
+      "cas_sekund": 120,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_50",
+      "tema": "p5_grafy",
+      "podtema": "p5_sloupcovy",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-pikto-jablka.svg",
+        "width": 330,
+        "height": 206,
+        "alt": "Obrázkový graf sklizně, jedno jablko je 12 kg: pondělí 3 a půl jablka, úterý 4, středa 2 a půl"
+      },
+      "zadani": "Jeden celý obrázek jablka znamená 12 kg, půlka 6 kg. Kolik kilogramů jablek sklidili za všechny tři dny?",
+      "odpoved": "120",
+      "reseni_kroky": [
+        "Celých jablek je 3 + 4 + 2 = 9 a dvě půlky dají další celé: 10 jablek.",
+        "10 · 12 = 120 kg."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_51",
+      "tema": "p5_grafy",
+      "podtema": "p5_tabulka",
+      "obtiznost": 2,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-tab-beh.svg",
+        "width": 254,
+        "height": 222,
+        "alt": "Tabulka časů na 1 km: Ondra 4 min 15 s, Tereza 3 min 58 s, Filip 4 min 05 s, Nela 4 min 22 s, David 4 min 10 s"
+      },
+      "zadani": "O kolik sekund byl nejrychlejší běžec rychlejší než třetí nejrychlejší?",
+      "odpoved": "12",
+      "reseni_kroky": [
+        "Pořadí: Tereza 3:58, Filip 4:05, David 4:10.",
+        "Od 3:58 do 4:10 je 2 + 10 = 12 sekund."
+      ],
+      "cas_sekund": 120,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_52",
+      "tema": "p5_grafy",
+      "podtema": "p5_chybi_udaj",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-tab-mazlicci.svg",
+        "width": 254,
+        "height": 192,
+        "alt": "Tabulka: pes 10 žáků, kočka 8, žádné zvíře otazník, celkem 25"
+      },
+      "zadani": "Ve třídě je 25 žáků a každý má nejvýš jedno zvíře. Kolik žáků nemá žádné zvíře?",
+      "odpoved": "7",
+      "reseni_kroky": [
+        "Psa nebo kočku má 10 + 8 = 18 žáků.",
+        "Bez zvířete je 25 − 18 = 7 žáků."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_53",
+      "tema": "p5_grafy",
+      "podtema": "p5_chybi_udaj",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-graf-vstupenky.svg",
+        "width": 340,
+        "height": 230,
+        "alt": "Sloupcový graf prodaných vstupenek: pondělí 12, úterý 8, středa 11, čtvrtek chybí"
+      },
+      "zadani": "Za 4 dny se prodalo celkem 40 vstupenek. Sloupec za čtvrtek chybí. Kolik vstupenek se prodalo ve čtvrtek?",
+      "odpoved": "9",
+      "reseni_kroky": [
+        "Pondělí až středa: 12 + 8 + 11 = 31.",
+        "Čtvrtek: 40 − 31 = 9 vstupenek."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_54",
+      "tema": "p5_grafy",
+      "podtema": "p5_tvrzeni",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-graf-srazky.svg",
+        "width": 340,
+        "height": 230,
+        "alt": "Sloupcový graf srážek v mm: pondělí 6, úterý 10, středa 12, čtvrtek 8"
+      },
+      "moznosti": [
+        "pondělí",
+        "úterý",
+        "středa",
+        "čtvrtek",
+        "žádný den"
+      ],
+      "spravna": 2,
+      "zadani": "Který den napršelo dvakrát víc než v pondělí?",
+      "odpoved": "středa",
+      "reseni_kroky": [
+        "V pondělí napršelo 6 mm, dvakrát víc je 12 mm.",
+        "12 mm napršelo ve středu. Správně je C)."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_55",
+      "tema": "p5_grafy",
+      "podtema": "p5_chybi_udaj",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-tab-soutez.svg",
+        "width": 304,
+        "height": 162,
+        "alt": "Tabulka bodů: chlapci Honza 24, Marek 18, Vojta 22; dívky Klára 21, Bára 19, Aneta otazník"
+      },
+      "zadani": "Chlapci získali dohromady stejně bodů jako dívky. Kolik bodů získala Aneta?",
+      "odpoved": "24",
+      "reseni_kroky": [
+        "Chlapci: 24 + 18 + 22 = 64 bodů.",
+        "Klára a Bára: 21 + 19 = 40 bodů.",
+        "Aneta: 64 − 40 = 24 bodů."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_56",
+      "tema": "p5_grafy",
+      "podtema": "p5_tvrzeni",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-graf-kino.svg",
+        "width": 340,
+        "height": 230,
+        "alt": "Sloupcový graf návštěvníků kina: pátek 120, sobota 240, neděle 180, pondělí 60"
+      },
+      "moznosti": [
+        "V neděli přišlo o 40 lidí méně než v sobotu.",
+        "V pátek a v pondělí přišlo dohromady stejně lidí jako v neděli.",
+        "V sobotu přišlo třikrát víc lidí než v pondělí.",
+        "Za čtyři dny přišlo celkem 500 lidí.",
+        "V neděli přišlo dvakrát víc lidí než v pátek."
+      ],
+      "spravna": 1,
+      "zadani": "Které tvrzení o grafu je pravdivé?",
+      "odpoved": "V pátek a v pondělí přišlo dohromady stejně lidí jako v neděli.",
+      "reseni_kroky": [
+        "Pátek + pondělí = 120 + 60 = 180, to je přesně neděle.",
+        "Ostatní neplatí: sobota − neděle = 60, sobota je 4× pondělí, celkem 600, neděle je 1,5× pátek.",
+        "Správně je B)."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_57",
+      "tema": "p5_grafy",
+      "podtema": "p5_chybi_udaj",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-graf-zmrzliny.svg",
+        "width": 340,
+        "height": 230,
+        "alt": "Sloupcový graf prodeje zmrzlin: pondělí 35, úterý chybí, středa 40, čtvrtek 25, pátek chybí"
+      },
+      "zadani": "Od pondělí do pátku se prodalo 190 zmrzlin. V pátek se prodalo dvakrát víc zmrzlin než v úterý. Kolik zmrzlin se prodalo v pátek?",
+      "odpoved": "60",
+      "reseni_kroky": [
+        "Pondělí, středa a čtvrtek: 35 + 40 + 25 = 100. Na úterý a pátek zbývá 90.",
+        "Pátek jsou 2 díly, úterý 1 díl: 90 : 3 = 30 v úterý.",
+        "V pátek 2 · 30 = 60 zmrzlin."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_58",
+      "tema": "p5_grafy",
+      "podtema": "p5_chybi_udaj",
+      "obtiznost": 3,
+      "zadani": "Náš tým dal ve 4 zápasech průměrně 5 gólů na zápas. V prvních třech zápasech dal 4, 7 a 3 góly. Kolik gólů dal ve čtvrtém zápase?",
+      "odpoved": "6",
+      "reseni_kroky": [
+        "Průměr 5 gólů ve 4 zápasech znamená celkem 4 · 5 = 20 gólů.",
+        "První tři zápasy: 4 + 7 + 3 = 14 gólů.",
+        "Čtvrtý zápas: 20 − 14 = 6 gólů."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_59",
+      "tema": "p5_grafy",
+      "podtema": "p5_vzory",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Které číslo pokračuje v řadě 4, 9, 14, 19, …?",
+      "odpoved": "24",
+      "reseni_kroky": [
+        "Každé číslo je o 5 větší než předchozí.",
+        "19 + 5 = 24."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_60",
+      "tema": "p5_grafy",
+      "podtema": "p5_vzory",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Které číslo pokračuje v řadě 2, 4, 8, 16, …?",
+      "odpoved": "32",
+      "reseni_kroky": [
+        "Každé číslo je dvojnásobek předchozího.",
+        "16 · 2 = 32."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_61",
+      "tema": "p5_grafy",
+      "podtema": "p5_vzory",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-rada-l.svg",
+        "width": 220,
+        "height": 112,
+        "alt": "První tři obrazce řady ze čtverečků tvaru L: 1, 3 a 5 čtverečků"
+      },
+      "zadani": "Z kolika čtverečků bude 4. obrazec v řadě?",
+      "odpoved": "7",
+      "reseni_kroky": [
+        "Obrazce mají 1, 3 a 5 čtverečků, pokaždé o 2 víc.",
+        "4. obrazec: 5 + 2 = 7 čtverečků."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_62",
+      "tema": "p5_grafy",
+      "podtema": "p5_vzory",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-zapalky.svg",
+        "width": 280,
+        "height": 80,
+        "alt": "Řada čtverců ze zápalek vedle sebe: 1 čtverec ze 4 zápalek, 2 čtverce ze 7, 3 čtverce z 10"
+      },
+      "moznosti": [
+        "60",
+        "61",
+        "63",
+        "77",
+        "80"
+      ],
+      "spravna": 1,
+      "zadani": "Ze zápalek skládáme čtverce vedle sebe. Na 1. obrazec jsou potřeba 4 zápalky, na 2. obrazec 7 a na 3. obrazec 10. Kolik zápalek bude potřeba na 20. obrazec?",
+      "odpoved": "61",
+      "reseni_kroky": [
+        "První čtverec má 4 zápalky, každý další přidá 3.",
+        "Na 20. obrazec: 4 + 19 · 3 = 61 zápalek.",
+        "Správně je B)."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_63",
+      "tema": "p5_grafy",
+      "podtema": "p5_vzory",
+      "obtiznost": 3,
+      "zadani": "Najdi pravidlo řady a urči její 8. číslo: 2, 3, 5, 8, 12, …",
+      "odpoved": "30",
+      "reseni_kroky": [
+        "Rozdíly rostou o 1: +1, +2, +3, +4.",
+        "Dál: 12 + 5 = 17, 17 + 6 = 23, 23 + 7 = 30.",
+        "8. číslo je 30."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G03_64",
+      "tema": "p5_grafy",
+      "podtema": "p5_vzory",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g03-tab-pravidlo.svg",
+        "width": 284,
+        "height": 80,
+        "alt": "Tabulka se dvěma řádky: nahoře 3, 5, 8, 10, 15; dole 8, 12, 18, 22, otazník"
+      },
+      "zadani": "Ve všech sloupcích tabulky platí stejné pravidlo, jak z horního čísla dostat dolní. Které číslo patří místo otazníku?",
+      "odpoved": "32",
+      "reseni_kroky": [
+        "Zkoušíme: 3 · 2 + 2 = 8, 5 · 2 + 2 = 12, 8 · 2 + 2 = 18, 10 · 2 + 2 = 22.",
+        "Pravidlo je „krát 2 a plus 2“: 15 · 2 + 2 = 32."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
     }
   ]
 }

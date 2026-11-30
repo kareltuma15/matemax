@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 284 80" width="284" height="80" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Tabulka se dvěma řádky: nahoře 3, 5, 8, 10, 15; dole 8, 12, 18, 22, otazník</title>
+  <rect x="0" y="0" width="284" height="80" fill="#ffffff"/>
+  <rect x="12" y="8" width="52" height="30" fill="#eef4fb" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="38" y="28" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">3</text>
+  <rect x="64" y="8" width="52" height="30" fill="#eef4fb" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="90" y="28" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">5</text>
+  <rect x="116" y="8" width="52" height="30" fill="#eef4fb" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="142" y="28" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">8</text>
+  <rect x="168" y="8" width="52" height="30" fill="#eef4fb" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="194" y="28" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">10</text>
+  <rect x="220" y="8" width="52" height="30" fill="#eef4fb" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="246" y="28" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">15</text>
+  <rect x="12" y="38" width="52" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="38" y="58" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">8</text>
+  <rect x="64" y="38" width="52" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="90" y="58" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">12</text>
+  <rect x="116" y="38" width="52" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="142" y="58" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">18</text>
+  <rect x="168" y="38" width="52" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="194" y="58" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">22</text>
+  <rect x="220" y="38" width="52" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="246" y="58" font-size="13" font-weight="600" fill="#C0392B" text-anchor="middle">?</text>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 130" width="220" height="130" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Obdélník, delší strana je dvakrát delší než kratší</title>
+  <rect x="0" y="0" width="220" height="130" fill="#ffffff"/>
+  <rect x="20" y="25" width="180" height="80" fill="#cfe3f7" stroke="#0D1B3E" stroke-width="2.5"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 206" width="330" height="206" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Obrázkový graf, jeden smajlík jsou 2 děti: fotbal 4 smajlíky, plavání 3, keramika 5</title>
+  <rect x="0" y="0" width="330" height="206" fill="#ffffff"/>
+  <text x="165" y="20" font-size="14" font-weight="800" fill="#0D1B3E" text-anchor="middle">Kroužky v 5. A</text>
+  <text x="94" y="56" font-size="13" font-weight="700" fill="#0D1B3E" text-anchor="end">Fotbal</text>
+  <circle cx="119" cy="51" r="13" fill="#F7C948" stroke="#a37b00" stroke-width="1.2"/><circle cx="114" cy="48" r="2" fill="#3b2a00"/><circle cx="124" cy="48" r="2" fill="#3b2a00"/><path d="M113 55 q6 6 12 0" stroke="#3b2a00" stroke-width="1.8" fill="none"/>
+  <circle cx="153" cy="51" r="13" fill="#F7C948" stroke="#a37b00" stroke-width="1.2"/><circle cx="148" cy="48" r="2" fill="#3b2a00"/><circle cx="158" cy="48" r="2" fill="#3b2a00"/><path d="M147 55 q6 6 12 0" stroke="#3b2a00" stroke-width="1.8" fill="none"/>
+  <circle cx="187" cy="51" r="13" fill="#F7C948" stroke="#a37b00" stroke-width="1.2"/><circle cx="182" cy="48" r="2" fill="#3b2a00"/><circle cx="192" cy="48" r="2" fill="#3b2a00"/><path d="M181 55 q6 6 12 0" stroke="#3b2a00" stroke-width="1.8" fill="none"/>
+  <circle cx="221" cy="51" r="13" fill="#F7C948" stroke="#a37b00" stroke-width="1.2"/><circle cx="216" cy="48" r="2" fill="#3b2a00"/><circle cx="226" cy="48" r="2" fill="#3b2a00"/><path d="M215 55 q6 6 12 0" stroke="#3b2a00" stroke-width="1.8" fill="none"/>
+  <text x="94" y="96" font-size="13" font-weight="700" fill="#0D1B3E" text-anchor="end">Plavání</text>
+  <circle cx="119" cy="91" r="13" fill="#F7C948" stroke="#a37b00" stroke-width="1.2"/><circle cx="114" cy="88" r="2" fill="#3b2a00"/><circle cx="124" cy="88" r="2" fill="#3b2a00"/><path d="M113 95 q6 6 12 0" stroke="#3b2a00" stroke-width="1.8" fill="none"/>
+  <circle cx="153" cy="91" r="13" fill="#F7C948" stroke="#a37b00" stroke-width="1.2"/><circle cx="148" cy="88" r="2" fill="#3b2a00"/><circle cx="158" cy="88" r="2" fill="#3b2a00"/><path d="M147 95 q6 6 12 0" stroke="#3b2a00" stroke-width="1.8" fill="none"/>
+  <circle cx="187" cy="91" r="13" fill="#F7C948" stroke="#a37b00" stroke-width="1.2"/><circle cx="182" cy="88" r="2" fill="#3b2a00"/><circle cx="192" cy="88" r="2" fill="#3b2a00"/><path d="M181 95 q6 6 12 0" stroke="#3b2a00" stroke-width="1.8" fill="none"/>
+  <text x="94" y="136" font-size="13" font-weight="700" fill="#0D1B3E" text-anchor="end">Keramika</text>
+  <circle cx="119" cy="131" r="13" fill="#F7C948" stroke="#a37b00" stroke-width="1.2"/><circle cx="114" cy="128" r="2" fill="#3b2a00"/><circle cx="124" cy="128" r="2" fill="#3b2a00"/><path d="M113 135 q6 6 12 0" stroke="#3b2a00" stroke-width="1.8" fill="none"/>
+  <circle cx="153" cy="131" r="13" fill="#F7C948" stroke="#a37b00" stroke-width="1.2"/><circle cx="148" cy="128" r="2" fill="#3b2a00"/><circle cx="158" cy="128" r="2" fill="#3b2a00"/><path d="M147 135 q6 6 12 0" stroke="#3b2a00" stroke-width="1.8" fill="none"/>
+  <circle cx="187" cy="131" r="13" fill="#F7C948" stroke="#a37b00" stroke-width="1.2"/><circle cx="182" cy="128" r="2" fill="#3b2a00"/><circle cx="192" cy="128" r="2" fill="#3b2a00"/><path d="M181 135 q6 6 12 0" stroke="#3b2a00" stroke-width="1.8" fill="none"/>
+  <circle cx="221" cy="131" r="13" fill="#F7C948" stroke="#a37b00" stroke-width="1.2"/><circle cx="216" cy="128" r="2" fill="#3b2a00"/><circle cx="226" cy="128" r="2" fill="#3b2a00"/><path d="M215 135 q6 6 12 0" stroke="#3b2a00" stroke-width="1.8" fill="none"/>
+  <circle cx="255" cy="131" r="13" fill="#F7C948" stroke="#a37b00" stroke-width="1.2"/><circle cx="250" cy="128" r="2" fill="#3b2a00"/><circle cx="260" cy="128" r="2" fill="#3b2a00"/><path d="M249 135 q6 6 12 0" stroke="#3b2a00" stroke-width="1.8" fill="none"/>
+  <circle cx="33" cy="187" r="13" fill="#F7C948" stroke="#a37b00" stroke-width="1.2"/><circle cx="28" cy="184" r="2" fill="#3b2a00"/><circle cx="38" cy="184" r="2" fill="#3b2a00"/><path d="M27 191 q6 6 12 0" stroke="#3b2a00" stroke-width="1.8" fill="none"/>
+  <text x="56" y="192" font-size="13" font-weight="700" fill="#0D1B3E" text-anchor="start">= 2 děti</text>
+</svg>

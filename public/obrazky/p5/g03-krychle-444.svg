@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 132" width="144" height="132" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Krychle 4 × 4 × 4 složená z malých krychliček</title>
+  <rect x="0" y="0" width="144" height="132" fill="#ffffff"/>
+  <g transform="translate(14 14)">
+<polygon points="27,6 47,6 56,0 36,0" fill="#e9eff6" shape-rendering="crispEdges"/>
+<polygon points="47,6 67,6 76,0 56,0" fill="#e9eff6" shape-rendering="crispEdges"/>
+<polygon points="67,6 87,6 96,0 76,0" fill="#e9eff6" shape-rendering="crispEdges"/>
+<polygon points="107,86 116,80 116,60 107,66" fill="#d3deea" shape-rendering="crispEdges"/>
+<polygon points="107,66 116,60 116,40 107,46" fill="#d3deea" shape-rendering="crispEdges"/>
+<polygon points="107,46 116,40 116,20 107,26" fill="#d3deea" shape-rendering="crispEdges"/>
+<polygon points="107,26 116,20 116,0 107,6" fill="#d3deea" shape-rendering="crispEdges"/>
+<polygon points="87,6 107,6 116,0 96,0" fill="#e9eff6" shape-rendering="crispEdges"/>
+<polygon points="18,12 38,12 47,6 27,6" fill="#e9eff6" shape-rendering="crispEdges"/>
+<polygon points="38,12 58,12 67,6 47,6" fill="#e9eff6" shape-rendering="crispEdges"/>
+<polygon points="58,12 78,12 87,6 67,6" fill="#e9eff6" shape-rendering="crispEdges"/>
+<polygon points="98,92 107,86 107,66 98,72" fill="#d3deea" shape-rendering="crispEdges"/>
+<polygon points="98,72 107,66 107,46 98,52" fill="#d3deea" shape-rendering="crispEdges"/>
+<polygon points="98,52 107,46 107,26 98,32" fill="#d3deea" shape-rendering="crispEdges"/>
+<polygon points="98,32 107,26 107,6 98,12" fill="#d3deea" shape-rendering="crispEdges"/>
+<polygon points="78,12 98,12 107,6 87,6" fill="#e9eff6" shape-rendering="crispEdges"/>
+<polygon points="9,18 29,18 38,12 18,12" fill="#e9eff6" shape-rendering="crispEdges"/>
+<polygon points="29,18 49,18 58,12 38,12" fill="#e9eff6" shape-rendering="crispEdges"/>
+<polygon points="49,18 69,18 78,12 58,12" fill="#e9eff6" shape-rendering="crispEdges"/>
+<polygon points="89,98 98,92 98,72 89,78" fill="#d3deea" shape-rendering="crispEdges"/>
+<polygon points="89,78 98,72 98,52 89,58" fill="#d3deea" shape-rendering="crispEdges"/>
+<polygon points="89,58 98,52 98,32 89,38" fill="#d3deea" shape-rendering="crispEdges"/>
+<polygon points="89,38 98,32 98,12 89,18" fill="#d3deea" shape-rendering="crispEdges"/>
+<polygon points="69,18 89,18 98,12 78,12" fill="#e9eff6" shape-rendering="crispEdges"/>
+<polygon points="0,104 20,104 20,84 0,84" fill="#f7f9fc" shape-rendering="crispEdges"/>
+<polygon points="0,84 20,84 20,64 0,64" fill="#f7f9fc" shape-rendering="crispEdges"/>
+<polygon points="0,64 20,64 20,44 0,44" fill="#f7f9fc" shape-rendering="crispEdges"/>
+<polygon points="0,44 20,44 20,24 0,24" fill="#f7f9fc" shape-rendering="crispEdges"/>
+<polygon points="0,24 20,24 29,18 9,18" fill="#e9eff6" shape-rendering="crispEdges"/>
+<polygon points="20,104 40,104 40,84 20,84" fill="#f7f9fc" shape-rendering="crispEdges"/>
+<polygon points="20,84 40,84 40,64 20,64" fill="#f7f9fc" shape-rendering="crispEdges"/>
+<polygon points="20,64 40,64 40,44 20,44" fill="#f7f9fc" shape-rendering="crispEdges"/>
+<polygon points="20,44 40,44 40,24 20,24" fill="#f7f9fc" shape-rendering="crispEdges"/>
+<polygon points="20,24 40,24 49,18 29,18" fill="#e9eff6" shape-rendering="crispEdges"/>
+<polygon points="40,104 60,104 60,84 40,84" fill="#f7f9fc" shape-rendering="crispEdges"/>
+<polygon points="40,84 60,84 60,64 40,64" fill="#f7f9fc" shape-rendering="crispEdges"/>
+<polygon points="40,64 60,64 60,44 40,44" fill="#f7f9fc" shape-rendering="crispEdges"/>
+<polygon points="40,44 60,44 60,24 40,24" fill="#f7f9fc" shape-rendering="crispEdges"/>
+<polygon points="40,24 60,24 69,18 49,18" fill="#e9eff6" shape-rendering="crispEdges"/>
+<polygon points="60,104 80,104 80,84 60,84" fill="#f7f9fc" shape-rendering="crispEdges"/>
+<polygon points="80,104 89,98 89,78 80,84" fill="#d3deea" shape-rendering="crispEdges"/>
+<polygon points="60,84 80,84 80,64 60,64" fill="#f7f9fc" shape-rendering="crispEdges"/>
+<polygon points="80,84 89,78 89,58 80,64" fill="#d3deea" shape-rendering="crispEdges"/>
+<polygon points="60,64 80,64 80,44 60,44" fill="#f7f9fc" shape-rendering="crispEdges"/>
+<polygon points="80,64 89,58 89,38 80,44" fill="#d3deea" shape-rendering="crispEdges"/>
+<polygon points="60,44 80,44 80,24 60,24" fill="#f7f9fc" shape-rendering="crispEdges"/>
+<polygon points="80,44 89,38 89,18 80,24" fill="#d3deea" shape-rendering="crispEdges"/>
+<polygon points="60,24 80,24 89,18 69,18" fill="#e9eff6" shape-rendering="crispEdges"/>
+<path d="M27 6L47 6M47 6L56 0M56 0L36 0M36 0L27 6M47 6L67 6M67 6L76 0M76 0L56 0M56 0L47 6M67 6L87 6M87 6L96 0M96 0L76 0M76 0L67 6M107 86L116 80M116 80L116 60M116 60L107 66M107 66L107 86M107 66L116 60M116 60L116 40M116 40L107 46M107 46L107 66M107 46L116 40M116 40L116 20M116 20L107 26M107 26L107 46M107 26L116 20M116 20L116 0M116 0L107 6M107 6L107 26M87 6L107 6M107 6L116 0M116 0L96 0M96 0L87 6M18 12L38 12M38 12L47 6M47 6L27 6M27 6L18 12M38 12L58 12M58 12L67 6M67 6L47 6M47 6L38 12M58 12L78 12M78 12L87 6M87 6L67 6M67 6L58 12M98 92L107 86M107 86L107 66M107 66L98 72M98 72L98 92M98 72L107 66M107 66L107 46M107 46L98 52M98 52L98 72M98 52L107 46M107 46L107 26M107 26L98 32M98 32L98 52M98 32L107 26M107 26L107 6M107 6L98 12M98 12L98 32M78 12L98 12M98 12L107 6M107 6L87 6M87 6L78 12M9 18L29 18M29 18L38 12M38 12L18 12M18 12L9 18M29 18L49 18M49 18L58 12M58 12L38 12M38 12L29 18M49 18L69 18M69 18L78 12M78 12L58 12M58 12L49 18M89 98L98 92M98 92L98 72M98 72L89 78M89 78L89 98M89 78L98 72M98 72L98 52M98 52L89 58M89 58L89 78M89 58L98 52M98 52L98 32M98 32L89 38M89 38L89 58M89 38L98 32M98 32L98 12M98 12L89 18M89 18L89 38M69 18L89 18M89 18L98 12M98 12L78 12M78 12L69 18M0 104L20 104M20 104L20 84M20 84L0 84M0 84L0 104M0 84L20 84M20 84L20 64M20 64L0 64M0 64L0 84M0 64L20 64M20 64L20 44M20 44L0 44M0 44L0 64M0 44L20 44M20 44L20 24M20 24L0 24M0 24L0 44M0 24L20 24M20 24L29 18M29 18L9 18M9 18L0 24M20 104L40 104M40 104L40 84M40 84L20 84M20 84L20 104M20 84L40 84M40 84L40 64M40 64L20 64M20 64L20 84M20 64L40 64M40 64L40 44M40 44L20 44M20 44L20 64M20 44L40 44M40 44L40 24M40 24L20 24M20 24L20 44M20 24L40 24M40 24L49 18M49 18L29 18M29 18L20 24M40 104L60 104M60 104L60 84M60 84L40 84M40 84L40 104M40 84L60 84M60 84L60 64M60 64L40 64M40 64L40 84M40 64L60 64M60 64L60 44M60 44L40 44M40 44L40 64M40 44L60 44M60 44L60 24M60 24L40 24M40 24L40 44M40 24L60 24M60 24L69 18M69 18L49 18M49 18L40 24M60 104L80 104M80 104L80 84M80 84L60 84M60 84L60 104M80 104L89 98M89 98L89 78M89 78L80 84M80 84L80 104M60 84L80 84M80 84L80 64M80 64L60 64M60 64L60 84M80 84L89 78M89 78L89 58M89 58L80 64M80 64L80 84M60 64L80 64M80 64L80 44M80 44L60 44M60 44L60 64M80 64L89 58M89 58L89 38M89 38L80 44M80 44L80 64M60 44L80 44M80 44L80 24M80 24L60 24M60 24L60 44M80 44L89 38M89 38L89 18M89 18L80 24M80 24L80 44M60 24L80 24M80 24L89 18M89 18L69 18M69 18L60 24" fill="none" stroke="#0D1B3E" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

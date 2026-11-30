@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 229.2 184.8" width="229.2" height="184.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Krychle s hranou 5 cm</title>
+  <rect x="0" y="0" width="229.2" height="184.8" fill="#ffffff"/>
+  <polygon points="30,154.8 126,154.8 126,58.8 30,58.8" fill="#eef4fb"/>
+  <line x1="73.2" y1="126" x2="169.2" y2="126" stroke="#0D1B3E" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <line x1="73.2" y1="126" x2="73.2" y2="30" stroke="#0D1B3E" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <line x1="30" y1="154.8" x2="73.2" y2="126" stroke="#0D1B3E" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <line x1="30" y1="154.8" x2="126" y2="154.8" stroke="#0D1B3E" stroke-width="2.2"/>
+  <line x1="126" y1="154.8" x2="126" y2="58.8" stroke="#0D1B3E" stroke-width="2.2"/>
+  <line x1="126" y1="58.8" x2="30" y2="58.8" stroke="#0D1B3E" stroke-width="2.2"/>
+  <line x1="30" y1="58.8" x2="30" y2="154.8" stroke="#0D1B3E" stroke-width="2.2"/>
+  <line x1="126" y1="154.8" x2="169.2" y2="126" stroke="#0D1B3E" stroke-width="2.2"/>
+  <line x1="169.2" y1="126" x2="169.2" y2="30" stroke="#0D1B3E" stroke-width="2.2"/>
+  <line x1="169.2" y1="30" x2="73.2" y2="30" stroke="#0D1B3E" stroke-width="2.2"/>
+  <line x1="73.2" y1="30" x2="30" y2="58.8" stroke="#0D1B3E" stroke-width="2.2"/>
+  <line x1="126" y1="58.8" x2="169.2" y2="30" stroke="#0D1B3E" stroke-width="2.2"/>
+  <text x="78" y="174.8" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">5 cm</text>
+</svg>

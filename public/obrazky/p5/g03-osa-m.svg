@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 86" width="340" height="86" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Číselná osa: od čísla 80 je 5 stejných dílků k bodu M a odtud 3 dílky k číslu 200</title>
+  <rect x="0" y="0" width="340" height="86" fill="#ffffff"/>
+  <line x1="16" y1="44" x2="326" y2="44" stroke="#0D1B3E" stroke-width="2"/>
+  <polygon points="330,44 322,40 322,48" fill="#0D1B3E"/>
+  <line x1="24" y1="37" x2="24" y2="51" stroke="#0D1B3E" stroke-width="1.6"/>
+  <line x1="60.5" y1="37" x2="60.5" y2="51" stroke="#0D1B3E" stroke-width="1.6"/>
+  <line x1="97" y1="37" x2="97" y2="51" stroke="#0D1B3E" stroke-width="1.6"/>
+  <line x1="133.5" y1="37" x2="133.5" y2="51" stroke="#0D1B3E" stroke-width="1.6"/>
+  <line x1="170" y1="37" x2="170" y2="51" stroke="#0D1B3E" stroke-width="1.6"/>
+  <line x1="206.5" y1="37" x2="206.5" y2="51" stroke="#0D1B3E" stroke-width="1.6"/>
+  <line x1="243" y1="37" x2="243" y2="51" stroke="#0D1B3E" stroke-width="1.6"/>
+  <line x1="279.5" y1="37" x2="279.5" y2="51" stroke="#0D1B3E" stroke-width="1.6"/>
+  <line x1="316" y1="37" x2="316" y2="51" stroke="#0D1B3E" stroke-width="1.6"/>
+  <line x1="24" y1="35" x2="24" y2="53" stroke="#0D1B3E" stroke-width="2.2"/>
+  <text x="24" y="70" font-size="14" font-weight="600" fill="#0D1B3E" text-anchor="middle">80</text>
+  <line x1="316" y1="35" x2="316" y2="53" stroke="#0D1B3E" stroke-width="2.2"/>
+  <text x="316" y="70" font-size="14" font-weight="600" fill="#0D1B3E" text-anchor="middle">200</text>
+  <circle cx="206.5" cy="44" r="5" fill="#C0392B"/>
+  <text x="206.5" y="30" font-size="15" font-weight="800" fill="#C0392B" text-anchor="middle">M</text>
+</svg>

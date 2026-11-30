@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 304 162" width="304" height="162" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Tabulka bodů: chlapci Honza 24, Marek 18, Vojta 22; dívky Klára 21, Bára 19, Aneta otazník</title>
+  <rect x="0" y="0" width="304" height="162" fill="#ffffff"/>
+  <text x="152" y="20" font-size="14" font-weight="800" fill="#0D1B3E" text-anchor="middle">Body v soutěži</text>
+  <rect x="12" y="30" width="80" height="30" fill="#eef4fb" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="52" y="50" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">Chlapci</text>
+  <rect x="92" y="30" width="60" height="30" fill="#eef4fb" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="122" y="50" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">Body</text>
+  <rect x="152" y="30" width="80" height="30" fill="#eef4fb" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="192" y="50" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">Dívky</text>
+  <rect x="232" y="30" width="60" height="30" fill="#eef4fb" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="262" y="50" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">Body</text>
+  <rect x="12" y="60" width="80" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="52" y="80" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">Honza</text>
+  <rect x="92" y="60" width="60" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="122" y="80" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">24</text>
+  <rect x="152" y="60" width="80" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="192" y="80" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">Klára</text>
+  <rect x="232" y="60" width="60" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="262" y="80" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">21</text>
+  <rect x="12" y="90" width="80" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="52" y="110" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">Marek</text>
+  <rect x="92" y="90" width="60" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="122" y="110" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">18</text>
+  <rect x="152" y="90" width="80" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="192" y="110" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">Bára</text>
+  <rect x="232" y="90" width="60" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="262" y="110" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">19</text>
+  <rect x="12" y="120" width="80" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="52" y="140" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">Vojta</text>
+  <rect x="92" y="120" width="60" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="122" y="140" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">22</text>
+  <rect x="152" y="120" width="80" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="192" y="140" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">Aneta</text>
+  <rect x="232" y="120" width="60" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="262" y="140" font-size="13" font-weight="600" fill="#C0392B" text-anchor="middle">?</text>
+</svg>

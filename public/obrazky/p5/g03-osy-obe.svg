@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 168" width="168" height="168" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Čtvercová síť 4 × 4 se svislou a vodorovnou osou uprostřed; vybarvené jsou 4 rohy a jeden čtvereček vlevo nahoře u středu</title>
+  <rect x="0" y="0" width="168" height="168" fill="#ffffff"/>
+  <rect x="16" y="16" width="34" height="34" fill="#cfe3f7" stroke="#9fb4cc" stroke-width="1"/>
+  <rect x="50" y="16" width="34" height="34" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <rect x="84" y="16" width="34" height="34" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <rect x="118" y="16" width="34" height="34" fill="#cfe3f7" stroke="#9fb4cc" stroke-width="1"/>
+  <rect x="16" y="50" width="34" height="34" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <rect x="50" y="50" width="34" height="34" fill="#cfe3f7" stroke="#9fb4cc" stroke-width="1"/>
+  <rect x="84" y="50" width="34" height="34" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <rect x="118" y="50" width="34" height="34" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <rect x="16" y="84" width="34" height="34" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <rect x="50" y="84" width="34" height="34" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <rect x="84" y="84" width="34" height="34" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <rect x="118" y="84" width="34" height="34" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <rect x="16" y="118" width="34" height="34" fill="#cfe3f7" stroke="#9fb4cc" stroke-width="1"/>
+  <rect x="50" y="118" width="34" height="34" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <rect x="84" y="118" width="34" height="34" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <rect x="118" y="118" width="34" height="34" fill="#cfe3f7" stroke="#9fb4cc" stroke-width="1"/>
+  <line x1="84" y1="6" x2="84" y2="162" stroke="#C0392B" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <line x1="6" y1="84" x2="162" y2="84" stroke="#C0392B" stroke-width="2.5" stroke-dasharray="7 5"/>
+</svg>

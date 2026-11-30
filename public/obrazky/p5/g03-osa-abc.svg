@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 86" width="340" height="86" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Číselná osa s bodem A u čísla 120, bodem B u čísla 360 a bodem C mezi nimi, blíže k A</title>
+  <rect x="0" y="0" width="340" height="86" fill="#ffffff"/>
+  <line x1="16" y1="44" x2="326" y2="44" stroke="#0D1B3E" stroke-width="2"/>
+  <polygon points="330,44 322,40 322,48" fill="#0D1B3E"/>
+  <line x1="24" y1="37" x2="24" y2="51" stroke="#0D1B3E" stroke-width="1.6"/>
+  <line x1="316" y1="37" x2="316" y2="51" stroke="#0D1B3E" stroke-width="1.6"/>
+  <circle cx="60.5" cy="44" r="5" fill="#C0392B"/>
+  <text x="60.5" y="30" font-size="15" font-weight="800" fill="#C0392B" text-anchor="middle">A</text>
+  <text x="60.5" y="70" font-size="14" font-weight="600" fill="#0D1B3E" text-anchor="middle">120</text>
+  <circle cx="133.5" cy="44" r="5" fill="#C0392B"/>
+  <text x="133.5" y="30" font-size="15" font-weight="800" fill="#C0392B" text-anchor="middle">C</text>
+  <circle cx="279.5" cy="44" r="5" fill="#C0392B"/>
+  <text x="279.5" y="30" font-size="15" font-weight="800" fill="#C0392B" text-anchor="middle">B</text>
+  <text x="279.5" y="70" font-size="14" font-weight="600" fill="#0D1B3E" text-anchor="middle">360</text>
+</svg>

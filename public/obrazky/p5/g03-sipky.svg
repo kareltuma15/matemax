@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 80" width="330" height="80" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Řetězec: 15, šipka „+ 9“ do prázdného kroužku, šipka „: 3“ do kroužku s otazníkem</title>
+  <rect x="0" y="0" width="330" height="80" fill="#ffffff"/>
+  <circle cx="40" cy="40" r="22" fill="#ffffff" stroke="#0D1B3E" stroke-width="2"/>
+  <text x="40" y="46" font-size="17" font-weight="800" fill="#0D1B3E" text-anchor="middle">15</text>
+  <line x1="62" y1="40" x2="132" y2="40" stroke="#0D1B3E" stroke-width="2"/>
+  <polygon points="138,40 129,35 129,45" fill="#0D1B3E"/>
+  <text x="100" y="28" font-size="15" font-weight="800" fill="#2E6DA4" text-anchor="middle">+ 9</text>
+  <circle cx="160" cy="40" r="22" fill="#ffffff" stroke="#0D1B3E" stroke-width="2"/>
+  <line x1="182" y1="40" x2="262" y2="40" stroke="#0D1B3E" stroke-width="2"/>
+  <polygon points="268,40 259,35 259,45" fill="#0D1B3E"/>
+  <text x="225" y="28" font-size="15" font-weight="800" fill="#2E6DA4" text-anchor="middle">: 3</text>
+  <circle cx="290" cy="40" r="22" fill="#fff3e0" stroke="#0D1B3E" stroke-width="2"/>
+  <text x="290" y="46" font-size="17" font-weight="800" fill="#C0392B" text-anchor="middle">?</text>
+</svg>

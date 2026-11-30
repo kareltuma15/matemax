@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 192" width="264" height="192" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Ceník pekárny: chléb 48 Kč, rohlík 4 Kč, koláč 26 Kč, houska 5 Kč</title>
+  <rect x="0" y="0" width="264" height="192" fill="#ffffff"/>
+  <text x="132" y="20" font-size="14" font-weight="800" fill="#0D1B3E" text-anchor="middle">Ceník pekárny</text>
+  <rect x="12" y="30" width="130" height="30" fill="#eef4fb" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="77" y="50" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">Zboží</text>
+  <rect x="142" y="30" width="110" height="30" fill="#eef4fb" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="197" y="50" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">Cena za kus</text>
+  <rect x="12" y="60" width="130" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="77" y="80" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">Chléb</text>
+  <rect x="142" y="60" width="110" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="197" y="80" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">48 Kč</text>
+  <rect x="12" y="90" width="130" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="77" y="110" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">Rohlík</text>
+  <rect x="142" y="90" width="110" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="197" y="110" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">4 Kč</text>
+  <rect x="12" y="120" width="130" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="77" y="140" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">Koláč</text>
+  <rect x="142" y="120" width="110" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="197" y="140" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">26 Kč</text>
+  <rect x="12" y="150" width="130" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="77" y="170" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">Houska</text>
+  <rect x="142" y="150" width="110" height="30" fill="#ffffff" stroke="#9fb4cc" stroke-width="1"/>
+  <text x="197" y="170" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">5 Kč</text>
+</svg>

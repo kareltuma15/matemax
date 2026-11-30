@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 80" width="280" height="80" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Řada čtverců ze zápalek vedle sebe: 1 čtverec ze 4 zápalek, 2 čtverce ze 7, 3 čtverce z 10</title>
+  <rect x="0" y="0" width="280" height="80" fill="#ffffff"/>
+  <line x1="16" y1="16" x2="46" y2="16" stroke="#C9A06A" stroke-width="4"/>
+  <circle cx="46" cy="16" r="3" fill="#C0392B"/>
+  <line x1="16" y1="46" x2="46" y2="46" stroke="#C9A06A" stroke-width="4"/>
+  <circle cx="46" cy="46" r="3" fill="#C0392B"/>
+  <line x1="46" y1="16" x2="46" y2="46" stroke="#C9A06A" stroke-width="4"/>
+  <circle cx="46" cy="46" r="3" fill="#C0392B"/>
+  <line x1="16" y1="16" x2="16" y2="46" stroke="#C9A06A" stroke-width="4"/>
+  <circle cx="16" cy="46" r="3" fill="#C0392B"/>
+  <text x="31" y="70" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">1. obrazec</text>
+  <line x1="80" y1="16" x2="110" y2="16" stroke="#C9A06A" stroke-width="4"/>
+  <circle cx="110" cy="16" r="3" fill="#C0392B"/>
+  <line x1="80" y1="46" x2="110" y2="46" stroke="#C9A06A" stroke-width="4"/>
+  <circle cx="110" cy="46" r="3" fill="#C0392B"/>
+  <line x1="110" y1="16" x2="110" y2="46" stroke="#C9A06A" stroke-width="4"/>
+  <circle cx="110" cy="46" r="3" fill="#C0392B"/>
+  <line x1="110" y1="16" x2="140" y2="16" stroke="#C9A06A" stroke-width="4"/>
+  <circle cx="140" cy="16" r="3" fill="#C0392B"/>
+  <line x1="110" y1="46" x2="140" y2="46" stroke="#C9A06A" stroke-width="4"/>
+  <circle cx="140" cy="46" r="3" fill="#C0392B"/>
+  <line x1="140" y1="16" x2="140" y2="46" stroke="#C9A06A" stroke-width="4"/>
+  <circle cx="140" cy="46" r="3" fill="#C0392B"/>
+  <line x1="80" y1="16" x2="80" y2="46" stroke="#C9A06A" stroke-width="4"/>
+  <circle cx="80" cy="46" r="3" fill="#C0392B"/>
+  <text x="110" y="70" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">2. obrazec</text>
+  <line x1="174" y1="16" x2="204" y2="16" stroke="#C9A06A" stroke-width="4"/>
+  <circle cx="204" cy="16" r="3" fill="#C0392B"/>
+  <line x1="174" y1="46" x2="204" y2="46" stroke="#C9A06A" stroke-width="4"/>
+  <circle cx="204" cy="46" r="3" fill="#C0392B"/>
+  <line x1="204" y1="16" x2="204" y2="46" stroke="#C9A06A" stroke-width="4"/>
+  <circle cx="204" cy="46" r="3" fill="#C0392B"/>
+  <line x1="204" y1="16" x2="234" y2="16" stroke="#C9A06A" stroke-width="4"/>
+  <circle cx="234" cy="16" r="3" fill="#C0392B"/>
+  <line x1="204" y1="46" x2="234" y2="46" stroke="#C9A06A" stroke-width="4"/>
+  <circle cx="234" cy="46" r="3" fill="#C0392B"/>
+  <line x1="234" y1="16" x2="234" y2="46" stroke="#C9A06A" stroke-width="4"/>
+  <circle cx="234" cy="46" r="3" fill="#C0392B"/>
+  <line x1="234" y1="16" x2="264" y2="16" stroke="#C9A06A" stroke-width="4"/>
+  <circle cx="264" cy="16" r="3" fill="#C0392B"/>
+  <line x1="234" y1="46" x2="264" y2="46" stroke="#C9A06A" stroke-width="4"/>
+  <circle cx="264" cy="46" r="3" fill="#C0392B"/>
+  <line x1="264" y1="16" x2="264" y2="46" stroke="#C9A06A" stroke-width="4"/>
+  <circle cx="264" cy="46" r="3" fill="#C0392B"/>
+  <line x1="174" y1="16" x2="174" y2="46" stroke="#C9A06A" stroke-width="4"/>
+  <circle cx="174" cy="46" r="3" fill="#C0392B"/>
+  <text x="219" y="70" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">3. obrazec</text>
+</svg>
