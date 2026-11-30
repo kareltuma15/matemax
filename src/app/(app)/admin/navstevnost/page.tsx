@@ -79,7 +79,10 @@ async function nacti<T>(url: string): Promise<{ data?: T; chyba?: string }> {
   if (!supabase) return { chyba: "Supabase není dostupné." };
   const { data: s } = await supabase.auth.getSession();
   if (!s.session) return { chyba: "Přihlas se jako admin." };
-  const r = await fetch(url, { headers: { Authorization: `Bearer ${s.session.access_token}` }, cache: "no-store" });
+  // Živá čísla se obnovují samy: výpadek sítě (telefon mezi Wi-Fi a daty) nesmí skončit nezachycenou chybou
+  let r: Response;
+  try { r = await fetch(url, { headers: { Authorization: `Bearer ${s.session.access_token}` }, cache: "no-store" }); }
+  catch { return { chyba: "Nepodařilo se načíst, zkontroluj připojení." }; }
   const j = await r.json().catch(() => ({}));
   return r.ok ? { data: j as T } : { chyba: (j as { error?: string }).error ?? "Chyba" };
 }

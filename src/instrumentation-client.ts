@@ -56,6 +56,8 @@ window.addEventListener("error", (event) => {
   });
 });
 
+const JEN_SIT = /^(Load failed|Failed to fetch|NetworkError when attempting to fetch resource\.?)$/;
+
 window.addEventListener("unhandledrejection", (event) => {
   const reason = event.reason;
   const message =
@@ -64,6 +66,9 @@ window.addEventListener("unhandledrejection", (event) => {
       : typeof reason === "string"
       ? reason
       : "Unhandled promise rejection";
+  // Výpadek sítě při fetch (telefon mezi Wi-Fi a daty, uspaná karta): není to chyba appky, e-mail by byl jen šum.
+  // Safari hlásí „Load failed“, Chrome „Failed to fetch“, Firefox „NetworkError when attempting to fetch resource.“
+  if (reason instanceof TypeError && JEN_SIT.test(message)) return;
   const key = getSessionKey(message);
   if (alreadyReported(key)) return;
 
