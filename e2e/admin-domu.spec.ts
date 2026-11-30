@@ -59,3 +59,18 @@ test("tmavý vzhled podle telefonu", async ({ page, context }) => {
   const pozadi = await page.getByTestId("a2-analytika").evaluate((el) => getComputedStyle(el).backgroundColor);
   expect(pozadi).toBe("rgb(24, 32, 50)");
 });
+
+test("bublinka „i“ na telefonu: celá na displeji a zavře se klepnutím jinam", async ({ page, context }) => {
+  await prihlas(context);
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/admin/novy?demo=1");
+  const info = page.locator("details.a2-info summary").first();
+  await info.scrollIntoViewIfNeeded();
+  await info.click();
+  const box = await page.locator("details.a2-info[open] > div").first().boundingBox();
+  expect(box).not.toBeNull();
+  expect(box!.x).toBeGreaterThanOrEqual(0);
+  expect(box!.x + box!.width).toBeLessThanOrEqual(375);
+  await page.mouse.click(10, 120);
+  await expect(page.locator("details.a2-info[open]")).toHaveCount(0);
+});

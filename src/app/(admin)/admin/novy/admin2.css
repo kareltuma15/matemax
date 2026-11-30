@@ -210,3 +210,11 @@
   .a2-btn.a2-sek { color: var(--a-text) !important; }
   .a2-kostra { background: linear-gradient(90deg, #1E2738 0%, #263048 50%, #1E2738 100%); background-size: 200% 100%; }
 }
+
+/* Bublinka „i“ na telefonu: dřív vyjížděla za levý okraj displeje. Teď je to pruh nad spodní lištou
+   přes celou šířku a zavře se klepnutím kamkoli (Shell.tsx) nebo klávesou Esc (Karel 1. 12. 2026). */
+@media (max-width: 640px) {
+  .a2-info { position: static; }
+  .a2-info[open] > div { position: fixed; z-index: 80; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); top: auto; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); width: auto; font-size: 14px; padding: 14px 16px; }
+  .a2-info[open] > div::after { content: "Klepni kamkoli pro zavření"; display: block; margin-top: 8px; font-size: 12px; opacity: .7; }
+}

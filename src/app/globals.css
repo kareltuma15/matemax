@@ -1147,3 +1147,14 @@ html[data-vzhled="lava"], .mm-swatch[data-vz="lava"] { --vz-pozadi: radial-gradi
 @keyframes vys-objev { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .vys-bublina b { color: #5B55D6; }
 @media (prefers-reduced-motion: reduce) { .vys-nove { animation: none; } }
+
+/* Starý admin (/admin/testy, /admin/obsah, /admin/navstevnost, /admin/emaily…) je kreslený jen pro světlý vzhled:
+   bílé boxy s barvou písma z proměnných. V tmavém režimu appky by byl text bílý na bílém (Karel 1. 12. 2026),
+   proto se uvnitř vrací světlé hodnoty proměnných. */
+.admin-svetle {
+  --background: #f8fafc; --foreground: #1e293b;
+  --surface-0: #ffffff; --surface-1: #f8faff; --surface-2: #f0f7ff; --surface-3: #eff6ff;
+  --text-primary: #0D1B3E; --text-secondary: #475569; --text-muted: #94a3b8; --border-color: #e2e8f0;
+  --nav-bg: rgba(255,255,255,0.95); --input-bg: #ffffff;
+  color-scheme: light; color: var(--text-primary);
+}

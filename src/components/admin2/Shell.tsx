@@ -48,6 +48,17 @@ export default function Shell({ sekce, titulek, drobky, odznaky, sdileni, demo, 
   const router = useRouter();
   const [hledani, setHledani] = useState(false);
   const [vice, setVice] = useState(false);
+  // Otevřené bublinky „i“ (<details class="a2-info">) a menu Více zavře klepnutí jinam nebo Esc (Karel 1. 12. 2026: „nejdou odkliknout“)
+  useEffect(() => {
+    const zavri = (cil: EventTarget | null) => {
+      document.querySelectorAll<HTMLDetailsElement>("details.a2-info[open]").forEach((d) => { if (!(cil instanceof Node) || !d.contains(cil)) d.open = false; });
+    };
+    const klik = (e: PointerEvent) => zavri(e.target);
+    const klav = (e: KeyboardEvent) => { if (e.key === "Escape") { zavri(null); setVice(false); } };
+    document.addEventListener("pointerdown", klik);
+    document.addEventListener("keydown", klav);
+    return () => { document.removeEventListener("pointerdown", klik); document.removeEventListener("keydown", klav); };
+  }, []);
   const [pending, start] = useTransition();
 
   // Filtry platí napříč sekcemi (KO-06): přidají se k odkazům nového adminu

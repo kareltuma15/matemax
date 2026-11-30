@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false, nocache: true },
 };
 
+/** Starý admin je jen ve světlém vzhledu: v tmavém režimu appky by bílé boxy měly bílé písmo (viz .admin-svetle v globals.css). */
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return <div className="admin-svetle">{children}</div>;
 }
