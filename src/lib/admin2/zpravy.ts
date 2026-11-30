@@ -120,8 +120,8 @@ export async function zpravyZaka(k: Kontext, userId: string): Promise<{ zpravy: 
 /** Platby žáka ze Stripe webhooků (invoice.paid, charge.refunded), od nasazení fáze B1. */
 export async function platbyZaka(k: Kontext, userId: string): Promise<{ druh: "zaplaceno" | "vraceno"; castka: number; mena: string; cas: string }[]> {
   if (k.demo || !supabaseAdmin) return [];
-  const { data } = await supabaseAdmin.from("analytics_events").select("event_name, properties, created_at").eq("user_id", userId).in("event_name", ["invoice_paid", "charge_refunded"]).order("created_at", { ascending: false }).limit(50);
-  return (data ?? []).map((r) => { const p = (r.properties ?? {}) as Record<string, unknown>; return { druh: r.event_name === "invoice_paid" ? "zaplaceno" as const : "vraceno" as const, castka: Number(p.castka ?? 0) / 100, mena: String(p.mena ?? "czk").toUpperCase(), cas: r.created_at as string }; });
+  const { data } = await supabaseAdmin.from("analytics_events").select("event_name, properties, created_at").eq("user_id", userId).in("event_name", ["invoice_paid", "charge_refunded", "pas_zaplacen"]).order("created_at", { ascending: false }).limit(50);
+  return (data ?? []).map((r) => { const p = (r.properties ?? {}) as Record<string, unknown>; return { druh: r.event_name === "charge_refunded" ? "vraceno" as const : "zaplaceno" as const, castka: Number(p.castka ?? 0) / 100, mena: String(p.mena ?? "czk").toUpperCase(), cas: r.created_at as string }; });
 }
 
 /** Odznak u Zpráv: počet nových položek ve Schránce (jeden rychlý dotaz, chyba = bez odznaku). */

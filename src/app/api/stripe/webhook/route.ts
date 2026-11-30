@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { stripe } from "@/lib/stripe";
 import { sendEnrollmentConfirmation } from "@/lib/online-test-emails";
 import { jePapir, posliPotvrzeniPapir, type PapirTermin } from "@/lib/online-test-papir-server";
+import { PAS_DO, PAS_DO_TEXT, pasPlati } from "@/lib/pas";
 import type Stripe from "stripe";
 import { posliEmail, premiumAktivni, platbaSeNepovedla } from "@/lib/emaily/rodice";
 import { dokonciWebhook, prijmiWebhook } from "@/lib/zpravy-log";
@@ -46,6 +47,12 @@ async function setPremium(customerId: string, isPremium: boolean, subscriptionId
     // Chyba, ne tiché přeskočení: Stripe webhook zopakuje a v logu je vidět, že platba nemá uživatele.
     throw new Error(`webhook: nenalezen uživatel pro zákazníka ${customerId}`);
   }
+  // Pas do přijímaček: konec měsíčního předplatného nesmí vzít Premium, dokud platí pas.
+  // Nové předplatné po skončení pasu: staré datum pasu smazat, ať ho denní úklid nevypne.
+  const { data: row } = await supabaseAdmin.from("user_premium").select("*").eq("user_id", userId).maybeSingle();
+  const premiumDo = (row?.premium_do as string | null) ?? null;
+  if (!isPremium && pasPlati(premiumDo)) isPremium = true;
+  const smazatPas = isPremium && !!premiumDo && !pasPlati(premiumDo);
 
   const { error } = await supabaseAdmin.from("user_premium").upsert(
     {
@@ -54,6 +61,7 @@ async function setPremium(customerId: string, isPremium: boolean, subscriptionId
       trial_expires_at: null,
       stripe_customer_id: customerId,
       ...(subscriptionId ? { stripe_subscription_id: subscriptionId } : {}),
+      ...(smazatPas ? { premium_do: null } : {}),
     },
     { onConflict: "user_id" }
   );
@@ -104,6 +112,34 @@ async function sendOnlineTestConfirmation(enrollmentId: string) {
   } catch (err) {
     console.error("webhook: online_test confirmation email failed", enrollmentId, err);
   }
+}
+
+/** Pas do přijímaček po zaplacení. Selhání zápisu shodí webhook (Stripe zopakuje); e-mail a upozornění jsou vedlejší. */
+async function aktivujPas(session: Stripe.Checkout.Session) {
+  const customerId = session.customer as string | null;
+  const userId = session.metadata?.supabase_user_id || (customerId ? await findUserId(customerId) : null);
+  if (!userId) throw new Error(`webhook: pas bez uživatele (${session.id})`);
+  const { data: row } = await supabaseAdmin.from("user_premium").select("*").eq("user_id", userId).maybeSingle();
+  const { error } = await supabaseAdmin.from("user_premium").upsert(
+    { user_id: userId, is_premium: true, trial_expires_at: null, premium_do: PAS_DO, pas_platba_id: session.id, ...(customerId ? { stripe_customer_id: customerId } : {}) },
+    { onConflict: "user_id" },
+  );
+  if (error) throw new Error(`webhook: zápis pasu selhal: ${error.message}`);
+  // Kdo platil měsíčně, tomu se předplatné zruší ke konci zaplaceného měsíce (Karel 30. 11.)
+  const sub = row?.stripe_subscription_id as string | null;
+  if (sub) {
+    try {
+      const s = await stripe.subscriptions.retrieve(sub);
+      if (["active", "trialing", "past_due"].includes(s.status) && !s.cancel_at_period_end) await stripe.subscriptions.update(sub, { cancel_at_period_end: true });
+    } catch (err) {
+      console.error("webhook: zrušení měsíčního předplatného po koupi pasu selhalo", sub, err);
+      await upozorniAdmina("platba", "Pas: zruš měsíční předplatné ručně", "Po koupi pasu se nepodařilo zrušit měsíční předplatné ve Stripe.", "/admin/novy/rust?tab=penize");
+    }
+  }
+  await supabaseAdmin.from("analytics_events").insert({ user_id: userId, event_name: "pas_zaplacen", properties: { castka: session.amount_total, mena: session.currency, platba: session.id } });
+  const komu = session.customer_details?.email ?? session.customer_email;
+  if (komu) await posliEmail(komu, premiumAktivni(PAS_DO_TEXT), "premium", {}, { userId }).catch(() => false);
+  await upozorniAdmina("platba", `Pas do přijímaček ${Math.round((session.amount_total ?? 0) / 100)} Kč`, "Někdo si koupil Pas do přijímaček.", "/admin/novy/rust?tab=penize");
 }
 
 export async function POST(req: Request) {
@@ -160,6 +196,10 @@ export async function POST(req: Request) {
           const komu = session.customer_details?.email ?? session.customer_email;
           if (komu) await posliEmail(komu, premiumAktivni(), "premium", {}, { userId: session.metadata?.supabase_user_id ?? null }).catch(() => false);
           await upozorniAdmina("platba", "Nová platba Premium", "Někdo si koupil MateMax Premium.", "/admin/novy/rust?tab=penize");
+        }
+        // Pas do přijímaček: Premium do 30. 4. 2027, měsíční předplatné se zruší ke konci zaplaceného měsíce
+        if (session.mode === "payment" && session.metadata?.type === "pas" && session.payment_status === "paid") {
+          await aktivujPas(session);
         }
         // Jednorázová platba za online test nanečisto
         if (session.mode === "payment" && session.metadata?.type === "online_test") {

@@ -120,10 +120,10 @@ export async function penize(k: Kontext, zaci: Zak[], od: string) {
   let zaplaceno = 0, vraceno = 0, nova = 0, zrusena = 0, selhalo = 0;
   if (!k.demo && supabaseAdmin) {
     const [{ data: ev }, { data: wh }] = await Promise.all([
-      supabaseAdmin.from("analytics_events").select("event_name, properties").in("event_name", ["invoice_paid", "charge_refunded"]).gte("created_at", od).limit(2000),
+      supabaseAdmin.from("analytics_events").select("event_name, properties").in("event_name", ["invoice_paid", "charge_refunded", "pas_zaplacen"]).gte("created_at", od).limit(2000),
       supabaseAdmin.from("webhooky").select("typ").eq("zdroj", "stripe").gte("prijato_at", od).limit(5000),
     ]);
-    for (const e of ev ?? []) { const c = Number((e.properties as Record<string, unknown> | null)?.castka ?? 0) / 100; if (e.event_name === "invoice_paid") zaplaceno += c; else vraceno += c; }
+    for (const e of ev ?? []) { const c = Number((e.properties as Record<string, unknown> | null)?.castka ?? 0) / 100; if (e.event_name === "charge_refunded") vraceno += c; else zaplaceno += c; /* faktura Premium nebo Pas do přijímaček */ }
     for (const w of wh ?? []) { if (w.typ === "checkout.session.completed") nova++; if (w.typ === "customer.subscription.deleted") zrusena++; if (w.typ === "invoice.payment_failed") selhalo++; }
   } else if (k.demo) { zaplaceno = 99; nova = 1; }
   return { platici: platici.map((z) => z.id), mesicne: platici.length * CENA_PREMIUM, rucne: rucne.map((z) => ({ id: z.id, do: z.premium_do })), zaplaceno, vraceno, nova, zrusena, selhalo, meriSeOd: "2026-11-27" };

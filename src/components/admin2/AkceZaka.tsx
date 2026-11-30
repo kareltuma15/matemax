@@ -69,7 +69,7 @@ export default function AkceZaka({ id, jmeno, trida, premium, premiumDo, naostro
       {okno === "premium" && (
         <div className="a2-okno" role="dialog" aria-modal="true">
           <b>Premium: {jmeno}</b>
-          <span className="a2-s">Teď: {premium === "stripe" ? "platí přes Stripe (měň ve Stripe)" : premium === "rucne" ? "ručně udělené" : premium === "zkusebni" ? "zkušební období" : "zdarma"}{premiumDo ? ` do ${new Date(premiumDo).toLocaleDateString("cs-CZ")}` : ""}</span>
+          <span className="a2-s">Teď: {premium === "stripe" ? "platí přes Stripe (měň ve Stripe)" : premium === "pas" ? "Pas do přijímaček" : premium === "rucne" ? "ručně udělené" : premium === "zkusebni" ? "zkušební období" : "zdarma"}{premiumDo ? ` do ${new Date(premiumDo).toLocaleDateString("cs-CZ")}` : ""}</span>
           {premium !== "stripe" && (
             <>
               <label className="a2-pole">Do kdy (prázdné = bez omezení)<input type="date" id="karta-premium-do" value={doKdy} onChange={(e) => setDoKdy(e.target.value)} /></label>
