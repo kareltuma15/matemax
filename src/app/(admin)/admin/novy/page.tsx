@@ -2,7 +2,7 @@ import Link from "next/link";
 import Stranka, { ChybaMigrace } from "@/components/admin2/Stranka";
 import KartaAkce from "@/components/admin2/KartaAkce";
 import ListaFiltru from "@/components/admin2/ListaFiltru";
-import { DlazdiceMetriky, Info, Prazdne, zaku } from "@/components/admin2/Prvky";
+import { DlazdiceMetriky, Prazdne, zaku } from "@/components/admin2/Prvky";
 import UpravitDlazdice from "@/components/admin2/UpravitDlazdice";
 import { UkolRadek, NovyUkol } from "@/components/admin2/Ukoly";
 import { nactiDoporuceni, nactiZaklad } from "@/lib/admin2/stranka";
