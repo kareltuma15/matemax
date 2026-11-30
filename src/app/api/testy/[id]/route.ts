@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { supabaseAdmin } from "@/lib/supabase-admin";
+import { papirMistnost } from "@/lib/online-test-papir-room";
+import { jePapir, type PapirTermin } from "@/lib/online-test-papir-server";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
@@ -73,11 +75,12 @@ export async function GET(
   // Termín
   const { data: session } = await supabaseAdmin
     .from("online_test_sessions")
-    .select("id, title, scheduled_at, duration_minutes, price_czk, is_published, zadani_pdf_url, zaznamovy_arch_pdf_url, rozbor_pdf_url")
+    .select("*")
     .eq("id", id)
     .maybeSingle();
 
-  if (!session || !session.is_published) {
+  // Zkouška online testu je skrytá (is_published = false), ale přihlášení do ní smí
+  if (!session || !(session.is_published || session.vysledky_zkouska)) {
     return NextResponse.json({ error: "Termín nenalezen" }, { status: 404 });
   }
 
@@ -100,6 +103,11 @@ export async function GET(
     .select("*")
     .eq("enrollment_id", enrollment!.id)
     .maybeSingle();
+
+  // Online test na papír (12. 12. 2026): vlastní průběh, viz lib/online-test-papir
+  if (jePapir(session as PapirTermin)) {
+    return NextResponse.json(await papirMistnost(session as PapirTermin, enrollment!, sub), { headers: { "Cache-Control": "no-store" } });
+  }
 
   // ── Časová logika ────────────────────────────────────────────────────────
   const now = Date.now();

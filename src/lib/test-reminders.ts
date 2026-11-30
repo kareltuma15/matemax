@@ -55,12 +55,18 @@ export async function runTestReminders(): Promise<ReminderResult> {
     };
   }
 
-  const { data: sessions, error: sErr } = await supabaseAdmin
-    .from("online_test_sessions")
-    .select("id, title, scheduled_at, zaznamovy_arch_pdf_url")
-    .eq("is_published", true)
-    .gte("scheduled_at", new Date(now).toISOString())
-    .lte("scheduled_at", new Date(now + LOOKAHEAD_MS).toISOString());
+  // Online test na papír má vlastní připomínku v den testu (lib/online-test-papir-server), proto jen termíny bez okna
+  const dotaz = (bezOkna: boolean) => {
+    const q = supabaseAdmin!
+      .from("online_test_sessions")
+      .select("id, title, scheduled_at, zaznamovy_arch_pdf_url")
+      .eq("is_published", true)
+      .gte("scheduled_at", new Date(now).toISOString())
+      .lte("scheduled_at", new Date(now + LOOKAHEAD_MS).toISOString());
+    return bezOkna ? q.is("okno_do", null) : q;
+  };
+  let { data: sessions, error: sErr } = await dotaz(true);
+  if (sErr?.code === "42703") ({ data: sessions, error: sErr } = await dotaz(false)); // před migrací 20261201
 
   if (sErr) return { ok: false, error: sErr.message };
   if (!sessions || sessions.length === 0) {

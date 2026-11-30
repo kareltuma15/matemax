@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import type { TestRoomData } from "@/app/api/testy/[id]/route";
 import { TEST_TOPICS, TEST_TOPIC_LABELS, TEST_MAX_POINTS } from "@/lib/online-test-topics";
+import type { PapirRoomData } from "@/lib/online-test-papir-room";
+import PapirRoom from "./PapirRoom";
 
 function fmtDate(iso: string): string {
   return new Date(iso).toLocaleDateString("cs-CZ", {
@@ -86,6 +88,7 @@ function PdfButton({ href, children, tone = "primary" }: { href: string; childre
 export default function TestRoom({ sessionId }: { sessionId: string }) {
   const router = useRouter();
   const [data, setData] = useState<TestRoomData | null>(null);
+  const [papir, setPapir] = useState<PapirRoomData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [nowMs, setNowMs] = useState(Date.now());
@@ -107,6 +110,8 @@ export default function TestRoom({ sessionId }: { sessionId: string }) {
       });
       const j = await res.json();
       if (!res.ok) { setError(j.error ?? "Nepodařilo se načíst test."); return; }
+      // Online test na papír (12. 12. 2026) má vlastní místnost
+      if (j.rezim === "papir") { setPapir(j as PapirRoomData); return; }
       const room = j as TestRoomData;
       offsetRef.current = new Date(room.serverNow).getTime() - Date.now();
       setData(room);
@@ -179,6 +184,8 @@ export default function TestRoom({ sessionId }: { sessionId: string }) {
   if (loading) {
     return <div className="flex items-center justify-center min-h-64"><div className="text-slate-400 text-sm">Načítám testovací místnost…</div></div>;
   }
+
+  if (papir && !error) return <PapirRoom data={papir} reload={load} />;
 
   if (error || !data) {
     return (

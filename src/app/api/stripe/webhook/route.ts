@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { stripe } from "@/lib/stripe";
 import { sendEnrollmentConfirmation } from "@/lib/online-test-emails";
+import { jePapir, posliPotvrzeniPapir, type PapirTermin } from "@/lib/online-test-papir-server";
 import type Stripe from "stripe";
 import { posliEmail, premiumAktivni, platbaSeNepovedla } from "@/lib/emaily/rodice";
 import { dokonciWebhook, prijmiWebhook } from "@/lib/zpravy-log";
@@ -74,10 +75,12 @@ async function sendOnlineTestConfirmation(enrollmentId: string) {
 
     const { data: session } = await supabaseAdmin
       .from("online_test_sessions")
-      .select("id, title, scheduled_at")
+      .select("*")
       .eq("id", enrollment.session_id)
       .maybeSingle();
     if (!session) return;
+    // Online test na papír: potvrzení jde rodiči na e-mail z přihlášky
+    if (jePapir(session as PapirTermin)) { await posliPotvrzeniPapir(enrollmentId); return; }
 
     const { data: userRes } = await supabaseAdmin.auth.admin.getUserById(enrollment.user_id);
     const to = userRes?.user?.email;

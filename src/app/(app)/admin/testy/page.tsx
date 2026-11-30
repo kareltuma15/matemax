@@ -227,6 +227,12 @@ export default function AdminTestyPage() {
         </div>
       </div>
 
+      <Link href="/admin/testy/online" className="rounded-2xl p-4 flex items-center gap-3 text-sm font-bold" style={{ background: "#FDF0DA", color: "#0D1B3E" }} data-testid="admin-online-odkaz">
+        <span className="text-2xl" aria-hidden>📸</span>
+        <span className="flex-1">Online test na papír 12. 12.: přihlášení, kdo píše, odevzdané archy a odeslání do Vyhodnocení</span>
+        <span style={{ color: "#A66300" }}>→</span>
+      </Link>
+
       {/* Create form */}
       {showForm && (
         <form
