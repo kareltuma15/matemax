@@ -53,6 +53,9 @@ export async function POST(req: NextRequest) {
   );
   vysledek.navstevy = chybaNavstev ? chybaNavstev.message : "ok";
 
-  await upozorniAdmina("novy_zak", "Nový žák v MateMaxu", "Někdo se právě zaregistroval.", "/admin/novy/zaci?segment=novi");
+  const meta = (user.user_metadata ?? {}) as Record<string, unknown>;
+  const jmenoZaka = (typeof meta.first_name === "string" && meta.first_name) || (typeof meta.full_name === "string" && meta.full_name.split(" ")[0]) || "Nový žák";
+  const tridaZaka = meta.trida === 5 || meta.trida === "5" ? 5 : 9;
+  await upozorniAdmina("novy_zak", `Nový žák: ${jmenoZaka} (${tridaZaka}. tř.)`, `Registrace právě teď${odkud ? ` · odkud: ${String(odkud).slice(0, 60)}` : ""}.`, `/admin/novy/zaci/${user.id}`);
   return NextResponse.json({ ok: true, ...vysledek });
 }

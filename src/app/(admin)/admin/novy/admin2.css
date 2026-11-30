@@ -175,3 +175,38 @@
 .a2-bunka small { font-weight: 600; font-size: 11px; color: var(--a-tlum); }
 .a2-bunka.ok { background: var(--a-ok-slaby); } .a2-bunka.pozor { background: var(--a-pozor-slaby); } .a2-bunka.spatne { background: var(--a-spatne-slaby); } .a2-bunka.seda { color: var(--a-slaby); }
 .a2-sloupec { display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr) 44px; gap: 8px; align-items: center; font-size: 13px; }
+
+/* Domů ve stylu Wixu (mockup 30. 11. 2026): teď v MateMaxu, analytika s grafy, Aktivita */
+.a2-zive { flex-direction: row; align-items: center; gap: 12px; }
+.a2-tecka { width: 10px; height: 10px; border-radius: 50%; background: var(--a-slaby); flex: none; }
+.a2-tecka.zap { background: #22c55e; box-shadow: 0 0 0 4px rgba(34, 197, 94, .2); }
+.a2-avatary { display: flex; flex: none; }
+.a2-avatary i { font-style: normal; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--a-plocha); margin-left: -8px; display: grid; place-items: center; font-size: 11px; font-weight: 800; color: #fff; background: var(--a-t9); }
+.a2-avatary i.t5 { background: var(--a-t5); }
+.a2-metriky { display: flex; flex-direction: column; }
+.a2-metrika { display: grid; grid-template-columns: minmax(0, 1fr) 92px; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--a-linka); color: inherit; }
+.a2-metrika:hover { background: var(--a-bg); }
+@media (min-width: 1024px) { .a2-metriky { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; } }
+.a2-graf { display: block; }
+.a2-akt { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 9px 0; border-top: 1px solid var(--a-linka); color: inherit; }
+.a2-akt:first-of-type { border-top: 0; }
+.a2-akt time { white-space: nowrap; }
+.a2-ikona-akt { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-size: 14px; }
+
+/* Tmavý vzhled podle nastavení telefonu (Karel 30. 11. 2026) */
+@media (prefers-color-scheme: dark) {
+  .a2 {
+    --a-bg: #0F1420; --a-plocha: #182032; --a-text: #E8ECF6; --a-tlum: #A9B2C8; --a-slaby: #7D879E; --a-linka: #2A344A;
+    --a-akcent: #8C87F0; --a-akcent-slaby: #2A2850; --a-modra: #7FB1E6;
+    --a-ok: #4CC27E; --a-ok-slaby: #173626; --a-pozor: #F0A54A; --a-pozor-slaby: #3A2A14; --a-spatne: #F0707B; --a-spatne-slaby: #3D1D22;
+    --a-t5: #2BB3A5; --a-t9: #8C87F0;
+    color-scheme: dark;
+  }
+  .a2-lista { background: rgba(24, 32, 50, .94); }
+  .a2-cip[aria-pressed="true"], .a2-cip[aria-current="true"] { background: var(--a-akcent); color: #0F1420; border-color: var(--a-akcent); }
+  .a2-cip[aria-pressed="true"] b, .a2-cip[aria-current="true"] b { color: #0F1420; }
+  /* prvky s pozadím v barvě textu: v tmavém vzhledu tmavé písmo */
+  .a2-btn, .a2-logo i, .a2-toast, .a2-info[open] > div { color: #0F1420 !important; }
+  .a2-btn.a2-sek { color: var(--a-text) !important; }
+  .a2-kostra { background: linear-gradient(90deg, #1E2738 0%, #263048 50%, #1E2738 100%); background-size: 200% 100%; }
+}

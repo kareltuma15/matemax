@@ -2,6 +2,7 @@ import { NextResponse, after } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { prihlasenyZak } from "@/lib/vysledky-server";
 import { casyTerminu, jePapir, posliVysledek, type PapirTermin } from "@/lib/online-test-papir-server";
+import { upozorniAdmina } from "@/lib/admin-push";
 import {
   MAX_SOUBOR_B, MAX_SOUBORU, PRIPONA, jePovolenyTyp, stavMistnosti, uzaverkaNahrani, type ArchSoubor,
 } from "@/lib/online-test-papir";
@@ -110,7 +111,12 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
       vysledky_dalsi_pokus: tedIso,
     }).eq("id", sub.id);
     if (error) return chyba(500, "Database error");
-    after(() => posliVysledek(sub.id as string).catch((e) => console.error("papir: odeslání do Vyhodnocení", e)));
+    after(async () => {
+      const v = await posliVysledek(sub.id as string).catch((e) => { console.error("papir: odeslání do Vyhodnocení", e); return null; });
+      const { data: e } = await supabaseAdmin!.from("online_test_enrollments").select("osloveni").eq("id", enr.id).maybeSingle();
+      const kdo = `${(e?.osloveni as string | null) ?? "Žák"} (${s.trida ?? 9}. tř.)`;
+      await upozorniAdmina("online_test", sub.submitted_at ? `Online test: nová fotka od ${kdo}` : `Online test: arch od ${kdo}`, `${soubory.length} ${soubory.length === 1 ? "soubor" : soubory.length <= 4 ? "soubory" : "souborů"}${v?.stav === "odeslano" ? ", Vyhodnocení přijalo" : v?.stav === "chyba" ? `, chyba: ${v.chyba}` : ", předává se Vyhodnocení"}`, "/admin/testy/online");
+    });
     return NextResponse.json({ ok: true });
   }
 

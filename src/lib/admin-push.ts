@@ -6,10 +6,12 @@
  */
 import { supabaseAdmin } from "./supabase-admin";
 
-export type TypUpozorneni = "platba" | "odpoved" | "chyby" | "cron" | "novy_zak" | "souhrn";
+export type TypUpozorneni = "platba" | "odpoved" | "chyby" | "cron" | "novy_zak" | "trenink" | "navrat" | "online_test" | "souhrn";
 export const NAZVY_UPOZORNENI: Record<TypUpozorneni, string> = {
-  platba: "Platba a selhaná platba", odpoved: "Odpověď, zpětná vazba, nahlášená chyba", chyby: "Nárůst chyb (3+ stejné za den)",
-  cron: "Selhaná automatická úloha", novy_zak: "Nový žák", souhrn: "Denní souhrn",
+  novy_zak: "Nový žák (hned po registraci)", trenink: "Žák začal trénovat (pokaždé)", navrat: "Žák se vrátil po víc než 7 dnech",
+  platba: "Platba a selhaná platba (Premium, pas, online test)", online_test: "Online test (přihláška, odevzdaný arch, chyba odeslání)",
+  odpoved: "Odpověď, zpětná vazba, nahlášená chyba", chyby: "Nárůst chyb (3+ stejné za den)",
+  cron: "Selhaná automatická úloha", souhrn: "Denní souhrn",
 };
 
 export interface NastaveniUpozorneni {
@@ -21,7 +23,8 @@ export interface NastaveniUpozorneni {
 }
 
 export const VYCHOZI_UPOZORNENI: NastaveniUpozorneni = {
-  typy: { platba: true, odpoved: true, chyby: true, cron: true, novy_zak: false, souhrn: true },
+  // Karel 30. 11. 2026: chodit má nový žák, každý začátek tréninku, návrat a online test, se jménem
+  typy: { platba: true, odpoved: true, chyby: true, cron: true, novy_zak: true, trenink: true, navrat: true, online_test: true, souhrn: true },
   ticheOd: 22, ticheDo: 7, souhrnHodina: 20, odbery: [],
 };
 
