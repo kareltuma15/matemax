@@ -1,7 +1,7 @@
 {
   "_info": "Kronika novinek MateMaxu (viz src/lib/obsah.ts). Při každé změně obsahu přidej zápis a přepiš stav. datum = den nasazení naostro, null = hotové a čeká na nasazení. Test e2e/obsah.spec.ts hlídá, že stav sedí s kódem.",
   "stav": {
-    "priklady9": 1211,
+    "priklady9": 1278,
     "priklady5": 619,
     "odmeny5": 89,
     "odmeny9": 90,
@@ -16,6 +16,11 @@
     "vyzvy": 30
   },
   "zapisy": [
+    {
+      "datum": "2026-11-30",
+      "oblast": "priklady9",
+      "popis": "+67 úloh pro 9. třídu ve zlomcích, výrazech a rovnicích: poprvé úlohy pro úroveň Začínám (37) a těžké úlohy na úrovni přijímaček (16) ve 13 dovednostech, 9 s obrázkem; sada od Gemini, výsledky přepočítané"
+    },
     {
       "datum": "2026-11-30",
       "oblast": "videolekce",

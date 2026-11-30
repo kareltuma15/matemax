@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 72" width="192" height="72" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Tabulka čokolády ze 4 stejných dílků vedle sebe, první dílek šedý (snědený)</title>
+  <rect x="0" y="0" width="192" height="72" fill="#ffffff"/>
+  <rect x="16" y="16" width="40" height="40" fill="#C7CCD9" stroke="#0D1B3E" stroke-width="1.8"/>
+  <rect x="56" y="16" width="40" height="40" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+  <rect x="96" y="16" width="40" height="40" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+  <rect x="136" y="16" width="40" height="40" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+</svg>

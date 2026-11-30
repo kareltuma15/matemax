@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 90" width="340" height="90" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Číselná osa od 1 do 3, každý celek rozdělený na 3 stejné dílky, bod s otazníkem na druhé značce za číslem 1</title>
+  <rect x="0" y="0" width="340" height="90" fill="#ffffff"/>
+  <line x1="20" y1="46" x2="322" y2="46" stroke="#0D1B3E" stroke-width="2"/>
+  <polygon points="326,46 318,42 318,50" fill="#0D1B3E"/>
+  <line x1="30" y1="39" x2="30" y2="53" stroke="#0D1B3E" stroke-width="1.6"/>
+  <line x1="76.67" y1="39" x2="76.67" y2="53" stroke="#0D1B3E" stroke-width="1.6"/>
+  <line x1="123.33" y1="39" x2="123.33" y2="53" stroke="#0D1B3E" stroke-width="1.6"/>
+  <line x1="170" y1="39" x2="170" y2="53" stroke="#0D1B3E" stroke-width="1.6"/>
+  <line x1="216.67" y1="39" x2="216.67" y2="53" stroke="#0D1B3E" stroke-width="1.6"/>
+  <line x1="263.33" y1="39" x2="263.33" y2="53" stroke="#0D1B3E" stroke-width="1.6"/>
+  <line x1="310" y1="39" x2="310" y2="53" stroke="#0D1B3E" stroke-width="1.6"/>
+  <line x1="30" y1="37" x2="30" y2="55" stroke="#0D1B3E" stroke-width="2.4"/>
+  <text x="30" y="73" font-size="15" font-weight="800" fill="#0D1B3E" text-anchor="middle">1</text>
+  <line x1="170" y1="37" x2="170" y2="55" stroke="#0D1B3E" stroke-width="2.4"/>
+  <text x="170" y="73" font-size="15" font-weight="800" fill="#0D1B3E" text-anchor="middle">2</text>
+  <line x1="310" y1="37" x2="310" y2="55" stroke="#0D1B3E" stroke-width="2.4"/>
+  <text x="310" y="73" font-size="15" font-weight="800" fill="#0D1B3E" text-anchor="middle">3</text>
+  <circle cx="123.33" cy="46" r="6" fill="#C0392B"/>
+  <text x="123.33" y="31" font-size="16" font-weight="800" fill="#C0392B" text-anchor="middle">?</text>
+</svg>

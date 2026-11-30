@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 152 152" width="152" height="152" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Čtverec rozdělený na 9 stejných čtverečků (3 × 3), 6 čtverečků modrých</title>
+  <rect x="0" y="0" width="152" height="152" fill="#ffffff"/>
+  <rect x="16" y="16" width="40" height="40" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.8"/>
+  <rect x="56" y="16" width="40" height="40" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.8"/>
+  <rect x="96" y="16" width="40" height="40" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.8"/>
+  <rect x="16" y="56" width="40" height="40" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.8"/>
+  <rect x="56" y="56" width="40" height="40" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.8"/>
+  <rect x="96" y="56" width="40" height="40" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.8"/>
+  <rect x="16" y="96" width="40" height="40" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+  <rect x="56" y="96" width="40" height="40" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+  <rect x="96" y="96" width="40" height="40" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+</svg>
