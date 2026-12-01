@@ -8277,7 +8277,7 @@
       "zadani": "Zkrať zlomek $\\frac{18}{24}$ na základní tvar.",
       "odpoved": "3/4",
       "reseni_kroky": [
-        "Najdi NSD(18, 24): 18 = 2\\cdot9, 24 = 2\\cdot12 → GCD = 6",
+        "Najdi NSD(18, 24): 18 = 2\\cdot9, 24 = 2\\cdot12 → NSD = 6",
         "18\\div6 = 3, 24\\div6 = 4 → základní tvar: \\frac{3}{4}"
       ],
       "cas_sekund": 60,

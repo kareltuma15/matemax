@@ -262,6 +262,10 @@ n("t02_18", "Spočítej obě závorky zvlášť. Potom dělení a násobení zle
 n("t02_19", "Zjisti, jakou část nádrže naplní každé potrubí za 1 hodinu. Pak části sečti.", ["za 6 h", "za 4 h", "za 12 h"], zk("Potrubí naplní nádrž za 5 hodin. Jakou část naplní za 1 hodinu?", f(1, 5), [f(5, 1), f(1, 10)], "Ano, za hodinu pětinu nádrže.", "Za 5 hodin celou nádrž, za 1 hodinu tedy pětinu."));
 n("t02_20", "Začni od C, které znáš. Pozor: „o $\\frac{1}{3}$ menší“ znamená odečíst třetinu z C.", ["C = 60"], Z.cast(1, 3, 60));
 
+// ═════ Gemini 08 (Začínám) ═════
+n("G08_16", "Polovinu převeď na čtvrtiny. Pak sečti čtvrtiny.", ["\\dfrac{1}{2}"], Z.rozsir(1, 3, 6));
+n("G08_17", "Hlavní zlomková čára znamená dělení: horní zlomek děleno dolním.", [], Z.slozeny());
+
 // ── kontrola a zápis ──
 const chybi = [...ulohy.keys()].filter((id) => !N[id]);
 if (chybi.length) chyba(`bez nápovědy: ${chybi.join(", ")}`);

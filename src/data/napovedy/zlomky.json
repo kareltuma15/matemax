@@ -3097,5 +3097,36 @@
    "ok": "Ano: 60 : 3 = 20, krát 1 je 20.",
    "chyba": "Nejdřív jednu část: 60 : 3. Pak ji vezmi 1krát."
   }
+ },
+ "G08_16": {
+  "kam": "Polovinu převeď na čtvrtiny. Pak sečti čtvrtiny.",
+  "svit": [
+   "\\dfrac{1}{2}"
+  ],
+  "zkus": {
+   "otazka": "Rozšiř $\\frac{1}{3}$ na zlomek se jmenovatelem 6.",
+   "moznosti": [
+    "$\\frac{1}{6}$",
+    "$\\frac{2}{6}$",
+    "$\\frac{4}{6}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, čitatel i jmenovatel jsme vynásobili 2.",
+   "chyba": "Čitatel i jmenovatel vynásob stejným číslem: 6 : 3 = 2."
+  }
+ },
+ "G08_17": {
+  "kam": "Hlavní zlomková čára znamená dělení: horní zlomek děleno dolním.",
+  "zkus": {
+   "otazka": "Složený zlomek $\\dfrac{\\frac{1}{2}}{\\frac{3}{4}}$ znamená…",
+   "moznosti": [
+    "$\\frac{1}{2} - \\frac{3}{4}$",
+    "$\\frac{1}{2} : \\frac{3}{4}$",
+    "$\\frac{1}{2} \\cdot \\frac{3}{4}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, hlavní zlomková čára znamená dělení: horní část děleno dolní.",
+   "chyba": "Hlavní zlomková čára znamená dělení: čitatel děleno jmenovatelem."
+  }
  }
 }
