@@ -218,3 +218,9 @@
   .a2-info[open] > div { position: fixed; z-index: 80; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); top: auto; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); width: auto; font-size: 14px; padding: 14px 16px; }
   .a2-info[open] > div::after { content: "Klepni kamkoli pro zavření"; display: block; margin-top: 8px; font-size: 12px; opacity: .7; }
 }
+/* Hexík a hra, Jak se učí: dlaždice s čísly (3 vedle sebe na telefonu, 6 na počítači) */
+.a2-kpi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 1024px) { .a2-kpi { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.a2-kpi > div { background: var(--a-plocha); border: 1px solid var(--a-linka); border-radius: 12px; padding: 10px; min-width: 0; }
+.a2-kpi b { display: block; font-size: 20px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.a2-kpi span { font-size: 12px; color: var(--a-tlum); }

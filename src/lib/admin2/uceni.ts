@@ -19,6 +19,8 @@ export interface Odpoved {
   user_id: string; uloha_id: string; tema: string | null; dovednost: string | null; uroven: number | null; trida: number | null;
   rezim: string; sada_id?: string | null; poradi: number | null; pokus: number | null; spravne: boolean | null; spravne_napoprve: boolean | null;
   odpoved: string | null; cas_ms: number | null; napoveda: boolean; postup: boolean; preskoceno: boolean; created_at: string;
+  /** Nejvyšší stupeň nápovědy po krocích 0–4 (od 1. 12. 2026, starší odpovědi 0). */
+  napoveda_uroven?: number | null;
 }
 export interface Karta { user_id: string; example_id: string; interval: number; ease: number; next_review: string | number; repetitions: number; last_quality: number | null }
 
@@ -51,7 +53,7 @@ export async function nactiOdpovedi(k: Kontext, o: { od?: string; userId?: strin
   if (!supabaseAdmin) return [];
   const out: Odpoved[] = [];
   for (let i = 0; i < 100_000; i += 1000) {
-    let q = supabaseAdmin.from("odpovedi").select("user_id, uloha_id, tema, dovednost, uroven, trida, rezim, sada_id, poradi, pokus, spravne, spravne_napoprve, odpoved, cas_ms, napoveda, postup, preskoceno, created_at").order("created_at", { ascending: true }).range(i, i + 999);
+    let q = supabaseAdmin.from("odpovedi").select("user_id, uloha_id, tema, dovednost, uroven, trida, rezim, sada_id, poradi, pokus, spravne, spravne_napoprve, odpoved, cas_ms, napoveda, postup, preskoceno, created_at, napoveda_uroven").order("created_at", { ascending: true }).range(i, i + 999);
     if (o.od) q = q.gte("created_at", o.od);
     if (o.userId) q = q.eq("user_id", o.userId);
     if (o.ulohaId) q = q.eq("uloha_id", o.ulohaId);
@@ -307,6 +309,8 @@ export function demoUceni() {
       }
     }
   }
+  // Stupeň nápovědy po krocích odvozený z už vylosovaných hodnot (nové losování by změnilo ostatní demo čísla)
+  for (const o of odpovedi) o.napoveda_uroven = o.napoveda ? 1 + ((o.cas_ms ?? 0) % 4) : 0;
   odpovedi.sort((a, b) => a.created_at.localeCompare(b.created_at));
   const d = { odpovedi, karty };
   demoCache = { den, d };

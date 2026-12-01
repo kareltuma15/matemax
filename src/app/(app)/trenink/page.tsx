@@ -72,6 +72,7 @@ import { zapocitejDarek, zbyva, DAREK_NA_TEMA } from "@/lib/ochutnavka";
 import OchutnavkaKonec from "@/components/OchutnavkaKonec";
 import { nastavRezim, ukonciRezim, posledniOdpoved } from "@/lib/odpovedi-log";
 import { kartaPoNapovede, krystalyPoNapovede } from "@/lib/napovedy";
+import { merUdalost } from "@/lib/mereni-hexik";
 import { vyberPestre, rozhazTypy } from "@/lib/pestrost";
 import {
   klicUrovne, nactiUroven, ulozUroven, novyStav, vyhodnotOdpoved, chciTezsi, zeptatSe, predvybranaUroven,
@@ -469,6 +470,20 @@ function TreningPageInner() {
   const sessionStartRef                 = useRef(new Date());
   // Odpovědi tohoto tréninku po tématech (souhrn do tabulky procvicovani, viz lib/vysledky.ts)
   const odpovediRef                     = useRef<{ tema: string; dovednost?: string; ok: boolean }[]>([]);
+  // Admin „Jak se učí“: odchod z tréninku před koncem sady (po kolika úlohách a s jakou úspěšností)
+  const odchodRef                       = useRef({ hotovo: false, celkem: 0, tema: null as string | null, dovednost: null as string | null });
+  useEffect(() => { odchodRef.current = { hotovo: done, celkem: sessionIds.length, tema: temaFilter ?? null, dovednost: dovednostFilter ?? null }; });
+  useEffect(() => {
+    let zapsano = false;
+    const odejdi = () => {
+      const o = odchodRef.current, odp = odpovediRef.current;
+      if (zapsano || o.hotovo || !odp.length) return;
+      zapsano = true;
+      merUdalost("trenink_odchod", { odpovedi: odp.length, celkem: o.celkem, spravne: odp.filter((x) => x.ok).length, tema: o.tema, dovednost: o.dovednost });
+    };
+    window.addEventListener("pagehide", odejdi);
+    return () => { window.removeEventListener("pagehide", odejdi); odejdi(); };
+  }, []);
   // Analytika obsahu (admin → Obsah: které úlohy dělají problém): [id úlohy, 1 správně / 0 špatně / 2 přeskočeno]
   const ulohyRef                        = useRef<[string, 0 | 1 | 2][]>([]);
   // Snímek připravenosti před tréninkem — pro posun „před → po" v souhrnu
@@ -553,6 +568,7 @@ function TreningPageInner() {
       ocekavanoMs: ex.cas_sekund ? ex.cas_sekund * 1000 : null,
     });
     ulozUroven(klicU, stav);
+    if (zmena) merUdalost("uroven_zmena", { tema: temaFilter ?? null, dovednost: dovednostFilter ?? null, od: uroven.u, do: stav.u, zmena, zdroj: "algoritmus" });
     setUroven(stav);
     setZpravaU(zmena ? { zmena, u: stav.u } : null);
     return zmena ? preplanuj(stav.u, zmena === "testova") : sessionIds;
@@ -588,13 +604,17 @@ function TreningPageInner() {
     const vlastnosti = { hodnoceni: h, tema: temaFilter, dovednost: dovednostFilter ?? null, uroven_od: urovenOd, uroven_do: uroven?.u ?? null, trida, spravne: correct, celkem: sessionIds.length - skipped };
     if (supabase) void supabase.auth.getSession().then(({ data }) => { if (data.session) void trackEvent(data.session.user.id, "training_rated", vlastnosti); });
     // „Lehké“ = příště o úroveň výš
-    if (h === "lehke" && klicU && uroven && uroven.u < 3) { const s = chciTezsi(uroven); ulozUroven(klicU, s); setUroven(s); }
+    if (h === "lehke" && klicU && uroven && uroven.u < 3) {
+      const s = chciTezsi(uroven); ulozUroven(klicU, s); setUroven(s);
+      merUdalost("uroven_zmena", { tema: temaFilter ?? null, dovednost: dovednostFilter ?? null, od: uroven.u, do: s.u, zmena: "nahoru", zdroj: "hodnoceni" });
+    }
   }
 
   function chciTezsiUlohy() {
     if (!klicU || !uroven) return;
     const stav = chciTezsi(uroven);
     ulozUroven(klicU, stav);
+    merUdalost("uroven_zmena", { tema: temaFilter ?? null, dovednost: dovednostFilter ?? null, od: uroven.u, do: stav.u, zmena: "nahoru", zdroj: "chci_tezsi" });
     setUroven(stav);
     setZpravaU({ zmena: "nahoru", u: stav.u, rucne: true });
     preplanuj(stav.u, false);

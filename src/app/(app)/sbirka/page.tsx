@@ -1,6 +1,7 @@
 "use client";
 
 import { merFunkci } from "@/lib/analytics";
+import { merUdalost, useCasVCasti } from "@/lib/mereni-hexik";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -115,6 +116,8 @@ function Sbirka() {
   const [vybrana, setVybrana] = useState<string | null>(null);
   const zalozkyRef = useRef<HTMLDivElement>(null);
   /** Přepne záložku; Šatník a Obchůdek mají každý své druhy věcí. */
+  // Admin „Hexík a hra“: kolik času žák tráví v jednotlivých záložkách Sbírky
+  useCasVCasti(nacteno ? zalozka : null);
   const prepni = (z: Zalozka) => {
     setZalozka(z);
     if (z === "satnik" && !TYPY_SATNIK.includes(typ)) { setTyp("podoba"); setVybrana(null); }
@@ -169,6 +172,7 @@ function Sbirka() {
     if (vybStav === "koupit") {
       const ok = upravSbirku((s) => kupOdmenu(s, vyb.id));
       if (!ok) return;
+      merUdalost("obchod_nakup", { id: vyb.id, nazev: vyb.nazev, cena: vyb.cena, druh: "odmena" });
     }
     upravSbirku((s) => nasadOdmenu(s, vyb.id));
     merFunkci("satnik");
@@ -179,6 +183,7 @@ function Sbirka() {
   function otevri(id: TruhlaId) {
     const vysledek = upravSbirku((s) => otevriTruhlu(s, id, trida, localDateStr()));
     merFunkci("truhla");
+    if (vysledek) merUdalost("truhla_otevrena", { truhla: id, vzacnost: vysledek.vz, odmena: vysledek.odmena?.nazev ?? null, nova: vysledek.nova, krystaly: vysledek.krystaly });
     setOtevirani({ id, faze: vysledek ? "tres" : "hotovo", vysledek });
   }
   function odhal() {

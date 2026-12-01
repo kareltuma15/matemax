@@ -1,4 +1,8 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { TEMA_LABELS } from "@/types";
+import { nazevDovednosti } from "@/lib/dovednosti";
+import { UDALOSTI_UCENI, jakSeUci, nactiUdalosti, type Udalost } from "@/lib/admin2/hexik";
 import Stranka, { ChybaMigrace } from "@/components/admin2/Stranka";
 import { Info, Prazdne } from "@/components/admin2/Prvky";
 import { nactiZaklad } from "@/lib/admin2/stranka";
@@ -7,9 +11,7 @@ import { zobraz } from "@/lib/admin2/sdileni";
 import { isoPred } from "@/lib/admin2/metriky";
 import { malyVzorek, wilson } from "@/lib/admin2/mala-cisla";
 import { kontrolyUloh, potlaceneUlohy } from "@/lib/admin2/kontroly";
-import { nactiSbirky, stavHry } from "@/lib/admin2/hra";
 import { podil } from "@/lib/admin2/mala-cisla";
-import { pragueDateStr } from "@/lib/date";
 import { statTreninku, statPrizpusobeni, statVysvetleni, type UdalostTreninku } from "@/lib/admin2/trenink";
 import { VYSVETLENI } from "@/lib/vysvetleni";
 import { ChybiMigraceUceni, MERI_SE_OD, NAZVY_PRIZNAKU, POPISY_PRIZNAKU, mrizka, nactiKarty, nactiOdpovedi, nactiUdalostiTreninku, opakovani, statTemat, statUloh, type Odpoved, type Karta, type Priznak } from "@/lib/admin2/uceni";
@@ -20,7 +22,10 @@ import { ChybiMigraceUceni, MERI_SE_OD, NAZVY_PRIZNAKU, POPISY_PRIZNAKU, mrizka,
  */
 export const metadata = { title: "Učení · MateMax Admin" };
 type SP = Promise<Record<string, string | string[] | undefined>>;
-const TABY = [["temata", "Témata"], ["ulohy", "Úlohy"], ["trenink", "Trénink"],["mrizka", "Žáci × témata"], ["opakovani", "Opakování"], ["hra", "Hra a krystaly"]] as const;
+const TABY = [["temata", "Témata"], ["jak", "Jak se učí"], ["ulohy", "Úlohy"], ["trenink", "Trénink"], ["mrizka", "Žáci × témata"], ["opakovani", "Opakování"]] as const;
+const NAZEV_UROVNE = ["Začínám", "Lehká", "Střední", "Těžká"];
+const ZDROJ_POSUNU: Record<string, string> = { algoritmus: "podle odpovědí", chci_tezsi: "Chci těžší", hodnoceni: "hodnocení Lehké" };
+const kdyKratce = (iso: string) => new Date(iso).toLocaleString("cs-CZ", { timeZone: "Europe/Prague", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" });
 const OBDOBI = [["30", "30 dní"], ["90", "90 dní"], ["vse", "Od začátku"]] as const;
 const sek = (ms: number | null) => (ms === null ? "–" : ms < 60000 ? `${Math.round(ms / 1000)} s` : `${Math.floor(ms / 60000)} min ${Math.round((ms % 60000) / 1000)} s`);
 const ton = (u: number | null) => (u === null ? "seda" : u >= 75 ? "ok" : u >= 50 ? "pozor" : "spatne");
@@ -28,6 +33,8 @@ const ton = (u: number | null) => (u === null ? "seda" : u >= 75 ? "ok" : u >= 5
 export default async function Uceni({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const demo = sp.demo === "1";
+  // Hra a krystaly se přesunuly do vlastní sekce Hexík a hra (1. 12. 2026)
+  if (sp.tab === "hra") redirect(`/admin/novy/hexik${demo ? "?demo=1" : ""}`);
   const tab = TABY.some(([k]) => k === sp.tab) ? (sp.tab as string) : "temata";
   const obdobi = OBDOBI.some(([k]) => k === sp.dni) ? (sp.dni as string) : "30";
   const trida = sp.trida === "5" ? 5 : sp.trida === "9" ? 9 : null;
@@ -35,15 +42,16 @@ export default async function Uceni({ searchParams }: { searchParams: SP }) {
   const z = await bezMigrace(() => nactiZaklad(demo));
   if (!z) return <Stranka sekce="uceni" titulek="Učení" demo={demo}><ChybaMigrace /></Stranka>;
 
-  let data: { odp: Odpoved[]; karty: Karta[]; udalosti: UdalostTreninku[] } | null = null;
+  let data: { odp: Odpoved[]; karty: Karta[]; udalosti: UdalostTreninku[]; jak: Udalost[] } | null = null;
   try {
     const od = obdobi === "vse" ? undefined : isoPred(Number(obdobi));
-    const [odp, karty, udalosti] = await Promise.all([
+    const [odp, karty, udalosti, jak] = await Promise.all([
       nactiOdpovedi(z.k, { od }),
       tab === "opakovani" ? nactiKarty(z.k) : Promise.resolve([] as Karta[]),
       tab === "trenink" ? nactiUdalostiTreninku(z.k, od) : Promise.resolve([] as UdalostTreninku[]),
+      tab === "jak" ? nactiUdalosti(z.k, UDALOSTI_UCENI, od) : Promise.resolve([] as Udalost[]),
     ]);
-    data = { odp, karty, udalosti };
+    data = { odp, karty, udalosti, jak };
   } catch (e) { if (!(e instanceof ChybiMigraceUceni)) throw e; }
 
   const pocitane = new Set(z.zaci.map((x) => x.id));
@@ -201,32 +209,75 @@ export default async function Uceni({ searchParams }: { searchParams: SP }) {
         </div>
       </section>
     );
-  } else if (tab === "hra") {
-    const h = stavHry(z.zaci, await nactiSbirky(z.k, z.zaci), pragueDateStr());
-    const pocet = h.aktivni.length;
-    telo = (
-      <section className="a2-dva" data-testid="a2-hra">
-        <div className="a2-sekce">
-          <h2 className="a2-h2"><span>Využití herních prvků</span><Info>Z aktivních žáků (trénovali v posledních 30 dnech). Data z Hexíkovy Sbírky, ukládá se od listopadu 2026.</Info></h2>
-          {!pocet ? <Prazdne titulek="Zatím žádní aktivní žáci." /> : (
+  } else if (tab === "jak") {
+    const j = jakSeUci(odp, data.jak, z.zaci.map((x) => x.id));
+    const t = statTemat(odp).slice(0, 6);
+    const nazevT = (tema: string | null, dov: string | null) => (tema ? (dov ? nazevDovednosti(tema, dov) ?? TEMA_LABELS[tema] ?? tema : TEMA_LABELS[tema] ?? tema) : "celý trénink");
+    telo = !odp.length && !data.jak.length ? prazdno : (
+      <section className="a2-sekce" data-testid="a2-jak">
+        <div className="a2-kpi" data-testid="a2-jak-kpi">
+          <div><b>{j.odpovedi}</b><span>odpovědí</span></div>
+          <div><b>{j.napoprve ?? "–"} %</b><span>správně napoprvé</span></div>
+          <div><b>{sek(j.medianMs)}</b><span>medián času</span></div>
+        </div>
+        <div className="a2-dva">
+          <div className="a2-sekce">
+            <h2 className="a2-h2"><span>Témata · od nejslabšího</span><Info>Podíl správných odpovědí na první pokus. Celý seznam s detaily je v záložce Témata.</Info></h2>
             <div className="a2-karta">
-              {h.prvky.map((p) => <span key={p.klic} className="a2-radek a2-mezi"><span>{p.nazev}</span><span>{p.lide.length ? <Link href={`/admin/novy/zaci?ids=${p.lide.join(",")}`} style={{ color: "var(--a-modra)", fontWeight: 800 }}>{podil(p.lide.length, pocet)}</Link> : <b>0 z {pocet}</b>}</span></span>)}
+              {t.map((s) => (
+                <Link key={s.tema} href={odkaz({ tab: "ulohy", tema: s.tema })} className="a2-radek a2-mezi" style={{ color: "inherit" }}>
+                  <span>{s.nazev} <span className={`a2-tr t${s.trida}`}>{s.trida}.</span><br /><span className="a2-pruh" style={{ display: "block", minWidth: 120 }}><span style={{ width: `${s.uspesnost ?? 0}%`, background: `var(--a-${ton(s.uspesnost) === "spatne" ? "spatne" : ton(s.uspesnost) === "pozor" ? "pozor" : "ok"})` }} /></span></span>
+                  <span className={`a2-stitek ${ton(s.uspesnost)}`}>{s.uspesnost ?? "–"} %</span>
+                </Link>
+              ))}
             </div>
-          )}
-          <h2 className="a2-h2"><span>Vracejí se po odměně?</span><Info>Kolik z aktivních žáků trénovalo v posledních 7 dnech: ti, kdo už otevřeli truhlu, proti těm, kdo ne. Jen orientačně, malý vzorek a nejde o příčinu.</Info></h2>
-          <div className="a2-karta">
-            <span className="a2-s">Otevřeli truhlu: <b>{podil(h.navrat.sOdmenou[0], h.navrat.sOdmenou[1])}</b> trénovali tento týden</span>
-            <span className="a2-s">Bez truhly: <b>{podil(h.navrat.bez[0], h.navrat.bez[1])}</b> trénovali tento týden</span>
+          </div>
+          <div className="a2-sekce" data-testid="a2-jak-napoveda">
+            <h2 className="a2-h2"><span>Nápověda po krocích</span><Info>Od 1. 12. 2026 se u každé odpovědi ukládá nejvyšší otevřený stupeň: 1 kam se dívat, 2 první krok, 3 celý postup, 4 řešení. Úlohy s nejvíc nápovědou můžou mít nejasné zadání nebo chybějící krok.</Info></h2>
+            <div className="a2-karta">
+              <span className="a2-s">S nápovědou <b>{podil(j.napoveda.sNapovedou, j.odpovedi)}</b> odpovědí · z nich správně <b>{podil(j.napoveda.spravneSNapovedou, j.napoveda.sNapovedou)}</b></span>
+              {j.napoveda.stupne.map((n, i) => <span key={i} className="a2-radek a2-mezi"><span>{i + 1}. {["Kam se dívat", "První krok", "Celý postup", "Řešení"][i]}</span><b>{n}×</b></span>)}
+            </div>
+            {j.napoveda.ulohy.length > 0 && (
+              <div className="a2-karta">
+                <b>Úlohy, kde berou nejvíc nápovědy</b>
+                {j.napoveda.ulohy.map((u) => (
+                  <Link key={u.id} href={`/admin/novy/uceni/uloha/${encodeURIComponent(u.id)}`} className="a2-radek a2-mezi" style={{ color: "inherit" }} data-testid="a2-jak-uloha">
+                    <span>{u.id} <span className="a2-s">· {nazevT(u.tema, null)}</span></span>
+                    <span className="a2-s">{u.pocet}× · průměrně {u.prumer.toLocaleString("cs-CZ")}. stupeň · správně {podil(u.spravne, u.pocet)}</span>
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
         </div>
-        <div className="a2-sekce">
-          <h2 className="a2-h2"><span>Krystaly</span></h2>
-          <div className="a2-karta">
-            <span className="a2-s">Získané celkem <b>{h.ziskano.toLocaleString("cs-CZ")}</b> · utracené <b>{h.utraceno.toLocaleString("cs-CZ")}</b> · nevyužité <b>{(h.ziskano - h.utraceno).toLocaleString("cs-CZ")}</b></span>
-            {h.zustatky.slice(0, 5).filter((x) => x.zustatek > 0).map((x) => <span key={x.id} className="a2-radek a2-mezi"><Link href={`/admin/novy/zaci/${x.id}`} style={{ color: "var(--a-modra)" }}>{jm(x.id)}</Link><span className="a2-s">{x.zustatek.toLocaleString("cs-CZ")} krystalů nevyužito</span></span>)}
+        <div className="a2-dva">
+          <div className="a2-sekce" data-testid="a2-jak-posuny">
+            <h2 className="a2-h2"><span>Posuny úrovní</span><Info>Měří se od 1. 12. 2026. Podle odpovědí: 3 správně za sebou nebo 2 rychle = výš, 2 chyby = níž, na Těžké přijde testová úloha. Dál „Chci těžší“ a hodnocení tréninku Lehké.</Info></h2>
+            {!j.posuny.length ? <Prazdne titulek="Zatím žádný posun.">Posuny úrovní se zapisují od 1. 12. 2026.</Prazdne> : (
+              <div className="a2-karta">
+                <span className="a2-s">Nahoru <b>{j.souhrnPosunu.nahoru}</b> · dolů <b>{j.souhrnPosunu.dolu}</b> · testová úloha <b>{j.souhrnPosunu.testova}</b></span>
+                {j.posuny.slice(0, 15).map((x, i) => (
+                  <span key={i} className="a2-radek a2-mezi">
+                    <span><Link href={`/admin/novy/zaci/${x.kdo}?tab=uceni`} style={{ color: "var(--a-modra)" }}>{jm(x.kdo)}</Link> · {nazevT(x.tema, x.dovednost)}<br /><span className="a2-s">{x.zmena === "testova" ? "testová úloha" : `${NAZEV_UROVNE[x.od] ?? x.od} → ${NAZEV_UROVNE[x.do] ?? x.do}`} · {ZDROJ_POSUNU[x.zdroj] ?? x.zdroj} · {kdyKratce(x.kdy)}</span></span>
+                    <span className={`a2-stitek ${x.zmena === "dolu" ? "pozor" : "ok"}`}>{x.zmena === "dolu" ? "dolů" : x.zmena === "testova" ? "testová" : "nahoru"}</span>
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
-          <h2 className="a2-h2"><span>Nejoblíbenější odměny</span></h2>
-          {!h.oblibene.length ? <Prazdne titulek="Zatím nikdo nic nemá." /> : <div className="a2-karta">{h.oblibene.map((o) => <span key={o.nazev} className="a2-radek a2-mezi"><span>{o.nazev}</span><b>{o.lide}</b></span>)}</div>}
+          <div className="a2-sekce" data-testid="a2-jak-konec">
+            <h2 className="a2-h2"><span>Kde trénink končí</span><Info>Dokončené tréninky proti odchodům před koncem sady (měří se od 1. 12. 2026): po kolika úlohách a s jakou úspěšností žák odešel.</Info></h2>
+            <div className="a2-karta">
+              <span className="a2-s">Dokončeno <b>{j.dokonceno}</b> · odešel před koncem <b>{j.odchody.length}</b>{j.medianOdchodu !== null ? <> · obvykle po <b>{j.medianOdchodu}</b> úlohách</> : null}</span>
+              {j.odchody.slice(0, 10).map((x, i) => (
+                <span key={i} className="a2-radek a2-mezi">
+                  <span><Link href={`/admin/novy/zaci/${x.kdo}?tab=uceni`} style={{ color: "var(--a-modra)" }}>{jm(x.kdo)}</Link> · {nazevT(x.tema, null)}<br /><span className="a2-s">po {x.odpovedi} z {x.celkem} úloh · správně {x.spravne} · {kdyKratce(x.kdy)}</span></span>
+                  <span className="a2-stitek pozor">odešel</span>
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
     );
