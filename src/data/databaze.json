@@ -43,7 +43,7 @@
       "odpoved": "1/2",
       "reseni_kroky": [
         "Jmenovatelé jsou stejné → sečteme čitatele: 1 + 1 = 2",
-        "\\frac{2}{4} zkrátíme: GCD(2,4) = 2 → \\frac{2}{4} = \\frac{1}{2}"
+        "\\frac{2}{4} zkrátíme: NSD(2,4) = 2 → \\frac{2}{4} = \\frac{1}{2}"
       ],
       "cas_sekund": 60,
       "sm2_interval": 1,
@@ -105,7 +105,7 @@
       "odpoved": "1/2",
       "reseni_kroky": [
         "Jmenovatelé jsou stejné → odečteme čitatele: 3 − 1 = 2",
-        "\\frac{2}{4} zkrátíme: GCD(2,4) = 2 → \\frac{2}{4} = \\frac{1}{2}"
+        "\\frac{2}{4} zkrátíme: NSD(2,4) = 2 → \\frac{2}{4} = \\frac{1}{2}"
       ],
       "cas_sekund": 60,
       "sm2_interval": 1,
@@ -120,7 +120,7 @@
       "odpoved": "2/3",
       "reseni_kroky": [
         "Jmenovatelé jsou stejné → odečteme čitatele: 5 − 1 = 4",
-        "\\frac{4}{6} zkrátíme: GCD(4,6) = 2 → \\frac{4}{6} = \\frac{2}{3}"
+        "\\frac{4}{6} zkrátíme: NSD(4,6) = 2 → \\frac{4}{6} = \\frac{2}{3}"
       ],
       "cas_sekund": 60,
       "sm2_interval": 1,
@@ -167,7 +167,7 @@
       "odpoved": "1/2",
       "reseni_kroky": [
         "Násobíme: \\frac{2 \\times 3}{3 \\times 4} = \\frac{6}{12}",
-        "Zkrátíme: GCD(6, 12) = 6 → \\frac{6}{12} = \\frac{1}{2}"
+        "Zkrátíme: NSD(6, 12) = 6 → \\frac{6}{12} = \\frac{1}{2}"
       ],
       "cas_sekund": 75,
       "sm2_interval": 1,
@@ -310,7 +310,7 @@
       "odpoved": "1/2",
       "reseni_kroky": [
         "Násobíme: \\frac{3 \\times 5}{5 \\times 6} = \\frac{15}{30}",
-        "GCD(15, 30) = 15 → \\frac{15}{30} = \\frac{1}{2}"
+        "NSD(15, 30) = 15 → \\frac{15}{30} = \\frac{1}{2}"
       ],
       "cas_sekund": 90,
       "sm2_interval": 1,
@@ -325,7 +325,7 @@
       "odpoved": "1/2",
       "reseni_kroky": [
         "Násobíme: \\frac{4 \\times 7}{7 \\times 8} = \\frac{28}{56}",
-        "GCD(28, 56) = 28 → \\frac{28}{56} = \\frac{1}{2}"
+        "NSD(28, 56) = 28 → \\frac{28}{56} = \\frac{1}{2}"
       ],
       "cas_sekund": 90,
       "sm2_interval": 1,
@@ -340,7 +340,7 @@
       "odpoved": "3/5",
       "reseni_kroky": [
         "Násobíme: \\frac{2 \\times 9}{3 \\times 10} = \\frac{18}{30}",
-        "GCD(18, 30) = 6 → \\frac{18}{30} = \\frac{3}{5}"
+        "NSD(18, 30) = 6 → \\frac{18}{30} = \\frac{3}{5}"
       ],
       "cas_sekund": 90,
       "sm2_interval": 1,
@@ -356,7 +356,7 @@
       "reseni_kroky": [
         "Dělení = násobení převráceným zlomkem: \\frac{3}{4} \\div \\frac{1}{2} = \\frac{3}{4} \\times \\frac{2}{1}",
         "3 \\times 2 = 6, 4 \\times 1 = 4 → \\frac{6}{4}",
-        "GCD(6,4) = 2 → \\frac{6}{4} = \\frac{3}{2}"
+        "NSD(6,4) = 2 → \\frac{6}{4} = \\frac{3}{2}"
       ],
       "cas_sekund": 90,
       "sm2_interval": 1,
@@ -372,7 +372,7 @@
       "reseni_kroky": [
         "Dělení: \\frac{2}{3} \\div \\frac{4}{9} = \\frac{2}{3} \\times \\frac{9}{4}",
         "\\frac{2 \\times 9}{3 \\times 4} = \\frac{18}{12}",
-        "GCD(18,12) = 6 → \\frac{18}{12} = \\frac{3}{2}"
+        "NSD(18,12) = 6 → \\frac{18}{12} = \\frac{3}{2}"
       ],
       "cas_sekund": 90,
       "sm2_interval": 1,
@@ -388,7 +388,7 @@
       "reseni_kroky": [
         "Dělení: \\frac{5}{8} \\div \\frac{5}{4} = \\frac{5}{8} \\times \\frac{4}{5}",
         "\\frac{5 \\times 4}{8 \\times 5} = \\frac{20}{40}",
-        "GCD(20,40) = 20 → \\frac{20}{40} = \\frac{1}{2}"
+        "NSD(20,40) = 20 → \\frac{20}{40} = \\frac{1}{2}"
       ],
       "cas_sekund": 90,
       "sm2_interval": 1,
@@ -465,7 +465,7 @@
       "zadani": "Zkrať zlomek: $\\frac{12}{18}$",
       "odpoved": "2/3",
       "reseni_kroky": [
-        "Hledáme GCD(12, 18) = 6",
+        "Hledáme NSD(12, 18) = 6",
         "12 \\div 6 = 2, 18 \\div 6 = 3",
         "Zkrácený zlomek: \\frac{2}{3}"
       ],
@@ -481,7 +481,7 @@
       "zadani": "Zkrať zlomek: $\\frac{15}{25}$",
       "odpoved": "3/5",
       "reseni_kroky": [
-        "Hledáme GCD(15, 25) = 5",
+        "Hledáme NSD(15, 25) = 5",
         "15 \\div 5 = 3, 25 \\div 5 = 5",
         "Zkrácený zlomek: \\frac{3}{5}"
       ],
@@ -610,7 +610,7 @@
       "zadani": "Zkrať: $\\frac{24}{36}$",
       "odpoved": "2/3",
       "reseni_kroky": [
-        "GCD(24,36)=12",
+        "NSD(24,36)=12",
         "výsledek: \\frac{2}{3}"
       ],
       "cas_sekund": 75,
@@ -769,7 +769,7 @@
       "zadani": "Zkrať: $\\frac{48}{72}$",
       "odpoved": "2/3",
       "reseni_kroky": [
-        "GCD(48,72)=24",
+        "NSD(48,72)=24",
         "výsledek: \\frac{2}{3}"
       ],
       "cas_sekund": 90,
@@ -8248,7 +8248,7 @@
       "odpoved": "2/3",
       "reseni_kroky": [
         "Jmenovatelé jsou stejné (9) → sečteme čitatele: 2 + 4 = 6",
-        "Výsledek: \\frac{6}{9} — zkrátíme: GCD(6,9)=3 → \\frac{6}{9} = \\frac{2}{3}"
+        "Výsledek: \\frac{6}{9} — zkrátíme: NSD(6,9)=3 → \\frac{6}{9} = \\frac{2}{3}"
       ],
       "cas_sekund": 60,
       "sm2_interval": 1,
@@ -8263,7 +8263,7 @@
       "odpoved": "2/5",
       "reseni_kroky": [
         "Jmenovatelé jsou stejné (10) → odečteme čitatele: 7 − 3 = 4",
-        "\\frac{4}{10} zkrátíme: GCD(4,10)=2 → \\frac{4}{10} = \\frac{2}{5}"
+        "\\frac{4}{10} zkrátíme: NSD(4,10)=2 → \\frac{4}{10} = \\frac{2}{5}"
       ],
       "cas_sekund": 60,
       "sm2_interval": 1,
@@ -8277,7 +8277,7 @@
       "zadani": "Zkrať zlomek $\\frac{18}{24}$ na základní tvar.",
       "odpoved": "3/4",
       "reseni_kroky": [
-        "Najdi GCD(18, 24): 18 = 2\\cdot9, 24 = 2\\cdot12 → GCD = 6",
+        "Najdi NSD(18, 24): 18 = 2\\cdot9, 24 = 2\\cdot12 → GCD = 6",
         "18\\div6 = 3, 24\\div6 = 4 → základní tvar: \\frac{3}{4}"
       ],
       "cas_sekund": 60,
@@ -8310,7 +8310,7 @@
       "reseni_kroky": [
         "Násobíme čitatele: 3 \\cdot 1 = 3",
         "Násobíme jmenovatele: 5 \\cdot 3 = 15",
-        "\\frac{3}{15} zkrátíme: GCD(3,15)=3 → \\frac{3}{15} = \\frac{1}{5}"
+        "\\frac{3}{15} zkrátíme: NSD(3,15)=3 → \\frac{3}{15} = \\frac{1}{5}"
       ],
       "cas_sekund": 60,
       "sm2_interval": 1,
@@ -8325,7 +8325,7 @@
       "odpoved": "2/3",
       "reseni_kroky": [
         "Jmenovatelé jsou stejné (6) → odečteme čitatele: 5 − 1 = 4",
-        "\\frac{4}{6} zkrátíme: GCD(4,6)=2 → \\frac{4}{6} = \\frac{2}{3}"
+        "\\frac{4}{6} zkrátíme: NSD(4,6)=2 → \\frac{4}{6} = \\frac{2}{3}"
       ],
       "cas_sekund": 60,
       "sm2_interval": 1,
@@ -8340,7 +8340,7 @@
       "zadani": "$\\frac{5}{6}$ - $\\frac{3}{4}$ + $\\frac{1}{8}$ = ?",
       "odpoved": "5/24",
       "reseni_kroky": [
-        "Nejmenší společný jmenovatel (LSJ) čísel 6, 4, 8 = 24",
+        "Nejmenší společný jmenovatel čísel 6, 4, 8 = 24",
         "\\frac{5}{6} = \\frac{20}{24}, \\quad \\frac{3}{4} = \\frac{18}{24}, \\quad \\frac{1}{8} = \\frac{3}{24}",
         "\\frac{20}{24} - \\frac{18}{24} + \\frac{3}{24} = \\frac{5}{24}"
       ],
@@ -8372,7 +8372,7 @@
       "odpoved": "3 11/12",
       "reseni_kroky": [
         "Převedeme na zlomky: 2\\frac{1}{4} = \\frac{9}{4}, \\quad 1\\frac{2}{3} = \\frac{5}{3}",
-        "LSJ(4, 3) = 12: \\quad \\frac{9}{4} = \\frac{27}{12}, \\quad \\frac{5}{3} = \\frac{20}{12}",
+        "Společný jmenovatel čísel 4, 3 je 12: \\quad \\frac{9}{4} = \\frac{27}{12}, \\quad \\frac{5}{3} = \\frac{20}{12}",
         "\\frac{27}{12} + \\frac{20}{12} = \\frac{47}{12} = 3\\frac{11}{12}"
       ],
       "cas_sekund": 90,
@@ -8403,7 +8403,7 @@
       "zadani": "Nádrž je naplněna ze $\\frac{7}{12}$. Potom se dolije $\\frac{1}{6}$ a nakonec odčerpá $\\frac{1}{4}$. Jaká část zůstane?",
       "odpoved": "1/2",
       "reseni_kroky": [
-        "LSJ(12, 6, 4) = 12",
+        "Společný jmenovatel čísel 12, 6, 4 je 12",
         "\\frac{7}{12} + \\frac{2}{12} - \\frac{3}{12} = \\frac{6}{12} = \\frac{1}{2}"
       ],
       "cas_sekund": 90,
@@ -8498,7 +8498,7 @@
       "zadani": "Nádoba byla plná. Nejdřív se vypilo $\\frac{3}{8}$, pak dolila $\\frac{1}{4}$ celého objemu a nakonec odčerpala $\\frac{1}{6}$ celého objemu. Jaká část je plná?",
       "odpoved": "17/24",
       "reseni_kroky": [
-        "LSJ(8, 4, 6) = 24",
+        "Společný jmenovatel čísel 8, 4, 6 je 24",
         "Odečteme \\frac{3}{8} = \\frac{9}{24}: zbyde \\frac{15}{24}",
         "Přidáme \\frac{1}{4} = \\frac{6}{24}: máme \\frac{21}{24}",
         "Odečteme \\frac{1}{6} = \\frac{4}{24}: zbyde \\frac{17}{24}"
@@ -8669,7 +8669,7 @@
       "zadani": "Vyřeš: $\\frac{x+3}{4} + \\frac{x-1}{2} = 5$",
       "odpoved": "x = 19/3",
       "reseni_kroky": [
-        "LSJ = 4; násobíme celou rovnici 4:",
+        "Společný jmenovatel je 4; násobíme celou rovnici 4:",
         "(x+3) + 2(x-1) = 20",
         "x + 3 + 2x − 2 = 20 \\implies 3x + 1 = 20 \\implies x = \\frac{19}{3}"
       ],
@@ -8701,7 +8701,7 @@
       "zadani": "Vyřeš: $\\frac{3x+1}{5} - \\frac{x-2}{2} = 1$",
       "odpoved": "x = -2",
       "reseni_kroky": [
-        "LSJ = 10; násobíme celou rovnici 10:",
+        "Společný jmenovatel je 10; násobíme celou rovnici 10:",
         "2(3x+1) - 5(x-2) = 10",
         "6x + 2 - 5x + 10 = 10 \\implies x + 12 = 10 \\implies x = -2"
       ],
@@ -8717,7 +8717,7 @@
       "zadani": "Vyřeš: $\\frac{2x-3}{4} + \\frac{x+5}{6} = 1$",
       "odpoved": "x = 11/8",
       "reseni_kroky": [
-        "LSJ(4,6) = 12; násobíme 12:",
+        "Společný jmenovatel čísel 4,6 je 12; násobíme 12:",
         "3(2x-3) + 2(x+5) = 12",
         "6x - 9 + 2x + 10 = 12 \\implies 8x + 1 = 12 \\implies 8x = 11 \\implies x = \\frac{11}{8}"
       ],
@@ -8749,7 +8749,7 @@
       "zadani": "Vyřeš: $\\frac{5x-2}{3} - \\frac{x+4}{2} = \\frac{x-1}{6}$",
       "odpoved": "x = 5/2",
       "reseni_kroky": [
-        "LSJ = 6; násobíme 6:",
+        "Společný jmenovatel je 6; násobíme 6:",
         "2(5x-2) - 3(x+4) = (x-1)",
         "10x - 4 - 3x - 12 = x - 1 \\implies 7x - 16 = x - 1 \\implies 6x = 15 \\implies x = 2{,}5"
       ],
@@ -8780,7 +8780,7 @@
       "zadani": "Vyřeš: $2(x-3) - \\frac{x+1}{2} = \\frac{x-5}{3}$",
       "odpoved": "x = 29/7",
       "reseni_kroky": [
-        "LSJ = 6; násobíme 6:",
+        "Společný jmenovatel je 6; násobíme 6:",
         "12(x-3) - 3(x+1) = 2(x-5)",
         "12x - 36 - 3x - 3 = 2x - 10 \\implies 9x - 39 = 2x - 10 \\implies 7x = 29 \\implies x = \\frac{29}{7}"
       ],
@@ -8796,7 +8796,7 @@
       "zadani": "Vyřeš: $\\frac{7-2x}{5} + \\frac{x+4}{3} = \\frac{2x+1}{6}$",
       "odpoved": "x = 77/12",
       "reseni_kroky": [
-        "LSJ(5,3,6) = 30; násobíme 30:",
+        "Společný jmenovatel čísel 5,3,6 je 30; násobíme 30:",
         "6(7-2x) + 10(x+4) = 5(2x+1)",
         "42 - 12x + 10x + 40 = 10x + 5 \\implies 82 - 2x = 10x + 5 \\implies 77 = 12x \\implies x = \\frac{77}{12}"
       ],

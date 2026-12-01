@@ -1148,6 +1148,14 @@ html[data-vzhled="lava"], .mm-swatch[data-vz="lava"] { --vz-pozadi: radial-gradi
 .vys-bublina b { color: #5B55D6; }
 @media (prefers-reduced-motion: reduce) { .vys-nove { animation: none; } }
 
+/* Nápověda po krocích (lib/napovedy.ts, Karel schválil 1. 12. 2026): rozsvícená část zadání, výzva po chybě */
+.napoveda-svit { background: #FFE7B8; color: inherit; border-radius: 6px; padding: 0 3px; box-shadow: 0 0 0 2px #FFE7B8; animation: napoveda-puls 1.2s ease 2; }
+@keyframes napoveda-puls { 50% { box-shadow: 0 0 0 6px #FFE7B8; } }
+.napoveda-vyzva { animation: napoveda-vyzva 1s ease 3; }
+@keyframes napoveda-vyzva { 50% { transform: scale(1.03); box-shadow: 0 0 0 4px #ECEBFC; } }
+.napoveda-vysledek-casti { color: #B05E00; }
+@media (prefers-reduced-motion: reduce) { .napoveda-svit, .napoveda-vyzva { animation: none; } }
+
 /* Starý admin (/admin/testy, /admin/obsah, /admin/navstevnost, /admin/emaily…) je kreslený jen pro světlý vzhled:
    bílé boxy s barvou písma z proměnných. V tmavém režimu appky by byl text bílý na bílém (Karel 1. 12. 2026),
    proto se uvnitř vrací světlé hodnoty proměnných. */

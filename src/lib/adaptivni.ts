@@ -7,7 +7,8 @@ import { vyberPestre, rozhazTypy, stejnyTyp } from "./pestrost";
  * Úroveň se drží zvlášť pro každou dovednost (nebo celé téma) a mění se po každé odpovědi:
  * - správně napoprvé a rychle (pod polovinou očekávaného času úlohy): 2× po sobě = o úroveň výš,
  *   na nejvyšší úrovni přijde testová úloha z přijímaček;
- * - správně, ale pomalu: úroveň zůstává;
+ * - správně napoprve 3× po sobě (i pomalu) = o úroveň výš (Karel schválil 1. 12. 2026);
+ * - nápověda: 1. stupeň („kam se dívat“) se do 3 správných počítá, od 2. stupně odpověď úroveň neposouvá ani nesráží;
  * - špatně nebo přeskočeno: 2× po sobě = o úroveň níž (z Lehké až na Začínám).
  * Úroveň 0 „Začínám“ se nikdy nenabídne sama na začátku, jen volbou žáka nebo po chybách.
  * Úlohy úrovně 0 zatím v databázi nejsou: berou se nejkratší úlohy úrovně 1 (doplní Gemini).
@@ -21,6 +22,8 @@ export const NAZEV_UROVNE: Record<Uroven, string> = { 0: "Začínám", 1: "Lehk�
 export const RYCHLE_POD = 0.5;
 export const NEMERENO_POD_MS = 1500;
 export const RYCHLYCH_NA_POSUN = 2;
+/** Správně napoprve za sebou (i pomalu) = o úroveň výš. */
+export const SPRAVNYCH_NA_POSUN = 3;
 export const CHYB_NA_POKLES = 2;
 /** Po kolika dnech bez tréninku dovednosti se appka znovu zeptá „Jak ti to jde?“. */
 export const ZEPTAT_ZNOVU_PO_DNECH = 14;
@@ -35,6 +38,8 @@ export interface StavUrovne {
   kdy: number;
   rychle: number;
   chyby: number;
+  /** Správně napoprve za sebou (bez nápovědy nebo s 1. stupněm). Starší uložené stavy ho nemají. */
+  spravne?: number;
   /** Kolik rozřazovacích úloh ještě zbývá („Nevím, vyzkoušej mě“). */
   zkouska?: number;
   zdroj: "volba" | "zkouska" | "karty" | "algoritmus" | "diagnostika";
@@ -49,6 +54,8 @@ export interface VysledekOdpovedi {
   ms: number | null;
   ocekavanoMs: number | null;
   napoveda?: boolean;
+  /** Nejvyšší otevřený stupeň nápovědy po krocích (0 = bez nápovědy, 1–4). */
+  napovedaUroven?: number;
 }
 
 export function klicUrovne(tema: string, dovednost?: string | null): string {
@@ -71,11 +78,11 @@ export function ulozUroven(klic: string, stav: StavUrovne): void {
 }
 
 export function novyStav(u: Uroven, zdroj: StavUrovne["zdroj"], ted = Date.now()): StavUrovne {
-  return { u, kdy: ted, rychle: 0, chyby: 0, zdroj, ...(zdroj === "zkouska" ? { zkouska: ZKOUSKA_ULOH } : {}) };
+  return { u, kdy: ted, rychle: 0, chyby: 0, spravne: 0, zdroj, ...(zdroj === "zkouska" ? { zkouska: ZKOUSKA_ULOH } : {}) };
 }
 
 export function jeRychlaOdpoved(o: VysledekOdpovedi): boolean {
-  return o.napoprve === true && !o.napoveda && o.ms !== null && o.ms >= NEMERENO_POD_MS && o.ocekavanoMs !== null && o.ms < o.ocekavanoMs * RYCHLE_POD;
+  return o.napoprve === true && !o.napoveda && !o.napovedaUroven && o.ms !== null && o.ms >= NEMERENO_POD_MS && o.ocekavanoMs !== null && o.ms < o.ocekavanoMs * RYCHLE_POD;
 }
 
 const nahoru = (u: Uroven): Uroven => (u < 3 ? ((u + 1) as Uroven) : 3);
@@ -91,13 +98,13 @@ export function vyhodnotOdpoved(stav: StavUrovne, o: VysledekOdpovedi, ted = Dat
     s.zkouska -= 1;
     const pred = s.u;
     s.u = spatne ? (Math.max(1, s.u - 1) as Uroven) : nahoru(s.u);
-    s.rychle = 0; s.chyby = 0;
+    s.rychle = 0; s.chyby = 0; s.spravne = 0;
     if (!s.zkouska) delete s.zkouska;
     return { stav: s, zmena: s.u > pred ? "nahoru" : s.u < pred ? "dolu" : null };
   }
 
   if (spatne) {
-    s.rychle = 0;
+    s.rychle = 0; s.spravne = 0;
     s.chyby += 1;
     if (s.chyby >= CHYB_NA_POKLES && s.u > 0) {
       s.u = dolu(s.u); s.chyby = 0; s.zdroj = "algoritmus";
@@ -106,10 +113,12 @@ export function vyhodnotOdpoved(stav: StavUrovne, o: VysledekOdpovedi, ted = Dat
     return { stav: s, zmena: null };
   }
   s.chyby = 0;
-  if (!jeRychlaOdpoved(o)) { s.rychle = 0; return { stav: s, zmena: null }; }
-  s.rychle += 1;
-  if (s.rychle < RYCHLYCH_NA_POSUN) return { stav: s, zmena: null };
-  s.rychle = 0;
+  // Od 2. stupně nápovědy: správně, ale s velkou pomocí. Úroveň se neposouvá, rozběhnutá řada správných zůstává.
+  if ((o.napovedaUroven ?? 0) >= 2) { s.rychle = 0; return { stav: s, zmena: null }; }
+  s.spravne = (s.spravne ?? 0) + 1;
+  s.rychle = jeRychlaOdpoved(o) ? s.rychle + 1 : 0;
+  if (s.rychle < RYCHLYCH_NA_POSUN && s.spravne < SPRAVNYCH_NA_POSUN) return { stav: s, zmena: null };
+  s.rychle = 0; s.spravne = 0;
   if (s.u === 3) return { stav: s, zmena: "testova" };
   s.u = nahoru(s.u); s.zdroj = "algoritmus";
   return { stav: s, zmena: "nahoru" };
@@ -117,7 +126,7 @@ export function vyhodnotOdpoved(stav: StavUrovne, o: VysledekOdpovedi, ted = Dat
 
 /** „Chci těžší“: o úroveň výš hned. */
 export function chciTezsi(stav: StavUrovne, ted = Date.now()): StavUrovne {
-  return { ...stav, u: nahoru(stav.u), rychle: 0, chyby: 0, kdy: ted, zdroj: "volba" };
+  return { ...stav, u: nahoru(stav.u), rychle: 0, chyby: 0, spravne: 0, kdy: ted, zdroj: "volba" };
 }
 
 /** Má se appka zeptat „Jak ti to jde?“: dovednost bez uložené úrovně a bez odpovědí, nebo 14+ dní pauza. */

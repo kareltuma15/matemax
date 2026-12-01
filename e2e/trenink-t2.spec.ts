@@ -24,10 +24,29 @@ const projdi = (s: StavUrovne, odp: VysledekOdpovedi[]) => {
 };
 
 test.describe("pravidla úrovně (bez prohlížeče)", () => {
-  test("2× rychle a správně = o úroveň výš, pomalá odpověď počítání vynuluje", () => {
+  test("2× rychle a správně = o úroveň výš, pomalá odpověď rychlé počítání vynuluje", () => {
     expect(projdi(novyStav(1, "volba"), [rychle, rychle]).s.u).toBe(2);
-    expect(projdi(novyStav(1, "volba"), [rychle, pomalu, rychle]).s.u).toBe(1);
-    expect(projdi(novyStav(1, "volba"), [rychle, pomalu, rychle, rychle]).zmeny).toEqual([null, null, null, "nahoru"]);
+    expect(projdi(novyStav(1, "volba"), [rychle, pomalu]).s.u).toBe(1);
+    expect(projdi(novyStav(1, "volba"), [pomalu, rychle, rychle]).zmeny).toEqual([null, null, "nahoru"]);
+  });
+
+  test("3× správně za sebou i pomalu = o úroveň výš (Karel 1. 12. 2026), chyba řadu vynuluje", () => {
+    expect(projdi(novyStav(1, "volba"), [pomalu, pomalu, pomalu]).zmeny).toEqual([null, null, "nahoru"]);
+    expect(projdi(novyStav(1, "volba"), [pomalu, pomalu, spatne, pomalu, pomalu]).s.u).toBe(1);
+    expect(projdi(novyStav(3, "volba"), [pomalu, pomalu, pomalu]).zmeny).toEqual([null, null, "testova"]);
+    // Starší uložený stav bez počítadla správných
+    const stary = { u: 1, kdy: 0, rychle: 0, chyby: 0, zdroj: "volba" } as StavUrovne;
+    expect(projdi(stary, [pomalu, pomalu, pomalu]).s.u).toBe(2);
+  });
+
+  test("nápověda po krocích: 1. stupeň se do řady počítá, od 2. stupně úroveň neposouvá ani nesráží", () => {
+    expect(projdi(novyStav(1, "volba"), [{ ...pomalu, napovedaUroven: 1 }, pomalu, pomalu]).s.u).toBe(2);
+    const r = projdi(novyStav(1, "volba"), [pomalu, pomalu, { ...pomalu, napovedaUroven: 2 }, { ...pomalu, napovedaUroven: 4 }]);
+    expect(r.s.u).toBe(1);
+    expect(r.s.spravne).toBe(2);
+    expect(projdi(novyStav(1, "volba"), [pomalu, pomalu, { ...pomalu, napovedaUroven: 3 }, pomalu]).s.u).toBe(2);
+    // S nápovědou to není rychlá odpověď
+    expect(projdi(novyStav(1, "volba"), [{ ...rychle, napovedaUroven: 1 }, rychle]).s.u).toBe(1);
   });
 
   test("rychlá = pod polovinou očekávaného času, napoprvé, bez nápovědy, aspoň 1,5 s", () => {
@@ -40,6 +59,7 @@ test.describe("pravidla úrovně (bez prohlížeče)", () => {
   test("2 chyby po sobě = o úroveň níž, z Lehké až na Začínám, níž už ne", () => {
     expect(projdi(novyStav(2, "volba"), [spatne, spatne]).s.u).toBe(1);
     expect(projdi(novyStav(2, "volba"), [spatne, pomalu, spatne]).s.u).toBe(2);
+    expect(projdi(novyStav(2, "volba"), [spatne, { ...pomalu, napovedaUroven: 4 }, spatne]).s.u).toBe(2);
     expect(projdi(novyStav(1, "volba"), [spatne, { napoprve: null, preskoceno: true, ms: null, ocekavanoMs: OC }]).s.u).toBe(0);
     expect(projdi(novyStav(0, "volba"), [spatne, spatne, spatne, spatne]).s.u).toBe(0);
   });

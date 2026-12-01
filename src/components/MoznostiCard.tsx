@@ -12,6 +12,8 @@ import KrokyReseni from "@/components/KrokyReseni";
 import { temaStyl } from "@/lib/barvy-temat";
 import { useZaznamOdpovedi, oznacOdeslani } from "@/lib/odpovedi-log";
 import NahlasitChybu from "./NahlasitChybu";
+import { useNapoveda, NapovedaPanel, ZadaniSeSvitem } from "./trenink/NapovedaPoKrocich";
+import { svitTex } from "@/lib/napovedy";
 
 /**
  * Výběr z možností (A–E) — formát těžších CERMAT úloh. Žák klikne na jednu
@@ -30,6 +32,8 @@ interface Props {
   onSkip?: () => void;
   /** Po chybě nabídnout videolekci k tématu (v diagnostice ne — žák nemá být vytržen z testu). */
   videoHint?: boolean;
+  /** Nápověda po krocích (lib/napovedy.ts): v tréninku ano, v diagnostice a u bosse ne. */
+  napovedaPoKrocich?: boolean;
 }
 
 const DIFFICULTY_BADGE: Record<number, { label: string; bg: string; color: string }> = {
@@ -44,10 +48,11 @@ function Text({ ex, text }: { ex: DBExample; text: string }) {
   return ex.latex ? <MathDisplay tex={text} /> : <MathText text={text} />;
 }
 
-export default function MoznostiCard({ example, cardNumber, total, onResult: onResultRodic, onSkip: onSkipRodic, videoHint = false }: Props) {
+export default function MoznostiCard({ example, cardNumber, total, onResult: onResultRodic, onSkip: onSkipRodic, videoHint = false, napovedaPoKrocich = false }: Props) {
   // Log odpovědí (čas, odpověď, přeskočení): obalí onResult a onSkip, rodič se volá stejně
   const { onResult, onSkip } = useZaznamOdpovedi(example, onResultRodic, onSkipRodic);
   const [picked, setPicked] = useState<number | null>(null);
+  const napoveda = useNapoveda(example, napovedaPoKrocich);
 
   useEffect(() => { setPicked(null); }, [example.id]);
 
@@ -64,7 +69,8 @@ export default function MoznostiCard({ example, cardNumber, total, onResult: onR
   }
 
   const badge = DIFFICULTY_BADGE[example.obtiznost] ?? DIFFICULTY_BADGE[1];
-  const promptSplit = example.latex ? splitPrompt(example.zadani) : null;
+  const zadaniTex = example.latex ? svitTex(example.zadani, napoveda.svit) : example.zadani;
+  const promptSplit = example.latex ? splitPrompt(zadaniTex) : null;
 
   return (
     <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 flex flex-col gap-4 fade-in-up">
@@ -103,7 +109,7 @@ export default function MoznostiCard({ example, cardNumber, total, onResult: onR
         </div>
       ) : (
         <div className="text-base font-semibold leading-snug" style={{ color: "var(--text-primary)" }}>
-          <Text ex={example} text={example.zadani} />
+          {!example.latex && napoveda.svit.length > 0 ? <ZadaniSeSvitem text={example.zadani} svit={napoveda.svit} /> : <Text ex={example} text={zadaniTex} />}
         </div>
       )}
 
@@ -177,6 +183,10 @@ export default function MoznostiCard({ example, cardNumber, total, onResult: onR
           </button>
           <NahlasitChybu key={`nahlasit-${example.id}`} ulohaId={example.id} odpoved={picked === null ? null : String.fromCharCode(65 + picked)} />
         </div>
+      )}
+
+      {napovedaPoKrocich && picked === null && (
+        <NapovedaPanel example={example} napoveda={napoveda} vysledek={<>{PISMENA[spravna]}) <Text ex={example} text={moznosti[spravna]} /></>} />
       )}
 
       {picked === null && onSkip && (

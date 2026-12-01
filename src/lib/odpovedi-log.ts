@@ -16,7 +16,7 @@ import { cistaOdpoved } from "./mereni-plan";
  */
 export type RezimOdpovedi = "trenink" | "opakovani" | "chyby" | "diagnostika" | "rychly" | "vyzva" | "test" | "boss";
 
-interface Uloha { id: string; od: number; napoveda: boolean; postup: boolean; odeslani: number; prvni: boolean | null; odpoved: string | null; zapsano: boolean }
+interface Uloha { id: string; od: number; napoveda: boolean; postup: boolean; napovedaUroven: number; odeslani: number; prvni: boolean | null; odpoved: string | null; zapsano: boolean }
 type Priklad = { id: string; tema?: string; dovednost?: string; obtiznost?: number; trida?: number };
 
 let kontext: { rezim: RezimOdpovedi; sadaId: string; poradi: number } | null = null;
@@ -39,9 +39,14 @@ export function ukonciRezim(): void { kontext = null; uloha = null; }
 /** Začátek úlohy: měří se vždy (i před nastavením režimu), zapisuje se jen v režimu. */
 export function zacniUlohu(id: string): void {
   if (uloha && uloha.id === id && !uloha.zapsano) return;
-  uloha = { id, od: Date.now(), napoveda: false, postup: false, odeslani: 0, prvni: null, odpoved: null, zapsano: false };
+  uloha = { id, od: Date.now(), napoveda: false, postup: false, napovedaUroven: 0, odeslani: 0, prvni: null, odpoved: null, zapsano: false };
 }
-export function oznacNapovedu(): void { if (uloha) uloha.napoveda = true; }
+/** Nápověda (bez čísla = AI nebo starší nápověda; s číslem = stupeň nápovědy po krocích 1–4, ukládá se nejvyšší). */
+export function oznacNapovedu(stupen?: number): void {
+  if (!uloha) return;
+  uloha.napoveda = true;
+  if (stupen) uloha.napovedaUroven = Math.max(uloha.napovedaUroven, Math.min(4, stupen));
+}
 export function oznacPostup(): void { if (uloha) uloha.postup = true; }
 /** Každé odeslání odpovědi v kartě (u karet s druhým pokusem víckrát). */
 export function oznacOdeslani(spravne: boolean, odpoved?: string): void {
@@ -52,7 +57,7 @@ export function oznacOdeslani(spravne: boolean, odpoved?: string): void {
 }
 
 /** Výsledek naposledy dokončené úlohy pro přizpůsobivý trénink (správně napoprvé, nápověda). */
-export interface PosledniOdpoved { id: string; napoprve: boolean | null; preskoceno: boolean; napoveda: boolean }
+export interface PosledniOdpoved { id: string; napoprve: boolean | null; preskoceno: boolean; napoveda: boolean; napovedaUroven: number }
 let posledni: PosledniOdpoved | null = null;
 export function posledniOdpoved(id: string): PosledniOdpoved | null { return posledni && posledni.id === id ? posledni : null; }
 
@@ -60,7 +65,7 @@ export function posledniOdpoved(id: string): PosledniOdpoved | null { return pos
 export function dokonciUlohu(p: Priklad, v: { spravne: boolean | null; odpoved?: string; preskoceno?: boolean }): void {
   if (uloha && uloha.id === p.id && !uloha.zapsano) {
     const bezOdpovedi = !!v.preskoceno && uloha.odeslani === 0;
-    posledni = { id: p.id, napoprve: bezOdpovedi ? null : uloha.prvni ?? v.spravne, preskoceno: bezOdpovedi, napoveda: uloha.napoveda || uloha.postup };
+    posledni = { id: p.id, napoprve: bezOdpovedi ? null : uloha.prvni ?? v.spravne, preskoceno: bezOdpovedi, napoveda: uloha.napoveda || uloha.postup, napovedaUroven: uloha.napovedaUroven };
   }
   if (!kontext || !supabase) return;
   if (!uloha || uloha.id !== p.id) zacniUlohu(p.id);
@@ -88,12 +93,19 @@ export function dokonciUlohu(p: Priklad, v: { spravne: boolean | null; odpoved?:
     napoveda: u.napoveda,
     postup: u.postup,
     preskoceno,
+    napoveda_uroven: u.napovedaUroven,
   };
   const db = supabase;
   void db.auth.getSession().then(async ({ data }) => {
     const uid = data.session?.user.id;
     if (!uid) return;
-    const { error } = await db.from("odpovedi").insert({ user_id: uid, ...radek });
+    let { error } = await db.from("odpovedi").insert({ user_id: uid, ...radek });
+    // Sloupec napoveda_uroven přidává migrace 20261202_napoveda_uroven.sql: dokud neproběhne, zapíše se řádek bez něj
+    if (error && /napoveda_uroven/.test(error.message)) {
+      const { napoveda_uroven: _bez, ...stary } = radek;
+      void _bez;
+      ({ error } = await db.from("odpovedi").insert({ user_id: uid, ...stary }));
+    }
     // Tabulka ještě nemusí existovat (migrace se pouští ručně): tichý neúspěch, trénink jede dál
     if (error && !/relation .* does not exist|schema cache/i.test(error.message)) reportDbError("odpovedi.insert", error);
   });

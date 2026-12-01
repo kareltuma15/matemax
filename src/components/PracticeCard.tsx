@@ -18,6 +18,8 @@ import { klavesnice } from "@/lib/klavesnice";
 import { useZaznamOdpovedi, oznacOdeslani, oznacNapovedu, oznacPostup } from "@/lib/odpovedi-log";
 import NahlasitChybu from "./NahlasitChybu";
 import { pisePrave } from "@/lib/klavesy";
+import { useNapoveda, NapovedaPanel, ZadaniSeSvitem } from "./trenink/NapovedaPoKrocich";
+import { svitTex } from "@/lib/napovedy";
 
 /** Renderuje text nebo LaTeX podle typu příkladu */
 function ExMath({ ex, text, large, display }: { ex: DBExample; text: string; large?: boolean; display?: boolean }) {
@@ -34,13 +36,15 @@ interface Props {
   onSkip?: () => void;
   /** Diagnostika: změřit první pokus, takže po špatné odpovědi se druhý pokus nenabízí. */
   noRetry?: boolean;
+  /** Nápověda po krocích (lib/napovedy.ts). Vypnutá v diagnostice (noRetry) a u bosse. */
+  napovedaPoKrocich?: boolean;
 }
 
 /** Hvězdičky obtížnosti v rohu karty (malé, ať neruší zadání). */
 const HVEZDY: Record<number, string> = { 1: "⭐", 2: "⭐⭐", 3: "⭐⭐⭐" };
 const NAZEV_OBTIZNOSTI: Record<number, string> = { 1: "Lehká", 2: "Střední", 3: "Těžká" };
 
-export default function PracticeCard({ example, cardNumber, total, consecutiveCorrect, onResult: onResultRodic, onSkip: onSkipRodic, noRetry }: Props) {
+export default function PracticeCard({ example, cardNumber, total, consecutiveCorrect, onResult: onResultRodic, onSkip: onSkipRodic, noRetry, napovedaPoKrocich = true }: Props) {
   // Log odpovědí (čas, odpověď, nápověda, přeskočení): obalí onResult a onSkip, rodič se volá stejně
   const { onResult, onSkip } = useZaznamOdpovedi(example, onResultRodic, onSkipRodic);
   const [input, setInput]               = useState("");
@@ -63,6 +67,10 @@ export default function PracticeCard({ example, cardNumber, total, consecutiveCo
   const [aiHintUnavailable, setAiHintUnavailable] = useState(false); // klíč nenastaven → skryj tlačítko
 
   const inputRef = useRef<HTMLInputElement>(null);
+  // Nápověda po krocích: po 2. chybě se otevře jen další stupeň a žák zkouší dál, dokud nejsou otevřené všechny
+  const krokovaNapoveda = napovedaPoKrocich && !noRetry;
+  const napoveda = useNapoveda(example, krokovaNapoveda);
+  const dalsiPokus = krokovaNapoveda && !napoveda.vse;
 
   /** Vloží znak na pozici kurzoru (nebo přepíše výběr) a nechá klávesnici otevřenou. */
   function insertChar(ch: string) {
@@ -113,14 +121,14 @@ export default function PracticeCard({ example, cardNumber, total, consecutiveCo
         onResult(true, input);
       }
       // After 2nd wrong attempt, Enter/Space skips
-      if (status === "wrong" && wrongAttempts >= 2 && (e.key === "Enter" || e.key === " ")) {
+      if (status === "wrong" && wrongAttempts >= 2 && !dalsiPokus && (e.key === "Enter" || e.key === " ")) {
         e.preventDefault();
         onResult(false, lastWrongInput);
       }
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [status, input, onResult, wrongAttempts, lastWrongInput]);
+  }, [status, input, onResult, wrongAttempts, lastWrongInput, dalsiPokus]);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -158,10 +166,15 @@ export default function PracticeCard({ example, cardNumber, total, consecutiveCo
       setTimeout(() => document.body.classList.remove("screen-shake"), 450);
       setTimeout(() => setFlashColor(""), 350);
       setTimeout(() => setShaking(false), 500);
-      // Show static tip after 1st wrong (if available)
-      if (newWrongCount >= 1 && tips.length > 0) setShowTip(true);
-      // Auto-expand solution after 2nd wrong attempt
-      if (newWrongCount >= 2 && example.reseni_kroky.length > 0) setShowSolution(true);
+      if (krokovaNapoveda) {
+        // Po 2. a další chybě se otevře jen o stupeň nápovědy víc (dřív se hned ukázal celý postup)
+        if (newWrongCount >= 2 && !napoveda.vse) napoveda.dalsi();
+      } else {
+        // Show static tip after 1st wrong (if available)
+        if (newWrongCount >= 1 && tips.length > 0) setShowTip(true);
+        // Auto-expand solution after 2nd wrong attempt
+        if (newWrongCount >= 2 && example.reseni_kroky.length > 0) setShowSolution(true);
+      }
     }
     setTimeout(() => setXpLabel(null), 1200);
   }
@@ -206,9 +219,19 @@ export default function PracticeCard({ example, cardNumber, total, consecutiveCo
     }
   }
 
+  /** „Zeptej se Hexíka“ (AI) až po otevření všech stupňů nápovědy. */
+  function aiTlacitko() {
+    if (aiHint || aiHintUnavailable) return null;
+    return aiHintLoading
+      ? <span className="self-center text-sm animate-pulse" style={{ color: "#4741B8" }}>🤖 Hexík přemýšlí…</span>
+      : <button type="button" onClick={fetchAiHint} className="self-center text-sm font-semibold hover:underline underline-offset-2" style={{ color: "#4741B8" }}>🤖 Pořád nevíš? Zeptej se Hexíka</button>;
+  }
+
   // „Řešte rovnici: $…$" → pokyn malým písmem a výraz vlastním řádkem (jinak se dlouhý zlomkový výraz
   // láme uprostřed věty). Krátké „Vypočítej:" / „Vyřeš:" zůstává beze změny.
-  const promptSplit = example.latex ? splitPrompt(example.zadani) : null;
+  // 1. stupeň nápovědy rozsvítí část LaTeXového zadání (podbarvení přímo ve vzorci)
+  const zadaniTex = example.latex ? svitTex(example.zadani, napoveda.svit) : example.zadani;
+  const promptSplit = example.latex ? splitPrompt(zadaniTex) : null;
   const progressPct = (cardNumber / total) * 100;
   const topicLabel = TEMA_LABELS[example.tema] ?? example.tema;
   const dovednost = dovednostUlohy(example);
@@ -216,7 +239,7 @@ export default function PracticeCard({ example, cardNumber, total, consecutiveCo
     ? "Testový příklad"
     : (dovednost && nazevDovednosti(example.tema, dovednost)) || podtemaLabel(example.podtema);
   const tips = getTips(example.tema);
-  const canRetry = !noRetry && status === "wrong" && wrongAttempts < 2;
+  const canRetry = !noRetry && status === "wrong" && (wrongAttempts < 2 || dalsiPokus);
   // Číselná klávesnice telefonu, klávesa navíc jen když ji úloha potřebuje (viz lib/klavesnice.ts)
   const klav = klavesnice(String(example.odpoved), example.tema);
   const podobne = dovednost && dovednost !== TESTOVE
@@ -314,7 +337,9 @@ export default function PracticeCard({ example, cardNumber, total, consecutiveCo
               className={`${example.zadani.length > 140 ? "text-lg leading-relaxed" : example.zadani.length > 70 ? "text-xl leading-snug" : "text-2xl leading-snug"} font-bold`}
               style={{ color: "var(--text-primary)" }}
             >
-              <ExMath ex={example} text={example.zadani} large display={example.latex} />
+              {!example.latex && napoveda.svit.length > 0
+                ? <ZadaniSeSvitem text={example.zadani} svit={napoveda.svit} />
+                : <ExMath ex={example} text={zadaniTex} large display={example.latex} />}
             </div>
           )}
         </div>
@@ -378,8 +403,13 @@ export default function PracticeCard({ example, cardNumber, total, consecutiveCo
           )}
         </form>
 
-        {/* Nápověda k tématu: jen malý odkaz, ať nepřebíjí hlavní akci */}
-        {status === "idle" && tips.length > 0 && (
+        {/* Nápověda po krocích: 4 stupně od „kam se dívat“ po řešení */}
+        {krokovaNapoveda && status === "idle" && (
+          <NapovedaPanel example={example} napoveda={napoveda} poVsem={aiTlacitko()} />
+        )}
+
+        {/* Nápověda k tématu (jen bez nápovědy po krocích): malý odkaz, ať nepřebíjí hlavní akci */}
+        {!krokovaNapoveda && status === "idle" && tips.length > 0 && (
           <div className="-mt-2">
             <button
               type="button"
@@ -439,7 +469,7 @@ export default function PracticeCard({ example, cardNumber, total, consecutiveCo
             </p>
             {canRetry ? (
               <p className="text-sm" style={{ color: "#0D1B3E" }}>
-                Zkus to znovu.{example.reseni_kroky.length > 0 ? " Když si nevíš rady, projdeme to spolu po krocích." : ""}
+                Zkus to znovu.{krokovaNapoveda ? " Když si nevíš rady, nech si napovědět." : example.reseni_kroky.length > 0 ? " Když si nevíš rady, projdeme to spolu po krocích." : ""}
               </p>
             ) : (
               <p className="text-sm" style={{ color: "#0D1B3E" }}>
@@ -447,6 +477,11 @@ export default function PracticeCard({ example, cardNumber, total, consecutiveCo
               </p>
             )}
           </div>
+        )}
+
+        {/* Konečná chyba po všech stupních nápovědy: zůstane vidět celá nápověda i s řešením */}
+        {krokovaNapoveda && status === "wrong" && !canRetry && napoveda.vse && (
+          <NapovedaPanel example={example} napoveda={napoveda} />
         )}
 
         {/* Po první chybě: jedna jasná cesta */}
@@ -460,7 +495,8 @@ export default function PracticeCard({ example, cardNumber, total, consecutiveCo
             >
               Zkusit znovu
             </button>
-            {example.reseni_kroky.length > 0 && (
+            {krokovaNapoveda && <NapovedaPanel example={example} napoveda={napoveda} vyzva poVsem={aiTlacitko()} />}
+            {!krokovaNapoveda && example.reseni_kroky.length > 0 && (
               <button
                 type="button"
                 onClick={ukazPostup}
@@ -472,7 +508,7 @@ export default function PracticeCard({ example, cardNumber, total, consecutiveCo
             )}
             <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 pt-1">
               <VideoLessonHint tema={example.tema} podtema={example.podtema} maly />
-              {!aiHint && !aiHintLoading && !aiHintUnavailable && (
+              {!krokovaNapoveda && !aiHint && !aiHintLoading && !aiHintUnavailable && (
                 <button type="button" onClick={fetchAiHint} className="text-sm font-semibold hover:underline underline-offset-2" style={{ color: "#4741B8" }}>
                   🤖 Nápověda od AI
                 </button>
@@ -494,7 +530,7 @@ export default function PracticeCard({ example, cardNumber, total, consecutiveCo
         )}
 
         {/* Postup řešení: po chybě (rovnou otevřený) nebo po správné odpovědi na vyžádání */}
-        {status !== "idle" && !canRetry && example.reseni_kroky.length > 0 && (
+        {status !== "idle" && !canRetry && example.reseni_kroky.length > 0 && !(status === "wrong" && krokovaNapoveda && napoveda.vse) && (
           status === "wrong" ? (
             <div className="flex flex-col gap-2">
               <button

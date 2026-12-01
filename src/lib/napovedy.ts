@@ -1,0 +1,169 @@
+import type { DBExample, SM2Card } from "@/types";
+import { reviewCard } from "./sm2";
+import { getTips } from "./tips";
+
+/**
+ * Nápověda po krocích (Karel schválil mockup i pravidla 1. 12. 2026, docs/trenink-2026-12/mockup-napovedy.html).
+ *
+ * Každá úloha má až 4 stupně, každé klepnutí na „Nápověda“ odkryje další:
+ *   1 kam se dívat – jedna věta a rozsvícená část zadání, nic se nespočítá za žáka,
+ *   2 první krok – první krok postupu (s animací) a „Zkus sám“, když ho úloha má,
+ *   3 celý postup – všechny kroky kromě posledního, ten dopočítá žák,
+ *   4 řešení – celý postup i s výsledkem.
+ * Úloha s kratším postupem má stupňů méně (2 kroky: kam, první krok, řešení; 1 krok: kam, řešení), ale každý stupeň
+ * nese svůj význam (`druh`), podle kterého se počítají krystaly, opakování a úroveň:
+ *   - krystaly: plné do stupně 2, polovina za 3, nic po řešení,
+ *   - opakování: stupeň 2 dřív než obvykle, 3 za 2 dny, 4 zítra,
+ *   - úroveň (lib/adaptivni.ts): 1. stupeň se do „3 správně za sebou“ počítá, od 2. stupně úroveň neposouvá ani nesráží.
+ *
+ * Text „kam se dívat“, co rozsvítit a „Zkus sám“ jsou v src/data/napovedy/<tema>.json (doplňují se po dávkách,
+ * první zlomky). Úloha bez zápisu bere 1. stupeň z tipů k tématu a další stupně z dnešního postupu.
+ */
+
+export type DruhStupne = "kam" | "krok" | "postup" | "reseni";
+export const CISLO_DRUHU: Record<DruhStupne, 1 | 2 | 3 | 4> = { kam: 1, krok: 2, postup: 3, reseni: 4 };
+export const NAZEV_DRUHU: Record<DruhStupne, string> = { kam: "Kam se dívat", krok: "První krok", postup: "Celý postup", reseni: "Řešení" };
+
+export interface ZkusSam { otazka: string; moznosti: string[]; spravna: number; ok: string; chyba: string }
+/** Zápis nápovědy k jedné úloze (src/data/napovedy/<tema>.json). */
+export interface NapovedaUlohy {
+  /** Věta pro 1. stupeň: kam se dívat, co si všimnout. Nesmí prozradit výsledek. */
+  kam: string;
+  /** Části zadání (přesný text), které se na 1. stupni rozsvítí. */
+  svit?: string[];
+  /** Otázka „Zkus sám“ na 2. stupni: stejný krok na jiném čísle. */
+  zkus?: ZkusSam;
+  /** Vlastní kroky místo `reseni_kroky` (když je dnešní postup moc stručný). */
+  kroky?: string[];
+}
+export type NapovedyTematu = Record<string, NapovedaUlohy>;
+
+export interface StupenNapovedy {
+  druh: DruhStupne;
+  /** Text Hexíkovy bubliny. */
+  bublina: string;
+  /** Kroky postupu ukázané na tomto stupni (animují se postupně). */
+  kroky: string[];
+  /** Na stupni „celý postup“: kolik kroků zbývá dopočítat (poslední se neukáže). */
+  dopocitej?: boolean;
+  /** Číslo prvního ukázaného kroku: další stupeň neopakuje kroky, které žák už viděl. */
+  cisloOd: number;
+  /** Ukázat výsledek. */
+  vysledek?: boolean;
+  svit: string[];
+  zkus?: ZkusSam;
+}
+
+const VYCHOZI_KAM = "Přečti si zadání ještě jednou. Co znáš a co hledáš? Zkus si to napsat nebo nakreslit.";
+
+/** Stupně nápovědy pro úlohu: z jejího zápisu, jinak z tipů k tématu a z dnešního postupu. */
+export function stupneNapovedy(ex: Pick<DBExample, "tema" | "reseni_kroky">, zapis?: NapovedaUlohy | null): StupenNapovedy[] {
+  const kroky = (zapis?.kroky?.length ? zapis.kroky : ex.reseni_kroky ?? []).filter((k) => k.trim());
+  const tip = getTips(ex.tema)[0];
+  const kam: StupenNapovedy = {
+    druh: "kam",
+    bublina: zapis?.kam ?? (tip ? `${tip.label}: ${tip.content}` : VYCHOZI_KAM),
+    kroky: [],
+    cisloOd: 1,
+    svit: zapis?.svit ?? [],
+  };
+  /** Řešení: jen kroky, které žák ještě neviděl (ukázáno = kolik kroků už odkryly předchozí stupně). */
+  const reseni = (ukazano: number): StupenNapovedy => ({
+    druh: "reseni",
+    bublina: ukazano > 0 ? "Tady je poslední krok a výsledek. Zkus odpověď zapsat sám. Úloha se ti brzy vrátí." : "Tady je celé řešení. Projdi si ho a zkus odpověď zapsat sám. Úloha se ti brzy vrátí.",
+    kroky: kroky.slice(ukazano),
+    cisloOd: ukazano + 1,
+    vysledek: true,
+    svit: [],
+  });
+  if (kroky.length <= 1) return [kam, reseni(0)];
+  const krok: StupenNapovedy = {
+    druh: "krok",
+    bublina: zapis?.zkus ? "Takhle začni. Pak si stejný krok zkus sám." : "Takhle začni. Další krok zkus sám.",
+    kroky: kroky.slice(0, 1),
+    cisloOd: 1,
+    svit: [],
+    ...(zapis?.zkus ? { zkus: zapis.zkus } : {}),
+  };
+  if (kroky.length === 2) return [kam, krok, reseni(1)];
+  const postup: StupenNapovedy = { druh: "postup", bublina: "Pokračuj takhle. Poslední krok dopočítej sám.", kroky: kroky.slice(1, -1), cisloOd: 2, dopocitej: true, svit: [] };
+  return [kam, krok, postup, reseni(kroky.length - 1)];
+}
+
+/** Kolik krystalů za odpověď zůstane podle nejvyššího stupně nápovědy (0 = bez nápovědy). */
+export function krystalyPoNapovede(krystaly: number, stupen: number): number {
+  if (stupen >= 4) return 0;
+  if (stupen === 3) return Math.floor(krystaly / 2);
+  return krystaly;
+}
+
+const DEN_MS = 86_400_000;
+/** Karta opakování po odpovědi podle stupně nápovědy: 2 dřív než obvykle, 3 za 2 dny, 4 zítra. */
+export function kartaPoNapovede(karta: SM2Card, spravne: boolean, stupen: number, ted = Date.now()): SM2Card {
+  if (!spravne) return reviewCard(karta, 1);
+  if (stupen >= 4) return reviewCard(karta, 2);
+  if (stupen === 3) {
+    const k = reviewCard(karta, 3);
+    return k.interval > 2 ? { ...k, interval: 2, nextReview: ted + 2 * DEN_MS } : k;
+  }
+  return reviewCard(karta, stupen === 2 ? 3 : 4);
+}
+
+/** LaTeXové zadání s rozsvícenými částmi (podbarvení přes \colorbox, uvnitř \( \) místo $, ať se nerozbije dělení na $…$ bloky). */
+export function svitTex(tex: string, svit: string[]): string {
+  const hledat = svit.filter((s) => s.trim().length > 0);
+  if (!hledat.length) return tex;
+  const obal = (s: string) => hledat.reduce((acc, k) => (acc.includes(k) ? acc.split(k).join("\\colorbox{#FFE7B8}{\\(\\displaystyle " + k + "\\)}") : acc), s);
+  if (!tex.includes("$")) return obal(tex);
+  return tex
+    .split(/(\$[^$]+\$)/g)
+    .map((p) => (p.length > 1 && p.startsWith("$") && p.endsWith("$") ? "$" + obal(p.slice(1, -1)) + "$" : p))
+    .join("");
+}
+
+/** Části textu pro rozsvícení: [text, svítí?]. Hledá jen mimo $…$ (vzorce se nerozdělují). */
+export function rozdelProSvit(text: string, svit: string[]): [string, boolean][] {
+  const hledat = svit.filter((s) => s.trim().length > 0);
+  if (!hledat.length) return [[text, false]];
+  const vzorce: [number, number][] = [];
+  const re = /\$[^$]*\$/g;
+  for (let m = re.exec(text); m; m = re.exec(text)) vzorce.push([m.index, m.index + m[0].length]);
+  const uvnitr = (a: number, b: number) => vzorce.some(([x, y]) => a < y && b > x);
+  const useky: [number, number][] = [];
+  for (const s of hledat) {
+    let od = 0;
+    for (let i = text.indexOf(s, od); i >= 0; i = text.indexOf(s, od)) {
+      const j = i + s.length;
+      if (!uvnitr(i, j) && !useky.some(([x, y]) => i < y && j > x)) useky.push([i, j]);
+      od = j;
+    }
+  }
+  if (!useky.length) return [[text, false]];
+  useky.sort((a, b) => a[0] - b[0]);
+  const out: [string, boolean][] = [];
+  let k = 0;
+  for (const [a, b] of useky) {
+    if (a > k) out.push([text.slice(k, a), false]);
+    out.push([text.slice(a, b), true]);
+    k = b;
+  }
+  if (k < text.length) out.push([text.slice(k), false]);
+  return out;
+}
+
+/** Témata se zápisy nápověd: soubor se načte, až ho trénink potřebuje (nezvětšuje první načtení stránky). */
+const SOUBORY: Record<string, () => Promise<{ default: unknown }>> = {
+  zlomky: () => import("@/data/napovedy/zlomky.json"),
+};
+const cache = new Map<string, Promise<NapovedyTematu>>();
+/** Načte zápisy nápověd tématu (prázdné, když téma ještě žádné nemá). */
+export function nactiNapovedy(tema: string): Promise<NapovedyTematu> {
+  const nacti = SOUBORY[tema];
+  if (!nacti) return Promise.resolve({});
+  let p = cache.get(tema);
+  if (!p) {
+    p = nacti().then((m) => m.default as NapovedyTematu).catch(() => ({}));
+    cache.set(tema, p);
+  }
+  return p;
+}
