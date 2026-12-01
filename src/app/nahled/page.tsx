@@ -26,7 +26,7 @@ function Karta({ ex, i, total }: { ex: DBExample; i: number; total: number }) {
   const common = { example: ex, cardNumber: i + 1, total, onResult: noop, onSkip: noop };
   if (ex.konstrukce_scena) return <ConstructionMarkCard {...common} />;
   if (maVicOdpovedi(ex)) return <VicOdpovediCard {...common} />;
-  if (ex.moznosti && ex.moznosti.length > 0) return <MoznostiCard {...common} />;
+  if (ex.moznosti && ex.moznosti.length > 0) return <MoznostiCard {...common} napovedaPoKrocich />;
   if (ex.porovnani) return <ComparisonCard {...common} />;
   if (ex.kroky_volby && ex.kroky_volby.length > 0) return <ConstructionCard {...common} />;
   return <PracticeCard {...common} consecutiveCorrect={0} />;

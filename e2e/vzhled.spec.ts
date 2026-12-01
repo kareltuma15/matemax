@@ -38,16 +38,23 @@ test("výběr A–E: po správné odpovědi se odkrývání neukáže", async ({
   await expect(page.getByTestId("kroky-reseni")).toHaveCount(0);
 });
 
-test("psaná odpověď: po druhé chybě se vysvětlení otevře samo a jde po krocích", async ({ page }) => {
+test("psaná odpověď: od druhé chyby se otevírá vždy jen další stupeň nápovědy, nakonec řešení (Karel 1. 12. 2026)", async ({ page }) => {
   await page.goto(`/nahled?ids=${psana9.id}`);
   const pole = page.locator("form input").first();
   await pole.fill("987654");
   await pole.press("Enter");
   await expect(page.getByTestId("kroky-reseni")).toHaveCount(0);   // po první chybě může zkusit znovu, řešení je zavřené
-  await page.getByRole("button", { name: /Zkusit/ }).first().click();
-  await pole.fill("987654");
-  await pole.press("Enter");
-  await projdiKroky(page, psana9.reseni_kroky.length);
+  await expect(page.getByTestId("napoveda-stupen-1")).toHaveCount(0);
+  for (let pokus = 2; pokus <= 6; pokus++) {
+    const znovu = page.getByRole("button", { name: /Zkusit znovu/ });
+    if (!(await znovu.isVisible())) break;
+    await znovu.click();
+    await pole.fill("987654");
+    await pole.press("Enter");
+    await expect(page.getByTestId(`napoveda-stupen-${pokus - 1}`)).toBeVisible();
+  }
+  await expect(page.getByText("Tentokrát ne")).toBeVisible();
+  await expect(page.getByTestId("napoveda-vysledek")).toBeVisible();
 });
 
 test("více odpovědí: výsledek pravdy a nepravdy se vypíše slovy", async ({ page }) => {

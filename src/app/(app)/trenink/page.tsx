@@ -6,7 +6,7 @@ import { examples, allExamples, examples5, maVicOdpovedi } from "@/data/examples
 import { useTrida } from "@/lib/trida";
 import TreninkTemata from "@/components/TreninkTemata";
 import { SM2Card } from "@/types";
-import { createCard, reviewCard, isDue } from "@/lib/sm2";
+import { createCard, isDue } from "@/lib/sm2";
 import { loadProgress, saveProgress, recordActivity } from "@/lib/progress";
 import { remoteLogSession, remoteLogProcvicovani, remoteSyncXP, remoteSyncBadges, remoteSaveSM2Card, remoteSyncGamification, localSaveSession } from "@/lib/storage";
 import { trackEvent, merFunkci } from "@/lib/analytics";
@@ -71,6 +71,7 @@ import { nactiPlan, type PlanPoTestu } from "@/lib/plan-po-testu";
 import { zapocitejDarek, zbyva, DAREK_NA_TEMA } from "@/lib/ochutnavka";
 import OchutnavkaKonec from "@/components/OchutnavkaKonec";
 import { nastavRezim, ukonciRezim, posledniOdpoved } from "@/lib/odpovedi-log";
+import { kartaPoNapovede, krystalyPoNapovede } from "@/lib/napovedy";
 import { vyberPestre, rozhazTypy } from "@/lib/pestrost";
 import {
   klicUrovne, nactiUroven, ulozUroven, novyStav, vyhodnotOdpoved, chciTezsi, zeptatSe, predvybranaUroven,
@@ -547,6 +548,7 @@ function TreningPageInner() {
       napoprve: preskoceno ? null : po ? po.napoprve : wasCorrect,
       preskoceno: preskoceno || !!po?.preskoceno,
       napoveda: po?.napoveda,
+      napovedaUroven: po?.napovedaUroven,
       ms: vyhodnocenoMsRef.current,
       ocekavanoMs: ex.cas_sekund ? ex.cas_sekund * 1000 : null,
     });
@@ -843,9 +845,10 @@ function TreningPageInner() {
         darekPo = { ...darek, pouzito: { ...darek.pouzito, [example.tema]: Math.max((darek.pouzito[example.tema] ?? 0) + 1, lokal[example.tema] ?? 0) } };
         setDarek(darekPo);
       }
+      // Nápověda po krocích: stupeň 2 = úloha se vrátí dřív, 3 = za 2 dny, 4 (řešení) = zítra; krystaly plné do 2, za 3 polovina, za 4 nic
+      const stupenNapovedy = (exId && posledniOdpoved(exId)?.napovedaUroven) || 0;
       const existing = cards.find((c) => c.exampleId === exId) ?? createCard(exId);
-      const quality: 0 | 1 | 2 | 3 | 4 | 5 = wasCorrect ? 4 : 1;
-      const updated = reviewCard(existing, quality);
+      const updated = kartaPoNapovede(existing, wasCorrect, stupenNapovedy);
       const newCards = [...cards.filter((c) => c.exampleId !== exId), updated];
       setCards(newCards);
       saveCards(newCards);
@@ -866,17 +869,17 @@ function TreningPageInner() {
       // Sbírka: krystaly za odpověď (podle úrovně žáka v tématu, ne za tip naslepo)
       const vyber = !!(example?.moznosti?.length || example?.porovnani);
       const predtim = cards.find((c) => c.exampleId === exId);
-      krystalySezeniRef.current += odmenaZaOdpoved({
+      krystalySezeniRef.current += krystalyPoNapovede(odmenaZaOdpoved({
         napraveno: !!predtim && predtim.lastQuality < 3,
         spravne: wasCorrect,
         obtiznost: example?.obtiznost ?? 1,
         uroven: example ? unlockedMaxLevel(example.tema, cards, exById(), diagScores) : 1,
         ms: vyhodnocenoMsRef.current,
         vyber,
-      });
+      }), stupenNapovedy);
       // Combo: správně za sebou (rychlý tip u výběru combo nezvedne), krystaly za milník
       const rychlyTip = vyber && vyhodnocenoMsRef.current !== null && vyhodnocenoMsRef.current < MIN_MS_VYBER;
-      const combo = odmenaZaCombo(comboRef.current, wasCorrect, rychlyTip);
+      const combo = odmenaZaCombo(comboRef.current, wasCorrect, rychlyTip || stupenNapovedy >= 4);
       comboRef.current = combo.stav;
       krystalySezeniRef.current += combo.krystaly;
 
@@ -1538,6 +1541,7 @@ function TreningPageInner() {
           onResult={handleResult}
           onSkip={handleSkip}
           videoHint
+          napovedaPoKrocich={!urlBoss}
         />
       ) : currentExample.porovnani ? (
         <ComparisonCard
@@ -1563,6 +1567,7 @@ function TreningPageInner() {
           consecutiveCorrect={consecutiveCorrectRef.current}
           onResult={handleResult}
           onSkip={handleSkip}
+          napovedaPoKrocich={!urlBoss}
         />
       )}
     </>

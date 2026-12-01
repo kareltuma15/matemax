@@ -1,0 +1,3101 @@
+{
+ "ZLO_001": {
+  "kam": "Oba zlomky mají stejný jmenovatel. Co se pak sčítá?",
+  "svit": [
+   "\\frac{1}{3} + \\frac{1}{3}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{2}{7}$ + $\\frac{3}{7}$?",
+   "moznosti": [
+    "$\\frac{5}{7}$",
+    "$\\frac{6}{7}$",
+    "$\\frac{5}{14}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano, při stejném jmenovateli se sčítají jen čitatelé.",
+   "chyba": "Jmenovatel zůstává stejný, sečti jen čitatele."
+  }
+ },
+ "ZLO_002": {
+  "kam": "Jmenovatelé jsou stejné, sečti čitatele. Nezapomeň výsledek zkrátit.",
+  "svit": [
+   "\\frac{1}{4} + \\frac{1}{4}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{1}{8}$ + $\\frac{3}{8}$?",
+   "moznosti": [
+    "$\\frac{3}{8}$",
+    "$\\frac{4}{8}$",
+    "$\\frac{4}{16}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, při stejném jmenovateli se sčítají jen čitatelé.",
+   "chyba": "Jmenovatel zůstává stejný, sečti jen čitatele."
+  },
+  "kroky": [
+   "Jmenovatelé jsou stejné, sečteme čitatele: $1 + 1 = 2$, tedy $\\frac{2}{4}$.",
+   "Zkrátíme dvěma: $\\frac{2}{4} = \\frac{1}{2}$."
+  ]
+ },
+ "ZLO_003": {
+  "kam": "Stejný jmenovatel znamená, že stačí sečíst čitatele.",
+  "svit": [
+   "\\frac{2}{5} + \\frac{1}{5}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{3}{7}$ + $\\frac{2}{7}$?",
+   "moznosti": [
+    "$\\frac{5}{7}$",
+    "$\\frac{6}{7}$",
+    "$\\frac{5}{14}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano, při stejném jmenovateli se sčítají jen čitatelé.",
+   "chyba": "Jmenovatel zůstává stejný, sečti jen čitatele."
+  }
+ },
+ "ZLO_006": {
+  "kam": "Stejný jmenovatel: odečti čitatele a výsledek zkrať.",
+  "svit": [
+   "\\frac{3}{4} - \\frac{1}{4}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{5}{8}$ − $\\frac{2}{8}$?",
+   "moznosti": [
+    "$\\frac{3}{8}$",
+    "$\\frac{4}{8}$",
+    "$\\frac{3}{16}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano, při stejném jmenovateli se odčítají jen čitatelé.",
+   "chyba": "Jmenovatel zůstává stejný, odečti jen čitatele."
+  },
+  "kroky": [
+   "Jmenovatelé jsou stejné, odečteme čitatele: $3 - 1 = 2$, tedy $\\frac{2}{4}$.",
+   "Zkrátíme dvěma: $\\frac{2}{4} = \\frac{1}{2}$."
+  ]
+ },
+ "ZLO_007": {
+  "kam": "Jmenovatel je u obou 6. Odečti čitatele a pak zkus zkrátit.",
+  "svit": [
+   "\\frac{5}{6} - \\frac{1}{6}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{7}{9}$ − $\\frac{3}{9}$?",
+   "moznosti": [
+    "$\\frac{4}{9}$",
+    "$\\frac{5}{9}$",
+    "$\\frac{4}{18}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano, při stejném jmenovateli se odčítají jen čitatelé.",
+   "chyba": "Jmenovatel zůstává stejný, odečti jen čitatele."
+  },
+  "kroky": [
+   "Jmenovatelé jsou stejné, odečteme čitatele: $5 - 1 = 4$, tedy $\\frac{4}{6}$.",
+   "Zkrátíme dvěma: $\\frac{4}{6} = \\frac{2}{3}$."
+  ]
+ },
+ "SES_ZLO_01": {
+  "kam": "Obě části pizzy jsou v devítinách. Sečti, kolik devítin snědli dohromady, a výsledek zkrať.",
+  "svit": [
+   "\\frac{2}{9}",
+   "\\frac{4}{9}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{3}{10}$ + $\\frac{4}{10}$?",
+   "moznosti": [
+    "$\\frac{7}{10}$",
+    "$\\frac{7}{20}$",
+    "$\\frac{12}{10}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano, při stejném jmenovateli se sčítají jen čitatelé.",
+   "chyba": "Jmenovatel zůstává stejný, sečti jen čitatele."
+  },
+  "kroky": [
+   "Jmenovatel je u obou 9, sečteme čitatele: $2 + 4 = 6$, tedy $\\frac{6}{9}$.",
+   "Zkrátíme třemi: $\\frac{6}{9} = \\frac{2}{3}$."
+  ]
+ },
+ "SES_ZLO_02": {
+  "kam": "Stejný jmenovatel 10: odečti čitatele a výsledek zkrať.",
+  "svit": [
+   "\\frac{7}{10} − \\frac{3}{10}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{9}{12}$ − $\\frac{4}{12}$?",
+   "moznosti": [
+    "$\\frac{5}{12}$",
+    "$\\frac{5}{24}$",
+    "$\\frac{6}{12}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano, při stejném jmenovateli se odčítají jen čitatelé.",
+   "chyba": "Jmenovatel zůstává stejný, odečti jen čitatele."
+  },
+  "kroky": [
+   "Jmenovatel je u obou 10, odečteme čitatele: $7 - 3 = 4$, tedy $\\frac{4}{10}$.",
+   "Zkrátíme dvěma: $\\frac{4}{10} = \\frac{2}{5}$."
+  ]
+ },
+ "SES_ZLO_06": {
+  "kam": "Šestiny od šestin: odečti čitatele a zkrať.",
+  "svit": [
+   "\\frac{5}{6} − \\frac{1}{6}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{7}{10}$ − $\\frac{2}{10}$?",
+   "moznosti": [
+    "$\\frac{5}{10}$",
+    "$\\frac{5}{20}$",
+    "$\\frac{6}{10}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano, při stejném jmenovateli se odčítají jen čitatelé.",
+   "chyba": "Jmenovatel zůstává stejný, odečti jen čitatele."
+  },
+  "kroky": [
+   "Jmenovatel je u obou 6, odečteme čitatele: $5 - 1 = 4$, tedy $\\frac{4}{6}$.",
+   "Zkrátíme dvěma: $\\frac{4}{6} = \\frac{2}{3}$."
+  ]
+ },
+ "G05_01": {
+  "kam": "Modrá i červená část jsou v pětinách. Sečti pětiny.",
+  "svit": [
+   "\\frac{1}{5} + \\frac{2}{5}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{2}{7}$ + $\\frac{3}{7}$?",
+   "moznosti": [
+    "$\\frac{5}{7}$",
+    "$\\frac{6}{7}$",
+    "$\\frac{5}{14}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano, při stejném jmenovateli se sčítají jen čitatelé.",
+   "chyba": "Jmenovatel zůstává stejný, sečti jen čitatele."
+  }
+ },
+ "G05_02": {
+  "kam": "Čtvrtiny od čtvrtin: odečti čitatele a výsledek zkrať.",
+  "svit": [
+   "\\frac{3}{4} - \\frac{1}{4}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{5}{8}$ − $\\frac{1}{8}$?",
+   "moznosti": [
+    "$\\frac{4}{8}$",
+    "$\\frac{5}{8}$",
+    "$\\frac{4}{16}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano, při stejném jmenovateli se odčítají jen čitatelé.",
+   "chyba": "Jmenovatel zůstává stejný, odečti jen čitatele."
+  }
+ },
+ "G05_03": {
+  "kam": "Chybějící zlomek najdeš odečtením: od výsledku odečti to, co už máš.",
+  "svit": [
+   "\\frac{5}{6}",
+   "\\frac{1}{6} + \\square"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{7}{9}$ − $\\frac{3}{9}$?",
+   "moznosti": [
+    "$\\frac{4}{9}$",
+    "$\\frac{5}{9}$",
+    "$\\frac{4}{18}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano, při stejném jmenovateli se odčítají jen čitatelé.",
+   "chyba": "Jmenovatel zůstává stejný, odečti jen čitatele."
+  }
+ },
+ "ZLO_004": {
+  "kam": "Třetiny a čtvrtiny se sečíst nedají. Nejdřív najdi společný jmenovatel.",
+  "svit": [
+   "\\frac{1}{3}",
+   "\\frac{1}{4}"
+  ],
+  "zkus": {
+   "otazka": "Jaký je nejmenší společný jmenovatel pro jmenovatele 2 a 5?",
+   "moznosti": [
+    "7",
+    "10",
+    "20"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 10 je nejmenší číslo, které jde vydělit 2 i 5.",
+   "chyba": "Hledej nejmenší číslo, které jde vydělit 2 i 5. Zkus násobky většího z nich."
+  },
+  "kroky": [
+   "Najdeme nejmenší společný jmenovatel čísel 3 a 4: je to 12.",
+   "Převedeme: $\\frac{1}{3} = \\frac{4}{12}$ a $\\frac{1}{4} = \\frac{3}{12}$.",
+   "Sečteme čitatele: $\\frac{4}{12} + \\frac{3}{12} = \\frac{7}{12}$."
+  ]
+ },
+ "ZLO_005": {
+  "kam": "Šestka je násobek dvojky. Převeď polovinu na šestiny.",
+  "svit": [
+   "\\frac{1}{2}"
+  ],
+  "zkus": {
+   "otazka": "Rozšiř $\\frac{1}{3}$ na zlomek se jmenovatelem 6.",
+   "moznosti": [
+    "$\\frac{1}{6}$",
+    "$\\frac{2}{6}$",
+    "$\\frac{4}{6}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, čitatel i jmenovatel jsme vynásobili 2.",
+   "chyba": "Čitatel i jmenovatel vynásob stejným číslem: 6 : 3 = 2."
+  },
+  "kroky": [
+   "Najdeme nejmenší společný jmenovatel čísel 2 a 6: je to 6.",
+   "Převedeme: $\\frac{1}{2} = \\frac{3}{6}$ a $\\frac{1}{6} = \\frac{1}{6}$.",
+   "Sečteme čitatele: $\\frac{3}{6} + \\frac{1}{6} = \\frac{4}{6}$, zkrátíme 2: $\\frac{2}{3}$."
+  ]
+ },
+ "ZLO_008": {
+  "kam": "Čtyřka je násobek dvojky: převeď $\\frac{1}{2}$ na čtvrtiny.",
+  "svit": [
+   "\\frac{1}{2}"
+  ],
+  "zkus": {
+   "otazka": "Rozšiř $\\frac{1}{3}$ na zlomek se jmenovatelem 9.",
+   "moznosti": [
+    "$\\frac{1}{9}$",
+    "$\\frac{3}{9}$",
+    "$\\frac{7}{9}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, čitatel i jmenovatel jsme vynásobili 3.",
+   "chyba": "Čitatel i jmenovatel vynásob stejným číslem: 9 : 3 = 3."
+  },
+  "kroky": [
+   "Najdeme nejmenší společný jmenovatel čísel 4 a 2: je to 4.",
+   "Převedeme: $\\frac{3}{4} = \\frac{3}{4}$ a $\\frac{1}{2} = \\frac{2}{4}$.",
+   "Odečteme čitatele: $\\frac{3}{4} - \\frac{2}{4} = \\frac{1}{4}$."
+  ]
+ },
+ "ZLO_011": {
+  "kam": "Jmenovatelé 3 a 4 jsou různé. Jaký je jejich nejmenší společný násobek?",
+  "svit": [
+   "\\frac{2}{3}",
+   "\\frac{3}{4}"
+  ],
+  "zkus": {
+   "otazka": "Jaký je nejmenší společný jmenovatel pro jmenovatele 3 a 5?",
+   "moznosti": [
+    "8",
+    "15",
+    "30"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 15 je nejmenší číslo, které jde vydělit 3 i 5.",
+   "chyba": "Hledej nejmenší číslo, které jde vydělit 3 i 5. Zkus násobky většího z nich."
+  },
+  "kroky": [
+   "Najdeme nejmenší společný jmenovatel čísel 3 a 4: je to 12.",
+   "Převedeme: $\\frac{2}{3} = \\frac{8}{12}$ a $\\frac{3}{4} = \\frac{9}{12}$.",
+   "Sečteme čitatele: $\\frac{8}{12} + \\frac{9}{12} = \\frac{17}{12}$."
+  ]
+ },
+ "ZLO_012": {
+  "kam": "Čtvrtiny a pětiny: najdi společný jmenovatel a oba zlomky rozšiř.",
+  "svit": [
+   "\\frac{1}{4}",
+   "\\frac{2}{5}"
+  ],
+  "zkus": {
+   "otazka": "Jaký je nejmenší společný jmenovatel pro jmenovatele 3 a 4?",
+   "moznosti": [
+    "7",
+    "12",
+    "24"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 12 je nejmenší číslo, které jde vydělit 3 i 4.",
+   "chyba": "Hledej nejmenší číslo, které jde vydělit 3 i 4. Zkus násobky většího z nich."
+  },
+  "kroky": [
+   "Najdeme nejmenší společný jmenovatel čísel 4 a 5: je to 20.",
+   "Převedeme: $\\frac{1}{4} = \\frac{5}{20}$ a $\\frac{2}{5} = \\frac{8}{20}$.",
+   "Sečteme čitatele: $\\frac{5}{20} + \\frac{8}{20} = \\frac{13}{20}$."
+  ]
+ },
+ "ZLO_013": {
+  "kam": "Jmenovatelé 6 a 4. Pozor, nejmenší společný jmenovatel není 24.",
+  "svit": [
+   "\\frac{5}{6}",
+   "\\frac{3}{4}"
+  ],
+  "zkus": {
+   "otazka": "Jaký je nejmenší společný jmenovatel pro jmenovatele 6 a 8?",
+   "moznosti": [
+    "14",
+    "24",
+    "48"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 24 je nejmenší číslo, které jde vydělit 6 i 8.",
+   "chyba": "Hledej nejmenší číslo, které jde vydělit 6 i 8. Zkus násobky většího z nich."
+  },
+  "kroky": [
+   "Najdeme nejmenší společný jmenovatel čísel 6 a 4: je to 12.",
+   "Převedeme: $\\frac{5}{6} = \\frac{10}{12}$ a $\\frac{3}{4} = \\frac{9}{12}$.",
+   "Sečteme čitatele: $\\frac{10}{12} + \\frac{9}{12} = \\frac{19}{12}$."
+  ]
+ },
+ "ZLO_016": {
+  "kam": "Šestka je násobek trojky. Převeď $\\frac{2}{3}$ na šestiny.",
+  "svit": [
+   "\\frac{2}{3}"
+  ],
+  "zkus": {
+   "otazka": "Rozšiř $\\frac{1}{4}$ na zlomek se jmenovatelem 8.",
+   "moznosti": [
+    "$\\frac{1}{8}$",
+    "$\\frac{2}{8}$",
+    "$\\frac{5}{8}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, čitatel i jmenovatel jsme vynásobili 2.",
+   "chyba": "Čitatel i jmenovatel vynásob stejným číslem: 8 : 4 = 2."
+  },
+  "kroky": [
+   "Najdeme nejmenší společný jmenovatel čísel 6 a 3: je to 6.",
+   "Převedeme: $\\frac{5}{6} = \\frac{5}{6}$ a $\\frac{2}{3} = \\frac{4}{6}$.",
+   "Odečteme čitatele: $\\frac{5}{6} - \\frac{4}{6} = \\frac{1}{6}$."
+  ]
+ },
+ "ZLO_017": {
+  "kam": "Osmička je násobek čtyřky: převeď čtvrtiny na osminy.",
+  "svit": [
+   "\\frac{3}{4}"
+  ],
+  "zkus": {
+   "otazka": "Rozšiř $\\frac{2}{3}$ na zlomek se jmenovatelem 9.",
+   "moznosti": [
+    "$\\frac{2}{9}$",
+    "$\\frac{6}{9}$",
+    "$\\frac{8}{9}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, čitatel i jmenovatel jsme vynásobili 3.",
+   "chyba": "Čitatel i jmenovatel vynásob stejným číslem: 9 : 3 = 3."
+  },
+  "kroky": [
+   "Najdeme nejmenší společný jmenovatel čísel 8 a 4: je to 8.",
+   "Převedeme: $\\frac{7}{8} = \\frac{7}{8}$ a $\\frac{3}{4} = \\frac{6}{8}$.",
+   "Odečteme čitatele: $\\frac{7}{8} - \\frac{6}{8} = \\frac{1}{8}$."
+  ]
+ },
+ "ZLO_018": {
+  "kam": "Čtvrtiny a třetiny: společný jmenovatel je násobek 4 i 3.",
+  "svit": [
+   "\\frac{5}{4}",
+   "\\frac{2}{3}"
+  ],
+  "zkus": {
+   "otazka": "Jaký je nejmenší společný jmenovatel pro jmenovatele 3 a 5?",
+   "moznosti": [
+    "8",
+    "15",
+    "30"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 15 je nejmenší číslo, které jde vydělit 3 i 5.",
+   "chyba": "Hledej nejmenší číslo, které jde vydělit 3 i 5. Zkus násobky většího z nich."
+  },
+  "kroky": [
+   "Najdeme nejmenší společný jmenovatel čísel 4 a 3: je to 12.",
+   "Převedeme: $\\frac{5}{4} = \\frac{15}{12}$ a $\\frac{2}{3} = \\frac{8}{12}$.",
+   "Odečteme čitatele: $\\frac{15}{12} - \\frac{8}{12} = \\frac{7}{12}$."
+  ]
+ },
+ "ZLO_041": {
+  "kam": "Jmenovatelé 8 a 12. Hledej nejmenší číslo, které jde vydělit oběma.",
+  "svit": [
+   "\\frac{3}{8}",
+   "\\frac{5}{12}"
+  ],
+  "zkus": {
+   "otazka": "Jaký je nejmenší společný jmenovatel pro jmenovatele 6 a 8?",
+   "moznosti": [
+    "14",
+    "24",
+    "48"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 24 je nejmenší číslo, které jde vydělit 6 i 8.",
+   "chyba": "Hledej nejmenší číslo, které jde vydělit 6 i 8. Zkus násobky většího z nich."
+  },
+  "kroky": [
+   "Najdeme nejmenší společný jmenovatel čísel 8 a 12: je to 24.",
+   "Převedeme: $\\frac{3}{8} = \\frac{9}{24}$ a $\\frac{5}{12} = \\frac{10}{24}$.",
+   "Sečteme čitatele: $\\frac{9}{24} + \\frac{10}{24} = \\frac{19}{24}$."
+  ]
+ },
+ "ZLO_042": {
+  "kam": "Dvanáctiny a osminy: nejmenší společný jmenovatel je 24, ne 96.",
+  "svit": [
+   "\\frac{11}{12}",
+   "\\frac{3}{8}"
+  ],
+  "zkus": {
+   "otazka": "Jaký je nejmenší společný jmenovatel pro jmenovatele 6 a 9?",
+   "moznosti": [
+    "15",
+    "18",
+    "54"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 18 je nejmenší číslo, které jde vydělit 6 i 9.",
+   "chyba": "Hledej nejmenší číslo, které jde vydělit 6 i 9. Zkus násobky většího z nich."
+  },
+  "kroky": [
+   "Najdeme nejmenší společný jmenovatel čísel 12 a 8: je to 24.",
+   "Převedeme: $\\frac{11}{12} = \\frac{22}{24}$ a $\\frac{3}{8} = \\frac{9}{24}$.",
+   "Odečteme čitatele: $\\frac{22}{24} - \\frac{9}{24} = \\frac{13}{24}$."
+  ]
+ },
+ "ZLO_047": {
+  "kam": "Devítka je násobek trojky: převeď $\\frac{2}{3}$ na devítiny.",
+  "svit": [
+   "\\frac{2}{3}"
+  ],
+  "zkus": {
+   "otazka": "Rozšiř $\\frac{1}{3}$ na zlomek se jmenovatelem 9.",
+   "moznosti": [
+    "$\\frac{1}{9}$",
+    "$\\frac{3}{9}$",
+    "$\\frac{7}{9}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, čitatel i jmenovatel jsme vynásobili 3.",
+   "chyba": "Čitatel i jmenovatel vynásob stejným číslem: 9 : 3 = 3."
+  },
+  "kroky": [
+   "Najdeme nejmenší společný jmenovatel čísel 9 a 3: je to 9.",
+   "Převedeme: $\\frac{5}{9} = \\frac{5}{9}$ a $\\frac{2}{3} = \\frac{6}{9}$.",
+   "Sečteme čitatele: $\\frac{5}{9} + \\frac{6}{9} = \\frac{11}{9}$."
+  ]
+ },
+ "ZLO_048": {
+  "kam": "Desítka je násobek pětky. Převeď pětiny na desetiny a pak výsledek zkrať.",
+  "svit": [
+   "\\frac{4}{5}"
+  ],
+  "zkus": {
+   "otazka": "Rozšiř $\\frac{3}{5}$ na zlomek se jmenovatelem 10.",
+   "moznosti": [
+    "$\\frac{3}{10}$",
+    "$\\frac{6}{10}$",
+    "$\\frac{8}{10}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, čitatel i jmenovatel jsme vynásobili 2.",
+   "chyba": "Čitatel i jmenovatel vynásob stejným číslem: 10 : 5 = 2."
+  },
+  "kroky": [
+   "Najdeme nejmenší společný jmenovatel čísel 5 a 10: je to 10.",
+   "Převedeme: $\\frac{4}{5} = \\frac{8}{10}$ a $\\frac{3}{10} = \\frac{3}{10}$.",
+   "Odečteme čitatele: $\\frac{8}{10} - \\frac{3}{10} = \\frac{5}{10}$, zkrátíme 5: $\\frac{1}{2}$."
+  ]
+ },
+ "ZLO_014": {
+  "kam": "Tři různé jmenovatele 3, 4 a 6. Najdi číslo, které jde vydělit všemi třemi.",
+  "svit": [
+   "\\frac{2}{3} + \\frac{3}{4} - \\frac{1}{6}"
+  ],
+  "zkus": {
+   "otazka": "Jaký je nejmenší společný jmenovatel pro jmenovatele 4 a 6?",
+   "moznosti": [
+    "10",
+    "12",
+    "24"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 12 je nejmenší číslo, které jde vydělit 4 i 6.",
+   "chyba": "Hledej nejmenší číslo, které jde vydělit 4 i 6. Zkus násobky většího z nich."
+  },
+  "kroky": [
+   "Nejmenší společný jmenovatel čísel 3, 4, 6 je 12.",
+   "Převedeme: $\\frac{2}{3} = \\frac{8}{12}$, $\\frac{3}{4} = \\frac{9}{12}$, $\\frac{1}{6} = \\frac{2}{12}$.",
+   "Spočítáme čitatele: $\\frac{8}{12} + \\frac{9}{12} - \\frac{2}{12} = \\frac{15}{12}$, zkrátíme 3: $\\frac{5}{4}$."
+  ]
+ },
+ "ZLO_015": {
+  "kam": "Jmenovatelé 2, 3 a 6: šestka jde vydělit dvojkou i trojkou.",
+  "svit": [
+   "\\frac{1}{2} + \\frac{1}{3} + \\frac{1}{6}"
+  ],
+  "zkus": {
+   "otazka": "Rozšiř $\\frac{2}{3}$ na zlomek se jmenovatelem 6.",
+   "moznosti": [
+    "$\\frac{2}{6}$",
+    "$\\frac{4}{6}$",
+    "$\\frac{5}{6}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, čitatel i jmenovatel jsme vynásobili 2.",
+   "chyba": "Čitatel i jmenovatel vynásob stejným číslem: 6 : 3 = 2."
+  },
+  "kroky": [
+   "Nejmenší společný jmenovatel čísel 2, 3, 6 je 6.",
+   "Převedeme: $\\frac{1}{2} = \\frac{3}{6}$, $\\frac{1}{3} = \\frac{2}{6}$, $\\frac{1}{6} = \\frac{1}{6}$.",
+   "Spočítáme čitatele: $\\frac{3}{6} + \\frac{2}{6} + \\frac{1}{6} = \\frac{6}{6}$ $= 1$."
+  ]
+ },
+ "ZLO_035": {
+  "kam": "Jmenovatelé 6, 4 a 3. Jaké nejmenší číslo jde vydělit všemi?",
+  "svit": [
+   "\\frac{1}{6} + \\frac{1}{4} + \\frac{1}{3}"
+  ],
+  "zkus": {
+   "otazka": "Jaký je nejmenší společný jmenovatel pro jmenovatele 4 a 6?",
+   "moznosti": [
+    "10",
+    "12",
+    "24"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 12 je nejmenší číslo, které jde vydělit 4 i 6.",
+   "chyba": "Hledej nejmenší číslo, které jde vydělit 4 i 6. Zkus násobky většího z nich."
+  },
+  "kroky": [
+   "Nejmenší společný jmenovatel čísel 6, 4, 3 je 12.",
+   "Převedeme: $\\frac{1}{6} = \\frac{2}{12}$, $\\frac{1}{4} = \\frac{3}{12}$, $\\frac{1}{3} = \\frac{4}{12}$.",
+   "Spočítáme čitatele: $\\frac{2}{12} + \\frac{3}{12} + \\frac{4}{12} = \\frac{9}{12}$, zkrátíme 3: $\\frac{3}{4}$."
+  ]
+ },
+ "SES_ZLO_07": {
+  "kam": "Tři zlomky s jmenovateli 6, 4 a 8. Najdi společný jmenovatel pro všechny tři.",
+  "svit": [
+   "\\frac{5}{6}",
+   "\\frac{3}{4}",
+   "\\frac{1}{8}"
+  ],
+  "zkus": {
+   "otazka": "Jaký je nejmenší společný jmenovatel pro jmenovatele 6 a 8?",
+   "moznosti": [
+    "14",
+    "24",
+    "48"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 24 je nejmenší číslo, které jde vydělit 6 i 8.",
+   "chyba": "Hledej nejmenší číslo, které jde vydělit 6 i 8. Zkus násobky většího z nich."
+  },
+  "kroky": [
+   "Nejmenší společný jmenovatel čísel 6, 4, 8 je 24.",
+   "Převedeme: $\\frac{5}{6} = \\frac{20}{24}$, $\\frac{3}{4} = \\frac{18}{24}$, $\\frac{1}{8} = \\frac{3}{24}$.",
+   "Spočítáme čitatele: $\\frac{20}{24} - \\frac{18}{24} + \\frac{3}{24} = \\frac{5}{24}$."
+  ]
+ },
+ "G05_06": {
+  "kam": "Dvanáctka jde vydělit 6 i 3. Převeď všechno na dvanáctiny.",
+  "svit": [
+   "\\frac{5}{6}",
+   "\\frac{1}{3}"
+  ],
+  "zkus": {
+   "otazka": "Rozšiř $\\frac{2}{3}$ na zlomek se jmenovatelem 12.",
+   "moznosti": [
+    "$\\frac{2}{12}$",
+    "$\\frac{8}{12}$",
+    "$\\frac{11}{12}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, čitatel i jmenovatel jsme vynásobili 4.",
+   "chyba": "Čitatel i jmenovatel vynásob stejným číslem: 12 : 3 = 4."
+  }
+ },
+ "ZLO_061": {
+  "kam": "Čtyři zlomky se jmenovateli 3, 4, 6 a 8. Převeď je všechny na stejný jmenovatel a pak počítej zleva.",
+  "svit": [
+   "\\frac{2}{3} - \\frac{1}{4} + \\frac{5}{6} - \\frac{3}{8}"
+  ],
+  "zkus": {
+   "otazka": "Jaký je nejmenší společný jmenovatel pro jmenovatele 6 a 8?",
+   "moznosti": [
+    "14",
+    "24",
+    "48"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 24 je nejmenší číslo, které jde vydělit 6 i 8.",
+   "chyba": "Hledej nejmenší číslo, které jde vydělit 6 i 8. Zkus násobky většího z nich."
+  },
+  "kroky": [
+   "Nejmenší společný jmenovatel čísel 3, 4, 6, 8 je 24.",
+   "Převedeme: $\\frac{2}{3} = \\frac{16}{24}$, $\\frac{1}{4} = \\frac{6}{24}$, $\\frac{5}{6} = \\frac{20}{24}$, $\\frac{3}{8} = \\frac{9}{24}$.",
+   "Spočítáme čitatele: $\\frac{16}{24} - \\frac{6}{24} + \\frac{20}{24} - \\frac{9}{24} = \\frac{21}{24}$, zkrátíme 3: $\\frac{7}{8}$."
+  ]
+ },
+ "G05_07": {
+  "kam": "Nejdřív spočítej zvlášť součet a zvlášť rozdíl. Teprve pak je od sebe odečti.",
+  "svit": [
+   "\\frac{3}{8}",
+   "\\frac{1}{2}",
+   "\\frac{5}{6}",
+   "\\frac{1}{3}"
+  ],
+  "zkus": {
+   "otazka": "Rozšiř $\\frac{1}{2}$ na zlomek se jmenovatelem 8.",
+   "moznosti": [
+    "$\\frac{1}{8}$",
+    "$\\frac{4}{8}$",
+    "$\\frac{7}{8}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, čitatel i jmenovatel jsme vynásobili 4.",
+   "chyba": "Čitatel i jmenovatel vynásob stejným číslem: 8 : 2 = 4."
+  }
+ },
+ "G05_05": {
+  "kam": "Hledané číslo je rozdíl: od $\\frac{1}{4}$ odečti $-\\frac{3}{5}$. Odečíst záporné číslo je totéž jako přičíst kladné.",
+  "svit": [
+   "-\\frac{3}{5}",
+   "\\frac{1}{4}"
+  ],
+  "zkus": {
+   "otazka": "Jaký je nejmenší společný jmenovatel pro jmenovatele 4 a 3?",
+   "moznosti": [
+    "7",
+    "12",
+    "24"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 12 je nejmenší číslo, které jde vydělit 4 i 3.",
+   "chyba": "Hledej nejmenší číslo, které jde vydělit 4 i 3. Zkus násobky většího z nich."
+  }
+ },
+ "ZLO_009": {
+  "kam": "U násobení zlomků není potřeba společný jmenovatel. Násob přímo.",
+  "svit": [
+   "\\frac{1}{2} \\times \\frac{1}{3}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{1}{3}$ · $\\frac{1}{4}$? (zkrať, jestli to jde)",
+   "moznosti": [
+    "$\\frac{2}{7}$",
+    "$\\frac{4}{3}$",
+    "$\\frac{1}{12}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: čitatel krát čitatel, jmenovatel krát jmenovatel.",
+   "chyba": "Vynásob čitatele mezi sebou a jmenovatele mezi sebou."
+  }
+ },
+ "ZLO_010": {
+  "kam": "Násob čitatele a jmenovatele zvlášť. Trojka nahoře i dole se dá zkrátit hned.",
+  "svit": [
+   "\\frac{2}{3} \\times \\frac{3}{4}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{3}{5}$ · $\\frac{5}{6}$? (zkrať, jestli to jde)",
+   "moznosti": [
+    "$\\frac{1}{2}$",
+    "$\\frac{8}{11}$",
+    "$\\frac{18}{25}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: čitatel krát čitatel, jmenovatel krát jmenovatel.",
+   "chyba": "Vynásob čitatele mezi sebou a jmenovatele mezi sebou."
+  },
+  "kroky": [
+   "Násobíme čitatel čitatelem a jmenovatel jmenovatelem.",
+   "$\\frac{2 \\cdot 3}{3 \\cdot 4} = \\frac{6}{12}$",
+   "Zkrátíme 6: $\\frac{6}{12} = \\frac{1}{2}$."
+  ]
+ },
+ "ZLO_019": {
+  "kam": "Pětka je v čitateli i ve jmenovateli. Můžeš ji zkrátit ještě před násobením.",
+  "svit": [
+   "\\frac{3}{5} \\times \\frac{5}{6}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{2}{7}$ · $\\frac{7}{8}$? (zkrať, jestli to jde)",
+   "moznosti": [
+    "$\\frac{1}{4}$",
+    "$\\frac{9}{15}$",
+    "$\\frac{16}{49}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: čitatel krát čitatel, jmenovatel krát jmenovatel.",
+   "chyba": "Vynásob čitatele mezi sebou a jmenovatele mezi sebou."
+  },
+  "kroky": [
+   "Násobíme čitatel čitatelem a jmenovatel jmenovatelem.",
+   "$\\frac{3 \\cdot 5}{5 \\cdot 6} = \\frac{15}{30}$",
+   "Zkrátíme 15: $\\frac{15}{30} = \\frac{1}{2}$."
+  ]
+ },
+ "ZLO_020": {
+  "kam": "Sedmička nahoře i dole: zkrať ji předem a počítání bude snazší.",
+  "svit": [
+   "\\frac{4}{7} \\times \\frac{7}{8}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{3}{4}$ · $\\frac{4}{9}$? (zkrať, jestli to jde)",
+   "moznosti": [
+    "$\\frac{1}{3}$",
+    "$\\frac{7}{13}$",
+    "$\\frac{27}{16}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: čitatel krát čitatel, jmenovatel krát jmenovatel.",
+   "chyba": "Vynásob čitatele mezi sebou a jmenovatele mezi sebou."
+  },
+  "kroky": [
+   "Násobíme čitatel čitatelem a jmenovatel jmenovatelem.",
+   "$\\frac{4 \\cdot 7}{7 \\cdot 8} = \\frac{28}{56}$",
+   "Zkrátíme 28: $\\frac{28}{56} = \\frac{1}{2}$."
+  ]
+ },
+ "ZLO_021": {
+  "kam": "Násob čitatele a jmenovatele. Než začneš, podívej se, co jde zkrátit křížem.",
+  "svit": [
+   "\\frac{2}{3} \\times \\frac{9}{10}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{3}{4}$ · $\\frac{8}{9}$? (zkrať, jestli to jde)",
+   "moznosti": [
+    "$\\frac{2}{3}$",
+    "$\\frac{11}{13}$",
+    "$\\frac{27}{32}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: čitatel krát čitatel, jmenovatel krát jmenovatel.",
+   "chyba": "Vynásob čitatele mezi sebou a jmenovatele mezi sebou."
+  },
+  "kroky": [
+   "Násobíme čitatel čitatelem a jmenovatel jmenovatelem.",
+   "$\\frac{2 \\cdot 9}{3 \\cdot 10} = \\frac{18}{30}$",
+   "Zkrátíme 6: $\\frac{18}{30} = \\frac{3}{5}$."
+  ]
+ },
+ "ZLO_039": {
+  "kam": "Velká čísla nenásob hned. Nejdřív zkrať křížem: 5 s 25 a 12 s 6.",
+  "svit": [
+   "\\frac{5}{6} \\times \\frac{12}{25}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{3}{4}$ · $\\frac{8}{15}$? (zkrať, jestli to jde)",
+   "moznosti": [
+    "$\\frac{2}{5}$",
+    "$\\frac{11}{19}$",
+    "$\\frac{45}{32}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: čitatel krát čitatel, jmenovatel krát jmenovatel.",
+   "chyba": "Vynásob čitatele mezi sebou a jmenovatele mezi sebou."
+  },
+  "kroky": [
+   "Násobíme čitatel čitatelem a jmenovatel jmenovatelem.",
+   "$\\frac{5 \\cdot 12}{6 \\cdot 25} = \\frac{60}{150}$",
+   "Zkrátíme 30: $\\frac{60}{150} = \\frac{2}{5}$."
+  ]
+ },
+ "ZLO_050": {
+  "kam": "Než vynásobíš, zkrať křížem: 3 s 9 a 8 se 4.",
+  "svit": [
+   "\\frac{3}{4} \\times \\frac{8}{9}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{2}{5}$ · $\\frac{15}{16}$? (zkrať, jestli to jde)",
+   "moznosti": [
+    "$\\frac{3}{8}$",
+    "$\\frac{17}{21}$",
+    "$\\frac{32}{75}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: čitatel krát čitatel, jmenovatel krát jmenovatel.",
+   "chyba": "Vynásob čitatele mezi sebou a jmenovatele mezi sebou."
+  },
+  "kroky": [
+   "Násobíme čitatel čitatelem a jmenovatel jmenovatelem.",
+   "$\\frac{3 \\cdot 8}{4 \\cdot 9} = \\frac{24}{36}$",
+   "Zkrátíme 12: $\\frac{24}{36} = \\frac{2}{3}$."
+  ]
+ },
+ "SES_ZLO_05": {
+  "kam": "Násob čitatel čitatelem a jmenovatel jmenovatelem, potom zkrať.",
+  "svit": [
+   "\\frac{3}{5} \\cdot \\frac{1}{3}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{2}{7}$ · $\\frac{1}{2}$? (zkrať, jestli to jde)",
+   "moznosti": [
+    "$\\frac{1}{7}$",
+    "$\\frac{3}{9}$",
+    "$\\frac{4}{7}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: čitatel krát čitatel, jmenovatel krát jmenovatel.",
+   "chyba": "Vynásob čitatele mezi sebou a jmenovatele mezi sebou."
+  },
+  "kroky": [
+   "Násobíme čitatel čitatelem a jmenovatel jmenovatelem.",
+   "$\\frac{3 \\cdot 1}{5 \\cdot 3} = \\frac{3}{15}$",
+   "Zkrátíme 3: $\\frac{3}{15} = \\frac{1}{5}$."
+  ]
+ },
+ "G05_08": {
+  "kam": "Násobení zlomků: čitatel krát čitatel, jmenovatel krát jmenovatel.",
+  "svit": [
+   "\\frac{1}{2} \\cdot \\frac{3}{5}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{1}{3}$ · $\\frac{2}{5}$? (zkrať, jestli to jde)",
+   "moznosti": [
+    "$\\frac{3}{8}$",
+    "$\\frac{5}{6}$",
+    "$\\frac{2}{15}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: čitatel krát čitatel, jmenovatel krát jmenovatel.",
+   "chyba": "Vynásob čitatele mezi sebou a jmenovatele mezi sebou."
+  }
+ },
+ "G05_10": {
+  "kam": "Celé číslo 7 si představ jako $\\frac{7}{1}$. Co se pak zkrátí?",
+  "svit": [
+   "\\frac{2}{7} \\cdot 7"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{3}{5}$ · $\\frac{5}{1}$? (zkrať, jestli to jde)",
+   "moznosti": [
+    "$\\frac{3}{1}$",
+    "$\\frac{8}{6}$",
+    "$\\frac{3}{25}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: čitatel krát čitatel, jmenovatel krát jmenovatel.",
+   "chyba": "Vynásob čitatele mezi sebou a jmenovatele mezi sebou."
+  }
+ },
+ "ZLO_022": {
+  "kam": "Dělení zlomkem se převádí na násobení. Kterým zlomkem budeš násobit?",
+  "svit": [
+   "\\div \\frac{1}{2}"
+  ],
+  "zkus": {
+   "otazka": "Dělíš zlomkem $\\frac{2}{5}$. Jakým zlomkem budeš místo toho násobit?",
+   "moznosti": [
+    "$\\frac{2}{5}$",
+    "$\\frac{5}{2}$",
+    "$-\\frac{2}{5}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, dělit zlomkem znamená násobit převráceným zlomkem.",
+   "chyba": "Převrať zlomek: čitatel a jmenovatel si vymění místo."
+  },
+  "kroky": [
+   "Dělit zlomkem znamená násobit převráceným zlomkem: $\\frac{3}{4} : \\frac{1}{2} = \\frac{3}{4} \\cdot \\frac{2}{1}$.",
+   "$\\frac{3 \\cdot 2}{4 \\cdot 1} = \\frac{6}{4}$",
+   "Zkrátíme 2: $\\frac{3}{2}$."
+  ]
+ },
+ "ZLO_023": {
+  "kam": "Dělíš zlomkem $\\frac{4}{9}$: převrať ho a násob.",
+  "svit": [
+   "\\div \\frac{4}{9}"
+  ],
+  "zkus": {
+   "otazka": "Dělíš zlomkem $\\frac{3}{7}$. Jakým zlomkem budeš místo toho násobit?",
+   "moznosti": [
+    "$\\frac{3}{7}$",
+    "$\\frac{7}{3}$",
+    "$-\\frac{3}{7}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, dělit zlomkem znamená násobit převráceným zlomkem.",
+   "chyba": "Převrať zlomek: čitatel a jmenovatel si vymění místo."
+  },
+  "kroky": [
+   "Dělit zlomkem znamená násobit převráceným zlomkem: $\\frac{2}{3} : \\frac{4}{9} = \\frac{2}{3} \\cdot \\frac{9}{4}$.",
+   "$\\frac{2 \\cdot 9}{3 \\cdot 4} = \\frac{18}{12}$",
+   "Zkrátíme 6: $\\frac{3}{2}$."
+  ]
+ },
+ "ZLO_024": {
+  "kam": "Dělení převeď na násobení převráceným zlomkem. Pětky se pak zkrátí.",
+  "svit": [
+   "\\div \\frac{5}{4}"
+  ],
+  "zkus": {
+   "otazka": "Dělíš zlomkem $\\frac{5}{6}$. Jakým zlomkem budeš místo toho násobit?",
+   "moznosti": [
+    "$\\frac{5}{6}$",
+    "$\\frac{6}{5}$",
+    "$-\\frac{5}{6}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, dělit zlomkem znamená násobit převráceným zlomkem.",
+   "chyba": "Převrať zlomek: čitatel a jmenovatel si vymění místo."
+  },
+  "kroky": [
+   "Dělit zlomkem znamená násobit převráceným zlomkem: $\\frac{5}{8} : \\frac{5}{4} = \\frac{5}{8} \\cdot \\frac{4}{5}$.",
+   "$\\frac{5 \\cdot 4}{8 \\cdot 5} = \\frac{20}{40}$",
+   "Zkrátíme 20: $\\frac{1}{2}$."
+  ]
+ },
+ "ZLO_040": {
+  "kam": "Převrať dělitele $\\frac{7}{4}$ a násob. Sedmičky se zkrátí.",
+  "svit": [
+   "\\div \\frac{7}{4}"
+  ],
+  "zkus": {
+   "otazka": "Dělíš zlomkem $\\frac{3}{8}$. Jakým zlomkem budeš místo toho násobit?",
+   "moznosti": [
+    "$\\frac{3}{8}$",
+    "$\\frac{8}{3}$",
+    "$-\\frac{3}{8}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, dělit zlomkem znamená násobit převráceným zlomkem.",
+   "chyba": "Převrať zlomek: čitatel a jmenovatel si vymění místo."
+  },
+  "kroky": [
+   "Dělit zlomkem znamená násobit převráceným zlomkem: $\\frac{7}{8} : \\frac{7}{4} = \\frac{7}{8} \\cdot \\frac{4}{7}$.",
+   "$\\frac{7 \\cdot 4}{8 \\cdot 7} = \\frac{28}{56}$",
+   "Zkrátíme 28: $\\frac{1}{2}$."
+  ]
+ },
+ "G05_09": {
+  "kam": "Dělit zlomkem $\\frac{1}{2}$ je totéž jako násobit převráceným zlomkem.",
+  "svit": [
+   ": \\frac{1}{2}"
+  ],
+  "zkus": {
+   "otazka": "Dělíš zlomkem $\\frac{1}{3}$. Jakým zlomkem budeš místo toho násobit?",
+   "moznosti": [
+    "$\\frac{1}{3}$",
+    "$\\frac{3}{1}$",
+    "$-\\frac{1}{3}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, dělit zlomkem znamená násobit převráceným zlomkem.",
+   "chyba": "Převrať zlomek: čitatel a jmenovatel si vymění místo."
+  }
+ },
+ "G05_13": {
+  "kam": "Hledaný zlomek dostaneš dělením: výsledek děleno tím, co už znáš.",
+  "svit": [
+   "\\frac{8}{15}",
+   "\\frac{4}{9}"
+  ],
+  "zkus": {
+   "otazka": "Dělíš zlomkem $\\frac{8}{15}$. Jakým zlomkem budeš místo toho násobit?",
+   "moznosti": [
+    "$\\frac{15}{8}$",
+    "$\\frac{8}{15}$",
+    "$-\\frac{8}{15}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano, dělit zlomkem znamená násobit převráceným zlomkem.",
+   "chyba": "Převrať zlomek: čitatel a jmenovatel si vymění místo."
+  }
+ },
+ "G05_11": {
+  "kam": "Nejdřív závorka. Než začneš násobit, zkrať křížem 14 s 21 a 25 s 15.",
+  "svit": [
+   "\\left(\\frac{14}{15} \\cdot \\frac{25}{21}\\right)"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{14}{15}$ · $\\frac{5}{7}$? (zkrať, jestli to jde)",
+   "moznosti": [
+    "$\\frac{2}{3}$",
+    "$\\frac{19}{22}$",
+    "$\\frac{98}{75}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: čitatel krát čitatel, jmenovatel krát jmenovatel.",
+   "chyba": "Vynásob čitatele mezi sebou a jmenovatele mezi sebou."
+  }
+ },
+ "G05_12": {
+  "kam": "Dělení převeď na násobení převráceným zlomkem. Pak si všimni, kolik je v příkladu záporných čísel.",
+  "svit": [
+   ": \\frac{9}{8}"
+  ],
+  "zkus": {
+   "otazka": "Jaké znaménko má součin dvou záporných čísel?",
+   "moznosti": [
+    "+ (kladné)",
+    "− (záporné)",
+    "záleží na číslech"
+   ],
+   "spravna": 0,
+   "ok": "Ano, minus krát minus je plus.",
+   "chyba": "Dvě záporná čísla dají kladný součin."
+  }
+ },
+ "SES_ZLO_08": {
+  "kam": "Násobení má přednost před odčítáním. Začni součinem.",
+  "svit": [
+   "\\frac{3}{5} \\cdot \\frac{10}{9}"
+  ],
+  "zkus": {
+   "otazka": "Co spočítáš jako první v příkladu $\\frac{1}{2} + \\frac{1}{3} \\cdot 6$?",
+   "moznosti": [
+    "sčítání",
+    "násobení",
+    "zleva doprava"
+   ],
+   "spravna": 1,
+   "ok": "Ano, násobení a dělení mají přednost před sčítáním a odčítáním.",
+   "chyba": "Násobení a dělení mají přednost. Sčítá se až potom."
+  }
+ },
+ "ZLO3_01": {
+  "kam": "Nejdřív dělení a násobení, odčítání až nakonec. Dělení převeď na násobení převráceným zlomkem.",
+  "svit": [
+   "\\dfrac{8}{9} : \\dfrac{16}{15}",
+   "\\dfrac{5}{6} \\cdot \\dfrac{4}{5}"
+  ],
+  "zkus": {
+   "otazka": "Dělíš zlomkem $\\frac{16}{15}$. Jakým zlomkem budeš místo toho násobit?",
+   "moznosti": [
+    "$\\frac{15}{16}$",
+    "$\\frac{16}{15}$",
+    "$-\\frac{16}{15}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano, dělit zlomkem znamená násobit převráceným zlomkem.",
+   "chyba": "Převrať zlomek: čitatel a jmenovatel si vymění místo."
+  }
+ },
+ "ZLO3_02": {
+  "kam": "Desetinné číslo převeď na zlomek: $2{,}5$ jsou dvě a půl, tedy $\\frac{5}{2}$. Pak násobení před sčítáním.",
+  "svit": [
+   "(-2{,}5)"
+  ],
+  "zkus": {
+   "otazka": "Jaký zlomek je $0{,}5$?",
+   "moznosti": [
+    "$\\frac{1}{2}$",
+    "$\\frac{2}{1}$",
+    "$\\frac{1}{20}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano, $0{,}5$ = $\\frac{1}{2}$.",
+   "chyba": "Zapiš číslo jako desetiny nebo setiny a zkrať: $0{,}5$."
+  }
+ },
+ "ZLO3_09": {
+  "kam": "Dělení má přednost před odčítáním. Pozor na znaménko: odčítáš záporné číslo.",
+  "svit": [
+   "\\dfrac{5}{6} : \\left(-\\dfrac{10}{9}\\right)"
+  ],
+  "zkus": {
+   "otazka": "Dělíš zlomkem $\\frac{10}{9}$. Jakým zlomkem budeš místo toho násobit?",
+   "moznosti": [
+    "$\\frac{10}{9}$",
+    "$\\frac{9}{10}$",
+    "$-\\frac{10}{9}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, dělit zlomkem znamená násobit převráceným zlomkem.",
+   "chyba": "Převrať zlomek: čitatel a jmenovatel si vymění místo."
+  }
+ },
+ "ZLO_025": {
+  "kam": "Dvě celé jsou kolik čtvrtin? Přičti k nim ještě tři čtvrtiny.",
+  "svit": [
+   "2\\frac{3}{4}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $1\\frac{2}{5}$ jako nepravý zlomek?",
+   "moznosti": [
+    "$\\frac{3}{5}$",
+    "$\\frac{5}{5}$",
+    "$\\frac{7}{5}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1 · 5 + 2 = 7.",
+   "chyba": "Celou část vynásob jmenovatelem a přičti čitatel: 1 · 5 + 2."
+  }
+ },
+ "ZLO_026": {
+  "kam": "Kolik pětin jsou tři celé? Přičti k nim dvě pětiny.",
+  "svit": [
+   "3\\frac{2}{5}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $2\\frac{1}{3}$ jako nepravý zlomek?",
+   "moznosti": [
+    "$\\frac{3}{3}$",
+    "$\\frac{5}{3}$",
+    "$\\frac{7}{3}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 2 · 3 + 1 = 7.",
+   "chyba": "Celou část vynásob jmenovatelem a přičti čitatel: 2 · 3 + 1."
+  }
+ },
+ "ZLO_027": {
+  "kam": "Kolikrát se trojka vejde do sedmi? To jsou celé, zbytek je čitatel.",
+  "svit": [
+   "\\frac{7}{3}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{9}{4}$ jako smíšené číslo?",
+   "moznosti": [
+    "$1\\frac{2}{4}$",
+    "$2\\frac{1}{4}$",
+    "$3\\frac{1}{4}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 9 : 4 = 2, zbytek 1.",
+   "chyba": "Vyděl čitatel jmenovatelem: podíl jsou celé, zbytek je nový čitatel."
+  }
+ },
+ "ZLO_028": {
+  "kam": "Kolikrát se čtyřka vejde do jedenácti? Zbytek zůstane jako zlomek.",
+  "svit": [
+   "\\frac{11}{4}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{8}{3}$ jako smíšené číslo?",
+   "moznosti": [
+    "$2\\frac{2}{3}$",
+    "$3\\frac{2}{3}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 8 : 3 = 2, zbytek 2.",
+   "chyba": "Vyděl čitatel jmenovatelem: podíl jsou celé, zbytek je nový čitatel."
+  }
+ },
+ "SES_ZLO_04": {
+  "kam": "Vyděl 13 čtyřmi: podíl jsou celé, zbytek je čitatel.",
+  "svit": [
+   "\\frac{13}{4}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{11}{3}$ jako smíšené číslo?",
+   "moznosti": [
+    "$2\\frac{3}{3}$",
+    "$3\\frac{2}{3}$",
+    "$4\\frac{2}{3}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 11 : 3 = 3, zbytek 2.",
+   "chyba": "Vyděl čitatel jmenovatelem: podíl jsou celé, zbytek je nový čitatel."
+  }
+ },
+ "ZLO_031": {
+  "kam": "Obě smíšená čísla převeď na nepravé zlomky se stejným jmenovatelem, nebo sečti zvlášť celé a zvlášť zlomky.",
+  "svit": [
+   "3\\frac{1}{2}",
+   "1\\frac{3}{4}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $2\\frac{1}{2}$ jako nepravý zlomek?",
+   "moznosti": [
+    "$\\frac{3}{2}$",
+    "$\\frac{4}{2}$",
+    "$\\frac{5}{2}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 2 · 2 + 1 = 5.",
+   "chyba": "Celou část vynásob jmenovatelem a přičti čitatel: 2 · 2 + 1."
+  },
+  "kroky": [
+   "Sečteme celé: $3 + 1 = 4$.",
+   "Sečteme zlomky: $\\frac{1}{2} + \\frac{3}{4} = \\frac{2}{4} + \\frac{3}{4} = \\frac{5}{4} = 1\\frac{1}{4}$.",
+   "Dohromady: $4 + 1\\frac{1}{4} = 5\\frac{1}{4}$."
+  ]
+ },
+ "ZLO_032": {
+  "kam": "Převeď obě smíšená čísla na třetiny. Pak odečti čitatele.",
+  "svit": [
+   "5\\frac{1}{3}",
+   "2\\frac{2}{3}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $4\\frac{1}{3}$ jako nepravý zlomek?",
+   "moznosti": [
+    "$\\frac{5}{3}$",
+    "$\\frac{7}{3}$",
+    "$\\frac{13}{3}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 4 · 3 + 1 = 13.",
+   "chyba": "Celou část vynásob jmenovatelem a přičti čitatel: 4 · 3 + 1."
+  },
+  "kroky": [
+   "Převedeme na nepravé zlomky: $5\\frac{1}{3} = \\frac{16}{3}$ a $2\\frac{2}{3} = \\frac{8}{3}$.",
+   "Odečteme: $\\frac{16}{3} - \\frac{8}{3} = \\frac{8}{3}$.",
+   "Převedeme zpět: $\\frac{8}{3} = 2\\frac{2}{3}$."
+  ]
+ },
+ "ZLO_033": {
+  "kam": "Smíšené číslo nejdřív převeď na nepravý zlomek. Pak násob.",
+  "svit": [
+   "1\\frac{1}{2}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $2\\frac{1}{2}$ jako nepravý zlomek?",
+   "moznosti": [
+    "$\\frac{3}{2}$",
+    "$\\frac{4}{2}$",
+    "$\\frac{5}{2}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 2 · 2 + 1 = 5.",
+   "chyba": "Celou část vynásob jmenovatelem a přičti čitatel: 2 · 2 + 1."
+  },
+  "kroky": [
+   "Převedeme: $1\\frac{1}{2} = \\frac{3}{2}$.",
+   "Násobíme: $\\frac{3}{2} \\cdot \\frac{2}{3} = \\frac{6}{6}$.",
+   "$\\frac{6}{6} = 1$."
+  ]
+ },
+ "ZLO_034": {
+  "kam": "Převeď $2\\frac{1}{4}$ na čtvrtiny a dělení na násobení převráceným zlomkem.",
+  "svit": [
+   "2\\frac{1}{4}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $1\\frac{3}{4}$ jako nepravý zlomek?",
+   "moznosti": [
+    "$\\frac{1}{4}$",
+    "$\\frac{4}{4}$",
+    "$\\frac{7}{4}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1 · 4 + 3 = 7.",
+   "chyba": "Celou část vynásob jmenovatelem a přičti čitatel: 1 · 4 + 3."
+  },
+  "kroky": [
+   "Převedeme: $2\\frac{1}{4} = \\frac{9}{4}$.",
+   "Dělení je násobení převráceným: $\\frac{9}{4} \\cdot \\frac{4}{3} = \\frac{36}{12}$.",
+   "$\\frac{36}{12} = 3$."
+  ]
+ },
+ "ZLO_043": {
+  "kam": "Převeď obě čísla na nepravé zlomky. Potom najdi společný jmenovatel.",
+  "svit": [
+   "2\\frac{3}{4}",
+   "1\\frac{1}{2}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $1\\frac{3}{4}$ jako nepravý zlomek?",
+   "moznosti": [
+    "$\\frac{1}{4}$",
+    "$\\frac{4}{4}$",
+    "$\\frac{7}{4}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1 · 4 + 3 = 7.",
+   "chyba": "Celou část vynásob jmenovatelem a přičti čitatel: 1 · 4 + 3."
+  },
+  "kroky": [
+   "Převedeme: $2\\frac{3}{4} = \\frac{11}{4}$ a $1\\frac{1}{2} = \\frac{3}{2} = \\frac{6}{4}$.",
+   "Sečteme: $\\frac{11}{4} + \\frac{6}{4} = \\frac{17}{4}$.",
+   "Převedeme zpět: $\\frac{17}{4} = 4\\frac{1}{4}$."
+  ]
+ },
+ "ZLO_044": {
+  "kam": "Obě čísla jsou v třetinách. Převeď je na nepravé zlomky a odečti.",
+  "svit": [
+   "3\\frac{1}{3}",
+   "1\\frac{2}{3}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $2\\frac{2}{3}$ jako nepravý zlomek?",
+   "moznosti": [
+    "$\\frac{4}{3}$",
+    "$\\frac{7}{3}$",
+    "$\\frac{8}{3}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 2 · 3 + 2 = 8.",
+   "chyba": "Celou část vynásob jmenovatelem a přičti čitatel: 2 · 3 + 2."
+  },
+  "kroky": [
+   "Převedeme: $3\\frac{1}{3} = \\frac{10}{3}$ a $1\\frac{2}{3} = \\frac{5}{3}$.",
+   "Odečteme: $\\frac{10}{3} - \\frac{5}{3} = \\frac{5}{3}$.",
+   "Převedeme zpět: $\\frac{5}{3} = 1\\frac{2}{3}$."
+  ]
+ },
+ "ZLO_045": {
+  "kam": "Smíšená čísla se nenásobí po částech. Nejdřív z obou udělej nepravé zlomky.",
+  "svit": [
+   "2\\frac{1}{5}",
+   "1\\frac{2}{3}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $1\\frac{3}{5}$ jako nepravý zlomek?",
+   "moznosti": [
+    "$\\frac{2}{5}$",
+    "$\\frac{4}{5}$",
+    "$\\frac{8}{5}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1 · 5 + 3 = 8.",
+   "chyba": "Celou část vynásob jmenovatelem a přičti čitatel: 1 · 5 + 3."
+  },
+  "kroky": [
+   "Převedeme: $2\\frac{1}{5} = \\frac{11}{5}$ a $1\\frac{2}{3} = \\frac{5}{3}$.",
+   "Násobíme a pětky zkrátíme: $\\frac{11}{5} \\cdot \\frac{5}{3} = \\frac{11}{3}$.",
+   "Převedeme zpět: $\\frac{11}{3} = 3\\frac{2}{3}$."
+  ]
+ },
+ "ZLO_046": {
+  "kam": "Převeď obě smíšená čísla na nepravé zlomky a dělení na násobení převráceným.",
+  "svit": [
+   "3\\frac{3}{4}",
+   "1\\frac{1}{2}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $2\\frac{1}{4}$ jako nepravý zlomek?",
+   "moznosti": [
+    "$\\frac{3}{4}$",
+    "$\\frac{6}{4}$",
+    "$\\frac{9}{4}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 2 · 4 + 1 = 9.",
+   "chyba": "Celou část vynásob jmenovatelem a přičti čitatel: 2 · 4 + 1."
+  },
+  "kroky": [
+   "Převedeme: $3\\frac{3}{4} = \\frac{15}{4}$ a $1\\frac{1}{2} = \\frac{3}{2}$.",
+   "Násobíme převráceným: $\\frac{15}{4} \\cdot \\frac{2}{3} = \\frac{30}{12} = \\frac{5}{2}$.",
+   "Převedeme zpět: $\\frac{5}{2} = 2\\frac{1}{2}$."
+  ]
+ },
+ "SES_ZLO_09": {
+  "kam": "Smíšená čísla převeď na nepravé zlomky. Čtvrtiny a třetiny pak převeď na dvanáctiny.",
+  "svit": [
+   "\\frac{1}{4}",
+   "\\frac{2}{3}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $1\\frac{3}{4}$ jako nepravý zlomek?",
+   "moznosti": [
+    "$\\frac{1}{4}$",
+    "$\\frac{4}{4}$",
+    "$\\frac{7}{4}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1 · 4 + 3 = 7.",
+   "chyba": "Celou část vynásob jmenovatelem a přičti čitatel: 1 · 4 + 3."
+  }
+ },
+ "G05_04": {
+  "kam": "Vidíš smíšená čísla? Nejdřív z nich udělej nepravé zlomky, pak hledej společný jmenovatel.",
+  "svit": [
+   "2\\frac{1}{3}",
+   "1\\frac{5}{6}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $1\\frac{5}{6}$ jako nepravý zlomek?",
+   "moznosti": [
+    "$\\frac{1}{6}$",
+    "$\\frac{6}{6}$",
+    "$\\frac{11}{6}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1 · 6 + 5 = 11.",
+   "chyba": "Celou část vynásob jmenovatelem a přičti čitatel: 1 · 6 + 5."
+  }
+ },
+ "G05_14": {
+  "kam": "Obě smíšená čísla převeď na pětiny. Pak dělení jako násobení převráceným zlomkem.",
+  "svit": [
+   "1\\frac{3}{5}",
+   "2\\frac{2}{5}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $2\\frac{1}{5}$ jako nepravý zlomek?",
+   "moznosti": [
+    "$\\frac{3}{5}$",
+    "$\\frac{7}{5}$",
+    "$\\frac{11}{5}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 2 · 5 + 1 = 11.",
+   "chyba": "Celou část vynásob jmenovatelem a přičti čitatel: 2 · 5 + 1."
+  }
+ },
+ "ZLO3_04": {
+  "kam": "Nejdřív závorka. Smíšená čísla převeď na nepravé zlomky.",
+  "svit": [
+   "\\left(1\\dfrac{1}{2} - \\dfrac{5}{6}\\right)",
+   "2\\dfrac{1}{4}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $1\\frac{1}{2}$ jako nepravý zlomek?",
+   "moznosti": [
+    "$\\frac{1}{2}$",
+    "$\\frac{2}{2}$",
+    "$\\frac{3}{2}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1 · 2 + 1 = 3.",
+   "chyba": "Celou část vynásob jmenovatelem a přičti čitatel: 1 · 2 + 1."
+  }
+ },
+ "SES_ZLO_16": {
+  "kam": "Začni čitatelem velkého zlomku: převeď $2\\frac{1}{3}$ na šestiny. Velká zlomková čára znamená dělení.",
+  "svit": [
+   "2\\frac{1}{3} - \\frac{5}{6}"
+  ],
+  "zkus": {
+   "otazka": "Složený zlomek $\\dfrac{\\frac{1}{2}}{\\frac{3}{4}}$ znamená…",
+   "moznosti": [
+    "$\\frac{1}{2} - \\frac{3}{4}$",
+    "$\\frac{1}{2} : \\frac{3}{4}$",
+    "$\\frac{1}{2} \\cdot \\frac{3}{4}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, hlavní zlomková čára znamená dělení: horní část děleno dolní.",
+   "chyba": "Hlavní zlomková čára znamená dělení: čitatel děleno jmenovatelem."
+  }
+ },
+ "ZLO_029": {
+  "kam": "Najdi největší číslo, kterým jde vydělit 12 i 18.",
+  "svit": [
+   "\\frac{12}{18}"
+  ],
+  "zkus": {
+   "otazka": "Jakým největším číslem jde zkrátit $\\frac{16}{24}$?",
+   "moznosti": [
+    "2",
+    "8",
+    "16"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 8 dělí 16 i 24 a větší společný dělitel nemají.",
+   "chyba": "Hledej největší číslo, kterým jde vydělit 16 i 24."
+  },
+  "kroky": [
+   "Hledáme největšího společného dělitele čísel 12 a 18: je to 6.",
+   "Vydělíme čitatel i jmenovatel: $12 : 6 = 2$, $18 : 6 = 3$.",
+   "Základní tvar: $\\frac{2}{3}$."
+  ]
+ },
+ "ZLO_030": {
+  "kam": "Číslo 15 i 25 končí pětkou nebo nulou. Čím je tedy obě vydělíš?",
+  "svit": [
+   "\\frac{15}{25}"
+  ],
+  "zkus": {
+   "otazka": "Jakým největším číslem jde zkrátit $\\frac{14}{21}$?",
+   "moznosti": [
+    "7",
+    "8",
+    "14"
+   ],
+   "spravna": 0,
+   "ok": "Ano, 7 dělí 14 i 21 a větší společný dělitel nemají.",
+   "chyba": "Hledej největší číslo, kterým jde vydělit 14 i 21."
+  },
+  "kroky": [
+   "Hledáme největšího společného dělitele čísel 15 a 25: je to 5.",
+   "Vydělíme čitatel i jmenovatel: $15 : 5 = 3$, $25 : 5 = 5$.",
+   "Základní tvar: $\\frac{3}{5}$."
+  ]
+ },
+ "ZLO_038": {
+  "kam": "Najdi největšího společného dělitele 24 a 36. Klidně zkracuj po menších krocích.",
+  "svit": [
+   "\\frac{24}{36}"
+  ],
+  "zkus": {
+   "otazka": "Jakým největším číslem jde zkrátit $\\frac{18}{30}$?",
+   "moznosti": [
+    "2",
+    "6",
+    "12"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 6 dělí 18 i 30 a větší společný dělitel nemají.",
+   "chyba": "Hledej největší číslo, kterým jde vydělit 18 i 30."
+  },
+  "kroky": [
+   "Hledáme největšího společného dělitele čísel 24 a 36: je to 12.",
+   "Vydělíme čitatel i jmenovatel: $24 : 12 = 2$, $36 : 12 = 3$.",
+   "Základní tvar: $\\frac{2}{3}$."
+  ]
+ },
+ "ZLO_049": {
+  "kam": "Velká čísla zkracuj postupně: nejdřív třeba dvěma, pak dál.",
+  "svit": [
+   "\\frac{48}{72}"
+  ],
+  "zkus": {
+   "otazka": "Jakým největším číslem jde zkrátit $\\frac{36}{48}$?",
+   "moznosti": [
+    "2",
+    "12",
+    "24"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 12 dělí 36 i 48 a větší společný dělitel nemají.",
+   "chyba": "Hledej největší číslo, kterým jde vydělit 36 i 48."
+  },
+  "kroky": [
+   "Hledáme největšího společného dělitele čísel 48 a 72: je to 24.",
+   "Vydělíme čitatel i jmenovatel: $48 : 24 = 2$, $72 : 24 = 3$.",
+   "Základní tvar: $\\frac{2}{3}$."
+  ]
+ },
+ "SES_ZLO_03": {
+  "kam": "Které největší číslo dělí 18 i 24?",
+  "svit": [
+   "\\frac{18}{24}"
+  ],
+  "zkus": {
+   "otazka": "Jakým největším číslem jde zkrátit $\\frac{20}{30}$?",
+   "moznosti": [
+    "2",
+    "10",
+    "20"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 10 dělí 20 i 30 a větší společný dělitel nemají.",
+   "chyba": "Hledej největší číslo, kterým jde vydělit 20 i 30."
+  },
+  "kroky": [
+   "Hledáme největšího společného dělitele čísel 18 a 24: je to 6.",
+   "Vydělíme čitatel i jmenovatel: $18 : 6 = 3$, $24 : 6 = 4$.",
+   "Základní tvar: $\\frac{3}{4}$."
+  ]
+ },
+ "G05_15": {
+  "kam": "Šestka i devítka jsou v násobilce trojky.",
+  "svit": [
+   "\\frac{6}{9}"
+  ],
+  "zkus": {
+   "otazka": "Jakým největším číslem jde zkrátit $\\frac{10}{15}$?",
+   "moznosti": [
+    "5",
+    "6",
+    "10"
+   ],
+   "spravna": 0,
+   "ok": "Ano, 5 dělí 10 i 15 a větší společný dělitel nemají.",
+   "chyba": "Hledej největší číslo, kterým jde vydělit 10 i 15."
+  }
+ },
+ "ZLO_036": {
+  "kam": "Převeď oba zlomky na stejný jmenovatel. Pak stačí porovnat čitatele.",
+  "svit": [
+   "\\frac{3}{4}",
+   "\\frac{5}{6}"
+  ],
+  "zkus": {
+   "otazka": "Který zlomek je větší: $\\frac{2}{3}$, nebo $\\frac{3}{5}$?",
+   "moznosti": [
+    "jsou stejné",
+    "$\\frac{2}{3}$",
+    "$\\frac{3}{5}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano. Po převedení na 15-tiny: $\\frac{10}{15}$ a $\\frac{9}{15}$.",
+   "chyba": "Převeď oba zlomky na stejný jmenovatel 15 a porovnej čitatele."
+  }
+ },
+ "ZLO_037": {
+  "kam": "Osminy a šestiny: převeď je na čtyřiadvacetiny a porovnej čitatele.",
+  "svit": [
+   "\\frac{7}{8}",
+   "\\frac{5}{6}"
+  ],
+  "zkus": {
+   "otazka": "Který zlomek je větší: $\\frac{3}{4}$, nebo $\\frac{4}{5}$?",
+   "moznosti": [
+    "jsou stejné",
+    "$\\frac{3}{4}$",
+    "$\\frac{4}{5}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano. Po převedení na 20-tiny: $\\frac{15}{20}$ a $\\frac{16}{20}$.",
+   "chyba": "Převeď oba zlomky na stejný jmenovatel 20 a porovnej čitatele."
+  }
+ },
+ "ZLO_P01": {
+  "kam": "Jmenovatelé jsou stejné. Rozhoduje jen čitatel.",
+  "svit": [
+   "\\frac{2}{5}",
+   "\\frac{3}{5}"
+  ],
+  "zkus": {
+   "otazka": "Který zlomek je větší: $\\frac{4}{7}$, nebo $\\frac{6}{7}$?",
+   "moznosti": [
+    "jsou stejné",
+    "$\\frac{4}{7}$",
+    "$\\frac{6}{7}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano. Po převedení na 7-tiny: $\\frac{4}{7}$ a $\\frac{6}{7}$.",
+   "chyba": "Převeď oba zlomky na stejný jmenovatel 7 a porovnej čitatele."
+  }
+ },
+ "ZLO_P02": {
+  "kam": "Stejný čitatel: představ si koláč rozdělený na 2 a na 3 díly. Který díl je větší?",
+  "svit": [
+   "\\frac{1}{2}",
+   "\\frac{1}{3}"
+  ],
+  "zkus": {
+   "otazka": "Který zlomek je větší: $\\frac{1}{4}$, nebo $\\frac{1}{5}$?",
+   "moznosti": [
+    "jsou stejné",
+    "$\\frac{1}{4}$",
+    "$\\frac{1}{5}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano. Po převedení na 20-tiny: $\\frac{5}{20}$ a $\\frac{4}{20}$.",
+   "chyba": "Převeď oba zlomky na stejný jmenovatel 20 a porovnej čitatele."
+  }
+ },
+ "ZLO_P03": {
+  "kam": "Převeď zlomek na desetinné číslo: kolik je 3 děleno 4?",
+  "svit": [
+   "\\frac{3}{4}"
+  ],
+  "zkus": {
+   "otazka": "Jaký zlomek je $0{,}25$?",
+   "moznosti": [
+    "$\\frac{1}{4}$",
+    "$\\frac{4}{1}$",
+    "$\\frac{1}{40}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano, $0{,}25$ = $\\frac{1}{4}$.",
+   "chyba": "Zapiš číslo jako desetiny nebo setiny a zkrať: $0{,}25$."
+  }
+ },
+ "ZLO_P04": {
+  "kam": "Zlomek převeď na desetinné číslo vydělením čitatele jmenovatelem.",
+  "svit": [
+   "\\frac{2}{3}"
+  ],
+  "zkus": {
+   "otazka": "Jaký zlomek je $0{,}2$?",
+   "moznosti": [
+    "$\\frac{1}{5}$",
+    "$\\frac{5}{1}$",
+    "$\\frac{1}{50}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano, $0{,}2$ = $\\frac{1}{5}$.",
+   "chyba": "Zapiš číslo jako desetiny nebo setiny a zkrať: $0{,}2$."
+  }
+ },
+ "ZLO_P05": {
+  "kam": "Sedminy a desetiny: převeď je na stejný jmenovatel 70.",
+  "svit": [
+   "\\frac{5}{7}",
+   "\\frac{7}{10}"
+  ],
+  "zkus": {
+   "otazka": "Který zlomek je větší: $\\frac{3}{7}$, nebo $\\frac{2}{5}$?",
+   "moznosti": [
+    "jsou stejné",
+    "$\\frac{2}{5}$",
+    "$\\frac{3}{7}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano. Po převedení na 35-tiny: $\\frac{15}{35}$ a $\\frac{14}{35}$.",
+   "chyba": "Převeď oba zlomky na stejný jmenovatel 35 a porovnej čitatele."
+  }
+ },
+ "ZLO_P06": {
+  "kam": "U záporných čísel je větší to, které leží blíž nule. Porovnej nejdřív $\\frac{2}{3}$ a $\\frac{3}{4}$ bez minusu.",
+  "svit": [
+   "-\\frac{2}{3}",
+   "-\\frac{3}{4}"
+  ],
+  "zkus": {
+   "otazka": "Který zlomek je větší: $\\frac{3}{5}$, nebo $\\frac{2}{3}$?",
+   "moznosti": [
+    "jsou stejné",
+    "$\\frac{2}{3}$",
+    "$\\frac{3}{5}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano. Po převedení na 15-tiny: $\\frac{9}{15}$ a $\\frac{10}{15}$.",
+   "chyba": "Převeď oba zlomky na stejný jmenovatel 15 a porovnej čitatele."
+  }
+ },
+ "G05_17": {
+  "kam": "Převeď poloviny i třetiny na šestiny a porovnej čitatele.",
+  "zkus": {
+   "otazka": "Který zlomek je větší: $\\frac{2}{5}$, nebo $\\frac{1}{3}$?",
+   "moznosti": [
+    "jsou stejné",
+    "$\\frac{1}{3}$",
+    "$\\frac{2}{5}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano. Po převedení na 15-tiny: $\\frac{6}{15}$ a $\\frac{5}{15}$.",
+   "chyba": "Převeď oba zlomky na stejný jmenovatel 15 a porovnej čitatele."
+  }
+ },
+ "G05_18": {
+  "kam": "Všechny možnosti jsou záporné. Nejmenší je ta, která je nejdál od nuly. Převeď je na dvanáctiny.",
+  "zkus": {
+   "otazka": "Který zlomek je větší: $\\frac{5}{6}$, nebo $\\frac{3}{4}$?",
+   "moznosti": [
+    "jsou stejné",
+    "$\\frac{3}{4}$",
+    "$\\frac{5}{6}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano. Po převedení na 12-tiny: $\\frac{10}{12}$ a $\\frac{9}{12}$.",
+   "chyba": "Převeď oba zlomky na stejný jmenovatel 12 a porovnej čitatele."
+  }
+ },
+ "G05_66": {
+  "kam": "Převeď všechny tři zlomky na stejný jmenovatel. Pak je seřaď podle čitatele.",
+  "svit": [
+   "\\frac{5}{8}",
+   "\\frac{3}{5}",
+   "\\frac{7}{12}"
+  ],
+  "zkus": {
+   "otazka": "Který zlomek je větší: $\\frac{5}{8}$, nebo $\\frac{3}{5}$?",
+   "moznosti": [
+    "jsou stejné",
+    "$\\frac{3}{5}$",
+    "$\\frac{5}{8}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano. Po převedení na 40-tiny: $\\frac{25}{40}$ a $\\frac{24}{40}$.",
+   "chyba": "Převeď oba zlomky na stejný jmenovatel 40 a porovnej čitatele."
+  }
+ },
+ "ZLO_065": {
+  "kam": "Tři zlomky porovnáš, když je převedeš na stejný jmenovatel. Jmenovatelé 4, 3 a 10 mají společný násobek 60.",
+  "svit": [
+   "\\frac{3}{4}, \\frac{2}{3}, \\frac{7}{10}"
+  ],
+  "zkus": {
+   "otazka": "Který zlomek je větší: $\\frac{2}{3}$, nebo $\\frac{7}{10}$?",
+   "moznosti": [
+    "jsou stejné",
+    "$\\frac{2}{3}$",
+    "$\\frac{7}{10}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano. Po převedení na 30-tiny: $\\frac{20}{30}$ a $\\frac{21}{30}$.",
+   "chyba": "Převeď oba zlomky na stejný jmenovatel 30 a porovnej čitatele."
+  }
+ },
+ "ZLN1_01": {
+  "kam": "Spočítej, na kolik stejných dílů je obdélník rozdělený a kolik z nich je šedých.",
+  "svit": [
+   "šedá"
+  ],
+  "zkus": {
+   "otazka": "Kolik zbude z celku, když se vezme $\\frac{3}{8}$?",
+   "moznosti": [
+    "$\\frac{3}{8}$",
+    "$\\frac{5}{8}$",
+    "$\\frac{5}{16}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano: celek je $\\frac{8}{8}$, $\\frac{8}{8}$ − $\\frac{3}{8}$ = $\\frac{5}{8}$.",
+   "chyba": "Celek je $\\frac{8}{8}$. Odečti od něj $\\frac{3}{8}$."
+  }
+ },
+ "ZLN1_02": {
+  "kam": "Spočítej všechny výseče a šedé výseče. Zlomek pak zkrať.",
+  "svit": [
+   "šedé výseče"
+  ],
+  "zkus": {
+   "otazka": "Jakým největším číslem jde zkrátit $\\frac{4}{6}$?",
+   "moznosti": [
+    "2",
+    "3",
+    "4"
+   ],
+   "spravna": 0,
+   "ok": "Ano, 2 dělí 4 i 6 a větší společný dělitel nemají.",
+   "chyba": "Hledej největší číslo, kterým jde vydělit 4 i 6."
+  }
+ },
+ "ZLN1_03": {
+  "kam": "Ptáme se na část, která NENÍ šedá. Spočítej bílé čtverečky.",
+  "svit": [
+   "není šedá"
+  ],
+  "zkus": {
+   "otazka": "Kolik zbude z celku, když se vezme $\\frac{6}{9}$?",
+   "moznosti": [
+    "$\\frac{3}{9}$",
+    "$\\frac{6}{9}$",
+    "$\\frac{3}{18}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: celek je $\\frac{9}{9}$, $\\frac{9}{9}$ − $\\frac{6}{9}$ = $\\frac{3}{9}$.",
+   "chyba": "Celek je $\\frac{9}{9}$. Odečti od něj $\\frac{6}{9}$."
+  }
+ },
+ "ZLN1_04": {
+  "kam": "Na kolik dílků je rozdělený úsek od 0 do 1? Pak spočítej dílky od nuly k bodu X.",
+  "svit": [
+   "bodu X"
+  ]
+ },
+ "ZLN1_07": {
+  "kam": "Ptáme se na bílou část. Od všech dílků odečti červené a modré.",
+  "svit": [
+   "bílá"
+  ],
+  "zkus": {
+   "otazka": "Kolik zbude z celku, když se vezme $\\frac{7}{12}$?",
+   "moznosti": [
+    "$\\frac{5}{12}$",
+    "$\\frac{5}{24}$",
+    "$\\frac{7}{12}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: celek je $\\frac{12}{12}$, $\\frac{12}{12}$ − $\\frac{7}{12}$ = $\\frac{5}{12}$.",
+   "chyba": "Celek je $\\frac{12}{12}$. Odečti od něj $\\frac{7}{12}$."
+  }
+ },
+ "G05_16": {
+  "kam": "Na kolik stejných dílků je rozdělený úsek od 0 do 1? Jeden dílek je jaký zlomek?"
+ },
+ "G05_19": {
+  "kam": "Bod leží mezi 1 a 2. Na kolik dílků je tento úsek rozdělený?",
+  "zkus": {
+   "otazka": "Kolik je $1\\frac{1}{3}$ jako nepravý zlomek?",
+   "moznosti": [
+    "$\\frac{2}{3}$",
+    "$\\frac{3}{3}$",
+    "$\\frac{4}{3}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1 · 3 + 1 = 4.",
+   "chyba": "Celou část vynásob jmenovatelem a přičti čitatel: 1 · 3 + 1."
+  }
+ },
+ "G05_20": {
+  "kam": "Číslo uprostřed mezi dvěma čísly je jejich průměr: sečti je a vyděl dvěma.",
+  "svit": [
+   "\\frac{2}{3}",
+   "\\frac{3}{4}"
+  ],
+  "zkus": {
+   "otazka": "Jaký je nejmenší společný jmenovatel pro jmenovatele 3 a 4?",
+   "moznosti": [
+    "7",
+    "12",
+    "24"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 12 je nejmenší číslo, které jde vydělit 3 i 4.",
+   "chyba": "Hledej nejmenší číslo, které jde vydělit 3 i 4. Zkus násobky většího z nich."
+  }
+ },
+ "ZLO_070": {
+  "kam": "Číslo uprostřed je průměr: sečti oba zlomky a výsledek vyděl dvěma.",
+  "svit": [
+   "\\frac{1}{4}",
+   "\\frac{3}{4}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{1}{4}$ + $\\frac{3}{4}$?",
+   "moznosti": [
+    "$\\frac{3}{4}$",
+    "$\\frac{4}{4}$",
+    "$\\frac{4}{8}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, při stejném jmenovateli se sčítají jen čitatelé.",
+   "chyba": "Jmenovatel zůstává stejný, sečti jen čitatele."
+  },
+  "kroky": [
+   "Číslo uprostřed je průměr obou zlomků.",
+   "Součet: $\\frac{1}{4} + \\frac{3}{4} = \\frac{4}{4} = 1$.",
+   "Polovina: $1 : 2 = \\frac{1}{2}$."
+  ]
+ },
+ "G05_21": {
+  "kam": "Pozor na pořadí: násobení má přednost před sčítáním.",
+  "svit": [
+   "\\frac{1}{4} \\cdot 2"
+  ],
+  "zkus": {
+   "otazka": "Co spočítáš jako první v příkladu $\\frac{1}{2} + \\frac{1}{3} \\cdot 6$?",
+   "moznosti": [
+    "sčítání",
+    "násobení",
+    "zleva doprava"
+   ],
+   "spravna": 1,
+   "ok": "Ano, násobení a dělení mají přednost před sčítáním a odčítáním.",
+   "chyba": "Násobení a dělení mají přednost. Sčítá se až potom."
+  }
+ },
+ "G05_22": {
+  "kam": "Nejdřív závorka, potom násobení.",
+  "svit": [
+   "\\left(\\frac{1}{3} + \\frac{1}{6}\\right)"
+  ],
+  "zkus": {
+   "otazka": "Co spočítáš jako první v příkladu $\\left(\\frac{1}{2} + \\frac{1}{4}\\right) \\cdot 4$?",
+   "moznosti": [
+    "závorku",
+    "násobení",
+    "zleva doprava"
+   ],
+   "spravna": 0,
+   "ok": "Ano, závorka má přednost před vším ostatním.",
+   "chyba": "Nejdřív vždy závorka, potom násobení."
+  }
+ },
+ "G05_23": {
+  "kam": "Spočítej zvlášť obě závorky. Potom dělení převeď na násobení převráceným zlomkem.",
+  "svit": [
+   "\\left(\\frac{3}{4} - \\frac{1}{6}\\right)",
+   "\\left(\\frac{1}{2} + \\frac{1}{3}\\right)"
+  ],
+  "zkus": {
+   "otazka": "Co spočítáš jako první v příkladu $\\left(\\frac{1}{2} + \\frac{1}{4}\\right) \\cdot 4$?",
+   "moznosti": [
+    "závorku",
+    "násobení",
+    "zleva doprava"
+   ],
+   "spravna": 0,
+   "ok": "Ano, závorka má přednost před vším ostatním.",
+   "chyba": "Nejdřív vždy závorka, potom násobení."
+  }
+ },
+ "G05_25": {
+  "kam": "Nejdřív závorka, pak násobení a odčítání až nakonec.",
+  "svit": [
+   "\\left(\\frac{1}{2} + \\frac{5}{6}\\right)"
+  ],
+  "zkus": {
+   "otazka": "Co spočítáš jako první v příkladu $\\frac{1}{2} + \\frac{1}{3} \\cdot 6$?",
+   "moznosti": [
+    "sčítání",
+    "násobení",
+    "zleva doprava"
+   ],
+   "spravna": 1,
+   "ok": "Ano, násobení a dělení mají přednost před sčítáním a odčítáním.",
+   "chyba": "Násobení a dělení mají přednost. Sčítá se až potom."
+  }
+ },
+ "ZLO_051": {
+  "kam": "Spočítej každou závorku zvlášť. Výsledky pak vynásob.",
+  "svit": [
+   "(\\frac{3}{4} + \\frac{1}{3})",
+   "(2 - \\frac{1}{2})"
+  ],
+  "zkus": {
+   "otazka": "Co spočítáš jako první v příkladu $\\left(\\frac{1}{2} + \\frac{1}{4}\\right) \\cdot 4$?",
+   "moznosti": [
+    "závorku",
+    "násobení",
+    "zleva doprava"
+   ],
+   "spravna": 0,
+   "ok": "Ano, závorka má přednost před vším ostatním.",
+   "chyba": "Nejdřív vždy závorka, potom násobení."
+  }
+ },
+ "ZLO_052": {
+  "kam": "Obě závorky spočítej zvlášť. Dělení pak převeď na násobení převráceným zlomkem.",
+  "svit": [
+   "(\\frac{5}{6} - \\frac{1}{4})",
+   "(\\frac{1}{3} + \\frac{1}{4})"
+  ],
+  "zkus": {
+   "otazka": "Co spočítáš jako první v příkladu $\\left(\\frac{1}{2} + \\frac{1}{4}\\right) \\cdot 4$?",
+   "moznosti": [
+    "závorku",
+    "násobení",
+    "zleva doprava"
+   ],
+   "spravna": 0,
+   "ok": "Ano, závorka má přednost před vším ostatním.",
+   "chyba": "Nejdřív vždy závorka, potom násobení."
+  }
+ },
+ "ZLO_058": {
+  "kam": "Dvě závorky: v každé najdi společný jmenovatel. Výsledky pak vynásob.",
+  "svit": [
+   "(\\frac{1}{2} + \\frac{1}{3})",
+   "(\\frac{1}{4} + \\frac{1}{6})"
+  ],
+  "zkus": {
+   "otazka": "Jaký je nejmenší společný jmenovatel pro jmenovatele 4 a 6?",
+   "moznosti": [
+    "10",
+    "12",
+    "24"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 12 je nejmenší číslo, které jde vydělit 4 i 6.",
+   "chyba": "Hledej nejmenší číslo, které jde vydělit 4 i 6. Zkus násobky většího z nich."
+  }
+ },
+ "ZLO_067": {
+  "kam": "Nejdřív umocni zlomek: na druhou se umocní čitatel i jmenovatel.",
+  "svit": [
+   "(\\frac{2}{3})^{2}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\left(\\frac{3}{5}\\right)^2$?",
+   "moznosti": [
+    "$\\frac{9}{5}$",
+    "$\\frac{6}{10}$",
+    "$\\frac{9}{25}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano, čitatel i jmenovatel se umocní na druhou.",
+   "chyba": "Umocni čitatel i jmenovatel: $3 \\cdot 3$ a $5 \\cdot 5$."
+  }
+ },
+ "ZLO3_06": {
+  "kam": "Nejdřív závorka, pak druhá mocnina a dělení až nakonec. Pozor: mocnina záporného čísla na druhou je kladná.",
+  "svit": [
+   "\\left(\\dfrac{2}{3} - \\dfrac{3}{4}\\right)^{2}"
+  ],
+  "zkus": {
+   "otazka": "Jaké znaménko má součin dvou záporných čísel?",
+   "moznosti": [
+    "+ (kladné)",
+    "− (záporné)",
+    "záleží na číslech"
+   ],
+   "spravna": 0,
+   "ok": "Ano, minus krát minus je plus.",
+   "chyba": "Dvě záporná čísla dají kladný součin."
+  }
+ },
+ "ZLO3_10": {
+  "kam": "Desetinná čísla převeď na zlomky: $0{,}25$ je čtvrtina a $1{,}2$ je $\\frac{6}{5}$. Pak nejdřív závorka.",
+  "svit": [
+   "0{,}25",
+   "1{,}2"
+  ],
+  "zkus": {
+   "otazka": "Jaký zlomek je $0{,}75$?",
+   "moznosti": [
+    "$\\frac{3}{4}$",
+    "$\\frac{4}{3}$",
+    "$\\frac{3}{40}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano, $0{,}75$ = $\\frac{3}{4}$.",
+   "chyba": "Zapiš číslo jako desetiny nebo setiny a zkrať: $0{,}75$."
+  }
+ },
+ "ZLO3_05": {
+  "kam": "Spočítej zvlášť A a zvlášť B. Průměr dvou čísel je jejich součet děleno dvěma.",
+  "svit": [
+   "A = \\dfrac{5}{6} - \\dfrac{1}{4}",
+   "B = \\dfrac{5}{6} : \\dfrac{1}{4}"
+  ],
+  "zkus": {
+   "otazka": "Dělíš zlomkem $\\frac{1}{4}$. Jakým zlomkem budeš místo toho násobit?",
+   "moznosti": [
+    "$\\frac{1}{4}$",
+    "$\\frac{4}{1}$",
+    "$-\\frac{1}{4}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, dělit zlomkem znamená násobit převráceným zlomkem.",
+   "chyba": "Převrať zlomek: čitatel a jmenovatel si vymění místo."
+  }
+ },
+ "SES_ZLO_12": {
+  "kam": "Velká zlomková čára znamená dělení. Nejdřív spočítej čitatel nahoře.",
+  "svit": [
+   "\\dfrac{3}{4} - \\dfrac{1}{2}"
+  ],
+  "zkus": {
+   "otazka": "Složený zlomek $\\dfrac{\\frac{1}{2}}{\\frac{3}{4}}$ znamená…",
+   "moznosti": [
+    "$\\frac{1}{2} - \\frac{3}{4}$",
+    "$\\frac{1}{2} : \\frac{3}{4}$",
+    "$\\frac{1}{2} \\cdot \\frac{3}{4}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, hlavní zlomková čára znamená dělení: horní část děleno dolní.",
+   "chyba": "Hlavní zlomková čára znamená dělení: čitatel děleno jmenovatelem."
+  }
+ },
+ "SES_ZLO_13": {
+  "kam": "Spočítej zvlášť horní a dolní část. V každé má násobení a dělení přednost.",
+  "svit": [
+   "\\dfrac{4}{9} \\cdot \\left(-\\dfrac{3}{6}\\right)",
+   "\\dfrac{5}{6} \\div \\dfrac{5}{4}"
+  ],
+  "zkus": {
+   "otazka": "Složený zlomek $\\dfrac{\\frac{1}{2}}{\\frac{3}{4}}$ znamená…",
+   "moznosti": [
+    "$\\frac{1}{2} - \\frac{3}{4}$",
+    "$\\frac{1}{2} : \\frac{3}{4}$",
+    "$\\frac{1}{2} \\cdot \\frac{3}{4}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, hlavní zlomková čára znamená dělení: horní část děleno dolní.",
+   "chyba": "Hlavní zlomková čára znamená dělení: čitatel děleno jmenovatelem."
+  }
+ },
+ "SES_ZLO_14": {
+  "kam": "Spočítej zvlášť čitatel a jmenovatel velkého zlomku. Dole má dělení přednost před sčítáním.",
+  "svit": [
+   "\\dfrac{6}{7} \\div 2"
+  ],
+  "zkus": {
+   "otazka": "Složený zlomek $\\dfrac{\\frac{1}{2}}{\\frac{3}{4}}$ znamená…",
+   "moznosti": [
+    "$\\frac{1}{2} - \\frac{3}{4}$",
+    "$\\frac{1}{2} : \\frac{3}{4}$",
+    "$\\frac{1}{2} \\cdot \\frac{3}{4}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, hlavní zlomková čára znamená dělení: horní část děleno dolní.",
+   "chyba": "Hlavní zlomková čára znamená dělení: čitatel děleno jmenovatelem."
+  }
+ },
+ "SES_ZLO_15": {
+  "kam": "Spočítej horní a dolní část zvlášť. Dole nejdřív násobení, pak odčítání.",
+  "svit": [
+   "1 - \\dfrac{1}{4}",
+   "2 \\cdot \\dfrac{5}{8} - 2"
+  ],
+  "zkus": {
+   "otazka": "Složený zlomek $\\dfrac{\\frac{1}{2}}{\\frac{3}{4}}$ znamená…",
+   "moznosti": [
+    "$\\frac{1}{2} - \\frac{3}{4}$",
+    "$\\frac{1}{2} : \\frac{3}{4}$",
+    "$\\frac{1}{2} \\cdot \\frac{3}{4}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, hlavní zlomková čára znamená dělení: horní část děleno dolní.",
+   "chyba": "Hlavní zlomková čára znamená dělení: čitatel děleno jmenovatelem."
+  }
+ },
+ "ZLO3_03": {
+  "kam": "Velká zlomková čára je dělení. Spočítej zvlášť horní součet a dolní rozdíl.",
+  "svit": [
+   "\\dfrac{3}{8} + \\dfrac{5}{12}",
+   "\\dfrac{7}{6} - \\dfrac{3}{4}"
+  ],
+  "zkus": {
+   "otazka": "Složený zlomek $\\dfrac{\\frac{1}{2}}{\\frac{3}{4}}$ znamená…",
+   "moznosti": [
+    "$\\frac{1}{2} - \\frac{3}{4}$",
+    "$\\frac{1}{2} : \\frac{3}{4}$",
+    "$\\frac{1}{2} \\cdot \\frac{3}{4}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, hlavní zlomková čára znamená dělení: horní část děleno dolní.",
+   "chyba": "Hlavní zlomková čára znamená dělení: čitatel děleno jmenovatelem."
+  }
+ },
+ "ZLO3_07": {
+  "kam": "Spočítej horní a dolní část složeného zlomku. Pak vyděl a nakonec vynásob.",
+  "svit": [
+   "1 - \\dfrac{2}{5}",
+   "1 + \\dfrac{3}{10}"
+  ],
+  "zkus": {
+   "otazka": "Složený zlomek $\\dfrac{\\frac{1}{2}}{\\frac{3}{4}}$ znamená…",
+   "moznosti": [
+    "$\\frac{1}{2} - \\frac{3}{4}$",
+    "$\\frac{1}{2} : \\frac{3}{4}$",
+    "$\\frac{1}{2} \\cdot \\frac{3}{4}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, hlavní zlomková čára znamená dělení: horní část děleno dolní.",
+   "chyba": "Hlavní zlomková čára znamená dělení: čitatel děleno jmenovatelem."
+  }
+ },
+ "ZLO3_08": {
+  "kam": "Začni úplně dole: $2 + \\frac{1}{3}$. Pak jednička děleno tímto číslem.",
+  "svit": [
+   "2 + \\dfrac{1}{3}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $1 : \\frac{4}{3}$?",
+   "moznosti": [
+    "$\\frac{1}{3}$",
+    "$\\frac{3}{4}$",
+    "$\\frac{4}{3}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, jedna děleno zlomkem je převrácený zlomek.",
+   "chyba": "Dělit zlomkem znamená násobit převráceným: $1 \\cdot \\frac{3}{4}$."
+  }
+ },
+ "G05_24": {
+  "kam": "Velká zlomková čára je dělení. Spočítej horní součet a porovnej ho se spodním číslem.",
+  "svit": [
+   "\\frac{2}{3} + \\frac{1}{4}"
+  ],
+  "zkus": {
+   "otazka": "Složený zlomek $\\dfrac{\\frac{1}{2}}{\\frac{3}{4}}$ znamená…",
+   "moznosti": [
+    "$\\frac{1}{2} - \\frac{3}{4}$",
+    "$\\frac{1}{2} : \\frac{3}{4}$",
+    "$\\frac{1}{2} \\cdot \\frac{3}{4}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, hlavní zlomková čára znamená dělení: horní část děleno dolní.",
+   "chyba": "Hlavní zlomková čára znamená dělení: čitatel děleno jmenovatelem."
+  }
+ },
+ "ZLO_057": {
+  "kam": "Postupuj od konce: nejdřív $\\frac{3}{5}$ z 90, potom třetina z výsledku.",
+  "svit": [
+   "\\frac{3}{5}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{3}{5}$ z 40?",
+   "moznosti": [
+    "8",
+    "24",
+    "120"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 40 : 5 = 8, krát 3 je 24.",
+   "chyba": "Nejdřív jednu část: 40 : 5. Pak ji vezmi 3krát."
+  }
+ },
+ "ZLO_063": {
+  "kam": "Postupuj odzadu: nejdřív $\\frac{4}{7}$ z 35, pak $\\frac{3}{5}$ z výsledku.",
+  "svit": [
+   "\\frac{4}{7}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{2}{7}$ z 28?",
+   "moznosti": [
+    "4",
+    "8",
+    "56"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 28 : 7 = 4, krát 2 je 8.",
+   "chyba": "Nejdřív jednu část: 28 : 7. Pak ji vezmi 2krát."
+  }
+ },
+ "ZLO_068": {
+  "kam": "Spočítej zvlášť čtvrtinu a třetinu ze 48. Obě pak odečti od 48.",
+  "zkus": {
+   "otazka": "Kolik je $\\frac{1}{4}$ z 60?",
+   "moznosti": [
+    "15",
+    "60"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 60 : 4 = 15, krát 1 je 15.",
+   "chyba": "Nejdřív jednu část: 60 : 4. Pak ji vezmi 1krát."
+  },
+  "kroky": [
+   "Čtvrtina ze 48: $48 : 4 = 12$.",
+   "Třetina ze 48: $48 : 3 = 16$.",
+   "Zbyde: $48 - 12 - 16 = 20$."
+  ]
+ },
+ "ZLO_059": {
+  "kam": "Část z celku zapiš jako zlomek: kolik ku kolika. Pak zkrať.",
+  "zkus": {
+   "otazka": "Jakým největším číslem jde zkrátit $\\frac{30}{40}$?",
+   "moznosti": [
+    "2",
+    "10",
+    "20"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 10 dělí 30 i 40 a větší společný dělitel nemají.",
+   "chyba": "Hledej největší číslo, kterým jde vydělit 30 i 40."
+  },
+  "kroky": [
+   "Část zapíšeme zlomkem: $\\frac{45}{60}$.",
+   "Největší společný dělitel 45 a 60 je 15.",
+   "Zkrátíme: $\\frac{45}{60} = \\frac{3}{4}$."
+  ]
+ },
+ "ZLO_062": {
+  "kam": "Druhé číslo dostaneš odečtením: součet minus to, které znáš.",
+  "svit": [
+   "\\frac{5}{3}",
+   "\\frac{7}{12}"
+  ],
+  "zkus": {
+   "otazka": "Rozšiř $\\frac{2}{3}$ na zlomek se jmenovatelem 12.",
+   "moznosti": [
+    "$\\frac{2}{12}$",
+    "$\\frac{8}{12}$",
+    "$\\frac{11}{12}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, čitatel i jmenovatel jsme vynásobili 4.",
+   "chyba": "Čitatel i jmenovatel vynásob stejným číslem: 12 : 3 = 4."
+  }
+ },
+ "ZLO_053": {
+  "kam": "Zlomků se zbavíš, když celou rovnici vynásobíš společným jmenovatelem 3 a 4.",
+  "svit": [
+   "\\frac{x}{3} + \\frac{x}{4}"
+  ],
+  "zkus": {
+   "otazka": "Čím vynásobíš rovnici $\\frac{x}{2} + \\frac{x}{5} = 1$, aby zmizely zlomky?",
+   "moznosti": [
+    "7",
+    "10",
+    "20"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 10 je nejmenší společný násobek 2 a 5.",
+   "chyba": "Násob nejmenším společným násobkem jmenovatelů 2 a 5."
+  },
+  "kroky": [
+   "Vynásobíme celou rovnici dvanácti (společný jmenovatel 3 a 4).",
+   "$4x + 3x = 84$, tedy $7x = 84$.",
+   "$x = 84 : 7 = 12$."
+  ]
+ },
+ "ZLO_054": {
+  "kam": "Vynásob obě strany rovnice nejmenším společným násobkem 2 a 5.",
+  "svit": [
+   "\\frac{x}{2} - \\frac{x}{5}"
+  ],
+  "zkus": {
+   "otazka": "Čím vynásobíš rovnici $\\frac{x}{3} + \\frac{x}{4} = 1$, aby zmizely zlomky?",
+   "moznosti": [
+    "7",
+    "12",
+    "24"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 12 je nejmenší společný násobek 3 a 4.",
+   "chyba": "Násob nejmenším společným násobkem jmenovatelů 3 a 4."
+  },
+  "kroky": [
+   "Vynásobíme celou rovnici deseti.",
+   "$5x - 2x = 30$, tedy $3x = 30$.",
+   "$x = 30 : 3 = 10$."
+  ]
+ },
+ "ZLO_055": {
+  "kam": "Jmenovatelé jsou 3 a 4. Vynásob jejich společným násobkem celou rovnici.",
+  "svit": [
+   "\\frac{2}{3} x",
+   "\\frac{1}{4}",
+   "\\frac{3}{4}"
+  ],
+  "zkus": {
+   "otazka": "Čím vynásobíš rovnici $\\frac{x}{3} + \\frac{x}{4} = 1$, aby zmizely zlomky?",
+   "moznosti": [
+    "7",
+    "12",
+    "24"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 12 je nejmenší společný násobek 3 a 4.",
+   "chyba": "Násob nejmenším společným násobkem jmenovatelů 3 a 4."
+  },
+  "kroky": [
+   "Vynásobíme celou rovnici dvanácti: $8x + 3 = 9$.",
+   "Odečteme 3: $8x = 6$.",
+   "$x = \\frac{6}{8} = \\frac{3}{4}$."
+  ]
+ },
+ "ZLO_060": {
+  "kam": "Vynásob obě strany čísly ve jmenovatelích (3 a 4). Zbavíš se tak zlomků.",
+  "svit": [
+   "(x-1)/3",
+   "(x+1)/4"
+  ],
+  "zkus": {
+   "otazka": "Čím vynásobíš rovnici $\\frac{x}{3} + \\frac{x}{4} = 1$, aby zmizely zlomky?",
+   "moznosti": [
+    "7",
+    "12",
+    "24"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 12 je nejmenší společný násobek 3 a 4.",
+   "chyba": "Násob nejmenším společným násobkem jmenovatelů 3 a 4."
+  },
+  "kroky": [
+   "Vynásobíme obě strany dvanácti: $4(x - 1) = 3(x + 1)$.",
+   "Roznásobíme: $4x - 4 = 3x + 3$.",
+   "Převedeme: $4x - 3x = 3 + 4$, tedy $x = 7$."
+  ]
+ },
+ "ZLO_066": {
+  "kam": "Dva zlomky s jedničkou v čitateli se rovnají, když se rovnají jmenovatelé.",
+  "svit": [
+   "1/(x+1)"
+  ],
+  "kroky": [
+   "Oba zlomky mají v čitateli 1, musí se tedy rovnat jmenovatelé.",
+   "$x + 1 = 4$",
+   "$x = 3$"
+  ]
+ },
+ "ZLO_069": {
+  "kam": "Jmenovatelé 4 a 6 mají nejmenší společný násobek 12. Tím vynásob celou rovnici.",
+  "svit": [
+   "\\frac{x}{4} + \\frac{x}{6}"
+  ],
+  "zkus": {
+   "otazka": "Čím vynásobíš rovnici $\\frac{x}{2} + \\frac{x}{3} = 1$, aby zmizely zlomky?",
+   "moznosti": [
+    "5",
+    "6",
+    "12"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 6 je nejmenší společný násobek 2 a 3.",
+   "chyba": "Násob nejmenším společným násobkem jmenovatelů 2 a 3."
+  },
+  "kroky": [
+   "Vynásobíme celou rovnici dvanácti.",
+   "$3x + 2x = 60$, tedy $5x = 60$.",
+   "$x = 60 : 5 = 12$."
+  ]
+ },
+ "ZLO_056": {
+  "kam": "Číslo označ x. Jeho polovina je $\\frac{x}{2}$. Sestav rovnici.",
+  "svit": [
+   "jeho polovinu"
+  ],
+  "zkus": {
+   "otazka": "Číslo zvětšené o svou třetinu je 8. Která rovnice to popisuje?",
+   "moznosti": [
+    "$x + 3 = 8$",
+    "$\\frac{x}{3} = 8$",
+    "$x + \\frac{x}{3} = 8$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: číslo plus jeho třetina.",
+   "chyba": "Číslo je x, jeho třetina je $\\frac{x}{3}$, dohromady 8."
+  },
+  "kroky": [
+   "Číslo označíme x, jeho polovina je $\\frac{x}{2}$: $x + \\frac{x}{2} = 15$.",
+   "Vynásobíme dvěma: $2x + x = 30$, tedy $3x = 30$.",
+   "$x = 10$."
+  ]
+ },
+ "ZLO_064": {
+  "kam": "Sečti, kolik snědli dohromady. Zbytek je to, co chybí do celé pizzy.",
+  "svit": [
+   "\\frac{3}{8}",
+   "\\frac{1}{4}"
+  ],
+  "zkus": {
+   "otazka": "Kolik zbude z celku, když se vezme $\\frac{5}{8}$?",
+   "moznosti": [
+    "$\\frac{3}{8}$",
+    "$\\frac{5}{8}$",
+    "$\\frac{3}{16}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: celek je $\\frac{8}{8}$, $\\frac{8}{8}$ − $\\frac{5}{8}$ = $\\frac{3}{8}$.",
+   "chyba": "Celek je $\\frac{8}{8}$. Odečti od něj $\\frac{5}{8}$."
+  }
+ },
+ "SES_ZLO_10": {
+  "kam": "Sečti tulipány a růže. Trávník je zbytek do celé zahrady.",
+  "svit": [
+   "\\frac{3}{8}",
+   "\\frac{1}{4}"
+  ],
+  "zkus": {
+   "otazka": "Kolik zbude z celku, když se vezme $\\frac{5}{8}$?",
+   "moznosti": [
+    "$\\frac{3}{8}$",
+    "$\\frac{5}{8}$",
+    "$\\frac{3}{16}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: celek je $\\frac{8}{8}$, $\\frac{8}{8}$ − $\\frac{5}{8}$ = $\\frac{3}{8}$.",
+   "chyba": "Celek je $\\frac{8}{8}$. Odečti od něj $\\frac{5}{8}$."
+  }
+ },
+ "SES_ZLO_11": {
+  "kam": "Převeď všechny zlomky na dvanáctiny. Dolití přičti, odčerpání odečti.",
+  "svit": [
+   "\\frac{7}{12}",
+   "\\frac{1}{6}",
+   "\\frac{1}{4}"
+  ],
+  "zkus": {
+   "otazka": "Rozšiř $\\frac{1}{6}$ na zlomek se jmenovatelem 12.",
+   "moznosti": [
+    "$\\frac{1}{12}$",
+    "$\\frac{2}{12}$",
+    "$\\frac{7}{12}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, čitatel i jmenovatel jsme vynásobili 2.",
+   "chyba": "Čitatel i jmenovatel vynásob stejným číslem: 12 : 6 = 2."
+  }
+ },
+ "SES_ZLO_17": {
+  "kam": "Na začátku je plná nádoba, tedy 1. Vypité a odčerpané odečti, dolité přičti.",
+  "svit": [
+   "\\frac{3}{8}",
+   "\\frac{1}{4}",
+   "\\frac{1}{6}"
+  ],
+  "zkus": {
+   "otazka": "Jaký je nejmenší společný jmenovatel pro jmenovatele 8 a 6?",
+   "moznosti": [
+    "14",
+    "24",
+    "48"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 24 je nejmenší číslo, které jde vydělit 8 i 6.",
+   "chyba": "Hledej nejmenší číslo, které jde vydělit 8 i 6. Zkus násobky většího z nich."
+  }
+ },
+ "SES_ZLO_18": {
+  "kam": "Pozor: $\\frac{1}{3}$ je ze zbytku, ne z celku. Zjisti, jaká část celku zbyla na třetí den.",
+  "svit": [
+   "ze zbytku",
+   "18 kg"
+  ],
+  "zkus": {
+   "otazka": "Kolik zbude z celku, když se vezme $\\frac{2}{5}$?",
+   "moznosti": [
+    "$\\frac{2}{5}$",
+    "$\\frac{3}{5}$",
+    "$\\frac{3}{10}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano: celek je $\\frac{5}{5}$, $\\frac{5}{5}$ − $\\frac{2}{5}$ = $\\frac{3}{5}$.",
+   "chyba": "Celek je $\\frac{5}{5}$. Odečti od něj $\\frac{2}{5}$."
+  }
+ },
+ "ZLO_L1_S1": {
+  "kam": "Kolik dílků má celá pizza? To je jmenovatel. Kolik jich Anička snědla? To je čitatel.",
+  "svit": [
+   "8 stejných dílků",
+   "3 dílky"
+  ]
+ },
+ "ZLO_L1_S2": {
+  "kam": "Část zapiš jako zlomek: dal jsi 4 kostičky z kolika? Pak zlomek zkrať.",
+  "svit": [
+   "12 kostiček",
+   "4 kostičky"
+  ],
+  "zkus": {
+   "otazka": "Jakým největším číslem jde zkrátit $\\frac{4}{12}$?",
+   "moznosti": [
+    "2",
+    "4",
+    "8"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 4 dělí 4 i 12 a větší společný dělitel nemají.",
+   "chyba": "Hledej největší číslo, kterým jde vydělit 4 i 12."
+  }
+ },
+ "ZLO_L1_S3": {
+  "kam": "Sečti díly, které jste snědli. Kolik dílů má celý dort?",
+  "svit": [
+   "6 stejných dílů"
+  ],
+  "zkus": {
+   "otazka": "Jakým největším číslem jde zkrátit $\\frac{3}{6}$?",
+   "moznosti": [
+    "3",
+    "4",
+    "6"
+   ],
+   "spravna": 0,
+   "ok": "Ano, 3 dělí 3 i 6 a větší společný dělitel nemají.",
+   "chyba": "Hledej největší číslo, kterým jde vydělit 3 i 6."
+  }
+ },
+ "ZLO_L1_S4": {
+  "kam": "Kolik dětí ze všech nosí brýle? Zapiš to zlomkem a zkrať.",
+  "svit": [
+   "20 dětí",
+   "5 z nich"
+  ],
+  "zkus": {
+   "otazka": "Jakým největším číslem jde zkrátit $\\frac{5}{20}$?",
+   "moznosti": [
+    "5",
+    "6",
+    "10"
+   ],
+   "spravna": 0,
+   "ok": "Ano, 5 dělí 5 i 20 a větší společný dělitel nemají.",
+   "chyba": "Hledej největší číslo, kterým jde vydělit 5 i 20."
+  }
+ },
+ "ZLO_L1_S5": {
+  "kam": "Od toho, co máš, odečti, co vypiješ. Oba zlomky jsou ve čtvrtinách.",
+  "svit": [
+   "\\frac{3}{4}",
+   "\\frac{1}{4}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{3}{4}$ − $\\frac{1}{4}$?",
+   "moznosti": [
+    "$\\frac{2}{4}$",
+    "$\\frac{2}{8}$",
+    "$\\frac{3}{4}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano, při stejném jmenovateli se odčítají jen čitatelé.",
+   "chyba": "Jmenovatel zůstává stejný, odečti jen čitatele."
+  }
+ },
+ "G05_26": {
+  "kam": "Celá čokoláda jsou $\\frac{4}{4}$. Odečti snědenou část.",
+  "svit": [
+   "\\frac{1}{4}"
+  ],
+  "zkus": {
+   "otazka": "Kolik zbude z celku, když se vezme $\\frac{1}{3}$?",
+   "moznosti": [
+    "$\\frac{1}{3}$",
+    "$\\frac{2}{3}$",
+    "$\\frac{2}{6}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano: celek je $\\frac{3}{3}$, $\\frac{3}{3}$ − $\\frac{1}{3}$ = $\\frac{2}{3}$.",
+   "chyba": "Celek je $\\frac{3}{3}$. Odečti od něj $\\frac{1}{3}$."
+  }
+ },
+ "G05_27": {
+  "kam": "Nejdřív zjisti jednu pětinu z 20 žáků. Pak vezmi dvě pětiny.",
+  "svit": [
+   "\\frac{2}{5}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{3}{4}$ z 20?",
+   "moznosti": [
+    "5",
+    "15",
+    "60"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 20 : 4 = 5, krát 3 je 15.",
+   "chyba": "Nejdřív jednu část: 20 : 4. Pak ji vezmi 3krát."
+  }
+ },
+ "G05_28": {
+  "kam": "Třetiny a šestiny: převeď dopolední část na šestiny a sečti.",
+  "svit": [
+   "\\frac{1}{3}",
+   "\\frac{1}{6}"
+  ],
+  "zkus": {
+   "otazka": "Rozšiř $\\frac{1}{3}$ na zlomek se jmenovatelem 6.",
+   "moznosti": [
+    "$\\frac{1}{6}$",
+    "$\\frac{2}{6}$",
+    "$\\frac{4}{6}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, čitatel i jmenovatel jsme vynásobili 2.",
+   "chyba": "Čitatel i jmenovatel vynásob stejným číslem: 6 : 3 = 2."
+  }
+ },
+ "G05_29": {
+  "kam": "Pozor na „ze zbývající vody“: druhá část se počítá ze zbytku, ne z 24 litrů.",
+  "svit": [
+   "ze zbývající vody"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{1}{4}$ z 24?",
+   "moznosti": [
+    "6",
+    "24"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 24 : 4 = 6, krát 1 je 6.",
+   "chyba": "Nejdřív jednu část: 24 : 4. Pak ji vezmi 1krát."
+  }
+ },
+ "G05_30": {
+  "kam": "Sečti, jakou část knihy přečetla za dva dny. Zbytek pak přepočítej na strany.",
+  "svit": [
+   "\\frac{2}{5}",
+   "\\frac{1}{3}"
+  ],
+  "zkus": {
+   "otazka": "Jaký je nejmenší společný jmenovatel pro jmenovatele 5 a 3?",
+   "moznosti": [
+    "8",
+    "15",
+    "30"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 15 je nejmenší číslo, které jde vydělit 5 i 3.",
+   "chyba": "Hledej nejmenší číslo, které jde vydělit 5 i 3. Zkus násobky většího z nich."
+  }
+ },
+ "t02_01": {
+  "kam": "Čtvrtiny a šestiny: najdi nejmenší číslo, které jde vydělit 4 i 6.",
+  "svit": [
+   "\\frac{1}{4} + \\frac{1}{6}"
+  ],
+  "zkus": {
+   "otazka": "Jaký je nejmenší společný jmenovatel pro jmenovatele 6 a 9?",
+   "moznosti": [
+    "15",
+    "18",
+    "54"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 18 je nejmenší číslo, které jde vydělit 6 i 9.",
+   "chyba": "Hledej nejmenší číslo, které jde vydělit 6 i 9. Zkus násobky většího z nich."
+  }
+ },
+ "t02_02": {
+  "kam": "Pětiny a čtvrtiny se odečíst nedají. Převeď je na společný jmenovatel.",
+  "svit": [
+   "\\frac{3}{5} − \\frac{1}{4}"
+  ],
+  "zkus": {
+   "otazka": "Jaký je nejmenší společný jmenovatel pro jmenovatele 3 a 4?",
+   "moznosti": [
+    "7",
+    "12",
+    "24"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 12 je nejmenší číslo, které jde vydělit 3 i 4.",
+   "chyba": "Hledej nejmenší číslo, které jde vydělit 3 i 4. Zkus násobky většího z nich."
+  }
+ },
+ "t02_03": {
+  "kam": "Trojka nahoře i dole: zkrať ji ještě před násobením.",
+  "svit": [
+   "\\frac{2}{3} \\times \\frac{3}{4}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{3}{5}$ · $\\frac{5}{6}$? (zkrať, jestli to jde)",
+   "moznosti": [
+    "$\\frac{1}{2}$",
+    "$\\frac{8}{11}$",
+    "$\\frac{18}{25}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: čitatel krát čitatel, jmenovatel krát jmenovatel.",
+   "chyba": "Vynásob čitatele mezi sebou a jmenovatele mezi sebou."
+  }
+ },
+ "t02_04": {
+  "kam": "Dělení převeď na násobení převráceným zlomkem. Pětky se pak zkrátí.",
+  "svit": [
+   "\\div \\frac{5}{3}"
+  ],
+  "zkus": {
+   "otazka": "Dělíš zlomkem $\\frac{5}{3}$. Jakým zlomkem budeš místo toho násobit?",
+   "moznosti": [
+    "$\\frac{3}{5}$",
+    "$\\frac{5}{3}$",
+    "$-\\frac{5}{3}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano, dělit zlomkem znamená násobit převráceným zlomkem.",
+   "chyba": "Převrať zlomek: čitatel a jmenovatel si vymění místo."
+  }
+ },
+ "t02_05": {
+  "kam": "Dvojku zapiš jako sedminy. Kolik sedmin jsou dvě celé?",
+  "svit": [
+   "2 + \\frac{3}{7}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $2\\frac{3}{7}$ jako nepravý zlomek?",
+   "moznosti": [
+    "$\\frac{5}{7}$",
+    "$\\frac{13}{7}$",
+    "$\\frac{17}{7}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 2 · 7 + 3 = 17.",
+   "chyba": "Celou část vynásob jmenovatelem a přičti čitatel: 2 · 7 + 3."
+  }
+ },
+ "t02_06": {
+  "kam": "Kolik pětin jsou tři celé? Přičti k nim dvě pětiny.",
+  "svit": [
+   "\\frac{2}{5}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $2\\frac{1}{4}$ jako nepravý zlomek?",
+   "moznosti": [
+    "$\\frac{3}{4}$",
+    "$\\frac{6}{4}$",
+    "$\\frac{9}{4}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 2 · 4 + 1 = 9.",
+   "chyba": "Celou část vynásob jmenovatelem a přičti čitatel: 2 · 4 + 1."
+  }
+ },
+ "t02_07": {
+  "kam": "Osminy a dvanáctiny převeď na stejný jmenovatel 24 a porovnej čitatele.",
+  "svit": [
+   "\\frac{5}{8}",
+   "\\frac{7}{12}"
+  ],
+  "zkus": {
+   "otazka": "Který zlomek je větší: $\\frac{3}{8}$, nebo $\\frac{5}{12}$?",
+   "moznosti": [
+    "jsou stejné",
+    "$\\frac{3}{8}$",
+    "$\\frac{5}{12}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano. Po převedení na 24-tiny: $\\frac{9}{24}$ a $\\frac{10}{24}$.",
+   "chyba": "Převeď oba zlomky na stejný jmenovatel 24 a porovnej čitatele."
+  }
+ },
+ "t02_08": {
+  "kam": "„Třetina z“ znamená krát $\\frac{1}{3}$. Vynásob oba zlomky.",
+  "svit": [
+   "jedna třetina z tří čtvrtin"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{1}{2}$ · $\\frac{2}{5}$? (zkrať, jestli to jde)",
+   "moznosti": [
+    "$\\frac{1}{5}$",
+    "$\\frac{3}{7}$",
+    "$\\frac{5}{4}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: čitatel krát čitatel, jmenovatel krát jmenovatel.",
+   "chyba": "Vynásob čitatele mezi sebou a jmenovatele mezi sebou."
+  }
+ },
+ "t02_09": {
+  "kam": "Devítka je násobek trojky. Převeď $\\frac{1}{3}$ na devítiny.",
+  "svit": [
+   "\\frac{1}{3}"
+  ],
+  "zkus": {
+   "otazka": "Rozšiř $\\frac{2}{3}$ na zlomek se jmenovatelem 9.",
+   "moznosti": [
+    "$\\frac{2}{9}$",
+    "$\\frac{6}{9}$",
+    "$\\frac{8}{9}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, čitatel i jmenovatel jsme vynásobili 3.",
+   "chyba": "Čitatel i jmenovatel vynásob stejným číslem: 9 : 3 = 3."
+  }
+ },
+ "t02_10": {
+  "kam": "Násob jen čitatel: $4 \\cdot 10$. Pak vyděl jmenovatelem.",
+  "svit": [
+   "\\frac{4}{5} \\times 10"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{3}{5}$ z 20?",
+   "moznosti": [
+    "4",
+    "12",
+    "60"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 20 : 5 = 4, krát 3 je 12.",
+   "chyba": "Nejdřív jednu část: 20 : 5. Pak ji vezmi 3krát."
+  }
+ },
+ "t02_11": {
+  "kam": "Smíšená čísla převeď na nepravé zlomky. Třetiny a čtvrtiny pak na dvanáctiny.",
+  "svit": [
+   "2\\frac{1}{3}",
+   "1\\frac{3}{4}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $1\\frac{2}{3}$ jako nepravý zlomek?",
+   "moznosti": [
+    "$\\frac{1}{3}$",
+    "$\\frac{3}{3}$",
+    "$\\frac{5}{3}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1 · 3 + 2 = 5.",
+   "chyba": "Celou část vynásob jmenovatelem a přičti čitatel: 1 · 3 + 2."
+  }
+ },
+ "t02_12": {
+  "kam": "Nejdřív závorka se společným jmenovatelem. Násobení dvanácti až potom.",
+  "svit": [
+   "(\\frac{3}{4} − \\frac{1}{6})"
+  ],
+  "zkus": {
+   "otazka": "Co spočítáš jako první v příkladu $\\left(\\frac{1}{2} + \\frac{1}{4}\\right) \\cdot 4$?",
+   "moznosti": [
+    "závorku",
+    "násobení",
+    "zleva doprava"
+   ],
+   "spravna": 0,
+   "ok": "Ano, závorka má přednost před vším ostatním.",
+   "chyba": "Nejdřív vždy závorka, potom násobení."
+  }
+ },
+ "t02_13": {
+  "kam": "Nejdřív dělení v závorce: převrať $\\frac{4}{9}$ a násob. Odečítání až potom.",
+  "svit": [
+   "(\\frac{2}{3} \\div \\frac{4}{9})"
+  ],
+  "zkus": {
+   "otazka": "Dělíš zlomkem $\\frac{4}{9}$. Jakým zlomkem budeš místo toho násobit?",
+   "moznosti": [
+    "$\\frac{4}{9}$",
+    "$\\frac{9}{4}$",
+    "$-\\frac{4}{9}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, dělit zlomkem znamená násobit převráceným zlomkem.",
+   "chyba": "Převrať zlomek: čitatel a jmenovatel si vymění místo."
+  }
+ },
+ "t02_14": {
+  "kam": "Sečti, kolik přečetla za dva dny. Zbývá to, co chybí do celé knihy.",
+  "svit": [
+   "\\frac{2}{5}",
+   "\\frac{1}{4}"
+  ],
+  "zkus": {
+   "otazka": "Kolik zbude z celku, když se vezme $\\frac{13}{20}$?",
+   "moznosti": [
+    "$\\frac{7}{20}$",
+    "$\\frac{7}{40}$",
+    "$\\frac{13}{20}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: celek je $\\frac{20}{20}$, $\\frac{20}{20}$ − $\\frac{13}{20}$ = $\\frac{7}{20}$.",
+   "chyba": "Celek je $\\frac{20}{20}$. Odečti od něj $\\frac{13}{20}$."
+  }
+ },
+ "t02_15": {
+  "kam": "Jmenovatelé 6, 8 a 24: čtyřiadvacítka jde vydělit šesti i osmi.",
+  "svit": [
+   "\\frac{5}{6} − \\frac{3}{8} + \\frac{7}{24}"
+  ],
+  "zkus": {
+   "otazka": "Rozšiř $\\frac{5}{6}$ na zlomek se jmenovatelem 24.",
+   "moznosti": [
+    "$\\frac{5}{24}$",
+    "$\\frac{20}{24}$",
+    "$\\frac{23}{24}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, čitatel i jmenovatel jsme vynásobili 4.",
+   "chyba": "Čitatel i jmenovatel vynásob stejným číslem: 24 : 6 = 4."
+  }
+ },
+ "t02_16": {
+  "kam": "Nejdřív zjisti jednu osminu z 56. Pak vezmi tři osminy.",
+  "svit": [
+   "\\frac{3}{8}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{3}{8}$ z 40?",
+   "moznosti": [
+    "5",
+    "15",
+    "120"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 40 : 8 = 5, krát 3 je 15.",
+   "chyba": "Nejdřív jednu část: 40 : 8. Pak ji vezmi 3krát."
+  }
+ },
+ "t02_17": {
+  "kam": "Vynásob celou rovnici společným jmenovatelem 3 a 4. Zlomky zmizí.",
+  "svit": [
+   "\\frac{x}{3} + \\frac{x}{4}"
+  ],
+  "zkus": {
+   "otazka": "Čím vynásobíš rovnici $\\frac{x}{2} + \\frac{x}{5} = 1$, aby zmizely zlomky?",
+   "moznosti": [
+    "7",
+    "10",
+    "20"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 10 je nejmenší společný násobek 2 a 5.",
+   "chyba": "Násob nejmenším společným násobkem jmenovatelů 2 a 5."
+  },
+  "kroky": [
+   "Vynásobíme celou rovnici dvanácti (společný jmenovatel 3 a 4).",
+   "$4x + 3x = 84$, tedy $7x = 84$.",
+   "$x = 84 : 7 = 12$."
+  ]
+ },
+ "t02_18": {
+  "kam": "Spočítej obě závorky zvlášť. Potom dělení a násobení zleva doprava.",
+  "svit": [
+   "(\\frac{2}{3} + \\frac{1}{2})",
+   "(\\frac{5}{6} − \\frac{1}{4})"
+  ],
+  "zkus": {
+   "otazka": "Co spočítáš jako první v příkladu $\\left(\\frac{1}{2} + \\frac{1}{4}\\right) \\cdot 4$?",
+   "moznosti": [
+    "závorku",
+    "násobení",
+    "zleva doprava"
+   ],
+   "spravna": 0,
+   "ok": "Ano, závorka má přednost před vším ostatním.",
+   "chyba": "Nejdřív vždy závorka, potom násobení."
+  }
+ },
+ "t02_19": {
+  "kam": "Zjisti, jakou část nádrže naplní každé potrubí za 1 hodinu. Pak části sečti.",
+  "svit": [
+   "za 6 h",
+   "za 4 h",
+   "za 12 h"
+  ],
+  "zkus": {
+   "otazka": "Potrubí naplní nádrž za 5 hodin. Jakou část naplní za 1 hodinu?",
+   "moznosti": [
+    "$\\frac{1}{5}$",
+    "$\\frac{5}{1}$",
+    "$\\frac{1}{10}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano, za hodinu pětinu nádrže.",
+   "chyba": "Za 5 hodin celou nádrž, za 1 hodinu tedy pětinu."
+  }
+ },
+ "t02_20": {
+  "kam": "Začni od C, které znáš. Pozor: „o $\\frac{1}{3}$ menší“ znamená odečíst třetinu z C.",
+  "svit": [
+   "C = 60"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\frac{1}{3}$ z 60?",
+   "moznosti": [
+    "20",
+    "60"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 60 : 3 = 20, krát 1 je 20.",
+   "chyba": "Nejdřív jednu část: 60 : 3. Pak ji vezmi 1krát."
+  }
+ }
+}
