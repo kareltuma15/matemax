@@ -1,0 +1,402 @@
+<title>Nápověda po krocích</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,800&display=swap">
+<style>
+/* Rozvržení: vlevo telefon s živou ukázkou, vpravo pravidla a otázky; na mobilu pod sebou. Barvy appky MateMax. */
+:root {
+  --bg: #F3F5FB; --karta: #FFFFFF; --text: #0D1B3E; --tlumene: #56607A; --linka: #DDE2EF;
+  --fialova: #5B55D6; --fialova-svetla: #ECEBFC; --zluta: #FFE7B8; --zluta-text: #7A4B00;
+  --zelena: #1F8A4C; --zelena-svetla: #E2F4E9; --cervena: #C2372F; --cervena-svetla: #FCE9E7;
+  --obr-plocha: #EEF1FA; --obr-cara: #0D1B3E;
+  --font: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0F1526; --karta: #182032; --text: #E8ECF7; --tlumene: #9AA4BE; --linka: #2B3550;
+  --fialova: #8D88F0; --fialova-svetla: #262A52; --zluta: #5A4410; --zluta-text: #FFD98A;
+  --zelena: #5CCB8A; --zelena-svetla: #17352A; --cervena: #F08A82; --cervena-svetla: #3E1F22;
+  --obr-plocha: #22304D; --obr-cara: #E8ECF7; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0F1526; --karta: #182032; --text: #E8ECF7; --tlumene: #9AA4BE; --linka: #2B3550;
+  --fialova: #8D88F0; --fialova-svetla: #262A52; --zluta: #5A4410; --zluta-text: #FFD98A;
+  --zelena: #5CCB8A; --zelena-svetla: #17352A; --cervena: #F08A82; --cervena-svetla: #3E1F22;
+  --obr-plocha: #22304D; --obr-cara: #E8ECF7; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; }
+.obal { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+h1 { font-size: 28px; line-height: 1.15; margin: 0; text-wrap: balance; }
+h2 { font-size: 19px; margin: 0 0 10px; text-wrap: balance; }
+p { margin: 0; }
+.uvod { display: flex; flex-direction: column; gap: 8px; max-width: 68ch; }
+.uvod .stitek { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--fialova); }
+.uvod p { color: var(--tlumene); }
+.mriz { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 860px) { .mriz { grid-template-columns: minmax(0, 1fr); } }
+.sloupec { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+
+/* Telefon s ukázkou */
+.telefon { background: var(--karta); border: 1px solid var(--linka); border-radius: 28px; padding: 16px; display: flex; flex-direction: column; gap: 14px;
+  box-shadow: 0 10px 30px rgba(13, 27, 62, .08); position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
+@media (max-width: 860px) { .telefon { position: static; } }
+.prepinac { display: flex; gap: 6px; background: var(--bg); border-radius: 12px; padding: 4px; }
+.prepinac button { flex: 1; border: 0; background: transparent; color: var(--tlumene); font: 600 13px var(--font); padding: 8px 6px; border-radius: 9px; cursor: pointer; }
+.prepinac button[aria-pressed="true"] { background: var(--karta); color: var(--text); box-shadow: 0 1px 3px rgba(13, 27, 62, .12); }
+.hlavicka { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--tlumene); font-weight: 600; }
+.zadani { font-size: 17px; font-weight: 600; line-height: 1.45; }
+.zadani .zv { border-radius: 6px; padding: 0 3px; transition: background .4s, box-shadow .4s; }
+.zadani .zv.svit { background: var(--zluta); color: var(--zluta-text); box-shadow: 0 0 0 2px var(--zluta); animation: puls 1.2s ease 2; }
+@keyframes puls { 50% { box-shadow: 0 0 0 6px var(--zluta); } }
+.zlomek { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: .82em; line-height: 1.05; margin: 0 1px; }
+.zlomek span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 2px; }
+.moznosti { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.moznosti button { border: 1.5px solid var(--linka); background: var(--karta); color: var(--text); border-radius: 12px; padding: 8px 2px; font: 600 14px var(--font); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+.moznosti button small { font-size: 11px; color: var(--tlumene); font-weight: 800; }
+.moznosti button:hover { border-color: var(--fialova); }
+.moznosti button.ok { border-color: var(--zelena); background: var(--zelena-svetla); }
+.moznosti button.spatne { border-color: var(--cervena); background: var(--cervena-svetla); }
+.vysledek { border-radius: 14px; padding: 10px 12px; font-size: 14px; }
+.vysledek.ok { background: var(--zelena-svetla); color: var(--zelena); }
+.vysledek.spatne { background: var(--cervena-svetla); color: var(--cervena); }
+.vysledek b { display: block; }
+.vysledek span { color: var(--text); opacity: .85; }
+
+.napoveda-lista { display: flex; align-items: center; gap: 10px; }
+.btn-napoveda { flex: 1; border: 0; background: var(--fialova-svetla); color: var(--fialova); font: 800 14px var(--font); border-radius: 14px; padding: 11px 14px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.btn-napoveda:disabled { opacity: .55; cursor: default; }
+.btn-napoveda.vyzva { animation: vyzva 1s ease 3; }
+@keyframes vyzva { 50% { transform: scale(1.03); box-shadow: 0 0 0 4px var(--fialova-svetla); } }
+.tecky { display: flex; gap: 4px; }
+.tecky i { width: 9px; height: 9px; border-radius: 50%; background: var(--linka); display: block; }
+.tecky i.on { background: var(--fialova); }
+.btn-tichy { border: 0; background: none; color: var(--tlumene); font: 600 13px var(--font); cursor: pointer; padding: 6px; }
+.btn-tichy:focus-visible, .btn-napoveda:focus-visible, .moznosti button:focus-visible, .prepinac button:focus-visible, .otazka button:focus-visible { outline: 2px solid var(--fialova); outline-offset: 2px; }
+
+.uroven { border: 1px solid var(--linka); border-radius: 18px; padding: 12px; display: flex; flex-direction: column; gap: 10px; background: var(--karta); }
+.uroven-nazev { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--fialova); display: flex; justify-content: space-between; }
+.bublina { display: flex; gap: 10px; align-items: flex-start; }
+.bublina .text { background: var(--fialova-svetla); border-radius: 4px 14px 14px 14px; padding: 9px 12px; font-size: 14.5px; }
+.bublina .text b { color: var(--fialova); }
+.obrazek { background: var(--obr-plocha); border-radius: 14px; padding: 6px; }
+.obrazek svg { width: 100%; height: auto; display: block; }
+.otazka { display: flex; flex-direction: column; gap: 8px; }
+.otazka .volby { display: flex; gap: 6px; flex-wrap: wrap; }
+.otazka button { border: 1.5px solid var(--linka); background: var(--karta); color: var(--text); border-radius: 10px; padding: 6px 12px; font: 600 14px var(--font); cursor: pointer; }
+.otazka button.ok { border-color: var(--zelena); background: var(--zelena-svetla); }
+.otazka button.spatne { border-color: var(--cervena); background: var(--cervena-svetla); }
+.otazka .zpetna { font-size: 13.5px; }
+
+/* Animace kreslení */
+.nove { animation: objev .6s ease both; }
+@keyframes objev { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.kresli { stroke-dasharray: 400; stroke-dashoffset: 400; animation: tah 1s ease forwards; }
+@keyframes tah { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .nove, .kresli, .zadani .zv.svit, .btn-napoveda.vyzva { animation: none; stroke-dashoffset: 0; } }
+
+/* Pravá strana */
+.blok { background: var(--karta); border: 1px solid var(--linka); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.blok > p { color: var(--tlumene); }
+.zebrik { display: flex; flex-direction: column; gap: 0; }
+.stupen { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--linka); }
+.stupen:first-child { border-top: 0; }
+.stupen .c { width: 34px; height: 34px; border-radius: 10px; background: var(--fialova-svetla); color: var(--fialova); font-weight: 800; display: grid; place-items: center; }
+.stupen b { display: block; }
+.stupen span { color: var(--tlumene); font-size: 14px; }
+.tabulka { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 520px; }
+th, td { text-align: left; padding: 8px 10px; border-top: 1px solid var(--linka); vertical-align: top; }
+th { font-size: 12px; color: var(--tlumene); text-transform: uppercase; letter-spacing: .05em; border-top: 0; }
+td:first-child { font-weight: 800; white-space: nowrap; }
+.pill { display: inline-block; border-radius: 99px; padding: 1px 8px; font-size: 12px; font-weight: 800; }
+.pill.z { background: var(--zelena-svetla); color: var(--zelena); }
+.pill.j { background: var(--zluta); color: var(--zluta-text); }
+.pill.c { background: var(--cervena-svetla); color: var(--cervena); }
+ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.cisla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 480px) { .cisla { grid-template-columns: minmax(0, 1fr); } }
+.cislo { background: var(--bg); border-radius: 14px; padding: 12px; }
+.cislo b { font-size: 24px; font-variant-numeric: tabular-nums; display: block; line-height: 1.1; }
+.cislo span { font-size: 13px; color: var(--tlumene); }
+.rozhodni ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 12px; }
+.rozhodni li b { display: block; }
+.rozhodni li span { color: var(--tlumene); font-size: 14px; }
+.doporuceni { color: var(--fialova); font-weight: 800; }
+</style>
+
+<div class="obal">
+  <header class="uvod">
+    <span class="stitek">Návrh k odsouhlasení · trénink · 1. 12. 2026</span>
+    <h1>Nápověda po krocích</h1>
+    <p>Každá úloha dostane vlastní nápovědu o čtyřech stupních. První klepnutí jen ukáže, kam se dívat. Každé další odkryje víc, až po celý postup s obrázkem, který se kreslí před očima. Vyzkoušej to vlevo na dvou skutečných úlohách z appky.</p>
+  </header>
+
+  <div class="mriz">
+    <section class="telefon" aria-label="Ukázka v tréninku">
+      <div class="prepinac" role="group" aria-label="Vyber úlohu">
+        <button id="tab-zlomky" aria-pressed="true" data-uloha="zlomky">Zlomky</button>
+        <button id="tab-trojuhelnik" aria-pressed="false" data-uloha="trojuhelnik">Trojúhelník</button>
+      </div>
+      <div class="hlavicka"><span id="h-tema">Zlomky · Těžká</span><span>Úloha 4 z 10</span></div>
+      <p class="zadani" id="zadani"></p>
+      <div class="moznosti" id="moznosti"></div>
+      <div id="vysledek" hidden></div>
+      <div class="napoveda-lista">
+        <button class="btn-napoveda" id="btn-napoveda" type="button"><span id="btn-text">💡 Nápověda</span><span class="tecky" id="tecky"></span></button>
+        <button class="btn-tichy" id="btn-znovu" type="button">Začít znovu</button>
+      </div>
+      <div id="urovne" style="display:flex;flex-direction:column;gap:12px"></div>
+    </section>
+
+    <div class="sloupec">
+      <section class="blok">
+        <h2>Čtyři stupně nápovědy</h2>
+        <div class="zebrik">
+          <div class="stupen"><div class="c">1</div><div><b>Kam se dívat</b><span>Hexík jednou větou postrčí a v zadání nebo obrázku se rozsvítí to podstatné. Nic se nespočítá za žáka.</span></div></div>
+          <div class="stupen"><div class="c">2</div><div><b>První krok</b><span>Animace ukáže první krok na této úloze. Hned potom „Zkus sám“: stejný krok na dalším čísle, žák volí z možností.</span></div></div>
+          <div class="stupen"><div class="c">3</div><div><b>Celý postup</b><span>Obrázek se dokreslí a výpočet se rozepíše krok za krokem. Poslední krok nechá dopočítat žáka.</span></div></div>
+          <div class="stupen"><div class="c">4</div><div><b>Řešení</b><span>Celé řešení i s výsledkem a krátkou kontrolou. Úloha se pak vrátí zítra, aby si ji žák spočítal sám.</span></div></div>
+        </div>
+      </section>
+
+      <section class="blok">
+        <h2>Jak se nápověda započítá</h2>
+        <p>Nápověda má pomáhat, ne trestat. Správná odpověď se počítá vždy, jen podle stupně nápovědy se liší, co žák dostane a kdy se úloha vrátí.</p>
+        <div class="tabulka">
+          <table>
+            <thead><tr><th>Stupeň</th><th>Posun úrovně</th><th>Krystaly</th><th>Úloha se vrátí</th></tr></thead>
+            <tbody>
+              <tr><td>Bez nápovědy</td><td><span class="pill z">ano</span> i rychlý posun</td><td><span class="pill z">plné</span></td><td>podle opakování jako dnes</td></tr>
+              <tr><td>1 · Kam se dívat</td><td><span class="pill z">ano</span> do „3 správně za sebou“</td><td><span class="pill z">plné</span></td><td>podle opakování jako dnes</td></tr>
+              <tr><td>2 · První krok</td><td><span class="pill j">ne</span>, ale ani nesráží</td><td><span class="pill z">plné</span></td><td>dřív než obvykle</td></tr>
+              <tr><td>3 · Celý postup</td><td><span class="pill j">ne</span>, ale ani nesráží</td><td><span class="pill j">polovina</span></td><td>za 2 dny</td></tr>
+              <tr><td>4 · Řešení</td><td><span class="pill j">ne</span>, ale ani nesráží</td><td><span class="pill c">žádné</span></td><td>zítra</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><b>Po 1. chybě</b> tlačítko nápovědy zabliká: „Chceš napovědět?“</li>
+          <li><b>Po 2. chybě</b> se samo otevře jen o stupeň víc. Dnes se hned ukáže celý postup.</li>
+          <li>Dnešní žlutá nápověda k tématu zmizí, její pravidlo se přesune do stupně 1. „Zeptej se Hexíka“ (AI) zůstane až za stupněm 4.</li>
+          <li>Ukládá se nejvyšší stupeň u každé odpovědi. V adminu v části „Jak se učí“ pak uvidíš, u kterých úloh žáci potřebují nejvíc nápovědy.</li>
+        </ul>
+      </section>
+
+      <section class="blok">
+        <h2>Odkud se nápovědy vezmou</h2>
+        <div class="cisla">
+          <div class="cislo"><b>1 807</b><span>úloh v appce (1 147 pro 9. třídu, 660 pro 5. třídu)</span></div>
+          <div class="cislo"><b>1 434</b><span>úloh má dnes 2–3 kroky postupu, ze kterých jdou stupně 2–4</span></div>
+          <div class="cislo"><b>199</b><span>úloh má jen 1 krok, tam se postup musí rozepsat</span></div>
+        </div>
+        <ul>
+          <li><b>Stupeň 1</b> (věta „kam se dívat“ a co rozsvítit v zadání) napíšu ke každé úloze nově. Výsledky ověří program, jako u obsahu od Gemini.</li>
+          <li><b>Stupně 2–4</b> vzniknou z dnešního postupu. U výpočtů se animuje, jak se výraz mění (co se násobí, co se krátí). U geometrie se kreslí do obrázku úlohy.</li>
+          <li><b>Pořadí:</b> nejdřív kostra v appce a zlomky (nejslabší téma, správně napoprvé 53 %), pak témata, kde žáci nápovědu berou nejčastěji. Hotové dávky přibývají postupně, úlohy bez nové nápovědy mají dál dnešní postup.</li>
+        </ul>
+      </section>
+
+      <section class="blok rozhodni">
+        <h2>Rozhodni, prosím</h2>
+        <ol>
+          <li><b>Čtyři stupně?</b><span>Navrhuji 4 jako v ukázce. Méně by znamenalo velký skok mezi „kam se dívat“ a celým postupem.</span></li>
+          <li><b>Krystaly podle tabulky?</b><span>Plné krystaly do stupně 2, polovina za stupeň 3, nic po zobrazení řešení. Jinak by šlo proklikat se k výsledku a sbírat krystaly.</span></li>
+          <li><b>Po 2. chybě otevřít jen další stupeň?</b><span>Místo dnešního celého postupu. <span class="doporuceni">Doporučuji ano.</span></span></li>
+          <li><b>Pořadí obsahu</b><span>Kostra + zlomky jako první dávka, pak podle dat o nápovědách. Nebo chceš začít jiným tématem?</span></li>
+        </ol>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var HEX = '<svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true" style="flex:none"><polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="#5B55D6"/><circle cx="15" cy="18" r="3.2" fill="#fff"/><circle cx="25" cy="18" r="3.2" fill="#fff"/><circle cx="15.8" cy="18.6" r="1.6" fill="#0D1B3E"/><circle cx="25.8" cy="18.6" r="1.6" fill="#0D1B3E"/><path d="M14 26 q6 5 12 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
+  var Z = function (c, j) { return '<span class="zlomek"><span>' + c + '</span><span>' + j + '</span></span>'; };
+  var S = function (o) { return '<svg viewBox="0 0 320 ' + (o.h || 220) + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + o.popis + '">' + o.obsah + '</svg>'; };
+  var T = function (x, y, t, o) { o = o || {}; return '<text x="' + x + '" y="' + y + '" font-family="DM Sans, system-ui, sans-serif" font-size="' + (o.s || 15) + '" font-weight="' + (o.w || 800) + '" fill="' + (o.f || 'var(--obr-cara)') + '" text-anchor="' + (o.a || 'middle') + '"' + (o.c ? ' class="' + o.c + '"' : '') + (o.d ? ' style="animation-delay:' + o.d + 'ms"' : '') + '>' + t + '</text>'; };
+  var zpozdeni = function (ms) { return ' style="animation-delay:' + ms + 'ms"'; };
+
+  // Pruhy zlomků: 3 pruhy po třetinách, 240 px od x = 40
+  function pruhy(plnych, celkem, dily, y0, barva, nove) {
+    var o = "", w = 240 / dily;
+    for (var p = 0; p < Math.ceil(celkem / dily); p++) {
+      for (var d = 0; d < dily; d++) {
+        var idx = p * dily + d, plny = idx < plnych;
+        o += '<rect x="' + (40 + d * w) + '" y="' + (y0 + p * 44) + '" width="' + w + '" height="32" rx="3" fill="' + (plny ? barva : 'var(--karta)') + '" stroke="var(--obr-cara)" stroke-width="1.5"' + (nove ? ' class="nove"' + zpozdeni(idx * 90) : '') + '/>';
+        if (plny && nove) o += T(40 + d * w + w / 2, y0 + p * 44 + 22, String(idx + 1), { s: 13, f: '#0D1B3E', c: 'nove', d: idx * 90 + 60 });
+      }
+    }
+    return o;
+  }
+
+  var ULOHY = {
+    zlomky: {
+      tema: "Zlomky · Těžká",
+      zadani: 'Vypočítej: <span class="zv" data-z="smisene">2' + Z(1, 3) + '</span> − <span class="zv" data-z="smisene">1' + Z(5, 6) + '</span> + <span class="zv" data-z="ctvrt">' + Z(3, 4) + '</span>',
+      moznosti: [Z(1, 4), Z(5, 4), Z(11, 12), Z(17, 12), Z(5, 6)],
+      spravna: 1,
+      urovne: [
+        { nazev: "Kam se dívat", zv: ["smisene"],
+          bublina: "Vidíš <b>smíšená čísla</b>? S nimi se odčítá těžko. Nejdřív z nich udělej <b>nepravé zlomky</b>, pak to půjde jako obvykle." },
+        { nazev: "První krok", zv: ["smisene"],
+          bublina: "Takhle vypadá <b>2" + Z(1, 3) + "</b>: dva celé pruhy rozdělené na třetiny a k tomu ještě jedna třetina. Spočítej třetiny: je jich <b>7</b>, tedy " + Z(7, 3) + ".",
+          obrazek: function () { return S({ h: 160, popis: "Dva celé pruhy a jedna třetina, dohromady sedm třetin", obsah: pruhy(7, 9, 3, 14, '#9AC2EA', true) + T(160, 152, '2 celé = 6 třetin, + 1 třetina = 7/3', { s: 14, c: 'nove', d: 900 }) }); },
+          otazka: { text: "Zkus sám: kolik je 1" + Z(5, 6) + " jako nepravý zlomek?", volby: [Z(11, 6), Z(6, 6), Z(5, 6)], spravna: 0,
+            ok: "Ano! 1 celý = 6 šestin, k tomu 5 šestin, dohromady " + Z(11, 6) + ".", chyba: "Ještě ne. Jeden celek má 6 šestin. Kolik je 6 + 5?" } },
+        { nazev: "Celý postup", zv: ["smisene", "ctvrt"],
+          bublina: "Teď převeď všechno na <b>dvanáctiny</b>, to je nejmenší společný jmenovatel 3, 6 i 4. Čitatele nakonec <b>sečti a odečti sám</b>.",
+          obrazek: function () {
+            var o = '';
+            var radky = [["7/3", "× 4", "28/12"], ["11/6", "× 2", "22/12"], ["3/4", "× 3", "9/12"]];
+            radky.forEach(function (r, i) {
+              var y = 36 + i * 52, d = i * 700;
+              o += T(70, y, r[0], { s: 22, c: 'nove', d: d });
+              o += '<path d="M104 ' + (y - 7) + ' L196 ' + (y - 7) + '" stroke="#5B55D6" stroke-width="3" fill="none" marker-end="url(#sip)" class="kresli"' + zpozdeni(d + 250) + '/>';
+              o += T(150, y - 15, r[1], { s: 14, f: '#5B55D6', c: 'nove', d: d + 250 });
+              o += T(250, y, r[2], { s: 22, f: '#E08A00', c: 'nove', d: d + 550 });
+            });
+            o += T(160, 200, '28/12 − 22/12 + 9/12 = ?/12', { s: 17, c: 'nove', d: 2300 });
+            return S({ h: 215, popis: "Převod tří zlomků na dvanáctiny", obsah: '<defs><marker id="sip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#5B55D6"/></marker></defs>' + o });
+          } },
+        { nazev: "Řešení", zv: [],
+          bublina: "28 − 22 + 9 = <b>15</b>, tedy " + Z(15, 12) + ". Čitatel i jmenovatel jdou vydělit třemi: " + Z(15, 12) + " = <b>" + Z(5, 4) + "</b>. Správně je <b>B</b>. Úloha se ti vrátí zítra.",
+          obrazek: function () { return S({ h: 120, popis: "Zkrácení patnácti dvanáctin na pět čtvrtin", obsah: T(80, 60, '15/12', { s: 26 }) + '<path d="M120 52 L196 52" stroke="#1F8A4C" stroke-width="3" class="kresli"/>' + T(158, 40, ': 3', { s: 15, f: '#1F8A4C', c: 'nove', d: 300 }) + '<rect x="200" y="28" width="96" height="46" rx="12" fill="#E2F4E9" class="nove"' + zpozdeni(700) + '/>' + T(248, 60, '5/4', { s: 26, f: '#14753A', c: 'nove', d: 800 }) + T(160, 106, 'Kontrola: 5/4 = 1,25 a 2,33 − 1,83 + 0,75 ≈ 1,25 ✓', { s: 13, w: 600, c: 'nove', d: 1300 }) }); } }
+      ]
+    },
+    trojuhelnik: {
+      tema: "Geometrie · Těžká",
+      zadani: 'Rovnoramenný trojúhelník má <span class="zv" data-z="ramena">ramena dlouhá 13 cm</span> a <span class="zv" data-z="zakladna">základnu 10 cm</span>. Jaký je jeho <span class="zv" data-z="obsah">obsah</span>?',
+      moznosti: ["60 cm²", "65 cm²", "120 cm²", "130 cm²", "50 cm²"],
+      spravna: 0,
+      urovne: [
+        { nazev: "Kam se dívat", zv: ["obsah", "zakladna"],
+          bublina: "Na <b>obsah</b> trojúhelníku potřebuješ <b>základnu a výšku</b>. Základnu máš. Výšku v zadání nemáš, musíš ji zjistit.",
+          obrazek: function () { return kresliTroj(1); } },
+        { nazev: "První krok", zv: ["zakladna"],
+          bublina: "Nakresli <b>výšku</b> k základně. V rovnoramenném trojúhelníku ji rozpůlí: vzniknou <b>dva stejné pravoúhlé trojúhelníky</b> se základnou 5 cm.",
+          obrazek: function () { return kresliTroj(2); },
+          otazka: { text: "Zkus sám: co víš o modrém trojúhelníku?", volby: ["přepona 13, odvěsna 5", "přepona 5, odvěsna 13", "odvěsny 13 a 10"], spravna: 0,
+            ok: "Přesně. Proti pravému úhlu leží rameno 13 cm, to je přepona.", chyba: "Podívej se, co leží naproti pravému úhlu. To je přepona." } },
+        { nazev: "Celý postup", zv: ["ramena", "zakladna"],
+          bublina: "Výšku zjistíš <b>Pythagorovou větou</b>: v² = 13² − 5². Odmocninu a obsah <b>dopočítej sám</b>.",
+          obrazek: function () { return kresliTroj(3); } },
+        { nazev: "Řešení", zv: [],
+          bublina: "v² = 144, takže <b>v = 12 cm</b>. Obsah S = 10 · 12 : 2 = <b>60 cm²</b>. Správně je <b>A</b>. Pozor na 120 cm²: to je bez dělení dvěma.",
+          obrazek: function () { return kresliTroj(4); } }
+      ]
+    }
+  };
+
+  // Trojúhelník: 13 px = 1 cm. A(95,200) B(225,200) C(160,44): |AC| = √(65² + 156²) = 169 px = 13 cm, základna 130 px = 10 cm, výška 156 px = 12 cm.
+  function kresliTroj(k) {
+    var o = '<polygon points="95,200 225,200 160,44" fill="var(--obr-plocha)" stroke="var(--obr-cara)" stroke-width="3" stroke-linejoin="round"/>';
+    if (k >= 3) o += '<polygon points="160,44 160,200 225,200" fill="#9AC2EA" opacity=".85"' + (k === 3 ? ' class="nove"' : '') + '/><polygon points="95,200 225,200 160,44" fill="none" stroke="var(--obr-cara)" stroke-width="3" stroke-linejoin="round"/>';
+    o += T(160, 222, '10 cm', { s: 14, f: k === 1 ? '#E08A00' : undefined });
+    o += T(108, 118, '13 cm', { s: 14, a: 'end' }) + T(212, 118, '13 cm', { s: 14, a: 'start' });
+    if (k === 1) o += '<line x1="95" y1="206" x2="225" y2="206" stroke="#E08A00" stroke-width="5" stroke-linecap="round" class="nove"/>' + T(160, 30, 'S = základna · výška : 2', { s: 15, c: 'nove', d: 300 }) + T(176, 140, 'v = ?', { s: 16, f: '#5B55D6', c: 'nove', d: 700 });
+    if (k >= 2) {
+      o += '<line x1="160" y1="44" x2="160" y2="200" stroke="#5B55D6" stroke-width="3" stroke-dasharray="7 5"' + (k === 2 ? ' class="nove"' : '') + '/>';
+      o += '<rect x="160" y="186" width="14" height="14" fill="none" stroke="#5B55D6" stroke-width="2"' + (k === 2 ? ' class="nove"' + zpozdeni(500) : '') + '/>';
+      o += T(127, 240, '5 cm', { s: 13, f: '#5B55D6', c: k === 2 ? 'nove' : '', d: 800 }) + T(193, 240, '5 cm', { s: 13, f: '#5B55D6', c: k === 2 ? 'nove' : '', d: 800 });
+      o += T(150, 128, 'v', { s: 16, f: '#5B55D6', a: 'end' });
+    }
+    if (k === 3) o += '<g class="nove"' + zpozdeni(500) + '><rect x="232" y="4" width="84" height="64" rx="10" fill="var(--karta)" stroke="#5B55D6" stroke-width="1.5"/>' + T(274, 26, 'v² = 13² − 5²', { s: 11 }) + T(274, 44, '= 169 − 25', { s: 11 }) + T(274, 62, '= 144', { s: 12, f: '#E08A00' }) + '</g>';
+    if (k === 4) o += '<g class="nove"><rect x="230" y="4" width="86" height="80" rx="10" fill="#E2F4E9"/>' + T(273, 26, 'v = 12 cm', { s: 13, f: '#14753A' }) + T(273, 48, 'S = 10 · 12 : 2', { s: 11 }) + T(273, 70, '= 60 cm²', { s: 14, f: '#14753A' }) + '</g>';
+    return S({ h: 250, popis: "Rovnoramenný trojúhelník se základnou 10 cm a rameny 13 cm", obsah: o });
+  }
+
+  var stav = { uloha: "zlomky", uroven: 0, chyby: 0, hotovo: false };
+  var $ = function (id) { return document.getElementById(id); };
+
+  function vykresli() {
+    var u = ULOHY[stav.uloha];
+    $("h-tema").textContent = u.tema;
+    $("zadani").innerHTML = u.zadani;
+    var pismena = "ABCDE";
+    $("moznosti").innerHTML = u.moznosti.map(function (m, i) { return '<button type="button" id="moz-' + i + '" data-i="' + i + '"><small>' + pismena[i] + '</small>' + m + '</button>'; }).join("");
+    $("urovne").innerHTML = "";
+    $("vysledek").hidden = true;
+    for (var i = 0; i < stav.uroven; i++) pridejUroven(i, false);
+    tlacitko();
+  }
+
+  function tlacitko() {
+    var n = ULOHY[stav.uloha].urovne.length, b = $("btn-napoveda");
+    var nazvy = ["💡 Nápověda", "💡 Napověz víc", "💡 Ukaž celý postup", "💡 Ukaž řešení"];
+    $("btn-text").textContent = stav.uroven >= n ? "Vše otevřeno" : nazvy[stav.uroven];
+    b.disabled = stav.uroven >= n || stav.hotovo;
+    var t = "";
+    for (var i = 0; i < n; i++) t += '<i class="' + (i < stav.uroven ? "on" : "") + '"></i>';
+    $("tecky").innerHTML = t;
+    b.setAttribute("aria-label", "Nápověda, otevřeno " + stav.uroven + " ze " + n);
+  }
+
+  function svit(klice) {
+    document.querySelectorAll("#zadani .zv").forEach(function (el) { el.classList.toggle("svit", klice.indexOf(el.dataset.z) >= 0); });
+  }
+
+  function pridejUroven(i, animuj) {
+    var u = ULOHY[stav.uloha], l = u.urovne[i];
+    var el = document.createElement("div");
+    el.className = "uroven" + (animuj ? " nove" : "");
+    var h = '<div class="uroven-nazev"><span>Nápověda ' + (i + 1) + ' · ' + l.nazev + '</span></div>';
+    h += '<div class="bublina">' + HEX + '<div class="text">' + l.bublina + '</div></div>';
+    if (l.obrazek) h += '<div class="obrazek">' + l.obrazek() + '</div>';
+    if (l.otazka) {
+      h += '<div class="otazka"><p><b>' + l.otazka.text + '</b></p><div class="volby">' + l.otazka.volby.map(function (v, j) { return '<button type="button" id="ot-' + i + '-' + j + '" data-j="' + j + '">' + v + '</button>'; }).join("") + '</div><p class="zpetna" hidden></p></div>';
+    }
+    el.innerHTML = h;
+    if (l.otazka) {
+      el.querySelectorAll(".otazka button").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var j = Number(btn.dataset.j), ok = j === l.otazka.spravna, z = el.querySelector(".zpetna");
+          btn.classList.add(ok ? "ok" : "spatne");
+          z.hidden = false; z.innerHTML = ok ? l.otazka.ok : l.otazka.chyba;
+          z.style.color = ok ? "var(--zelena)" : "var(--cervena)";
+        });
+      });
+    }
+    $("urovne").appendChild(el);
+    if (animuj) { svit(l.zv); el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" }); }
+  }
+
+  var CO_DOSTANE = [
+    "Bez nápovědy: počítá se do posunu úrovně, plné krystaly.",
+    "S nápovědou 1: počítá se do „3 správně za sebou“, plné krystaly.",
+    "S nápovědou 2: plné krystaly, úroveň se neposouvá, úloha se vrátí dřív.",
+    "S nápovědou 3: polovina krystalů, úloha se vrátí za 2 dny.",
+    "Po zobrazení řešení: bez krystalů, úloha se vrátí zítra."
+  ];
+
+  $("moznosti").addEventListener("click", function (e) {
+    var btn = e.target.closest("button"); if (!btn || stav.hotovo) return;
+    var u = ULOHY[stav.uloha], i = Number(btn.dataset.i), v = $("vysledek");
+    if (i === u.spravna) {
+      btn.classList.add("ok"); stav.hotovo = true;
+      v.className = "vysledek ok"; v.innerHTML = "<b>Správně!</b><span>" + CO_DOSTANE[stav.uroven] + "</span>";
+    } else {
+      btn.classList.add("spatne"); stav.chyby++;
+      v.className = "vysledek spatne";
+      if (stav.chyby === 1) { v.innerHTML = "<b>Ještě ne.</b><span>Zkus to znovu, nebo si nech napovědět.</span>"; var b = $("btn-napoveda"); b.classList.remove("vyzva"); void b.offsetWidth; b.classList.add("vyzva"); }
+      else { v.innerHTML = "<b>Ještě ne.</b><span>Otevřel jsem ti další nápovědu.</span>"; dalsi(); }
+    }
+    v.hidden = false; tlacitko();
+  });
+
+  function dalsi() {
+    var n = ULOHY[stav.uloha].urovne.length;
+    if (stav.uroven >= n) return;
+    pridejUroven(stav.uroven, true); stav.uroven++; tlacitko();
+  }
+  $("btn-napoveda").addEventListener("click", dalsi);
+  $("btn-znovu").addEventListener("click", function () { stav.uroven = 0; stav.chyby = 0; stav.hotovo = false; vykresli(); });
+  document.querySelectorAll(".prepinac button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".prepinac button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      stav = { uloha: b.dataset.uloha, uroven: 0, chyby: 0, hotovo: false }; vykresli();
+    });
+  });
+  vykresli();
+})();
+</script>
