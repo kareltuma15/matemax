@@ -15836,6 +15836,882 @@
       ],
       "cas_sekund": 180,
       "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_01",
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Anička má 34 samolepek a Honza 19. O kolik samolepek má Anička víc než Honza?",
+      "odpoved": "15",
+      "reseni_kroky": [
+        "O kolik víc zjistíme odčítáním.",
+        "34 − 19 = 15 samolepek."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_02",
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Na výlet jelo 28 žáků z 5. A a 24 žáků z 5. B. Kolik žáků jelo na výlet dohromady?",
+      "odpoved": "52",
+      "reseni_kroky": [
+        "Dohromady znamená sečíst.",
+        "28 + 24 = 52 žáků."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_03",
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "V košíku bylo 45 hrušek a 17 jablek. O kolik méně bylo jablek než hrušek?",
+      "odpoved": "28",
+      "reseni_kroky": [
+        "O kolik méně zjistíme odčítáním.",
+        "45 − 17 = 28."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_04",
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Tereza našetřila 65 Kč a její bratr Filip o 18 Kč víc. Kolik korun našetřil Filip?",
+      "odpoved": "83 Kč",
+      "reseni_kroky": [
+        "O 18 Kč víc znamená přičíst 18.",
+        "65 + 18 = 83 Kč."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_05",
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 3,
+      "moznosti": [
+        "34",
+        "42",
+        "50",
+        "68",
+        "100"
+      ],
+      "spravna": 2,
+      "zadani": "Tým nastřílel za zápas 84 bodů. V prvním poločase dal o 16 bodů méně než ve druhém. Kolik bodů dal ve druhém poločase?",
+      "odpoved": "50",
+      "reseni_kroky": [
+        "Kdyby v prvním poločase dal o 16 bodů víc, byly by oba poločasy stejné: 84 + 16 = 100 bodů.",
+        "Druhý poločas: 100 : 2 = 50 bodů.",
+        "Zkouška: 50 + 34 = 84. Správně je C)."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_06",
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 3,
+      "zadani": "Lukáš měl 450 Kč. Koupil si knihu za 185 Kč a dvě stejné hry. Zbylo mu 25 Kč. Kolik korun stála jedna hra?",
+      "odpoved": "120 Kč",
+      "reseni_kroky": [
+        "Utratil celkem 450 − 25 = 425 Kč.",
+        "Za hry dal 425 − 185 = 240 Kč.",
+        "Jedna hra stála 240 : 2 = 120 Kč."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_07",
+      "tema": "p5_slovni",
+      "podtema": "p5_tempo",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Babička upeče každý den 6 rohlíků. Kolik rohlíků upeče za 5 dní?",
+      "odpoved": "30",
+      "reseni_kroky": [
+        "Každý den 6 rohlíků, 5 dní.",
+        "6 · 5 = 30 rohlíků."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_08",
+      "tema": "p5_slovni",
+      "podtema": "p5_tempo",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "24 pastelek je rozdělených stejně do 4 kelímků. Kolik pastelek je v jednom kelímku?",
+      "odpoved": "6",
+      "reseni_kroky": [
+        "Rozdělit stejně znamená dělit.",
+        "24 : 4 = 6 pastelek."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_09",
+      "tema": "p5_slovni",
+      "podtema": "p5_tempo",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Pes sní každý den 2 konzervy. Na kolik dní mu vystačí 14 konzerv?",
+      "odpoved": "7",
+      "reseni_kroky": [
+        "Každý den ubudou 2 konzervy.",
+        "14 : 2 = 7 dní."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_10",
+      "tema": "p5_slovni",
+      "podtema": "p5_tempo",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Martin přečte za hodinu 12 stran. Kolik stran přečte za 4 hodiny?",
+      "odpoved": "48",
+      "reseni_kroky": [
+        "Každou hodinu 12 stran, 4 hodiny.",
+        "12 · 4 = 48 stran."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_11",
+      "tema": "p5_slovni",
+      "podtema": "p5_tempo",
+      "obtiznost": 3,
+      "moznosti": [
+        "10",
+        "12",
+        "15",
+        "60",
+        "9"
+      ],
+      "spravna": 0,
+      "zadani": "Balík má 180 bonbonů. Karolína každý den sní 15 bonbonů a další 3 dá kamarádce. Na kolik dní balík vystačí?",
+      "odpoved": "10",
+      "reseni_kroky": [
+        "Za jeden den ubude 15 + 3 = 18 bonbonů.",
+        "180 : 18 = 10 dní.",
+        "Správně je A). Možnost B) 12 vyjde, když zapomeneš na bonbony pro kamarádku."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_12",
+      "tema": "p5_slovni",
+      "podtema": "p5_tempo",
+      "obtiznost": 3,
+      "zadani": "Stroj vyrobí za hodinu 25 součástek. Pracuje 8 hodin denně a 5 dní v týdnu. Za kolik týdnů vyrobí 3 000 součástek?",
+      "odpoved": "3",
+      "reseni_kroky": [
+        "Za den vyrobí 25 · 8 = 200 součástek.",
+        "Za týden 200 · 5 = 1 000 součástek.",
+        "3 000 : 1 000 = 3 týdny."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_13",
+      "tema": "p5_slovni",
+      "podtema": "p5_tempo",
+      "obtiznost": 3,
+      "zadani": "Z kohoutku nakape za minutu 30 ml vody. Za kolik minut naplní kbelík, do kterého se vejdou 3 litry?",
+      "odpoved": "100",
+      "reseni_kroky": [
+        "3 litry = 3 000 ml.",
+        "Každou minutu přibude 30 ml: 3 000 : 30 = 100 minut."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_14",
+      "tema": "p5_slovni",
+      "podtema": "p5_vek",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Kláře je 11 let a její sestře 7 let. O kolik let je Klára starší?",
+      "odpoved": "4",
+      "reseni_kroky": [
+        "O kolik starší zjistíme odčítáním.",
+        "11 − 7 = 4 roky."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_15",
+      "tema": "p5_slovni",
+      "podtema": "p5_hmotnosti",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Dýně váží 18 kg a meloun 6 kg. Kolik kilogramů váží dohromady?",
+      "odpoved": "24 kg",
+      "reseni_kroky": [
+        "Dohromady znamená sečíst.",
+        "18 + 6 = 24 kg."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_16",
+      "tema": "p5_slovni",
+      "podtema": "p5_vek",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Davidovi je 10 let. Kolik let mu bude za 6 let?",
+      "odpoved": "16",
+      "reseni_kroky": [
+        "Za 6 let bude o 6 let starší.",
+        "10 + 6 = 16 let."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_17",
+      "tema": "p5_slovni",
+      "podtema": "p5_hmotnosti",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Kocour váží 5 kg a pes 23 kg. O kolik kilogramů je pes těžší?",
+      "odpoved": "18 kg",
+      "reseni_kroky": [
+        "O kolik těžší zjistíme odčítáním.",
+        "23 − 5 = 18 kg."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_18",
+      "tema": "p5_slovni",
+      "podtema": "p5_vek",
+      "obtiznost": 3,
+      "moznosti": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "spravna": 1,
+      "zadani": "Mamince je 37 let a dceři 11 let. Za kolik let bude mamince přesně třikrát tolik let co dceři?",
+      "odpoved": "2",
+      "reseni_kroky": [
+        "Rozdíl věku je 37 − 11 = 26 let a nemění se.",
+        "Když je maminka 3× starší, je rozdíl 2× věk dcery: dceři bude 26 : 2 = 13 let.",
+        "To bude za 13 − 11 = 2 roky (mamince 39 = 3 · 13). Správně je B)."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_19",
+      "tema": "p5_slovni",
+      "podtema": "p5_hmotnosti",
+      "obtiznost": 2,
+      "zadani": "Prázdný batoh váží 1 kg. Jsou v něm 3 učebnice, každá po 2 kg, a penál, který váží 1 kg. Kolik kilogramů váží batoh i s obsahem?",
+      "odpoved": "8 kg",
+      "reseni_kroky": [
+        "Tři učebnice: 3 · 2 = 6 kg.",
+        "Celkem: 1 + 6 + 1 = 8 kg."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_20",
+      "tema": "p5_obsah",
+      "podtema": "p5_obsah",
+      "obtiznost": 3,
+      "dovednost": "sit",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g07-sit-pulky.svg",
+        "width": 196,
+        "height": 178,
+        "alt": "Čtvercová síť 4 × 3, vybarvené jsou celé tři čtverečky v horní řadě, dva čtverečky v prostřední řadě a dvě poloviny čtverečků rozdělených úhlopříčkou"
+      },
+      "moznosti": [
+        "5 cm²",
+        "6 cm²",
+        "7 cm²",
+        "8 cm²",
+        "4 cm²"
+      ],
+      "spravna": 1,
+      "zadani": "Každý čtvereček v síti má stranu 1 cm. Jaký je obsah vybarveného obrazce?",
+      "odpoved": "6 cm²",
+      "reseni_kroky": [
+        "Celých čtverečků je 3 + 2 = 5, to je 5 cm².",
+        "Dvě poloviny čtverečku dají dohromady jeden celý čtvereček, 1 cm².",
+        "Obsah: 5 + 1 = 6 cm². Správně je B)."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_21",
+      "tema": "p5_obsah",
+      "podtema": "p5_obsah",
+      "obtiznost": 3,
+      "dovednost": "sit",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g07-sit-l.svg",
+        "width": 196,
+        "height": 178,
+        "alt": "Čtvercová síť 4 × 3, vybarvený obrazec tvaru L: čtverec 2 × 2 čtverečky vlevo nahoře a pod ním jeden čtvereček vlevo"
+      },
+      "zadani": "Každý čtvereček v síti má stranu 2 cm. Jaký je obvod vybarveného obrazce?",
+      "odpoved": "20 cm",
+      "reseni_kroky": [
+        "Spočítáme strany čtverečků po obvodu obrazce: je jich 10.",
+        "Každá strana měří 2 cm.",
+        "Obvod: 10 · 2 = 20 cm."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_22",
+      "tema": "p5_obsah",
+      "podtema": "p5_obsah",
+      "obtiznost": 3,
+      "dovednost": "sit",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g07-sit-trojuhelniky.svg",
+        "width": 196,
+        "height": 138,
+        "alt": "Čtvercová síť 4 × 2, vybarvené jsou dva celé čtverečky ve druhém sloupci a v prvním sloupci dvě poloviny čtverečků (trojúhelníky)"
+      },
+      "zadani": "Každý čtvereček v síti má stranu 1 cm. Kolik čtverečních centimetrů má vybarvený obrazec?",
+      "odpoved": "3 cm²",
+      "reseni_kroky": [
+        "Dva trojúhelníky jsou poloviny čtverečků, dohromady jeden čtvereček: 1 cm².",
+        "Celé čtverečky: 2 cm².",
+        "Obsah: 1 + 2 = 3 cm²."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_23",
+      "tema": "p5_grafy",
+      "podtema": "p5_sloupcovy",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g07-pikto-knihy.svg",
+        "width": 340,
+        "height": 218,
+        "alt": "Obrázkový graf Přečtené knihy: pondělí 2 obrázky, úterý 3, středa 1, čtvrtek 4; jeden obrázek znamená 4 knihy"
+      },
+      "moznosti": [
+        "10",
+        "16",
+        "32",
+        "40",
+        "44"
+      ],
+      "spravna": 3,
+      "zadani": "Kolik knih přečetli žáci od pondělí do čtvrtka celkem? Jeden obrázek znamená 4 knihy.",
+      "odpoved": "40",
+      "reseni_kroky": [
+        "Obrázků je 2 + 3 + 1 + 4 = 10.",
+        "Každý znamená 4 knihy: 10 · 4 = 40 knih.",
+        "Správně je D). Možnost A) 10 je jen počet obrázků."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_24",
+      "tema": "p5_grafy",
+      "podtema": "p5_sloupcovy",
+      "obtiznost": 3,
+      "image": {
+        "kind": "parametric",
+        "diagram": {
+          "typ": "sloupce",
+          "nazev": "Ondrovy body v soutěži",
+          "jednotka": "body",
+          "sloupce": [
+            {
+              "label": "1. kolo",
+              "hodnota": 15
+            },
+            {
+              "label": "2. kolo",
+              "hodnota": 25
+            },
+            {
+              "label": "3. kolo",
+              "hodnota": 35
+            },
+            {
+              "label": "4. kolo",
+              "hodnota": 20
+            }
+          ]
+        }
+      },
+      "zadani": "O kolik bodů víc získal Ondra ve 3. a 4. kole dohromady než v 1. a 2. kole dohromady?",
+      "odpoved": "15",
+      "reseni_kroky": [
+        "3. a 4. kolo: 35 + 20 = 55 bodů.",
+        "1. a 2. kolo: 15 + 25 = 40 bodů.",
+        "Rozdíl: 55 − 40 = 15 bodů."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_25",
+      "tema": "p5_grafy",
+      "podtema": "p5_tabulka",
+      "obtiznost": 3,
+      "image": {
+        "kind": "tabulka",
+        "nazev": "Školní kroužky",
+        "hlavicka": [
+          "Kroužek",
+          "Počet žáků"
+        ],
+        "radky": [
+          [
+            "Plavání",
+            18
+          ],
+          [
+            "Basketbal",
+            24
+          ],
+          [
+            "Keramika",
+            14
+          ],
+          [
+            "Šachy",
+            12
+          ]
+        ]
+      },
+      "zadani": "Tabulka ukazuje, kolik žáků chodí do kroužků. 6 žáků chodí do dvou kroužků najednou, ostatní jen do jednoho. Kolik různých žáků chodí do kroužků?",
+      "odpoved": "62",
+      "reseni_kroky": [
+        "Součet v tabulce: 18 + 24 + 14 + 12 = 68.",
+        "6 žáků je v součtu dvakrát.",
+        "Různých žáků je 68 − 6 = 62."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_26",
+      "tema": "p5_grafy",
+      "podtema": "p5_chybi_udaj",
+      "obtiznost": 1,
+      "image": {
+        "kind": "parametric",
+        "diagram": {
+          "typ": "sloupce",
+          "nazev": "Prodej rohlíků",
+          "jednotka": "ks",
+          "sloupce": [
+            {
+              "label": "Po",
+              "hodnota": 20
+            },
+            {
+              "label": "Út",
+              "hodnota": 30
+            },
+            {
+              "label": "St",
+              "hodnota": 25
+            },
+            {
+              "label": "Čt",
+              "hodnota": 25,
+              "skryta": true
+            }
+          ]
+        }
+      },
+      "zadani": "Za čtyři dny prodali v bufetu celkem 100 rohlíků. Kolik rohlíků prodali ve čtvrtek?",
+      "odpoved": "25",
+      "reseni_kroky": [
+        "Pondělí až středa: 20 + 30 + 25 = 75 rohlíků.",
+        "Čtvrtek: 100 − 75 = 25 rohlíků."
+      ],
+      "cas_sekund": 75,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_27",
+      "tema": "p5_grafy",
+      "podtema": "p5_tvrzeni",
+      "obtiznost": 1,
+      "image": {
+        "kind": "tabulka",
+        "nazev": "Počet míčů ve škole",
+        "hlavicka": [
+          "Míč",
+          "Počet"
+        ],
+        "radky": [
+          [
+            "Fotbal",
+            12
+          ],
+          [
+            "Basketbal",
+            8
+          ],
+          [
+            "Házená",
+            10
+          ],
+          [
+            "Volejbal",
+            6
+          ]
+        ]
+      },
+      "moznosti": [
+        "Volejbalových míčů je víc než fotbalových.",
+        "Basketbalových míčů je o 4 méně než fotbalových.",
+        "Házenkářských míčů je nejvíc.",
+        "Celkem je 40 míčů.",
+        "Fotbalových a volejbalových je dohromady 20."
+      ],
+      "spravna": 1,
+      "zadani": "Které tvrzení o tabulce je pravdivé?",
+      "odpoved": "Basketbalových míčů je o 4 méně než fotbalových.",
+      "reseni_kroky": [
+        "Fotbal 12, basketbal 8: 12 − 8 = 4, tvrzení B platí.",
+        "Ostatní neplatí: volejbal 6 < 12, nejvíc je fotbal, celkem 36 míčů, fotbal a volejbal 18. Správně je B)."
+      ],
+      "cas_sekund": 75,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_28",
+      "tema": "p5_grafy",
+      "podtema": "p5_chybi_udaj",
+      "obtiznost": 1,
+      "image": {
+        "kind": "tabulka",
+        "nazev": "Sběr kaštanů",
+        "hlavicka": [
+          "Den",
+          "Počet kaštanů"
+        ],
+        "radky": [
+          [
+            "Pondělí",
+            15
+          ],
+          [
+            "Úterý",
+            20
+          ],
+          [
+            "Středa",
+            10
+          ],
+          [
+            "Čtvrtek",
+            25
+          ],
+          [
+            "Pátek",
+            "?"
+          ]
+        ]
+      },
+      "zadani": "Za pět dní nasbírali žáci celkem 90 kaštanů. Kolik kaštanů nasbírali v pátek?",
+      "odpoved": "20",
+      "reseni_kroky": [
+        "Pondělí až čtvrtek: 15 + 20 + 10 + 25 = 70 kaštanů.",
+        "Pátek: 90 − 70 = 20 kaštanů."
+      ],
+      "cas_sekund": 75,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_29",
+      "tema": "p5_jednotky",
+      "podtema": "p5_prevody",
+      "obtiznost": 3,
+      "moznosti": [
+        "2 035 cm",
+        "23 500 cm",
+        "203 500 cm",
+        "2 350 cm",
+        "200 350 cm"
+      ],
+      "spravna": 2,
+      "zadani": "Kolik centimetrů je 2 km a 35 m?",
+      "odpoved": "203 500 cm",
+      "reseni_kroky": [
+        "2 km = 2 000 m, s 35 m je to 2 035 m.",
+        "1 m = 100 cm: 2 035 · 100 = 203 500 cm.",
+        "Správně je C)."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_30",
+      "tema": "p5_jednotky",
+      "podtema": "p5_prevody",
+      "obtiznost": 2,
+      "zadani": "V konvici je 1 l vody. Kolik mililitrů zbude, když nalijeme 3 hrnky po 250 ml?",
+      "odpoved": "250 ml",
+      "reseni_kroky": [
+        "1 l = 1 000 ml, tři hrnky jsou 3 · 250 = 750 ml.",
+        "Zbude 1 000 − 750 = 250 ml."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_31",
+      "tema": "p5_jednotky",
+      "podtema": "p5_prevody",
+      "obtiznost": 3,
+      "zadani": "Vlak vyjel v 8:45 a přijel v 11:10. Kolik minut trvala jízda?",
+      "odpoved": "145",
+      "reseni_kroky": [
+        "Od 8:45 do 10:45 jsou 2 hodiny, to je 120 minut.",
+        "Od 10:45 do 11:10 je 25 minut.",
+        "Celkem 120 + 25 = 145 minut."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_32",
+      "tema": "p5_pocitani",
+      "podtema": "p5_zaokrouhlovani",
+      "obtiznost": 3,
+      "moznosti": [
+        "48 652",
+        "48 752",
+        "48 449",
+        "49 652",
+        "48 600"
+      ],
+      "spravna": 0,
+      "zadani": "Které číslo dá po zaokrouhlení na tisíce 49 000 a po zaokrouhlení na stovky 48 700?",
+      "odpoved": "48 652",
+      "reseni_kroky": [
+        "Na tisíce dá 49 000: 48 652, 48 752 i 48 600 (48 449 dá 48 000, 49 652 dá 50 000).",
+        "Na stovky dá 48 700 jen 48 652 (48 752 dá 48 800, 48 600 zůstane 48 600).",
+        "Správně je A)."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_33",
+      "tema": "p5_pocitani",
+      "podtema": "p5_velka_cisla",
+      "obtiznost": 3,
+      "zadani": "Zapiš číslicemi číslo tři sta pět tisíc sedmdesát. Kolik nul je v jeho zápisu?",
+      "odpoved": "3",
+      "reseni_kroky": [
+        "Tři sta pět tisíc je 305 000, se sedmdesáti 305 070.",
+        "V zápisu 305 070 jsou tři nuly."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_34",
+      "tema": "p5_pocitani",
+      "podtema": "p5_zaokrouhlovani",
+      "obtiznost": 3,
+      "zadani": "Petr zaokrouhlil celé číslo na stovky a vyšlo mu 3 500. Jaké nejmenší číslo mohl zaokrouhlovat?",
+      "odpoved": "3 450",
+      "reseni_kroky": [
+        "Na 3 500 se zaokrouhlí čísla, která jsou blíž k 3 500 než k 3 400 nebo 3 600.",
+        "Na stovky se zaokrouhluje nahoru, když jsou desítky 5 a víc: 3 450 → 3 500, ale 3 449 → 3 400.",
+        "Nejmenší je 3 450."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_35",
+      "tema": "p5_pocitani",
+      "podtema": "p5_ciselna_osa",
+      "obtiznost": 1,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g07-osa-0-100.svg",
+        "width": 380,
+        "height": 96,
+        "alt": "Číselná osa od 0 do 100 rozdělená na 10 stejných dílků, otazník na čtvrté značce za nulou"
+      },
+      "zadani": "Které číslo patří na číselné ose k otazníku?",
+      "odpoved": "40",
+      "reseni_kroky": [
+        "Od 0 do 100 je 10 dílků, jeden dílek je 100 : 10 = 10.",
+        "Otazník je 4 dílky za nulou: 4 · 10 = 40."
+      ],
+      "cas_sekund": 75,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_36",
+      "tema": "p5_pocitani",
+      "podtema": "p5_ciselna_osa",
+      "obtiznost": 1,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g07-osa-0-80.svg",
+        "width": 380,
+        "height": 96,
+        "alt": "Číselná osa od 0 do 80 se značkami po 10, popsaná čísla 0, 20, 60 a 80"
+      },
+      "zadani": "Kolik dílků je na číselné ose mezi čísly 20 a 60?",
+      "odpoved": "4",
+      "reseni_kroky": [
+        "Jeden dílek je 10 (od 0 do 20 jsou 2 dílky).",
+        "Mezi 20 a 60 je 40, to je 40 : 10 = 4 dílky."
+      ],
+      "cas_sekund": 75,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_37",
+      "tema": "p5_pocitani",
+      "podtema": "p5_ciselna_osa",
+      "obtiznost": 1,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g07-osa-200-300.svg",
+        "width": 380,
+        "height": 96,
+        "alt": "Číselná osa od 200 do 300 rozdělená na 5 stejných dílků, bod A na druhé značce za číslem 200"
+      },
+      "zadani": "Jaké číslo označuje na číselné ose bod A?",
+      "odpoved": "240",
+      "reseni_kroky": [
+        "Od 200 do 300 je 100 a 5 dílků: jeden dílek je 100 : 5 = 20.",
+        "Bod A je 2 dílky za 200: 200 + 2 · 20 = 240."
+      ],
+      "cas_sekund": 75,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_38",
+      "tema": "p5_pocitani",
+      "podtema": "p5_ciselna_osa",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g07-osa-1000-2000.svg",
+        "width": 380,
+        "height": 96,
+        "alt": "Číselná osa od 1 000 do 2 000 rozdělená na 10 stejných dílků, popsaná čísla 1 000, 1 500 a 2 000, otazník přesně uprostřed mezi šestou a sedmou značkou za 1 000"
+      },
+      "moznosti": [
+        "1 600",
+        "1 650",
+        "1 700",
+        "1 750",
+        "6 500"
+      ],
+      "spravna": 1,
+      "zadani": "Otazník je přesně uprostřed mezi dvěma značkami. Které číslo k němu patří?",
+      "odpoved": "1 650",
+      "reseni_kroky": [
+        "Jeden dílek je 1 000 : 10 = 100.",
+        "Otazník je mezi 6. a 7. značkou za 1 000, tedy mezi 1 600 a 1 700.",
+        "Přesně uprostřed je 1 650. Správně je B)."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_39",
+      "tema": "p5_pocitani",
+      "podtema": "p5_ciselna_osa",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/p5/g07-osa-500-800.svg",
+        "width": 380,
+        "height": 96,
+        "alt": "Číselná osa od 500 do 800 rozdělená na 6 stejných dílků, otazník na čtvrté značce za číslem 500"
+      },
+      "zadani": "Úsek od 500 do 800 je rozdělený na 6 stejných dílků. Které číslo patří k otazníku?",
+      "odpoved": "700",
+      "reseni_kroky": [
+        "Od 500 do 800 je 300, jeden dílek je 300 : 6 = 50.",
+        "Otazník je 4 dílky za 500: 500 + 4 · 50 = 700."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_40",
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 2,
+      "zadani": "Na výletě šli žáci 4 km pěšky, pak jeli 15 km autobusem a nakonec šli 3 km pěšky. O kolik kilometrů víc jeli autobusem, než ušli pěšky?",
+      "odpoved": "8 km",
+      "reseni_kroky": [
+        "Pěšky ušli 4 + 3 = 7 km.",
+        "Autobusem jeli o 15 − 7 = 8 km víc."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_G07_41",
+      "tema": "p5_slovni",
+      "podtema": "p5_vek",
+      "obtiznost": 3,
+      "zadani": "Dědečkovi je 72 let a vnoučkovi 12 let. Před kolika lety byl dědeček sedmkrát starší než vnouček?",
+      "odpoved": "2",
+      "reseni_kroky": [
+        "Rozdíl věku je 72 − 12 = 60 let a nemění se.",
+        "Když je dědeček 7× starší, je rozdíl 6× věk vnoučka: vnoučkovi bylo 60 : 6 = 10 let.",
+        "To bylo před 12 − 10 = 2 lety (dědečkovi 70 = 7 · 10)."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
     }
   ]
 }
