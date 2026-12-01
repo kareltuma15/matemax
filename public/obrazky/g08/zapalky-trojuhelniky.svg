@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 150" width="310" height="150" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Obrazce ze zápalek: 1. obrazec je jeden trojúhelník ze 3 zápalek, 2. obrazec jsou dva trojúhelníky vedle sebe z 5 zápalek, 3. obrazec je otazník</title>
+  <rect x="0" y="0" width="310" height="150" fill="#ffffff"/>
+  <line x1="17.5" y1="110.4" x2="34.5" y2="80.96" stroke="#C8913A" stroke-width="5"/>
+  <circle cx="34.5" cy="80.96" r="3.6" fill="#C0392B"/>
+  <line x1="37.5" y1="80.96" x2="54.5" y2="110.4" stroke="#C8913A" stroke-width="5"/>
+  <circle cx="54.5" cy="110.4" r="3.6" fill="#C0392B"/>
+  <line x1="19" y1="113" x2="53" y2="113" stroke="#C8913A" stroke-width="5"/>
+  <circle cx="53" cy="113" r="3.6" fill="#C0392B"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="36" y="141" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">1. obrazec</text>
+  <line x1="81.5" y1="110.4" x2="98.5" y2="80.96" stroke="#C8913A" stroke-width="5"/>
+  <circle cx="98.5" cy="80.96" r="3.6" fill="#C0392B"/>
+  <line x1="101.5" y1="80.96" x2="118.5" y2="110.4" stroke="#C8913A" stroke-width="5"/>
+  <circle cx="118.5" cy="110.4" r="3.6" fill="#C0392B"/>
+  <line x1="121.5" y1="110.4" x2="138.5" y2="80.96" stroke="#C8913A" stroke-width="5"/>
+  <circle cx="138.5" cy="80.96" r="3.6" fill="#C0392B"/>
+  <line x1="83" y1="113" x2="117" y2="113" stroke="#C8913A" stroke-width="5"/>
+  <circle cx="117" cy="113" r="3.6" fill="#C0392B"/>
+  <line x1="103" y1="78.36" x2="137" y2="78.36" stroke="#C8913A" stroke-width="5"/>
+  <circle cx="137" cy="78.36" r="3.6" fill="#C0392B"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="130" y="141" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">2. obrazec</text>
+  <rect x="204" y="66" width="90" height="50" rx="10" fill="#f4f6fb" stroke="#9aa5b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="249" y="92" font-size="28" font-weight="800" fill="#d9480f" text-anchor="middle">?</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="249" y="141" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">3. obrazec</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 240" width="350" height="240" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Vodorovné rovnoběžky q (nahoře) a p (dole) protnuté přímkou t; u přímky p vlevo dole úhel 52°, u přímky q vpravo nahoře úhel označený γ = ?</title>
+  <rect x="0" y="0" width="350" height="240" fill="#ffffff"/>
+  <line x1="20" y1="70" x2="320" y2="70" stroke="#0D1B3E" stroke-width="2.2"/>
+  <line x1="20" y1="170" x2="320" y2="170" stroke="#0D1B3E" stroke-width="2.2"/>
+  <line x1="212.97" y1="15" x2="44.99" y2="230" stroke="#0D1B3E" stroke-width="2.2"/>
+  <path d="M 295 65 L 303 70 L 295 75" fill="none" stroke="#0D1B3E" stroke-width="2"/>
+  <path d="M 295 165 L 303 170 L 295 175" fill="none" stroke="#0D1B3E" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="330" y="75" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle" font-style="italic">q</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="330" y="175" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle" font-style="italic">p</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="56.99" y="239" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle" font-style="italic">t</text>
+  <path d="M 61.87 170 A 30 30 0 0 0 73.4 193.64" fill="none" stroke="#2E6DA4" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="51.43" y="194.73" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">52°</text>
+  <path d="M 200 70 A 30 30 0 0 0 188.47 46.36" fill="none" stroke="#d9480f" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="210.45" y="55.27" font-size="16" font-weight="800" fill="#d9480f" text-anchor="middle">γ = ?</text>
+</svg>

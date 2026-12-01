@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 200" width="330" height="200" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Lichoběžník ABCD se základnami AB (dole) a CD (nahoře); úhel u vrcholu A je 72°, u vrcholu C 115°, úhel u vrcholu D je označený δ = ?</title>
+  <rect x="0" y="0" width="330" height="200" fill="#ffffff"/>
+  <polygon points="30,164.2 300,164.2 240.13,35.8 71.72,35.8" fill="#eef4fb" stroke="#0D1B3E" stroke-width="2.2" stroke-linejoin="round"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="15.64" y="176.26" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">A</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="314.54" y="175.88" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">B</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="252.59" y="30.76" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">C</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="58.75" y="31.43" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">D</text>
+  <path d="M 60 164.2 A 30 30 0 0 0 39.27 135.66" fill="none" stroke="#2E6DA4" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="66.41" y="142.75" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">72°</text>
+  <path d="M 251.12 59.37 A 26 26 0 0 1 214.13 35.8" fill="none" stroke="#2E6DA4" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="218.1" y="75.38" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">115°</text>
+  <path d="M 64.3 58.63 A 24 24 0 0 0 95.72 35.8" fill="none" stroke="#d9480f" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="94.64" y="72.36" font-size="16" font-weight="800" fill="#d9480f" text-anchor="middle">δ = ?</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 242 120" width="242" height="120" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Rámečky ze čtverečků: 1. obrazec 2 × 2 (4 čtverečky), 2. obrazec 3 × 3 bez středu (8 čtverečků), 3. obrazec 4 × 4 bez vnitřku (12 čtverečků)</title>
+  <rect x="0" y="0" width="242" height="120" fill="#ffffff"/>
+  <rect x="16" y="50" width="18" height="18" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="34" y="50" width="18" height="18" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="16" y="68" width="18" height="18" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="34" y="68" width="18" height="18" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="34" y="111" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">1. obrazec</text>
+  <rect x="76" y="32" width="18" height="18" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="94" y="32" width="18" height="18" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="112" y="32" width="18" height="18" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="76" y="50" width="18" height="18" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="112" y="50" width="18" height="18" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="76" y="68" width="18" height="18" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="94" y="68" width="18" height="18" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="112" y="68" width="18" height="18" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="103" y="111" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">2. obrazec</text>
+  <rect x="154" y="14" width="18" height="18" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="172" y="14" width="18" height="18" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="190" y="14" width="18" height="18" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="208" y="14" width="18" height="18" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="154" y="32" width="18" height="18" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="208" y="32" width="18" height="18" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="154" y="50" width="18" height="18" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="208" y="50" width="18" height="18" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="154" y="68" width="18" height="18" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="172" y="68" width="18" height="18" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="190" y="68" width="18" height="18" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="208" y="68" width="18" height="18" fill="#9AC2EA" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="190" y="111" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">3. obrazec</text>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 230" width="240" height="230" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Pravidelný osmiúhelník, jeden vnitřní úhel je označený otazníkem</title>
+  <rect x="0" y="0" width="240" height="230" fill="#ffffff"/>
+  <polygon points="205,150.21 155.21,200 84.79,200 35,150.21 35,79.79 84.79,30 155.21,30 205,79.79" fill="#eef4fb" stroke="#0D1B3E" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M 205 128.21 A 22 22 0 0 0 189.44 165.76" fill="none" stroke="#d9480f" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="170.82" y="141.05" font-size="16" font-weight="800" fill="#d9480f" text-anchor="middle">?</text>
+</svg>

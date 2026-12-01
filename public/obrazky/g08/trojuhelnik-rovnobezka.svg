@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 220" width="340" height="220" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Trojúhelník ABC se základnou AB dole. Vrcholem C prochází přímka rovnoběžná s AB; mezi ní a stranou AC je úhel 45°, mezi ní a stranou BC úhel 60°. Vnitřní úhel u C je označený γ = ?</title>
+  <rect x="0" y="0" width="340" height="220" fill="#ffffff"/>
+  <polygon points="33.22,190 285.59,190 193.22,30" fill="#eef4fb" stroke="#0D1B3E" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="79.65" y1="30" x2="306.78" y2="30" stroke="#2E6DA4" stroke-width="2.2"/>
+  <path d="M 287.78 25 L 295.78 30 L 287.78 35" fill="none" stroke="#0D1B3E" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="18.3" y="200.79" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">A</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="300.1" y="201.74" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">B</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="193.22" y="17" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">C</text>
+  <path d="M 159.22 30 A 34 34 0 0 0 169.17 54.04" fill="none" stroke="#2E6DA4" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="147.95" y="53.75" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">45°</text>
+  <path d="M 227.22 30 A 34 34 0 0 1 210.22 59.44" fill="none" stroke="#2E6DA4" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="235.65" y="59.5" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">60°</text>
+  <path d="M 176.24 46.97 A 24 24 0 0 0 205.22 50.78" fill="none" stroke="#d9480f" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="188.12" y="73.67" font-size="16" font-weight="800" fill="#d9480f" text-anchor="middle">γ = ?</text>
+</svg>

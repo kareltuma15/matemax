@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" width="360" height="260" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Vodorovné rovnoběžky a (nahoře) a b (dole). Lomená čára vede z přímky a do bodu V mezi rovnoběžkami a odtud na přímku b. U přímky a je mezi ní a čarou úhel 35°, u přímky b úhel 50°, úhel u bodu V je označený δ = ?</title>
+  <rect x="0" y="0" width="360" height="260" fill="#ffffff"/>
+  <line x1="20" y1="50" x2="330" y2="50" stroke="#0D1B3E" stroke-width="2.2"/>
+  <line x1="20" y1="210" x2="330" y2="210" stroke="#0D1B3E" stroke-width="2.2"/>
+  <path d="M 305 45 L 313 50 L 305 55" fill="none" stroke="#0D1B3E" stroke-width="2"/>
+  <path d="M 305 205 L 313 210 L 305 215" fill="none" stroke="#0D1B3E" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="342" y="55" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle" font-style="italic">a</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="342" y="215" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle" font-style="italic">b</text>
+  <line x1="60" y1="50" x2="163.47" y2="122.45" stroke="#0D1B3E" stroke-width="2.6"/>
+  <line x1="163.47" y1="122.45" x2="90" y2="210" stroke="#0D1B3E" stroke-width="2.6"/>
+  <path d="M 106 50 A 46 46 0 0 1 97.68 76.38" fill="none" stroke="#2E6DA4" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="118.18" y="73.34" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">35°</text>
+  <path d="M 136 210 A 46 46 0 0 0 119.57 174.76" fill="none" stroke="#2E6DA4" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="145.28" y="189.22" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">50°</text>
+  <path d="M 137.25 104.09 A 32 32 0 0 0 142.9 146.96" fill="none" stroke="#d9480f" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="116.87" y="133.58" font-size="16" font-weight="800" fill="#d9480f" text-anchor="middle">δ = ?</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="179.47" y="127.45" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">V</text>
+</svg>

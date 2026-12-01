@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Pravoúhlý trojúhelník ABC s pravým úhlem u C; ostrý úhel u A je x, ostrý úhel u B je x + 24°</title>
+  <rect x="0" y="0" width="300" height="200" fill="#ffffff"/>
+  <polygon points="257.79,170 42.21,30 42.21,170" fill="#eef4fb" stroke="#0D1B3E" stroke-width="2.2" stroke-linejoin="round"/>
+  <polyline points="54.21,170 54.21,158 42.21,158" fill="none" stroke="#2E6DA4" stroke-width="1.8"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="273.01" y="179.94" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">A</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="32.45" y="22.32" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">B</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="28.79" y="183.71" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">C</text>
+  <path d="M 220.89 146.04 A 44 44 0 0 0 213.79 170" fill="none" stroke="#2E6DA4" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="201.22" y="158.24" font-size="13" font-weight="800" fill="#0D1B3E" text-anchor="middle">x</text>
+  <path d="M 80.79 55.05 A 46 46 0 0 1 42.21 76" fill="none" stroke="#d9480f" stroke-width="2"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="71.32" y="88.61" font-size="16" font-weight="800" fill="#d9480f" text-anchor="middle">x + 24°</text>
+</svg>

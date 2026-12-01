@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 290" width="290" height="290" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Čtverec o straně 8 cm (čárkovaně), nad každou jeho stranou je zvenku půlkruh; obsah celého obrazce je označený S = ?</title>
+  <rect x="0" y="0" width="290" height="290" fill="#ffffff"/>
+  <path d="M 80 80 A 65 65 0 0 1 210 80 A 65 65 0 0 1 210 210 A 65 65 0 0 1 80 210 A 65 65 0 0 1 80 80 Z" fill="#cfdff1" stroke="#0D1B3E" stroke-width="2.2"/>
+  <polygon points="80,80 210,80 210,210 80,210" fill="none" stroke="#2E6DA4" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 4"/>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="145" y="201" font-size="13" font-weight="700" fill="#0D1B3E" text-anchor="middle">8 cm</text>
+  <text paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" x="145" y="146" font-size="16" font-weight="800" fill="#d9480f" text-anchor="middle">S = ?</text>
+</svg>

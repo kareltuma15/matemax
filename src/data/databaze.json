@@ -25161,6 +25161,726 @@
       ],
       "cas_sekund": 240,
       "sm2_interval": 1
+    },
+    {
+      "id": "G08_01",
+      "tema": "grafy_logika",
+      "podtema": "aritmeticka_posloupnost",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Jaké číslo následuje v posloupnosti 5, 8, 11, 14, …?",
+      "odpoved": "17",
+      "reseni_kroky": [
+        "Každé další číslo je o 3 větší: 8 − 5 = 3, 11 − 8 = 3.",
+        "14 + 3 = 17."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_02",
+      "tema": "grafy_logika",
+      "podtema": "geometricka_posloupnost",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Posloupnost začíná čísly 2, 4, 8, 16, … Jaké číslo bude na pátém místě?",
+      "odpoved": "32",
+      "reseni_kroky": [
+        "Každé další číslo je dvojnásobek předchozího: 2 · 2 = 4, 4 · 2 = 8, 8 · 2 = 16.",
+        "Páté číslo: 16 · 2 = 32."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_03",
+      "tema": "grafy_logika",
+      "podtema": "aritmeticka_posloupnost",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "První člen řady je 10 a každý další je o 2 menší. Jaké číslo je třetí v řadě?",
+      "odpoved": "6",
+      "reseni_kroky": [
+        "Druhý člen: 10 − 2 = 8.",
+        "Třetí člen: 8 − 2 = 6."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_04",
+      "tema": "grafy_logika",
+      "podtema": "figuralni",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g08/zapalky-trojuhelniky.svg",
+        "width": 310,
+        "height": 150,
+        "alt": "Obrazce ze zápalek: 1. obrazec je jeden trojúhelník ze 3 zápalek, 2. obrazec jsou dva trojúhelníky vedle sebe z 5 zápalek, 3. obrazec je otazník"
+      },
+      "zadani": "První obrazec má 3 zápalky a každý další má o 2 zápalky víc. Kolik zápalek má třetí obrazec?",
+      "odpoved": "7",
+      "reseni_kroky": [
+        "Druhý obrazec: 3 + 2 = 5 zápalek.",
+        "Třetí obrazec: 5 + 2 = 7 zápalek."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_05",
+      "tema": "grafy_logika",
+      "podtema": "figuralni",
+      "obtiznost": 1,
+      "zaklad": true,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g08/tecky-rada.svg",
+        "width": 220,
+        "height": 110,
+        "alt": "1. obrazec tvoří 2 tečky vedle sebe, 2. obrazec je otazník"
+      },
+      "zadani": "První obrazec má 2 tečky a každý další má o 3 tečky víc. Kolik teček má druhý obrazec?",
+      "odpoved": "5",
+      "reseni_kroky": [
+        "K tečkám prvního obrazce přičteme 3.",
+        "2 + 3 = 5 teček."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_06",
+      "tema": "grafy_logika",
+      "podtema": "ciselne_zakonitosti",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Každé číslo se mění podle stejného pravidla: 4 → 9, 6 → 13, 8 → ? Které číslo patří místo otazníku?",
+      "odpoved": "17",
+      "reseni_kroky": [
+        "Pravidlo: číslo vynásob dvěma a přičti 1 (4 · 2 + 1 = 9, 6 · 2 + 1 = 13).",
+        "8 · 2 + 1 = 17."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_07",
+      "tema": "grafy_logika",
+      "podtema": "figuralni",
+      "obtiznost": 1,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g08/ramecky-ctverecky.svg",
+        "width": 242,
+        "height": 120,
+        "alt": "Rámečky ze čtverečků: 1. obrazec 2 × 2 (4 čtverečky), 2. obrazec 3 × 3 bez středu (8 čtverečků), 3. obrazec 4 × 4 bez vnitřku (12 čtverečků)"
+      },
+      "zadani": "Rámečky ze čtverečků rostou podle obrázku: každý další má o 4 čtverečky víc. Kolik čtverečků má pátý obrazec?",
+      "odpoved": "20",
+      "reseni_kroky": [
+        "Obrazce mají 4, 8, 12, … čtverečků, tedy n-tý obrazec má 4 · n čtverečků.",
+        "Pátý obrazec: 4 · 5 = 20 čtverečků."
+      ],
+      "cas_sekund": 75,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_08",
+      "tema": "grafy_logika",
+      "podtema": "aritmeticka_posloupnost",
+      "obtiznost": 1,
+      "zadani": "V řadě čísel 3, 7, 11, 15, … je každé další číslo o 4 větší. Jaké číslo bude na sedmém místě?",
+      "odpoved": "27",
+      "reseni_kroky": [
+        "Z prvního na sedmé místo je to 6 kroků po 4: 6 · 4 = 24.",
+        "3 + 24 = 27."
+      ],
+      "cas_sekund": 75,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_09",
+      "tema": "grafy_logika",
+      "podtema": "ciselne_zakonitosti",
+      "obtiznost": 1,
+      "image": {
+        "kind": "tabulka",
+        "nazev": "Lavice a židle ve třídě",
+        "hlavicka": [
+          "Počet lavic",
+          "Počet židlí"
+        ],
+        "radky": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            5,
+            null
+          ]
+        ]
+      },
+      "zadani": "Tabulka ukazuje, kolik židlí patří k lavicím. Kolik židlí patří k 5 lavicím?",
+      "odpoved": "10",
+      "reseni_kroky": [
+        "Ke každé lavici patří 2 židle (1 → 2, 2 → 4, 3 → 6).",
+        "5 · 2 = 10 židlí."
+      ],
+      "cas_sekund": 75,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_10",
+      "tema": "grafy_logika",
+      "podtema": "logicka_dedukce",
+      "obtiznost": 1,
+      "zadani": "Ve skříňce je 12 modrých, 8 červených a 10 zelených míčků. Kolik míčků nejméně musí Adéla vytáhnout poslepu, aby měla jistotu, že má aspoň dva míčky stejné barvy?",
+      "odpoved": "4",
+      "reseni_kroky": [
+        "Barvy jsou 3. Při smůle má po třech tazích každý míček jinou barvu.",
+        "Čtvrtý míček už musí mít barvu některého z předchozích: 4 míčky."
+      ],
+      "cas_sekund": 75,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_11",
+      "tema": "grafy_logika",
+      "podtema": "figuralni",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g08/krize-tecky.svg",
+        "width": 338,
+        "height": 170,
+        "alt": "Kříže z teček: 1. obrazec má střed a 4 tečky kolem (5 teček), 2. obrazec má ramena po 2 tečkách (9 teček), 3. obrazec ramena po 3 tečkách (13 teček)"
+      },
+      "moznosti": [
+        "80",
+        "81",
+        "84",
+        "85",
+        "25"
+      ],
+      "spravna": 1,
+      "zadani": "Na obrázku jsou první tři obrazce z teček. Obrazce pokračují stejným způsobem. Kolik teček bude mít 20. obrazec?",
+      "odpoved": "81",
+      "reseni_kroky": [
+        "Obrazce mají 5, 9, 13 teček: uprostřed je 1 tečka a čtyři ramena se pokaždé prodlouží o 1 tečku.",
+        "n-tý obrazec má 4 ramena po n tečkách a střed: 4 · n + 1.",
+        "20. obrazec: 4 · 20 + 1 = 81 teček. Správně je B)."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_12",
+      "tema": "grafy_logika",
+      "podtema": "posloupnosti",
+      "obtiznost": 3,
+      "zadani": "Posloupnost 1, 4, 9, 16, 25, … tvoří druhé mocniny čísel 1, 2, 3, 4, 5, … Kolik členů této posloupnosti je menších než 200?",
+      "odpoved": "14",
+      "reseni_kroky": [
+        "Hledáme největší číslo, jehož druhá mocnina je menší než 200.",
+        "14² = 196 je menší než 200, ale 15² = 225 už je větší.",
+        "Menší než 200 jsou členy 1², 2², …, 14², tedy 14 členů."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_13",
+      "tema": "grafy_logika",
+      "podtema": "logicka_dedukce",
+      "obtiznost": 3,
+      "zadani": "Na turistickém okruhu je 12 rozcestníků očíslovaných 1 až 12 za sebou, po 12 následuje znovu 1. Jakub vyšel od rozcestníku 3 a ušel 15 rozcestníků po směru číslování. U kterého rozcestníku skončil?",
+      "odpoved": "6",
+      "reseni_kroky": [
+        "Po 12 rozcestnících je Jakub zpátky u rozcestníku 3 (jedno celé kolo).",
+        "Zbývá ujít 15 − 12 = 3 rozcestníky.",
+        "3 + 3 = 6, Jakub skončil u rozcestníku 6."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_14",
+      "tema": "rovnice",
+      "podtema": "slovni",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Když k neznámému číslu x přičteš 9, dostaneš 20. Jaké je číslo x?",
+      "odpoved": "11",
+      "reseni_kroky": [
+        "Rovnice: x + 9 = 20.",
+        "x = 20 − 9 = 11."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_15",
+      "tema": "rovnice",
+      "podtema": "slovni",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "Čtyřnásobek čísla x je 28. Urči x.",
+      "odpoved": "7",
+      "reseni_kroky": [
+        "Rovnice: 4x = 28.",
+        "x = 28 : 4 = 7."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_16",
+      "tema": "zlomky",
+      "podtema": "kombinovane",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "\\dfrac{1}{2} + \\dfrac{1}{4} = ?",
+      "odpoved": "3/4",
+      "reseni_kroky": [
+        "Rozšíříme první zlomek na čtvrtiny: $\\frac{1}{2} = \\frac{2}{4}$.",
+        "$\\frac{2}{4} + \\frac{1}{4} = \\frac{3}{4}$."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1,
+      "latex": true
+    },
+    {
+      "id": "G08_17",
+      "tema": "zlomky",
+      "podtema": "slozeny_zlomek",
+      "obtiznost": 1,
+      "zaklad": true,
+      "zadani": "\\frac{\\dfrac{3}{4}}{\\dfrac{1}{2}} = ?",
+      "odpoved": "3/2",
+      "reseni_kroky": [
+        "Složený zlomek je dělení: $\\frac{3}{4} : \\frac{1}{2}$. Dělit zlomkem znamená násobit převráceným zlomkem.",
+        "$\\frac{3}{4} \\cdot \\frac{2}{1} = \\frac{6}{4} = \\frac{3}{2}$."
+      ],
+      "cas_sekund": 45,
+      "sm2_interval": 1,
+      "latex": true
+    },
+    {
+      "id": "G08_18",
+      "tema": "uhly",
+      "podtema": "vedlejsi_uhly",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g08/vedlejsi-alfa-beta.svg",
+        "width": 320,
+        "height": 170,
+        "alt": "Přímka a polopřímka ze společného vrcholu: vlevo ostrý úhel α, vpravo tupý úhel označený β = ?"
+      },
+      "moznosti": [
+        "70°",
+        "110°",
+        "140°",
+        "100°",
+        "80°"
+      ],
+      "spravna": 1,
+      "zadani": "Úhly α a β na obrázku jsou vedlejší. Úhel β je o 40° větší než úhel α. Jakou velikost má úhel β?",
+      "odpoved": "110°",
+      "reseni_kroky": [
+        "Vedlejší úhly mají dohromady 180°: α + β = 180°, a navíc β = α + 40°.",
+        "α + α + 40° = 180°, tedy 2α = 140° a α = 70°.",
+        "β = 70° + 40° = 110°. Správně je B)."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_19",
+      "tema": "uhly",
+      "podtema": "vrcholove_uhly",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g08/tri-primky.svg",
+        "width": 340,
+        "height": 250,
+        "alt": "Tři přímky procházejí jedním bodem a tvoří šest úhlů. Vpravo nahoře je vyznačený úhel 40°, dole úhel 75°, vlevo nahoře úhel označený otazníkem"
+      },
+      "zadani": "Tři přímky procházejí jedním bodem. Na obrázku jsou vyznačeny úhly 40° a 75°. Jakou velikost má úhel označený otazníkem?",
+      "odpoved": "65°",
+      "reseni_kroky": [
+        "Úhel 75° má vrcholový úhel stejně velký: leží nahoře mezi úhlem 40° a otazníkem.",
+        "Úhly 40°, 75° a ? leží vedle sebe na jedné straně přímky, dohromady tedy 180°.",
+        "? = 180° − (40° + 75°) = 65°."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_20",
+      "tema": "uhly",
+      "podtema": "rovnobezky",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g08/rovnobezky-52.svg",
+        "width": 350,
+        "height": 240,
+        "alt": "Vodorovné rovnoběžky q (nahoře) a p (dole) protnuté přímkou t; u přímky p vlevo dole úhel 52°, u přímky q vpravo nahoře úhel označený γ = ?"
+      },
+      "moznosti": [
+        "52°",
+        "128°",
+        "38°",
+        "142°",
+        "65°"
+      ],
+      "spravna": 0,
+      "zadani": "Rovnoběžky p a q jsou protnuty přímkou t. Jakou velikost má úhel γ na obrázku?",
+      "odpoved": "52°",
+      "reseni_kroky": [
+        "Úhel 52° u přímky p má vrcholový úhel vpravo nahoře, také 52°.",
+        "Ten je souhlasný s úhlem γ u přímky q (rovnoběžky), proto mají stejnou velikost.",
+        "γ = 52°. Správně je A)."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_21",
+      "tema": "uhly",
+      "podtema": "rovnobezky",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g08/lomena-cara.svg",
+        "width": 360,
+        "height": 260,
+        "alt": "Vodorovné rovnoběžky a (nahoře) a b (dole). Lomená čára vede z přímky a do bodu V mezi rovnoběžkami a odtud na přímku b. U přímky a je mezi ní a čarou úhel 35°, u přímky b úhel 50°, úhel u bodu V je označený δ = ?"
+      },
+      "zadani": "Přímky a a b jsou rovnoběžné. Lomená čára se mezi nimi láme v bodě V tak, jak ukazuje obrázek. Jakou velikost má úhel δ?",
+      "odpoved": "85°",
+      "reseni_kroky": [
+        "Vedeme bodem V pomocnou přímku rovnoběžnou s a i b. Rozdělí úhel δ na dvě části.",
+        "Horní část je střídavý úhel k úhlu 35°, dolní část střídavý úhel k úhlu 50°.",
+        "δ = 35° + 50° = 85°."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_22",
+      "tema": "uhly",
+      "podtema": "vnitrni_uhly",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g08/trojuhelnik-rovnobezka.svg",
+        "width": 340,
+        "height": 220,
+        "alt": "Trojúhelník ABC se základnou AB dole. Vrcholem C prochází přímka rovnoběžná s AB; mezi ní a stranou AC je úhel 45°, mezi ní a stranou BC úhel 60°. Vnitřní úhel u C je označený γ = ?"
+      },
+      "moznosti": [
+        "45°",
+        "60°",
+        "75°",
+        "105°",
+        "120°"
+      ],
+      "spravna": 2,
+      "zadani": "Vrcholem C trojúhelníku ABC prochází přímka rovnoběžná se základnou AB. Jakou velikost má vnitřní úhel γ při vrcholu C?",
+      "odpoved": "75°",
+      "reseni_kroky": [
+        "Na rovnoběžce u vrcholu C leží vedle sebe úhly 45°, γ a 60°. Dohromady tvoří přímý úhel 180°.",
+        "γ = 180° − (45° + 60°) = 75°.",
+        "Kontrola: úhly u A a B jsou střídavé, 45° a 60°, a 45° + 60° + 75° = 180°. Správně je C)."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_23",
+      "tema": "uhly",
+      "podtema": "vnitrni_uhly",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g08/pravouhly-x.svg",
+        "width": 300,
+        "height": 200,
+        "alt": "Pravoúhlý trojúhelník ABC s pravým úhlem u C; ostrý úhel u A je x, ostrý úhel u B je x + 24°"
+      },
+      "zadani": "V pravoúhlém trojúhelníku má jeden ostrý úhel velikost x a druhý ostrý úhel je o 24° větší. Jakou velikost má větší ostrý úhel?",
+      "odpoved": "57°",
+      "reseni_kroky": [
+        "Ostré úhly pravoúhlého trojúhelníku mají dohromady 90°: x + (x + 24°) = 90°.",
+        "2x = 66°, tedy x = 33°.",
+        "Větší ostrý úhel: 33° + 24° = 57°."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_24",
+      "tema": "uhly",
+      "podtema": "rovnobeznik",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g08/rovnobeznik-2x-4x.svg",
+        "width": 330,
+        "height": 190,
+        "alt": "Rovnoběžník ABCD s ostrým úhlem 2x u vrcholu A a tupým úhlem 4x u vrcholu B"
+      },
+      "moznosti": [
+        "30°",
+        "60°",
+        "90°",
+        "120°",
+        "150°"
+      ],
+      "spravna": 3,
+      "zadani": "V rovnoběžníku ABCD mají sousední vnitřní úhly velikost 2x a 4x. Jakou velikost má větší z nich?",
+      "odpoved": "120°",
+      "reseni_kroky": [
+        "Sousední úhly rovnoběžníku mají dohromady 180°: 2x + 4x = 180°.",
+        "6x = 180°, tedy x = 30°.",
+        "Větší úhel: 4 · 30° = 120°. Správně je D)."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_25",
+      "tema": "uhly",
+      "podtema": "pravidelny_mnohouhelnik",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g08/osmiuhelnik.svg",
+        "width": 240,
+        "height": 230,
+        "alt": "Pravidelný osmiúhelník, jeden vnitřní úhel je označený otazníkem"
+      },
+      "zadani": "Jakou velikost má jeden vnitřní úhel pravidelného osmiúhelníku?",
+      "odpoved": "135°",
+      "reseni_kroky": [
+        "Vnější úhly libovolného mnohoúhelníku mají dohromady 360°. U pravidelného osmiúhelníku je každý 360° : 8 = 45°.",
+        "Vnitřní a vnější úhel u jednoho vrcholu jsou vedlejší: 180° − 45° = 135°.",
+        "Kontrola: součet vnitřních úhlů (8 − 2) · 180° = 1 080°, 1 080° : 8 = 135°."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_26",
+      "tema": "uhly",
+      "podtema": "lichobeznik",
+      "obtiznost": 3,
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g08/lichobeznik-72-115.svg",
+        "width": 330,
+        "height": 200,
+        "alt": "Lichoběžník ABCD se základnami AB (dole) a CD (nahoře); úhel u vrcholu A je 72°, u vrcholu C 115°, úhel u vrcholu D je označený δ = ?"
+      },
+      "zadani": "V lichoběžníku ABCD se základnami AB a CD je vnitřní úhel u vrcholu A 72° a u vrcholu C 115°. Jakou velikost má vnitřní úhel u vrcholu D?",
+      "odpoved": "108°",
+      "reseni_kroky": [
+        "Úhly u vrcholů A a D leží u stejného ramene AD mezi rovnoběžkami, proto mají dohromady 180°.",
+        "δ = 180° − 72° = 108°.",
+        "Úhel 115° u C sem nepatří, ten se doplňuje s úhlem u B (65°). Kontrola: 72° + 65° + 115° + 108° = 360°."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_27",
+      "tema": "geometrie",
+      "podtema": "rovinne",
+      "obtiznost": 3,
+      "dovednost": "kruh",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g08/kruh-bez-ctvrtiny.svg",
+        "width": 260,
+        "height": 250,
+        "alt": "Kruh se středem S a poloměrem 10 cm, ze kterého je vyříznutá čtvrtina vpravo nahoře (čárkovaně); zbylé tři čtvrtiny jsou vybarvené a označené S = ?"
+      },
+      "moznosti": [
+        "78,5 cm²",
+        "235,5 cm²",
+        "314 cm²",
+        "157 cm²",
+        "62,8 cm²"
+      ],
+      "spravna": 1,
+      "zadani": "Z kruhu o poloměru 10 cm je vyříznuta čtvrtina tak, jak ukazuje obrázek. Jaký obsah má zbývající obrazec (π ≈ 3,14)?",
+      "odpoved": "235,5 cm²",
+      "reseni_kroky": [
+        "Obsah celého kruhu: S = π · r² = 3,14 · 10² = 314 cm².",
+        "Zbývají tři čtvrtiny kruhu.",
+        "3/4 · 314 = 235,5 cm². Správně je B)."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_28",
+      "tema": "geometrie",
+      "podtema": "rovinne",
+      "obtiznost": 3,
+      "dovednost": "kruh",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/g08/ctverec-4-pulkruhy.svg",
+        "width": 290,
+        "height": 290,
+        "alt": "Čtverec o straně 8 cm (čárkovaně), nad každou jeho stranou je zvenku půlkruh; obsah celého obrazce je označený S = ?"
+      },
+      "zadani": "Ke každé straně čtverce o straně 8 cm je zvenku připojen půlkruh s průměrem rovným straně čtverce. Jaký je obsah celého obrazce (π ≈ 3,14)?",
+      "odpoved": "164,48 cm²",
+      "reseni_kroky": [
+        "Obsah čtverce: 8 · 8 = 64 cm².",
+        "Čtyři půlkruhy o poloměru 4 cm dají dohromady 2 celé kruhy: 2 · 3,14 · 4² = 100,48 cm².",
+        "Celkem 64 + 100,48 = 164,48 cm²."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_29",
+      "tema": "souhrnne",
+      "podtema": "procenta_slovni",
+      "obtiznost": 3,
+      "moznosti": [
+        "720 Kč",
+        "704 Kč",
+        "880 Kč",
+        "640 Kč",
+        "736 Kč"
+      ],
+      "spravna": 1,
+      "zadani": "Mikina stála 800 Kč. Nejprve byla zlevněna o 20 % a potom byla nová cena zvýšena o 10 %. Kolik korun stojí mikina po obou úpravách?",
+      "odpoved": "704 Kč",
+      "reseni_kroky": [
+        "Po slevě 20 %: 800 − 160 = 640 Kč.",
+        "Zdražení o 10 % se počítá z nové ceny: 10 % ze 640 Kč je 64 Kč.",
+        "640 + 64 = 704 Kč. Správně je B)."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_30",
+      "tema": "souhrnne",
+      "podtema": "zlomky_slovni",
+      "obtiznost": 3,
+      "zadani": "Kamil měl 600 Kč. Nejdříve utratil třetinu peněz a ze zbytku pak utratil čtvrtinu. Kolik korun mu nakonec zbylo?",
+      "odpoved": "300 Kč",
+      "reseni_kroky": [
+        "Třetina z 600 Kč je 200 Kč, zbývá 400 Kč.",
+        "Čtvrtina ze zbytku: 400 : 4 = 100 Kč.",
+        "Zbylo 400 − 100 = 300 Kč."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_31",
+      "tema": "souhrnne",
+      "podtema": "procenta_cisla",
+      "obtiznost": 3,
+      "zadani": "Ve školní knihovně tvoří beletrie 25 % všech knih. Zbylých 450 knih jsou knihy naučné. Kolik knih je v knihovně celkem?",
+      "odpoved": "600",
+      "reseni_kroky": [
+        "Naučné knihy tvoří 100 % − 25 % = 75 %, tedy 3/4 všech knih.",
+        "Čtvrtina knih: 450 : 3 = 150.",
+        "Celkem 4 · 150 = 600 knih."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_32",
+      "tema": "souhrnne",
+      "podtema": "zlomky_procenta",
+      "obtiznost": 3,
+      "zadani": "Eva přečetla první týden 2/5 knihy a druhý týden 30 % zbytku. Zbývá jí přečíst 126 stran. Kolik stran má kniha?",
+      "odpoved": "300",
+      "reseni_kroky": [
+        "Po prvním týdnu zbývají 3/5 knihy.",
+        "Druhý týden přečetla 30 % zbytku, zůstalo 70 % zbytku: 0,7 · 3/5 = 0,42 knihy.",
+        "0,42 knihy = 126 stran, celá kniha 126 : 0,42 = 300 stran."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_33",
+      "tema": "souhrnne",
+      "podtema": "rovnice_slovni",
+      "obtiznost": 3,
+      "moznosti": [
+        "192 m²",
+        "240 m²",
+        "256 m²",
+        "128 m²",
+        "320 m²"
+      ],
+      "spravna": 1,
+      "zadani": "Obdélníkový pozemek má obvod 64 m a jeho délka je o 8 m větší než šířka. Jaký je obsah pozemku?",
+      "odpoved": "240 m²",
+      "reseni_kroky": [
+        "Šířka x, délka x + 8. Obvod: 2 · (x + x + 8) = 64.",
+        "4x + 16 = 64, 4x = 48, x = 12 m. Délka je 20 m.",
+        "Obsah: 12 · 20 = 240 m². Správně je B)."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_34",
+      "tema": "souhrnne",
+      "podtema": "rovnice_slovni",
+      "obtiznost": 3,
+      "zadani": "Zuzka koupila 4 vstupenky na koncert a 2 programy. Program byl o 90 Kč levnější než vstupenka. Celkem zaplatila 840 Kč. Kolik korun stála jedna vstupenka?",
+      "odpoved": "170 Kč",
+      "reseni_kroky": [
+        "Vstupenka stojí x Kč, program x − 90 Kč.",
+        "4x + 2 · (x − 90) = 840, tedy 6x − 180 = 840.",
+        "6x = 1 020, x = 170 Kč. Kontrola: 4 · 170 + 2 · 80 = 840 Kč."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "G08_35",
+      "tema": "souhrnne",
+      "podtema": "rovnice_slovni",
+      "obtiznost": 3,
+      "zadani": "Cyklista jel z města A do města B 2 hodiny rychlostí x km/h. Zpět jel stejnou trasu 3 hodiny rychlostí o 10 km/h menší. Jakou rychlostí jel tam?",
+      "odpoved": "30 km/h",
+      "reseni_kroky": [
+        "Dráha tam i zpět je stejná: 2x = 3 · (x − 10).",
+        "2x = 3x − 30, tedy x = 30.",
+        "Tam jel 30 km/h. Kontrola: 2 · 30 = 60 km a 3 · 20 = 60 km."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
     }
   ]
 }
