@@ -1,0 +1,160 @@
+<title>Admin Hexík a učení</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,800;9..40,900&display=swap">
+<style>
+/* Layout: nahoře čtyři zjištění z dat, pod tím dva telefony nové sekce adminu (Hexík a hra, Jak se učí), dole co se začne měřit a otázky. Barvy nového adminu, světlý vzhled. */
+:root {
+  --bg: #F5F6FA; --plocha: #FFFFFF; --text: #0D1B3E; --tlum: #5A6480; --slaby: #8A93AA; --linka: #E2E5EE;
+  --akcent: #5B55D6; --akcent-slaby: #EEEDFC; --modra: #2E6DA4; --ok: #1F8A4C; --ok-slaby: #E5F5EC;
+  --pozor: #B45309; --pozor-slaby: #FFF3E0; --spatne: #B4232F; --spatne-slaby: #FDECEC; --gold: #A66300;
+  --f: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif; color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: #EDEFF5; color: var(--text); font-family: var(--f); font-size: 15px; line-height: 1.5; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px; }
+.wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 30px; }
+h1 { font-size: clamp(26px, 4vw, 34px); font-weight: 900; margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: 19px; font-weight: 900; margin: 0; }
+.lead { color: var(--tlum); margin: 8px 0 0; max-width: 72ch; }
+.tag { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--akcent); }
+.zjisteni { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+.z { background: var(--plocha); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 6px; border-left: 4px solid var(--akcent); }
+.z.pozor { border-left-color: var(--pozor); }
+.z b { font-size: 15px; }
+.z .cislo { font-size: 28px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.z span { font-size: 13.5px; color: var(--tlum); }
+.flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+.phone { background: var(--text); border-radius: 30px; padding: 9px; }
+.screen { background: var(--bg); border-radius: 22px; overflow: hidden; }
+.top { padding: 12px 14px; background: var(--plocha); border-bottom: 1px solid var(--linka); font-weight: 800; }
+.in { padding: 12px; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; }
+.card { background: var(--plocha); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.kpis div { background: var(--bg); border-radius: 10px; padding: 7px 8px; }
+.kpis b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+.kpis span { font-size: 11px; color: var(--tlum); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 6px 0; border-top: 1px solid var(--linka); font-size: 13px; }
+.row:first-of-type { border-top: 0; }
+.row small { color: var(--tlum); display: block; }
+.bar { height: 8px; border-radius: 4px; background: var(--linka); overflow: hidden; margin-top: 3px; }
+.bar i { display: block; height: 100%; background: var(--akcent); }
+.pill { font-size: 11px; font-weight: 800; border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+.pill.ok { background: var(--ok-slaby); color: var(--ok); } .pill.pozor { background: var(--pozor-slaby); color: var(--pozor); } .pill.nove { background: var(--akcent-slaby); color: var(--akcent); }
+.example { font-size: 11.5px; color: var(--slaby); font-style: italic; }
+.panel { background: var(--plocha); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
+ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 7px; font-size: 14px; }
+.q div { border-left: 3px solid var(--gold); padding: 2px 0 2px 12px; font-size: 14px; margin-bottom: 10px; }
+.q b { display: block; }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="tag">Mockup ke schválení · MateMax Admin · data k 1. 12. 2026</span>
+    <h1>Hexík a učení v adminu</h1>
+    <p class="lead">Nová sekce, která ukáže, jak žáci používají Hexíka (krystaly, nákupy, truhly, pokojíček, čas v sekci) a jak se učí (úrovně, posuny, čas na úlohu, kde dělají chyby). Čísla níž jsou skutečná z produkce, bez jmen žáků. Žáků je zatím málo, proto jde o první signály, ne o pravidla.</p>
+  </header>
+
+  <section class="zjisteni">
+    <div class="z pozor"><b>Krystaly se nikdo neutrácí</b><span class="cislo">0 utraceno</span><span>Žáci nasbírali 503, 589 a 1 219 krystalů a neutratili ani jeden. Věci mají jen z úrovní a truhel. Obchůdek nikdo nenašel nebo nepotřebuje.</span></div>
+    <div class="z pozor"><b>Sekce Hexík skoro bez návštěv</b><span class="cislo">25 min z 740</span><span>Od 17. 11. strávili žáci v tréninku 457 minut, v cvičném testu 114, v diagnostice 86, u Hexíka jen 25 minut (a 14 z nich jsi ty).</span></div>
+    <div class="z"><b>Trénink drží 3 žáci</b><span class="cislo">110–215 min</span><span>Žákyně 5. třídy 215 min tréninku + 114 min cvičného testu, dva deváťáci po 110 minutách. Ostatní účty jen diagnostiku nebo pár úloh.</span></div>
+    <div class="z pozor"><b>Pomalý, ale bezchybný žák se neposune</b><span class="cislo">7 ze 7, stále Střední</span><span>Úroveň jde nahoru jen po 2 rychlých správných odpovědích. Páťačka dnes měla vše správně, ale za 3 minuty na úlohu, takže zůstala na Střední.</span></div>
+  </section>
+
+  <section class="flow">
+    <div>
+      <span class="tag" style="color:var(--tlum)">Admin → Hexík a hra</span>
+      <div class="phone"><div class="screen">
+        <div class="top">Hexík a hra · 30 dní</div>
+        <div class="in">
+          <div class="card">
+            <div class="kpis">
+              <div><b>2 342</b><span>krystalů získáno</span></div>
+              <div><b>0</b><span>utraceno žáky</span></div>
+              <div><b>1</b><span>otevřená truhla</span></div>
+              <div><b>25 min</b><span>v sekci Hexík</span></div>
+              <div><b>11×</b><span>denní mise</span></div>
+              <div><b>1×</b><span>Boss týdne</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <b>Co dělají v sekci Hexík</b>
+            <div class="row"><span>Denní mise<div class="bar"><i style="width:90%"></i></div></span><span>9×</span></div>
+            <div class="row"><span>Kalendář aktivity<div class="bar"><i style="width:12%"></i></div></span><span>1×</span></div>
+            <div class="row"><span>Boss týdne<div class="bar"><i style="width:12%"></i></div></span><span>1×</span></div>
+            <div class="row"><span>Pokojíček, Obchůdek, šatník<div class="bar"><i style="width:0%"></i></div></span><span>0× <span class="pill nove">začne se měřit</span></span></div>
+          </div>
+          <div class="card">
+            <b>Žáci</b>
+            <div class="row"><span>Žákyně 5. tř.<small>1 219 krystalů · 4 věci · nasazené brýle · 1 truhla</small></span><span class="pill pozor">neutrácí</span></div>
+            <div class="row"><span>Žákyně 9. tř.<small>589 krystalů · 2 věci · nic nenasazeno</small></span><span class="pill pozor">neutrácí</span></div>
+            <div class="row"><span>Žák 9. tř.<small>503 krystalů · 1 věc · nic nenasazeno</small></span><span class="pill pozor">neutrácí</span></div>
+          </div>
+          <div class="card">
+            <b>Nákupy v Obchůdku</b>
+            <span class="example">Zatím žádný nákup žáka. Po nasazení měření tu bude seznam: co, za kolik, kdo, kdy.</span>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+    <div>
+      <span class="tag" style="color:var(--tlum)">Admin → Učení → Jak se učí</span>
+      <div class="phone"><div class="screen">
+        <div class="top">Jak se učí · 14 dní</div>
+        <div class="in">
+          <div class="card">
+            <div class="kpis">
+              <div><b>84</b><span>odpovědí</span></div>
+              <div><b>65 %</b><span>správně napoprvé</span></div>
+              <div><b>57 s</b><span>medián času</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <b>Témata (správně napoprvé)</b>
+            <div class="row"><span>Zlomky · hlavně Střední a Těžká<div class="bar"><i style="width:53%"></i></div></span><span>53 %</span></div>
+            <div class="row"><span>Konstrukce · Lehká<div class="bar"><i style="width:50%"></i></div></span><span>50 %</span></div>
+            <div class="row"><span>Grafy a logika · Lehká<div class="bar"><i style="width:50%"></i></div></span><span>50 %</span></div>
+            <div class="row"><span>Výrazy<div class="bar"><i style="width:73%"></i></div></span><span>73 %</span></div>
+            <div class="row"><span>5. tř. Obsah a obvod<div class="bar"><i style="width:86%"></i></div></span><span>86 %</span></div>
+          </div>
+          <div class="card">
+            <b>Posuny úrovní dnes</b>
+            <div class="row"><span>Žákyně 9. tř. · zlomky<small>Těžká → Střední po 2 chybách → zpět Těžká</small></span><span class="pill ok">funguje</span></div>
+            <div class="row"><span>Žákyně 5. tř. · obsah<small>7 správně, ale pomalu, zůstala Střední</small></span><span class="pill pozor">zaseklá</span></div>
+          </div>
+          <div class="card">
+            <b>Kde trénink končí</b>
+            <div class="row"><span>Nový účet dnes<small>odešel na 1. otázce diagnostiky</small></span><span class="pill pozor">diagnostika</span></div>
+            <span class="example">Po nasazení: kde žáci trénink opouštějí, po kolika úlohách, s jakou úspěšností.</span>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="two">
+    <div class="panel">
+      <span class="tag">Co se nově začne měřit</span>
+      <h2>Aby přehled nebyl prázdný</h2>
+      <ol>
+        <li><b>Nákup v Obchůdku</b>: co, za kolik krystalů.</li>
+        <li><b>Pokojíček, šatník, Obchůdek</b>: otevření a čas v nich.</li>
+        <li><b>Truhla a odměna</b>: kdy a co z ní padlo.</li>
+        <li><b>Posun úrovně</b>: nahoru, dolů, testová úloha (dnes jen v telefonu žáka).</li>
+        <li><b>Konec tréninku</b>: po kolika úlohách a proč (dokončil, odešel).</li>
+      </ol>
+      <span class="example">Jde jen o záznam událostí na pozadí. Žák nic nového neuvidí.</span>
+    </div>
+    <div class="panel">
+      <span class="tag">Rozhodni</span>
+      <h2>Tři otázky</h2>
+      <div class="q">
+        <div><b>1. Postavit sekci a měření?</b>Hexík a hra jako nová sekce adminu, Jak se učí jako záložka v Učení.</div>
+        <div><b>2. Pravidlo posunu úrovně</b>Přidat „3 správně za sebou = o úroveň výš, i když pomalu“? Dnes se pečliví pomalí žáci nikdy neposunou.</div>
+        <div><b>3. Krystaly</b>Než přidáme nové kolekce, ukázat Obchůdek tam, kde žáci jsou: po tréninku „Máš 1 219 krystalů, Hexík si vybírá…“ s odkazem do Obchůdku?</div>
+      </div>
+    </div>
+  </section>
+</div>
