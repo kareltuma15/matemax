@@ -20,7 +20,7 @@ export interface Odpoved {
   rezim: string; sada_id?: string | null; poradi: number | null; pokus: number | null; spravne: boolean | null; spravne_napoprve: boolean | null;
   odpoved: string | null; cas_ms: number | null; napoveda: boolean; postup: boolean; preskoceno: boolean; created_at: string;
 }
-export interface Karta { user_id: string; example_id: string; interval: number; ease: number; next_review: string; repetitions: number; last_quality: number | null }
+export interface Karta { user_id: string; example_id: string; interval: number; ease: number; next_review: string | number; repetitions: number; last_quality: number | null }
 
 /** Výchozí prahy příznaků (UC-03, UC-05, UC-06). Vždy s počtem pokusů. */
 export const PRAHY_UCENI = {
@@ -231,8 +231,10 @@ export function tematZaka(odpZaka: Odpoved[], odpVsech: Odpoved[]): TemaZaka[] {
 export interface StavOpakovani { karet: number; naRade: number; poTerminu: number; uspesnost: number | null; opakovani: number; prumerEase: number | null; intervaly: { nazev: string; pocet: number }[]; zapomina: { user_id: string; uloha_id: string; neuspechu: number }[] }
 
 export function opakovani(karty: Karta[], odp: Odpoved[], dnes = pragueDateStr()): StavOpakovani {
-  const naRade = karty.filter((c) => c.next_review && c.next_review.slice(0, 10) <= dnes).length;
-  const poTerminu = karty.filter((c) => c.next_review && c.next_review.slice(0, 10) < dnes).length;
+  // next_review je v databázi jako čas v ms (číslo), u starších karet jako text s datem
+  const denOpak = (v: unknown) => (typeof v === "number" ? pragueDateStr(new Date(v)) : typeof v === "string" ? v.slice(0, 10) : null);
+  const naRade = karty.filter((c) => { const d = denOpak(c.next_review); return d !== null && d <= dnes; }).length;
+  const poTerminu = karty.filter((c) => { const d = denOpak(c.next_review); return d !== null && d < dnes; }).length;
   const op = odp.filter((r) => r.rezim === "opakovani" && !r.preskoceno);
   const kos = [["1 den", 0, 1], ["2–6 dní", 2, 6], ["7–20 dní", 7, 20], ["21+ dní", 21, 100000]] as const;
   const neusp = new Map<string, number>();
