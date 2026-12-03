@@ -5,6 +5,7 @@ import { rateLimit } from "@/lib/rate-limit";
 import { denniOtisk } from "@/lib/mereni-server";
 import { jeAdminEmail } from "@/lib/admin-auth";
 import { sablonaCesty } from "@/lib/mereni-plan";
+import { pragueDateStr } from "@/lib/date";
 
 /**
  * Signál „jsem tu“ přihlášeného žáka (událost app_heartbeat, Karel 19. 11. 2026): appka ho pošle jednou za minutu,
@@ -34,6 +35,12 @@ export async function POST(req: NextRequest) {
     properties: { cesta, v: denniOtisk(req), zarizeni: /mobi|android|iphone/i.test(ua) ? "mobil" : "pocitac" },
   });
   if (error) console.error("[zive]", error.message);
+  // Poslední aktivní den účtu (3 roky bez aktivity = smazání, lib/ochrana.ts). Jednou za pár hodin stačí;
+  // aktivita zároveň zruší případné upozornění na smazání. Tabulka ucet_aktivita: migrace 20261203_ochrana_udaju.sql.
+  if (rateLimit(`aktivita:${user.id}`, 1, 6 * 3_600_000)) {
+    const { error: e2 } = await supabaseAdmin.from("ucet_aktivita").upsert({ user_id: user.id, posledni: pragueDateStr(), upozorneno_smazani: null });
+    if (e2 && !/does not exist|schema cache/i.test(e2.message)) console.error("[zive] aktivita", e2.message);
+  }
   // Upozornění pro Karla: žák začal trénovat / vrátil se po pauze (po odpovědi, nezdržuje appku)
   else after(() => upozorniNaAktivitu(user, cesta).catch((e) => console.error("[zive] upozornění", e)));
   return new NextResponse(null, { status: 204 });

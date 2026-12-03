@@ -32,6 +32,8 @@ import DomovHexika from "@/components/hexik/DomovHexika";
 import { useSbirka } from "@/lib/use-sbirka";
 import { nasazena, etapaHexika, slotyHexika, krystaly, ETAPY_HEXIKA } from "@/lib/sbirka";
 import { chybaPrezdivky, vychoziPrezdivka } from "@/lib/prezdivka";
+import SoukromiUctu from "@/components/SoukromiUctu";
+import SmazatUcet from "@/components/SmazatUcet";
 
 interface CermatEntry { date: string; score: number; total: number; pct: number; }
 
@@ -388,6 +390,7 @@ export default function ProfilPage() {
     setLoading(false);
   }, []);
 
+  const [notifRodic, setNotifRodic] = useState(false);
   async function handleEnableNotifs() {
     if (!("Notification" in window)) return;
     setNotifState("loading");
@@ -410,6 +413,8 @@ export default function ProfilPage() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ subscription: sub.toJSON(), userId }),
         });
+        // Mladší 15 let bez souhlasu rodiče: server odběr odmítne (lib/ochrana.ts)
+        if (res.status === 403) { await sub.unsubscribe().catch(() => {}); setNotifRodic(true); setNotifState("default"); return; }
         if (!res.ok) throw new Error(`push-subscribe ${res.status}`);
       } else {
         await reg.showNotification("MateMax", {
@@ -1180,6 +1185,8 @@ export default function ProfilPage() {
             </button>
           )}
 
+          {notifRodic && <p className="px-4 pb-3 -mt-1 text-xs text-slate-500" role="status">Upozornění ti zapne rodič: u mladších 15 let jen s jeho souhlasem. Pozvi ho v části Týdenní report pro rodiče.</p>}
+
           {/* Notifikace nejsou v tomhle prohlížeči dostupné — řekni proč, ať to není jen „chybějící tlačítko".
               iPhone: web push funguje jen z aplikace přidané na plochu (iOS 16.4+), ne v běžné záložce Safari. */}
           {notifState === "unsupported" && (
@@ -1245,6 +1252,9 @@ export default function ProfilPage() {
           {/* Týdenní report pro rodiče: komu chodí, pozvání rodiče, společný e-mail (mockup 23. 11.) */}
           <ReportRodicum />
 
+          {/* Soukromí a e-maily: věk, tipy a novinky, připomínky, upozornění (Karel 3. 12. 2026) */}
+          <SoukromiUctu />
+
           {/* Logout */}
           <button
             type="button"
@@ -1254,6 +1264,9 @@ export default function ProfilPage() {
             <span className="text-xl">🚪</span>
             <p className="text-sm font-semibold text-red-600">Odhlásit se</p>
           </button>
+
+          {/* Smazání účtu žákem (Karel 3. 12. 2026) */}
+          <SmazatUcet />
         </div>
       </div>
 

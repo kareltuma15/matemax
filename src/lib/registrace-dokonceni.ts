@@ -5,7 +5,7 @@
  * U registrace přes Google se odpovědi uloží do sessionStorage a odešlou po návratu (ProgressSync).
  */
 const KLIC = "matemax-registrace-cekajici";
-export interface DataRegistrace { podminky: boolean; novinky: boolean; odkud: string | null }
+export interface DataRegistrace { podminky: boolean; novinky: boolean; odkud: string | null; /** Aspoň 15 let (null = neodpověděl). */ vek15?: boolean | null }
 
 export function ulozCekajici(d: DataRegistrace): void {
   try { sessionStorage.setItem(KLIC, JSON.stringify(d)); } catch { /* bez úložiště */ }

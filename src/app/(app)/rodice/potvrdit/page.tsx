@@ -13,12 +13,14 @@ function Obsah() {
   const t = useSearchParams().get("t") ?? "";
   const [stav, setStav] = useState<"ceka" | "posila" | "hotovo" | "chyba">("ceka");
   const [chyba, setChyba] = useState("");
+  // Souhlas za dítě mladší 15 let s připomínkami, tipy a upozorněními (Karel 3. 12. 2026), nepovinný
+  const [souhlas, setSouhlas] = useState(false);
 
   async function potvrdit() {
     setStav("posila");
     try {
       const res = await fetch("/api/parent-link/potvrdit", {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ t }),
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ t, souhlas }),
       });
       const j = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) { setChyba(j.error ?? "Odběr se nepodařilo potvrdit. Zkuste to znovu."); setStav("chyba"); return; }
@@ -45,6 +47,10 @@ function Obsah() {
           {stav === "chyba" && (
             <div className="rounded-xl px-4 py-3 text-sm" style={{ background: "#fff4f2", border: "1px solid #f7cdc6", color: "#9a2b1c" }}>{chyba}</div>
           )}
+          <label className="flex items-start gap-2.5 text-sm leading-snug cursor-pointer rounded-xl p-3" style={{ background: "#F3F5FB", color: "var(--text-primary)" }} data-testid="rodice-souhlas">
+            <input type="checkbox" checked={souhlas} onChange={(e) => setSouhlas(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-[#0D1B3E]" />
+            <span>Souhlasím, aby MateMax mému dítěti posílal připomínky tréninku a tipy e-mailem a upozornění v telefonu. <span style={{ color: "var(--text-muted)" }}>(nepovinné, u dětí mladších 15 let bez souhlasu rodiče nic z toho nechodí; odvolat jde v Nastavení reportů)</span></span>
+          </label>
           <button
             type="button"
             onClick={potvrdit}

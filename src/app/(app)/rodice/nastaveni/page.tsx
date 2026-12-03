@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
+import SouhlasZaDite from "@/components/SouhlasZaDite";
 
 type Settings = {
   report_frequency: "weekly" | "twice" | "monthly";
@@ -116,6 +117,9 @@ export default function RodiceNastaveni() {
         <h1 className="text-2xl font-extrabold" style={{ color: "var(--text-primary)" }}>Nastavení reportů</h1>
         <p className="text-sm text-slate-500 mt-1">Přizpůsobte si, jak a kdy dostávat přehledy.</p>
       </div>
+
+      {/* Souhlas za dítě mladší 15 let s připomínkami a tipy (Karel 3. 12. 2026) */}
+      <SouhlasZaDite />
 
       <form onSubmit={handleSave} className="flex flex-col gap-5">
 

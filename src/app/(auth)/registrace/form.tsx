@@ -29,7 +29,9 @@ export default function RegistraceForm() {
   const [novinky, setNovinky]       = useState(false);
   const [odkud, setOdkud]           = useState("");
   // Chyba u konkrétního pole (třída, podmínky) se ukáže u něj, ne až dole pod tlačítkem
-  const [chybaPole, setChybaPole]   = useState<"trida" | "podminky" | null>(null);
+  const [chybaPole, setChybaPole]   = useState<"trida" | "podminky" | "vek" | null>(null);
+  // Věk (Karel 3. 12. 2026): mladším 15 let jen se souhlasem rodiče připomínky, tipy a upozornění (lib/ochrana.ts)
+  const [vek, setVek]               = useState<boolean | null>(null);
   const tridaRef = useRef<HTMLDivElement>(null);
   // Měření: na čem se lidé v registraci / přihlášení zaseknou (jen naše texty chyb, žádné údaje)
   useEffect(() => { if (error) mer("form_error_shown", { c: error.slice(0, 80) }); }, [error]);
@@ -48,8 +50,9 @@ export default function RegistraceForm() {
   async function handleGoogleSignup() {
     if (!supabase) return;
     if (!trida) { oznacChybu("trida", "Vyber, jestli jsi v 5. nebo 9. třídě."); return; }
+    if (vek === null) { oznacChybu("vek", "Vyber, jestli ti je aspoň 15 let."); return; }
     if (!podminky) { oznacChybu("podminky", "Potvrď souhlas s podmínkami a zásadami ochrany údajů."); return; }
-    ulozCekajici({ podminky, novinky, odkud: odkud || null });
+    ulozCekajici({ podminky, novinky: vek === false ? false : novinky, odkud: odkud || null, vek15: vek });
     if (trida) saveLocalTrida(trida);
     setGoogleLoading(true);
     mer("signup_google_started");
@@ -62,7 +65,7 @@ export default function RegistraceForm() {
     setGoogleLoading(false);
   }
 
-  function oznacChybu(pole: "trida" | "podminky", text: string) {
+  function oznacChybu(pole: "trida" | "podminky" | "vek", text: string) {
     setChybaPole(pole);
     setError(text);
     if (pole === "trida") tridaRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -76,6 +79,10 @@ export default function RegistraceForm() {
     }
     if (!trida) {
       oznacChybu("trida", "Vyber, jestli jsi v 5. nebo 9. třídě.");
+      return;
+    }
+    if (vek === null) {
+      oznacChybu("vek", "Vyber, jestli ti je aspoň 15 let.");
       return;
     }
     if (!podminky) {
@@ -138,7 +145,7 @@ export default function RegistraceForm() {
 
     if (data.session) {
       // Souhlasy, odkud a spojení dnešních návštěv tohoto zařízení s novým účtem
-      void dokonciRegistraci(data.session.access_token, { podminky, novinky, odkud: odkud || null });
+      void dokonciRegistraci(data.session.access_token, { podminky, novinky: vek === false ? false : novinky, odkud: odkud || null, vek15: vek });
       supabase
         .from("user_onboarding")
         .upsert(
@@ -150,7 +157,7 @@ export default function RegistraceForm() {
       router.push(pokracovat ?? "/vitej");
     } else {
       // Potvrzení e-mailem: souhlasy se odešlou po prvním přihlášení
-      ulozCekajici({ podminky, novinky, odkud: odkud || null });
+      ulozCekajici({ podminky, novinky: vek === false ? false : novinky, odkud: odkud || null, vek15: vek });
       setDone(true);
     }
   }
@@ -287,16 +294,28 @@ export default function RegistraceForm() {
           </select>
         </div>
 
+        <fieldset className="flex flex-col gap-1.5 rounded-lg" style={chybaPole === "vek" ? { outline: "2px solid #dc2626", outlineOffset: 4 } : undefined} data-testid="reg-vek">
+          <legend className="text-xs font-semibold text-slate-700 mb-1.5">Je ti aspoň 15 let?</legend>
+          <div className="flex gap-2">
+            {([[true, "Ano, 15 a víc"], [false, "Ne, méně"]] as const).map(([v, nazev]) => (
+              <button key={nazev} type="button" onClick={() => { setVek(v); if (!v) setNovinky(false); if (chybaPole === "vek") { setChybaPole(null); setError(null); } }} aria-pressed={vek === v}
+                className="flex-1 rounded-xl border-2 py-2 text-sm font-bold" style={vek === v ? { borderColor: "#2E6DA4", background: "#eff6ff", color: "#0D1B3E" } : { borderColor: "#e2e8f0", color: "#475569" }} data-testid={v ? "reg-vek-ano" : "reg-vek-ne"}>{nazev}</button>
+            ))}
+          </div>
+          {vek === false && <span className="text-xs text-slate-500">Připomínky tréninku, tipy a upozornění ti může zapnout rodič.</span>}
+        </fieldset>
+        {chybaPole === "vek" && <span className="text-xs font-semibold text-red-600 -mt-1" role="alert" data-testid="chyba-vek">{error}</span>}
+
         <label className="flex items-start gap-2.5 text-xs text-slate-600 leading-snug cursor-pointer rounded-lg" style={chybaPole === "podminky" ? { outline: "2px solid #dc2626", outlineOffset: 4 } : undefined}>
           <input id="reg-podminky" name="podminky" type="checkbox" checked={podminky} onChange={(e) => { setPodminky(e.target.checked); if (e.target.checked && chybaPole === "podminky") { setChybaPole(null); setError(null); } }} className="mt-0.5 h-4 w-4 shrink-0 accent-[#2E6DA4]" data-testid="reg-podminky" />
           <span>Souhlasím s <a href={ODKAZ_PODMINKY} target="_blank" rel="noopener noreferrer" className="font-semibold underline" style={{ color: "#2E6DA4" }}>obchodními podmínkami</a> a <a href={ODKAZ_ZASADY} target="_blank" rel="noopener noreferrer" className="font-semibold underline" style={{ color: "#2E6DA4" }}>zásadami ochrany osobních údajů</a>. <span className="text-slate-400">(povinné)</span></span>
         </label>
         {chybaPole === "podminky" && <span className="text-xs font-semibold text-red-600 -mt-1" role="alert" data-testid="chyba-podminky">{error}</span>}
 
-        <label className="flex items-start gap-2.5 text-xs text-slate-600 leading-snug cursor-pointer">
+        {vek !== false && <label className="flex items-start gap-2.5 text-xs text-slate-600 leading-snug cursor-pointer">
           <input id="reg-novinky" name="novinky" type="checkbox" checked={novinky} onChange={(e) => setNovinky(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-[#2E6DA4]" data-testid="reg-novinky" />
           <span>Chci tipy a novinky z MateMaxu e-mailem. <span className="text-slate-400">(nepovinné, odhlásíš se jedním klepnutím)</span></span>
-        </label>
+        </label>}
 
         {error && !chybaPole && (
           <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2">

@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
+import { stavSoukromi } from "@/lib/soukromi-server";
 
 export async function POST(req: NextRequest) {
   if (!rateLimit(`push-subscribe:${clientIp(req)}`, 10, 60_000)) {
@@ -28,6 +29,10 @@ export async function POST(req: NextRequest) {
   const { data: { user } } = await supabaseCaller.auth.getUser();
   if (!user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  // Žák mladší 15 let (nebo bez odpovědi na věk) jen se souhlasem rodiče (Karel 3. 12. 2026, lib/ochrana.ts)
+  if (!(await stavSoukromi(user)).smiOslovovat) {
+    return NextResponse.json({ error: "Upozornění ti může zapnout rodič.", rodic: true }, { status: 403 });
   }
   if (!supabaseAdmin) {
     return NextResponse.json({ error: "No DB" }, { status: 503 });

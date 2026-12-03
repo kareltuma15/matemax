@@ -40,6 +40,7 @@ import ProRodice from "@/components/ProRodice";
 import ChystaSe from "@/components/hexik/ChystaSe";
 import SouhlasRodice from "@/components/SouhlasRodice";
 import { TEMATA_ORDER, TEMATA_ORDER_5, TEMA_LABELS, type Trida } from "@/types";
+import VekKarta from "./VekKarta";
 
 /** První jednotný termín přijímaček na víceletá gymnázia (ověřený fakt: 14.–15. 4. 2027). */
 const TERMIN_5 = new Date(2027, 3, 14);
@@ -264,6 +265,7 @@ export default function Domov({ session, trida, xp, streak, diagDone }: Props) {
           </HlavickaZnacky>
 
           <SouhlasRodice g5={g5} />
+          <VekKarta />
 
           {vzkaz && (
             <div className="rounded-2xl px-4 py-3.5 flex items-start gap-3" style={{ background: "#fffbeb", border: "1.5px solid #fde68a" }}>

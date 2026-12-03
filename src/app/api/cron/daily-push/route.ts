@@ -6,6 +6,8 @@ import { supabaseAdmin } from "@/lib/supabase-admin";
 import { runTestReminders } from "@/lib/test-reminders";
 import { zapisPush } from "@/lib/zpravy-log";
 import { behCronu } from "@/lib/system-log";
+import { posledniSouhlasy } from "@/lib/soukromi-server";
+import { smiOslovovat } from "@/lib/ochrana";
 
 if (process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY) {
   webpush.setVapidDetails(
@@ -164,6 +166,9 @@ async function odesli(req: NextRequest) {
 
   // Fetch names from auth
   const nameMap = new Map<string, string>();
+  // Žáci mladší 15 let a bez odpovědi na věk: upozornění jen se souhlasem rodiče (Karel 3. 12. 2026)
+  const bezSouhlasu = new Set<string>();
+  const souhlasyRodicu = userIds.length > 0 ? await posledniSouhlasy("rodic", userIds) : new Map<string, boolean>();
   if (supabaseAdmin && userIds.length > 0) {
     try {
       const { data: authData } = await supabaseAdmin.auth.admin.listUsers({ perPage: 1000 });
@@ -173,6 +178,7 @@ async function odesli(req: NextRequest) {
           (user.user_metadata?.name as string | undefined) ??
           nameFromEmail(user.email ?? "");
         nameMap.set(user.id, displayName.split(" ")[0]);
+        if (!smiOslovovat(user.user_metadata, souhlasyRodicu.get(user.id) === true)) bezSouhlasu.add(user.id);
       }
     } catch { /* fall back to generic */ }
   }
@@ -184,6 +190,7 @@ async function odesli(req: NextRequest) {
     const uid = row.user_id;
     if (!uid) return true; // anonymous subscribers always get reminder
     if (trainedTodaySet.has(uid)) { skipped++; return false; } // already trained today
+    if (bezSouhlasu.has(uid)) { skipped++; return false; } // pod 15 let bez souhlasu rodiče
     return true;
   });
 

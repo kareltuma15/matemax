@@ -24,7 +24,9 @@ export async function POST(req: NextRequest) {
   let b: Record<string, unknown> = {};
   try { b = await req.json(); } catch { /* prázdné tělo */ }
   const podminky = b.podminky === true;
-  const novinky = b.novinky === true;
+  const vekZaka = b.vek15 === true ? true : b.vek15 === false ? false : null;
+  // Mladší 15 let: novinky jen se souhlasem rodiče, z registrace se tedy neukládají (Karel 3. 12. 2026)
+  const novinky = b.novinky === true && vekZaka === true;
   const odkud = typeof b.odkud === "string" && (ODKUD_MOZNOSTI as readonly string[]).includes(b.odkud) ? b.odkud : null;
   const db = supabaseAdmin;
   const vysledek: Record<string, string> = {};
@@ -36,13 +38,14 @@ export async function POST(req: NextRequest) {
     const { error } = await db.from("souhlasy").insert([
       { user_id: user.id, druh: "podminky", verze: VERZE_PODMINEK, udelen: true, zdroj: "registrace" },
       { user_id: user.id, druh: "novinky_email", verze: VERZE_PODMINEK, udelen: novinky, zdroj: "registrace" },
+      ...(vekZaka !== null ? [{ user_id: user.id, druh: "vek15", verze: VERZE_PODMINEK, udelen: vekZaka, zdroj: "registrace" }] : []),
     ]);
     vysledek.souhlasy = error ? error.message : "ok";
   }
 
-  // 2. Odkud se o nás dozvěděl
-  if (odkud && !user.user_metadata?.odkud) {
-    const { error } = await db.auth.admin.updateUserById(user.id, { user_metadata: { ...user.user_metadata, odkud } });
+  // 2. Odkud se o nás dozvěděl a věk (user_metadata.vek15, lib/ochrana.ts)
+  if ((odkud && !user.user_metadata?.odkud) || (vekZaka !== null && user.user_metadata?.vek15 === undefined)) {
+    const { error } = await db.auth.admin.updateUserById(user.id, { user_metadata: { ...user.user_metadata, ...(odkud && !user.user_metadata?.odkud ? { odkud } : {}), ...(vekZaka !== null ? { vek15: vekZaka } : {}) } });
     vysledek.odkud = error ? error.message : "ok";
   }
 

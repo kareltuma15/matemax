@@ -26,6 +26,10 @@
     {
       "path": "/api/cron/online-test",
       "schedule": "*/5 * * * *"
+    },
+    {
+      "path": "/api/cron/neaktivni-ucty",
+      "schedule": "0 4 * * 1"
     }
   ]
 }

@@ -17,6 +17,7 @@ import { posliEmailZakovi } from "@/lib/emaily/odeslat";
 import { posliResend } from "@/lib/zpravy-log";
 import { pragueDateStr } from "@/lib/date";
 import { chybaPrezdivky } from "@/lib/prezdivka";
+import { smazUcetKompletne } from "@/lib/smazani-uctu";
 
 const db = () => { if (!supabaseAdmin) throw new Error("Chybí service role"); return supabaseAdmin; };
 const UUID = /^[0-9a-f-]{36}$/i;
@@ -305,14 +306,15 @@ export async function exportDatZaka(userId: string): Promise<string> {
   return JSON.stringify(out, null, 2);
 }
 
-/** Smazání účtu (nevratné): potvrzení napsáním „SMAZAT“. Data v tabulkách se smažou kaskádou. */
+/** Smazání účtu (nevratné): potvrzení napsáním „SMAZAT“. Smaže se všechno o žákovi, předplatné ve Stripe se zruší. */
 export async function smazUcet(userId: string, potvrzeni: string): Promise<void> {
   const admin = await vyzadujAdmina();
   if (await jeE2e()) return undefined as never; // testy s demo daty nic nezapisují
   if (potvrzeni.trim() !== "SMAZAT") throw new Error("Pro smazání napiš SMAZAT.");
-  const { error } = await db().auth.admin.deleteUser(kontrolaId(userId));
-  await zapisAudit({ adminId: admin.id, akce: "ucet_smazan", cilUserId: userId, vysledek: error ? "chyba" : "ok" });
-  if (error) throw new Error(error.message);
+  // Úplné smazání: zrušení předplatného ve Stripe, kontakt v Loops, data ve všech tabulkách, účet (lib/smazani-uctu.ts)
+  const v = await smazUcetKompletne(kontrolaId(userId));
+  await zapisAudit({ adminId: admin.id, akce: "ucet_smazan", cilUserId: userId, vysledek: v.ok ? "ok" : "chyba", detail: { predplatne: v.predplatne, loops: v.loops } });
+  if (!v.ok) throw new Error(v.chyby.join("; ") || "Smazání se nepovedlo.");
 }
 
 // ── Premium a testovací účet (stejné jako starý admin, s auditem) ──
