@@ -1,7 +1,8 @@
 import { test, expect, type Page } from "@playwright/test";
 import { stupneNapovedy, krystalyPoNapovede, kartaPoNapovede, svitTex, rozdelProSvit, CISLO_DRUHU } from "../src/lib/napovedy";
 import { createCard } from "../src/lib/sm2";
-import { examples } from "../src/data/examples";
+import { examples, examples5 } from "../src/data/examples";
+import { kamAutomaticky } from "../src/lib/napovedy-auto";
 import zlomky from "../src/data/napovedy/zlomky.json";
 
 /**
@@ -126,4 +127,41 @@ test("výběr z možností A–E: nápověda až po řešení s písmenem", asyn
   for (let i = 0; i < 4; i++) await tl.click();
   await expect(page.getByTestId("napoveda-vysledek")).toContainText("B)");
   await bezPreteceni(page);
+});
+
+test.describe("automatický 1. stupeň (úlohy bez ručního zápisu, Karel 2. 12. 2026)", () => {
+  test("lichoběžník dostane vzorec lichoběžníku, ne Pythagorovu větu; údaje ze zadání se vypíšou a rozsvítí", () => {
+    const k = kamAutomaticky({ zadani: "Lichoběžník má základny 10 cm a 4 cm a výšku 5 cm. Jaký je jeho obsah?", tema: "geometrie" });
+    expect(k.klic).toBe("lichobeznik-obsah");
+    expect(k.text).toContain("(a + c) · v : 2");
+    expect(k.text).not.toContain("Pythagor");
+    expect(k.text).toContain("10 cm, 4 cm, 5 cm");
+    expect(k.svit).toEqual(expect.arrayContaining(["10 cm", "obsah"]));
+  });
+
+  test("páťák nedostane pojmy z 9. třídy, „kolik“ ani „kolem“ nejsou kolo, úhly dostanou správné pravidlo", () => {
+    expect(kamAutomaticky({ zadani: "Narýsuj pravoúhlý trojúhelník s odvěsnami 3 cm a 4 cm.", tema: "p5_rysovani" }).text).not.toContain("Pythagor");
+    expect(kamAutomaticky({ zadani: "Kolik metrů plotu je kolem zahrady 20 m × 15 m?", tema: "p5_obsah" }).klic).toBe("obvod");
+    expect(kamAutomaticky({ zadani: "Přímky p a q se protínají. Jeden z úhlů je 75°. Jak velký je jeho vrcholový úhel?", tema: "uhly" }).klic).toBe("vrcholove");
+    expect(kamAutomaticky({ zadani: "Pravidelný šestiúhelník má stranu 5 cm. Obvod?", tema: "geometrie" }).klic).not.toBe("mnohouhelnik");
+  });
+
+  test("bez poznaného pojmu zůstane obecná věta s údaji, nikdy rada k jinému tématu", () => {
+    const k = kamAutomaticky({ zadani: "Petr má 12 kuliček a Eva 5 kuliček. Kolik jich mají dohromady?", tema: "p5_slovni" });
+    expect(k.text).toMatch(/Co znáš|Přečti/);
+    expect(stupneNapovedy({ tema: "geometrie", reseni_kroky: ["a", "b"], zadani: "Lichoběžník má základny 8 cm a 6 cm a výšku 4 cm. Obsah?" })[0].bublina).toContain("lichoběžník");
+  });
+
+  test("všechny úlohy bez ručního zápisu: 1. stupeň nikdy neobsahuje výsledek úlohy", () => {
+    for (const e of [...examples, ...examples5]) {
+      if (e.tema === "zlomky") continue;
+      const k = kamAutomaticky(e);
+      const o = String(e.odpoved).trim();
+      // čísla, která jsou součástí pravidel (100 %, 180°, 360°, 1 000 g…), nejsou prozrazený výsledek
+      if (["4", "9", "16", "25", "36", "49", "64", "81", "10", "60", "90", "100", "180", "360", "1000"].includes(o.replace(/\D+$/, "").trim())) continue;
+      // celé číslo, ne jeho část (80° je uvnitř 180°)
+      const cislo = o.split(" ")[0].replace(/°$/, "");
+      if (/^\d{2,}([,.]\d+)?$/.test(cislo) && !e.zadani.includes(cislo)) expect(k.text, e.id).not.toMatch(new RegExp(`(^|[^\\d,])${cislo}(?![\\d,])`));
+    }
+  });
 });

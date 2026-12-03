@@ -56,6 +56,13 @@ function Text({ ex, text }: { ex: Pick<DBExample, "latex">; text: string }) {
   return ex.latex ? <MathDisplay tex={text} /> : <MathText text={text} />;
 }
 
+/** Zvýrazní jen výsledek za posledním „=“ (do čárky, středníku nebo konce věty), ne text, který po něm následuje. */
+function PosledniCast({ text }: { text: string }) {
+  const m = text.match(/^([^]*?)([,;][^]*|\.\s[^]*|\.$)?$/);
+  const vysledek = m?.[1] ?? text, zbytek = m?.[2] ?? "";
+  return <><b className="napoveda-vysledek-casti">{vysledek}</b>{zbytek}</>;
+}
+
 /** Krok postupu, který se „rozepíše“: u výpočtu bez vzorců se části „… = … = …“ objevují postupně, poslední zvýrazněná. */
 function AnimovanyKrok({ ex, text, zpozdeni }: { ex: Pick<DBExample, "latex">; text: string; zpozdeni: number }) {
   const casti = !ex.latex && !text.includes("$") ? text.split(" = ") : [text];
@@ -65,7 +72,7 @@ function AnimovanyKrok({ ex, text, zpozdeni }: { ex: Pick<DBExample, "latex">; t
       {casti.map((c, i) => (
         <span key={i} className="vys-nove inline" style={{ animationDelay: `${zpozdeni + i * 450}ms` }}>
           {i > 0 && " = "}
-          {i === casti.length - 1 ? <b className="napoveda-vysledek-casti">{c}</b> : c}
+          {i === casti.length - 1 ? <PosledniCast text={c} /> : c}
         </span>
       ))}
     </span>

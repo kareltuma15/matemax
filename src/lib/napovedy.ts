@@ -1,6 +1,6 @@
 import type { DBExample, SM2Card } from "@/types";
 import { reviewCard } from "./sm2";
-import { getTips } from "./tips";
+import { kamAutomaticky } from "./napovedy-auto";
 
 /**
  * Nápověda po krocích (Karel schválil mockup i pravidla 1. 12. 2026, docs/trenink-2026-12/mockup-napovedy.html).
@@ -54,18 +54,18 @@ export interface StupenNapovedy {
   zkus?: ZkusSam;
 }
 
-const VYCHOZI_KAM = "Přečti si zadání ještě jednou. Co znáš a co hledáš? Zkus si to napsat nebo nakreslit.";
 
 /** Stupně nápovědy pro úlohu: z jejího zápisu, jinak z tipů k tématu a z dnešního postupu. */
-export function stupneNapovedy(ex: Pick<DBExample, "tema" | "reseni_kroky">, zapis?: NapovedaUlohy | null): StupenNapovedy[] {
+/** Stupně nápovědy. Bez ručního zápisu se 1. stupeň skládá z pojmu a údajů v zadání (lib/napovedy-auto.ts), nikdy z obecné rady k tématu. */
+export function stupneNapovedy(ex: Pick<DBExample, "tema" | "reseni_kroky"> & { zadani?: string; latex?: boolean }, zapis?: NapovedaUlohy | null): StupenNapovedy[] {
   const kroky = (zapis?.kroky?.length ? zapis.kroky : ex.reseni_kroky ?? []).filter((k) => k.trim());
-  const tip = getTips(ex.tema)[0];
+  const auto = zapis?.kam ? null : kamAutomaticky({ zadani: ex.zadani ?? "", latex: ex.latex, tema: ex.tema });
   const kam: StupenNapovedy = {
     druh: "kam",
-    bublina: zapis?.kam ?? (tip ? `${tip.label}: ${tip.content}` : VYCHOZI_KAM),
+    bublina: zapis?.kam ?? auto!.text,
     kroky: [],
     cisloOd: 1,
-    svit: zapis?.svit ?? [],
+    svit: zapis?.svit ?? auto?.svit ?? [],
   };
   /** Řešení: jen kroky, které žák ještě neviděl (ukázáno = kolik kroků už odkryly předchozí stupně). */
   const reseni = (ukazano: number): StupenNapovedy => ({
