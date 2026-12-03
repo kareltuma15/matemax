@@ -18,6 +18,8 @@ export interface Hexik3DMoznosti {
   setrne?: boolean;
   /** Ťuknutí rozesměje, tažení (bez otáčení) pohladí a letí srdíčka. */
   mazlit?: boolean;
+  /** Čas řídí volající přes krok() (studio pro obrázky a animace Hexíka, hexik-studio). Bez vlastní smyčky a bez mrkání. */
+  rucne?: boolean;
 }
 
 export interface Hexik3D {
@@ -25,6 +27,8 @@ export interface Hexik3D {
   reaguj: (animace: string) => void;
   /** Trvalá nálada (Domov: ospalý, stýská se mu); neutral = běžný obličej. */
   nalada: (v: Vyraz3D) => void;
+  /** Posune čas o dt sekund a vykreslí snímek (jen pro režim rucne). */
+  krok: (dt: number) => void;
   velikost: () => void;
   znic: () => void;
 }
@@ -115,6 +119,9 @@ export function vytvorHexika3D(canvas: HTMLCanvasElement, podoba: string, etapa:
   const minulaPoza = { y: 0, vy: 0, rY: 0, rX: 0, rZ: 0 };
   let minule = performance.now();
   const delta = () => { const ted = performance.now(); const d = (ted - minule) / 1000; minule = ted; return d; };
+  // Ruční čas (studio): pevný krok místo skutečného času, Hexík nemrká
+  let pevnyDt: number | null = null;
+  if (mozn.rucne) mrk = Infinity;
 
   function velikost() {
     const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1;
@@ -129,7 +136,7 @@ export function vytvorHexika3D(canvas: HTMLCanvasElement, podoba: string, etapa:
   }
 
   function vykresli(vynutit = false) {
-    const dt = Math.min(0.05, delta()); cas += dt;
+    const dt = pevnyDt ?? Math.min(0.05, delta()); cas += dt;
     const klidne = !akce && !drag && Math.abs(vel) < 0.0005 && konfety.every((k) => !k.visible) && !docasny && srdce.length === 0 && cas - chichot > 0.7;
     if (!vynutit && klidne && mozn.setrne) return false;
     if (!vynutit && klidne && cas - posledniKresba < 1 / 30) return true;
@@ -202,7 +209,7 @@ export function vytvorHexika3D(canvas: HTMLCanvasElement, podoba: string, etapa:
     if (dal === false) { bezi = false; return; }
     raf = requestAnimationFrame(smycka);
   }
-  function spust() { if (!bezi && videt && !document.hidden) { bezi = true; delta(); raf = requestAnimationFrame(smycka); } }
+  function spust() { if (mozn.rucne) return; if (!bezi && videt && !document.hidden) { bezi = true; delta(); raf = requestAnimationFrame(smycka); } }
 
   const io = typeof IntersectionObserver !== "undefined"
     ? new IntersectionObserver((z) => { videt = z.some((x) => x.isIntersecting); if (videt) spust(); })
@@ -262,6 +269,7 @@ export function vytvorHexika3D(canvas: HTMLCanvasElement, podoba: string, etapa:
       spust();
     },
     nalada(v) { if (v !== nalada) { nalada = v; naladaOd = cas; spust(); } },
+    krok(dt) { pevnyDt = dt; vykresli(true); pevnyDt = null; },
     velikost,
     znic() {
       cancelAnimationFrame(raf); io?.disconnect(); ro?.disconnect();
