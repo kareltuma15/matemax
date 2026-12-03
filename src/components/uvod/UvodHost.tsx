@@ -10,6 +10,7 @@ import { HeroScena, TemataObouTrid, NovinkySekce, HexikOdmeny } from "./UvodHra"
 import { ODMENY } from "@/lib/sbirka";
 import "@/app/uvod.css";
 import { mer } from "@/components/Mereni";
+import { ODKAZ_ZASADY } from "@/lib/souhlasy";
 
 /**
  * Úvodní stránka pro nepřihlášené (schválený návrh 16. 11. 2026). Přepínač 9. / 5. třída mění texty
@@ -495,7 +496,7 @@ export default function UvodHost({ diagDone }: { diagDone: boolean }) {
           <p style={{ margin: "16px 0 0", fontSize: 14, color: "#BFD9F2" }}>Bez karty · Premium kdykoli zrušíš</p>
         </div>
       </section>
-      <footer style={{ padding: "22px 0", color: "#5F6982", fontSize: 14, textAlign: "center", background: "#FFFFFF" }}>MateMax · Matematika Snadno · Ing. Karel Tůma</footer>
+      <footer style={{ padding: "22px 16px", color: "#5F6982", fontSize: 14, textAlign: "center", background: "#FFFFFF" }}>MateMax · Matematika Snadno · Ing. Karel Tůma · <a href={ODKAZ_ZASADY} target="_blank" rel="noopener noreferrer" style={{ color: "#5F6982", textDecoration: "underline" }} data-testid="uvod-zasady">Ochrana osobních údajů</a></footer>
     </div>
   );
 }

@@ -31,7 +31,8 @@ export function saveLocalTrida(t: Trida): void {
   window.dispatchEvent(new Event(EVENT));
 }
 
-function subscribe(cb: () => void): () => void {
+/** Odběr změn třídy (uložení volby, jiná záložka). */
+export function subscribe(cb: () => void): () => void {
   window.addEventListener(EVENT, cb);
   window.addEventListener("storage", cb);
   return () => { window.removeEventListener(EVENT, cb); window.removeEventListener("storage", cb); };

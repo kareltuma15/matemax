@@ -145,3 +145,11 @@ test("domov přihlášeného páťáka má horní lištu, spodní navigaci a nic
   const sirka = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(sirka).toBeLessThanOrEqual(0);
 });
+
+test("patička: bez zvolené třídy „pro 5. a 9. třídu“, vždy odkaz na zásady ochrany osobních údajů (Karel 3. 12. 2026)", async ({ page }) => {
+  await page.goto("/trenink");
+  await expect(page.locator("footer")).toContainText("Matematika pro 5. a 9. třídu");
+  await expect(page.getByTestId("paticka-zasady")).toHaveAttribute("href", "https://www.matematika-snadno.cz/ochrana-osobnich-udaju");
+  await page.goto("/");
+  await expect(page.getByTestId("uvod-zasady")).toHaveAttribute("href", "https://www.matematika-snadno.cz/ochrana-osobnich-udaju");
+});
