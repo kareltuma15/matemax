@@ -1,7 +1,7 @@
 {
   "_info": "Kronika novinek MateMaxu (viz src/lib/obsah.ts). Při každé změně obsahu přidej zápis a přepiš stav. datum = den nasazení naostro, null = hotové a čeká na nasazení. Test e2e/obsah.spec.ts hlídá, že stav sedí s kódem.",
   "stav": {
-    "priklady9": 1376,
+    "priklady9": 1389,
     "priklady5": 660,
     "odmeny5": 89,
     "odmeny9": 90,
@@ -16,6 +16,11 @@
     "vyzvy": 30
   },
   "zapisy": [
+    {
+      "datum": null,
+      "oblast": "priklady9",
+      "popis": "+13 úloh pro 9. třídu: úpravy výrazů se zlomkem a druhou mocninou jako testové úlohy s výběrem A–E (5) a rovnice se zlomky a s desetinnými čísly (8, z toho 6 těžkých); výsledky ověřené programem"
+    },
     {
       "datum": "2026-12-01",
       "oblast": "priklady9",
