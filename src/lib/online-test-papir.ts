@@ -84,7 +84,18 @@ export function minutPsani(c: CasyTerminu, s: StavMistnosti, odevzdano: number |
   return Math.max(0, Math.min(c.psaniMin, Math.round((konec - s.psaniOd) / MIN)));
 }
 
-export interface ArchSoubor { cesta: string; typ: TypSouboru; stran: number }
+/** smazano = kdy se fotka smazala z úložiště (72 h po odeslání do Vyhodnocení, zásady ochrany osobních údajů). */
+export interface ArchSoubor { cesta: string; typ: TypSouboru; stran: number; smazano?: string }
+
+/** Fotky archu držíme jen po dobu platnosti odkazu pro Vyhodnocení (72 h), pak se mažou (Karel 4. 12. 2026). */
+export const ARCH_DRZET_H = 72;
+
+/** Má se fotka archu už smazat? Jen po úspěšném odeslání do Vyhodnocení a uplynutí ARCH_DRZET_H. */
+export function archKeSmazani(o: { vysledky_stav: string | null; vysledky_odeslano_at: string | null; arch_soubory: ArchSoubor[] | null }, ted: number): boolean {
+  if (o.vysledky_stav !== "odeslano" || !o.vysledky_odeslano_at) return false;
+  if (!(o.arch_soubory ?? []).some((f) => !f.smazano)) return false;
+  return ted - Date.parse(o.vysledky_odeslano_at) >= ARCH_DRZET_H * 60 * MIN;
+}
 
 /** Kolik stran archu je nahráno (PDF se počítá po stranách). */
 export const nahranoStran = (soubory: Pick<ArchSoubor, "stran">[]) => soubory.reduce((s, f) => s + Math.max(1, f.stran || 1), 0);

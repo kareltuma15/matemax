@@ -6,15 +6,15 @@ import { supabaseAdmin } from "./supabase-admin";
 import { pragueDateStr } from "./date";
 import { sendPapirPotvrzeni, sendPapirPripominka, type PapirEmailOpts } from "./online-test-emails";
 import {
-  MIN, dalsiPokus, minutPsani, posledniStart, stavMistnosti, vyhodnotOdpoved,
+  MIN, ARCH_DRZET_H, archKeSmazani, dalsiPokus, minutPsani, posledniStart, stavMistnosti, vyhodnotOdpoved,
   type ArchSoubor, type CasyTerminu, type VysledekProVyhodnoceni,
 } from "./online-test-papir";
 
 export const VYHODNOCENI = "https://vysledky.matematika-snadno.cz";
 const BUCKET_PDF = "test-sessions";
 const BUCKET_ARCH = "submissions";
-/** Odkazy na fotky pro Vyhodnocení: chtějí aspoň 24 h, dáváme 72 h kvůli opakování. */
-const ARCH_URL_TTL = 60 * 60 * 72;
+/** Odkazy na fotky pro Vyhodnocení: chtějí aspoň 24 h, dáváme 72 h kvůli opakování. Pak se fotky smažou (smazOdeslaneArchy). */
+const ARCH_URL_TTL = 60 * 60 * ARCH_DRZET_H;
 
 /** Termín z online_test_sessions (select "*", nové sloupce jsou volitelné kvůli době před migrací). */
 export interface PapirTermin {
@@ -167,6 +167,7 @@ interface RadekOdevzdani {
   arch_soubory: ArchSoubor[] | null;
   vysledky_id: string | null;
   vysledky_stav: string | null;
+  vysledky_odeslano_at: string | null;
   vysledky_pokusy: number | null;
 }
 
@@ -176,6 +177,7 @@ export async function posliVysledek(submissionId: string): Promise<{ stav: strin
   const { data: sub } = await supabaseAdmin.from("online_test_submissions").select("*").eq("id", submissionId).maybeSingle();
   const o = sub as RadekOdevzdani | null;
   if (!o?.arch_soubory?.length || !o.vysledky_id) return { stav: "chyba", chyba: "chybí soubory nebo id" };
+  if (o.arch_soubory.some((f) => f.smazano)) return { stav: "chyba", chyba: "fotky archu už jsou smazané (72 h po odeslání)" };
   const { data: enr } = await supabaseAdmin.from("online_test_enrollments").select("*").eq("id", o.enrollment_id).maybeSingle();
   const { data: ses } = enr ? await supabaseAdmin.from("online_test_sessions").select("*").eq("id", enr.session_id).maybeSingle() : { data: null };
   const s = ses as PapirTermin | null;
@@ -240,6 +242,31 @@ export async function odesliCekajici(limit = 15): Promise<{ odeslano: number; ce
   for (const { id } of data ?? []) {
     const v = await posliVysledek(id as string);
     if (v.stav === "odeslano") r.odeslano++; else if (v.stav === "ceka") r.ceka++; else r.chyba++;
+  }
+  return r;
+}
+
+/**
+ * Smaže z úložiště fotky archů, které už 72 h leží ve Vyhodnocení testů (Karel 4. 12. 2026, zásady ochrany osobních
+ * údajů). V arch_soubory zůstane cesta, typ a počet stran s časem smazání, aby admin a žák viděli, že arch odevzdal.
+ * Volá cron online-test každých 5 minut; mimo dny po testu nic nenajde.
+ */
+export async function smazOdeslaneArchy(ted = Date.now(), limit = 50): Promise<{ smazano: number; chyby: number }> {
+  const r = { smazano: 0, chyby: 0 };
+  if (!supabaseAdmin) return r;
+  const hranice = new Date(ted - ARCH_DRZET_H * 60 * MIN).toISOString();
+  const { data } = await supabaseAdmin.from("online_test_submissions").select("id, vysledky_stav, vysledky_odeslano_at, arch_soubory")
+    .eq("vysledky_stav", "odeslano").lte("vysledky_odeslano_at", hranice).not("arch_soubory", "is", null)
+    .order("vysledky_odeslano_at", { ascending: true }).limit(limit * 4);
+  for (const o of (data ?? []) as Pick<RadekOdevzdani, "id" | "vysledky_stav" | "vysledky_odeslano_at" | "arch_soubory">[]) {
+    if (r.smazano >= limit) break;
+    if (!archKeSmazani(o, ted)) continue;
+    const zbyva = (o.arch_soubory ?? []).filter((f) => !f.smazano);
+    const { error } = await supabaseAdmin.storage.from(BUCKET_ARCH).remove(zbyva.map((f) => f.cesta));
+    if (error) { r.chyby++; continue; }
+    const kdy = new Date(ted).toISOString();
+    await supabaseAdmin.from("online_test_submissions").update({ arch_soubory: (o.arch_soubory ?? []).map((f) => (f.smazano ? f : { ...f, smazano: kdy })) }).eq("id", o.id);
+    r.smazano++;
   }
   return r;
 }
