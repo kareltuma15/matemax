@@ -1,5 +1,5 @@
 import { test, expect, type BrowserContext, type Page } from "@playwright/test";
-import { neaktivniUcty, hraniceRetence, smiOslovovat, vek15, NEAKTIVNI_LET } from "../src/lib/ochrana";
+import { neaktivniUcty, hraniceRetence, smiOslovovat, vek15, NEAKTIVNI_LET, TABULKY_RETENCE, CHYBY_DNI } from "../src/lib/ochrana";
 import { coPoslat } from "../src/lib/emaily/rozhodnuti";
 import { TABULKY_ZAKA } from "../src/lib/smazani-uctu";
 
@@ -39,6 +39,15 @@ test.describe("pravidla (bez prohlížeče)", () => {
 
   test("mazání záznamů: hranice přesně 12 měsíců zpět; smazání účtu pokryje odpovědi, aktivitu i souhlasy", () => {
     expect(hraniceRetence(Date.parse("2026-12-03T10:00:00Z"))).toBe("2025-12-03T10:00:00.000Z");
+    expect(hraniceRetence(Date.parse("2026-12-03T10:00:00Z"), 90)).toBe("2026-09-04T10:00:00.000Z");
+    // Karel 4. 12. 2026: události a návštěvy smazat, odpovědi jen odpojit od účtu, chyby po 90 dnech (sloupec cas)
+    const pravidla = Object.fromEntries(TABULKY_RETENCE.map((r) => [r.tabulka, r]));
+    expect(pravidla.analytics_events).toMatchObject({ akce: "smazat", dni: null });
+    expect(pravidla.navstevy_ucet).toMatchObject({ akce: "smazat", dni: null });
+    expect(pravidla.odpovedi).toMatchObject({ akce: "odpojit", dni: null });
+    expect(pravidla.chyby).toMatchObject({ akce: "smazat", sloupec: "cas", dni: 90 });
+    expect(CHYBY_DNI).toBe(90);
+    for (const pokrok of ["sm2_cards", "user_premium", "souhlasy", "ucet_aktivita"]) expect(pravidla[pokrok], pokrok).toBeUndefined();
     const t = TABULKY_ZAKA.map((x) => x.tabulka);
     for (const nutne of ["analytics_events", "odpovedi", "souhlasy", "push_subscriptions", "parent_child_link", "ucet_aktivita", "user_premium"]) expect(t, nutne).toContain(nutne);
   });
@@ -97,6 +106,32 @@ test("profil: se souhlasem rodiče jdou novinky a připomínky přepnout", async
   await page.getByTestId("prepinac-pripominky").click();
   await expect(page.getByTestId("prepinac-pripominky")).toHaveAttribute("aria-checked", "false");
   expect(akce.map((x) => x.akce)).toEqual(["novinky", "pripominky"]);
+});
+
+test("profil: blok E-maily a upozornění má tři přepínače; vypnutí upozornění smaže jen adresu tohoto zařízení (Karel 4. 12. 2026)", async ({ page, context }) => {
+  await falesnaRelace(context);
+  // Podvržený odběr upozornění v tomhle prohlížeči (headless Chromium skutečný push neumí)
+  await page.addInitScript(() => {
+    const w = window as unknown as { __odhlaseno: boolean };
+    w.__odhlaseno = false;
+    Object.defineProperty(Notification, "permission", { configurable: true, get: () => "granted" });
+    const sub = { endpoint: "https://push.example/tohle-zarizeni", unsubscribe: async () => { w.__odhlaseno = true; return true; }, toJSON: () => ({}) };
+    const reg = { pushManager: { getSubscription: async () => (w.__odhlaseno ? null : sub) } };
+    Object.defineProperty(navigator, "serviceWorker", { configurable: true, value: { getRegistration: async () => reg, ready: Promise.resolve(reg), register: async () => reg, addEventListener: () => {}, removeEventListener: () => {} } });
+  });
+  const akce = await falesneSoukromi(page, { zarizeniSUpozornenim: 2 });
+  await page.goto("/nahled?soukromi=1");
+  const s = page.getByTestId("soukromi-uctu");
+  await expect(s).toBeVisible({ timeout: 30_000 });
+  await expect(s).toContainText("E-maily a upozornění");
+  await expect(page.getByRole("switch", { name: "Tipy a novinky" })).toBeVisible();
+  await expect(page.getByRole("switch", { name: "Připomínky tréninku" })).toBeVisible();
+  const z = page.getByRole("switch", { name: "Upozornění na tomto zařízení" });
+  await expect(z).toHaveAttribute("aria-checked", "true", { timeout: 15_000 });
+  await z.click();
+  await expect(z).toHaveAttribute("aria-checked", "false");
+  expect(akce).toEqual([{ akce: "push_vypnout", endpoint: "https://push.example/tohle-zarizeni" }]);
+  expect(await page.evaluate(() => (window as unknown as { __odhlaseno: boolean }).__odhlaseno)).toBe(true);
 });
 
 test("profil: smazání účtu až po napsání SMAZAT, pak odhlášení", async ({ page, context }) => {

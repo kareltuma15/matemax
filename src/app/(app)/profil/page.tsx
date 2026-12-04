@@ -37,7 +37,6 @@ import SmazatUcet from "@/components/SmazatUcet";
 
 interface CermatEntry { date: string; score: number; total: number; pct: number; }
 
-type NotifState = "unsupported" | "granted" | "denied" | "default" | "loading";
 
 const AVATAR_EMOJIS = [
   "🐼", "🦊", "🐶", "🐱", "🦁", "🐯",
@@ -225,7 +224,6 @@ export default function ProfilPage() {
   const [freezeCount, setFreezeCount]    = useState(0);
   const [loading, setLoading]            = useState(true);
   const [cermatLast, setCermatLast]      = useState<CermatEntry | null>(null);
-  const [notifState, setNotifState]      = useState<NotifState>("default");
   const [readinessScore, setReadinessScore] = useState(0);
   const [cilUctu, setCilUctu] = useState<number | null>(null);
   const [certState, setCertState]        = useState<"idle" | "loading" | "done" | "error">("idle");
@@ -380,51 +378,9 @@ export default function ProfilPage() {
       }
     } catch { /* ignore */ }
 
-    if (!("Notification" in window)) {
-      setNotifState("unsupported");
-    } else {
-      setNotifState(Notification.permission as NotifState);
-    }
-
     setReadinessScore(getReadiness().score);
     setLoading(false);
   }, []);
-
-  async function handleEnableNotifs() {
-    if (!("Notification" in window)) return;
-    setNotifState("loading");
-    try {
-      const perm = await Notification.requestPermission();
-      if (perm !== "granted") {
-        setNotifState(perm === "denied" ? "denied" : "default");
-        return;
-      }
-      const reg = await navigator.serviceWorker.ready;
-      const vapidKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
-      if (vapidKey) {
-        const sub = await reg.pushManager.subscribe({
-          userVisibleOnly: true,
-          applicationServerKey: vapidKey,
-        });
-        const userId = (await supabase?.auth.getSession())?.data.session?.user.id;
-        const res = await fetch("/api/push-subscribe", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ subscription: sub.toJSON(), userId }),
-        });
-        if (!res.ok) throw new Error(`push-subscribe ${res.status}`);
-      } else {
-        await reg.showNotification("MateMax", {
-          body: "Připomenutí jsou aktivní! Každý den ti připomeneme trénink.",
-          icon: "/icons/icon-192.png",
-        });
-      }
-      setNotifState("granted");
-    } catch (err) {
-      console.error("Push subscribe error:", err);
-      setNotifState("default");
-    }
-  }
 
   async function handleDownloadCertificate() {
     setCertState("loading");
@@ -1158,45 +1114,7 @@ export default function ProfilPage() {
             </div>
           </button>
 
-          {/* Notifikace */}
-          {notifState !== "unsupported" && (
-            <button
-              type="button"
-              onClick={notifState === "granted" || notifState === "denied" || notifState === "loading" ? undefined : handleEnableNotifs}
-              disabled={notifState === "granted" || notifState === "denied" || notifState === "loading"}
-              className="w-full flex items-center justify-between px-4 py-3.5 hover:bg-slate-50 transition-colors text-left"
-            >
-              <div className="flex items-center gap-3">
-                <span className="text-xl">{notifState === "granted" ? "🔔" : "🔕"}</span>
-                <div>
-                  <p className="text-sm font-semibold text-slate-800">
-                    {notifState === "granted" ? "Připomenutí aktivní" : "Zapnout připomenutí"}
-                  </p>
-                  <p className="text-xs text-slate-400">
-                    {notifState === "denied" ? "Zakázáno v nastavení prohlížeče" : "Denní připomínka tréninku"}
-                  </p>
-                </div>
-              </div>
-              {notifState === "granted" && <span className="text-xs font-bold text-green-600">Aktivní ✓</span>}
-              {notifState === "default" && <span className="text-slate-300 text-lg">→</span>}
-            </button>
-          )}
-
-          {/* Notifikace nejsou v tomhle prohlížeči dostupné — řekni proč, ať to není jen „chybějící tlačítko".
-              iPhone: web push funguje jen z aplikace přidané na plochu (iOS 16.4+), ne v běžné záložce Safari. */}
-          {notifState === "unsupported" && (
-            <div className="w-full flex items-start gap-3 px-4 py-3.5 text-left">
-              <span className="text-xl">🔕</span>
-              <div>
-                <p className="text-sm font-semibold text-slate-800">Připomenutí tréninku</p>
-                <p className="text-xs text-slate-500 leading-snug mt-0.5">
-                  {typeof navigator !== "undefined" && /iPhone|iPad|iPod/.test(navigator.userAgent)
-                    ? "Na iPhonu fungují připomenutí jen z aplikace na ploše: v Safari klepni na Sdílet → Přidat na plochu, otevři MateMax z plochy a tady si připomenutí zapni."
-                    : "Tenhle prohlížeč připomenutí nepodporuje. Zkus Chrome, Edge nebo Firefox, případně MateMax přidej na plochu."}
-                </p>
-              </div>
-            </div>
-          )}
+          {/* Upozornění na tomto zařízení jsou v bloku E-maily a upozornění (SoukromiUctu, Karel 4. 12. 2026) */}
 
           {/* Změna hesla */}
           <div>
@@ -1247,7 +1165,7 @@ export default function ProfilPage() {
           {/* Týdenní report pro rodiče: komu chodí, pozvání rodiče, společný e-mail (mockup 23. 11.) */}
           <ReportRodicum />
 
-          {/* Soukromí a e-maily: věk, tipy a novinky, připomínky, upozornění (Karel 3. 12. 2026) */}
+          {/* E-maily a upozornění: tipy a novinky, připomínky tréninku, upozornění na tomto zařízení (Karel 3. a 4. 12. 2026) */}
           <SoukromiUctu />
 
           {/* Logout */}

@@ -7,24 +7,32 @@
  *    v telefonu jsou součást služby a žák je může kdykoli vypnout (varianta 2, Karel 4. 12. 2026).
  *    user_metadata.vek15 = true by šlo nastavit ručně, appka se na věk neptá.
  *  - Neaktivní účty: 3 roky bez aktivity → 30 dní předem upozornění e-mailem, potom smazání (cron neaktivni-ucty).
- *  - Záznamy aktivity: mazání po 12 měsících (cron uklid-dat, zapne se až se zveřejněnými zásadami).
+ *  - Záznamy aktivity: po 12 měsících smazat nebo odpojit od účtu, chyby po 90 dnech (cron uklid-dat, TABULKY_RETENCE).
  */
 
 export const NEAKTIVNI_LET = 3;
 export const UPOZORNIT_DNI_PREDEM = 30;
 export const RETENCE_MESICU = 12;
-/** Tabulky se záznamy aktivity, které se po RETENCE_MESICU mažou (sloupec s časem záznamu). */
+export const CHYBY_DNI = 90;
+/**
+ * Co měsíční úklid dělá se starými záznamy (Karel 4. 12. 2026, zásady ochrany osobních údajů):
+ *  - smazat: události (analytics_events) a spárování návštěv s účtem (navstevy_ucet) po RETENCE_MESICU,
+ *    záznamy chyb (chyby, čas ve sloupci `cas`) po CHYBY_DNI dnech;
+ *  - odpojit: odpovědi (odpovedi) po RETENCE_MESICU zůstanou jen pro statistiku úloh, smaže se u nich ID účtu
+ *    (otisk zařízení odpovědi neukládají). Souhrn pokroku na účtu (karty opakování, Sbírka, plán) zůstává.
+ */
 export const TABULKY_RETENCE = [
-  { tabulka: "analytics_events", sloupec: "created_at" },
-  { tabulka: "odpovedi", sloupec: "created_at" },
-  { tabulka: "navstevy_ucet", sloupec: "created_at" },
-  { tabulka: "chyby", sloupec: "created_at" },
+  { tabulka: "analytics_events", sloupec: "created_at", akce: "smazat", dni: null },
+  { tabulka: "navstevy_ucet", sloupec: "created_at", akce: "smazat", dni: null },
+  { tabulka: "odpovedi", sloupec: "created_at", akce: "odpojit", dni: null },
+  { tabulka: "chyby", sloupec: "cas", akce: "smazat", dni: CHYBY_DNI },
 ] as const;
 
 const DEN = 86_400_000;
 
 /** Hranice pro mazání záznamů: všechno starší než tento okamžik (ISO) se smaže. */
-export function hraniceRetence(ted = Date.now()): string {
+export function hraniceRetence(ted = Date.now(), dni: number | null = null): string {
+  if (dni !== null) return new Date(ted - dni * DEN).toISOString();
   const d = new Date(ted);
   d.setUTCMonth(d.getUTCMonth() - RETENCE_MESICU);
   return d.toISOString();

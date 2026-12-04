@@ -46,25 +46,62 @@ function Prepinac({ id, zapnuto, zakazano, onZmena, popis }: { id: string; zapnu
   );
 }
 
+type StavZarizeni = "nacitam" | "nepodporuje" | "zakazano" | "zapnuto" | "vypnuto" | "pracuje";
+
+/** Registrace service workeru bez čekání (ready by bez service workeru visel). */
+async function registrace() { try { return (await navigator.serviceWorker?.getRegistration()) ?? null; } catch { return null; } }
+
+/** Upozornění na tomhle zařízení: zapnutí přihlásí odběr, vypnutí smaže adresu zařízení z databáze a odběr zruší. */
+function useUpozorneniZarizeni(zmen: (telo: Record<string, unknown>) => Promise<boolean>) {
+  const [stav, setStav] = useState<StavZarizeni>("nacitam");
+  useEffect(() => {
+    void (async () => {
+      if (typeof window === "undefined" || !("Notification" in window) || !("serviceWorker" in navigator) || !("PushManager" in window)) { setStav("nepodporuje"); return; }
+      if (Notification.permission === "denied") { setStav("zakazano"); return; }
+      const sub = await (await registrace())?.pushManager.getSubscription().catch(() => null);
+      setStav(sub && Notification.permission === "granted" ? "zapnuto" : "vypnuto");
+    })();
+  }, []);
+  const prepni = useCallback(async (zapnout: boolean) => {
+    setStav("pracuje");
+    try {
+      if (zapnout) {
+        const perm = await Notification.requestPermission();
+        if (perm !== "granted") { setStav(perm === "denied" ? "zakazano" : "vypnuto"); return; }
+        const reg = (await registrace()) ?? (await navigator.serviceWorker.ready);
+        const klic = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
+        if (!klic) { setStav("vypnuto"); return; }
+        const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: klic });
+        const r = await fetch("/api/push-subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ subscription: sub.toJSON() }) });
+        setStav(r.ok ? "zapnuto" : "vypnuto");
+      } else {
+        const sub = await (await registrace())?.pushManager.getSubscription().catch(() => null);
+        if (sub && !(await zmen({ akce: "push_vypnout", endpoint: sub.endpoint }))) { setStav("zapnuto"); return; }
+        await sub?.unsubscribe().catch(() => false);
+        setStav("vypnuto");
+      }
+    } catch { setStav(zapnout ? "vypnuto" : "zapnuto"); }
+  }, [zmen]);
+  return { stav, prepni };
+}
+
+const naIphonu = () => typeof navigator !== "undefined" && /iPhone|iPad|iPod/.test(navigator.userAgent);
+
 /**
- * Profil → Soukromí a e-maily (Karel 3. 12. 2026): tipy a novinky, připomínky tréninku, upozornění v telefonu.
+ * Profil → E-maily a upozornění (Karel 3. a 4. 12. 2026): tipy a novinky, připomínky tréninku, upozornění na tomto zařízení.
  * Všechny žáky bereme jako mladší 15 let (Karel 4. 12. 2026): tipy a novinky jen se souhlasem rodiče, připomínky
  * tréninku a upozornění jsou součást služby a jdou vypnout.
  */
 export default function SoukromiUctu() {
   const { stav, chyba, zmen } = useSoukromi();
+  const push = useUpozorneniZarizeni(zmen);
   if (!stav) return null;
   const radek = "w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left";
   const bezRodice = !stav.smiOslovovat;
 
-  async function vypnoutPush() {
-    if (!(await zmen({ akce: "push_vypnout" }))) return;
-    try { const reg = await navigator.serviceWorker?.ready; const sub = await reg?.pushManager.getSubscription(); await sub?.unsubscribe(); } catch { /* prohlížeč bez upozornění */ }
-  }
-
   return (
     <div data-testid="soukromi-uctu">
-      <div className="px-4 pt-4 pb-1 text-xs font-extrabold uppercase tracking-wider text-slate-400">Soukromí a e-maily</div>
+      <div className="px-4 pt-4 pb-1 text-xs font-extrabold uppercase tracking-wider text-slate-400">E-maily a upozornění</div>
 
       {!stav.smiOslovovat && (
         <p className="px-4 pb-1 text-xs text-slate-500 leading-snug" data-testid="soukromi-rodic">Tipy a novinky e-mailem ti zapne rodič. Stačí, když ho pozveš v části Týdenní report pro rodiče a při potvrzení zaškrtne souhlas.</p>
@@ -74,36 +111,40 @@ export default function SoukromiUctu() {
         <div className="flex items-center gap-3">
           <span className="text-xl">💌</span>
           <div>
-            <p className="text-sm font-semibold text-slate-800">Tipy a novinky e-mailem</p>
-            <p className="text-xs text-slate-400">{bezRodice ? "Jen se souhlasem rodiče" : "Nové úlohy, soutěže a tipy k přijímačkám"}</p>
+            <p className="text-sm font-semibold text-slate-800">Tipy a novinky</p>
+            <p className="text-xs text-slate-400">{bezRodice ? "E-mailem, jen se souhlasem rodiče" : "E-mailem: nové úlohy, soutěže a tipy k přijímačkám"}</p>
           </div>
         </div>
-        <Prepinac id="prepinac-novinky" popis="Tipy a novinky e-mailem" zapnuto={stav.novinky && !bezRodice} zakazano={bezRodice} onZmena={(v) => void zmen({ akce: "novinky", hodnota: v })} />
+        <Prepinac id="prepinac-novinky" popis="Tipy a novinky" zapnuto={stav.novinky && !bezRodice} zakazano={bezRodice} onZmena={(v) => void zmen({ akce: "novinky", hodnota: v })} />
       </div>
 
       <div className={radek}>
         <div className="flex items-center gap-3">
           <span className="text-xl">⏰</span>
           <div>
-            <p className="text-sm font-semibold text-slate-800">Připomínky tréninku e-mailem</p>
-            <p className="text-xs text-slate-400">Když pár dní netrénuješ, Hexík ti připomene</p>
+            <p className="text-sm font-semibold text-slate-800">Připomínky tréninku</p>
+            <p className="text-xs text-slate-400">E-mailem, když pár dní netrénuješ</p>
           </div>
         </div>
-        <Prepinac id="prepinac-pripominky" popis="Připomínky tréninku e-mailem" zapnuto={!stav.pripominkyOdhlaseny} onZmena={(v) => void zmen({ akce: "pripominky", odhlaseno: !v })} />
+        <Prepinac id="prepinac-pripominky" popis="Připomínky tréninku" zapnuto={!stav.pripominkyOdhlaseny} onZmena={(v) => void zmen({ akce: "pripominky", odhlaseno: !v })} />
       </div>
 
-      {stav.zarizeniSUpozornenim > 0 && (
-        <div className={radek}>
-          <div className="flex items-center gap-3">
-            <span className="text-xl">🔔</span>
-            <div>
-              <p className="text-sm font-semibold text-slate-800">Upozornění v telefonu</p>
-              <p className="text-xs text-slate-400">Zapnuto na {stav.zarizeniSUpozornenim} {stav.zarizeniSUpozornenim === 1 ? "zařízení" : "zařízeních"}</p>
-            </div>
+      <div className={radek} data-testid="soukromi-zarizeni" data-stav={push.stav}>
+        <div className="flex items-center gap-3">
+          <span className="text-xl">🔔</span>
+          <div>
+            <p className="text-sm font-semibold text-slate-800">Upozornění na tomto zařízení</p>
+            <p className="text-xs text-slate-400 leading-snug">
+              {push.stav === "nepodporuje"
+                ? naIphonu() ? "Na iPhonu jen z aplikace na ploše: v Safari Sdílet → Přidat na plochu" : "Tenhle prohlížeč upozornění neumí"
+                : push.stav === "zakazano" ? "Zakázáno v nastavení prohlížeče" : "Hexík ti připomene denní trénink"}
+            </p>
           </div>
-          <button type="button" onClick={() => void vypnoutPush()} className="text-xs font-bold text-red-600 underline" data-testid="push-vypnout">Vypnout</button>
         </div>
-      )}
+        {push.stav !== "nepodporuje" && (
+          <Prepinac id="prepinac-zarizeni" popis="Upozornění na tomto zařízení" zapnuto={push.stav === "zapnuto"} zakazano={push.stav === "zakazano" || push.stav === "nacitam" || push.stav === "pracuje"} onZmena={(v) => void push.prepni(v)} />
+        )}
+      </div>
 
       {chyba && <p className="px-4 pb-2 text-xs text-red-600" role="alert">{chyba}</p>}
       <a href={ODKAZ_ZASADY} target="_blank" rel="noopener noreferrer" className="block px-4 py-3 text-xs font-semibold underline underline-offset-2" style={{ color: "#4741B8" }}>Zásady ochrany osobních údajů</a>

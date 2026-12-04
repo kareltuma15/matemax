@@ -1,7 +1,7 @@
 import { test, expect, type BrowserContext, type Page } from "@playwright/test";
 import {
   MIN, stavMistnosti, posledniStart, uzaverkaNahrani, minutPsani, vyhodnotOdpoved, dalsiPokus,
-  pocetStranPdf, upravOsloveni, platnyEmail, nahranoStran, type CasyTerminu,
+  pocetStranPdf, upravOsloveni, platnyEmail, nahranoStran, archKeSmazani, ARCH_DRZET_H, type CasyTerminu,
 } from "../src/lib/online-test-papir";
 import { buildPapirPotvrzeni, buildPapirPripominka } from "../src/lib/online-test-emails";
 import type { PapirRoomData } from "../src/lib/online-test-papir-room";
@@ -55,6 +55,19 @@ test("odpovědi Vyhodnocení: 200 hotovo, 502/503/timeout znovu (1, 5, 15, 60 mi
   expect(vyhodnotOdpoved(400, { error: "neplatna_data", detail: "foto_typ" })).toEqual({ stav: "chyba", chyba: "neplatna_data: foto_typ" });
   expect(vyhodnotOdpoved(401, { error: "neplatny_klic" }).stav).toBe("chyba");
   expect([1, 2, 3, 4, 5].map((n) => (dalsiPokus(n, 0)) / MIN)).toEqual([1, 5, 15, 60, 60]);
+});
+
+test("fotky archu: smazat až 72 h po úspěšném odeslání do Vyhodnocení, ne dřív a ne bez odeslání (Karel 4. 12. 2026)", () => {
+  const odeslano = "2026-12-12T19:00:00Z", t = Date.parse(odeslano);
+  const f = [{ cesta: "s/1.jpg", typ: "image/jpeg" as const, stran: 1 }];
+  expect(ARCH_DRZET_H).toBe(72);
+  expect(archKeSmazani({ vysledky_stav: "odeslano", vysledky_odeslano_at: odeslano, arch_soubory: f }, t + 71 * 60 * MIN)).toBe(false);
+  expect(archKeSmazani({ vysledky_stav: "odeslano", vysledky_odeslano_at: odeslano, arch_soubory: f }, t + 72 * 60 * MIN)).toBe(true);
+  expect(archKeSmazani({ vysledky_stav: "ceka", vysledky_odeslano_at: null, arch_soubory: f }, t + 500 * 60 * MIN)).toBe(false);
+  expect(archKeSmazani({ vysledky_stav: "chyba", vysledky_odeslano_at: null, arch_soubory: f }, t + 500 * 60 * MIN)).toBe(false);
+  expect(archKeSmazani({ vysledky_stav: "odeslano", vysledky_odeslano_at: odeslano, arch_soubory: [{ ...f[0], smazano: "2026-12-15T19:05:00Z" }] }, t + 100 * 60 * MIN)).toBe(false);
+  const smazany = { ...f[0], smazano: "2026-12-15T19:05:00Z" };
+  expect(nahranoStran([smazany])).toBe(1);
 });
 
 test("soubory a přihláška: strany PDF, jméno, e-mail", () => {

@@ -36,7 +36,7 @@ function Karta({ ex, i, total }: { ex: DBExample; i: number; total: number }) {
 
 /**
  * `/nahled?ids=P5_VIC_01,P5_VIC_02` ukáže úlohy z databáze podle id (kontrola hotových úloh, e2e testy karet); bez `ids` dávka k schválení.
- * `/nahled?soukromi=1` ukáže Profil → Soukromí a e-maily a Smazat účet.
+ * `/nahled?soukromi=1` ukáže Profil → E-maily a upozornění a Smazat účet.
  * `/nahled?vyber=zlomky` ukáže výběr dovedností tématu (jako po kliknutí na téma v tréninku).
  * `/nahled?postup=5` nebo `?postup=9` ukáže přehled postupu z profilu (odhad bodů, vývoj, témata) z dat v prohlížeči.
  * `/nahled?mapa=5` nebo `?mapa=9` ukáže výběr témat v Tréninku pro danou třídu bez přihlášení, `&premium=1` s odemčenými okruhy (kontrola vzhledu, e2e testy).
@@ -51,7 +51,7 @@ function NahledPage() {
     : batchExamples;
   const [reseni, setReseni] = useState(false);
   const noop = () => {};
-  // ?soukromi=1: Profil → Soukromí a e-maily a Smazat účet (testy ochrany údajů, přihlášení podvržené v testu)
+  // ?soukromi=1: Profil → E-maily a upozornění a Smazat účet (testy ochrany údajů, přihlášení podvržené v testu)
   if (params.get("soukromi") === "1") return <div className="mx-auto max-w-lg p-4"><div className="bg-white rounded-2xl border"><SoukromiUctu /><SmazatUcet /></div></div>;
   const vyber = params.get("vyber");
   if (vyber) return <div className="mx-auto max-w-lg p-4"><TemaDovednosti tema={vyber} onStart={noop} onBack={noop} /></div>;
