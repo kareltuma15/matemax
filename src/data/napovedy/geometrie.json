@@ -1,0 +1,3673 @@
+{
+ "GEO_001": {
+  "kam": "Obvod je délka čáry kolem celého čtverce. Kolik má čtverec stran a jak jsou dlouhé?",
+  "svit": [
+   "stranu 5 cm",
+   "Obvod"
+  ],
+  "zkus": {
+   "otazka": "Čtverec má stranu 7 cm. Jaký je jeho obvod?",
+   "moznosti": [
+    "14 cm",
+    "28 cm",
+    "49 cm"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 4 · 7 = 28 cm.",
+   "chyba": "Obvod jsou všechny čtyři strany dohromady: 4 · a."
+  },
+  "kroky": [
+   "Obvod čtverce: o = 4 · a (čtyři stejné strany).",
+   "o = 4 · 5.",
+   "o = 20 cm."
+  ]
+ },
+ "GEO_002": {
+  "kam": "Obsah je plocha uvnitř čtverce. Spočítáš ho jako strana krát strana.",
+  "svit": [
+   "stranu 7 cm",
+   "Obsah"
+  ],
+  "zkus": {
+   "otazka": "Čtverec má stranu 6 cm. Jaký je jeho obsah?",
+   "moznosti": [
+    "12 cm²",
+    "24 cm²",
+    "36 cm²"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 6 · 6 = 36 cm².",
+   "chyba": "Obsah čtverce je strana krát strana: a · a."
+  },
+  "kroky": [
+   "Obsah čtverce: S = a · a.",
+   "S = 7 · 7.",
+   "S = 49 cm²."
+  ]
+ },
+ "GEO_003": {
+  "kam": "Obvod obdélníku tvoří dvě delší a dvě kratší strany.",
+  "svit": [
+   "8×5 cm",
+   "Obvod"
+  ],
+  "zkus": {
+   "otazka": "Obdélník má strany 6 cm a 3 cm. Jaký je jeho obvod?",
+   "moznosti": [
+    "9 cm",
+    "18 cm"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2 · (6 + 3) = 18 cm.",
+   "chyba": "Obvod obdélníku: dvě delší a dvě kratší strany, 2 · (a + b)."
+  },
+  "kroky": [
+   "Obvod obdélníku: o = 2 · (a + b).",
+   "o = 2 · (8 + 5) = 2 · 13.",
+   "o = 26 cm."
+  ]
+ },
+ "GEO_004": {
+  "kam": "Obsah obdélníku je délka krát šířka. Obvod tady nepotřebuješ.",
+  "svit": [
+   "6×4 cm",
+   "Obsah"
+  ],
+  "zkus": {
+   "otazka": "Obdélník má strany 7 cm a 3 cm. Jaký je jeho obsah?",
+   "moznosti": [
+    "10 cm²",
+    "20 cm²",
+    "21 cm²"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 7 · 3 = 21 cm².",
+   "chyba": "Obsah obdélníku je délka krát šířka: a · b."
+  },
+  "kroky": [
+   "Obsah obdélníku: S = a · b.",
+   "S = 6 · 4.",
+   "S = 24 cm²."
+  ]
+ },
+ "GEO_005": {
+  "kam": "Trojúhelník je polovina obdélníku se stejnou základnou a výškou. Nezapomeň na dělení dvěma.",
+  "svit": [
+   "základnou 8 cm",
+   "výškou 5 cm"
+  ],
+  "zkus": {
+   "otazka": "Trojúhelník má stranu 6 cm a výšku k ní 4 cm. Jaký je jeho obsah?",
+   "moznosti": [
+    "10 cm²",
+    "12 cm²",
+    "24 cm²"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (6 · 4) : 2 = 12 cm².",
+   "chyba": "Trojúhelník je polovina obdélníku: (strana · výška) : 2."
+  },
+  "kroky": [
+   "Obsah trojúhelníku: S = (strana · výška k ní) : 2.",
+   "S = (8 · 5) : 2 = 40 : 2.",
+   "S = 20 cm²."
+  ]
+ },
+ "GEO_010": {
+  "kam": "Čtverec má čtyři stejně dlouhé strany. Obvod je jejich součet, takže ho rozděl na čtyři stejné díly.",
+  "svit": [
+   "obvod 24 cm"
+  ],
+  "zkus": {
+   "otazka": "Čtverec má obvod 36 cm. Jak dlouhá je jeho strana?",
+   "moznosti": [
+    "9 cm",
+    "12 cm",
+    "18 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 36 : 4 = 9 cm.",
+   "chyba": "Obvod tvoří 4 stejné strany, vyděl ho čtyřmi."
+  },
+  "kroky": [
+   "Čtverec má 4 stejné strany, obvod je o = 4 · a.",
+   "4 · a = 24, takže a = 24 : 4.",
+   "a = 6 cm."
+  ]
+ },
+ "GEO_011": {
+  "kam": "V obvodu je délka i šířka dvakrát. Kolik dají délka a šířka dohromady?",
+  "svit": [
+   "obvod 30 cm",
+   "délku 10 cm"
+  ],
+  "zkus": {
+   "otazka": "Obdélník má obvod 20 cm. Kolik je délka + šířka?",
+   "moznosti": [
+    "10 cm",
+    "20 cm",
+    "40 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano, polovina obvodu je délka + šířka.",
+   "chyba": "Obvod je 2 · (délka + šířka). Vyděl ho dvěma."
+  },
+  "kroky": [
+   "Obvod obdélníku: o = 2 · (a + b), takže polovina obvodu je délka + šířka.",
+   "a + b = 30 : 2 = 15 cm.",
+   "Šířka = 15 − 10 = 5 cm."
+  ]
+ },
+ "GEO_025": {
+  "kam": "Obsah čtverce je strana krát strana. Které číslo krát samo sebe dá 81?",
+  "svit": [
+   "obsah 81 cm²"
+  ],
+  "zkus": {
+   "otazka": "Čtverec má obsah 49 cm². Jak dlouhá je strana?",
+   "moznosti": [
+    "7 cm",
+    "24,5 cm",
+    "12,25 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano, 7 · 7 = 49.",
+   "chyba": "Hledej číslo, které krát samo sebe dá 49 (odmocnina)."
+  },
+  "kroky": [
+   "Obsah čtverce: S = a · a.",
+   "a · a = 81, hledáme číslo, které krát samo sebe dá 81: a = √81.",
+   "a = 9 cm."
+  ]
+ },
+ "GEO_035": {
+  "kam": "Obsah tvaru L: spočítej velký obdélník a odečti kus, který z něj chybí.",
+  "svit": [
+   "10×8",
+   "4×3"
+  ],
+  "zkus": {
+   "otazka": "Z obdélníku 6×5 cm vystřihneme obdélník 2×2 cm. Jaký obsah zbude?",
+   "moznosti": [
+    "26 cm²",
+    "30 cm²",
+    "34 cm²"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 30 − 4 = 26 cm².",
+   "chyba": "Od obsahu celého obdélníku (6 · 5) odečti obsah výřezu (2 · 2)."
+  },
+  "kroky": [
+   "Obsah velkého obdélníku: 10 · 8 = 80 cm².",
+   "Obsah vyříznutého obdélníku: 4 · 3 = 12 cm².",
+   "Zbývá 80 − 12 = 68 cm²."
+  ]
+ },
+ "GEO_036": {
+  "kam": "Stranu zvětšenou o 20 % zapiš jako 1,2 · a. V obsahu se strana násobí sama sebou, takže i 1,2 se násobí dvakrát.",
+  "svit": [
+   "zvětší o 20 %",
+   "obsah"
+  ],
+  "zkus": {
+   "otazka": "Strana čtverce se zvětší o 10 %. Kolikrát se zvětší obsah?",
+   "moznosti": [
+    "1,1krát",
+    "1,2krát",
+    "1,21krát"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1,1 · 1,1 = 1,21.",
+   "chyba": "Nová strana je 1,1 · a. Obsah je strana krát strana: 1,1 · 1,1."
+  },
+  "kroky": [
+   "Nová strana je o 20 % delší: 1,2 · a.",
+   "Nový obsah: (1,2 · a) · (1,2 · a) = 1,44 · a².",
+   "Obsah je 1,44krát větší, tedy vzroste o 44 %."
+  ]
+ },
+ "GEO_039": {
+  "kam": "Obsah vzniká násobením dvou délek. Když se všechny délky zvětší v poměru 2 : 3, co se stane s obsahem?",
+  "svit": [
+   "poměr stran 2:3",
+   "Poměr obsahu"
+  ],
+  "zkus": {
+   "otazka": "Podobné čtverce mají poměr stran 1:2. Jaký je poměr jejich obsahů?",
+   "moznosti": [
+    "1:2",
+    "1:4",
+    "1:8"
+   ],
+   "spravna": 1,
+   "ok": "Ano, poměr obsahů je druhá mocnina poměru stran.",
+   "chyba": "Obsah je délka krát délka, proto se poměr umocní na druhou: 1² : 2²."
+  },
+  "kroky": [
+   "U podobných útvarů jsou všechny délky ve stejném poměru 2 : 3.",
+   "Obsah vzniká násobením dvou délek, proto se poměr umocní na druhou: 2² : 3².",
+   "Poměr obsahů je 4 : 9."
+  ]
+ },
+ "GEO_040": {
+  "kam": "Obsah vzniká násobením dvou délek. Co se pak stane s poměrem 3 : 5?",
+  "svit": [
+   "poměr délek 3:5",
+   "Poměr ploch"
+  ],
+  "zkus": {
+   "otazka": "Podobné obdélníky mají poměr délek 2:7. Jaký je poměr ploch?",
+   "moznosti": [
+    "2:7",
+    "4:14",
+    "4:49"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 2² : 7² = 4 : 49.",
+   "chyba": "Poměr ploch je druhá mocnina poměru délek."
+  },
+  "kroky": [
+   "U podobných útvarů jsou všechny délky ve stejném poměru 3 : 5.",
+   "Plocha je délka krát délka, poměr se umocní na druhou: 3² : 5².",
+   "Poměr ploch je 9 : 25."
+  ]
+ },
+ "GEO_047": {
+  "kam": "Zkus, jestli platí Pythagorova věta: je součet druhých mocnin dvou kratších stran stejný jako druhá mocnina nejdelší?",
+  "svit": [
+   "3, 4, 5"
+  ],
+  "zkus": {
+   "otazka": "Je trojúhelník se stranami 5, 12, 13 pravoúhlý?",
+   "moznosti": [
+    "ne",
+    "ano",
+    "nedá se určit"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 25 + 144 = 169 = 13².",
+   "chyba": "Ověř, jestli 5² + 12² = 13²."
+  },
+  "kroky": [
+   "Trojúhelník je pravoúhlý, když pro nejdelší stranu platí Pythagorova věta: a² + b² = c².",
+   "3² + 4² = 9 + 16 = 25 a 5² = 25.",
+   "Obě strany se rovnají, trojúhelník je pravoúhlý."
+  ]
+ },
+ "GEO_048": {
+  "kam": "Než začneš dělit, převeď všechno na stejné jednotky: buď metry, nebo centimetry.",
+  "svit": [
+   "20×20 cm",
+   "4×3 m"
+  ],
+  "zkus": {
+   "otazka": "Kolik cm² je 1 m²?",
+   "moznosti": [
+    "100 cm²",
+    "1 000 cm²",
+    "10 000 cm²"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1 m² = 100 cm · 100 cm = 10 000 cm².",
+   "chyba": "1 m = 100 cm, čtvereční metr je 100 · 100 cm²."
+  },
+  "kroky": [
+   "Obsah podlahy: 4 · 3 = 12 m² = 120 000 cm² (1 m² = 10 000 cm²).",
+   "Obsah jedné dlaždice: 20 · 20 = 400 cm².",
+   "Počet dlaždic: 120 000 : 400 = 300 ks."
+  ]
+ },
+ "GEO_049": {
+  "kam": "Plot vede kolem celého pozemku. Hledáš obvod obdélníku.",
+  "svit": [
+   "60×40 m",
+   "Kolik metrů plotu"
+  ],
+  "zkus": {
+   "otazka": "Obdélník má strany 30 m a 20 m. Jaký je jeho obvod?",
+   "moznosti": [
+    "50 m",
+    "100 m",
+    "600 m"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2 · (30 + 20) = 100 m.",
+   "chyba": "Obvod obdélníku: dvě delší a dvě kratší strany, 2 · (a + b)."
+  },
+  "kroky": [
+   "Obvod obdélníku: o = 2 · (a + b).",
+   "o = 2 · (60 + 40) = 2 · 100.",
+   "o = 200 m."
+  ]
+ },
+ "GEO_054": {
+  "kam": "Vzorec pro obsah trojúhelníku platí i obráceně. Dosaď, co znáš, a dopočítej základnu.",
+  "svit": [
+   "Obsah trojúhelníku je 30 cm²",
+   "Výška je 6 cm"
+  ],
+  "zkus": {
+   "otazka": "Trojúhelník má obsah 12 cm² a výšku 4 cm. Jak dlouhá je základna?",
+   "moznosti": [
+    "3 cm",
+    "6 cm",
+    "48 cm"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (6 · 4) : 2 = 12.",
+   "chyba": "Dosaď do S = (a · v) : 2: 12 = (a · 4) : 2, tedy 12 = 2 · a."
+  },
+  "kroky": [
+   "Obsah trojúhelníku: S = (a · v) : 2.",
+   "30 = (a · 6) : 2, tedy 30 = 3 · a.",
+   "a = 30 : 3 = 10 cm."
+  ]
+ },
+ "GEO_057": {
+  "kam": "Zahrada je celý obdélník bez odebraného čtverce. Spočítej oba obsahy a odečti.",
+  "svit": [
+   "15×10 m",
+   "čtverec 5×5 m"
+  ],
+  "zkus": {
+   "otazka": "Z obdélníku 8×6 m odebereme čtverec 2×2 m. Kolik m² zbude?",
+   "moznosti": [
+    "40 m²",
+    "44 m²",
+    "48 m²"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 48 − 4 = 44 m².",
+   "chyba": "Od obsahu obdélníku (8 · 6) odečti obsah čtverce (2 · 2)."
+  },
+  "kroky": [
+   "Obsah celého obdélníku: 15 · 10 = 150 m².",
+   "Obsah odebraného čtverce: 5 · 5 = 25 m².",
+   "Zahrada má 150 − 25 = 125 m²."
+  ]
+ },
+ "GEO_059": {
+  "kam": "Kosočtverec je polovina obdélníku, jehož strany jsou stejně dlouhé jako úhlopříčky.",
+  "svit": [
+   "16 cm a 12 cm"
+  ],
+  "zkus": {
+   "otazka": "Kosočtverec má úhlopříčky 10 cm a 6 cm. Jaký je jeho obsah?",
+   "moznosti": [
+    "16 cm²",
+    "30 cm²",
+    "60 cm²"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (10 · 6) : 2 = 30 cm².",
+   "chyba": "Obsah kosočtverce je polovina součinu úhlopříček."
+  },
+  "kroky": [
+   "Obsah kosočtverce z úhlopříček: S = (u₁ · u₂) : 2.",
+   "S = (16 · 12) : 2 = 192 : 2.",
+   "S = 96 cm²."
+  ]
+ },
+ "GEO_060": {
+  "kam": "Rovnostranný trojúhelník má tři stejné strany. Obvod rozděl na tři stejné díly.",
+  "svit": [
+   "rovnostranného",
+   "24 cm"
+  ],
+  "zkus": {
+   "otazka": "Rovnostranný trojúhelník má obvod 18 cm. Jak dlouhá je strana?",
+   "moznosti": [
+    "6 cm",
+    "9 cm",
+    "4,5 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 18 : 3 = 6 cm.",
+   "chyba": "Tři stejné strany: obvod vyděl třemi."
+  },
+  "kroky": [
+   "Rovnostranný trojúhelník má 3 stejné strany: o = 3 · a.",
+   "3 · a = 24, takže a = 24 : 3.",
+   "a = 8 cm."
+  ]
+ },
+ "GEO_077": {
+  "kam": "Pravidelný šestiúhelník má šest stejně dlouhých stran. Obvod je jejich součet.",
+  "svit": [
+   "šestiúhelník",
+   "stranu 5 cm"
+  ],
+  "zkus": {
+   "otazka": "Pravidelný pětiúhelník má stranu 4 cm. Jaký je jeho obvod?",
+   "moznosti": [
+    "16 cm",
+    "20 cm",
+    "24 cm"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 5 · 4 = 20 cm.",
+   "chyba": "Pětiúhelník má 5 stejných stran: 5 · 4."
+  },
+  "kroky": [
+   "Obvod je součet všech stran. Pravidelný šestiúhelník má 6 stejných stran.",
+   "o = 6 · 5.",
+   "o = 30 cm."
+  ]
+ },
+ "GEO_081": {
+  "kam": "Šířku označ š, délka je pak 2 · š. Dosaď obojí do vzorce pro obvod.",
+  "svit": [
+   "obvod 24 cm",
+   "2× větší než šířka"
+  ],
+  "zkus": {
+   "otazka": "Délka je 2× větší než šířka š. Kolik je délka + šířka?",
+   "moznosti": [
+    "2 · š",
+    "3 · š",
+    "4 · š"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2 · š + š = 3 · š.",
+   "chyba": "Sečti délku 2 · š a šířku š."
+  },
+  "kroky": [
+   "Šířka je š, délka 2 · š. Obvod: 2 · (2 · š + š) = 6 · š = 24.",
+   "š = 24 : 6 = 4 cm, délka je 2 · 4 = 8 cm.",
+   "Obsah: S = 4 · 8 = 32 cm²."
+  ]
+ },
+ "GEO_084": {
+  "kam": "Úhlopříčky kosočtverce jsou na sebe kolmé. Obsah je polovina obdélníku, který by z nich vznikl.",
+  "svit": [
+   "12 cm a 16 cm"
+  ],
+  "zkus": {
+   "otazka": "Kosočtverec má úhlopříčky 8 cm a 5 cm. Jaký je jeho obsah?",
+   "moznosti": [
+    "13 cm²",
+    "20 cm²",
+    "40 cm²"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (8 · 5) : 2 = 20 cm².",
+   "chyba": "Obsah kosočtverce je polovina součinu úhlopříček."
+  },
+  "kroky": [
+   "Obsah kosočtverce z úhlopříček: S = (u₁ · u₂) : 2.",
+   "S = (12 · 16) : 2 = 192 : 2.",
+   "S = 96 cm²."
+  ]
+ },
+ "GEO_090": {
+  "kam": "Nejdřív zjisti, které dvě strany svírají pravý úhel. Ty jsou pro sebe navzájem základna a výška.",
+  "svit": [
+   "3, 4 a 5 cm",
+   "pravoúhlý"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má odvěsny 6 cm a 8 cm. Jaký je jeho obsah?",
+   "moznosti": [
+    "14 cm²",
+    "24 cm²",
+    "48 cm²"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (6 · 8) : 2 = 24 cm².",
+   "chyba": "Odvěsny jsou základna a výška: (6 · 8) : 2."
+  },
+  "kroky": [
+   "Pravý úhel je naproti nejdelší straně (5 cm), svírají ho odvěsny 3 cm a 4 cm.",
+   "Jedna odvěsna je základna, druhá výška: S = (3 · 4) : 2.",
+   "S = 6 cm²."
+  ]
+ },
+ "GEO_D3": {
+  "kam": "Na obrázku najdi délku a šířku obdélníku. Obvod jsou všechny čtyři strany dohromady.",
+  "svit": [
+   "obvod obdélníku"
+  ],
+  "zkus": {
+   "otazka": "Obdélník má strany 7 cm a 2 cm. Jaký je jeho obvod?",
+   "moznosti": [
+    "9 cm",
+    "14 cm",
+    "18 cm"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 2 · (7 + 2) = 18 cm.",
+   "chyba": "Obvod obdélníku: dvě delší a dvě kratší strany, 2 · (a + b)."
+  }
+ },
+ "GEO_D4": {
+  "kam": "Na obrázku najdi délku a šířku. Obsah obdélníku je jejich součin.",
+  "svit": [
+   "obsah obdélníku"
+  ],
+  "zkus": {
+   "otazka": "Obdélník má strany 6 cm a 3 cm. Jaký je jeho obsah?",
+   "moznosti": [
+    "9 cm²",
+    "18 cm²"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 6 · 3 = 18 cm².",
+   "chyba": "Obsah obdélníku je délka krát šířka: a · b."
+  }
+ },
+ "GEO_L1": {
+  "kam": "Na obrázku najdi obě rovnoběžné strany (základny) a výšku mezi nimi. Šikmé strany k obsahu nepotřebuješ.",
+  "svit": [
+   "obsah lichoběžníku"
+  ],
+  "zkus": {
+   "otazka": "Lichoběžník má základny 6 cm a 4 cm a výšku 3 cm. Jaký je jeho obsah?",
+   "moznosti": [
+    "13 cm²",
+    "15 cm²",
+    "30 cm²"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (6 + 4) : 2 · 3 = 15 cm².",
+   "chyba": "Sečti základny, vyděl dvěma a vynásob výškou."
+  }
+ },
+ "GEO_L2": {
+  "kam": "Obvod je součet všech čtyř stran. Rovnoramenný znamená, že obě šikmé strany (ramena) jsou stejně dlouhé.",
+  "svit": [
+   "obvod rovnoramenného lichoběžníku"
+  ],
+  "zkus": {
+   "otazka": "Rovnoramenný lichoběžník má základny 8 cm a 4 cm a ramena 3 cm. Jaký je jeho obvod?",
+   "moznosti": [
+    "12 cm",
+    "15 cm",
+    "18 cm"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 8 + 4 + 3 + 3 = 18 cm.",
+   "chyba": "Sečti obě základny a dvakrát rameno."
+  }
+ },
+ "MOZ_2": {
+  "kam": "Lichoběžník je už rozdělený na dvě části, které umíš spočítat: čtverec a pravoúhlý trojúhelník. Spočítej je zvlášť.",
+  "svit": [
+   "čtverec PBCD (strana 6 cm)",
+   "trojúhelník APD (AP = 3 cm)"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má odvěsny 4 cm a 6 cm. Jaký je jeho obsah?",
+   "moznosti": [
+    "10 cm²",
+    "12 cm²",
+    "24 cm²"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (4 · 6) : 2 = 12 cm².",
+   "chyba": "Odvěsny jsou základna a výška, nezapomeň dělit dvěma."
+  }
+ },
+ "MOZ_3": {
+  "kam": "Polovina obvodu je součet dvou sousedních stran. Z ní zjistíš druhou stranu.",
+  "svit": [
+   "obvod 24 cm",
+   "dlouhou 5 cm"
+  ],
+  "zkus": {
+   "otazka": "Obdélník má obvod 20 cm a jednu stranu 4 cm. Jak dlouhá je druhá strana?",
+   "moznosti": [
+    "6 cm",
+    "12 cm",
+    "16 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 20 : 2 = 10, 10 − 4 = 6 cm.",
+   "chyba": "Polovina obvodu jsou dvě sousední strany. Od ní odečti známou stranu."
+  }
+ },
+ "GEOB1_01": {
+  "kam": "Obvod je délka čáry kolem dokola. Čtverec má čtyři stejné strany.",
+  "svit": [
+   "stranu 6 cm",
+   "obvod"
+  ],
+  "zkus": {
+   "otazka": "Čtverec má stranu 9 cm. Jaký je jeho obvod?",
+   "moznosti": [
+    "18 cm",
+    "36 cm",
+    "81 cm"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 4 · 9 = 36 cm.",
+   "chyba": "Obvod jsou všechny čtyři strany dohromady: 4 · a."
+  }
+ },
+ "GEOB1_02": {
+  "kam": "Obsah obdélníku je délka krát šířka.",
+  "svit": [
+   "9 cm a 4 cm",
+   "obsah"
+  ],
+  "zkus": {
+   "otazka": "Obdélník má strany 7 cm a 5 cm. Jaký je jeho obsah?",
+   "moznosti": [
+    "12 cm²",
+    "24 cm²",
+    "35 cm²"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 7 · 5 = 35 cm².",
+   "chyba": "Obsah obdélníku je délka krát šířka: a · b."
+  }
+ },
+ "GEOB1_04": {
+  "kam": "K obsahu lichoběžníku potřebuješ obě základny a výšku. Nejdřív zjisti průměrnou délku základen.",
+  "svit": [
+   "základny 12 cm a 8 cm",
+   "výšku 5 cm"
+  ],
+  "zkus": {
+   "otazka": "Lichoběžník má základny 10 cm a 6 cm a výšku 4 cm. Jaký je jeho obsah?",
+   "moznosti": [
+    "20 cm²",
+    "32 cm²",
+    "64 cm²"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (10 + 6) : 2 · 4 = 32 cm².",
+   "chyba": "Sečti základny, vyděl dvěma a vynásob výškou."
+  }
+ },
+ "GEOB2_08": {
+  "kam": "Nejdřív obsah zahrady (lichoběžník). Pak zjisti, kolikrát se do něj vejde 25 m². Pytel nejde koupit napůl.",
+  "svit": [
+   "základny 18 m a 12 m",
+   "výšku 8 m",
+   "25 m²"
+  ],
+  "zkus": {
+   "otazka": "Pytel semínka stačí na 20 m², zahrada má 50 m². Kolik pytlů koupíš?",
+   "moznosti": [
+    "2",
+    "3",
+    "2,5"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 50 : 20 = 2,5 a půl pytle koupit nejde, takže 3.",
+   "chyba": "Vyděl plochu zahrady plochou na jeden pytel a zaokrouhli nahoru."
+  }
+ },
+ "GEOB2_09": {
+  "kam": "Spočítej obvod celé zahrady. V místě brány ale pletivo nebude.",
+  "svit": [
+   "15 m a 10 m",
+   "3 m široká brána"
+  ],
+  "zkus": {
+   "otazka": "Zahradu 8 × 5 m oplotíme, brána je široká 2 m. Kolik metrů pletiva je potřeba?",
+   "moznosti": [
+    "24 m",
+    "26 m",
+    "38 m"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 2 · (8 + 5) = 26, 26 − 2 = 24 m.",
+   "chyba": "Obvod obdélníku zmenši o šířku brány."
+  }
+ },
+ "GEOB3_01": {
+  "kam": "Základnu označ z. Ramena jsou o 3 cm delší, zapiš je pomocí z a sestav rovnici pro obvod. K obsahu pak budeš potřebovat výšku.",
+  "svit": [
+   "o 3 cm delší než základna",
+   "obvod trojúhelníku je 36 cm"
+  ],
+  "zkus": {
+   "otazka": "Rovnoramenný trojúhelník má základnu z a ramena z + 2. Jak zapíšeš jeho obvod?",
+   "moznosti": [
+    "z + 4",
+    "3z + 2",
+    "3z + 4"
+   ],
+   "spravna": 2,
+   "ok": "Ano: z + (z + 2) + (z + 2) = 3z + 4.",
+   "chyba": "Sečti základnu a dvě ramena: z + 2 · (z + 2)."
+  }
+ },
+ "GEOB3_07": {
+  "kam": "Plný úhel má 360°. Zjisti, jaký úhel zbude na čtyři šedé části a kolik z něj má jedna.",
+  "svit": [
+   "Úhel jedné bílé části je 120°",
+   "čtyři shodné šedé části"
+  ],
+  "zkus": {
+   "otazka": "Ve stejném kruhu má jedna výseč úhel 90° a druhá 30°. Kolikrát je první větší?",
+   "moznosti": [
+    "2krát",
+    "3krát",
+    "6krát"
+   ],
+   "spravna": 1,
+   "ok": "Ano, obsah výseče roste stejně jako její úhel: 90 : 30 = 3.",
+   "chyba": "Obsahy výsečí se mají stejně jako jejich úhly."
+  }
+ },
+ "GEOB3_08": {
+  "kam": "Obvod výseče tvoří dva poloměry a oblouk. Nejdřív zjisti úhel jedné šedé části.",
+  "svit": [
+   "poloměru 12 cm",
+   "obvod jedné šedé části"
+  ],
+  "zkus": {
+   "otazka": "Jakou část celého kruhu tvoří výseč s úhlem 90°?",
+   "moznosti": [
+    "třetinu",
+    "čtvrtinu",
+    "polovinu"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 90° je čtvrtina z 360°.",
+   "chyba": "Porovnej úhel výseče s plným úhlem 360°."
+  }
+ },
+ "GEOB3_09": {
+  "kam": "V trojúhelníku musí být každé dvě strany dohromady delší než třetí. Jinak se trojúhelník nedá sestrojit.",
+  "svit": [
+   "a = 9 cm a b = 20 cm",
+   "nejméně"
+  ],
+  "zkus": {
+   "otazka": "Dá se ze stran 3 cm, 4 cm a 8 cm sestrojit trojúhelník?",
+   "moznosti": [
+    "ne",
+    "ano",
+    "jen pravoúhlý"
+   ],
+   "spravna": 0,
+   "ok": "Správně: 3 + 4 = 7 je méně než 8, strany se nesetkají.",
+   "chyba": "Sečti dvě kratší strany a porovnej je s nejdelší."
+  }
+ },
+ "GEOB3_10": {
+  "kam": "V trojúhelníku musí být každé dvě strany dohromady delší než třetí. Jak dlouhá může být c, aby to platilo?",
+  "svit": [
+   "a = 9 cm a b = 20 cm",
+   "nejvýše"
+  ],
+  "zkus": {
+   "otazka": "Dá se ze stran 5 cm, 6 cm a 10 cm sestrojit trojúhelník?",
+   "moznosti": [
+    "ne",
+    "ano",
+    "jen pravoúhlý"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 5 + 6 = 11 je víc než 10.",
+   "chyba": "Sečti dvě kratší strany a porovnej je s nejdelší."
+  }
+ },
+ "GEOB3_11": {
+  "kam": "U každého výřezu zvlášť si představ, kolik čáry z obvodu ubyde a kolik nové přibude.",
+  "svit": [
+   "jeden z rohu obdélníku",
+   "druhý z prostředku jedné delší strany"
+  ],
+  "zkus": {
+   "otazka": "Z rohu čtverce vystřihneš menší čtverec. Jak se změní obvod?",
+   "moznosti": [
+    "zmenší se",
+    "zvětší se",
+    "nezmění se"
+   ],
+   "spravna": 2,
+   "ok": "Ano: dvě kratší strany zmizí a dvě stejně dlouhé přibudou uvnitř výřezu.",
+   "chyba": "Spočítej, kolik čáry zmizí a kolik přibude. Je toho stejně."
+  }
+ },
+ "GEOB3_12": {
+  "kam": "Bazén s chodníkem tvoří větší obdélník. O kolik je delší a širší? Chodník je na obou stranách.",
+  "svit": [
+   "25 m a 16 m",
+   "15 m a 6 m",
+   "1,5 m"
+  ],
+  "zkus": {
+   "otazka": "Bazén 10 × 4 m obklopuje chodník široký 1 m. Jaké rozměry má bazén i s chodníkem?",
+   "moznosti": [
+    "10 × 4 m",
+    "11 × 5 m",
+    "12 × 6 m"
+   ],
+   "spravna": 2,
+   "ok": "Ano, chodník přidá 1 m na každé straně, tedy 2 m k délce i šířce.",
+   "chyba": "Chodník je na obou koncích, přičti jeho šířku dvakrát."
+  }
+ },
+ "GEOB3_13": {
+  "kam": "Dva záhony vedle sebe zaberou celou stranu dvora. Z toho zjistíš průměr jednoho záhonu.",
+  "svit": [
+   "straně 20 m",
+   "čtyř shodných kruhových záhonů"
+  ],
+  "zkus": {
+   "otazka": "Dva stejné kruhy vedle sebe zaberou 12 m. Jaký je poloměr jednoho?",
+   "moznosti": [
+    "3 m",
+    "6 m",
+    "12 m"
+   ],
+   "spravna": 0,
+   "ok": "Ano: průměr je 12 : 2 = 6 m, poloměr 3 m.",
+   "chyba": "Nejdřív průměr jednoho kruhu (polovina z 12), pak poloměr."
+  }
+ },
+ "G06_01": {
+  "kam": "Obsah obdélníku je součin dvou sousedních stran.",
+  "svit": [
+   "6 cm a 4 cm",
+   "obsah"
+  ],
+  "zkus": {
+   "otazka": "Obdélník má strany 7 cm a 3 cm. Jaký je jeho obsah?",
+   "moznosti": [
+    "10 cm²",
+    "20 cm²",
+    "21 cm²"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 7 · 3 = 21 cm².",
+   "chyba": "Obsah obdélníku je délka krát šířka: a · b."
+  },
+  "kroky": [
+   "Obsah obdélníku: S = a · b.",
+   "S = 6 · 4.",
+   "S = 24 cm²."
+  ]
+ },
+ "G06_02": {
+  "kam": "Trojúhelník je polovina obdélníku se stejnou stranou a výškou. Nezapomeň dělit dvěma.",
+  "svit": [
+   "stranu dlouhou 8 cm",
+   "výšku k ní 5 cm"
+  ],
+  "zkus": {
+   "otazka": "Trojúhelník má stranu 6 cm a výšku k ní 3 cm. Jaký je jeho obsah?",
+   "moznosti": [
+    "9 cm²",
+    "18 cm²"
+   ],
+   "spravna": 0,
+   "ok": "Ano: (6 · 3) : 2 = 9 cm².",
+   "chyba": "Trojúhelník je polovina obdélníku: (strana · výška) : 2."
+  },
+  "kroky": [
+   "Obsah trojúhelníku: S = (strana · výška k ní) : 2.",
+   "S = (8 · 5) : 2 = 40 : 2.",
+   "S = 20 cm²."
+  ]
+ },
+ "G06_03": {
+  "kam": "Obvod je délka čáry kolem dokola. Čtverec má čtyři stejné strany.",
+  "svit": [
+   "stranu dlouhou 7 cm",
+   "obvod"
+  ],
+  "zkus": {
+   "otazka": "Čtverec má stranu 6 cm. Jaký je jeho obvod?",
+   "moznosti": [
+    "12 cm",
+    "24 cm",
+    "36 cm"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 4 · 6 = 24 cm.",
+   "chyba": "Obvod jsou všechny čtyři strany dohromady: 4 · a."
+  },
+  "kroky": [
+   "Obvod čtverce: o = 4 · a (čtyři stejné strany).",
+   "o = 4 · 7.",
+   "o = 28 cm."
+  ]
+ },
+ "G06_04": {
+  "kam": "Vybarvený obrazec je obdélník bez vyříznutého čtverce. Spočítej oba obsahy a odečti.",
+  "svit": [
+   "12 cm × 8 cm",
+   "čtverec o straně 5 cm"
+  ],
+  "zkus": {
+   "otazka": "Z obdélníku 6 × 4 cm vyřízneme čtverec o straně 2 cm. Jaký obsah zbude?",
+   "moznosti": [
+    "16 cm²",
+    "20 cm²",
+    "22 cm²"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 24 − 4 = 20 cm².",
+   "chyba": "Od obsahu obdélníku odečti obsah čtverce."
+  }
+ },
+ "G06_05": {
+  "kam": "Pozor, výška do obvodu nepatří. Obvod tvoří jen strany rovnoběžníku a protější strany jsou stejně dlouhé.",
+  "svit": [
+   "stranu dlouhou 14 cm",
+   "druhou stranu dlouhou 9 cm"
+  ],
+  "zkus": {
+   "otazka": "Rovnoběžník má strany 5 cm a 3 cm a výšku 2 cm. Jaký je jeho obvod?",
+   "moznosti": [
+    "10 cm",
+    "16 cm",
+    "20 cm"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2 · (5 + 3) = 16 cm, výška se nepočítá.",
+   "chyba": "Sečti jen strany: 2 · (5 + 3)."
+  },
+  "kroky": [
+   "Do obvodu patří jen strany, výška ne. Protější strany rovnoběžníku jsou stejně dlouhé.",
+   "O = 2 · (14 + 9) = 2 · 23.",
+   "O = 46 cm."
+  ]
+ },
+ "t06_01": {
+  "kam": "Počítáš dvě věci: obvod (čára kolem dokola) a obsah (plocha uvnitř).",
+  "svit": [
+   "stranu 9 cm",
+   "obvod a obsah"
+  ],
+  "zkus": {
+   "otazka": "Čtverec má stranu 5 cm. Jaký je jeho obsah?",
+   "moznosti": [
+    "10 cm²",
+    "20 cm²",
+    "25 cm²"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 5 · 5 = 25 cm².",
+   "chyba": "Obsah čtverce je strana krát strana: a · a."
+  },
+  "kroky": [
+   "Obvod čtverce: o = 4 · a. Obsah čtverce: S = a · a.",
+   "o = 4 · 9 = 36 cm.",
+   "S = 9 · 9 = 81 cm²."
+  ]
+ },
+ "t06_02": {
+  "kam": "Obsah obdélníku je délka krát šířka.",
+  "svit": [
+   "délku 14 cm",
+   "šířku 6 cm"
+  ],
+  "zkus": {
+   "otazka": "Obdélník má strany 12 cm a 5 cm. Jaký je jeho obsah?",
+   "moznosti": [
+    "17 cm²",
+    "34 cm²",
+    "60 cm²"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 12 · 5 = 60 cm².",
+   "chyba": "Obsah obdélníku je délka krát šířka: a · b."
+  },
+  "kroky": [
+   "Obsah obdélníku: S = a · b.",
+   "S = 14 · 6.",
+   "S = 84 cm²."
+  ]
+ },
+ "t06_03": {
+  "kam": "Trojúhelník je polovina obdélníku se stejnou základnou a výškou.",
+  "svit": [
+   "základnu 10 cm",
+   "výšku 6 cm"
+  ],
+  "zkus": {
+   "otazka": "Trojúhelník má stranu 8 cm a výšku k ní 5 cm. Jaký je jeho obsah?",
+   "moznosti": [
+    "13 cm²",
+    "20 cm²",
+    "40 cm²"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (8 · 5) : 2 = 20 cm².",
+   "chyba": "Trojúhelník je polovina obdélníku: (strana · výška) : 2."
+  },
+  "kroky": [
+   "Obsah trojúhelníku: S = (strana · výška k ní) : 2.",
+   "S = (10 · 6) : 2 = 60 : 2.",
+   "S = 30 cm²."
+  ]
+ },
+ "t06_06": {
+  "kam": "Rovnostranný trojúhelník má všechny tři strany stejně dlouhé.",
+  "svit": [
+   "Rovnostranný",
+   "stranu 7 cm"
+  ],
+  "zkus": {
+   "otazka": "Rovnostranný trojúhelník má stranu 5 cm. Jaký je jeho obvod?",
+   "moznosti": [
+    "10 cm",
+    "15 cm",
+    "25 cm"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3 · 5 = 15 cm.",
+   "chyba": "Tři stejné strany: 3 · 5."
+  },
+  "kroky": [
+   "Rovnostranný trojúhelník má 3 stejné strany: o = 3 · a.",
+   "o = 3 · 7.",
+   "o = 21 cm."
+  ]
+ },
+ "t06_07": {
+  "kam": "Rovnoběžník se dá přestřihnout a složit na obdélník se stejnou základnou a výškou.",
+  "svit": [
+   "základnu 12 cm",
+   "výšku 5 cm"
+  ],
+  "zkus": {
+   "otazka": "Rovnoběžník má základnu 8 cm a výšku 3 cm. Jaký je jeho obsah?",
+   "moznosti": [
+    "12 cm²",
+    "22 cm²",
+    "24 cm²"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 8 · 3 = 24 cm².",
+   "chyba": "Obsah rovnoběžníku je základna krát výška (bez dělení dvěma)."
+  },
+  "kroky": [
+   "Obsah rovnoběžníku: S = základna · výška k ní kolmá.",
+   "S = 12 · 5.",
+   "S = 60 cm²."
+  ]
+ },
+ "t06_08": {
+  "kam": "K obsahu lichoběžníku potřebuješ obě základny a výšku mezi nimi.",
+  "svit": [
+   "základny 8 cm a 12 cm",
+   "výšku 5 cm"
+  ],
+  "zkus": {
+   "otazka": "Lichoběžník má základny 6 cm a 4 cm a výšku 5 cm. Jaký je jeho obsah?",
+   "moznosti": [
+    "15 cm²",
+    "25 cm²",
+    "50 cm²"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (6 + 4) : 2 · 5 = 25 cm².",
+   "chyba": "Sečti základny, vyděl dvěma a vynásob výškou."
+  },
+  "kroky": [
+   "Obsah lichoběžníku: S = (a + c) : 2 · v (průměr základen krát výška).",
+   "S = (8 + 12) : 2 · 5 = 10 · 5.",
+   "S = 50 cm²."
+  ]
+ },
+ "t06_10": {
+  "kam": "Z obsahu nejdřív zjisti stranu čtverce: které číslo krát samo sebe dá 196? Teprve potom obvod.",
+  "svit": [
+   "196 cm²",
+   "obvod"
+  ],
+  "zkus": {
+   "otazka": "Čtverec má obsah 64 cm². Jak dlouhá je strana?",
+   "moznosti": [
+    "8 cm",
+    "16 cm",
+    "32 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano, 8 · 8 = 64.",
+   "chyba": "Hledej číslo, které krát samo sebe dá 64."
+  },
+  "kroky": [
+   "Obsah čtverce: S = a · a, takže a = √196.",
+   "a = 14 cm, protože 14 · 14 = 196.",
+   "Obvod: o = 4 · 14 = 56 cm."
+  ]
+ },
+ "t06_11": {
+  "kam": "Záhony jsou celá zahrada bez bazénu. Spočítej obě plochy a odečti.",
+  "svit": [
+   "20 m × 12 m",
+   "4 m × 4 m"
+  ],
+  "zkus": {
+   "otazka": "Zahrada má 10 × 6 m, uprostřed je bazén 2 × 2 m. Kolik m² zbude?",
+   "moznosti": [
+    "52 m²",
+    "56 m²",
+    "60 m²"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 60 − 4 = 56 m².",
+   "chyba": "Od obsahu zahrady odečti obsah bazénu."
+  }
+ },
+ "t06_13": {
+  "kam": "Dosaď do vzorce pro obsah trojúhelníku, co znáš. Neznámá je výška.",
+  "svit": [
+   "základnu 8 cm",
+   "obsah 28 cm²"
+  ],
+  "zkus": {
+   "otazka": "Trojúhelník má základnu 6 cm a obsah 15 cm². Jaká je výška?",
+   "moznosti": [
+    "5 cm",
+    "10 cm",
+    "2,5 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: (6 · 5) : 2 = 15.",
+   "chyba": "Dosaď: 15 = (6 · v) : 2, tedy 15 = 3 · v."
+  },
+  "kroky": [
+   "Obsah trojúhelníku: S = (a · v) : 2.",
+   "28 = (8 · v) : 2, tedy 28 = 4 · v.",
+   "v = 28 : 4 = 7 cm."
+  ]
+ },
+ "t06_17": {
+  "kam": "Šířku označ b, délka je 1,5 · b. Polovina obvodu je délka plus šířka.",
+  "svit": [
+   "obvod 60 cm",
+   "1,5krát větší než šířka"
+  ],
+  "zkus": {
+   "otazka": "Délka je 1,5krát větší než šířka b. Kolik je délka + šířka?",
+   "moznosti": [
+    "3 · b",
+    "1,5 · b",
+    "2,5 · b"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1,5 · b + b = 2,5 · b.",
+   "chyba": "Sečti délku 1,5 · b a šířku b."
+  }
+ },
+ "t06_18": {
+  "kam": "Obsah: velký obdélník bez odebraného kusu. Obvod: obejdi tvar L dokola a sečti všech šest stran.",
+  "svit": [
+   "15 × 8 m",
+   "5 × 4 m"
+  ],
+  "zkus": {
+   "otazka": "Z rohu obdélníku 6 × 4 m odebereme obdélník 2 × 1 m. Jaký je obsah zbytku?",
+   "moznosti": [
+    "20 m²",
+    "22 m²",
+    "24 m²"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 24 − 2 = 22 m².",
+   "chyba": "Od obsahu obdélníku odečti obsah odebraného kusu."
+  }
+ },
+ "GEO_006": {
+  "kam": "Obvod kruhu je délka kružnice. Potřebuješ poloměr a číslo π.",
+  "svit": [
+   "poloměrem 3 cm",
+   "Obvod"
+  ],
+  "zkus": {
+   "otazka": "Kruh má poloměr 5 cm. Jaký je jeho obvod (π ≈ 3,14)?",
+   "moznosti": [
+    "15,7 cm",
+    "31,4 cm",
+    "78,5 cm"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2 · 3,14 · 5 = 31,4 cm.",
+   "chyba": "Obvod kruhu: o = 2 · π · r."
+  },
+  "kroky": [
+   "Obvod kruhu: o = 2 · π · r.",
+   "o = 2 · 3,14 · 3.",
+   "o = 18,84 cm."
+  ]
+ },
+ "GEO_007": {
+  "kam": "Obsah kruhu je plocha uvnitř. Ve vzorci je poloměr na druhou.",
+  "svit": [
+   "poloměrem 5 cm",
+   "Obsah"
+  ],
+  "zkus": {
+   "otazka": "Kruh má poloměr 4 cm. Jaký je jeho obsah (π ≈ 3,14)?",
+   "moznosti": [
+    "12,56 cm²",
+    "25,12 cm²",
+    "50,24 cm²"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 3,14 · 4² = 50,24 cm².",
+   "chyba": "Obsah kruhu: S = π · r · r (poloměr na druhou)."
+  },
+  "kroky": [
+   "Obsah kruhu: S = π · r².",
+   "S = 3,14 · 5² = 3,14 · 25.",
+   "S = 78,5 cm²."
+  ]
+ },
+ "GEO_015": {
+  "kam": "Pozor, v zadání je průměr. Do vzorce pro obsah potřebuješ poloměr.",
+  "svit": [
+   "průměrem 14 cm",
+   "Obsah"
+  ],
+  "zkus": {
+   "otazka": "Kružnice má průměr 18 cm. Jak dlouhý je poloměr?",
+   "moznosti": [
+    "9 cm",
+    "18 cm",
+    "36 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano, poloměr je polovina průměru.",
+   "chyba": "Poloměr vede jen ze středu na kružnici, je to polovina průměru."
+  },
+  "kroky": [
+   "Poloměr je polovina průměru: r = 14 : 2 = 7 cm.",
+   "Obsah kruhu: S = π · r² = 3,14 · 7² = 3,14 · 49.",
+   "S = 153,86 cm²."
+  ]
+ },
+ "GEO_016": {
+  "kam": "V zadání je průměr. Obvod kruhu spočítáš jako π krát průměr.",
+  "svit": [
+   "průměrem 20 cm",
+   "Obvod"
+  ],
+  "zkus": {
+   "otazka": "Kruh má průměr 10 cm. Jaký je jeho obvod (π ≈ 3,14)?",
+   "moznosti": [
+    "31,4 cm",
+    "62,8 cm",
+    "78,5 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 3,14 · 10 = 31,4 cm.",
+   "chyba": "Z průměru: o = π · d. Průměr je už dvakrát poloměr, nenásob ho dvěma."
+  },
+  "kroky": [
+   "Obvod kruhu z průměru: o = π · d.",
+   "o = 3,14 · 20.",
+   "o = 62,8 cm."
+  ]
+ },
+ "GEO_027": {
+  "kam": "Plocha bez bazénu: obsah obdélníku minus obsah kruhu.",
+  "svit": [
+   "20×15 m",
+   "r=3 m"
+  ],
+  "zkus": {
+   "otazka": "Kruh má poloměr 2 m. Jaký je jeho obsah (π ≈ 3,14)?",
+   "moznosti": [
+    "6,28 m²",
+    "12,56 m²"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3,14 · 2² = 12,56 m².",
+   "chyba": "Obsah kruhu: S = π · r · r (poloměr na druhou)."
+  },
+  "kroky": [
+   "Obsah zahrady: 20 · 15 = 300 m².",
+   "Obsah bazénu: S = π · r² = 3,14 · 3² = 3,14 · 9 = 28,26 m².",
+   "Bez bazénu: 300 − 28,26 = 271,74 m²."
+  ]
+ },
+ "GEO_037": {
+  "kam": "Poloměr zvětšený o 10 % je 1,1 · r. V obsahu je poloměr na druhou, takže i 1,1 se násobí dvakrát.",
+  "svit": [
+   "zvětší o 10 %",
+   "obsah"
+  ],
+  "zkus": {
+   "otazka": "Poloměr kruhu se zdvojnásobí. Kolikrát se zvětší obsah?",
+   "moznosti": [
+    "2krát",
+    "4krát",
+    "8krát"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2 · 2 = 4.",
+   "chyba": "V obsahu je poloměr na druhou: 2 · 2."
+  },
+  "kroky": [
+   "Nový poloměr: 1,1 · r.",
+   "Nový obsah: π · (1,1 · r)² = 1,21 · π · r².",
+   "Obsah je 1,21krát větší, vzroste o 21 %."
+  ]
+ },
+ "GEO_043": {
+  "kam": "Oblouk je jen část obvodu kruhu. Jakou část z 360° tvoří úhel 60°?",
+  "svit": [
+   "r=10 cm",
+   "úhel 60°"
+  ],
+  "zkus": {
+   "otazka": "Jakou část celého kruhu tvoří výseč s úhlem 60°?",
+   "moznosti": [
+    "šestinu",
+    "třetinu",
+    "čtvrtinu"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 360 : 60 = 6.",
+   "chyba": "Kolikrát se 60° vejde do 360°?"
+  },
+  "kroky": [
+   "Úhel 60° je 60/360 = 1/6 plného úhlu, oblouk je šestina obvodu.",
+   "Obvod celého kruhu: 2 · 3,14 · 10 = 62,8 cm.",
+   "Oblouk: 62,8 : 6 ≈ 10,47 cm."
+  ]
+ },
+ "GEO_044": {
+  "kam": "Úhel 90° je jaká část plného úhlu 360°? Stejná část kruhu je výseč.",
+  "svit": [
+   "r=8 cm",
+   "úhel 90°"
+  ],
+  "zkus": {
+   "otazka": "Jakou část kruhu tvoří výseč se 120°?",
+   "moznosti": [
+    "třetinu",
+    "čtvrtinu",
+    "polovinu"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 360 : 120 = 3.",
+   "chyba": "Kolikrát se 120° vejde do 360°?"
+  },
+  "kroky": [
+   "Úhel 90° je čtvrtina z 360°, výseč je čtvrtina kruhu.",
+   "Obsah celého kruhu: 3,14 · 8² = 3,14 · 64 = 200,96 cm².",
+   "Výseč: 200,96 : 4 = 50,24 cm²."
+  ]
+ },
+ "GEO_055": {
+  "kam": "Nejdřív převeď průměr z palců na centimetry. Obvod kruhu z průměru je π krát průměr.",
+  "svit": [
+   "průměr 26 palců",
+   "1 palec = 2,54 cm"
+  ],
+  "zkus": {
+   "otazka": "Kolik cm je 10 palců (1 palec = 2,54 cm)?",
+   "moznosti": [
+    "2,54 cm",
+    "25,4 cm",
+    "12,54 cm"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 10 · 2,54 = 25,4 cm.",
+   "chyba": "Počet palců vynásob 2,54."
+  },
+  "kroky": [
+   "Průměr v centimetrech: 26 · 2,54 = 66,04 cm.",
+   "Obvod kruhu z průměru: o = π · d = 3,14 · 66,04.",
+   "o = 207,3656 ≈ 207,37 cm."
+  ]
+ },
+ "GEO_061": {
+  "kam": "Půlkruh je polovina kruhu. Z průměru zjisti poloměr, spočítej obsah celého kruhu a vyděl dvěma.",
+  "svit": [
+   "Půlkruh",
+   "průměrem 10 cm"
+  ],
+  "zkus": {
+   "otazka": "Kruh má obsah 50 cm². Jaký obsah má půlkruh?",
+   "moznosti": [
+    "25 cm²",
+    "50 cm²",
+    "100 cm²"
+   ],
+   "spravna": 0,
+   "ok": "Ano, půlkruh je polovina kruhu.",
+   "chyba": "Obsah celého kruhu vyděl dvěma."
+  },
+  "kroky": [
+   "Poloměr je polovina průměru: r = 10 : 2 = 5 cm.",
+   "Obsah celého kruhu: 3,14 · 5² = 3,14 · 25 = 78,5 cm².",
+   "Půlkruh: 78,5 : 2 = 39,25 cm²."
+  ]
+ },
+ "GEO_063": {
+  "kam": "Spočítej obsah obou útvarů zvlášť. U čtverce zjisti z obvodu stranu, u kruhu poloměr.",
+  "svit": [
+   "stejný obvod 40 cm"
+  ],
+  "zkus": {
+   "otazka": "Čtverec má obvod 20 cm. Jaký má obsah?",
+   "moznosti": [
+    "20 cm²",
+    "25 cm²",
+    "100 cm²"
+   ],
+   "spravna": 1,
+   "ok": "Ano: strana 5 cm, obsah 5 · 5 = 25 cm².",
+   "chyba": "Nejdřív strana: 20 : 4. Pak strana krát strana."
+  }
+ },
+ "GEO_066": {
+  "kam": "Vepsaný kruh se dotýká všech stran čtverce, jeho průměr je stejně dlouhý jako strana. Obsah kruhu odečti od obsahu čtverce.",
+  "svit": [
+   "vepsán do čtverce",
+   "stranou 10 cm"
+  ],
+  "zkus": {
+   "otazka": "Do čtverce o straně 8 cm je vepsán kruh. Jaký má poloměr?",
+   "moznosti": [
+    "4 cm",
+    "8 cm",
+    "16 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano, průměr je 8 cm, poloměr polovina.",
+   "chyba": "Průměr vepsaného kruhu je strana čtverce, poloměr je jeho polovina."
+  },
+  "kroky": [
+   "Průměr vepsaného kruhu je strana čtverce, r = 10 : 2 = 5 cm.",
+   "Obsah čtverce: 10 · 10 = 100 cm². Obsah kruhu: 3,14 · 5² = 78,5 cm².",
+   "Mezi nimi: 100 − 78,5 = 21,5 cm²."
+  ]
+ },
+ "GEO_067": {
+  "kam": "Od plochy plechu odečti plochu čtyř kruhů. Pozor, v zadání je průměr, ne poloměr.",
+  "svit": [
+   "50×30 cm",
+   "4 kruhy s průměrem 10 cm"
+  ],
+  "zkus": {
+   "otazka": "Kruh má průměr 6 cm. Jaký je jeho obsah (π ≈ 3,14)?",
+   "moznosti": [
+    "18,84 cm²",
+    "28,26 cm²",
+    "113,04 cm²"
+   ],
+   "spravna": 1,
+   "ok": "Ano: poloměr je 3 cm, 3,14 · 3² = 28,26 cm².",
+   "chyba": "Nejdřív poloměr (polovina průměru), teprve ten dej na druhou."
+  },
+  "kroky": [
+   "Obsah plechu: 50 · 30 = 1 500 cm².",
+   "Jeden kruh: r = 5 cm, S = 3,14 · 25 = 78,5 cm². Čtyři kruhy: 4 · 78,5 = 314 cm².",
+   "Zbývá 1 500 − 314 = 1186 cm²."
+  ]
+ },
+ "GEO_086": {
+  "kam": "Pozor, v zadání je průměr. Do vzorce pro obsah potřebuješ poloměr.",
+  "svit": [
+   "průměr 14 cm",
+   "Obsah"
+  ],
+  "zkus": {
+   "otazka": "Kruh má průměr 10 cm. Jaký je jeho obsah (π ≈ 3,14)?",
+   "moznosti": [
+    "314 cm²",
+    "31,4 cm²",
+    "78,5 cm²"
+   ],
+   "spravna": 2,
+   "ok": "Ano: poloměr je 5 cm, 3,14 · 5² = 78,5 cm².",
+   "chyba": "Nejdřív poloměr (polovina průměru), teprve ten dej na druhou."
+  },
+  "kroky": [
+   "Poloměr je polovina průměru: r = 14 : 2 = 7 cm.",
+   "Obsah kruhu: S = π · r² = 3,14 · 7² = 3,14 · 49.",
+   "S = 153,86 cm²."
+  ]
+ },
+ "GEO_K1": {
+  "kam": "Na obrázku najdi poloměr (úsečku ze středu na kružnici). Obvod kruhu je 2 · π · r.",
+  "svit": [
+   "obvod kruhu"
+  ],
+  "zkus": {
+   "otazka": "Kruh má poloměr 4 cm. Jaký je jeho obvod (π ≈ 3,14)?",
+   "moznosti": [
+    "12,56 cm",
+    "25,12 cm",
+    "50,24 cm"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2 · 3,14 · 4 = 25,12 cm.",
+   "chyba": "Obvod kruhu: o = 2 · π · r."
+  }
+ },
+ "GEO_K2": {
+  "kam": "Na obrázku najdi poloměr. Obsah kruhu počítá s poloměrem na druhou.",
+  "svit": [
+   "obsah kruhu"
+  ],
+  "zkus": {
+   "otazka": "Kruh má poloměr 4 cm. Jaký je jeho obsah (π ≈ 3,14)?",
+   "moznosti": [
+    "12,56 cm²",
+    "25,12 cm²",
+    "50,24 cm²"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 3,14 · 4² = 50,24 cm².",
+   "chyba": "Obsah kruhu: S = π · r · r (poloměr na druhou)."
+  }
+ },
+ "GEO_K3": {
+  "kam": "Na obrázku je průměr. Obvod spočítáš rovnou jako π krát průměr, poloměr nepotřebuješ.",
+  "svit": [
+   "průměr je na obrázku"
+  ],
+  "zkus": {
+   "otazka": "Kruh má průměr 6 cm. Jaký je jeho obvod (π ≈ 3,14)?",
+   "moznosti": [
+    "18,84 cm",
+    "28,26 cm",
+    "37,68 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 3,14 · 6 = 18,84 cm.",
+   "chyba": "Z průměru: o = π · d. Průměr je už dvakrát poloměr, nenásob ho dvěma."
+  }
+ },
+ "GEOB1_05": {
+  "kam": "V zadání je průměr. Obvod kruhu je π krát průměr.",
+  "svit": [
+   "průměr 14 cm",
+   "obvod"
+  ],
+  "zkus": {
+   "otazka": "Kruh má průměr 10 cm. Jaký je jeho obvod (π ≈ 3,14)?",
+   "moznosti": [
+    "31,4 cm",
+    "62,8 cm",
+    "78,5 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 3,14 · 10 = 31,4 cm.",
+   "chyba": "Z průměru: o = π · d. Průměr je už dvakrát poloměr, nenásob ho dvěma."
+  }
+ },
+ "GEOB2_01": {
+  "kam": "Nejdřív zjisti plochu záhonu (obsah kruhu). Pak ji vynásob cenou za 1 m².",
+  "svit": [
+   "poloměr 10 m",
+   "20 Kč za m²"
+  ],
+  "zkus": {
+   "otazka": "Plocha má 15 m² a 1 m² mulče stojí 30 Kč. Kolik zaplatíš?",
+   "moznosti": [
+    "2 Kč",
+    "45 Kč",
+    "450 Kč"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 15 · 30 = 450 Kč.",
+   "chyba": "Plochu vynásob cenou za 1 m²."
+  }
+ },
+ "G06_06": {
+  "kam": "Obvod kruhu je délka kružnice: 2 · π · poloměr.",
+  "svit": [
+   "poloměr 10 cm",
+   "obvod"
+  ],
+  "zkus": {
+   "otazka": "Kruh má poloměr 4 cm. Jaký je jeho obvod (π ≈ 3,14)?",
+   "moznosti": [
+    "12,56 cm",
+    "25,12 cm",
+    "50,24 cm"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2 · 3,14 · 4 = 25,12 cm.",
+   "chyba": "Obvod kruhu: o = 2 · π · r."
+  },
+  "kroky": [
+   "Obvod kruhu: o = 2 · π · r.",
+   "o = 2 · 3,14 · 10.",
+   "o = 62,8 cm."
+  ]
+ },
+ "G06_07": {
+  "kam": "Obsah kruhu je π krát poloměr na druhou.",
+  "svit": [
+   "poloměr 5 cm",
+   "obsah"
+  ],
+  "zkus": {
+   "otazka": "Kruh má poloměr 3 cm. Jaký je jeho obsah (π ≈ 3,14)?",
+   "moznosti": [
+    "9,42 cm²",
+    "18,84 cm²",
+    "28,26 cm²"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 3,14 · 3² = 28,26 cm².",
+   "chyba": "Obsah kruhu: S = π · r · r (poloměr na druhou)."
+  },
+  "kroky": [
+   "Obsah kruhu: S = π · r².",
+   "S = 3,14 · 5² = 3,14 · 25.",
+   "S = 78,5 cm²."
+  ]
+ },
+ "G06_08": {
+  "kam": "Poloměr vede ze středu na kružnici, průměr přes celý kruh. Který z nich je delší a kolikrát?",
+  "svit": [
+   "průměr 20 cm",
+   "poloměr"
+  ],
+  "zkus": {
+   "otazka": "Kružnice má průměr 14 cm. Jak dlouhý je poloměr?",
+   "moznosti": [
+    "7 cm",
+    "14 cm",
+    "28 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano, poloměr je polovina průměru.",
+   "chyba": "Poloměr vede jen ze středu na kružnici, je to polovina průměru."
+  },
+  "kroky": [
+   "Poloměr vede ze středu na kružnici, průměr přes celý kruh: průměr jsou dva poloměry.",
+   "r = d : 2 = 20 : 2.",
+   "r = 10 cm."
+  ]
+ },
+ "G06_09": {
+  "kam": "Obvod půlkruhu tvoří oblouk a také rovná strana (průměr). Na ni nezapomeň.",
+  "svit": [
+   "půlkruh o průměru 10 cm",
+   "obvod"
+  ],
+  "zkus": {
+   "otazka": "Kruh má obvod 20 cm. Jak dlouhý je oblouk půlkruhu?",
+   "moznosti": [
+    "10 cm",
+    "20 cm",
+    "40 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano, oblouk půlkruhu je polovina obvodu kruhu.",
+   "chyba": "Půlkruh má polovinu obvodu kruhu."
+  }
+ },
+ "G06_10": {
+  "kam": "Úhel 90° je jaká část z 360°? Stejná část kruhu je výseč.",
+  "svit": [
+   "středový úhel 90°",
+   "poloměr 10 cm"
+  ],
+  "zkus": {
+   "otazka": "Jakou část kruhu tvoří výseč se 180°?",
+   "moznosti": [
+    "třetinu",
+    "čtvrtinu",
+    "polovinu"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 180° je polovina z 360°.",
+   "chyba": "Porovnej úhel výseče s 360°."
+  }
+ },
+ "G06_11": {
+  "kam": "Strana, na které sedí půlkruh, je uvnitř obrazce. Do obvodu patří jen čára, která je vidět zvenku.",
+  "svit": [
+   "čtverec o straně 10 cm",
+   "půlkruh nad jeho horní stranou"
+  ],
+  "zkus": {
+   "otazka": "Kruh má průměr 6 cm. Jak dlouhý je oblouk půlkruhu (π ≈ 3,14)?",
+   "moznosti": [
+    "9,42 cm",
+    "18,84 cm",
+    "28,26 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 3,14 · 6 : 2 = 9,42 cm.",
+   "chyba": "Obvod celého kruhu je π · d, půlkruh má polovinu."
+  }
+ },
+ "G08_27": {
+  "kam": "Kolik čtvrtin kruhu zbylo? Spočítej obsah celého kruhu a vezmi z něj správnou část.",
+  "svit": [
+   "poloměru 10 cm",
+   "vyříznuta čtvrtina"
+  ],
+  "zkus": {
+   "otazka": "Kruh má obsah 40 cm². Kolik jsou jeho tři čtvrtiny?",
+   "moznosti": [
+    "10 cm²",
+    "30 cm²",
+    "120 cm²"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 40 : 4 = 10, 3 · 10 = 30 cm².",
+   "chyba": "Nejdřív čtvrtina (40 : 4), pak třikrát."
+  }
+ },
+ "G08_28": {
+  "kam": "Čtyři půlkruhy dají dohromady dva celé kruhy. Jejich průměr je strana čtverce.",
+  "svit": [
+   "čtverce o straně 8 cm",
+   "půlkruh s průměrem rovným straně čtverce"
+  ],
+  "zkus": {
+   "otazka": "Kolik celých kruhů dají dohromady 6 stejných půlkruhů?",
+   "moznosti": [
+    "3",
+    "6",
+    "12"
+   ],
+   "spravna": 0,
+   "ok": "Ano, dva půlkruhy tvoří jeden kruh.",
+   "chyba": "Dva půlkruhy = jeden kruh."
+  }
+ },
+ "t06_04": {
+  "kam": "V zadání je průměr. Obvod kruhu je π krát průměr.",
+  "svit": [
+   "průměr 14 cm",
+   "obvod"
+  ],
+  "zkus": {
+   "otazka": "Kruh má průměr 10 cm. Jaký je jeho obvod (π ≈ 3,14)?",
+   "moznosti": [
+    "31,4 cm",
+    "62,8 cm",
+    "78,5 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 3,14 · 10 = 31,4 cm.",
+   "chyba": "Z průměru: o = π · d. Průměr je už dvakrát poloměr, nenásob ho dvěma."
+  },
+  "kroky": [
+   "Obvod kruhu z průměru: o = π · d.",
+   "o = 3,14 · 14.",
+   "o = 43,96 cm."
+  ]
+ },
+ "t06_05": {
+  "kam": "Obsah kruhu je π krát poloměr na druhou.",
+  "svit": [
+   "poloměr 5 cm",
+   "obsah"
+  ],
+  "zkus": {
+   "otazka": "Kruh má poloměr 6 cm. Jaký je jeho obsah (π ≈ 3,14)?",
+   "moznosti": [
+    "18,84 cm²",
+    "37,68 cm²",
+    "113,04 cm²"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 3,14 · 6² = 113,04 cm².",
+   "chyba": "Obsah kruhu: S = π · r · r (poloměr na druhou)."
+  },
+  "kroky": [
+   "Obsah kruhu: S = π · r².",
+   "S = 3,14 · 5² = 3,14 · 25.",
+   "S = 78,5 cm²."
+  ]
+ },
+ "t06_12": {
+  "kam": "Z obvodu nejdřív zjisti poloměr. Teprve s ním spočítáš obsah.",
+  "svit": [
+   "obvod 62,8 m",
+   "obsah"
+  ],
+  "zkus": {
+   "otazka": "Kruh má obvod 31,4 cm. Jaký má poloměr (π ≈ 3,14)?",
+   "moznosti": [
+    "5 cm",
+    "10 cm",
+    "2,5 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 31,4 : 6,28 = 5 cm.",
+   "chyba": "Obvod je 2 · 3,14 · r = 6,28 · r. Vyděl obvod číslem 6,28."
+  },
+  "kroky": [
+   "Obvod: o = 2 · π · r, takže 62,8 = 6,28 · r.",
+   "r = 62,8 : 6,28 = 10 m.",
+   "Obsah: S = 3,14 · 10² = 314 m²."
+  ]
+ },
+ "t06_15": {
+  "kam": "Kratší strana, na které je půlkruh, do obvodu nepatří. Místo ní se počítá oblouk.",
+  "svit": [
+   "obdélníku 10 cm × 4 cm",
+   "půlkruhu na kratší straně"
+  ],
+  "zkus": {
+   "otazka": "Půlkruh má průměr 6 cm. Jak dlouhý je jeho oblouk (π ≈ 3,14)?",
+   "moznosti": [
+    "9,42 cm",
+    "18,84 cm",
+    "28,26 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 3,14 · 6 : 2 = 9,42 cm.",
+   "chyba": "Obvod celého kruhu je π · d, půlkruh má polovinu."
+  }
+ },
+ "t06_16": {
+  "kam": "Vepsaná kružnice se dotýká všech stran čtverce, její průměr je strana čtverce. Plocha mimo ni je čtverec bez kruhu.",
+  "svit": [
+   "čtverce o straně 10 cm",
+   "vepsána kružnice"
+  ],
+  "zkus": {
+   "otazka": "Do čtverce o straně 6 cm je vepsána kružnice. Jaký má poloměr?",
+   "moznosti": [
+    "3 cm",
+    "6 cm",
+    "12 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano, průměr je 6 cm, poloměr polovina.",
+   "chyba": "Průměr vepsané kružnice je strana čtverce."
+  }
+ },
+ "t06_19": {
+  "kam": "Mezikruží je velký kruh bez malého. Spočítej oba obsahy a odečti.",
+  "svit": [
+   "poloměr 8 cm",
+   "poloměr 5 cm"
+  ],
+  "zkus": {
+   "otazka": "Velký kruh má obsah 50 cm², malý uvnitř 20 cm². Jaký obsah má mezikruží?",
+   "moznosti": [
+    "30 cm²",
+    "70 cm²",
+    "2,5 cm²"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 50 − 20 = 30 cm².",
+   "chyba": "Od velkého kruhu odečti malý."
+  }
+ },
+ "GEO_008": {
+  "kam": "Máš obě odvěsny a hledáš přeponu, tedy nejdelší stranu naproti pravému úhlu. Použij Pythagorovu větu.",
+  "svit": [
+   "odvěsny 3 a 4 cm",
+   "Přepona"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má odvěsny 6 cm a 8 cm. Jak dlouhá je přepona?",
+   "moznosti": [
+    "10 cm",
+    "14 cm",
+    "100 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 6² + 8² = 100, odmocnina je 10.",
+   "chyba": "Odvěsny dej na druhou, sečti a z výsledku udělej odmocninu."
+  },
+  "kroky": [
+   "Pythagorova věta: přepona² = odvěsna² + odvěsna², tedy c² = a² + b².",
+   "c² = 3² + 4² = 9 + 16 = 25.",
+   "c = √25 = 5 cm."
+  ]
+ },
+ "GEO_009": {
+  "kam": "Odvěsny svírají pravý úhel, přepona leží naproti němu. Použij Pythagorovu větu.",
+  "svit": [
+   "odvěsny 5 a 12 cm",
+   "Přepona"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má odvěsny 8 cm a 15 cm. Jak dlouhá je přepona?",
+   "moznosti": [
+    "17 cm",
+    "23 cm",
+    "289 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 8² + 15² = 289, odmocnina je 17.",
+   "chyba": "Odvěsny dej na druhou, sečti a z výsledku udělej odmocninu."
+  },
+  "kroky": [
+   "Pythagorova věta: přepona² = odvěsna² + odvěsna², tedy c² = a² + b².",
+   "c² = 5² + 12² = 25 + 144 = 169.",
+   "c = √169 = 13 cm."
+  ]
+ },
+ "GEO_012": {
+  "kam": "Znáš přeponu a jednu odvěsnu. Hledaná odvěsna je kratší než přepona, takže druhé mocniny budeš odečítat.",
+  "svit": [
+   "přepona 10 cm",
+   "jedna odvěsna 6 cm"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má přeponu 13 cm a jednu odvěsnu 5 cm. Jak dlouhá je druhá odvěsna?",
+   "moznosti": [
+    "8 cm",
+    "12 cm",
+    "18 cm"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 13² − 5² = 144, odmocnina je 12.",
+   "chyba": "Od druhé mocniny přepony odečti druhou mocninu odvěsny a odmocni."
+  },
+  "kroky": [
+   "Hledáme odvěsnu: od druhé mocniny přepony odečteme druhou mocninu známé odvěsny, b² = c² − a².",
+   "b² = 10² − 6² = 100 − 36 = 64.",
+   "b = √64 = 8 cm."
+  ]
+ },
+ "GEO_013": {
+  "kam": "Výška na základnu ji rozdělí na dvě stejné poloviny a vzniknou dva pravoúhlé trojúhelníky. Rameno je v nich přepona.",
+  "svit": [
+   "ramena 10 cm",
+   "základna 12 cm"
+  ],
+  "zkus": {
+   "otazka": "Rovnoramenný trojúhelník má základnu 10 cm. Na jak dlouhé úseky ji rozdělí výška?",
+   "moznosti": [
+    "5 cm",
+    "10 cm",
+    "2,5 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano, výška v rovnoramenném trojúhelníku půlí základnu.",
+   "chyba": "Výška dopadne přesně doprostřed základny."
+  },
+  "kroky": [
+   "Výška rozdělí základnu na dvě poloviny po 12 : 2 = 6 cm. Vznikne pravoúhlý trojúhelník s přeponou 10 cm (rameno).",
+   "v² = 10² − 6² = 100 − 36 = 64.",
+   "v = √64 = 8 cm."
+  ]
+ },
+ "GEO_014": {
+  "kam": "K obsahu potřebuješ výšku na základnu. Najdeš ji Pythagorovou větou v polovině trojúhelníku, rameno je přepona.",
+  "svit": [
+   "ramena 10 cm",
+   "základna 12 cm"
+  ],
+  "zkus": {
+   "otazka": "Rovnoramenný trojúhelník má základnu 16 cm. Na jak dlouhé úseky ji rozdělí výška?",
+   "moznosti": [
+    "4 cm",
+    "8 cm",
+    "16 cm"
+   ],
+   "spravna": 1,
+   "ok": "Ano, výška v rovnoramenném trojúhelníku půlí základnu.",
+   "chyba": "Výška dopadne přesně doprostřed základny."
+  },
+  "kroky": [
+   "Výška rozdělí základnu na poloviny po 6 cm. Rameno 10 cm je přepona: v² = 10² − 6² = 100 − 36 = 64.",
+   "v = √64 = 8 cm.",
+   "S = (12 · 8) : 2 = 48 cm²."
+  ]
+ },
+ "GEO_023": {
+  "kam": "Pravoúhlý je, když platí Pythagorova věta: součet druhých mocnin dvou kratších stran je stejný jako druhá mocnina nejdelší.",
+  "svit": [
+   "6, 8, 10"
+  ],
+  "zkus": {
+   "otazka": "Je trojúhelník se stranami 4, 5, 6 pravoúhlý?",
+   "moznosti": [
+    "ne",
+    "ano",
+    "nedá se určit"
+   ],
+   "spravna": 0,
+   "ok": "Správně: 16 + 25 = 41, ale 6² = 36.",
+   "chyba": "Ověř, jestli 4² + 5² = 6²."
+  },
+  "kroky": [
+   "Nejdelší strana je 10. Ověříme, jestli 6² + 8² = 10².",
+   "6² + 8² = 36 + 64 = 100, 10² = 100.",
+   "Rovnost platí, trojúhelník je pravoúhlý: Ano."
+  ]
+ },
+ "GEO_024": {
+  "kam": "Ověř Pythagorovu větu: je 5² + 7² stejně jako 8²?",
+  "svit": [
+   "5, 7, 8"
+  ],
+  "zkus": {
+   "otazka": "Je trojúhelník se stranami 5, 12, 13 pravoúhlý?",
+   "moznosti": [
+    "ne",
+    "ano",
+    "nedá se určit"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 25 + 144 = 169 = 13².",
+   "chyba": "Ověř, jestli 5² + 12² = 13²."
+  },
+  "kroky": [
+   "Nejdelší strana je 8. Ověříme, jestli 5² + 7² = 8².",
+   "5² + 7² = 25 + 49 = 74, ale 8² = 64.",
+   "74 ≠ 64, trojúhelník není pravoúhlý: Ne."
+  ]
+ },
+ "GEO_026": {
+  "kam": "Trojúhelník je rovnoramenný (dvě strany 5 cm). Výška na základnu 6 cm ji rozpůlí, najdeš ji Pythagorovou větou.",
+  "svit": [
+   "5, 5, 6 cm"
+  ],
+  "zkus": {
+   "otazka": "V rovnoramenném trojúhelníku 13, 13, 10 rozdělí výška základnu na úseky dlouhé…",
+   "moznosti": [
+    "5 cm",
+    "10 cm",
+    "6,5 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano, výška půlí základnu 10 cm.",
+   "chyba": "Výška dopadne doprostřed základny."
+  },
+  "kroky": [
+   "Výška na základnu 6 cm ji rozpůlí na 3 cm. Rameno 5 cm je přepona: v² = 5² − 3² = 25 − 9 = 16.",
+   "v = √16 = 4 cm.",
+   "S = (6 · 4) : 2 = 12 cm²."
+  ]
+ },
+ "GEO_028": {
+  "kam": "Tečna je kolmá na poloměr v bodě dotyku. Poloměr, tečna a spojnice se středem tvoří pravoúhlý trojúhelník.",
+  "svit": [
+   "vzdáleného 10 cm od středu",
+   "poloměr 6 cm"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má přeponu 5 cm a jednu odvěsnu 3 cm. Jak dlouhá je druhá odvěsna?",
+   "moznosti": [
+    "2 cm",
+    "4 cm",
+    "8 cm"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 5² − 3² = 16, odmocnina je 4.",
+   "chyba": "Od druhé mocniny přepony odečti druhou mocninu odvěsny a odmocni."
+  },
+  "kroky": [
+   "Poloměr do bodu dotyku je kolmý na tečnu. Vzdálenost od středu (10 cm) je přepona, poloměr (6 cm) a tečna jsou odvěsny.",
+   "t² = 10² − 6² = 100 − 36 = 64.",
+   "t = √64 = 8 cm."
+  ]
+ },
+ "GEO_033": {
+  "kam": "Úhlopříčka rozdělí obdélník na dva pravoúhlé trojúhelníky. Strany obdélníku jsou odvěsny, úhlopříčka přepona.",
+  "svit": [
+   "12×5 cm",
+   "úhlopříčky"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má odvěsny 6 cm a 8 cm. Jak dlouhá je přepona?",
+   "moznosti": [
+    "10 cm",
+    "14 cm",
+    "100 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 6² + 8² = 100, odmocnina je 10.",
+   "chyba": "Odvěsny dej na druhou, sečti a z výsledku udělej odmocninu."
+  },
+  "kroky": [
+   "Pythagorova věta: přepona² = odvěsna² + odvěsna², tedy d² = a² + b².",
+   "d² = 12² + 5² = 144 + 25 = 169.",
+   "d = √169 = 13 cm."
+  ]
+ },
+ "GEO_034": {
+  "kam": "Budova stojí kolmo k zemi. Výška budovy a vzdálenost od základny jsou odvěsny, tyč je přepona.",
+  "svit": [
+   "Výška budovy 15 m",
+   "vzdálenost od základny 8 m"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má odvěsny 6 m a 8 m. Jak dlouhá je přepona?",
+   "moznosti": [
+    "10 m",
+    "14 m",
+    "100 m"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 6² + 8² = 100, odmocnina je 10.",
+   "chyba": "Odvěsny dej na druhou, sečti a z výsledku udělej odmocninu."
+  },
+  "kroky": [
+   "Pythagorova věta: přepona² = odvěsna² + odvěsna², tedy d² = a² + b².",
+   "d² = 15² + 8² = 225 + 64 = 289.",
+   "d = √289 = 17 m."
+  ]
+ },
+ "GEO_051": {
+  "kam": "Úhlopříčka a dvě strany obdélníku tvoří pravoúhlý trojúhelník. Úhlopříčka je přepona.",
+  "svit": [
+   "úhlopříčkou 13 cm",
+   "jednou stranou 5 cm"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má přeponu 10 cm a jednu odvěsnu 6 cm. Jak dlouhá je druhá odvěsna?",
+   "moznosti": [
+    "4 cm",
+    "8 cm",
+    "16 cm"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 10² − 6² = 64, odmocnina je 8.",
+   "chyba": "Od druhé mocniny přepony odečti druhou mocninu odvěsny a odmocni."
+  },
+  "kroky": [
+   "Úhlopříčka (přepona) a strany obdélníku (odvěsny) tvoří pravoúhlý trojúhelník: b² = 13² − 5².",
+   "b² = 169 − 25 = 144, b = 12 cm.",
+   "Obsah: S = 5 · 12 = 60 cm²."
+  ]
+ },
+ "GEO_052": {
+  "kam": "Chybí výška. Spusť ji z obou horních rohů dolů: po stranách vzniknou dva stejné pravoúhlé trojúhelníky.",
+  "svit": [
+   "základny 10 cm a 4 cm",
+   "ramena 5 cm"
+  ],
+  "zkus": {
+   "otazka": "Rovnoramenný lichoběžník má základny 12 cm a 6 cm. O kolik cm přečnívá delší základna na každé straně?",
+   "moznosti": [
+    "3 cm",
+    "6 cm",
+    "9 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: (12 − 6) : 2 = 3 cm.",
+   "chyba": "Rozdíl základen se rozdělí na dvě strany stejně."
+  }
+ },
+ "GEO_062": {
+  "kam": "Odvěsny zapiš jako 3k a 4k. Dosaď je do Pythagorovy věty s přeponou 15.",
+  "svit": [
+   "poměru 3:4",
+   "Přepona je 15 cm"
+  ],
+  "zkus": {
+   "otazka": "Odvěsny jsou 3k a 4k. Kolik je (3k)² + (4k)²?",
+   "moznosti": [
+    "7k²",
+    "25k²",
+    "49k²"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 9k² + 16k² = 25k².",
+   "chyba": "Umocni každou zvlášť: (3k)² = 9k², (4k)² = 16k²."
+  }
+ },
+ "GEO_068": {
+  "kam": "Strom stojí kolmo k zemi. Výška stromu a vzdálenost od paty jsou odvěsny, lano je přepona.",
+  "svit": [
+   "Výška jedle 12 m",
+   "vzdálenost od paty 5 m"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má odvěsny 6 m a 8 m. Jak dlouhá je přepona?",
+   "moznosti": [
+    "10 m",
+    "14 m",
+    "100 m"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 6² + 8² = 100, odmocnina je 10.",
+   "chyba": "Odvěsny dej na druhou, sečti a z výsledku udělej odmocninu."
+  },
+  "kroky": [
+   "Pythagorova věta: přepona² = odvěsna² + odvěsna², tedy d² = a² + b².",
+   "d² = 12² + 5² = 144 + 25 = 169.",
+   "d = √169 = 13 m."
+  ]
+ },
+ "GEO_082": {
+  "kam": "Znáš přeponu a odvěsnu. Druhou odvěsnu najdeš Pythagorovou větou, druhé mocniny se odečítají.",
+  "svit": [
+   "přepona 13 cm",
+   "odvěsna 5 cm"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má přeponu 10 cm a jednu odvěsnu 8 cm. Jak dlouhá je druhá odvěsna?",
+   "moznosti": [
+    "2 cm",
+    "6 cm",
+    "18 cm"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 10² − 8² = 36, odmocnina je 6.",
+   "chyba": "Od druhé mocniny přepony odečti druhou mocninu odvěsny a odmocni."
+  },
+  "kroky": [
+   "Hledáme odvěsnu: od druhé mocniny přepony odečteme druhou mocninu známé odvěsny, b² = c² − a².",
+   "b² = 13² − 5² = 169 − 25 = 144.",
+   "b = √144 = 12 cm."
+  ]
+ },
+ "GEO_083": {
+  "kam": "Výška rozdělí základnu na dvě poloviny a vzniknou dva pravoúhlé trojúhelníky. Rameno je přepona.",
+  "svit": [
+   "základna 10 cm",
+   "ramena 13 cm"
+  ],
+  "zkus": {
+   "otazka": "Rovnoramenný trojúhelník má základnu 16 cm. Na jak dlouhé úseky ji rozdělí výška?",
+   "moznosti": [
+    "4 cm",
+    "8 cm",
+    "16 cm"
+   ],
+   "spravna": 1,
+   "ok": "Ano, výška půlí základnu.",
+   "chyba": "Výška dopadne doprostřed základny."
+  },
+  "kroky": [
+   "Výška rozdělí základnu na poloviny po 10 : 2 = 5 cm. Rameno 13 cm je přepona.",
+   "v² = 13² − 5² = 169 − 25 = 144.",
+   "v = √144 = 12 cm."
+  ]
+ },
+ "GEO_085": {
+  "kam": "K obsahu chybí delší strana. Úhlopříčka s dvěma stranami tvoří pravoúhlý trojúhelník, úhlopříčka je přepona.",
+  "svit": [
+   "úhlopříčku 10 cm",
+   "kratší stranu 6 cm"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má přeponu 13 cm a jednu odvěsnu 5 cm. Jak dlouhá je druhá odvěsna?",
+   "moznosti": [
+    "8 cm",
+    "12 cm",
+    "18 cm"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 13² − 5² = 144, odmocnina je 12.",
+   "chyba": "Od druhé mocniny přepony odečti druhou mocninu odvěsny a odmocni."
+  },
+  "kroky": [
+   "Úhlopříčka je přepona, strany obdélníku jsou odvěsny: b² = 10² − 6² = 100 − 36 = 64.",
+   "b = √64 = 8 cm.",
+   "S = 6 · 8 = 48 cm²."
+  ]
+ },
+ "GEOB1_03": {
+  "kam": "Odvěsny pravoúhlého trojúhelníku jsou na sebe kolmé, jedna je základna a druhá výška. Přeponu nepotřebuješ.",
+  "svit": [
+   "odvěsny 5 cm a 12 cm",
+   "obsah"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má odvěsny 4 cm a 6 cm. Jaký je jeho obsah?",
+   "moznosti": [
+    "10 cm²",
+    "12 cm²",
+    "24 cm²"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (4 · 6) : 2 = 12 cm².",
+   "chyba": "Odvěsny jsou základna a výška, nezapomeň dělit dvěma."
+  }
+ },
+ "GEOB2_05": {
+  "kam": "Cesta po úhlopříčce a dvě strany zahrady tvoří pravoúhlý trojúhelník. Úhlopříčka je přepona.",
+  "svit": [
+   "6 m a 8 m",
+   "po úhlopříčce"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má odvěsny 5 m a 12 m. Jak dlouhá je přepona?",
+   "moznosti": [
+    "13 m",
+    "17 m",
+    "169 m"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 5² + 12² = 169, odmocnina je 13.",
+   "chyba": "Odvěsny dej na druhou, sečti a z výsledku udělej odmocninu."
+  }
+ },
+ "GEOB2_06": {
+  "kam": "Žebřík, zeď a zem tvoří pravoúhlý trojúhelník. Žebřík je přepona, hledáš odvěsnu podél zdi.",
+  "svit": [
+   "dlouhý 13 m",
+   "5 m od paty zdi"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má přeponu 10 m a jednu odvěsnu 6 m. Jak dlouhá je druhá odvěsna?",
+   "moznosti": [
+    "4 m",
+    "8 m",
+    "16 m"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 10² − 6² = 64, odmocnina je 8.",
+   "chyba": "Od druhé mocniny přepony odečti druhou mocninu odvěsny a odmocni."
+  }
+ },
+ "GEOB2_07": {
+  "kam": "K obsahu potřebuješ výšku. Výška na základnu ji rozpůlí a rameno je přepona pravoúhlého trojúhelníku.",
+  "svit": [
+   "základnu 12 cm",
+   "ramena dlouhá 10 cm"
+  ],
+  "zkus": {
+   "otazka": "Rovnoramenný trojúhelník má základnu 16 cm. Na jak dlouhé úseky ji rozdělí výška?",
+   "moznosti": [
+    "4 cm",
+    "8 cm",
+    "16 cm"
+   ],
+   "spravna": 1,
+   "ok": "Ano, výška půlí základnu.",
+   "chyba": "Výška dopadne doprostřed základny."
+  }
+ },
+ "G06_12": {
+  "kam": "Máš obě odvěsny, hledáš přeponu. Použij Pythagorovu větu.",
+  "svit": [
+   "odvěsny dlouhé 3 cm a 4 cm",
+   "přepona"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má odvěsny 6 cm a 8 cm. Jak dlouhá je přepona?",
+   "moznosti": [
+    "10 cm",
+    "14 cm",
+    "100 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 6² + 8² = 100, odmocnina je 10.",
+   "chyba": "Odvěsny dej na druhou, sečti a z výsledku udělej odmocninu."
+  },
+  "kroky": [
+   "Pythagorova věta: přepona² = odvěsna² + odvěsna², tedy c² = a² + b².",
+   "c² = 3² + 4² = 9 + 16 = 25.",
+   "c = √25 = 5 cm."
+  ]
+ },
+ "G06_13": {
+  "kam": "Znáš přeponu a jednu odvěsnu. Druhé mocniny budeš odečítat.",
+  "svit": [
+   "přeponu 10 cm",
+   "jednu odvěsnu 6 cm"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má přeponu 13 cm a jednu odvěsnu 12 cm. Jak dlouhá je druhá odvěsna?",
+   "moznosti": [
+    "1 cm",
+    "5 cm",
+    "25 cm"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 13² − 12² = 25, odmocnina je 5.",
+   "chyba": "Od druhé mocniny přepony odečti druhou mocninu odvěsny a odmocni."
+  },
+  "kroky": [
+   "Hledáme odvěsnu: od druhé mocniny přepony odečteme druhou mocninu známé odvěsny, a² = c² − a².",
+   "a² = 10² − 6² = 100 − 36 = 64.",
+   "a = √64 = 8 cm."
+  ]
+ },
+ "G06_14": {
+  "kam": "Nejdřív na obrázku najdi pravý úhel. Strana naproti němu je přepona a v Pythagorově větě stojí sama na jedné straně.",
+  "zkus": {
+   "otazka": "V pravoúhlém trojúhelníku je přepona c a odvěsny a, b. Který zápis platí?",
+   "moznosti": [
+    "a + b = c",
+    "a² + b² = c²",
+    "a² + c² = b²"
+   ],
+   "spravna": 1,
+   "ok": "Ano, přepona je sama na jedné straně rovnice.",
+   "chyba": "Na jedné straně jsou obě odvěsny, na druhé přepona."
+  },
+  "kroky": [
+   "Na obrázku najdi pravý úhel. Strany, které ho svírají, jsou odvěsny.",
+   "Přepona leží naproti pravému úhlu, tady je to strana r.",
+   "Součet druhých mocnin odvěsen se rovná druhé mocnině přepony: p² + q² = r². Správně je A)."
+  ]
+ },
+ "G06_15": {
+  "kam": "K obsahu potřebuješ výšku na základnu. Výška ji rozpůlí a rameno je přepona pravoúhlého trojúhelníku.",
+  "svit": [
+   "ramena dlouhá 13 cm",
+   "základnu 10 cm"
+  ],
+  "zkus": {
+   "otazka": "Rovnoramenný trojúhelník má základnu 16 cm. Na jak dlouhé úseky ji rozdělí výška?",
+   "moznosti": [
+    "4 cm",
+    "8 cm",
+    "16 cm"
+   ],
+   "spravna": 1,
+   "ok": "Ano, výška půlí základnu.",
+   "chyba": "Výška dopadne doprostřed základny."
+  }
+ },
+ "G06_16": {
+  "kam": "Úhlopříčka s dvěma stranami tvoří pravoúhlý trojúhelník. Druhou stranu najdeš Pythagorovou větou, teprve pak obvod.",
+  "svit": [
+   "jednu stranu dlouhou 12 cm",
+   "úhlopříčku 13 cm"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má přeponu 10 cm a jednu odvěsnu 8 cm. Jak dlouhá je druhá odvěsna?",
+   "moznosti": [
+    "2 cm",
+    "6 cm",
+    "18 cm"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 10² − 8² = 36, odmocnina je 6.",
+   "chyba": "Od druhé mocniny přepony odečti druhou mocninu odvěsny a odmocni."
+  }
+ },
+ "G06_17": {
+  "kam": "Spočítej, v jaké výšce je horní konec před posunutím a po něm. Žebřík je pokaždé přepona.",
+  "svit": [
+   "dlouhý 10 m",
+   "6 m od zdi",
+   "8 m od zdi"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má přeponu 5 m a jednu odvěsnu 3 m. Jak dlouhá je druhá odvěsna?",
+   "moznosti": [
+    "2 m",
+    "4 m",
+    "8 m"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 5² − 3² = 16, odmocnina je 4.",
+   "chyba": "Od druhé mocniny přepony odečti druhou mocninu odvěsny a odmocni."
+  }
+ },
+ "t04_09": {
+  "kam": "Máš obě odvěsny, hledáš přeponu. Použij Pythagorovu větu.",
+  "svit": [
+   "odvěsny 6 cm a 8 cm",
+   "přeponu"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má odvěsny 5 cm a 12 cm. Jak dlouhá je přepona?",
+   "moznosti": [
+    "13 cm",
+    "17 cm",
+    "169 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 5² + 12² = 169, odmocnina je 13.",
+   "chyba": "Odvěsny dej na druhou, sečti a z výsledku udělej odmocninu."
+  },
+  "kroky": [
+   "Pythagorova věta: přepona² = odvěsna² + odvěsna², tedy c² = a² + b².",
+   "c² = 6² + 8² = 36 + 64 = 100.",
+   "c = √100 = 10 cm."
+  ]
+ },
+ "t04_13": {
+  "kam": "Úhlopříčky kosočtverce se navzájem půlí a jsou na sebe kolmé. Vznikne pravoúhlý trojúhelník: strana je přepona, poloviny úhlopříček odvěsny.",
+  "svit": [
+   "stranu 13 cm",
+   "kratší úhlopříčku 10 cm"
+  ],
+  "zkus": {
+   "otazka": "Kosočtverec má úhlopříčku 16 cm. Jak dlouhá je její polovina?",
+   "moznosti": [
+    "4 cm",
+    "8 cm",
+    "16 cm"
+   ],
+   "spravna": 1,
+   "ok": "Ano, úhlopříčky se navzájem půlí.",
+   "chyba": "Úhlopříčku vyděl dvěma."
+  },
+  "kroky": [
+   "Úhlopříčky se půlí kolmo. Polovina kratší úhlopříčky: 10 : 2 = 5 cm, strana 13 cm je přepona.",
+   "(d₂ : 2)² = 13² − 5² = 169 − 25 = 144, polovina delší úhlopříčky je √144 = 12 cm.",
+   "Delší úhlopříčka: d₂ = 2 · 12 = 24 cm."
+  ]
+ },
+ "t04_19": {
+  "kam": "Žebřík, zeď a zem tvoří pravoúhlý trojúhelník. Žebřík je přepona, výška na zdi je odvěsna.",
+  "svit": [
+   "2,4 m od zdi",
+   "délku 4 m"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má přeponu 5 m a jednu odvěsnu 3 m. Jak dlouhá je druhá odvěsna?",
+   "moznosti": [
+    "2 m",
+    "4 m",
+    "8 m"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 5² − 3² = 16, odmocnina je 4.",
+   "chyba": "Od druhé mocniny přepony odečti druhou mocninu odvěsny a odmocni."
+  },
+  "kroky": [
+   "Žebřík (4 m) je přepona, vzdálenost od zdi (2,4 m) je odvěsna: h² = 4² − 2,4².",
+   "h² = 16 − 5,76 = 10,24.",
+   "h = √10,24 = 3,2 m."
+  ]
+ },
+ "t06_09": {
+  "kam": "Máš obě odvěsny, hledáš přeponu. Použij Pythagorovu větu.",
+  "svit": [
+   "odvěsny 5 cm a 12 cm",
+   "přepona"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má odvěsny 9 cm a 12 cm. Jak dlouhá je přepona?",
+   "moznosti": [
+    "15 cm",
+    "21 cm",
+    "225 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 9² + 12² = 225, odmocnina je 15.",
+   "chyba": "Odvěsny dej na druhou, sečti a z výsledku udělej odmocninu."
+  },
+  "kroky": [
+   "Pythagorova věta: přepona² = odvěsna² + odvěsna², tedy c² = a² + b².",
+   "c² = 5² + 12² = 25 + 144 = 169.",
+   "c = √169 = 13 cm."
+  ]
+ },
+ "GEO_017": {
+  "kam": "Objem krychle říká, kolik krychliček 1 cm³ se do ní vejde. Hrana se násobí třikrát.",
+  "svit": [
+   "stranou 4 cm",
+   "Objem"
+  ],
+  "zkus": {
+   "otazka": "Krychle má hranu 3 cm. Jaký je její objem?",
+   "moznosti": [
+    "9 cm³",
+    "27 cm³",
+    "54 cm³"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3 · 3 · 3 = 27 cm³.",
+   "chyba": "Objem krychle: hrana krát hrana krát hrana."
+  },
+  "kroky": [
+   "Objem krychle: V = a · a · a.",
+   "V = 4 · 4 · 4.",
+   "V = 64 cm³."
+  ]
+ },
+ "GEO_018": {
+  "kam": "Povrch je plocha všech stěn. Krychle má šest stejných čtvercových stěn.",
+  "svit": [
+   "stranou 4 cm",
+   "Povrch"
+  ],
+  "zkus": {
+   "otazka": "Krychle má hranu 3 cm. Jaký je její povrch?",
+   "moznosti": [
+    "27 cm²",
+    "36 cm²",
+    "54 cm²"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 6 · 3² = 54 cm².",
+   "chyba": "Krychle má 6 stejných čtvercových stěn: 6 · a · a."
+  },
+  "kroky": [
+   "Povrch krychle: S = 6 · a² (šest stejných čtvercových stěn).",
+   "S = 6 · 4² = 6 · 16.",
+   "S = 96 cm²."
+  ]
+ },
+ "GEO_019": {
+  "kam": "Objem kvádru je délka krát šířka krát výška.",
+  "svit": [
+   "5×4×3 cm",
+   "Objem"
+  ],
+  "zkus": {
+   "otazka": "Kvádr má rozměry 6 cm, 2 cm a 3 cm. Jaký je jeho objem?",
+   "moznosti": [
+    "11 cm³",
+    "36 cm³",
+    "72 cm³"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 6 · 2 · 3 = 36 cm³.",
+   "chyba": "Objem kvádru je součin všech tří rozměrů."
+  },
+  "kroky": [
+   "Objem kvádru: V = a · b · c.",
+   "V = 5 · 4 · 3.",
+   "V = 60 cm³."
+  ]
+ },
+ "GEO_020": {
+  "kam": "Kvádr má šest stěn, vždy dvě protější jsou stejné. Spočítej obsah tří různých stěn, sečti je a zdvojnásob.",
+  "svit": [
+   "5×4×3 cm",
+   "Povrch"
+  ],
+  "zkus": {
+   "otazka": "Kvádr má rozměry 3 cm, 2 cm a 1 cm. Jaký je jeho povrch?",
+   "moznosti": [
+    "6 cm²",
+    "11 cm²",
+    "22 cm²"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 2 · (6 + 2 + 3) = 22 cm².",
+   "chyba": "Tři různé stěny sečti a zdvojnásob, protější stěny jsou stejné."
+  },
+  "kroky": [
+   "Povrch kvádru: S = 2 · (a · b + b · c + a · c), protější stěny jsou stejné.",
+   "S = 2 · (20 + 12 + 15) = 2 · 47.",
+   "S = 94 cm²."
+  ]
+ },
+ "GEO_021": {
+  "kam": "Objem válce je obsah podstavy (kruhu) krát výška.",
+  "svit": [
+   "r=3 cm",
+   "h=10 cm",
+   "Objem"
+  ],
+  "zkus": {
+   "otazka": "Válec má poloměr podstavy 2 cm a výšku 5 cm. Jaký je jeho objem (π ≈ 3,14)?",
+   "moznosti": [
+    "31,4 cm³",
+    "62,8 cm³"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3,14 · 2² · 5 = 62,8 cm³.",
+   "chyba": "Objem válce je obsah podstavy (π · r²) krát výška."
+  },
+  "kroky": [
+   "Objem válce: V = π · r² · v (obsah podstavy krát výška).",
+   "V = 3,14 · 3² · 10 = 3,14 · 9 · 10.",
+   "V = 282,6 cm³."
+  ]
+ },
+ "GEO_022": {
+  "kam": "Povrch válce tvoří dvě kruhové podstavy a plášť. Plášť je rozvinutý obdélník: obvod podstavy krát výška.",
+  "svit": [
+   "r=4 cm",
+   "h=7 cm",
+   "Povrch"
+  ],
+  "zkus": {
+   "otazka": "Válec má poloměr 1 cm a výšku 10 cm. Jaký obsah má plášť (π ≈ 3,14)?",
+   "moznosti": [
+    "3,14 cm²",
+    "31,4 cm²",
+    "62,8 cm²"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 2 · 3,14 · 1 · 10 = 62,8 cm².",
+   "chyba": "Plášť je obvod podstavy (2 · π · r) krát výška."
+  },
+  "kroky": [
+   "Povrch válce: dvě podstavy a plášť, S = 2 · π · r² + 2 · π · r · v.",
+   "Podstavy: 2 · 3,14 · 4² = 100,48 cm². Plášť: 2 · 3,14 · 4 · 7 = 175,84 cm².",
+   "S = 100,48 + 175,84 = 276,32 cm²."
+  ]
+ },
+ "GEO_031": {
+  "kam": "Jehlan má třetinový objem oproti hranolu se stejnou podstavou a výškou.",
+  "svit": [
+   "čtvercovou základnou 4 cm",
+   "výškou 3 cm"
+  ],
+  "zkus": {
+   "otazka": "Jehlan má čtvercovou podstavu se stranou 6 cm a výšku 2 cm. Jaký je jeho objem?",
+   "moznosti": [
+    "24 cm³",
+    "36 cm³",
+    "72 cm³"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 36 · 2 : 3 = 24 cm³.",
+   "chyba": "Jehlan má třetinu objemu hranolu: obsah podstavy · výška : 3."
+  },
+  "kroky": [
+   "Objem jehlanu: V = obsah podstavy · výška : 3.",
+   "V = 4² · 3 : 3 = 48 : 3.",
+   "V = 16 cm³."
+  ]
+ },
+ "GEO_032": {
+  "kam": "Kužel má třetinový objem oproti válci se stejnou podstavou a výškou.",
+  "svit": [
+   "r=3 cm",
+   "h=4 cm"
+  ],
+  "zkus": {
+   "otazka": "Válec má objem 30 cm³. Jaký objem má kužel se stejnou podstavou i výškou?",
+   "moznosti": [
+    "10 cm³",
+    "15 cm³",
+    "90 cm³"
+   ],
+   "spravna": 0,
+   "ok": "Ano, kužel je třetina válce.",
+   "chyba": "Objem válce vyděl třemi."
+  },
+  "kroky": [
+   "Objem kužele: V = π · r² · v : 3 (třetina válce).",
+   "V = 3,14 · 3² · 4 : 3 = 113,04 : 3.",
+   "V = 37,68 cm³."
+  ]
+ },
+ "GEO_041": {
+  "kam": "Dosaď do vzorce pro objem válce, co znáš. Neznámá je poloměr, a to na druhou.",
+  "svit": [
+   "výšku 10 cm",
+   "objem 785 cm³"
+  ],
+  "zkus": {
+   "otazka": "Kolik je r, když r² = 49?",
+   "moznosti": [
+    "7",
+    "49",
+    "24,5"
+   ],
+   "spravna": 0,
+   "ok": "Ano, 7 · 7 = 49.",
+   "chyba": "Hledej číslo, které krát samo sebe dá 49."
+  }
+ },
+ "GEO_042": {
+  "kam": "Objem koule: čtyři třetiny krát π krát poloměr na třetí.",
+  "svit": [
+   "poloměr 6 cm"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 3³?",
+   "moznosti": [
+    "6",
+    "9",
+    "27"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 3 · 3 · 3 = 27.",
+   "chyba": "Na třetí znamená vynásobit číslo samo sebou třikrát."
+  },
+  "kroky": [
+   "Objem koule: V = 4/3 · π · r³.",
+   "r³ = 6 · 6 · 6 = 216, V = 4/3 · 3,14 · 216.",
+   "V = 904,32 cm³."
+  ]
+ },
+ "GEO_050": {
+  "kam": "Povrch krychle je šest stejných stěn. Nejdřív zjisti obsah jedné stěny.",
+  "svit": [
+   "povrch 150 cm²"
+  ],
+  "zkus": {
+   "otazka": "Krychle má povrch 24 cm². Jaký obsah má jedna stěna?",
+   "moznosti": [
+    "2 cm²",
+    "4 cm²",
+    "6 cm²"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 24 : 6 = 4 cm².",
+   "chyba": "Krychle má 6 stěn, povrch vyděl šesti."
+  },
+  "kroky": [
+   "Povrch krychle: S = 6 · a², jedna stěna má 150 : 6 = 25 cm².",
+   "Stěna je čtverec: a · a = 25.",
+   "a = 5 cm."
+  ]
+ },
+ "GEO_056": {
+  "kam": "Objem kvádru je délka krát šířka krát výška.",
+  "svit": [
+   "délka 10 cm",
+   "šířka 5 cm",
+   "výška 2 cm"
+  ],
+  "zkus": {
+   "otazka": "Kvádr má rozměry 4 cm, 3 cm a 2 cm. Jaký je jeho objem?",
+   "moznosti": [
+    "9 cm³",
+    "24 cm³",
+    "52 cm³"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 4 · 3 · 2 = 24 cm³.",
+   "chyba": "Objem kvádru je součin všech tří rozměrů."
+  },
+  "kroky": [
+   "Objem kvádru: V = a · b · c.",
+   "V = 10 · 5 · 2.",
+   "V = 100 cm³."
+  ]
+ },
+ "GEO_064": {
+  "kam": "Výška kužele, poloměr podstavy a strana kužele tvoří pravoúhlý trojúhelník. Strana je přepona.",
+  "svit": [
+   "r=5",
+   "h=12"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má odvěsny 6 cm a 8 cm. Jak dlouhá je přepona?",
+   "moznosti": [
+    "10 cm",
+    "14 cm",
+    "100 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 6² + 8² = 100, odmocnina je 10.",
+   "chyba": "Odvěsny dej na druhou, sečti a z výsledku udělej odmocninu."
+  },
+  "kroky": [
+   "Výška, poloměr a strana kužele tvoří pravoúhlý trojúhelník, strana je přepona: s² = r² + h².",
+   "s² = 5² + 12² = 25 + 144 = 169.",
+   "s = √169 = 13 cm."
+  ]
+ },
+ "GEO_069": {
+  "kam": "Porovnej vzorce: kužel má stejnou podstavu i výšku jako válec, ale ve vzorci se navíc dělí třemi.",
+  "svit": [
+   "stejný poloměr a výšku",
+   "Poměr objemů"
+  ]
+ },
+ "GEO_087": {
+  "kam": "Objem válce je obsah podstavy (kruhu) krát výška.",
+  "svit": [
+   "polomer 5 cm",
+   "výška 8 cm"
+  ],
+  "zkus": {
+   "otazka": "Válec má poloměr podstavy 2 cm a výšku 10 cm. Jaký je jeho objem (π ≈ 3,14)?",
+   "moznosti": [
+    "62,8 cm³",
+    "125,6 cm³"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3,14 · 2² · 10 = 125,6 cm³.",
+   "chyba": "Objem válce je obsah podstavy (π · r²) krát výška."
+  },
+  "kroky": [
+   "Objem válce: V = π · r² · v (obsah podstavy krát výška).",
+   "V = 3,14 · 5² · 8 = 3,14 · 25 · 8.",
+   "V = 628 cm³."
+  ]
+ },
+ "GEO_088": {
+  "kam": "Prostorová úhlopříčka jde napříč kvádrem do protějšího rohu. Pythagorovu větu použiješ dvakrát: nejdřív na úhlopříčku podstavy.",
+  "svit": [
+   "3 × 4 × 12 cm",
+   "prostorové úhlopříčky"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má odvěsny 6 cm a 8 cm. Jak dlouhá je přepona?",
+   "moznosti": [
+    "10 cm",
+    "14 cm",
+    "100 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 6² + 8² = 100, odmocnina je 10.",
+   "chyba": "Odvěsny dej na druhou, sečti a z výsledku udělej odmocninu."
+  },
+  "kroky": [
+   "Úhlopříčka podstavy: u² = 3² + 4² = 9 + 16 = 25, u = 5 cm.",
+   "Prostorová úhlopříčka je přepona trojúhelníku s odvěsnami u = 5 cm a výškou 12 cm: d² = 5² + 12² = 169.",
+   "d = √169 = 13 cm."
+  ]
+ },
+ "TEL_1": {
+  "kam": "Na obrázku najdi tři rozměry kvádru: délku, šířku a výšku. Objem je jejich součin.",
+  "svit": [
+   "objem kvádru"
+  ],
+  "zkus": {
+   "otazka": "Kvádr má rozměry 2 cm, 3 cm a 4 cm. Jaký je jeho objem?",
+   "moznosti": [
+    "9 cm³",
+    "24 cm³",
+    "52 cm³"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2 · 3 · 4 = 24 cm³.",
+   "chyba": "Objem kvádru je součin všech tří rozměrů."
+  }
+ },
+ "TEL_2": {
+  "kam": "Objem krychle: hrana krát hrana krát hrana.",
+  "svit": [
+   "objem krychle",
+   "hranou 3 cm"
+  ],
+  "zkus": {
+   "otazka": "Krychle má hranu 2 cm. Jaký je její objem?",
+   "moznosti": [
+    "6 cm³",
+    "8 cm³",
+    "24 cm³"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2 · 2 · 2 = 8 cm³.",
+   "chyba": "Objem krychle: hrana krát hrana krát hrana."
+  }
+ },
+ "TEL_3": {
+  "kam": "Povrch je plocha všech šesti stěn krychle. Každá stěna je čtverec.",
+  "svit": [
+   "povrch krychle",
+   "hranou 3 cm"
+  ],
+  "zkus": {
+   "otazka": "Krychle má hranu 2 cm. Jaký je její povrch?",
+   "moznosti": [
+    "8 cm²",
+    "16 cm²",
+    "24 cm²"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 6 · 2² = 24 cm².",
+   "chyba": "Krychle má 6 stejných čtvercových stěn: 6 · a · a."
+  }
+ },
+ "TEL_4": {
+  "kam": "Na obrázku najdi poloměr podstavy a výšku válce. Objem je obsah podstavy krát výška.",
+  "svit": [
+   "objem válce"
+  ],
+  "zkus": {
+   "otazka": "Válec má poloměr podstavy 1 cm a výšku 10 cm. Jaký je jeho objem (π ≈ 3,14)?",
+   "moznosti": [
+    "31,4 cm³",
+    "62,8 cm³"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 3,14 · 1² · 10 = 31,4 cm³.",
+   "chyba": "Objem válce je obsah podstavy (π · r²) krát výška."
+  }
+ },
+ "GEOB1_06": {
+  "kam": "Objem kvádru je součin všech tří rozměrů.",
+  "svit": [
+   "6 cm, 4 cm a 3 cm",
+   "objem"
+  ],
+  "zkus": {
+   "otazka": "Kvádr má rozměry 5 cm, 2 cm a 3 cm. Jaký je jeho objem?",
+   "moznosti": [
+    "10 cm³",
+    "30 cm³",
+    "62 cm³"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 5 · 2 · 3 = 30 cm³.",
+   "chyba": "Objem kvádru je součin všech tří rozměrů."
+  }
+ },
+ "GEOB1_07": {
+  "kam": "Objem krychle: hrana krát hrana krát hrana.",
+  "svit": [
+   "hranu 5 cm",
+   "objem"
+  ],
+  "zkus": {
+   "otazka": "Krychle má hranu 3 cm. Jaký je její objem?",
+   "moznosti": [
+    "9 cm³",
+    "27 cm³",
+    "54 cm³"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3 · 3 · 3 = 27 cm³.",
+   "chyba": "Objem krychle: hrana krát hrana krát hrana."
+  }
+ },
+ "GEOB1_08": {
+  "kam": "Objem válce je obsah podstavy (kruhu) krát výška.",
+  "svit": [
+   "poloměr podstavy 3 cm",
+   "výšku 6 cm"
+  ],
+  "zkus": {
+   "otazka": "Válec má poloměr podstavy 2 cm a výšku 5 cm. Jaký je jeho objem (π ≈ 3,14)?",
+   "moznosti": [
+    "31,4 cm³",
+    "62,8 cm³"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3,14 · 2² · 5 = 62,8 cm³.",
+   "chyba": "Objem válce je obsah podstavy (π · r²) krát výška."
+  }
+ },
+ "GEOB2_02": {
+  "kam": "Pozor na „nemá víko“: kolik stěn má nádrž doopravdy?",
+  "svit": [
+   "hranu 3 m",
+   "nemá víko"
+  ],
+  "zkus": {
+   "otazka": "Krabice tvaru krychle bez víka má hranu 2 dm. Kolik dm² kartonu je potřeba?",
+   "moznosti": [
+    "8 dm²",
+    "20 dm²",
+    "24 dm²"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 5 stěn po 4 dm² = 20 dm².",
+   "chyba": "Bez víka je stěn jen 5, každá má 2 · 2 dm²."
+  }
+ },
+ "GEOB2_03": {
+  "kam": "Nejdřív povrch kvádru (všech šest stěn). K němu přičti 10 % na přeložení.",
+  "svit": [
+   "5 cm, 3 cm a 2 cm",
+   "10 % z celkové plochy"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 50 cm² a k tomu 10 % navíc?",
+   "moznosti": [
+    "55 cm²",
+    "60 cm²",
+    "50,1 cm²"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 10 % z 50 je 5, celkem 55 cm².",
+   "chyba": "10 % je desetina: 50 : 10 = 5. Přičti ji."
+  }
+ },
+ "GEOB2_04": {
+  "kam": "Plech je potřeba na dvě kruhové podstavy a na plášť (rozvinutý obdélník).",
+  "svit": [
+   "poloměr podstavy 2 cm",
+   "výšku 5 cm",
+   "obě podstavy + plášť"
+  ],
+  "zkus": {
+   "otazka": "Válec má poloměr 1 cm. Jaký obsah mají obě podstavy dohromady (π ≈ 3,14)?",
+   "moznosti": [
+    "3,14 cm²",
+    "6,28 cm²",
+    "12,56 cm²"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2 · 3,14 · 1² = 6,28 cm².",
+   "chyba": "Jedna podstava je π · r², podstavy jsou dvě."
+  }
+ },
+ "GEOB2_10": {
+  "kam": "Spočítej objem celého akvária a převeď ho na litry. Napustí se jen 80 %.",
+  "svit": [
+   "50 cm, 40 cm a 30 cm",
+   "80 % výšky"
+  ],
+  "zkus": {
+   "otazka": "Kolik litrů je 30 000 cm³?",
+   "moznosti": [
+    "3 l",
+    "30 l",
+    "300 l"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 1 l = 1 000 cm³, 30 000 : 1 000 = 30 l.",
+   "chyba": "Vyděl tisícem, protože 1 l = 1 000 cm³."
+  }
+ },
+ "GEOB3_02": {
+  "kam": "Podstavy mají oba hranoly stejné. Rozdíl povrchů je tedy jen v plášti.",
+  "svit": [
+   "o 96 cm² větší",
+   "a = 4 cm"
+  ],
+  "zkus": {
+   "otazka": "Hranol má čtvercovou podstavu se stranou 3 cm a výšku v. Jaký obsah má plášť?",
+   "moznosti": [
+    "3 · v",
+    "9 · v",
+    "12 · v"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 4 obdélníky po 3 · v.",
+   "chyba": "Plášť tvoří 4 obdélníky, každý má strany 3 cm a v."
+  }
+ },
+ "GEOB3_03": {
+  "kam": "U každé krychličky zvlášť: kolik čtverečků povrchu zmizí a kolik nových se odkryje?",
+  "svit": [
+   "jedna z jednoho vrcholu krychle",
+   "druhá z prostředku jedné hrany"
+  ],
+  "zkus": {
+   "otazka": "Z rohu krychle vyřízneš malou krychličku. Jak se změní povrch?",
+   "moznosti": [
+    "zmenší se",
+    "zvětší se",
+    "nezmění se"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 3 stěny zmizí a 3 stejné se odkryjí uvnitř.",
+   "chyba": "Spočítej, kolik stěn zmizí a kolik nových přibude."
+  }
+ },
+ "GEOB3_04": {
+  "kam": "Spočítej krychličky v každém tělese. Procenta počítáš z tělesa, se kterým porovnáváš (tady A).",
+  "svit": [
+   "objem tělesa B větší než objem tělesa A"
+  ],
+  "zkus": {
+   "otazka": "Jedno těleso má 10 krychliček, druhé 12. O kolik procent je druhé větší?",
+   "moznosti": [
+    "o 2 %",
+    "o 17 %",
+    "o 20 %"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 2 z 10 je 20 %.",
+   "chyba": "Rozdíl (2) porovnej s menším tělesem (10)."
+  }
+ },
+ "GEOB3_05": {
+  "kam": "Spočítej krychličky v každém tělese. Procenta počítáš z tělesa, se kterým porovnáváš (tady C).",
+  "svit": [
+   "objem tělesa A menší než objem tělesa C"
+  ],
+  "zkus": {
+   "otazka": "Jedno těleso má 15 krychliček, druhé 20. O kolik procent je první menší?",
+   "moznosti": [
+    "o 5 %",
+    "o 25 %",
+    "o 33 %"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 5 z 20 je 25 %.",
+   "chyba": "Rozdíl (5) porovnej s tělesem, se kterým srovnáváš (20)."
+  }
+ },
+ "GEOB3_06": {
+  "kam": "Z objemu zjisti hranu krychle. Pak délku hranolu (o polovinu delší) a rozměry celého kvádru.",
+  "svit": [
+   "objemu 64 cm³",
+   "o polovinu delší"
+  ],
+  "zkus": {
+   "otazka": "Krychle má objem 27 cm³. Jak dlouhá je její hrana?",
+   "moznosti": [
+    "3 cm",
+    "9 cm",
+    "13,5 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 3 · 3 · 3 = 27.",
+   "chyba": "Hledej číslo, které krát samo sebe třikrát dá 27."
+  }
+ },
+ "G06_18": {
+  "kam": "Objem krychle: hrana krát hrana krát hrana.",
+  "svit": [
+   "hranu dlouhou 4 cm",
+   "objem"
+  ],
+  "zkus": {
+   "otazka": "Krychle má hranu 5 cm. Jaký je její objem?",
+   "moznosti": [
+    "15 cm³",
+    "125 cm³",
+    "150 cm³"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 5 · 5 · 5 = 125 cm³.",
+   "chyba": "Objem krychle: hrana krát hrana krát hrana."
+  },
+  "kroky": [
+   "Objem krychle: V = a · a · a.",
+   "V = 4 · 4 · 4.",
+   "V = 64 cm³."
+  ]
+ },
+ "G06_19": {
+  "kam": "Objem kvádru je součin všech tří rozměrů.",
+  "svit": [
+   "5 cm, 3 cm a 2 cm",
+   "objem"
+  ],
+  "zkus": {
+   "otazka": "Kvádr má rozměry 4 cm, 3 cm a 2 cm. Jaký je jeho objem?",
+   "moznosti": [
+    "9 cm³",
+    "24 cm³",
+    "52 cm³"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 4 · 3 · 2 = 24 cm³.",
+   "chyba": "Objem kvádru je součin všech tří rozměrů."
+  },
+  "kroky": [
+   "Objem kvádru: V = a · b · c.",
+   "V = 5 · 3 · 2.",
+   "V = 30 cm³."
+  ]
+ },
+ "G06_20": {
+  "kam": "Povrch je plocha všech šesti stěn. Krychle má všechny stěny stejné.",
+  "svit": [
+   "hranu dlouhou 3 cm",
+   "povrch"
+  ],
+  "zkus": {
+   "otazka": "Krychle má hranu 4 cm. Jaký je její povrch?",
+   "moznosti": [
+    "64 cm²",
+    "96 cm²"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 6 · 4² = 96 cm².",
+   "chyba": "Krychle má 6 stejných čtvercových stěn: 6 · a · a."
+  },
+  "kroky": [
+   "Povrch krychle: S = 6 · a² (šest stejných čtvercových stěn).",
+   "S = 6 · 3² = 6 · 9.",
+   "S = 54 cm²."
+  ]
+ },
+ "t07_01": {
+  "kam": "Objem kvádru je součin všech tří rozměrů.",
+  "svit": [
+   "5 cm × 4 cm × 3 cm"
+  ],
+  "zkus": {
+   "otazka": "Kvádr má rozměry 6 cm, 2 cm a 3 cm. Jaký je jeho objem?",
+   "moznosti": [
+    "11 cm³",
+    "36 cm³",
+    "72 cm³"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 6 · 2 · 3 = 36 cm³.",
+   "chyba": "Objem kvádru je součin všech tří rozměrů."
+  },
+  "kroky": [
+   "Objem kvádru: V = a · b · c.",
+   "V = 5 · 4 · 3.",
+   "V = 60 cm³."
+  ]
+ },
+ "t07_02": {
+  "kam": "Kvádr má šest stěn, vždy dvě protější jsou stejné. Spočítej tři různé stěny, sečti a zdvojnásob.",
+  "svit": [
+   "6 cm × 4 cm × 3 cm",
+   "povrch"
+  ],
+  "zkus": {
+   "otazka": "Kvádr má rozměry 3 cm, 2 cm a 1 cm. Jaký je jeho povrch?",
+   "moznosti": [
+    "6 cm²",
+    "11 cm²",
+    "22 cm²"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 2 · (6 + 2 + 3) = 22 cm².",
+   "chyba": "Tři různé stěny sečti a zdvojnásob, protější stěny jsou stejné."
+  }
+ },
+ "t07_03": {
+  "kam": "Počítáš dvě věci: objem (kolik se vejde dovnitř) a povrch (plocha všech šesti stěn).",
+  "svit": [
+   "stranu 4 cm",
+   "objem a povrch"
+  ],
+  "zkus": {
+   "otazka": "Krychle má hranu 2 cm. Jaký je její povrch?",
+   "moznosti": [
+    "8 cm²",
+    "16 cm²",
+    "24 cm²"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 6 · 2² = 24 cm².",
+   "chyba": "Krychle má 6 stejných čtvercových stěn: 6 · a · a."
+  },
+  "kroky": [
+   "Objem krychle: V = a³. Povrch: S = 6 · a².",
+   "V = 4 · 4 · 4 = 64 cm³.",
+   "S = 6 · 16 = 96 cm²."
+  ]
+ },
+ "t07_04": {
+  "kam": "Objem válce je obsah podstavy (kruhu) krát výška.",
+  "svit": [
+   "poloměr podstavy 3 cm",
+   "výšku 10 cm"
+  ],
+  "zkus": {
+   "otazka": "Válec má poloměr podstavy 2 cm a výšku 5 cm. Jaký je jeho objem (π ≈ 3,14)?",
+   "moznosti": [
+    "31,4 cm³",
+    "62,8 cm³"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3,14 · 2² · 5 = 62,8 cm³.",
+   "chyba": "Objem válce je obsah podstavy (π · r²) krát výška."
+  },
+  "kroky": [
+   "Objem válce: V = π · r² · v (obsah podstavy krát výška).",
+   "V = 3,14 · 3² · 10 = 3,14 · 9 · 10.",
+   "V = 282,6 cm³."
+  ]
+ },
+ "t07_05": {
+  "kam": "Povrch válce: dvě kruhové podstavy a plášť (obvod podstavy krát výška).",
+  "svit": [
+   "poloměr 5 cm",
+   "výšku 8 cm",
+   "celkový povrch"
+  ],
+  "zkus": {
+   "otazka": "Válec má poloměr 1 cm a výšku 5 cm. Jaký obsah má plášť (π ≈ 3,14)?",
+   "moznosti": [
+    "15,7 cm²",
+    "3,14 cm²",
+    "31,4 cm²"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 2 · 3,14 · 1 · 5 = 31,4 cm².",
+   "chyba": "Plášť je obvod podstavy (2 · π · r) krát výška."
+  }
+ },
+ "t07_06": {
+  "kam": "Objem hranolu je obsah podstavy krát výška hranolu. Podstava je tady trojúhelník.",
+  "svit": [
+   "trojúhelníkovou podstavu (a=6 cm, h=4 cm)",
+   "výšku 10 cm"
+  ],
+  "zkus": {
+   "otazka": "Hranol má podstavu o obsahu 5 cm² a výšku 8 cm. Jaký má objem?",
+   "moznosti": [
+    "13 cm³",
+    "20 cm³",
+    "40 cm³"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 5 · 8 = 40 cm³.",
+   "chyba": "Obsah podstavy vynásob výškou hranolu."
+  },
+  "kroky": [
+   "Objem hranolu: V = obsah podstavy · výška hranolu.",
+   "Podstava (trojúhelník): S = (6 · 4) : 2 = 12 cm².",
+   "V = 12 · 10 = 120 cm³."
+  ]
+ },
+ "t07_07": {
+  "kam": "Spočítej objem a převeď na litry. Nejsnáz převedeš rozměry rovnou na decimetry, protože 1 l = 1 dm³.",
+  "svit": [
+   "60 cm × 30 cm × 40 cm",
+   "1 litr = 1 dm³"
+  ],
+  "zkus": {
+   "otazka": "Kolik dm je 50 cm?",
+   "moznosti": [
+    "5 dm",
+    "50 dm",
+    "0,5 dm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 1 dm = 10 cm.",
+   "chyba": "1 dm = 10 cm, vyděl deseti."
+  },
+  "kroky": [
+   "Převedeme rozměry na decimetry: 6 dm, 3 dm a 4 dm.",
+   "V = 6 · 3 · 4 dm³.",
+   "V = 72 dm³ = 72 litrů."
+  ]
+ },
+ "t07_08": {
+  "kam": "Povrch krychle je šest stejných stěn. Nejdřív zjisti obsah jedné stěny.",
+  "svit": [
+   "Povrch krychle je 150 cm²"
+  ],
+  "zkus": {
+   "otazka": "Krychle má povrch 54 cm². Jaký obsah má jedna stěna?",
+   "moznosti": [
+    "6 cm²",
+    "9 cm²",
+    "27 cm²"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 54 : 6 = 9 cm².",
+   "chyba": "Povrch vyděl šesti."
+  }
+ },
+ "t07_09": {
+  "kam": "Kužel má třetinový objem oproti válci se stejnou podstavou a výškou.",
+  "svit": [
+   "poloměr podstavy 3 cm",
+   "výšku 7 cm"
+  ],
+  "zkus": {
+   "otazka": "Válec má objem 60 cm³. Jaký objem má kužel se stejnou podstavou i výškou?",
+   "moznosti": [
+    "20 cm³",
+    "30 cm³",
+    "180 cm³"
+   ],
+   "spravna": 0,
+   "ok": "Ano, kužel je třetina válce.",
+   "chyba": "Objem válce vyděl třemi."
+  }
+ },
+ "t07_10": {
+  "kam": "Objem koule: čtyři třetiny krát π krát poloměr na třetí.",
+  "svit": [
+   "poloměr 6 cm"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 2³?",
+   "moznosti": [
+    "4",
+    "6",
+    "8"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 2 · 2 · 2 = 8.",
+   "chyba": "Na třetí znamená vynásobit číslo samo sebou třikrát."
+  },
+  "kroky": [
+   "Objem koule: V = 4/3 · π · r³.",
+   "r³ = 6 · 6 · 6 = 216, V = 4/3 · 3,14 · 216.",
+   "V = 904,32 cm³."
+  ]
+ },
+ "t07_11": {
+  "kam": "Objem je obsah podstavy krát výška. Nejdřív zjisti obsah čtvercové podstavy.",
+  "svit": [
+   "čtvercovou podstavu",
+   "výšku 12 cm",
+   "432 cm³"
+  ],
+  "zkus": {
+   "otazka": "Kvádr má výšku 5 cm a objem 80 cm³. Jaký obsah má podstava?",
+   "moznosti": [
+    "16 cm²",
+    "75 cm²",
+    "400 cm²"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 80 : 5 = 16 cm².",
+   "chyba": "Objem vyděl výškou."
+  },
+  "kroky": [
+   "Objem: V = a² · v, tedy 432 = a² · 12.",
+   "Obsah podstavy: a² = 432 : 12 = 36 cm².",
+   "a = √36 = 6 cm."
+  ]
+ },
+ "t07_12": {
+  "kam": "Povrch jehlanu je podstava (čtverec) a čtyři stejné trojúhelníkové stěny. Výška stěny je výška těch trojúhelníků.",
+  "svit": [
+   "stranu podstavy 6 cm",
+   "výšku stěny (apotéma) 5 cm"
+  ],
+  "zkus": {
+   "otazka": "Trojúhelníková stěna má základnu 4 cm a výšku 3 cm. Jaký má obsah?",
+   "moznosti": [
+    "6 cm²",
+    "7 cm²",
+    "12 cm²"
+   ],
+   "spravna": 0,
+   "ok": "Ano: (4 · 3) : 2 = 6 cm².",
+   "chyba": "Obsah trojúhelníku: (základna · výška) : 2."
+  }
+ },
+ "t07_13": {
+  "kam": "Natírá se jen plášť a dno, víko ne. Plochu převeď na m², teprve pak počítej barvu.",
+  "svit": [
+   "průměr 20 cm",
+   "výšku 30 cm",
+   "vnějšího pláště a dna",
+   "pokryje 5 m²"
+  ],
+  "zkus": {
+   "otazka": "Kolik m² je 5 000 cm²?",
+   "moznosti": [
+    "5 m²",
+    "50 m²",
+    "0,5 m²"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1 m² = 10 000 cm².",
+   "chyba": "1 m² = 10 000 cm², vyděl deseti tisíci."
+  }
+ },
+ "t07_14": {
+  "kam": "Krabička je uzavřená, má všech šest stěn. Protější stěny jsou stejné.",
+  "svit": [
+   "10 × 6 × 4 cm",
+   "uzavřené"
+  ],
+  "zkus": {
+   "otazka": "Kvádr má rozměry 3 cm, 2 cm a 1 cm. Jaký je jeho povrch?",
+   "moznosti": [
+    "6 cm²",
+    "11 cm²",
+    "22 cm²"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 2 · (6 + 2 + 3) = 22 cm².",
+   "chyba": "Tři různé stěny sečti a zdvojnásob, protější stěny jsou stejné."
+  }
+ },
+ "t07_15": {
+  "kam": "Objem vody se přelitím nezmění. Spočítej ho a pak zjisti, do jaké výšky ho válec pojme.",
+  "svit": [
+   "15 × 10 × 8 cm",
+   "poloměru 5 cm"
+  ],
+  "zkus": {
+   "otazka": "Do válce s podstavou 10 cm² naliješ 50 cm³ vody. Jak vysoko bude hladina?",
+   "moznosti": [
+    "5 cm",
+    "40 cm",
+    "500 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 50 : 10 = 5 cm.",
+   "chyba": "Objem vyděl obsahem podstavy."
+  }
+ },
+ "t07_16": {
+  "kam": "Hladina stoupne o tolik vody, kolik kulička vytlačí, tedy o její objem. Ten se rozprostře po podstavě válce.",
+  "svit": [
+   "poloměru 3 cm",
+   "r = 6 cm"
+  ],
+  "zkus": {
+   "otazka": "Do válce s podstavou 20 cm² ponoříš kámen o objemu 60 cm³. O kolik stoupne hladina?",
+   "moznosti": [
+    "3 cm",
+    "40 cm",
+    "1 200 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 60 : 20 = 3 cm.",
+   "chyba": "Objem kamene vyděl obsahem podstavy válce."
+  }
+ },
+ "t07_17": {
+  "kam": "Krychle má šest stejných stěn. Jakou část povrchu tvoří jedna z nich? Pak ji převeď na procenta.",
+  "svit": [
+   "objem 125 cm³",
+   "jedna stěna"
+  ],
+  "zkus": {
+   "otazka": "Kolik procent je čtvrtina celku?",
+   "moznosti": [
+    "4 %",
+    "25 %",
+    "40 %"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 1 : 4 = 0,25 = 25 %.",
+   "chyba": "Vyděl 1 : 4 a vynásob stem."
+  }
+ },
+ "t07_18": {
+  "kam": "Objem jehlanu je třetina hranolu se stejnou podstavou a výškou.",
+  "svit": [
+   "podstavu 8 × 8 cm",
+   "výšku 6 cm"
+  ],
+  "zkus": {
+   "otazka": "Jehlan má čtvercovou podstavu se stranou 3 cm a výšku 4 cm. Jaký je jeho objem?",
+   "moznosti": [
+    "12 cm³",
+    "18 cm³",
+    "36 cm³"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 9 · 4 : 3 = 12 cm³.",
+   "chyba": "Jehlan má třetinu objemu hranolu: obsah podstavy · výška : 3."
+  }
+ },
+ "t07_19": {
+  "kam": "Povrch kužele je podstava a plášť. Na plášť potřebuješ stranu kužele, najdeš ji Pythagorovou větou z poloměru a výšky.",
+  "svit": [
+   "poloměr podstavy 5 cm",
+   "výšku 12 cm",
+   "celkový povrch"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má odvěsny 6 cm a 8 cm. Jak dlouhá je přepona?",
+   "moznosti": [
+    "10 cm",
+    "14 cm",
+    "100 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 6² + 8² = 100, odmocnina je 10.",
+   "chyba": "Odvěsny dej na druhou, sečti a z výsledku udělej odmocninu."
+  }
+ },
+ "t07_20": {
+  "kam": "Těleso rozděl na dvě části: kvádr a jehlan. Spočítej objem každé zvlášť a sečti.",
+  "svit": [
+   "kvádru (10×6×4 cm)",
+   "jehlan (podstava 6×6 cm, výška 3 cm)"
+  ],
+  "zkus": {
+   "otazka": "Jehlan má čtvercovou podstavu se stranou 3 cm a výšku 5 cm. Jaký je jeho objem?",
+   "moznosti": [
+    "15 cm³",
+    "45 cm³",
+    "22,5 cm³"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 9 · 5 : 3 = 15 cm³.",
+   "chyba": "Jehlan má třetinu objemu hranolu: obsah podstavy · výška : 3."
+  }
+ }
+}

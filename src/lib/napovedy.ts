@@ -17,7 +17,7 @@ import { kamAutomaticky } from "./napovedy-auto";
  *   - úroveň (lib/adaptivni.ts): 1. stupeň se do „3 správně za sebou“ počítá, od 2. stupně úroveň neposouvá ani nesráží.
  *
  * Text „kam se dívat“, co rozsvítit a „Zkus sám“ jsou v src/data/napovedy/<tema>.json (doplňují se po dávkách,
- * první zlomky). Úloha bez zápisu bere 1. stupeň z tipů k tématu a další stupně z dnešního postupu.
+ * první zlomky, druhá geometrie). Úloha bez zápisu bere 1. stupeň z tipů k tématu a další stupně z dnešního postupu.
  */
 
 export type DruhStupne = "kam" | "krok" | "postup" | "reseni";
@@ -154,6 +154,7 @@ export function rozdelProSvit(text: string, svit: string[]): [string, boolean][]
 /** Témata se zápisy nápověd: soubor se načte, až ho trénink potřebuje (nezvětšuje první načtení stránky). */
 const SOUBORY: Record<string, () => Promise<{ default: unknown }>> = {
   zlomky: () => import("@/data/napovedy/zlomky.json"),
+  geometrie: () => import("@/data/napovedy/geometrie.json"),
 };
 const cache = new Map<string, Promise<NapovedyTematu>>();
 /** Načte zápisy nápověd tématu (prázdné, když téma ještě žádné nemá). */
