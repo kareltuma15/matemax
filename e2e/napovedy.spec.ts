@@ -130,7 +130,7 @@ test("geometrie: lichoběžník radí základny a výšku, rozsvítí údaje v z
   await expect(page.locator("mark.napoveda-svit").first()).toContainText("základny 12 cm a 8 cm");
   await tl.click();
   await expect(page.getByTestId("napoveda-zkus")).toBeVisible();
-  await page.getByTestId("napoveda-zkus").getByRole("button").filter({ hasText: "32 cm²" }).click();
+  await page.getByTestId("napoveda-zkus").getByRole("button").filter({ hasText: /^32/ }).click();
   await expect(page.getByTestId("napoveda-zkus")).toContainText("Ano");
   await tl.click();
   await expect(page.getByTestId("napoveda-stupen-3")).toContainText("dopočítej sám");
