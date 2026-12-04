@@ -6,8 +6,6 @@ import { krystaly, type SbirkaStav } from "@/lib/sbirka";
 import { coPoslat, serie, ZACATEK_SEZONY } from "./rozhodnuti";
 import { emailovyStav, posliEmailZakovi } from "./odeslat";
 import type { DataZaka, EmailZaka } from "./katalog";
-import { posledniSouhlasy } from "../soukromi-server";
-import { smiOslovovat } from "../ochrana";
 
 /**
  * Denní běh připomínek (cron 16:00). Projde účty z letošní sezóny, z tréninků a diagnostiky rozhodne, kdo dostane
@@ -61,9 +59,6 @@ export async function denniBeh(nanecisto: boolean): Promise<{ dnes: string; polo
   const diagUctu = new Map<string, string>();
   for (const d of diagnostiky) if (ids.has(d.user_id) && !diagUctu.has(d.user_id)) diagUctu.set(d.user_id, pragueDateStr(new Date(d.updated_at)));
 
-  // Žáci mladší 15 let a bez odpovědi na věk dostanou připomínky jen se souhlasem rodiče (Karel 3. 12. 2026)
-  const souhlasyRodicu = await posledniSouhlasy("rodic");
-
   const polozky: PolozkaBehu[] = [];
   for (const u of uzivatele) {
     if (!u.email) continue;
@@ -76,7 +71,6 @@ export async function denniBeh(nanecisto: boolean): Promise<{ dnes: string; polo
       treninky: dny,
       stav: emailovyStav(u),
       dnes, ted,
-      smiOslovovat: smiOslovovat(u.user_metadata, souhlasyRodicu.get(u.id) === true),
     });
     if (!posle) continue;
     const trida = tridaUzivatele(u);

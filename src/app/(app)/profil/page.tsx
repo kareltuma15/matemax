@@ -390,7 +390,6 @@ export default function ProfilPage() {
     setLoading(false);
   }, []);
 
-  const [notifRodic, setNotifRodic] = useState(false);
   async function handleEnableNotifs() {
     if (!("Notification" in window)) return;
     setNotifState("loading");
@@ -413,8 +412,6 @@ export default function ProfilPage() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ subscription: sub.toJSON(), userId }),
         });
-        // Mladší 15 let bez souhlasu rodiče: server odběr odmítne (lib/ochrana.ts)
-        if (res.status === 403) { await sub.unsubscribe().catch(() => {}); setNotifRodic(true); setNotifState("default"); return; }
         if (!res.ok) throw new Error(`push-subscribe ${res.status}`);
       } else {
         await reg.showNotification("MateMax", {
@@ -1184,8 +1181,6 @@ export default function ProfilPage() {
               {notifState === "default" && <span className="text-slate-300 text-lg">→</span>}
             </button>
           )}
-
-          {notifRodic && <p className="px-4 pb-3 -mt-1 text-xs text-slate-500" role="status">Upozornění ti zapne rodič: u mladších 15 let jen s jeho souhlasem. Pozvi ho v části Týdenní report pro rodiče.</p>}
 
           {/* Notifikace nejsou v tomhle prohlížeči dostupné — řekni proč, ať to není jen „chybějící tlačítko".
               iPhone: web push funguje jen z aplikace přidané na plochu (iOS 16.4+), ne v běžné záložce Safari. */}

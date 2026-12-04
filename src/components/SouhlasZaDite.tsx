@@ -38,13 +38,13 @@ export default function SouhlasZaDite() {
   return (
     <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 flex flex-col gap-3" data-testid="souhlas-za-dite">
       <div>
-        <p className="text-sm font-bold" style={{ color: "var(--text-primary)" }}>Připomínky a tipy pro dítě</p>
-        <p className="text-xs text-slate-500 mt-1 leading-snug">Dětem mladším 15 let posíláme připomínky tréninku, tipy e-mailem a upozornění v telefonu jen se souhlasem rodiče. Souhlas můžete kdykoli odvolat.</p>
+        <p className="text-sm font-bold" style={{ color: "var(--text-primary)" }}>Tipy a novinky pro dítě</p>
+        <p className="text-xs text-slate-500 mt-1 leading-snug">Tipy a novinky e-mailem (nové úlohy, soutěže, tipy k přijímačkám) posíláme dětem jen se souhlasem rodiče. Souhlas můžete kdykoli odvolat. Připomínky tréninku si dítě vypíná samo v profilu.</p>
       </div>
       {deti.map((d) => (
         <label key={d.id} className="flex items-center justify-between gap-3 py-1 cursor-pointer">
-          <span className="text-sm text-slate-700">{d.jmeno}{!d.pod15 && <span className="text-xs text-slate-400"> · 15 let a víc, rozhoduje samo</span>}</span>
-          <input type="checkbox" checked={d.souhlas} disabled={uklada === d.id} onChange={(e) => void zmen(d, e.target.checked)} className="h-5 w-5 accent-[#2E6DA4]" aria-label={`Souhlas s připomínkami a tipy pro ${d.jmeno}`} />
+          <span className="text-sm text-slate-700">{d.jmeno}</span>
+          <input type="checkbox" checked={d.souhlas} disabled={uklada === d.id} onChange={(e) => void zmen(d, e.target.checked)} className="h-5 w-5 accent-[#2E6DA4]" aria-label={`Souhlas s tipy a novinkami pro ${d.jmeno}`} />
         </label>
       ))}
       {chyba && <p className="text-xs text-red-600">{chyba}</p>}

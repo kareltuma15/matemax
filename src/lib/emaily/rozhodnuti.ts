@@ -34,8 +34,6 @@ export interface VstupRozhodnuti {
   dnes: string;
   /** Teď (ISO), kvůli stropu za 7 dní. */
   ted: string;
-  /** Smí appka žáka oslovovat (od 15 let, mladší jen se souhlasem rodiče, lib/ochrana.ts). Bez údaje = smí. */
-  smiOslovovat?: boolean;
 }
 
 export function rozdilDni(od: string, do_: string): number {
@@ -53,7 +51,7 @@ export function serie(treninky: string[]): number {
 
 export function coPoslat(v: VstupRozhodnuti): EmailZaka | null {
   const { stav, dnes } = v;
-  if (stav.odhlaseno || v.testovaci || !v.emailPotvrzen || v.smiOslovovat === false) return null;
+  if (stav.odhlaseno || v.testovaci || !v.emailPotvrzen) return null;
   if (v.registrace < ZACATEK_SEZONY) return null;
 
   const tyden = Date.parse(v.ted) - 7 * 86400000;

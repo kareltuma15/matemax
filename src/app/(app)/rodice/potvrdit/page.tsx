@@ -13,7 +13,7 @@ function Obsah() {
   const t = useSearchParams().get("t") ?? "";
   const [stav, setStav] = useState<"ceka" | "posila" | "hotovo" | "chyba">("ceka");
   const [chyba, setChyba] = useState("");
-  // Souhlas za dítě mladší 15 let s připomínkami, tipy a upozorněními (Karel 3. 12. 2026), nepovinný
+  // Souhlas za dítě s tipy a novinkami e-mailem (Karel 4. 12. 2026), nepovinný
   const [souhlas, setSouhlas] = useState(false);
 
   async function potvrdit() {
@@ -49,7 +49,7 @@ function Obsah() {
           )}
           <label className="flex items-start gap-2.5 text-sm leading-snug cursor-pointer rounded-xl p-3" style={{ background: "#F3F5FB", color: "var(--text-primary)" }} data-testid="rodice-souhlas">
             <input type="checkbox" checked={souhlas} onChange={(e) => setSouhlas(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-[#0D1B3E]" />
-            <span>Souhlasím, aby MateMax mému dítěti posílal připomínky tréninku a tipy e-mailem a upozornění v telefonu. <span style={{ color: "var(--text-muted)" }}>(nepovinné, u dětí mladších 15 let bez souhlasu rodiče nic z toho nechodí; odvolat jde v Nastavení reportů)</span></span>
+            <span>Souhlasím, aby MateMax mému dítěti posílal tipy a novinky e-mailem (nové úlohy, soutěže, tipy k přijímačkám). <span style={{ color: "var(--text-muted)" }}>(nepovinné, bez souhlasu rodiče je dětem neposíláme; odvolat jde v Nastavení reportů)</span></span>
           </label>
           <button
             type="button"

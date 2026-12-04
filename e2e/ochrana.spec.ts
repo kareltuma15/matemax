@@ -16,11 +16,10 @@ test.describe("pravidla (bez prohlížeče)", () => {
     expect(smiOslovovat({ vek15: false }, true)).toBe(true);
   });
 
-  test("připomínky e-mailem: bez souhlasu (pod 15 let) nic, jinak beze změny", () => {
+  test("připomínky e-mailem jsou součást služby: chodí i bez souhlasu rodiče, jen odhlášení je zastaví (varianta 2)", () => {
     const v = { registrace: "2026-11-20", emailPotvrzen: true, testovaci: false, diagnostika: null, treninky: [], stav: {}, dnes: "2026-11-24", ted: "2026-11-24T15:00:00Z" };
     expect(coPoslat(v)).toBe("nezacal");
-    expect(coPoslat({ ...v, smiOslovovat: true })).toBe("nezacal");
-    expect(coPoslat({ ...v, smiOslovovat: false })).toBe(null);
+    expect(coPoslat({ ...v, stav: { odhlaseno: true } })).toBe(null);
   });
 
   test("3 roky bez aktivity: 30 dní předem upozornit, smazat až po upozornění bez nové aktivity", () => {
@@ -73,7 +72,7 @@ async function falesneSoukromi(page: Page, vychozi: Record<string, unknown>) {
   return akce;
 }
 
-test("profil: bez souhlasu rodiče jsou novinky a připomínky vypnuté s vysvětlením (všichni jako mladší 15 let)", async ({ page, context }) => {
+test("profil: bez souhlasu rodiče jsou novinky vypnuté s vysvětlením, připomínky jdou vypnout vždy (varianta 2)", async ({ page, context }) => {
   await falesnaRelace(context);
   await falesneSoukromi(page, {});
   await page.goto("/nahled?soukromi=1");
@@ -82,7 +81,9 @@ test("profil: bez souhlasu rodiče jsou novinky a připomínky vypnuté s vysvě
   await expect(page.getByTestId("soukromi-vek")).toHaveCount(0);
   await expect(page.getByTestId("soukromi-rodic")).toContainText("zapne rodič");
   await expect(page.getByTestId("prepinac-novinky")).toBeDisabled();
-  await expect(page.getByTestId("prepinac-pripominky")).toBeDisabled();
+  await expect(page.getByTestId("prepinac-pripominky")).toBeEnabled();
+  await page.getByTestId("prepinac-pripominky").click();
+  await expect(page.getByTestId("prepinac-pripominky")).toHaveAttribute("aria-checked", "false");
 });
 
 test("profil: se souhlasem rodiče jdou novinky a připomínky přepnout", async ({ page, context }) => {

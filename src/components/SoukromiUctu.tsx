@@ -48,7 +48,8 @@ function Prepinac({ id, zapnuto, zakazano, onZmena, popis }: { id: string; zapnu
 
 /**
  * Profil → Soukromí a e-maily (Karel 3. 12. 2026): tipy a novinky, připomínky tréninku, upozornění v telefonu.
- * Všechny žáky bereme jako mladší 15 let (Karel 4. 12. 2026): připomínky, tipy a upozornění jen se souhlasem rodiče.
+ * Všechny žáky bereme jako mladší 15 let (Karel 4. 12. 2026): tipy a novinky jen se souhlasem rodiče, připomínky
+ * tréninku a upozornění jsou součást služby a jdou vypnout.
  */
 export default function SoukromiUctu() {
   const { stav, chyba, zmen } = useSoukromi();
@@ -66,7 +67,7 @@ export default function SoukromiUctu() {
       <div className="px-4 pt-4 pb-1 text-xs font-extrabold uppercase tracking-wider text-slate-400">Soukromí a e-maily</div>
 
       {!stav.smiOslovovat && (
-        <p className="px-4 pb-1 text-xs text-slate-500 leading-snug" data-testid="soukromi-rodic">Připomínky tréninku, tipy a upozornění v telefonu ti zapne rodič. Stačí, když ho pozveš v části Týdenní report pro rodiče a při potvrzení zaškrtne souhlas.</p>
+        <p className="px-4 pb-1 text-xs text-slate-500 leading-snug" data-testid="soukromi-rodic">Tipy a novinky e-mailem ti zapne rodič. Stačí, když ho pozveš v části Týdenní report pro rodiče a při potvrzení zaškrtne souhlas.</p>
       )}
 
       <div className={radek}>
@@ -85,10 +86,10 @@ export default function SoukromiUctu() {
           <span className="text-xl">⏰</span>
           <div>
             <p className="text-sm font-semibold text-slate-800">Připomínky tréninku e-mailem</p>
-            <p className="text-xs text-slate-400">{bezRodice ? "Jen se souhlasem rodiče" : "Když pár dní netrénuješ, Hexík ti připomene"}</p>
+            <p className="text-xs text-slate-400">Když pár dní netrénuješ, Hexík ti připomene</p>
           </div>
         </div>
-        <Prepinac id="prepinac-pripominky" popis="Připomínky tréninku e-mailem" zapnuto={!stav.pripominkyOdhlaseny && !bezRodice} zakazano={bezRodice} onZmena={(v) => void zmen({ akce: "pripominky", odhlaseno: !v })} />
+        <Prepinac id="prepinac-pripominky" popis="Připomínky tréninku e-mailem" zapnuto={!stav.pripominkyOdhlaseny} onZmena={(v) => void zmen({ akce: "pripominky", odhlaseno: !v })} />
       </div>
 
       {stav.zarizeniSUpozornenim > 0 && (

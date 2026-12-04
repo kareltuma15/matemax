@@ -2,9 +2,10 @@
  * Ochrana osobních údajů (Karel 3. 12. 2026, zásady na matematika-snadno.cz/ochrana-osobnich-udaju).
  * Čistá logika bez databáze, testuje e2e/ochrana.spec.ts.
  *
- *  - Věk: všechny žáky bereme jako mladší 15 let (Karel 4. 12. 2026, bez otázky na věk). Souhlas s připomínkami,
- *    novinkami a upozorněními dává rodič (souhlasy, druh „rodic“, udělil „rodic“). user_metadata.vek15 = true
- *    by šlo nastavit ručně (žák, který prokazatelně má 15 let), appka se na věk neptá.
+ *  - Věk: všechny žáky bereme jako mladší 15 let (Karel 4. 12. 2026, bez otázky na věk). Souhlas s tipy a novinkami
+ *    e-mailem (marketing) dává rodič (souhlasy, druh „rodic“, udělil „rodic“). Připomínky tréninku e-mailem a upozornění
+ *    v telefonu jsou součást služby a žák je může kdykoli vypnout (varianta 2, Karel 4. 12. 2026).
+ *    user_metadata.vek15 = true by šlo nastavit ručně, appka se na věk neptá.
  *  - Neaktivní účty: 3 roky bez aktivity → 30 dní předem upozornění e-mailem, potom smazání (cron neaktivni-ucty).
  *  - Záznamy aktivity: mazání po 12 měsících (cron uklid-dat, zapne se až se zveřejněnými zásadami).
  */
@@ -58,11 +59,7 @@ export function vek15(meta: Record<string, unknown> | null | undefined): boolean
   return v === true ? true : v === false ? false : null;
 }
 
-/**
- * Smí appka žákovi posílat připomínky tréninku, novinky a nabízet upozornění v telefonu?
- * Od 15 let rozhoduje žák sám (připomínky jdou odhlásit, novinky jen se souhlasem). Pod 15 let a bez odpovědi
- * na věk jen se souhlasem rodiče.
- */
+/** Smí appka žákovi posílat tipy a novinky e-mailem? Jen se souhlasem rodiče (nebo u žáka, který má prokazatelně 15 let). */
 export function smiOslovovat(meta: Record<string, unknown> | null | undefined, souhlasRodice: boolean): boolean {
   return vek15(meta) === true || souhlasRodice;
 }
