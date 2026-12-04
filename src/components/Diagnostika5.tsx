@@ -123,11 +123,6 @@ export default function Diagnostika5() {
         remoteSyncDiagResults(uid, final5).catch(() => {});
         const weak = Object.values(final5).filter((v) => v.correct / v.total < DIAG_WEAK_BELOW).length;
         trackEvent(uid, "diagnostic_completed", { weak_topics: weak, trida: 5, urovne: Object.fromEntries(Object.entries(final5).map(([t, v]) => [t, urovenZDiagnostiky(v)])) }).catch(() => {});
-        fetch("/api/loops-event", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Authorization: `Bearer ${data.session.access_token}` },
-          body: JSON.stringify({ event: "diag_completed" }),
-        }).catch(() => {});
       });
     }
     seedCards(final5);

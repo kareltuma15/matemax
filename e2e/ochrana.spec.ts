@@ -7,7 +7,7 @@ import { TABULKY_ZAKA } from "../src/lib/smazani-uctu";
 // 3 roky bez aktivity, mazání záznamů po 12 měsících.
 
 test.describe("pravidla (bez prohlížeče)", () => {
-  test("věk: od 15 let rozhoduje žák, mladší a bez odpovědi jen se souhlasem rodiče", () => {
+  test("souhlas: bez údaje o věku (výchozí = mladší 15 let) jen se souhlasem rodiče", () => {
     expect(vek15({ vek15: true })).toBe(true);
     expect(vek15({})).toBe(null);
     expect(smiOslovovat({ vek15: true }, false)).toBe(true);
@@ -73,25 +73,29 @@ async function falesneSoukromi(page: Page, vychozi: Record<string, unknown>) {
   return akce;
 }
 
-test("profil: bez odpovědi na věk se zeptá, pod 15 let jsou novinky a připomínky vypnuté s vysvětlením; od 15 let jdou přepnout", async ({ page, context }) => {
+test("profil: bez souhlasu rodiče jsou novinky a připomínky vypnuté s vysvětlením (všichni jako mladší 15 let)", async ({ page, context }) => {
   await falesnaRelace(context);
-  const akce = await falesneSoukromi(page, {});
+  await falesneSoukromi(page, {});
   await page.goto("/nahled?soukromi=1");
   const s = page.getByTestId("soukromi-uctu");
   await expect(s).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByTestId("soukromi-vek")).toBeVisible();
-  await page.getByTestId("vek-ne").click();
-  await expect(s).toContainText("Je mi méně než 15 let");
+  await expect(page.getByTestId("soukromi-vek")).toHaveCount(0);
+  await expect(page.getByTestId("soukromi-rodic")).toContainText("zapne rodič");
   await expect(page.getByTestId("prepinac-novinky")).toBeDisabled();
-  await expect(s).toContainText("Zapne ti je rodič");
-  await s.getByRole("button", { name: "změnit" }).click();
-  await page.getByTestId("vek-ano").click();
-  await expect(page.getByTestId("prepinac-novinky")).toBeEnabled();
+  await expect(page.getByTestId("prepinac-pripominky")).toBeDisabled();
+});
+
+test("profil: se souhlasem rodiče jdou novinky a připomínky přepnout", async ({ page, context }) => {
+  await falesnaRelace(context);
+  const akce = await falesneSoukromi(page, { souhlasRodice: true, smiOslovovat: true });
+  await page.goto("/nahled?soukromi=1");
+  await expect(page.getByTestId("prepinac-novinky")).toBeEnabled({ timeout: 30_000 });
+  await expect(page.getByTestId("soukromi-rodic")).toHaveCount(0);
   await page.getByTestId("prepinac-novinky").click();
   await expect(page.getByTestId("prepinac-novinky")).toHaveAttribute("aria-checked", "true");
   await page.getByTestId("prepinac-pripominky").click();
   await expect(page.getByTestId("prepinac-pripominky")).toHaveAttribute("aria-checked", "false");
-  expect(akce.map((a) => a.akce)).toEqual(["vek", "vek", "novinky", "pripominky"]);
+  expect(akce.map((x) => x.akce)).toEqual(["novinky", "pripominky"]);
 });
 
 test("profil: smazání účtu až po napsání SMAZAT, pak odhlášení", async ({ page, context }) => {
@@ -108,21 +112,6 @@ test("profil: smazání účtu až po napsání SMAZAT, pak odhlášení", async
   await page.getByTestId("smazat-tlacitko").click();
   await expect(page).toHaveURL(/ucet=smazan/, { timeout: 15_000 });
   expect(telo).toEqual({ potvrzeni: "smazat" });
-});
-
-test("Domov: karta s otázkou na věk jen bez odpovědi; mobil bez přetékání", async ({ page, context }) => {
-  await falesnaRelace(context);
-  const akce = await falesneSoukromi(page, {});
-  await page.goto("/");
-  const k = page.getByTestId("vek-karta");
-  await expect(k).toBeVisible({ timeout: 30_000 });
-  for (const w of [320, 375]) {
-    await page.setViewportSize({ width: w, height: 900 });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth), `přetékání při ${w} px`).toBeLessThanOrEqual(w + 1);
-  }
-  await page.getByTestId("vek-karta-ne").click();
-  await expect(page.getByTestId("vek-karta-hotovo")).toContainText("rodič");
-  expect(akce[0]).toMatchObject({ akce: "vek", vek15: false, zdroj: "domov" });
 });
 
 test("rodič: potvrzení reportu s nepovinným souhlasem za dítě", async ({ page }) => {

@@ -47,12 +47,11 @@ function Prepinac({ id, zapnuto, zakazano, onZmena, popis }: { id: string; zapnu
 }
 
 /**
- * Profil → Soukromí a e-maily (Karel 3. 12. 2026): věk, tipy a novinky, připomínky tréninku, upozornění v telefonu.
- * Žák mladší 15 let (nebo bez odpovědi na věk) dostává připomínky, tipy a upozornění jen se souhlasem rodiče.
+ * Profil → Soukromí a e-maily (Karel 3. 12. 2026): tipy a novinky, připomínky tréninku, upozornění v telefonu.
+ * Všechny žáky bereme jako mladší 15 let (Karel 4. 12. 2026): připomínky, tipy a upozornění jen se souhlasem rodiče.
  */
 export default function SoukromiUctu() {
   const { stav, chyba, zmen } = useSoukromi();
-  const [menitVek, setMenitVek] = useState(false);
   if (!stav) return null;
   const radek = "w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left";
   const bezRodice = !stav.smiOslovovat;
@@ -66,26 +65,8 @@ export default function SoukromiUctu() {
     <div data-testid="soukromi-uctu">
       <div className="px-4 pt-4 pb-1 text-xs font-extrabold uppercase tracking-wider text-slate-400">Soukromí a e-maily</div>
 
-      {stav.vek15 === null || menitVek ? (
-        <div className="px-4 py-3.5 flex flex-col gap-2" data-testid="soukromi-vek">
-          <p className="text-sm font-semibold text-slate-800">Je ti aspoň 15 let?</p>
-          <p className="text-xs text-slate-500 leading-snug">Mladším 15 let posíláme připomínky, tipy a upozornění jen se souhlasem rodiče.</p>
-          <div className="flex gap-2">
-            <button type="button" onClick={async () => { if (await zmen({ akce: "vek", vek15: true })) setMenitVek(false); }} className="flex-1 rounded-xl border-2 border-slate-200 py-2 text-sm font-bold" data-testid="vek-ano">Ano, 15 a víc</button>
-            <button type="button" onClick={async () => { if (await zmen({ akce: "vek", vek15: false })) setMenitVek(false); }} className="flex-1 rounded-xl border-2 border-slate-200 py-2 text-sm font-bold" data-testid="vek-ne">Ne, méně</button>
-          </div>
-        </div>
-      ) : (
-        <div className={radek}>
-          <div className="flex items-center gap-3">
-            <span className="text-xl">🎂</span>
-            <div>
-              <p className="text-sm font-semibold text-slate-800">{stav.vek15 ? "Je mi 15 let nebo víc" : "Je mi méně než 15 let"}</p>
-              <p className="text-xs text-slate-400">{stav.vek15 ? "O e-mailech a upozorněních rozhoduješ sám(a)" : stav.souhlasRodice ? "Rodič souhlasil s připomínkami a tipy" : "Připomínky a tipy ti zapne rodič"}</p>
-            </div>
-          </div>
-          <button type="button" onClick={() => setMenitVek(true)} className="text-xs font-semibold text-slate-400 underline">změnit</button>
-        </div>
+      {!stav.smiOslovovat && (
+        <p className="px-4 pb-1 text-xs text-slate-500 leading-snug" data-testid="soukromi-rodic">Připomínky tréninku, tipy a upozornění v telefonu ti zapne rodič. Stačí, když ho pozveš v části Týdenní report pro rodiče a při potvrzení zaškrtne souhlas.</p>
       )}
 
       <div className={radek}>
@@ -93,7 +74,7 @@ export default function SoukromiUctu() {
           <span className="text-xl">💌</span>
           <div>
             <p className="text-sm font-semibold text-slate-800">Tipy a novinky e-mailem</p>
-            <p className="text-xs text-slate-400">{bezRodice ? "Zapne ti je rodič v Nastavení reportů" : "Nové úlohy, soutěže a tipy k přijímačkám"}</p>
+            <p className="text-xs text-slate-400">{bezRodice ? "Jen se souhlasem rodiče" : "Nové úlohy, soutěže a tipy k přijímačkám"}</p>
           </div>
         </div>
         <Prepinac id="prepinac-novinky" popis="Tipy a novinky e-mailem" zapnuto={stav.novinky && !bezRodice} zakazano={bezRodice} onZmena={(v) => void zmen({ akce: "novinky", hodnota: v })} />
@@ -104,7 +85,7 @@ export default function SoukromiUctu() {
           <span className="text-xl">⏰</span>
           <div>
             <p className="text-sm font-semibold text-slate-800">Připomínky tréninku e-mailem</p>
-            <p className="text-xs text-slate-400">{bezRodice ? "U mladších 15 let jen se souhlasem rodiče" : "Když pár dní netrénuješ, Hexík ti připomene"}</p>
+            <p className="text-xs text-slate-400">{bezRodice ? "Jen se souhlasem rodiče" : "Když pár dní netrénuješ, Hexík ti připomene"}</p>
           </div>
         </div>
         <Prepinac id="prepinac-pripominky" popis="Připomínky tréninku e-mailem" zapnuto={!stav.pripominkyOdhlaseny && !bezRodice} zakazano={bezRodice} onZmena={(v) => void zmen({ akce: "pripominky", odhlaseno: !v })} />

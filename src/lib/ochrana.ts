@@ -2,9 +2,9 @@
  * Ochrana osobních údajů (Karel 3. 12. 2026, zásady na matematika-snadno.cz/ochrana-osobnich-udaju).
  * Čistá logika bez databáze, testuje e2e/ochrana.spec.ts.
  *
- *  - Věk: při registraci (nebo kartou na Domově) žák odpoví, jestli mu je aspoň 15 let (user_metadata.vek15).
- *    Za mladšího dává souhlas s připomínkami, novinkami a upozorněními rodič (souhlasy, druh „rodic“, udělil „rodic“).
- *    Dokud žák neodpoví, platí totéž co pod 15 let.
+ *  - Věk: všechny žáky bereme jako mladší 15 let (Karel 4. 12. 2026, bez otázky na věk). Souhlas s připomínkami,
+ *    novinkami a upozorněními dává rodič (souhlasy, druh „rodic“, udělil „rodic“). user_metadata.vek15 = true
+ *    by šlo nastavit ručně (žák, který prokazatelně má 15 let), appka se na věk neptá.
  *  - Neaktivní účty: 3 roky bez aktivity → 30 dní předem upozornění e-mailem, potom smazání (cron neaktivni-ucty).
  *  - Záznamy aktivity: mazání po 12 měsících (cron uklid-dat, zapne se až se zveřejněnými zásadami).
  */

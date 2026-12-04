@@ -42,7 +42,7 @@ export async function GET(request: NextRequest) {
           await fetch(`${origin}/api/welcome-email`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email: user.email, firstName }),
+            body: JSON.stringify({ email: user.email, firstName, userId: user.id }),
           }).catch(() => {});
           // New user → onboarding (kdo přišel z doporučení po testu nebo z propojení, vrátí se rovnou tam)
           return NextResponse.redirect(`${origin}${navratPoRegistraci(next) ?? "/vitej"}`);

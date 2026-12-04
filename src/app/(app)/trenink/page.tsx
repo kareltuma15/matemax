@@ -759,7 +759,7 @@ function TreningPageInner() {
 
     if (!supabase) return;
 
-    // Analytics + Loops (fire-and-forget, non-blocking)
+    // Analytika (fire-and-forget). Loops se nepoužívá (Karel 4. 12. 2026), nic se mu neposílá.
     supabase.auth.getSession().then(({ data }) => {
       if (data.session) {
         const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
@@ -769,20 +769,6 @@ function TreningPageInner() {
           correct, total: answered, accuracy, topics: practiceTopics, u,
           // Přizpůsobivý trénink: z jaké úrovně na jakou se žák posunul
           ...(adaptivni && urovenOd !== null && uroven ? { uroven_od: urovenOd, uroven_do: uroven.u, dovednost: dovednostFilter ?? null } : {}),
-        }).catch(() => {});
-
-        // Count total sessions from localStorage for Loops personalization
-        let sessionCount = 1;
-        try {
-          const stored = localStorage.getItem("matemax-session-history");
-          if (stored) sessionCount = (JSON.parse(stored) as unknown[]).length;
-        } catch { /* ignore */ }
-        const token = data.session.access_token;
-        const loopsEvent = isFirstSession ? "first_session_completed" : "session_completed";
-        fetch("/api/loops-event", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-          body: JSON.stringify({ event: loopsEvent, props: { sessionCount } }),
         }).catch(() => {});
       }
     });

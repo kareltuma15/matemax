@@ -155,21 +155,14 @@ function DiagnostikaPage() {
     localStorage.setItem("matemax-diag-results", JSON.stringify(finalResults));
     localStorage.setItem("matemax-diag-done", "1");
 
-    // Sync to Supabase + Loops if logged in (fire-and-forget)
+    // Sync to Supabase if logged in (fire-and-forget)
     if (supabase) {
       supabase.auth.getSession().then(({ data }) => {
         if (data.session) {
           const uid = data.session.user.id;
-          const token = data.session.access_token;
           remoteSyncDiagResults(uid, finalResults).catch(() => {});
           const weakCount = Object.values(finalResults).filter(v => v.total > 0 && v.correct / v.total < DIAG_WEAK_BELOW).length;
           trackEvent(uid, "diagnostic_completed", { weak_topics: weakCount, urovne: Object.fromEntries(Object.entries(finalResults).map(([t, v]) => [t, urovenZDiagnostiky(v)])) }).catch(() => {});
-          // Notify Loops so D+1/D+3/D+7 automations can branch on diagDone
-          fetch("/api/loops-event", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-            body: JSON.stringify({ event: "diag_completed" }),
-          }).catch(() => {});
         }
       });
     }

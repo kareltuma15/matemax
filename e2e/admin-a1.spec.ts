@@ -99,14 +99,8 @@ test.describe("registrace: souhlasy a odkud ses dozvěděl", () => {
     await page.getByPlaceholder("tvuj@email.cz").fill("nekdo@example.invalid");
     await page.getByPlaceholder("alespoň 8 znaků").fill("dlouheheslo123");
     await expect(page.getByTestId("reg-odkud")).toBeVisible();
-    await expect(page.getByTestId("reg-novinky")).not.toBeChecked();
-    // Věk je povinný (Karel 3. 12. 2026): bez odpovědi chyba u otázky, „méně než 15“ schová novinky
-    await page.getByRole("button", { name: /Vytvořit účet/ }).click();
-    await expect(page.getByTestId("chyba-vek")).toBeVisible();
-    await page.getByTestId("reg-vek-ne").click();
+    // Novinky v registraci nejsou (žáky bereme jako mladší 15 let, souhlas dává rodič, Karel 4. 12. 2026)
     await expect(page.getByTestId("reg-novinky")).toHaveCount(0);
-    await page.getByTestId("reg-vek-ano").click();
-    await expect(page.getByTestId("reg-novinky")).toBeVisible();
     await page.getByRole("button", { name: /Vytvořit účet/ }).click();
     await expect(page.getByText("Potvrď souhlas s podmínkami a zásadami ochrany údajů.")).toBeVisible();
     expect(signUp).toBe(0);
