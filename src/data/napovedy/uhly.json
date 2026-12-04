@@ -1,0 +1,2694 @@
+{
+ "GEO_065": {
+  "kam": "Poměr 1 : 2 : 3 znamená, že úhly mají 1, 2 a 3 stejné díly. Kolik dílů je dohromady a kolik stupňů mají všechny úhly trojúhelníku?",
+  "svit": [
+   "poměru 1:2:3"
+  ],
+  "zkus": {
+   "otazka": "Úhly v poměru 2 : 3 : 4 mají dohromady 180°. Jak velký je úhel, který má 4 díly?",
+   "moznosti": [
+    "20°",
+    "60°",
+    "80°"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 180° : 9 = 20° na díl, 4 · 20° = 80°.",
+   "chyba": "Sečti díly (2 + 3 + 4 = 9), zjisti, kolik stupňů má jeden díl, a vynásob."
+  },
+  "kroky": [
+   "Úhly trojúhelníku mají dohromady 180°. Poměr 1 : 2 : 3 má 1 + 2 + 3 = 6 dílů.",
+   "Jeden díl: 180° : 6 = 30°.",
+   "Úhly jsou 1 · 30° = 30°, 2 · 30° = 60° a 3 · 30° = 90°."
+  ]
+ },
+ "GEO_070": {
+  "kam": "Nejdřív zjisti, kolik mají dohromady všechny úhly pětiúhelníku. Pak od toho odečti čtyři známé.",
+  "svit": [
+   "Pětiúhelník",
+   "110°, 120°, 95°, 130°"
+  ],
+  "zkus": {
+   "otazka": "Čtyřúhelník má tři úhly 100°, 85° a 95°. Jak velký je čtvrtý?",
+   "moznosti": [
+    "80°",
+    "100°",
+    "175°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 360° − 100° − 85° − 95° = 80°.",
+   "chyba": "Úhly čtyřúhelníku mají dohromady 360° (dva trojúhelníky)."
+  },
+  "kroky": [
+   "Součet vnitřních úhlů pětiúhelníku: (5 − 2) · 180° = 540°.",
+   "Známé úhly: 110° + 120° + 95° + 130° = 455°.",
+   "x = 540° − 455° = 85°."
+  ]
+ },
+ "GEO_073": {
+  "kam": "AB je průměr a P leží na kružnici. Co říká Thaletova věta o úhlu nad průměrem?",
+  "svit": [
+   "AB je průměr",
+   "Bod P leží na kružnici"
+  ],
+  "kroky": [
+   "Úsečka AB je průměr kružnice a bod P leží na kružnici.",
+   "Thaletova věta: každý úhel, jehož vrchol leží na kružnici a ramena jdou do krajních bodů průměru, je pravý.",
+   "Úhel APB má 90°."
+  ]
+ },
+ "GEO_076": {
+  "kam": "Rozděl pětiúhelník úhlopříčkami z jednoho vrcholu na trojúhelníky. Kolik jich vznikne?",
+  "svit": [
+   "součet vnitřních úhlů pětiúhelníku"
+  ],
+  "zkus": {
+   "otazka": "Jaký je součet vnitřních úhlů šestiúhelníku?",
+   "moznosti": [
+    "720°",
+    "900°",
+    "1080°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: (6 − 2) · 180° = 720°.",
+   "chyba": "Úhlopříčky z jednoho vrcholu rozdělí šestiúhelník na 6 − 2 trojúhelníků, každý má 180°."
+  },
+  "kroky": [
+   "Úhlopříčky z jednoho vrcholu rozdělí pětiúhelník na 5 − 2 = 3 trojúhelníky.",
+   "Úhly těch trojúhelníků dohromady tvoří všechny vnitřní úhly pětiúhelníku: 3 · 180°.",
+   "Součet je 540°."
+  ]
+ },
+ "GEO_078": {
+  "kam": "Spočítej součet všech vnitřních úhlů osmiúhelníku a rozděl ho mezi osm stejných úhlů.",
+  "svit": [
+   "pravidelného osmiúhelníku"
+  ],
+  "zkus": {
+   "otazka": "Jak velký je vnitřní úhel pravidelného šestiúhelníku?",
+   "moznosti": [
+    "60°",
+    "120°",
+    "160°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (6 − 2) · 180° : 6 = 120°.",
+   "chyba": "Spočítej součet všech vnitřních úhlů a vyděl ho počtem vrcholů."
+  },
+  "kroky": [
+   "Součet vnitřních úhlů n-úhelníku: (n − 2) · 180°.",
+   "Pro osmiúhelník: (8 − 2) · 180° = 1 080°.",
+   "Pravidelný má všech 8 úhlů stejných: 1 080° : 8 = 135°."
+  ]
+ },
+ "GEO_079": {
+  "kam": "Z každého vrcholu vedou úhlopříčky do všech vrcholů kromě sebe a dvou sousedů. Pozor, každou úhlopříčku tak spočítáš dvakrát.",
+  "svit": [
+   "šestiúhelník"
+  ],
+  "zkus": {
+   "otazka": "Kolik úhlopříček má pětiúhelník?",
+   "moznosti": [
+    "2",
+    "5",
+    "10"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 5 · (5 − 3) : 2 = 5.",
+   "chyba": "Z každého vrcholu vede úhlopříčka do všech kromě sebe a dvou sousedů (n − 3). Každou jsme tak počítali dvakrát."
+  },
+  "kroky": [
+   "Z každého ze 6 vrcholů vedou úhlopříčky do 6 − 3 = 3 vrcholů (ne do sebe a ne do dvou sousedů).",
+   "To je 6 · 3 = 18, ale každá úhlopříčka spojuje dva vrcholy, takže je započítaná dvakrát.",
+   "Počet úhlopříček: 18 : 2 = 9."
+  ]
+ },
+ "GEO_080": {
+  "kam": "Vnější úhly každého mnohoúhelníku mají dohromady 360°. U pravidelného jsou všechny stejné.",
+  "svit": [
+   "Vnější úhel",
+   "dvanáctiúhelníku"
+  ],
+  "zkus": {
+   "otazka": "Jak velký je vnější úhel pravidelného osmiúhelníku?",
+   "moznosti": [
+    "22,5°",
+    "45°",
+    "135°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 360° : 8 = 45°.",
+   "chyba": "Vnější úhly každého mnohoúhelníku mají dohromady 360°. U pravidelného jsou všechny stejné."
+  },
+  "kroky": [
+   "Vnější úhly mnohoúhelníku mají dohromady vždy 360°.",
+   "Pravidelný dvanáctiúhelník má 12 stejných vnějších úhlů.",
+   "Jeden vnější úhel: 360° : 12 = 30°."
+  ]
+ },
+ "UHL_D1": {
+  "kam": "Najdi na obrázku daný úhel a vyznačený úhel. Tvoří spolu s příčkou písmeno Z?",
+  "svit": [
+   "rovnoběžné",
+   "vyznačeného úhlu (?)"
+  ],
+  "zkus": {
+   "otazka": "Rovnoběžky protíná příčka. Jak velký je úhel střídavý k úhlu 48°?",
+   "moznosti": [
+    "42°",
+    "48°",
+    "132°"
+   ],
+   "spravna": 1,
+   "ok": "Ano, střídavé úhly jsou shodné: 48°.",
+   "chyba": "Střídavé úhly u rovnoběžek (jako písmeno Z) jsou stejně velké."
+  }
+ },
+ "UHL_D2": {
+  "kam": "Leží vyznačený úhel s daným úhlem vedle sebe na jedné přímce? Pak mají dohromady 180°.",
+  "svit": [
+   "rovnoběžné",
+   "vyznačeného úhlu (?)"
+  ],
+  "zkus": {
+   "otazka": "Úhel má 64°. Jak velký je jeho vedlejší úhel?",
+   "moznosti": [
+    "26°",
+    "116°",
+    "154°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 180° − 64° = 116°.",
+   "chyba": "Vedlejší úhly leží vedle sebe na přímce, dohromady mají 180°."
+  }
+ },
+ "UHL_D3": {
+  "kam": "Leží oba úhly u svých rovnoběžek na stejném místě (jako písmeno F)? Pak jsou shodné.",
+  "svit": [
+   "rovnoběžné",
+   "vyznačeného úhlu (?)"
+  ],
+  "zkus": {
+   "otazka": "Rovnoběžky protíná příčka. Jak velký je úhel souhlasný s úhlem 128°?",
+   "moznosti": [
+    "52°",
+    "128°"
+   ],
+   "spravna": 1,
+   "ok": "Ano, souhlasné úhly jsou shodné: 128°.",
+   "chyba": "Souhlasné úhly leží u obou rovnoběžek na stejném místě (jako písmeno F) a jsou stejně velké."
+  }
+ },
+ "GEO_D1": {
+  "kam": "Všechny tři úhly trojúhelníku mají dohromady 180°. Dva z nich znáš.",
+  "svit": [
+   "α = 60°",
+   "β = 70°"
+  ],
+  "zkus": {
+   "otazka": "Trojúhelník má dva úhly 45° a 75°. Jak velký je třetí úhel?",
+   "moznosti": [
+    "60°",
+    "120°",
+    "135°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 180° − 45° − 75° = 60°.",
+   "chyba": "Všechny tři úhly trojúhelníku mají dohromady 180°. Odečti oba známé úhly od 180°."
+  }
+ },
+ "GEO_D2": {
+  "kam": "Pravoúhlý trojúhelník má jeden úhel pravý. Kde je? Na zbylé dva úhly zbývá 180° − 90°.",
+  "svit": [
+   "Pravoúhlý",
+   "35°"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má jeden ostrý úhel 42°. Jak velký je druhý ostrý úhel?",
+   "moznosti": [
+    "48°",
+    "132°",
+    "138°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 180° − 90° − 42° = 48°.",
+   "chyba": "Pravý úhel má 90°, na oba ostré úhly zbývá 180° − 90° = 90°."
+  }
+ },
+ "UHL_M1": {
+  "kam": "Úhly čtyřúhelníku mají dohromady 360°. Sečti tři úhly z obrázku a odečti je.",
+  "svit": [
+   "čtyřúhelníku",
+   "chybějícího úhlu (?)"
+  ],
+  "zkus": {
+   "otazka": "Čtyřúhelník má tři úhly 100°, 80° a 90°. Jak velký je čtvrtý?",
+   "moznosti": [
+    "90°",
+    "180°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 360° − 100° − 80° − 90° = 90°.",
+   "chyba": "Úhly čtyřúhelníku mají dohromady 360° (dva trojúhelníky)."
+  }
+ },
+ "UHL_M2": {
+  "kam": "Kolik mají dohromady úhly pětiúhelníku? Rozděl ho na trojúhelníky. Pak odečti čtyři známé úhly z obrázku.",
+  "svit": [
+   "pětiúhelníku",
+   "chybějícího úhlu (?)"
+  ],
+  "zkus": {
+   "otazka": "Jaký je součet vnitřních úhlů šestiúhelníku?",
+   "moznosti": [
+    "720°",
+    "900°",
+    "1080°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: (6 − 2) · 180° = 720°.",
+   "chyba": "Úhlopříčky z jednoho vrcholu rozdělí šestiúhelník na 6 − 2 trojúhelníků, každý má 180°."
+  }
+ },
+ "UHL_T1": {
+  "kam": "Všechny tři úhly trojúhelníku mají dohromady 180°.",
+  "svit": [
+   "40° a 60°",
+   "třetího úhlu (?)"
+  ],
+  "zkus": {
+   "otazka": "Trojúhelník má dva úhly 50° a 65°. Jak velký je třetí úhel?",
+   "moznosti": [
+    "65°",
+    "115°",
+    "130°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 180° − 50° − 65° = 65°.",
+   "chyba": "Všechny tři úhly trojúhelníku mají dohromady 180°. Odečti oba známé úhly od 180°."
+  }
+ },
+ "UHL_T2": {
+  "kam": "Oba úhly při základně znáš. Kolik zbývá do 180° na úhel u hlavního vrcholu?",
+  "svit": [
+   "oba úhly při základně 50°"
+  ],
+  "zkus": {
+   "otazka": "Rovnoramenný trojúhelník má úhly při základně 65°. Jak velký je úhel proti základně?",
+   "moznosti": [
+    "50°",
+    "115°",
+    "130°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 180° − 65° − 65° = 50°.",
+   "chyba": "Úhly při základně jsou dva stejné. Odečti oba od 180°."
+  }
+ },
+ "PAP_1": {
+  "kam": "Vedlejší úhly leží vedle sebe na přímce a mají dohromady 180°. Při odčítání minut si půjč 1° = 60′.",
+  "svit": [
+   "vedlejšího úhlu α"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 180° − 140°15′?",
+   "moznosti": [
+    "38°45′",
+    "39°45′",
+    "40°15′"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 180° = 179°60′ a 179°60′ − 140°15′ = 39°45′.",
+   "chyba": "Jeden stupeň má 60 minut. Půjč si 1° jako 60′ a odečti zvlášť minuty a zvlášť stupně."
+  }
+ },
+ "PAP_2": {
+  "kam": "Vrcholové úhly leží proti sobě. Jaké pravidlo pro ně platí?",
+  "svit": [
+   "vrcholového úhlu α",
+   "47°30′"
+  ],
+  "zkus": {
+   "otazka": "Dvě přímky se protínají. Jeden úhel má 52°. Jak velký je úhel vrcholový k němu?",
+   "moznosti": [
+    "52°",
+    "104°",
+    "128°"
+   ],
+   "spravna": 0,
+   "ok": "Ano, vrcholový úhel je stejně velký: 52°.",
+   "chyba": "Vrcholové úhly leží proti sobě a jsou vždy stejně velké."
+  }
+ },
+ "PAP_3": {
+  "kam": "Tři úhly vyplní celou přímku, tedy 180°. Jeden z nich je pravý.",
+  "svit": [
+   "pravý úhel",
+   "34°30′"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 90° − 25°30′?",
+   "moznosti": [
+    "63°30′",
+    "64°30′",
+    "65°30′"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 90° = 89°60′ a 89°60′ − 25°30′ = 64°30′.",
+   "chyba": "Jeden stupeň má 60 minut. Půjč si 1° jako 60′ a odečti zvlášť minuty a zvlášť stupně."
+  }
+ },
+ "UHL_L1_01": {
+  "kam": "Všechny tři úhly trojúhelníku mají dohromady 180°.",
+  "svit": [
+   "α = 40°",
+   "β = 80°"
+  ],
+  "zkus": {
+   "otazka": "Trojúhelník má dva úhly 35° a 70°. Jak velký je třetí úhel?",
+   "moznosti": [
+    "75°",
+    "105°",
+    "145°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 180° − 35° − 70° = 75°.",
+   "chyba": "Všechny tři úhly trojúhelníku mají dohromady 180°. Odečti oba známé úhly od 180°."
+  }
+ },
+ "UHL_L1_02": {
+  "kam": "Všechny tři úhly trojúhelníku mají dohromady 180°. Odečti oba známé.",
+  "svit": [
+   "α = 47°",
+   "β = 68°"
+  ],
+  "zkus": {
+   "otazka": "Trojúhelník má dva úhly 52° a 73°. Jak velký je třetí úhel?",
+   "moznosti": [
+    "55°",
+    "125°",
+    "128°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 180° − 52° − 73° = 55°.",
+   "chyba": "Všechny tři úhly trojúhelníku mají dohromady 180°. Odečti oba známé úhly od 180°."
+  }
+ },
+ "UHL_L1_03": {
+  "kam": "Rovnostranný trojúhelník má všechny tři úhly stejné. Kolik mají dohromady?",
+  "svit": [
+   "rovnostranný"
+  ],
+  "zkus": {
+   "otazka": "Rovnoramenný trojúhelník má úhly při základně 70°. Jak velký je úhel proti základně?",
+   "moznosti": [
+    "40°",
+    "110°",
+    "140°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 180° − 70° − 70° = 40°.",
+   "chyba": "Úhly při základně jsou dva stejné. Odečti oba od 180°."
+  }
+ },
+ "UHL_L1_04": {
+  "kam": "Úhel u A je pravý. Na úhly u B a C zbývá 180° − 90°.",
+  "svit": [
+   "pravý úhel",
+   "úhel 35°"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má jeden ostrý úhel 28°. Jak velký je druhý ostrý úhel?",
+   "moznosti": [
+    "62°",
+    "118°",
+    "152°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 180° − 90° − 28° = 62°.",
+   "chyba": "Pravý úhel má 90°, na oba ostré úhly zbývá 180° − 90° = 90°."
+  }
+ },
+ "UHL_L1_05": {
+  "kam": "Vrcholové úhly leží proti sobě přes průsečík. Jaké jsou?",
+  "svit": [
+   "75°",
+   "vrcholový úhel α"
+  ],
+  "zkus": {
+   "otazka": "Dvě přímky se protínají. Jeden úhel má 64°. Jak velký je úhel vrcholový k němu?",
+   "moznosti": [
+    "64°",
+    "116°",
+    "128°"
+   ],
+   "spravna": 0,
+   "ok": "Ano, vrcholový úhel je stejně velký: 64°.",
+   "chyba": "Vrcholové úhly leží proti sobě a jsou vždy stejně velké."
+  }
+ },
+ "UHL_L1_06": {
+  "kam": "Úhel 55° a α leží vedle sebe na přímce. Kolik mají dohromady?",
+  "svit": [
+   "úhel 55°",
+   "vedlejší úhel α"
+  ],
+  "zkus": {
+   "otazka": "Úhel má 48°. Jak velký je jeho vedlejší úhel?",
+   "moznosti": [
+    "42°",
+    "132°",
+    "138°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 180° − 48° = 132°.",
+   "chyba": "Vedlejší úhly leží vedle sebe na přímce, dohromady mají 180°."
+  }
+ },
+ "UHL_L1_07": {
+  "kam": "Střídavé úhly tvoří s příčkou písmeno Z. Jsou u rovnoběžek shodné.",
+  "svit": [
+   "rovnoběžné",
+   "střídavého úhlu (?)"
+  ],
+  "zkus": {
+   "otazka": "Rovnoběžky protíná příčka. Jak velký je úhel střídavý k úhlu 62°?",
+   "moznosti": [
+    "28°",
+    "62°",
+    "118°"
+   ],
+   "spravna": 1,
+   "ok": "Ano, střídavé úhly jsou shodné: 62°.",
+   "chyba": "Střídavé úhly u rovnoběžek (jako písmeno Z) jsou stejně velké."
+  }
+ },
+ "UHL_L1_08": {
+  "kam": "Souhlasné úhly leží u obou rovnoběžek na stejném místě (jako písmeno F).",
+  "svit": [
+   "rovnoběžné",
+   "souhlasného úhlu (?)"
+  ],
+  "zkus": {
+   "otazka": "Rovnoběžky protíná příčka. Jak velký je úhel souhlasný s úhlem 83°?",
+   "moznosti": [
+    "7°",
+    "83°",
+    "97°"
+   ],
+   "spravna": 1,
+   "ok": "Ano, souhlasné úhly jsou shodné: 83°.",
+   "chyba": "Souhlasné úhly leží u obou rovnoběžek na stejném místě (jako písmeno F) a jsou stejně velké."
+  }
+ },
+ "UHL_L2_01": {
+  "kam": "Vnější úhel u C se rovná součtu dvou vnitřních úhlů u ostatních vrcholů, tedy α + β.",
+  "svit": [
+   "α = 55°",
+   "Vnější úhel u vrcholu C má 120°"
+  ],
+  "zkus": {
+   "otazka": "Trojúhelník má vnitřní úhly 48° a 67°. Jak velký je vnější úhel u třetího vrcholu?",
+   "moznosti": [
+    "65°",
+    "115°",
+    "132°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 48° + 67° = 115° (nebo 180° − 65°).",
+   "chyba": "Vnější úhel je součet dvou vnitřních úhlů u ostatních vrcholů."
+  }
+ },
+ "UHL_L2_02": {
+  "kam": "Nejdřív spočítej úhly při základně (jsou dva stejné). Vnější úhel je k nim vedlejší.",
+  "svit": [
+   "Rovnoramenný",
+   "hlavního vrcholu 40°",
+   "vnější úhel"
+  ],
+  "zkus": {
+   "otazka": "Rovnoramenný trojúhelník má úhel proti základně 50°. Jak velký je každý úhel při základně?",
+   "moznosti": [
+    "40°",
+    "65°",
+    "130°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (180° − 50°) : 2 = 65°.",
+   "chyba": "Odečti úhel proti základně od 180° a zbytek rozděl na dva stejné úhly."
+  }
+ },
+ "UHL_L2_03": {
+  "kam": "Z vnějšího úhlu zjisti vnitřní úhel u hlavního vrcholu (jsou vedlejší). Pak zbytek do 180° rozděl na dva stejné.",
+  "svit": [
+   "vnější úhel u hlavního vrcholu 100°",
+   "úhly při základně"
+  ],
+  "zkus": {
+   "otazka": "Vnější úhel trojúhelníku u jednoho vrcholu má 110°. Jak velký je vnitřní úhel u téhož vrcholu?",
+   "moznosti": [
+    "20°",
+    "55°",
+    "70°"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 180° − 110° = 70°.",
+   "chyba": "Vnitřní a vnější úhel u jednoho vrcholu jsou vedlejší, dohromady mají 180°."
+  }
+ },
+ "UHL_L2_04": {
+  "kam": "Vedlejší úhly mají dohromady 180°. Úhel α je jeden díl, 4α jsou čtyři díly. Kolik dílů je celkem?",
+  "svit": [
+   "čtyřikrát větší",
+   "vedlejší úhel"
+  ],
+  "zkus": {
+   "otazka": "Dva úhly mají dohromady 180° a jeden je 3krát větší než druhý. Jak velký je menší?",
+   "moznosti": [
+    "45°",
+    "60°",
+    "135°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 4 dílů je 180°, jeden díl 45°.",
+   "chyba": "Menší úhel je jeden díl, větší 3 díly, dohromady 4 dílů."
+  }
+ },
+ "UHL_L2_05": {
+  "kam": "Vedlejší úhly mají dohromady 180°. Menší označ α, větší je α + 30°.",
+  "svit": [
+   "vedlejší úhly",
+   "liší o 30°"
+  ],
+  "zkus": {
+   "otazka": "Dva úhly mají dohromady 180° a liší se o 40°. Jak velký je větší?",
+   "moznosti": [
+    "70°",
+    "110°",
+    "140°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (180° + 40°) : 2 = 110°.",
+   "chyba": "Odečti rozdíl, zbytek rozděl napůl a k jedné polovině rozdíl zase přičti."
+  }
+ },
+ "UHL_L2_06": {
+  "kam": "Úhly čtyřúhelníku mají dohromady 360°. Co zbude po odečtení dvou známých, rozděl na dva stejné úhly.",
+  "svit": [
+   "85° a 75°",
+   "shodné"
+  ],
+  "zkus": {
+   "otazka": "Čtyřúhelník má tři úhly 90°, 100° a 80°. Jak velký je čtvrtý?",
+   "moznosti": [
+    "90°",
+    "170°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 360° − 90° − 100° − 80° = 90°.",
+   "chyba": "Úhly čtyřúhelníku mají dohromady 360° (dva trojúhelníky)."
+  }
+ },
+ "UHL_L2_07": {
+  "kam": "Úhly pětiúhelníku mají dohromady (5 − 2) · 180°. Po odečtení tří známých rozděl zbytek na dva stejné.",
+  "svit": [
+   "120°, 110°, 100°",
+   "dva shodné úhly (?)"
+  ],
+  "zkus": {
+   "otazka": "Jaký je součet vnitřních úhlů šestiúhelníku?",
+   "moznosti": [
+    "720°",
+    "900°",
+    "1080°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: (6 − 2) · 180° = 720°.",
+   "chyba": "Úhlopříčky z jednoho vrcholu rozdělí šestiúhelník na 6 − 2 trojúhelníků, každý má 180°."
+  }
+ },
+ "UHL_L2_08": {
+  "kam": "Poměr 2 : 3 : 4 je dohromady 9 dílů a těch 9 dílů má 180°. Kolik stupňů má jeden díl?",
+  "svit": [
+   "2 : 3 : 4",
+   "největší úhel γ"
+  ],
+  "zkus": {
+   "otazka": "Úhly v poměru 1 : 2 : 3 mají dohromady 180°. Jak velký je úhel, který má 3 díly?",
+   "moznosti": [
+    "30°",
+    "60°",
+    "90°"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 180° : 6 = 30° na díl, 3 · 30° = 90°.",
+   "chyba": "Sečti díly (1 + 2 + 3 = 6), zjisti, kolik stupňů má jeden díl, a vynásob."
+  }
+ },
+ "UHL_L3_01": {
+  "kam": "Vnitřní a vnější úhel u A jsou vedlejší: α + 4α = 180°. Pak využij, že sousední úhly rovnoběžníku mají dohromady 180°.",
+  "svit": [
+   "vnitřní úhel α a vnější úhel 4α",
+   "úhel δ u vrcholu D"
+  ],
+  "zkus": {
+   "otazka": "Dva úhly mají dohromady 180° a jeden je 2krát větší než druhý. Jak velký je menší?",
+   "moznosti": [
+    "60°",
+    "90°",
+    "120°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 3 dílů je 180°, jeden díl 60°.",
+   "chyba": "Menší úhel je jeden díl, větší 2 díly, dohromady 3 dílů."
+  }
+ },
+ "UHL_L3_02": {
+  "kam": "Vnitřní a vnější úhel u A jsou vedlejší: α + 5α = 180°. Úhel δ je k úhlu α sousední.",
+  "svit": [
+   "vnitřní úhel α a vnější úhel 5α",
+   "úhel δ u vrcholu D"
+  ],
+  "zkus": {
+   "otazka": "Dva úhly mají dohromady 180° a jeden je 3krát větší než druhý. Jak velký je menší?",
+   "moznosti": [
+    "45°",
+    "60°",
+    "135°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 4 dílů je 180°, jeden díl 45°.",
+   "chyba": "Menší úhel je jeden díl, větší 3 díly, dohromady 4 dílů."
+  }
+ },
+ "UHL_L3_05": {
+  "kam": "Najdi na obrázku úhel u bodu R mezi příčkou p a přímkou r. Je vedlejší k úhlu z obrázku. Rovnoběžky přenesou úhel dolů k přímce s.",
+  "svit": [
+   "rovnoběžné",
+   "úhel α mezi příčkou p a přímkou s"
+  ],
+  "zkus": {
+   "otazka": "Rovnoběžky protíná příčka. Jak velký je úhel střídavý k úhlu 70°?",
+   "moznosti": [
+    "20°",
+    "70°",
+    "110°"
+   ],
+   "spravna": 1,
+   "ok": "Ano, střídavé úhly jsou shodné: 70°.",
+   "chyba": "Střídavé úhly u rovnoběžek (jako písmeno Z) jsou stejně velké."
+  }
+ },
+ "UHL_L3_06": {
+  "kam": "Úhel mezi příčkou q a přímkou r je na obrázku. Protože r ∥ s, přenese se stejný úhel k přímce s (písmeno Z).",
+  "svit": [
+   "rovnoběžné",
+   "úhel β mezi příčkou q a přímkou s"
+  ],
+  "zkus": {
+   "otazka": "Rovnoběžky protíná příčka. Jak velký je úhel střídavý k úhlu 35°?",
+   "moznosti": [
+    "35°",
+    "55°",
+    "145°"
+   ],
+   "spravna": 0,
+   "ok": "Ano, střídavé úhly jsou shodné: 35°.",
+   "chyba": "Střídavé úhly u rovnoběžek (jako písmeno Z) jsou stejně velké."
+  }
+ },
+ "UHL_L3_07": {
+  "kam": "Tři úhly u bodu R leží vedle sebe na jedné straně přímky r. Kolik mají dohromady?",
+  "svit": [
+   "40°, γ a 115°",
+   "na jedné straně přímky r"
+  ],
+  "zkus": {
+   "otazka": "Na přímce leží vedle sebe tři úhly. Dva mají 30° a 120°. Jak velký je třetí?",
+   "moznosti": [
+    "30°",
+    "150°",
+    "210°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 180° − 30° − 120° = 30°.",
+   "chyba": "Úhly vedle sebe na přímce mají dohromady 180°."
+  }
+ },
+ "UHL_L3_08": {
+  "kam": "p a q jsou kolmé, takže svírají pravý úhel. Přímka r ho rozdělí na dvě části, jedna má 36°30′.",
+  "svit": [
+   "kolmé",
+   "36°30′"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 90° − 41°30′?",
+   "moznosti": [
+    "47°30′",
+    "48°30′",
+    "49°30′"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 90° = 89°60′ a 89°60′ − 41°30′ = 48°30′.",
+   "chyba": "Jeden stupeň má 60 minut. Půjč si 1° jako 60′ a odečti zvlášť minuty a zvlášť stupně."
+  }
+ },
+ "UHL_L3_03": {
+  "kam": "Nejdřív spočítej γ. Osa ho rozpůlí. Pak se dívej na trojúhelník ACD.",
+  "svit": [
+   "α = 50°",
+   "β = 60°",
+   "Osa úhlu γ",
+   "úhlu ADC"
+  ],
+  "zkus": {
+   "otazka": "Osa rozdělí úhel 80°. Jak velké jsou obě části?",
+   "moznosti": [
+    "40°",
+    "100°",
+    "160°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 80° : 2 = 40°.",
+   "chyba": "Osa úhlu ho rozdělí přesně na dvě poloviny."
+  }
+ },
+ "UHL_L3_04": {
+  "kam": "Bodem E veď pomocnou přímku rovnoběžnou s p i q. Rozdělí úhel AEB na dvě části a každá je střídavá k jednomu danému úhlu.",
+  "svit": [
+   "p ∥ q",
+   "35°",
+   "42°"
+  ],
+  "zkus": {
+   "otazka": "Rovnoběžky protíná příčka. Jak velký je úhel střídavý k úhlu 38°?",
+   "moznosti": [
+    "38°",
+    "52°",
+    "142°"
+   ],
+   "spravna": 0,
+   "ok": "Ano, střídavé úhly jsou shodné: 38°.",
+   "chyba": "Střídavé úhly u rovnoběžek (jako písmeno Z) jsou stejně velké."
+  }
+ },
+ "UHN1_01": {
+  "kam": "Oba úhly dohromady tvoří pravý úhel, tedy 90°.",
+  "svit": [
+   "Pravý úhel (90°)",
+   "38°"
+  ],
+  "zkus": {
+   "otazka": "Úhel má 41°. Kolik mu chybí do pravého úhlu?",
+   "moznosti": [
+    "49°",
+    "131°",
+    "139°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 90° − 41° = 49°.",
+   "chyba": "Pravý úhel má 90°. Odečti daný úhel od 90°."
+  },
+  "kroky": [
+   "Oba úhly dohromady vyplní pravý úhel, tedy 90°.",
+   "Druhý úhel = 90° − 38°.",
+   "Druhý úhel má 52°."
+  ]
+ },
+ "UHN1_02": {
+  "kam": "Úhel AVC se skládá z obou úhlů. Sečti zvlášť stupně a zvlášť minuty. Když minut vyjde víc než na jeden celý stupeň, převeď je.",
+  "svit": [
+   "47°30′",
+   "12°45′",
+   "úhel AVC"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 25°45′ + 33°30′?",
+   "moznosti": [
+    "58°75′",
+    "59°15′",
+    "60°15′"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 59°15′ (60′ je 1°).",
+   "chyba": "Sečti zvlášť stupně a zvlášť minuty. Kde je 60 minut a víc, převeď 60′ na 1°."
+  }
+ },
+ "UHN1_03": {
+  "kam": "A, V a B leží na přímce, takže úhly AVC a BVC jsou vedlejší a mají dohromady 180°. Půjč si 1° = 60′.",
+  "svit": [
+   "na jedné přímce",
+   "62°40′"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 180° − 71°15′?",
+   "moznosti": [
+    "107°45′",
+    "108°45′",
+    "109°15′"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 180° = 179°60′ a 179°60′ − 71°15′ = 108°45′.",
+   "chyba": "Jeden stupeň má 60 minut. Půjč si 1° jako 60′ a odečti zvlášť minuty a zvlášť stupně."
+  }
+ },
+ "UHN1_04": {
+  "kam": "Šestiúhelník rozděl úhlopříčkami z jednoho vrcholu na trojúhelníky. Součet úhlů pak rozděl mezi šest stejných úhlů.",
+  "svit": [
+   "pravidelný šestiúhelník",
+   "vnitřní úhel (?)"
+  ],
+  "zkus": {
+   "otazka": "Jak velký je vnitřní úhel pravidelného pětiúhelníku?",
+   "moznosti": [
+    "72°",
+    "108°",
+    "154°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (5 − 2) · 180° : 5 = 108°.",
+   "chyba": "Spočítej součet všech vnitřních úhlů a vyděl ho počtem vrcholů."
+  },
+  "kroky": [
+   "Úhlopříčky z jednoho vrcholu rozdělí šestiúhelník na 4 trojúhelníky: součet vnitřních úhlů je 4 · 180° = 720°.",
+   "Pravidelný šestiúhelník má všech 6 úhlů stejných.",
+   "Vnitřní úhel: 720° : 6 = 120°."
+  ]
+ },
+ "UHN1_05": {
+  "kam": "Úhel u C je pravý a odvěsny jsou shodné, takže trojúhelník je rovnoramenný. Úhly u A a B jsou stejné.",
+  "svit": [
+   "pravoúhlý",
+   "shodnými odvěsnami"
+  ],
+  "zkus": {
+   "otazka": "Rovnoramenný trojúhelník má úhel proti základně 100°. Jak velký je každý úhel při základně?",
+   "moznosti": [
+    "40°",
+    "80°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: (180° − 100°) : 2 = 40°.",
+   "chyba": "Odečti úhel proti základně od 180° a zbytek rozděl na dva stejné úhly."
+  },
+  "kroky": [
+   "Úhly trojúhelníku mají dohromady 180°. Pravý úhel u C má 90°, na úhly u A a B zbývá 90°.",
+   "Odvěsny CA a CB jsou shodné, proto jsou shodné i úhly u A a B.",
+   "Úhel u A: 90° : 2 = 45°."
+  ]
+ },
+ "UHN1_06": {
+  "kam": "Ciferník je kruh 360° rozdělený na 12 hodin. Kolik stupňů je mezi dvěma sousedními čísly?",
+  "svit": [
+   "přesně 4:00",
+   "menší"
+  ],
+  "zkus": {
+   "otazka": "Jaký menší úhel svírají ručičky v 5:00?",
+   "moznosti": [
+    "150°",
+    "210°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 150°.",
+   "chyba": "Jedna hodina na ciferníku je 30°. Hodinová ručička se posouvá i během hodiny: o 0,5° za každou minutu."
+  },
+  "kroky": [
+   "Celý ciferník má 360° a 12 dílků, jeden dílek je 360° : 12 = 30°.",
+   "V 4:00 je minutová ručička na 12 a hodinová na 4, mezi nimi jsou 4 dílky.",
+   "Úhel: 4 · 30° = 120°."
+  ]
+ },
+ "UHN1_07": {
+  "kam": "Osa rozdělí úhel na dvě stejné poloviny.",
+  "svit": [
+   "osou úhlu AVB",
+   "84°"
+  ],
+  "zkus": {
+   "otazka": "Osa rozdělí úhel 76°. Jak velké jsou obě části?",
+   "moznosti": [
+    "38°",
+    "104°",
+    "152°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 76° : 2 = 38°.",
+   "chyba": "Osa úhlu ho rozdělí přesně na dvě poloviny."
+  },
+  "kroky": [
+   "Osa úhlu ho dělí na dvě shodné části.",
+   "Úhel AVO je polovina úhlu AVB: 84° : 2.",
+   "Úhel AVO má 42°."
+  ]
+ },
+ "UHN1_08": {
+  "kam": "A a B jsou sousední vrcholy rovnoběžníku. Sousední úhly leží u jedné strany mezi rovnoběžkami a mají dohromady 180°.",
+  "svit": [
+   "rovnoběžník",
+   "65°",
+   "sousedního vrcholu B"
+  ],
+  "zkus": {
+   "otazka": "Rovnoběžník má úhel 72°. Jak velký je sousední úhel?",
+   "moznosti": [
+    "18°",
+    "72°",
+    "108°"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 180° − 72° = 108°.",
+   "chyba": "Sousední úhly rovnoběžníku leží u jedné strany mezi rovnoběžkami, dohromady mají 180°."
+  },
+  "kroky": [
+   "Strany AD a BC jsou rovnoběžné a strana AB je jejich příčka.",
+   "Sousední úhly rovnoběžníku (u A a u B) mají dohromady 180°.",
+   "Úhel u B: 180° − 65° = 115°."
+  ]
+ },
+ "UHN2_01": {
+  "kam": "Vnější úhly každého mnohoúhelníku mají dohromady 360°. Kolikrát se do 360° vejde jeden vnější úhel?",
+  "svit": [
+   "vnější úhel",
+   "40°",
+   "Kolik vrcholů"
+  ],
+  "zkus": {
+   "otazka": "Pravidelný mnohoúhelník má vnější úhel 45°. Kolik má vrcholů?",
+   "moznosti": [
+    "4",
+    "8",
+    "10"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 360° : 45° = 8.",
+   "chyba": "Všechny vnější úhly dohromady dají 360°. Kolikrát se tam vejde jeden?"
+  }
+ },
+ "UHN2_02": {
+  "kam": "Nejdřív z vnitřního úhlu zjisti vnější (jsou vedlejší). Vnější úhly mají dohromady 360°.",
+  "svit": [
+   "vnitřní úhel",
+   "150°",
+   "Kolik stran"
+  ],
+  "zkus": {
+   "otazka": "Pravidelný mnohoúhelník má vnější úhel 36°. Kolik má vrcholů?",
+   "moznosti": [
+    "5",
+    "10",
+    "12"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 360° : 36° = 10.",
+   "chyba": "Všechny vnější úhly dohromady dají 360°. Kolikrát se tam vejde jeden?"
+  }
+ },
+ "UHN2_03": {
+  "kam": "Deltoid je souměrný podle úhlopříčky AC, proto jsou úhly u B a D shodné. Úhly čtyřúhelníku mají dohromady 360°.",
+  "svit": [
+   "AB = AD a CB = CD",
+   "70°",
+   "50°"
+  ],
+  "zkus": {
+   "otazka": "Čtyřúhelník má tři úhly 80°, 60° a 110°. Jak velký je čtvrtý?",
+   "moznosti": [
+    "70°",
+    "110°",
+    "220°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 360° − 80° − 60° − 110° = 110°.",
+   "chyba": "Úhly čtyřúhelníku mají dohromady 360° (dva trojúhelníky)."
+  }
+ },
+ "UHN2_04": {
+  "kam": "Základny AB a CD jsou rovnoběžné a rameno AD je příčka. Úhly u A a D leží na téže straně příčky.",
+  "svit": [
+   "základny AB a CD",
+   "68°",
+   "úhel u vrcholu D"
+  ],
+  "zkus": {
+   "otazka": "Rovnoběžky protíná příčka. Úhel u první přímky má 72°. Jak velký je jednostranný úhel u druhé přímky (na téže straně příčky, mezi rovnoběžkami)?",
+   "moznosti": [
+    "18°",
+    "72°",
+    "108°"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 180° − 72° = 108°.",
+   "chyba": "Jednostranné úhly (jako písmeno U) mají dohromady 180°."
+  }
+ },
+ "UHN2_05": {
+  "kam": "Spočítej zvlášť, kde je každá ručička (ve stupních od dvanáctky). Hodinová se za půl hodiny posune o půl dílku.",
+  "svit": [
+   "2:30",
+   "menší úhel"
+  ],
+  "zkus": {
+   "otazka": "Jaký menší úhel svírají ručičky v 4:30?",
+   "moznosti": [
+    "45°",
+    "60°",
+    "315°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 45°.",
+   "chyba": "Jedna hodina na ciferníku je 30°. Hodinová ručička se posouvá i během hodiny: o 0,5° za každou minutu."
+  }
+ },
+ "UHN2_06": {
+  "kam": "Nejdřív zjisti jednu osminu pravého úhlu, pak tři osminy. Desetinnou část stupně převeď na minuty (1° = 60′).",
+  "svit": [
+   "osm shodných úhlů",
+   "tři z nich"
+  ],
+  "zkus": {
+   "otazka": "Kolik minut je 0,5°?",
+   "moznosti": [
+    "5′",
+    "30′",
+    "50′"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 0,5 · 60′ = 30′.",
+   "chyba": "1° = 60′, takže 0,5° je polovina z 60′."
+  }
+ },
+ "UHN2_07": {
+  "kam": "α a β dají dohromady 90°. Když od 90° odečteš rozdíl 36°, zbude dvakrát menší úhel.",
+  "svit": [
+   "Pravý úhel",
+   "o 36° větší"
+  ],
+  "zkus": {
+   "otazka": "Dva úhly mají dohromady 90° a liší se o 20°. Jak velký je větší?",
+   "moznosti": [
+    "35°",
+    "55°",
+    "70°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (90° + 20°) : 2 = 55°.",
+   "chyba": "Odečti rozdíl, zbytek rozděl napůl a k jedné polovině rozdíl zase přičti."
+  }
+ },
+ "UHN2_08": {
+  "kam": "Veď bodem X pomocnou přímku rovnoběžnou s p a q. Rozdělí úhel AXB na dvě části a každá je střídavá k jednomu úhlu z obrázku.",
+  "svit": [
+   "rovnoběžné",
+   "úhel AXB"
+  ],
+  "zkus": {
+   "otazka": "Rovnoběžky protíná příčka. Jak velký je úhel střídavý k úhlu 42°?",
+   "moznosti": [
+    "42°",
+    "48°",
+    "138°"
+   ],
+   "spravna": 0,
+   "ok": "Ano, střídavé úhly jsou shodné: 42°.",
+   "chyba": "Střídavé úhly u rovnoběžek (jako písmeno Z) jsou stejně velké."
+  }
+ },
+ "UHN2_09": {
+  "kam": "Spočítej γ ze součtu úhlů trojúhelníku a porovnej ho s tvrzením.",
+  "svit": [
+   "α = 50°",
+   "β = 70°",
+   "60°"
+  ],
+  "zkus": {
+   "otazka": "Trojúhelník má dva úhly 40° a 75°. Jak velký je třetí úhel?",
+   "moznosti": [
+    "65°",
+    "115°",
+    "140°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 180° − 40° − 75° = 65°.",
+   "chyba": "Všechny tři úhly trojúhelníku mají dohromady 180°. Odečti oba známé úhly od 180°."
+  },
+  "kroky": [
+   "Úhly trojúhelníku mají dohromady 180°.",
+   "γ = 180° − 50° − 70° = 60°.",
+   "Tvrzení říká 60°, to sedí: Ano."
+  ]
+ },
+ "UHN2_10": {
+  "kam": "Nejdřív spočítej γ. Osa ho rozpůlí na dva stejné úhly ACD a DCB.",
+  "svit": [
+   "α = 50°",
+   "β = 70°",
+   "osou úhlu γ",
+   "25°"
+  ],
+  "zkus": {
+   "otazka": "Osa rozdělí úhel 70°. Jak velké jsou obě části?",
+   "moznosti": [
+    "35°",
+    "110°",
+    "140°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 70° : 2 = 35°.",
+   "chyba": "Osa úhlu ho rozdělí přesně na dvě poloviny."
+  },
+  "kroky": [
+   "γ = 180° − 50° − 70° = 60°.",
+   "Osa CD rozpůlí úhel γ: úhel ACD = 60° : 2 = 30°.",
+   "Tvrzení říká 25°, ale úhel ACD má 30°: Ne."
+  ]
+ },
+ "UHN2_11": {
+  "kam": "Spočítej γ a jeho polovinu (osa). Pak se dívej na trojúhelník ADC: znáš v něm dva úhly.",
+  "svit": [
+   "α = 50°",
+   "β = 70°",
+   "osou úhlu γ",
+   "100°"
+  ],
+  "zkus": {
+   "otazka": "Trojúhelník má dva úhly 50° a 35°. Jak velký je třetí úhel?",
+   "moznosti": [
+    "85°",
+    "95°",
+    "130°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 180° − 50° − 35° = 95°.",
+   "chyba": "Všechny tři úhly trojúhelníku mají dohromady 180°. Odečti oba známé úhly od 180°."
+  },
+  "kroky": [
+   "γ = 180° − 50° − 70° = 60°, osa ho rozpůlí: úhel ACD = 30°.",
+   "V trojúhelníku ADC znáš úhly 50° (u A) a 30° (u C).",
+   "Úhel ADC = 180° − 50° − 30° = 100°. Tvrzení sedí: Ano."
+  ]
+ },
+ "UHN2_12": {
+  "kam": "Spočítej vnitřní úhel osmiúhelníku u vrcholu B. Trojúhelník ABC je rovnoramenný (AB = BC), takže úhly u A a C jsou stejné.",
+  "svit": [
+   "pravidelný osmiúhelník",
+   "úhel BAC"
+  ],
+  "zkus": {
+   "otazka": "Rovnoramenný trojúhelník má úhel proti základně 120°. Jak velký je každý úhel při základně?",
+   "moznosti": [
+    "30°",
+    "60°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: (180° − 120°) : 2 = 30°.",
+   "chyba": "Odečti úhel proti základně od 180° a zbytek rozděl na dva stejné úhly."
+  }
+ },
+ "UHN2_13": {
+  "kam": "S leží na straně AB, takže AB je průměr. Co říká Thaletova věta o úhlu ACB? Pak hledej pravoúhlé trojúhelníky.",
+  "svit": [
+   "středem S, který leží na straně AB",
+   "kolmo na AB",
+   "116°"
+  ],
+  "zkus": {
+   "otazka": "Úsečka AB je průměr kružnice, bod C leží na kružnici. Jaký je úhel ACB?",
+   "moznosti": [
+    "60°",
+    "90°",
+    "180°"
+   ],
+   "spravna": 1,
+   "ok": "Ano, úhel nad průměrem je vždy pravý.",
+   "chyba": "Thaletova věta: každý úhel nad průměrem kružnice je pravý."
+  }
+ },
+ "UHN2_14": {
+  "kam": "Úhel 125° je mezi r a q. Úhel vedle něj (na druhé straně) je vedlejší. Rovnoběžka s ho přenese k úhlu β.",
+  "svit": [
+   "rovnoběžná s přímkou r",
+   "125°"
+  ],
+  "zkus": {
+   "otazka": "Rovnoběžky protíná příčka. Jak velký je úhel souhlasný s úhlem 65°?",
+   "moznosti": [
+    "25°",
+    "65°",
+    "115°"
+   ],
+   "spravna": 1,
+   "ok": "Ano, souhlasné úhly jsou shodné: 65°.",
+   "chyba": "Souhlasné úhly leží u obou rovnoběžek na stejném místě (jako písmeno F) a jsou stejně velké."
+  }
+ },
+ "UHN3_01": {
+  "kam": "Osy rozpůlí úhly α a β. V trojúhelníku ABI pak znáš dva úhly.",
+  "svit": [
+   "α = 52°",
+   "β = 64°",
+   "Osy úhlů"
+  ],
+  "zkus": {
+   "otazka": "Trojúhelník má dva úhly 30° a 25°. Jak velký je třetí úhel?",
+   "moznosti": [
+    "55°",
+    "125°",
+    "150°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 180° − 30° − 25° = 125°.",
+   "chyba": "Všechny tři úhly trojúhelníku mají dohromady 180°. Odečti oba známé úhly od 180°."
+  }
+ },
+ "UHN3_02": {
+  "kam": "SA, SB a SC jsou poloměry, takže trojúhelníky SAB, SBC a SCA jsou rovnoramenné. Úhly při základnách jsou stejné.",
+  "svit": [
+   "střed kružnice opsané",
+   "25°",
+   "35°"
+  ],
+  "zkus": {
+   "otazka": "Rovnoramenný trojúhelník má úhel proti základně 110°. Jak velký je každý úhel při základně?",
+   "moznosti": [
+    "35°",
+    "70°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: (180° − 110°) : 2 = 35°.",
+   "chyba": "Odečti úhel proti základně od 180° a zbytek rozděl na dva stejné úhly."
+  }
+ },
+ "UHN3_03": {
+  "kam": "Vnitřní úhel šestiúhelníku je 120°. Trojúhelníky ABC a AFE jsou rovnoramenné a z úhlu u A ukrojí dva stejné kousky.",
+  "svit": [
+   "pravidelný šestiúhelník",
+   "úhel CAE"
+  ],
+  "zkus": {
+   "otazka": "Rovnoramenný trojúhelník má úhel proti základně 120°. Jak velký je každý úhel při základně?",
+   "moznosti": [
+    "30°",
+    "60°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: (180° − 120°) : 2 = 30°.",
+   "chyba": "Odečti úhel proti základně od 180° a zbytek rozděl na dva stejné úhly."
+  }
+ },
+ "UHN3_04": {
+  "kam": "Spočítej γ a jeho polovinu (osa). Výška CV dělá pravý úhel, v trojúhelníku AVC tak zjistíš úhel ACV. Rozdíl je hledaný úhel.",
+  "svit": [
+   "α = 48°",
+   "β = 72°",
+   "výška",
+   "osa úhlu γ"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má jeden ostrý úhel 50°. Jak velký je druhý ostrý úhel?",
+   "moznosti": [
+    "40°",
+    "130°",
+    "140°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 180° − 90° − 50° = 40°.",
+   "chyba": "Pravý úhel má 90°, na oba ostré úhly zbývá 180° − 90° = 90°."
+  }
+ },
+ "UHN3_05": {
+  "kam": "Úhel u A označ x. Hledej rovnoramenné trojúhelníky (AD = BD, BD = BC) a vnější úhel trojúhelníku ABD.",
+  "svit": [
+   "AB = AC",
+   "AD = BD = BC"
+  ],
+  "zkus": {
+   "otazka": "Úhly v poměru 1 : 3 : 5 mají dohromady 180°. Jak velký je úhel, který má 1 díl?",
+   "moznosti": [
+    "20°",
+    "60°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 180° : 9 = 20° na díl, 1 · 20° = 20°.",
+   "chyba": "Sečti díly (1 + 3 + 5 = 9), zjisti, kolik stupňů má jeden díl, a vynásob."
+  }
+ },
+ "UHN3_06": {
+  "kam": "Osa rozpůlí úhel α. AD ∥ BC, takže úhel AEB je střídavý k úhlu DAE. Úhel AEC je pak vedlejší.",
+  "svit": [
+   "α = 70°",
+   "Osa úhlu při vrcholu A",
+   "úhel AEC"
+  ],
+  "zkus": {
+   "otazka": "Osa rozdělí úhel 80°. Jak velké jsou obě části?",
+   "moznosti": [
+    "40°",
+    "100°",
+    "160°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 80° : 2 = 40°.",
+   "chyba": "Osa úhlu ho rozdělí přesně na dvě poloviny."
+  }
+ },
+ "UHN3_07": {
+  "kam": "Spočítej, kde je každá ručička ve stupních od dvanáctky. Hodinová se každou minutu posune o 0,5°.",
+  "svit": [
+   "14:40",
+   "menší úhel"
+  ],
+  "zkus": {
+   "otazka": "Jaký menší úhel svírají ručičky v 1:20?",
+   "moznosti": [
+    "80°",
+    "90°",
+    "280°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 80°.",
+   "chyba": "Jedna hodina na ciferníku je 30°. Hodinová ručička se posouvá i během hodiny: o 0,5° za každou minutu."
+  }
+ },
+ "UHN3_08": {
+  "kam": "Vnější úhly trojúhelníku mají dohromady 360°. Odečti 140° a zbytek rozděl v poměru 5 : 6. Vnitřní úhly jsou k nim vedlejší.",
+  "svit": [
+   "5 : 6",
+   "140°",
+   "největší vnitřní úhel"
+  ],
+  "zkus": {
+   "otazka": "Úhly v poměru 5 : 7 mají dohromady 240°. Jak velký je úhel, který má 5 dílů?",
+   "moznosti": [
+    "20°",
+    "100°",
+    "120°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 240° : 12 = 20° na díl, 5 · 20° = 100°.",
+   "chyba": "Sečti díly (5 + 7 = 12), zjisti, kolik stupňů má jeden díl, a vynásob."
+  }
+ },
+ "UHN3_09": {
+  "kam": "Úhly na téže straně příčky mezi rovnoběžkami mají dohromady 180°. Osy je rozpůlí, pak se dívej na trojúhelník ABO.",
+  "svit": [
+   "rovnoběžky",
+   "70°",
+   "Osy"
+  ],
+  "zkus": {
+   "otazka": "Rovnoběžky protíná příčka. Úhel u první přímky má 60°. Jak velký je jednostranný úhel u druhé přímky (na téže straně příčky, mezi rovnoběžkami)?",
+   "moznosti": [
+    "30°",
+    "60°",
+    "120°"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 180° − 60° = 120°.",
+   "chyba": "Jednostranné úhly (jako písmeno U) mají dohromady 180°."
+  }
+ },
+ "UHN3_10": {
+  "kam": "AB je průměr (S leží na AB), proto je úhel ACB pravý. Z úhlu 116° zjisti úhel β, osa ho pak rozpůlí.",
+  "svit": [
+   "středem S, který leží na straně AB",
+   "116°",
+   "osa úhlu při vrcholu B"
+  ],
+  "zkus": {
+   "otazka": "Osa rozdělí úhel 30°. Jak velké jsou obě části?",
+   "moznosti": [
+    "15°",
+    "60°",
+    "150°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 30° : 2 = 15°.",
+   "chyba": "Osa úhlu ho rozdělí přesně na dvě poloviny."
+  }
+ },
+ "UHN3_11": {
+  "kam": "Osy se protínají ve středu pětiúhelníku, takže SA = SD a trojúhelník ASD je rovnoramenný. Úhel ASD je vedlejší k úhlu mezi osami.",
+  "svit": [
+   "osy souměrnosti",
+   "36°",
+   "ω = SAD"
+  ],
+  "zkus": {
+   "otazka": "Rovnoramenný trojúhelník má úhel proti základně 130°. Jak velký je každý úhel při základně?",
+   "moznosti": [
+    "25°",
+    "50°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: (180° − 130°) : 2 = 25°.",
+   "chyba": "Odečti úhel proti základně od 180° a zbytek rozděl na dva stejné úhly."
+  }
+ },
+ "UHN3_12": {
+  "kam": "q svírá s r úhel vedlejší ke 125°. t je kolmá na s, a tedy i na r. Přímky q, r a t tvoří pravoúhlý trojúhelník.",
+  "svit": [
+   "rovnoběžná s r",
+   "kolmá na s",
+   "125°"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má jeden ostrý úhel 60°. Jak velký je druhý ostrý úhel?",
+   "moznosti": [
+    "30°",
+    "120°",
+    "150°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 180° − 90° − 60° = 30°.",
+   "chyba": "Pravý úhel má 90°, na oba ostré úhly zbývá 180° − 90° = 90°."
+  }
+ },
+ "UHN3_13": {
+  "kam": "Úhel při vrcholu prvního trojúhelníku je 50°. Spočítej úhly při základně. Rovnoběžky přenesou úhel mezi ramenem a základnou k přímce p.",
+  "svit": [
+   "rovnoramenné",
+   "rovnoběžná se základnou",
+   "rovnoběžné s ramenem"
+  ],
+  "zkus": {
+   "otazka": "Rovnoramenný trojúhelník má úhel proti základně 40°. Jak velký je každý úhel při základně?",
+   "moznosti": [
+    "50°",
+    "70°",
+    "140°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (180° − 40°) : 2 = 70°.",
+   "chyba": "Odečti úhel proti základně od 180° a zbytek rozděl na dva stejné úhly."
+  }
+ },
+ "UHN3_14": {
+  "kam": "Osa o₁ rozpůlí úhel BAX, osa o₂ úhel AXB. Začni trojúhelníkem, ve kterém je úhel 124° mezi osami.",
+  "svit": [
+   "osou úhlu BAX",
+   "osou úhlu AXB",
+   "124°"
+  ],
+  "zkus": {
+   "otazka": "Trojúhelník má dva úhly 30° a 120°. Jak velký je třetí úhel?",
+   "moznosti": [
+    "30°",
+    "150°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 180° − 30° − 120° = 30°.",
+   "chyba": "Všechny tři úhly trojúhelníku mají dohromady 180°. Odečti oba známé úhly od 180°."
+  }
+ },
+ "UHN4_01": {
+  "kam": "Úhly při základně jsou v rovnoramenném trojúhelníku stejné. Kolik na ně zbývá z 180°?",
+  "svit": [
+   "rovnoramenný",
+   "40°"
+  ],
+  "zkus": {
+   "otazka": "Rovnoramenný trojúhelník má úhel proti základně 50°. Jak velký je každý úhel při základně?",
+   "moznosti": [
+    "40°",
+    "65°",
+    "130°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (180° − 50°) : 2 = 65°.",
+   "chyba": "Odečti úhel proti základně od 180° a zbytek rozděl na dva stejné úhly."
+  },
+  "kroky": [
+   "Úhly trojúhelníku mají dohromady 180°. Na dva shodné úhly při základně zbývá 180° − 40° = 140°.",
+   "Úhly u B a C jsou shodné, každý je polovina ze 140°.",
+   "Úhel při vrcholu B: 140° : 2 = 70°."
+  ]
+ },
+ "UHN4_02": {
+  "kam": "Oba vyznačené úhly leží vedle sebe na přímce. Jak se jim říká a kolik mají dohromady?",
+  "svit": [
+   "se protínají",
+   "115°"
+  ],
+  "zkus": {
+   "otazka": "Úhel má 125°. Jak velký je jeho vedlejší úhel?",
+   "moznosti": [
+    "55°",
+    "125°",
+    "215°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 180° − 125° = 55°.",
+   "chyba": "Vedlejší úhly leží vedle sebe na přímce, dohromady mají 180°."
+  },
+  "kroky": [
+   "Vyznačené úhly leží vedle sebe na jedné přímce, jsou vedlejší.",
+   "Vedlejší úhly mají dohromady 180°.",
+   "Hledaný úhel: 180° − 115° = 65°."
+  ]
+ },
+ "UHN4_03": {
+  "kam": "Všechny tři úhly dohromady vyplní pravý úhel, tedy 90°.",
+  "svit": [
+   "Pravý úhel",
+   "22° a 41°"
+  ],
+  "zkus": {
+   "otazka": "Pravý úhel je rozdělen na tři úhly. Dva mají 18° a 37°. Jak velký je třetí?",
+   "moznosti": [
+    "35°",
+    "55°",
+    "125°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 90° − 18° − 37° = 35°.",
+   "chyba": "Všechny části pravého úhlu mají dohromady 90°."
+  }
+ },
+ "UHN4_04": {
+  "kam": "Všechny tři úhly dohromady vyplní přímku, tedy 180°.",
+  "svit": [
+   "na jedné přímce",
+   "50° a 75°"
+  ],
+  "zkus": {
+   "otazka": "Na přímce leží vedle sebe tři úhly. Dva mají 40° a 80°. Jak velký je třetí?",
+   "moznosti": [
+    "60°",
+    "120°",
+    "240°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 180° − 40° − 80° = 60°.",
+   "chyba": "Úhly vedle sebe na přímce mají dohromady 180°."
+  }
+ },
+ "UHN4_05": {
+  "kam": "Oba úhly leží mezi rovnoběžkami, každý na jiné straně příčky (písmeno Z). Jak se jim říká?",
+  "svit": [
+   "rovnoběžné",
+   "65°",
+   "u bodu B (?)"
+  ],
+  "zkus": {
+   "otazka": "Rovnoběžky protíná příčka. Jak velký je úhel střídavý k úhlu 72°?",
+   "moznosti": [
+    "18°",
+    "72°",
+    "108°"
+   ],
+   "spravna": 1,
+   "ok": "Ano, střídavé úhly jsou shodné: 72°.",
+   "chyba": "Střídavé úhly u rovnoběžek (jako písmeno Z) jsou stejně velké."
+  },
+  "kroky": [
+   "Vyznačené úhly leží mezi rovnoběžkami na opačných stranách příčky, jsou to střídavé úhly.",
+   "Střídavé úhly u rovnoběžek jsou shodné.",
+   "Hledaný úhel má 65°."
+  ]
+ },
+ "UHN4_06": {
+  "kam": "Vnější úhel u C se rovná součtu vnitřních úhlů u A a B. Nebo nejdřív spočítej vnitřní úhel u C.",
+  "svit": [
+   "55°",
+   "70°",
+   "vnější úhel při vrcholu C"
+  ],
+  "zkus": {
+   "otazka": "Trojúhelník má vnitřní úhly 60° a 45°. Jak velký je vnější úhel u třetího vrcholu?",
+   "moznosti": [
+    "75°",
+    "105°",
+    "120°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 60° + 45° = 105° (nebo 180° − 75°).",
+   "chyba": "Vnější úhel je součet dvou vnitřních úhlů u ostatních vrcholů."
+  }
+ },
+ "UHN4_07": {
+  "kam": "Z vnějšího úhlu u B zjisti vnitřní (jsou vedlejší). Úhly při základně jsou stejné.",
+  "svit": [
+   "se základnou BC",
+   "110°",
+   "úhel při vrcholu A"
+  ],
+  "zkus": {
+   "otazka": "Rovnoramenný trojúhelník má úhly při základně 65°. Jak velký je úhel proti základně?",
+   "moznosti": [
+    "50°",
+    "115°",
+    "130°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 180° − 65° − 65° = 50°.",
+   "chyba": "Úhly při základně jsou dva stejné. Odečti oba od 180°."
+  }
+ },
+ "UHN4_08": {
+  "kam": "Pětiúhelník rozděl úhlopříčkami z jednoho vrcholu na trojúhelníky. Součet úhlů rozděl mezi pět stejných úhlů.",
+  "svit": [
+   "pravidelný pětiúhelník",
+   "vnitřní úhel"
+  ],
+  "zkus": {
+   "otazka": "Jak velký je vnitřní úhel pravidelného šestiúhelníku?",
+   "moznosti": [
+    "60°",
+    "120°",
+    "160°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (6 − 2) · 180° : 6 = 120°.",
+   "chyba": "Spočítej součet všech vnitřních úhlů a vyděl ho počtem vrcholů."
+  }
+ },
+ "UHN4_09": {
+  "kam": "Oba úhly leží mezi rovnoběžkami na téže straně příčky (písmeno U). Kolik mají dohromady?",
+  "svit": [
+   "rovnoběžné",
+   "115°",
+   "u bodu B (?)"
+  ],
+  "zkus": {
+   "otazka": "Rovnoběžky protíná příčka. Úhel u první přímky má 130°. Jak velký je jednostranný úhel u druhé přímky (na téže straně příčky, mezi rovnoběžkami)?",
+   "moznosti": [
+    "40°",
+    "50°",
+    "130°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 180° − 130° = 50°.",
+   "chyba": "Jednostranné úhly (jako písmeno U) mají dohromady 180°."
+  }
+ },
+ "UHN4_10": {
+  "kam": "α a β dají dohromady 90°. β je jeden díl, α čtyři díly. Kolik dílů je celkem?",
+  "svit": [
+   "Pravý úhel",
+   "čtyřikrát větší"
+  ],
+  "zkus": {
+   "otazka": "Dva úhly mají dohromady 90° a jeden je 5krát větší než druhý. Jak velký je menší?",
+   "moznosti": [
+    "15°",
+    "18°",
+    "75°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 6 dílů je 90°, jeden díl 15°.",
+   "chyba": "Menší úhel je jeden díl, větší 5 díly, dohromady 6 dílů."
+  }
+ },
+ "G06_21": {
+  "kam": "Úhel a jeho vedlejší úhel leží vedle sebe na přímce. Kolik mají dohromady?",
+  "svit": [
+   "65°",
+   "vedlejší úhel"
+  ],
+  "zkus": {
+   "otazka": "Úhel má 48°. Jak velký je jeho vedlejší úhel?",
+   "moznosti": [
+    "42°",
+    "132°",
+    "138°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 180° − 48° = 132°.",
+   "chyba": "Vedlejší úhly leží vedle sebe na přímce, dohromady mají 180°."
+  },
+  "kroky": [
+   "Vedlejší úhly leží vedle sebe na přímce a mají dohromady 180°.",
+   "Vedlejší úhel = 180° − 65°.",
+   "Vedlejší úhel má 115°."
+  ]
+ },
+ "G06_22": {
+  "kam": "Vrcholové úhly leží proti sobě přes průsečík přímek. Co pro ně platí?",
+  "svit": [
+   "42°",
+   "vrcholový úhel"
+  ],
+  "zkus": {
+   "otazka": "Dvě přímky se protínají. Jeden úhel má 57°. Jak velký je úhel vrcholový k němu?",
+   "moznosti": [
+    "57°",
+    "114°",
+    "123°"
+   ],
+   "spravna": 0,
+   "ok": "Ano, vrcholový úhel je stejně velký: 57°.",
+   "chyba": "Vrcholové úhly leží proti sobě a jsou vždy stejně velké."
+  },
+  "kroky": [
+   "Vrcholové úhly leží proti sobě přes průsečík přímek.",
+   "Vrcholové úhly jsou vždy stejně velké.",
+   "Vrcholový úhel má 42°."
+  ]
+ },
+ "G06_23": {
+  "kam": "Pravý úhel má 90°. Kolik chybí od 28°?",
+  "svit": [
+   "28°",
+   "pravého úhlu"
+  ],
+  "zkus": {
+   "otazka": "Úhel má 35°. Kolik mu chybí do pravého úhlu?",
+   "moznosti": [
+    "55°",
+    "125°",
+    "145°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 90° − 35° = 55°.",
+   "chyba": "Pravý úhel má 90°. Odečti daný úhel od 90°."
+  },
+  "kroky": [
+   "Pravý úhel má 90°.",
+   "Chybí 90° − 28°.",
+   "Do pravého úhlu chybí 62°."
+  ]
+ },
+ "G06_24": {
+  "kam": "Vedlejší úhly mají dohromady 180°. Úhel α je jeden díl, vedlejší úhel tři díly.",
+  "svit": [
+   "třikrát větší",
+   "Vedlejší úhel"
+  ],
+  "zkus": {
+   "otazka": "Dva úhly mají dohromady 180° a jeden je 2krát větší než druhý. Jak velký je menší?",
+   "moznosti": [
+    "60°",
+    "90°",
+    "120°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 3 dílů je 180°, jeden díl 60°.",
+   "chyba": "Menší úhel je jeden díl, větší 2 díly, dohromady 3 dílů."
+  }
+ },
+ "G06_25": {
+  "kam": "Vedlejší úhly mají dohromady 180°. Napiš 180° jako 179°60′ a odečti zvlášť minuty a stupně.",
+  "svit": [
+   "vedlejší úhel",
+   "112°25′"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 180° − 104°45′?",
+   "moznosti": [
+    "74°15′",
+    "75°15′",
+    "76°45′"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 180° = 179°60′ a 179°60′ − 104°45′ = 75°15′.",
+   "chyba": "Jeden stupeň má 60 minut. Půjč si 1° jako 60′ a odečti zvlášť minuty a zvlášť stupně."
+  }
+ },
+ "G06_26": {
+  "kam": "Souhlasné úhly leží u obou rovnoběžek na stejném místě (písmeno F).",
+  "svit": [
+   "Rovnoběžky",
+   "75°",
+   "souhlasný úhel"
+  ],
+  "zkus": {
+   "otazka": "Rovnoběžky protíná příčka. Jak velký je úhel souhlasný s úhlem 68°?",
+   "moznosti": [
+    "22°",
+    "68°",
+    "112°"
+   ],
+   "spravna": 1,
+   "ok": "Ano, souhlasné úhly jsou shodné: 68°.",
+   "chyba": "Souhlasné úhly leží u obou rovnoběžek na stejném místě (jako písmeno F) a jsou stejně velké."
+  },
+  "kroky": [
+   "Úhel u přímky p a úhel s otazníkem u přímky q leží na stejném místě, jsou souhlasné.",
+   "Souhlasné úhly u rovnoběžek jsou stejně velké.",
+   "Hledaný úhel má 75°."
+  ]
+ },
+ "G06_27": {
+  "kam": "Střídavé úhly tvoří s příčkou písmeno Z. Co pro ně platí u rovnoběžek?",
+  "svit": [
+   "Rovnoběžky",
+   "střídavý k úhlu 58°"
+  ],
+  "zkus": {
+   "otazka": "Rovnoběžky protíná příčka. Jak velký je úhel střídavý k úhlu 64°?",
+   "moznosti": [
+    "26°",
+    "64°",
+    "116°"
+   ],
+   "spravna": 1,
+   "ok": "Ano, střídavé úhly jsou shodné: 64°.",
+   "chyba": "Střídavé úhly u rovnoběžek (jako písmeno Z) jsou stejně velké."
+  },
+  "kroky": [
+   "Úhel s otazníkem je střídavý k úhlu 58°.",
+   "Střídavé úhly u rovnoběžek jsou stejně velké.",
+   "Hledaný úhel má 58°."
+  ]
+ },
+ "G06_28": {
+  "kam": "Úhel a jeho vedlejší úhel leží vedle sebe na přímce a mají dohromady 180°.",
+  "svit": [
+   "110°",
+   "vedlejší úhel"
+  ],
+  "zkus": {
+   "otazka": "Úhel má 125°. Jak velký je jeho vedlejší úhel?",
+   "moznosti": [
+    "55°",
+    "125°",
+    "215°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 180° − 125° = 55°.",
+   "chyba": "Vedlejší úhly leží vedle sebe na přímce, dohromady mají 180°."
+  },
+  "kroky": [
+   "Vedlejší úhly leží vedle sebe na přímce a mají dohromady 180°.",
+   "Vedlejší úhel = 180° − 110°.",
+   "Vedlejší úhel má 70°."
+  ]
+ },
+ "G06_29": {
+  "kam": "Přenes úhel 64° k přímce q (souhlasný úhel). Úhel γ je vedle něj na přímce.",
+  "svit": [
+   "Rovnoběžky",
+   "64°",
+   "úhel γ"
+  ],
+  "zkus": {
+   "otazka": "Úhel má 71°. Jak velký je jeho vedlejší úhel?",
+   "moznosti": [
+    "19°",
+    "109°",
+    "161°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 180° − 71° = 109°.",
+   "chyba": "Vedlejší úhly leží vedle sebe na přímce, dohromady mají 180°."
+  }
+ },
+ "G06_30": {
+  "kam": "Úhly 50° a 70° přenes k bodu P (střídavé úhly). U bodu P leží vedle sebe na přímce a tři úhly.",
+  "svit": [
+   "Rovnoběžky",
+   "50°",
+   "70°",
+   "úhel δ"
+  ],
+  "zkus": {
+   "otazka": "Na přímce leží vedle sebe tři úhly. Dva mají 45° a 65°. Jak velký je třetí?",
+   "moznosti": [
+    "70°",
+    "110°",
+    "250°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 180° − 45° − 65° = 70°.",
+   "chyba": "Úhly vedle sebe na přímce mají dohromady 180°."
+  }
+ },
+ "G06_31": {
+  "kam": "Střídavé úhly jsou shodné, oba výrazy se tedy rovnají. Vyřeš rovnici a x dosaď zpět.",
+  "svit": [
+   "2x + 10°",
+   "3x − 20°",
+   "střídavý"
+  ],
+  "zkus": {
+   "otazka": "Střídavé úhly mají velikost 2x + 15° a 3x − 5°. Kolik je x?",
+   "moznosti": [
+    "10",
+    "20",
+    "25"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2x + 15 = 3x − 5, takže x = 20.",
+   "chyba": "Střídavé úhly jsou shodné, oba výrazy se rovnají. Vyřeš rovnici."
+  }
+ },
+ "G06_32": {
+  "kam": "Všechny tři úhly trojúhelníku mají dohromady 180°.",
+  "svit": [
+   "55° a 65°",
+   "třetí úhel"
+  ],
+  "zkus": {
+   "otazka": "Trojúhelník má dva úhly 48° a 62°. Jak velký je třetí úhel?",
+   "moznosti": [
+    "70°",
+    "110°",
+    "132°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 180° − 48° − 62° = 70°.",
+   "chyba": "Všechny tři úhly trojúhelníku mají dohromady 180°. Odečti oba známé úhly od 180°."
+  },
+  "kroky": [
+   "Úhly trojúhelníku mají dohromady 180°.",
+   "Třetí úhel = 180° − 55° − 65° = 180° − 120°.",
+   "Třetí úhel má 60°."
+  ]
+ },
+ "G06_33": {
+  "kam": "Na oba úhly při základně zbývá 180° − 40°. Jsou stejné.",
+  "svit": [
+   "Rovnoramenný",
+   "proti základně 40°"
+  ],
+  "zkus": {
+   "otazka": "Rovnoramenný trojúhelník má úhel proti základně 50°. Jak velký je každý úhel při základně?",
+   "moznosti": [
+    "40°",
+    "65°",
+    "130°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (180° − 50°) : 2 = 65°.",
+   "chyba": "Odečti úhel proti základně od 180° a zbytek rozděl na dva stejné úhly."
+  },
+  "kroky": [
+   "Úhly trojúhelníku mají dohromady 180°. Na dva úhly při základně zbývá 180° − 40° = 140°.",
+   "Úhly při základně jsou shodné.",
+   "Každý má 140° : 2 = 70°."
+  ]
+ },
+ "G06_34": {
+  "kam": "Vnitřní a vnější úhel u jednoho vrcholu leží vedle sebe na přímce. Kolik mají dohromady?",
+  "svit": [
+   "Vnější úhel",
+   "125°"
+  ],
+  "zkus": {
+   "otazka": "Vnější úhel trojúhelníku u jednoho vrcholu má 140°. Jak velký je vnitřní úhel u téhož vrcholu?",
+   "moznosti": [
+    "40°",
+    "50°",
+    "70°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 180° − 140° = 40°.",
+   "chyba": "Vnitřní a vnější úhel u jednoho vrcholu jsou vedlejší, dohromady mají 180°."
+  },
+  "kroky": [
+   "Vnitřní a vnější úhel u stejného vrcholu jsou vedlejší.",
+   "Vedlejší úhly mají dohromady 180°: vnitřní = 180° − 125°.",
+   "Vnitřní úhel má 55°."
+  ]
+ },
+ "G06_35": {
+  "kam": "Sečti všechny tři výrazy a polož je rovné 180°. Z rovnice zjisti x a dosaď.",
+  "svit": [
+   "α = x",
+   "β = 2x",
+   "γ = x + 20°"
+  ],
+  "zkus": {
+   "otazka": "Úhly v poměru 1 : 2 : 3 mají dohromady 180°. Jak velký je úhel, který má 2 díly?",
+   "moznosti": [
+    "30°",
+    "60°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 180° : 6 = 30° na díl, 2 · 30° = 60°.",
+   "chyba": "Sečti díly (1 + 2 + 3 = 6), zjisti, kolik stupňů má jeden díl, a vynásob."
+  }
+ },
+ "G06_36": {
+  "kam": "Vnější úhel u C je součet vnitřních úhlů u A a B. Oba znáš.",
+  "svit": [
+   "úhly při základně 75°",
+   "vnější úhel ε"
+  ],
+  "zkus": {
+   "otazka": "Trojúhelník má vnitřní úhly 65° a 65°. Jak velký je vnější úhel u třetího vrcholu?",
+   "moznosti": [
+    "50°",
+    "115°",
+    "130°"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 65° + 65° = 130° (nebo 180° − 50°).",
+   "chyba": "Vnější úhel je součet dvou vnitřních úhlů u ostatních vrcholů."
+  },
+  "kroky": [
+   "Vnější úhel trojúhelníku je součet vnitřních úhlů u zbylých dvou vrcholů.",
+   "Úhly při základně u A a B mají 75° a 75°.",
+   "ε = 75° + 75° = 150°."
+  ]
+ },
+ "G06_37": {
+  "kam": "Z vnějšího úhlu u B zjisti vnitřní β. Pak dopočítej γ a nakonec vnější úhel u C.",
+  "svit": [
+   "α = 48°",
+   "vnější úhel u vrcholu B má 112°",
+   "vnější úhel u vrcholu C"
+  ],
+  "zkus": {
+   "otazka": "Vnější úhel trojúhelníku u jednoho vrcholu má 124°. Jak velký je vnitřní úhel u téhož vrcholu?",
+   "moznosti": [
+    "34°",
+    "56°",
+    "62°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 180° − 124° = 56°.",
+   "chyba": "Vnitřní a vnější úhel u jednoho vrcholu jsou vedlejší, dohromady mají 180°."
+  }
+ },
+ "G06_38": {
+  "kam": "Úhlopříčka rozdělí čtyřúhelník na dva trojúhelníky.",
+  "svit": [
+   "čtyřúhelníku"
+  ],
+  "zkus": {
+   "otazka": "Jaký je součet vnitřních úhlů pětiúhelníku?",
+   "moznosti": [
+    "540°",
+    "720°",
+    "900°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: (5 − 2) · 180° = 540°.",
+   "chyba": "Úhlopříčky z jednoho vrcholu rozdělí pětiúhelník na 5 − 2 trojúhelníků, každý má 180°."
+  },
+  "kroky": [
+   "Úhlopříčka rozdělí čtyřúhelník na dva trojúhelníky.",
+   "Úhly obou trojúhelníků dohromady tvoří všechny úhly čtyřúhelníku: 2 · 180°.",
+   "Součet je 360°."
+  ]
+ },
+ "G06_39": {
+  "kam": "Sousední úhly rovnoběžníku leží u jedné strany mezi rovnoběžkami. Kolik mají dohromady?",
+  "svit": [
+   "Rovnoběžník",
+   "70°",
+   "sousední"
+  ],
+  "zkus": {
+   "otazka": "Rovnoběžník má úhel 65°. Jak velký je sousední úhel?",
+   "moznosti": [
+    "25°",
+    "65°",
+    "115°"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 180° − 65° = 115°.",
+   "chyba": "Sousední úhly rovnoběžníku leží u jedné strany mezi rovnoběžkami, dohromady mají 180°."
+  },
+  "kroky": [
+   "Sousední úhly rovnoběžníku leží u jedné strany mezi rovnoběžkami.",
+   "Mají dohromady 180°: sousední úhel = 180° − 70°.",
+   "Sousední úhel má 110°."
+  ]
+ },
+ "G06_40": {
+  "kam": "Úhlopříčky z jednoho vrcholu rozdělí pětiúhelník na trojúhelníky. Kolik jich je?",
+  "svit": [
+   "pětiúhelníku"
+  ],
+  "zkus": {
+   "otazka": "Jaký je součet vnitřních úhlů šestiúhelníku?",
+   "moznosti": [
+    "720°",
+    "900°",
+    "1080°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: (6 − 2) · 180° = 720°.",
+   "chyba": "Úhlopříčky z jednoho vrcholu rozdělí šestiúhelník na 6 − 2 trojúhelníků, každý má 180°."
+  },
+  "kroky": [
+   "Úhlopříčky z jednoho vrcholu rozdělí pětiúhelník na 5 − 2 = 3 trojúhelníky.",
+   "Úhly trojúhelníků dohromady tvoří všechny úhly pětiúhelníku: 3 · 180°.",
+   "Součet je 540°."
+  ]
+ },
+ "G06_41": {
+  "kam": "Úhly u ramene AD mají dohromady 180° (základny jsou rovnoběžné). Úhel u A označ α, úhel u D je α + 30°.",
+  "svit": [
+   "základnami AB a CD",
+   "o 30° větší"
+  ],
+  "zkus": {
+   "otazka": "Dva úhly mají dohromady 180° a liší se o 20°. Jak velký je větší?",
+   "moznosti": [
+    "80°",
+    "100°",
+    "160°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (180° + 20°) : 2 = 100°.",
+   "chyba": "Odečti rozdíl, zbytek rozděl napůl a k jedné polovině rozdíl zase přičti."
+  }
+ },
+ "G06_42": {
+  "kam": "Spočítej součet vnitřních úhlů šestiúhelníku a rozděl ho mezi šest stejných úhlů.",
+  "svit": [
+   "pravidelného šestiúhelníku"
+  ],
+  "zkus": {
+   "otazka": "Jak velký je vnitřní úhel pravidelného osmiúhelníku?",
+   "moznosti": [
+    "45°",
+    "135°",
+    "167,5°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (8 − 2) · 180° : 8 = 135°.",
+   "chyba": "Spočítej součet všech vnitřních úhlů a vyděl ho počtem vrcholů."
+  },
+  "kroky": [
+   "Součet vnitřních úhlů šestiúhelníku: (6 − 2) · 180° = 720°.",
+   "Všech šest úhlů je stejných.",
+   "Jeden úhel: 720° : 6 = 120°."
+  ]
+ },
+ "G08_18": {
+  "kam": "Vedlejší úhly mají dohromady 180°. Když od 180° odečteš rozdíl 40°, zbudou dva stejné úhly α.",
+  "svit": [
+   "vedlejší",
+   "o 40° větší"
+  ],
+  "zkus": {
+   "otazka": "Dva úhly mají dohromady 180° a liší se o 30°. Jak velký je větší?",
+   "moznosti": [
+    "75°",
+    "105°",
+    "150°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (180° + 30°) : 2 = 105°.",
+   "chyba": "Odečti rozdíl, zbytek rozděl napůl a k jedné polovině rozdíl zase přičti."
+  }
+ },
+ "G08_19": {
+  "kam": "Najdi vrcholový úhel k úhlu 75°. Leží mezi 40° a otazníkem. Tři úhly vedle sebe na přímce mají 180°.",
+  "svit": [
+   "Tři přímky",
+   "40° a 75°"
+  ],
+  "zkus": {
+   "otazka": "Na přímce leží vedle sebe tři úhly. Dva mají 35° a 85°. Jak velký je třetí?",
+   "moznosti": [
+    "60°",
+    "120°",
+    "240°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 180° − 35° − 85° = 60°.",
+   "chyba": "Úhly vedle sebe na přímce mají dohromady 180°."
+  }
+ },
+ "G08_20": {
+  "kam": "Daný úhel u přímky p přenes nejdřív vrcholovým úhlem na druhou stranu a pak souhlasným úhlem k přímce q.",
+  "svit": [
+   "Rovnoběžky",
+   "úhel γ"
+  ],
+  "zkus": {
+   "otazka": "Rovnoběžky protíná příčka. Jak velký je úhel souhlasný s úhlem 47°?",
+   "moznosti": [
+    "43°",
+    "47°",
+    "133°"
+   ],
+   "spravna": 1,
+   "ok": "Ano, souhlasné úhly jsou shodné: 47°.",
+   "chyba": "Souhlasné úhly leží u obou rovnoběžek na stejném místě (jako písmeno F) a jsou stejně velké."
+  }
+ },
+ "G08_21": {
+  "kam": "Veď bodem V pomocnou přímku rovnoběžnou s a i b. Rozdělí úhel δ na dvě části a každá je střídavá k jednomu úhlu z obrázku.",
+  "svit": [
+   "rovnoběžné",
+   "úhel δ"
+  ],
+  "zkus": {
+   "otazka": "Rovnoběžky protíná příčka. Jak velký je úhel střídavý k úhlu 42°?",
+   "moznosti": [
+    "42°",
+    "48°",
+    "138°"
+   ],
+   "spravna": 0,
+   "ok": "Ano, střídavé úhly jsou shodné: 42°.",
+   "chyba": "Střídavé úhly u rovnoběžek (jako písmeno Z) jsou stejně velké."
+  }
+ },
+ "G08_22": {
+  "kam": "Na rovnoběžce u vrcholu C leží vedle sebe tři úhly a vyplní přímku (180°). Prostřední je γ.",
+  "svit": [
+   "rovnoběžná se základnou AB",
+   "úhel γ"
+  ],
+  "zkus": {
+   "otazka": "Na přímce leží vedle sebe tři úhly. Dva mají 50° a 65°. Jak velký je třetí?",
+   "moznosti": [
+    "65°",
+    "115°",
+    "245°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 180° − 50° − 65° = 65°.",
+   "chyba": "Úhly vedle sebe na přímce mají dohromady 180°."
+  }
+ },
+ "G08_23": {
+  "kam": "Ostré úhly pravoúhlého trojúhelníku mají dohromady 90°. Menší je x, větší x + 24°.",
+  "svit": [
+   "pravoúhlém",
+   "o 24° větší"
+  ],
+  "zkus": {
+   "otazka": "Dva úhly mají dohromady 90° a liší se o 30°. Jak velký je větší?",
+   "moznosti": [
+    "30°",
+    "60°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (90° + 30°) : 2 = 60°.",
+   "chyba": "Odečti rozdíl, zbytek rozděl napůl a k jedné polovině rozdíl zase přičti."
+  }
+ },
+ "G08_24": {
+  "kam": "Sousední úhly rovnoběžníku mají dohromady 180°. 2x a 4x je dohromady 6x.",
+  "svit": [
+   "rovnoběžníku",
+   "2x a 4x"
+  ],
+  "zkus": {
+   "otazka": "Dva úhly mají dohromady 180° a jeden je 2krát větší než druhý. Jak velký je menší?",
+   "moznosti": [
+    "60°",
+    "90°",
+    "120°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 3 dílů je 180°, jeden díl 60°.",
+   "chyba": "Menší úhel je jeden díl, větší 2 díly, dohromady 3 dílů."
+  }
+ },
+ "G08_25": {
+  "kam": "Vnější úhly mají dohromady 360°. Spočítej vnější úhel osmiúhelníku, vnitřní je k němu vedlejší.",
+  "svit": [
+   "pravidelného osmiúhelníku"
+  ],
+  "zkus": {
+   "otazka": "Jak velký je vnitřní úhel pravidelného desetiúhelníku?",
+   "moznosti": [
+    "36°",
+    "144°",
+    "172°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (10 − 2) · 180° : 10 = 144°.",
+   "chyba": "Spočítej součet všech vnitřních úhlů a vyděl ho počtem vrcholů."
+  }
+ },
+ "G08_26": {
+  "kam": "Které úhly leží u stejného ramene mezi rovnoběžnými základnami? Ty mají dohromady 180°. Úhel u C k tomu nepotřebuješ.",
+  "svit": [
+   "základnami AB a CD",
+   "72°",
+   "115°",
+   "u vrcholu D"
+  ],
+  "zkus": {
+   "otazka": "Rovnoběžky protíná příčka. Úhel u první přímky má 78°. Jak velký je jednostranný úhel u druhé přímky (na téže straně příčky, mezi rovnoběžkami)?",
+   "moznosti": [
+    "12°",
+    "78°",
+    "102°"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 180° − 78° = 102°.",
+   "chyba": "Jednostranné úhly (jako písmeno U) mají dohromady 180°."
+  }
+ },
+ "t09_01": {
+  "kam": "Vrcholové úhly leží proti sobě, vedlejší vedle sebe na přímce. Pro každý platí jiné pravidlo.",
+  "svit": [
+   "65°",
+   "vrcholový",
+   "vedlejší"
+  ],
+  "zkus": {
+   "otazka": "Úhel má 58°. Jak velký je jeho vedlejší úhel?",
+   "moznosti": [
+    "32°",
+    "122°",
+    "148°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 180° − 58° = 122°.",
+   "chyba": "Vedlejší úhly leží vedle sebe na přímce, dohromady mají 180°."
+  }
+ },
+ "t09_02": {
+  "kam": "Všechny tři úhly trojúhelníku mají dohromady 180°.",
+  "svit": [
+   "α = 47°",
+   "β = 68°"
+  ],
+  "zkus": {
+   "otazka": "Trojúhelník má dva úhly 53° a 72°. Jak velký je třetí úhel?",
+   "moznosti": [
+    "55°",
+    "125°",
+    "127°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 180° − 53° − 72° = 55°.",
+   "chyba": "Všechny tři úhly trojúhelníku mají dohromady 180°. Odečti oba známé úhly od 180°."
+  },
+  "kroky": [
+   "Úhly trojúhelníku mají dohromady 180°.",
+   "γ = 180° − 47° − 68° = 180° − 115°.",
+   "γ = 65°."
+  ]
+ },
+ "t09_03": {
+  "kam": "Úhly při základně jsou stejné. Na oba zbývá 180° − 40°.",
+  "svit": [
+   "Rovnoramenný",
+   "vrcholový úhel 40°"
+  ],
+  "zkus": {
+   "otazka": "Rovnoramenný trojúhelník má úhel proti základně 30°. Jak velký je každý úhel při základně?",
+   "moznosti": [
+    "60°",
+    "75°",
+    "150°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (180° − 30°) : 2 = 75°.",
+   "chyba": "Odečti úhel proti základně od 180° a zbytek rozděl na dva stejné úhly."
+  }
+ },
+ "t09_04": {
+  "kam": "Střídavé úhly tvoří s příčkou písmeno Z. Co pro ně platí u rovnoběžek?",
+  "svit": [
+   "rovnoběžné",
+   "střídavých úhlů je 73°"
+  ],
+  "zkus": {
+   "otazka": "Rovnoběžky protíná příčka. Jak velký je úhel střídavý k úhlu 66°?",
+   "moznosti": [
+    "24°",
+    "66°",
+    "114°"
+   ],
+   "spravna": 1,
+   "ok": "Ano, střídavé úhly jsou shodné: 66°.",
+   "chyba": "Střídavé úhly u rovnoběžek (jako písmeno Z) jsou stejně velké."
+  },
+  "kroky": [
+   "Oba úhly jsou střídavé u rovnoběžných přímek.",
+   "Střídavé úhly u rovnoběžek jsou shodné.",
+   "Druhý střídavý úhel má 73°."
+  ]
+ },
+ "t09_05": {
+  "kam": "Souhlasné úhly leží u obou rovnoběžek na stejném místě (písmeno F).",
+  "svit": [
+   "p ∥ q",
+   "Souhlasný úhel k úhlu 55°"
+  ],
+  "zkus": {
+   "otazka": "Rovnoběžky protíná příčka. Jak velký je úhel souhlasný s úhlem 62°?",
+   "moznosti": [
+    "28°",
+    "62°",
+    "118°"
+   ],
+   "spravna": 1,
+   "ok": "Ano, souhlasné úhly jsou shodné: 62°.",
+   "chyba": "Souhlasné úhly leží u obou rovnoběžek na stejném místě (jako písmeno F) a jsou stejně velké."
+  }
+ },
+ "t09_06": {
+  "kam": "Úhly čtyřúhelníku mají dohromady 360°. Odečti tři známé.",
+  "svit": [
+   "Čtyřúhelník",
+   "80°, 95° a 110°"
+  ],
+  "zkus": {
+   "otazka": "Čtyřúhelník má tři úhly 85°, 100° a 90°. Jak velký je čtvrtý?",
+   "moznosti": [
+    "85°",
+    "95°",
+    "175°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 360° − 85° − 100° − 90° = 85°.",
+   "chyba": "Úhly čtyřúhelníku mají dohromady 360° (dva trojúhelníky)."
+  },
+  "kroky": [
+   "Úhly čtyřúhelníku mají dohromady 360°.",
+   "Tři známé úhly: 80° + 95° + 110° = 285°.",
+   "Čtvrtý úhel: 360° − 285° = 75°."
+  ]
+ },
+ "t09_07": {
+  "kam": "Jeden úhel je pravý. Na oba ostré úhly zbývá 180° − 90°.",
+  "svit": [
+   "Pravoúhlý",
+   "37°"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má jeden ostrý úhel 42°. Jak velký je druhý ostrý úhel?",
+   "moznosti": [
+    "48°",
+    "132°",
+    "138°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 180° − 90° − 42° = 48°.",
+   "chyba": "Pravý úhel má 90°, na oba ostré úhly zbývá 180° − 90° = 90°."
+  }
+ },
+ "t09_08": {
+  "kam": "Vnější úhel se rovná součtu dvou vnitřních úhlů, které s ním nesousedí.",
+  "svit": [
+   "Vnější úhel",
+   "130°",
+   "50° a β"
+  ],
+  "zkus": {
+   "otazka": "Trojúhelník má vnitřní úhly 45° a 65°. Jak velký je vnější úhel u třetího vrcholu?",
+   "moznosti": [
+    "70°",
+    "110°",
+    "135°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 45° + 65° = 110° (nebo 180° − 70°).",
+   "chyba": "Vnější úhel je součet dvou vnitřních úhlů u ostatních vrcholů."
+  }
+ },
+ "t09_09": {
+  "kam": "Paprsek dělí přímku na dva úhly vedle sebe. Kolik mají dohromady?",
+  "svit": [
+   "42°",
+   "na druhé straně"
+  ],
+  "zkus": {
+   "otazka": "Úhel má 51°. Jak velký je jeho vedlejší úhel?",
+   "moznosti": [
+    "39°",
+    "129°",
+    "141°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 180° − 51° = 129°.",
+   "chyba": "Vedlejší úhly leží vedle sebe na přímce, dohromady mají 180°."
+  }
+ },
+ "t09_10": {
+  "kam": "Rovnostranný trojúhelník má všechny tři úhly stejné. Kolik mají dohromady?",
+  "svit": [
+   "Rovnostranný"
+  ],
+  "zkus": {
+   "otazka": "Rovnoramenný trojúhelník má úhly při základně 50°. Jak velký je úhel proti základně?",
+   "moznosti": [
+    "80°",
+    "100°",
+    "130°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 180° − 50° − 50° = 80°.",
+   "chyba": "Úhly při základně jsou dva stejné. Odečti oba od 180°."
+  }
+ },
+ "t09_11": {
+  "kam": "V rovnoběžníku jsou protější úhly stejné a sousední mají dohromady 180°.",
+  "svit": [
+   "Rovnoběžník",
+   "70°"
+  ],
+  "zkus": {
+   "otazka": "Rovnoběžník má úhel 65°. Jak velký je sousední úhel?",
+   "moznosti": [
+    "25°",
+    "65°",
+    "115°"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 180° − 65° = 115°.",
+   "chyba": "Sousední úhly rovnoběžníku leží u jedné strany mezi rovnoběžkami, dohromady mají 180°."
+  }
+ },
+ "t09_12": {
+  "kam": "U každého průsečíku vzniknou dvě dvojice vrcholových úhlů. Vedlejší mají dohromady 180°. U druhé přímky se vše zopakuje (souhlasné úhly).",
+  "svit": [
+   "p ∥ q",
+   "112°"
+  ],
+  "zkus": {
+   "otazka": "Úhel má 118°. Jak velký je jeho vedlejší úhel?",
+   "moznosti": [
+    "62°",
+    "118°",
+    "208°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 180° − 118° = 62°.",
+   "chyba": "Vedlejší úhly leží vedle sebe na přímce, dohromady mají 180°."
+  }
+ },
+ "t09_13": {
+  "kam": "Vnější úhel u C se rovná součtu vnitřních úhlů u A a B.",
+  "svit": [
+   "α = 50°",
+   "β = 65°",
+   "vnější úhel u vrcholu C"
+  ],
+  "zkus": {
+   "otazka": "Trojúhelník má vnitřní úhly 40° a 70°. Jak velký je vnější úhel u třetího vrcholu?",
+   "moznosti": [
+    "70°",
+    "110°",
+    "140°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 40° + 70° = 110° (nebo 180° − 70°).",
+   "chyba": "Vnější úhel je součet dvou vnitřních úhlů u ostatních vrcholů."
+  }
+ },
+ "t09_14": {
+  "kam": "Kosočtverec je rovnoběžník: protější úhly jsou stejné a sousední mají dohromady 180°.",
+  "svit": [
+   "Kosočtverec",
+   "54°"
+  ],
+  "zkus": {
+   "otazka": "Rovnoběžník má úhel 62°. Jak velký je sousední úhel?",
+   "moznosti": [
+    "28°",
+    "62°",
+    "118°"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 180° − 62° = 118°.",
+   "chyba": "Sousední úhly rovnoběžníku leží u jedné strany mezi rovnoběžkami, dohromady mají 180°."
+  }
+ },
+ "t09_15": {
+  "kam": "Střídavé úhly jsou shodné, oba výrazy se tedy rovnají. Vyřeš rovnici a x dosaď zpět.",
+  "svit": [
+   "(3x + 10)°",
+   "(5x − 20)°",
+   "střídavé"
+  ],
+  "zkus": {
+   "otazka": "Střídavé úhly mají velikost 2x + 15° a 3x − 5°. Kolik je x?",
+   "moznosti": [
+    "10",
+    "20",
+    "25"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2x + 15 = 3x − 5, takže x = 20.",
+   "chyba": "Střídavé úhly jsou shodné, oba výrazy se rovnají. Vyřeš rovnici."
+  }
+ },
+ "t09_16": {
+  "kam": "Sečti výrazy x + 2x + 3x a polož je rovné 180°.",
+  "svit": [
+   "α = x, β = 2x, γ = 3x"
+  ],
+  "zkus": {
+   "otazka": "Úhly v poměru 1 : 3 : 5 mají dohromady 180°. Jak velký je úhel, který má 5 dílů?",
+   "moznosti": [
+    "20°",
+    "60°",
+    "100°"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 180° : 9 = 20° na díl, 5 · 20° = 100°.",
+   "chyba": "Sečti díly (1 + 3 + 5 = 9), zjisti, kolik stupňů má jeden díl, a vynásob."
+  }
+ },
+ "t09_18": {
+  "kam": "Veď bodem E pomocnou přímku rovnoběžnou s AB i CD. Rozdělí úhel AEC na dvě části a každá je střídavá k jednomu danému úhlu.",
+  "svit": [
+   "AB ∥ CD",
+   "35°",
+   "40°"
+  ],
+  "zkus": {
+   "otazka": "Rovnoběžky protíná příčka. Jak velký je úhel střídavý k úhlu 44°?",
+   "moznosti": [
+    "44°",
+    "46°",
+    "136°"
+   ],
+   "spravna": 0,
+   "ok": "Ano, střídavé úhly jsou shodné: 44°.",
+   "chyba": "Střídavé úhly u rovnoběžek (jako písmeno Z) jsou stejně velké."
+  }
+ },
+ "t09_19": {
+  "kam": "Spočítej součet vnitřních úhlů šestiúhelníku a rozděl ho mezi šest stejných úhlů.",
+  "svit": [
+   "Pravidelný šestiúhelník"
+  ],
+  "zkus": {
+   "otazka": "Jak velký je vnitřní úhel pravidelného pětiúhelníku?",
+   "moznosti": [
+    "72°",
+    "108°",
+    "154°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (5 − 2) · 180° : 5 = 108°.",
+   "chyba": "Spočítej součet všech vnitřních úhlů a vyděl ho počtem vrcholů."
+  }
+ },
+ "t09_20": {
+  "kam": "Nejdřív spočítej úhly při základně. Osa rozpůlí úhel ABC. Pak se dívej na trojúhelník BCD.",
+  "svit": [
+   "AB = AC",
+   "36°",
+   "osu úhlu ABC"
+  ],
+  "zkus": {
+   "otazka": "Rovnoramenný trojúhelník má úhel proti základně 40°. Jak velký je každý úhel při základně?",
+   "moznosti": [
+    "50°",
+    "70°",
+    "140°"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (180° − 40°) : 2 = 70°.",
+   "chyba": "Odečti úhel proti základně od 180° a zbytek rozděl na dva stejné úhly."
+  }
+ }
+}
