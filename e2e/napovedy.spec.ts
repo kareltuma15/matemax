@@ -5,6 +5,7 @@ import { examples, examples5 } from "../src/data/examples";
 import { kamAutomaticky } from "../src/lib/napovedy-auto";
 import zlomky from "../src/data/napovedy/zlomky.json";
 import geometrie from "../src/data/napovedy/geometrie.json";
+import uhly from "../src/data/napovedy/uhly.json";
 
 /**
  * Nápověda po krocích (Karel schválil mockup i pravidla 1. 12. 2026): 4 stupně od „kam se dívat“ po řešení,
@@ -81,6 +82,23 @@ test.describe("pravidla nápovědy (bez prohlížeče)", () => {
     expect(lich[0].bublina).not.toMatch(/Pythagor/);
   });
 
+  test("úhly: nápověda u všech úloh, všechny 4 stupně, Zkus sám s jiným výsledkem než úloha (plán 4. 12.)", () => {
+    const z = uhly as Record<string, { kam: string; svit?: string[]; kroky?: string[]; zkus?: { moznosti: string[]; spravna: number } }>;
+    const ulohy = examples.filter((e) => e.tema === "uhly");
+    expect(ulohy.length).toBeGreaterThan(100);
+    expect(ulohy.filter((e) => !z[e.id]).map((e) => e.id)).toEqual([]);
+    for (const e of ulohy) {
+      const n = z[e.id];
+      expect(n.kam.length, e.id).toBeGreaterThan(15);
+      for (const s of n.svit ?? []) expect(e.zadani, e.id).toContain(s);
+      if (n.zkus) {
+        expect(n.zkus.spravna, e.id).toBeGreaterThanOrEqual(0);
+        expect(n.zkus.moznosti[n.zkus.spravna].replace(/\s+/g, ""), e.id).not.toBe(String(e.odpoved).replace(/\s+/g, ""));
+      }
+      expect(stupneNapovedy(e, n as never).map((s) => s.druh), e.id).toEqual(["kam", "krok", "postup", "reseni"]);
+    }
+  });
+
   test("zlomky: nápověda u všech úloh tématu, Zkus sám má správnou možnost", () => {
     const z = zlomky as Record<string, { kam: string; zkus?: { moznosti: string[]; spravna: number } }>;
     const ids = examples.filter((e) => e.tema === "zlomky").map((e) => e.id);
@@ -131,6 +149,25 @@ test("geometrie: lichoběžník radí základny a výšku, rozsvítí údaje v z
   await tl.click();
   await expect(page.getByTestId("napoveda-zkus")).toBeVisible();
   await page.getByTestId("napoveda-zkus").getByRole("button").filter({ hasText: /^32/ }).click();
+  await expect(page.getByTestId("napoveda-zkus")).toContainText("Ano");
+  await tl.click();
+  await expect(page.getByTestId("napoveda-stupen-3")).toContainText("dopočítej sám");
+  await tl.click();
+  await expect(page.getByTestId("napoveda-vysledek")).toBeVisible();
+  await bezPreteceni(page);
+});
+
+test("úhly: vedlejší úhel radí 180°, rozsvítí oba úhly, Zkus sám a 4 stupně; mobil bez přetékání", async ({ page }) => {
+  await page.goto("/nahled?ids=UHL_L1_06");
+  const tl = page.getByTestId("napoveda-tlacitko");
+  await expect(tl).toBeVisible({ timeout: 30_000 });
+  await tl.click();
+  await expect(page.getByTestId("napoveda-stupen-1")).toContainText("dohromady");
+  await expect(page.getByTestId("napoveda-stupen-1")).not.toContainText("125");
+  await expect(page.locator("mark.napoveda-svit").first()).toContainText("úhel 55°");
+  await tl.click();
+  await expect(page.getByTestId("napoveda-zkus")).toBeVisible();
+  await page.getByTestId("napoveda-zkus").getByRole("button").filter({ hasText: /^132/ }).click();
   await expect(page.getByTestId("napoveda-zkus")).toContainText("Ano");
   await tl.click();
   await expect(page.getByTestId("napoveda-stupen-3")).toContainText("dopočítej sám");
