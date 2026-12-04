@@ -4,6 +4,7 @@ import { createCard } from "../src/lib/sm2";
 import { examples, examples5 } from "../src/data/examples";
 import { kamAutomaticky } from "../src/lib/napovedy-auto";
 import zlomky from "../src/data/napovedy/zlomky.json";
+import geometrie from "../src/data/napovedy/geometrie.json";
 
 /**
  * Nápověda po krocích (Karel schválil mockup i pravidla 1. 12. 2026): 4 stupně od „kam se dívat“ po řešení,
@@ -62,6 +63,24 @@ test.describe("pravidla nápovědy (bez prohlížeče)", () => {
     expect(rozdelProSvit("Kolik je $20 dětí$?", ["20 dětí"])).toEqual([["Kolik je $20 dětí$?", false]]);
   });
 
+  test("geometrie: nápověda u všech úloh, všechny 4 stupně, Pythagoras jen tam, kde v úloze je (podnět Karla 3. 12.)", () => {
+    const z = geometrie as Record<string, { kam: string; kroky?: string[]; zkus?: { moznosti: string[]; spravna: number } }>;
+    const ulohy = examples.filter((e) => e.tema === "geometrie");
+    expect(ulohy.filter((e) => !z[e.id]).map((e) => e.id)).toEqual([]);
+    for (const e of ulohy) {
+      const n = z[e.id];
+      expect(n.kam.length, e.id).toBeGreaterThan(15);
+      if (n.zkus) expect(n.zkus.spravna, e.id).toBeGreaterThanOrEqual(0);
+      expect(stupneNapovedy(e, n as never).map((s) => s.druh), e.id).toEqual(["kam", "krok", "postup", "reseni"]);
+      // lichoběžník, obdélník… bez pravého trojúhelníku: první stupeň nesmí radit Pythagorovu větu, kterou postup nepoužije
+      const postup = (n.kroky ?? e.reseni_kroky).join(" ");
+      if (/Pythagor/i.test(n.kam)) expect(postup, e.id).toMatch(/Pythagor|²|√|přepon|pravoúhl/);
+    }
+    const lich = stupneNapovedy(ulohy.find((e) => e.id === "GEOB1_04")!, z.GEOB1_04 as never);
+    expect(lich[0].bublina).toContain("základny");
+    expect(lich[0].bublina).not.toMatch(/Pythagor/);
+  });
+
   test("zlomky: nápověda u všech úloh tématu, Zkus sám má správnou možnost", () => {
     const z = zlomky as Record<string, { kam: string; zkus?: { moznosti: string[]; spravna: number } }>;
     const ids = examples.filter((e) => e.tema === "zlomky").map((e) => e.id);
@@ -98,6 +117,25 @@ test("karta s psanou odpovědí: 4 stupně po klepnutí, rozsvícený vzorec, Zk
   await tl.click();
   await expect(page.getByTestId("napoveda-vysledek")).toBeVisible();
   await expect(page.getByTestId("napoveda-tlacitko")).toHaveCount(0);
+  await bezPreteceni(page);
+});
+
+test("geometrie: lichoběžník radí základny a výšku, rozsvítí údaje v zadání, Zkus sám a 4 stupně; mobil bez přetékání", async ({ page }) => {
+  await page.goto("/nahled?ids=GEOB1_04");
+  const tl = page.getByTestId("napoveda-tlacitko");
+  await expect(tl).toBeVisible({ timeout: 30_000 });
+  await tl.click();
+  await expect(page.getByTestId("napoveda-stupen-1")).toContainText("základny");
+  await expect(page.getByTestId("napoveda-stupen-1")).not.toContainText("Pythagor");
+  await expect(page.locator("mark.napoveda-svit").first()).toContainText("základny 12 cm a 8 cm");
+  await tl.click();
+  await expect(page.getByTestId("napoveda-zkus")).toBeVisible();
+  await page.getByTestId("napoveda-zkus").getByRole("button").filter({ hasText: "32 cm²" }).click();
+  await expect(page.getByTestId("napoveda-zkus")).toContainText("Ano");
+  await tl.click();
+  await expect(page.getByTestId("napoveda-stupen-3")).toContainText("dopočítej sám");
+  await tl.click();
+  await expect(page.getByTestId("napoveda-vysledek")).toBeVisible();
   await bezPreteceni(page);
 });
 
