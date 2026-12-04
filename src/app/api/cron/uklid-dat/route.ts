@@ -1,28 +1,31 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { behCronu } from "@/lib/system-log";
-import { hraniceRetence, TABULKY_RETENCE, RETENCE_MESICU } from "@/lib/ochrana";
+import { hraniceRetence, TABULKY_RETENCE, RETENCE_MESICU, CHYBY_DNI } from "@/lib/ochrana";
 
 /**
- * Mazání záznamů aktivity starších 12 měsíců (Karel 3. 12. 2026, zásady ochrany osobních údajů). Jednou měsíčně:
- * události a signál „jsem v appce“ (analytics_events), log odpovědí (odpovedi), spárování návštěv s účtem
- * (navstevy_ucet) a záznamy chyb (chyby). Pokrok žáka (karty opakování, Sbírka, denní souhrny tréninku, plán)
- * zůstává, dokud účet existuje. Datum poslední aktivity drží ucet_aktivita (kvůli 3 letům bez aktivity).
+ * Měsíční úklid záznamů aktivity (Karel 4. 12. 2026, zásady ochrany osobních údajů), pravidla v TABULKY_RETENCE:
+ * události a spárování návštěv s účtem starší 12 měsíců smazat, odpovědi starší 12 měsíců odpojit od účtu
+ * (zůstanou jen pro statistiku úloh), záznamy chyb starší 90 dní smazat. Pokrok žáka (karty opakování, Sbírka,
+ * denní souhrny tréninku, plán) zůstává, dokud účet existuje. Účty 3 roky bez aktivity řeší cron neaktivni-ucty.
  */
 export const maxDuration = 300;
 
 async function handler() {
   if (!supabaseAdmin) return NextResponse.json({ error: "Chybí service role" }, { status: 500 });
   const db = supabaseAdmin;
-  const pred = hraniceRetence();
-  const smazano: Record<string, number> = {};
+  const ted = Date.now();
+  const vysledek: Record<string, { akce: string; starsiNez: string; pocet: number }> = {};
   const chyby: string[] = [];
-  for (const { tabulka, sloupec } of TABULKY_RETENCE) {
-    const { error, count } = await db.from(tabulka).delete({ count: "exact" }).lt(sloupec, pred);
+  for (const { tabulka, sloupec, akce, dni } of TABULKY_RETENCE) {
+    const pred = hraniceRetence(ted, dni);
+    const { error, count } = akce === "odpojit"
+      ? await db.from(tabulka).update({ user_id: null }, { count: "exact" }).lt(sloupec, pred).not("user_id", "is", null)
+      : await db.from(tabulka).delete({ count: "exact" }).lt(sloupec, pred);
     if (error) { if (!/does not exist|schema cache/i.test(error.message)) chyby.push(`${tabulka}: ${error.message}`); continue; }
-    smazano[tabulka] = count ?? 0;
+    vysledek[tabulka] = { akce, starsiNez: pred, pocet: count ?? 0 };
   }
-  return NextResponse.json({ ok: chyby.length === 0, starsiNez: pred, mesicu: RETENCE_MESICU, smazano, ...(chyby.length ? { chyby } : {}) });
+  return NextResponse.json({ ok: chyby.length === 0, mesicu: RETENCE_MESICU, chybyDni: CHYBY_DNI, vysledek, ...(chyby.length ? { chyby } : {}) });
 }
 
 const povoleno = (req: NextRequest) => !!process.env.CRON_SECRET && req.headers.get("authorization") === `Bearer ${process.env.CRON_SECRET}`;

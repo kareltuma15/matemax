@@ -1,5 +1,5 @@
 import { test, expect, type BrowserContext, type Page } from "@playwright/test";
-import { neaktivniUcty, hraniceRetence, smiOslovovat, vek15, NEAKTIVNI_LET } from "../src/lib/ochrana";
+import { neaktivniUcty, hraniceRetence, smiOslovovat, vek15, NEAKTIVNI_LET, TABULKY_RETENCE, CHYBY_DNI } from "../src/lib/ochrana";
 import { coPoslat } from "../src/lib/emaily/rozhodnuti";
 import { TABULKY_ZAKA } from "../src/lib/smazani-uctu";
 
@@ -39,6 +39,15 @@ test.describe("pravidla (bez prohlížeče)", () => {
 
   test("mazání záznamů: hranice přesně 12 měsíců zpět; smazání účtu pokryje odpovědi, aktivitu i souhlasy", () => {
     expect(hraniceRetence(Date.parse("2026-12-03T10:00:00Z"))).toBe("2025-12-03T10:00:00.000Z");
+    expect(hraniceRetence(Date.parse("2026-12-03T10:00:00Z"), 90)).toBe("2026-09-04T10:00:00.000Z");
+    // Karel 4. 12. 2026: události a návštěvy smazat, odpovědi jen odpojit od účtu, chyby po 90 dnech (sloupec cas)
+    const pravidla = Object.fromEntries(TABULKY_RETENCE.map((r) => [r.tabulka, r]));
+    expect(pravidla.analytics_events).toMatchObject({ akce: "smazat", dni: null });
+    expect(pravidla.navstevy_ucet).toMatchObject({ akce: "smazat", dni: null });
+    expect(pravidla.odpovedi).toMatchObject({ akce: "odpojit", dni: null });
+    expect(pravidla.chyby).toMatchObject({ akce: "smazat", sloupec: "cas", dni: 90 });
+    expect(CHYBY_DNI).toBe(90);
+    for (const pokrok of ["sm2_cards", "user_premium", "souhlasy", "ucet_aktivita"]) expect(pravidla[pokrok], pokrok).toBeUndefined();
     const t = TABULKY_ZAKA.map((x) => x.tabulka);
     for (const nutne of ["analytics_events", "odpovedi", "souhlasy", "push_subscriptions", "parent_child_link", "ucet_aktivita", "user_premium"]) expect(t, nutne).toContain(nutne);
   });

@@ -109,7 +109,7 @@ export function statTemat(odp: Odpoved[], dnes = pragueDateStr()): StatTematu[] 
     if (!r.tema) continue;
     const s = m.get(r.tema) ?? { tema: r.tema, nazev: temaLabel(r.tema), trida: (r.trida === 5 || r.tema.startsWith("p5_") ? 5 : 9) as 5 | 9, zaci: [], odpovedi: 0, prvni: 0, spravne: 0, uspesnost: null, medianMs: null, trend: null, trendZaklad: 0, casy: [], ted: [0, 0], pred: [0, 0] };
     s.odpovedi++;
-    if (!s.zaci.includes(r.user_id)) s.zaci.push(r.user_id);
+    if (r.user_id && !s.zaci.includes(r.user_id)) s.zaci.push(r.user_id); // odpovědi starší 12 měsíců jsou odpojené od účtu (uklid-dat)
     if (r.cas_ms !== null && !r.preskoceno) s.casy.push(r.cas_ms);
     m.set(r.tema, s);
   }
@@ -174,7 +174,7 @@ export function statUloh(odp: Odpoved[]): StatUlohy[] {
     const poradi = rr.filter((r) => r.poradi !== null);
     return {
       uloha_id: id, tema: rr[0].tema, nazevTematu: rr[0].tema ? temaLabel(rr[0].tema) : "?", uroven: rr[0].uroven, trida: (rr[0].trida === 5 ? 5 : 9) as 5 | 9,
-      pokusy, zaci: new Set(rr.map((r) => r.user_id)).size, spravne, uspesnost: u, medianMs: med, kvartilyMs: kvartily(casy),
+      pokusy, zaci: new Set(rr.map((r) => r.user_id).filter(Boolean)).size, spravne, uspesnost: u, medianMs: med, kvartilyMs: kvartily(casy),
       preskoceno, napoveda: rr.filter((r) => r.napoveda).length, spatna: top ? { odpoved: top[0], pocet: top[1] } : null, spravnaPocet: spravne,
       tipovani: spatne.filter((r) => r.cas_ms !== null && r.cas_ms < P.tipovaniMs).length, spatnych: spatne.length,
       poradi: poradi.length ? Math.round((poradi.reduce((s, r) => s + (r.poradi ?? 0), 0) / poradi.length) * 10) / 10 : null, priznaky,
