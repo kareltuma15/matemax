@@ -108,6 +108,32 @@ test("profil: se souhlasem rodiče jdou novinky a připomínky přepnout", async
   expect(akce.map((x) => x.akce)).toEqual(["novinky", "pripominky"]);
 });
 
+test("profil: blok E-maily a upozornění má tři přepínače; vypnutí upozornění smaže jen adresu tohoto zařízení (Karel 4. 12. 2026)", async ({ page, context }) => {
+  await falesnaRelace(context);
+  // Podvržený odběr upozornění v tomhle prohlížeči (headless Chromium skutečný push neumí)
+  await page.addInitScript(() => {
+    const w = window as unknown as { __odhlaseno: boolean };
+    w.__odhlaseno = false;
+    Object.defineProperty(Notification, "permission", { configurable: true, get: () => "granted" });
+    const sub = { endpoint: "https://push.example/tohle-zarizeni", unsubscribe: async () => { w.__odhlaseno = true; return true; }, toJSON: () => ({}) };
+    const reg = { pushManager: { getSubscription: async () => (w.__odhlaseno ? null : sub) } };
+    Object.defineProperty(navigator, "serviceWorker", { configurable: true, value: { getRegistration: async () => reg, ready: Promise.resolve(reg), register: async () => reg, addEventListener: () => {}, removeEventListener: () => {} } });
+  });
+  const akce = await falesneSoukromi(page, { zarizeniSUpozornenim: 2 });
+  await page.goto("/nahled?soukromi=1");
+  const s = page.getByTestId("soukromi-uctu");
+  await expect(s).toBeVisible({ timeout: 30_000 });
+  await expect(s).toContainText("E-maily a upozornění");
+  await expect(page.getByRole("switch", { name: "Tipy a novinky" })).toBeVisible();
+  await expect(page.getByRole("switch", { name: "Připomínky tréninku" })).toBeVisible();
+  const z = page.getByRole("switch", { name: "Upozornění na tomto zařízení" });
+  await expect(z).toHaveAttribute("aria-checked", "true", { timeout: 15_000 });
+  await z.click();
+  await expect(z).toHaveAttribute("aria-checked", "false");
+  expect(akce).toEqual([{ akce: "push_vypnout", endpoint: "https://push.example/tohle-zarizeni" }]);
+  expect(await page.evaluate(() => (window as unknown as { __odhlaseno: boolean }).__odhlaseno)).toBe(true);
+});
+
 test("profil: smazání účtu až po napsání SMAZAT, pak odhlášení", async ({ page, context }) => {
   await falesnaRelace(context, { vek15: true });
   await falesneSoukromi(page, { vek15: true, smiOslovovat: true });

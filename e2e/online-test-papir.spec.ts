@@ -66,7 +66,8 @@ test("fotky archu: smazat až 72 h po úspěšném odeslání do Vyhodnocení, n
   expect(archKeSmazani({ vysledky_stav: "ceka", vysledky_odeslano_at: null, arch_soubory: f }, t + 500 * 60 * MIN)).toBe(false);
   expect(archKeSmazani({ vysledky_stav: "chyba", vysledky_odeslano_at: null, arch_soubory: f }, t + 500 * 60 * MIN)).toBe(false);
   expect(archKeSmazani({ vysledky_stav: "odeslano", vysledky_odeslano_at: odeslano, arch_soubory: [{ ...f[0], smazano: "2026-12-15T19:05:00Z" }] }, t + 100 * 60 * MIN)).toBe(false);
-  expect(nahranoStran([{ ...f[0], smazano: "2026-12-15T19:05:00Z" }])).toBe(1);
+  const smazany = { ...f[0], smazano: "2026-12-15T19:05:00Z" };
+  expect(nahranoStran([smazany])).toBe(1);
 });
 
 test("soubory a přihláška: strany PDF, jméno, e-mail", () => {
