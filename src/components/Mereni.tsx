@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { supabase } from "@/lib/supabase";
-import { NAZVY_ODKAZU, NAZVY_PRVKU, NAZVY_SEKCI, povoleneParametry, sablonaCesty, type UdalostKlienta } from "@/lib/mereni-plan";
+import { NAZVY_ODKAZU, NAZVY_PRVKU, NAZVY_SEKCI, povoleneParametry, sablonaCesty, zdrojZOdkazuVysledku, VYSLEDKY_DOMENA, type UdalostKlienta } from "@/lib/mereni-plan";
 
 /** „Nepočítat toto zařízení“ (admin): Karlovy telefony a počítače se neměří. Nastaví se i samo po přihlášení admina. */
 export const NEMERIT_KEY = "matemax-nemerit";
@@ -33,6 +33,8 @@ function zdrojZAdresy(): Zdroj | null {
     const us = q.get("utm_source") ?? undefined, um = q.get("utm_medium") ?? undefined, uc = q.get("utm_campaign") ?? undefined;
     if (us || um || uc) return { us: us ?? (q.has("fbclid") ? "facebook" : undefined), um, uc };
     if (q.has("fbclid")) return { us: "facebook", um: "fbclid" };
+    const vysledky = zdrojZOdkazuVysledku(window.location.search);
+    if (vysledky) return vysledky;
   } catch { /* nic */ }
   return null;
 }
@@ -50,6 +52,7 @@ export function zdrojProUcet(): string {
   if (z.us) return [z.us, z.uc].filter(Boolean).join(" · ").slice(0, 100);
   try {
     const r = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : "";
+    if (r === VYSLEDKY_DOMENA) return "vysledky";
     if (r && !r.endsWith(window.location.hostname) && !/(^|\.)stripe\.com$/.test(r)) return /(^|\.)facebook\.com$|^fb\.me$/.test(r) ? "facebook" : /(^|\.)instagram\.com$/.test(r) ? "instagram" : r.slice(0, 100);
   } catch { /* nic */ }
   return "přímo";

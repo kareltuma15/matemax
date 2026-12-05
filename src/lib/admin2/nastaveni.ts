@@ -67,5 +67,7 @@ export function nazevZdroje(zdroj: string | null, kampane: Record<string, string
   if (kampane[zdroj]) return kampane[zdroj];
   const [typ, kampan] = zdroj.split(" · ");
   const typy: Record<string, string> = { fb: "FB reklama", an: "FB reklama (Audience Network)", facebook: "Facebook", instagram: "Instagram", letak: "Leták", vysledky: "Výsledky testu", email: "E-mail", web: "Web" };
-  return typy[typ] ? `${typy[typ]}${kampan ? `: ${kampan}` : ""}` : zdroj;
+  // Kampaň „test-12-12“ (odkazy z Vyhodnocení testů) se ukáže jako „test 12. 12.“
+  const k = kampan?.replace(/^test-(\d\d)-(\d\d)$/, (_, d: string, m: string) => `test ${Number(d)}. ${Number(m)}.`);
+  return typy[typ] ? `${typy[typ]}${k ? `: ${k}` : ""}` : zdroj;
 }

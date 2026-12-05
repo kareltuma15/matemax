@@ -13,6 +13,7 @@
  */
 import { supabaseAdmin } from "./supabase-admin";
 import { pragueDateStr } from "./date";
+import { VYSLEDKY_DOMENA } from "./mereni-plan";
 import { allExamples } from "@/data/examples";
 import { vsechnyUcty, vylouceneUcty } from "./admin-data";
 
@@ -57,6 +58,7 @@ export function zdrojUdalosti(p: Props | null): string {
   const us = s(x.utm_source);
   if (us) return [us, s(x.utm_campaign)].filter(Boolean).join(" · ");
   const r = s(x.ref) ?? "";
+  if (r === VYSLEDKY_DOMENA) return "vysledky";
   if (/(^|\.)facebook\.com$|^fb\.me$/.test(r)) return "facebook";
   if (/(^|\.)instagram\.com$/.test(r)) return "instagram";
   return r || "přímo";
