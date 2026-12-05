@@ -5,6 +5,7 @@ import {
 } from "../src/lib/sbirka";
 import { kodGeneralky, overKodGeneralky, normalizujKod } from "../src/lib/generalka-server";
 import { kandidatiNaBosse, bossTydne } from "../src/lib/boss";
+import { isTopicLocked } from "../src/lib/subscription";
 import { hexikSvg } from "../src/lib/hexik-svg";
 
 // Sekce Hexík načítá 3D pokojíček; bez grafické karty v souběžných testech pomalu
@@ -81,6 +82,15 @@ test.describe("3. etapa: pravidla", () => {
     expect(bossTydne(9, "2026-11-16")?.id).not.toBe(bossTydne(9, "2026-11-23")?.id);
     expect(bossTydne(5, "2026-11-16")?.tema.startsWith("p5_")).toBe(true);
     expect(bossTydne(9, "2026-11-16")?.tema.startsWith("p5_")).toBe(false);
+    // Karel 5. 12.: žák bez Premium dostane bosse jen ze zdarma témat, a to každý týden
+    for (const t of [5, 9] as const) {
+      expect(kandidatiNaBosse(t, false).length, `${t}. třída zdarma`).toBeGreaterThan(10);
+      expect(kandidatiNaBosse(t, false).every((e) => !isTopicLocked(e.tema, false)), `${t}. třída zdarma`).toBe(true);
+      for (let i = 0; i < 26; i++) {
+        const den = new Date(Date.UTC(2026, 11, 7 + i * 7)).toISOString().slice(0, 10);
+        expect(isTopicLocked(bossTydne(t, den, false)!.tema, false), `${t}. třída ${den}`).toBe(false);
+      }
+    }
     expect(vyberBosse([], "2026-11-16")).toBeNull();
 
     let s = s0({ dnes: { d: "2026-11-18", k: 250 }, ziskano: 250 });
@@ -168,6 +178,6 @@ test("Boss týdne v tréninku: jedna úloha a po odpovědi výsledek v souhrnu",
   await expect(page.getByTestId("boss-uvod")).toContainText("+50 XP", { timeout: 20_000 });
   await page.getByTestId("boss-bojovat").click();
   await expect(page.getByTestId("sezeni")).toBeAttached({ timeout: 20_000 });
-  const boss = bossTydne(9, new Date().toLocaleDateString("sv-SE"))!;
+  const boss = bossTydne(9, new Date().toLocaleDateString("sv-SE"), false)!; // host = bez Premium
   await expect(page.getByTestId("sezeni")).toHaveAttribute("data-aktualni", boss.id);
 });

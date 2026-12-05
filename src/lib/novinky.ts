@@ -39,7 +39,7 @@ export function novinky(den: string, trida?: Trida): NovinkaVeStavu[] {
       const dniDoStartu = start ? dnyMezi(den, start) : 0;
       const stav: "nove" | "brzy" = dniDoStartu > 0 ? "brzy" : "nove";
       // „Brzy“ vždy s datem startu (i když ho zápis bere z data kroniky), jinak by úvod spadl na zařízení s dřívějším datem
-      return { ...n, ...(stav === "brzy" && !n.od ? { od: start } : {}), stav, dniDoStartu, klic: `${n.od ?? z.datum ?? "ceka"}:${n.nadpis}`, _d: start };
+      return { ...n, ...(stav === "brzy" && !n.od && start ? { od: start } : {}), stav, dniDoStartu, klic: `${n.od ?? z.datum ?? "ceka"}:${n.nadpis}`, _d: start };
     })
     .filter((n) => n.stav === "brzy" || !n._d || dnyMezi(n._d, den) <= NOVE_DNI)
     .map(({ _d, ...n }) => { void _d; return n; });
