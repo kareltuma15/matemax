@@ -455,8 +455,15 @@ function TreningPageInner() {
     return () => { zruseno = true; };
   }, [urlPlan]);
 
-  const { isPremium } = usePremium();
+  const { isPremium, loading: premiumNacita } = usePremium();
   const { trida } = useTrida();
+
+  // Boss týdne žáka s Premium je ze všech témat: po načtení Premium (ještě před soubojem) ho vyměnit
+  useEffect(() => {
+    if (!urlBoss || bossZacal || premiumNacita || !isPremium || !bossIdRef.current) return;
+    const boss = bossTydne(readTridaForSession(), localDateStr(), true);
+    if (boss && boss.id !== bossIdRef.current) { bossIdRef.current = boss.id; setSessionIds([boss.id]); }
+  }, [urlBoss, bossZacal, premiumNacita, isPremium, sessionIds]);
 
   // Gamification
   const [xp, setXp]                     = useState(0);
@@ -698,7 +705,8 @@ function TreningPageInner() {
         setWrongAnswers(draft.wrongAnswers);
         if (draft.darek) setDarek(draft.darek);
       } else if (urlBoss) {
-        const boss = bossTydne(readTridaForSession(), localDateStr());
+        // Premium se načítá zvlášť: tady bezpečně ze zdarma témat, po načtení Premium se boss případně vymění (efekt níže)
+        const boss = bossTydne(readTridaForSession(), localDateStr(), false);
         if (boss) { bossIdRef.current = boss.id; setSessionIds([boss.id]); }
       } else if (guest ? !!urlTema : !!(urlTema || urlRezim || urlPodtema)) {
         setSessionIds(buildSession(loaded, urlTema, urlRezim, guest, urlPodtema, readTridaForSession(), urlDovednost));

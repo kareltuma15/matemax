@@ -102,6 +102,35 @@ export const NAZVY_PRVKU: Record<string, string> = {
   "uvod-zkus-odeslat": "Úvod: odeslal ukázkový příklad",
 };
 
+/** Appka Vyhodnocení testů: návštěva odtud je zdroj „vysledky“, ne web matematika-snadno.cz. */
+export const VYSLEDKY_DOMENA = "vysledky.matematika-snadno.cz";
+
+/**
+ * Zdroj z odkazů, které do MateMaxu posílá Vyhodnocení testů (Karel 5. 12. 2026: měřit, kolik dětí z testů přejde do MateMaxu).
+ * Formáty odkazů jsou dohodnuté mezi appkami a nemění se, MateMax je jen pozná:
+ *  - /trenink?doporuceni=<data>.<podpis> (odkaz z e-mailu s hodnocením, krok 1) → medium „doporuceni“,
+ *  - /propojit?klient=vysledky&… (tlačítko Propojit s MateMaxem, krok 2) → „propojeni“,
+ *  - ?z=qr nebo &uvod=qr (osobní QR kód na zadání a v připomínce, krok 3) → „qr“.
+ * Kampaň = den testu „test-12-12“ (z parametru test=, nebo z dat doporučení; podpis se tu neověřuje, jde jen o měření).
+ */
+export function zdrojZOdkazuVysledku(search: string): { us: "vysledky"; um: string; uc?: string } | null {
+  let q: URLSearchParams;
+  try { q = new URLSearchParams(search); } catch { return null; }
+  const qr = q.get("z") === "qr" || q.get("uvod") === "qr";
+  const dop = q.get("doporuceni");
+  const propojeni = q.get("klient") === "vysledky";
+  if (!qr && !dop && !propojeni) return null;
+  let den = q.get("test") ?? undefined;
+  if (!den && dop) {
+    try {
+      const json = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(dop.split(".")[0].replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0))));
+      if (typeof json?.test?.d === "string") den = json.test.d;
+    } catch { /* poškozený odkaz: zdroj bez kampaně */ }
+  }
+  const uc = den && /^\d{4}-\d{2}-\d{2}$/.test(den) ? `test-${den.slice(8, 10)}-${den.slice(5, 7)}` : undefined;
+  return { us: "vysledky", um: qr ? "qr" : dop ? "doporuceni" : "propojeni", ...(uc ? { uc } : {}) };
+}
+
 /** Normalizace zdroje z domény odkazujícího webu: varianty Facebooku a Instagramu dohromady, platba a vlastní weby nejsou zdroj. */
 export function zdrojZDomeny(domena: string | undefined): { ref?: string; navratZPlatby?: boolean } {
   if (!domena) return {};
@@ -110,6 +139,7 @@ export function zdrojZDomeny(domena: string | undefined): { ref?: string; navrat
   if (d.endsWith("matemax.matematika-snadno.cz")) return {};
   if (/(^|\.)facebook\.com$|^fb\.me$|^com\.facebook\./.test(d)) return { ref: "facebook.com" };
   if (/(^|\.)instagram\.com$|^com\.instagram\./.test(d)) return { ref: "instagram.com" };
+  if (d === VYSLEDKY_DOMENA) return { ref: VYSLEDKY_DOMENA };
   if (/(^|\.)matematika-snadno\.cz$/.test(d)) return { ref: "matematika-snadno.cz" };
   if (/(^|\.)google\./.test(d)) return { ref: "google" };
   if (/(^|\.)seznam\.cz$/.test(d)) return { ref: d.startsWith("email.") ? "email.seznam.cz" : "seznam.cz" };

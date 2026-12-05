@@ -8731,7 +8731,7 @@
       "obtiznost": 3,
       "latex": true,
       "zadani": "Vyřeš: $3\\left[2 - \\frac{x-1}{2}\\right] = x + 4$",
-      "odpoved": "x = 2",
+      "odpoved": "x = 7/5",
       "reseni_kroky": [
         "Roznásobíme: 6 - \\frac{3(x-1)}{2} = x + 4",
         "Násobíme 2: 12 - 3(x-1) = 2x + 8",
@@ -8763,7 +8763,7 @@
       "obtiznost": 3,
       "latex": true,
       "zadani": "Vyřeš: $0{,}5(x - 6) + 2 = \\frac{3-x}{4}$",
-      "odpoved": "x = 4",
+      "odpoved": "x = 7/3",
       "reseni_kroky": [
         "Násobíme 4: 2(x-6) + 8 = 3 - x",
         "2x - 12 + 8 = 3 - x \\implies 2x - 4 = 3 - x \\implies 3x = 7 \\implies x = \\frac{7}{3}"

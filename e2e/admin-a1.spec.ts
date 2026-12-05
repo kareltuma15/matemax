@@ -1,5 +1,7 @@
 import { test, expect } from "@playwright/test";
-import { sablonaCesty, povoleneParametry, zdrojZDomeny, cistaOdpoved, STARE_NAZVY, UDALOSTI_KLIENTA, NAZVY_PRVKU } from "../src/lib/mereni-plan";
+import { sablonaCesty, povoleneParametry, zdrojZDomeny, zdrojZOdkazuVysledku, cistaOdpoved, STARE_NAZVY, UDALOSTI_KLIENTA, NAZVY_PRVKU } from "../src/lib/mereni-plan";
+import { nazevZdroje } from "../src/lib/admin2/nastaveni";
+import { zdrojUdalosti } from "../src/lib/analytika-server";
 import { vychoziPrezdivka, chybaPrezdivky, prezdivkaUctu } from "../src/lib/prezdivka";
 import fs from "fs";
 
@@ -22,6 +24,28 @@ test.describe("plán měření", () => {
     expect(zdrojZDomeny("checkout.stripe.com")).toEqual({ navratZPlatby: true });
     expect(zdrojZDomeny("matemax.matematika-snadno.cz")).toEqual({});
     expect(zdrojZDomeny("www.matematika-snadno.cz").ref).toBe("matematika-snadno.cz");
+    expect(zdrojZDomeny("vysledky.matematika-snadno.cz").ref).toBe("vysledky.matematika-snadno.cz");
+  });
+
+  test("odkazy z Vyhodnocení testů: zdroj „vysledky“ s dnem testu, formáty odkazů beze změny (Karel 5. 12.)", () => {
+    // Odkaz z e-mailu s hodnocením (krok 1): den testu se vezme z dat doporučení
+    const data = Buffer.from(JSON.stringify({ v: 1, src: "nanecisto", g: "m9", test: { n: 1, d: "2026-12-12" }, top: [] }), "utf8").toString("base64url");
+    expect(zdrojZOdkazuVysledku(`?doporuceni=${data}.podpis`)).toEqual({ us: "vysledky", um: "doporuceni", uc: "test-12-12" });
+    // Osobní QR (krok 3) a tlačítko Propojit (krok 2)
+    expect(zdrojZOdkazuVysledku("?klient=vysledky&state=abc&navrat=x&uvod=qr&g=m9&test=2026-12-12")).toEqual({ us: "vysledky", um: "qr", uc: "test-12-12" });
+    expect(zdrojZOdkazuVysledku("?z=qr&propojeno=1")).toEqual({ us: "vysledky", um: "qr" });
+    expect(zdrojZOdkazuVysledku("?klient=vysledky&state=abc&navrat=x")).toEqual({ us: "vysledky", um: "propojeni" });
+    // Poškozený odkaz nic nerozbije, běžná adresa není zdroj
+    expect(zdrojZOdkazuVysledku("?doporuceni=%%%")).toEqual({ us: "vysledky", um: "doporuceni" });
+    expect(zdrojZOdkazuVysledku("?tema=zlomky")).toBeNull();
+    // Admin to ukáže lidsky
+    expect(nazevZdroje("vysledky · test-12-12", {})).toBe("Výsledky testu: test 12. 12.");
+    expect(zdrojUdalosti({ ref: "vysledky.matematika-snadno.cz" })).toBe("vysledky");
+  });
+
+  test("osobní QR z Vyhodnocení: záložka si zapamatuje zdroj „vysledky“ (přičte se i k registraci)", async ({ page }) => {
+    await page.goto("/?z=qr");
+    await expect.poll(() => page.evaluate(() => sessionStorage.getItem("matemax-zdroj")), { timeout: 30_000 }).toContain("\"us\":\"vysledky\"");
   });
 
   test("názvy událostí: předmět_akce v minulém čase a každý starý název má nový", () => {

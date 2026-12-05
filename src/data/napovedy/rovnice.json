@@ -1,0 +1,3225 @@
+{
+ "ROV_001": {
+  "kam": "K neznámé x se přičítá 5. Stejnou úpravou na obou stranách ji nech samotnou.",
+  "svit": [
+   "x + 5"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: x + 6 = 15",
+   "moznosti": [
+    "9",
+    "15",
+    "21"
+   ],
+   "spravna": 0,
+   "ok": "Ano: x = 15 − 6 = 9.",
+   "chyba": "Číslo, které se k x přičítá, odečti od obou stran."
+  },
+  "kroky": [
+   "Na levé straně je x + 5, chceme samotné x.",
+   "Od obou stran odečteme 5: x = 12 − 5.",
+   "x = 7. Zkouška: 7 + 5 = 12."
+  ]
+ },
+ "ROV_002": {
+  "kam": "Od x se odečítá 3. Udělej opačnou úpravu na obou stranách.",
+  "svit": [
+   "x - 3"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: x − 4 = 10",
+   "moznosti": [
+    "6",
+    "10",
+    "14"
+   ],
+   "spravna": 2,
+   "ok": "Ano: x = 10 + 4 = 14.",
+   "chyba": "Číslo, které se od x odečítá, k oběma stranám přičti."
+  },
+  "kroky": [
+   "Na levé straně je x − 3, chceme samotné x.",
+   "K oběma stranám přičteme 3: x = 9 + 3.",
+   "x = 12. Zkouška: 12 − 3 = 9."
+  ]
+ },
+ "ROV_003": {
+  "kam": "3x znamená 3 · x. Opačná operace k násobení ti x uvolní.",
+  "svit": [
+   "3x"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 4x = 24",
+   "moznosti": [
+    "−6",
+    "6",
+    "96"
+   ],
+   "spravna": 1,
+   "ok": "Ano: x = 24 : 4 = 6.",
+   "chyba": "Obě strany vyděl číslem, které násobí x, i se znaménkem."
+  },
+  "kroky": [
+   "3x znamená 3 · x, chceme samotné x.",
+   "Obě strany vydělíme třemi: x = 15 : 3.",
+   "x = 5. Zkouška: 3 · 5 = 15."
+  ]
+ },
+ "ROV_004": {
+  "kam": "x je tu dělené číslem 4. Opačná operace k dělení ho uvolní.",
+  "svit": [
+   "\\frac{x}{4}"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: x/5 = 3",
+   "moznosti": [
+    "8",
+    "15",
+    "20"
+   ],
+   "spravna": 1,
+   "ok": "Ano: x = 3 · 5 = 15.",
+   "chyba": "Dělení zrušíš násobením: obě strany vynásob jmenovatelem."
+  },
+  "kroky": [
+   "$\\frac{x}{4}$ znamená x děleno 4, chceme samotné x.",
+   "Obě strany vynásobíme čtyřmi: $x = 3 \\cdot 4$.",
+   "$x = 12$. Zkouška: $12 : 4 = 3$."
+  ]
+ },
+ "ROV_005": {
+  "kam": "Nejdřív se zbav čísla 3, které se přičítá, a teprve potom dělení číslem 2.",
+  "svit": [
+   "+ 3"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 3x + 2 = 17",
+   "moznosti": [
+    "3,667",
+    "5",
+    "6,333"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3x = 15, x = 5.",
+   "chyba": "Nejdřív se zbav čísla, které se přičítá nebo odečítá, a teprve potom děl."
+  },
+  "kroky": [
+   "Od obou stran odečteme 3: 2x = 11 − 3 = 8.",
+   "Obě strany vydělíme dvěma: x = 8 : 2.",
+   "x = 4. Zkouška: 2 · 4 + 3 = 11."
+  ]
+ },
+ "ROV_006": {
+  "kam": "Nejdřív se zbav čísla −10, které se odečítá, a teprve potom dělení číslem 5.",
+  "svit": [
+   "- 10"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 4x − 12 = 0",
+   "moznosti": [
+    "−3",
+    "3",
+    "12"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 4x = 12, x = 3.",
+   "chyba": "Nejdřív se zbav čísla, které se přičítá nebo odečítá, a teprve potom děl."
+  },
+  "kroky": [
+   "K oběma stranám přičteme 10: 5x = 10.",
+   "Obě strany vydělíme pěti: x = 10 : 5.",
+   "x = 2. Zkouška: 5 · 2 − 10 = 0."
+  ]
+ },
+ "ROV_007": {
+  "kam": "Nejdřív se zbav jedničky, která se přičítá, potom zruš dělení dvěma.",
+  "svit": [
+   "+ 1"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: x/3 + 2 = 6",
+   "moznosti": [
+    "12",
+    "16",
+    "24"
+   ],
+   "spravna": 0,
+   "ok": "Ano: x/3 = 4, x = 12.",
+   "chyba": "Nejdřív odečti číslo, které se přičítá, a potom vynásob jmenovatelem."
+  },
+  "kroky": [
+   "Od obou stran odečteme 1: $\\frac{x}{2} = 4$.",
+   "Obě strany vynásobíme dvěma: $x = 4 \\cdot 2$.",
+   "$x = 8$. Zkouška: $8 : 2 + 1 = 5$."
+  ]
+ },
+ "ROV_008": {
+  "kam": "4x znamená 4 · x. Opačná operace k násobení ti x uvolní.",
+  "svit": [
+   "4x"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 6x = 30",
+   "moznosti": [
+    "−5",
+    "5",
+    "180"
+   ],
+   "spravna": 1,
+   "ok": "Ano: x = 30 : 6 = 5.",
+   "chyba": "Obě strany vyděl číslem, které násobí x, i se znaménkem."
+  },
+  "kroky": [
+   "4x znamená 4 · x, chceme samotné x.",
+   "Obě strany vydělíme čtyřmi: x = 28 : 4.",
+   "x = 7. Zkouška: 4 · 7 = 28."
+  ]
+ },
+ "ROV_009": {
+  "kam": "Zbav se čísla 6 na obou stranách. Na pravé straně je nula, výsledek může vyjít záporný.",
+  "svit": [
+   "+ 6"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 2x + 8 = 0",
+   "moznosti": [
+    "−8",
+    "−4",
+    "4"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2x = −8, x = −4.",
+   "chyba": "Nejdřív se zbav čísla, které se přičítá nebo odečítá, a teprve potom děl."
+  },
+  "kroky": [
+   "Od obou stran odečteme 6: 3x = 0 − 6 = −6.",
+   "Obě strany vydělíme třemi: x = −6 : 3.",
+   "x = −2. Zkouška: 3 · (−2) + 6 = 0."
+  ]
+ },
+ "ROV_010": {
+  "kam": "Neznámá se tu odečítá od 10. Převeď 2x na druhou stranu, ať je kladné.",
+  "svit": [
+   "- 2x"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 14 − 2x = 6",
+   "moznosti": [
+    "−4",
+    "4",
+    "10"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 14 − 6 = 2x, x = 4.",
+   "chyba": "Převeď člen s x na druhou stranu, ať je kladný. Pak už jen dělíš."
+  },
+  "kroky": [
+   "K oběma stranám přičteme 2x a odečteme 4: 10 − 4 = 2x.",
+   "Tedy 6 = 2x, obě strany vydělíme dvěma.",
+   "x = 3. Zkouška: 10 − 2 · 3 = 4."
+  ]
+ },
+ "ROV_011": {
+  "kam": "7x znamená 7 · x. Opačná operace k násobení ti x uvolní.",
+  "svit": [
+   "7x"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 8x = 48",
+   "moznosti": [
+    "−6",
+    "6",
+    "384"
+   ],
+   "spravna": 1,
+   "ok": "Ano: x = 48 : 8 = 6.",
+   "chyba": "Obě strany vyděl číslem, které násobí x, i se znaménkem."
+  },
+  "kroky": [
+   "7x znamená 7 · x, chceme samotné x.",
+   "Obě strany vydělíme sedmi: x = 49 : 7.",
+   "x = 7. Zkouška: 7 · 7 = 49."
+  ]
+ },
+ "ROV_012": {
+  "kam": "x je tu dělené číslem 3. Opačná operace k dělení ho uvolní.",
+  "svit": [
+   "\\frac{x}{3}"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: x/4 = 5",
+   "moznosti": [
+    "9",
+    "20",
+    "24"
+   ],
+   "spravna": 1,
+   "ok": "Ano: x = 5 · 4 = 20.",
+   "chyba": "Dělení zrušíš násobením: obě strany vynásob jmenovatelem."
+  },
+  "kroky": [
+   "$\\frac{x}{3}$ znamená x děleno 3, chceme samotné x.",
+   "Obě strany vynásobíme třemi: $x = 6 \\cdot 3$.",
+   "$x = 18$. Zkouška: $18 : 3 = 6$."
+  ]
+ },
+ "ROV_013": {
+  "kam": "Nejdřív se zbav čísla −7, které se odečítá, a teprve potom dělení číslem 2.",
+  "svit": [
+   "- 7"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 3x − 5 = 10",
+   "moznosti": [
+    "1,667",
+    "5",
+    "8,333"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3x = 15, x = 5.",
+   "chyba": "Nejdřív se zbav čísla, které se přičítá nebo odečítá, a teprve potom děl."
+  },
+  "kroky": [
+   "K oběma stranám přičteme 7: 2x = 1 + 7 = 8.",
+   "Obě strany vydělíme dvěma: x = 8 : 2.",
+   "x = 4. Zkouška: 2 · 4 − 7 = 1."
+  ]
+ },
+ "ROV_014": {
+  "kam": "x + x je dvakrát x. Nejdřív sečti, co je na levé straně.",
+  "svit": [
+   "x + x"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: x + x + x = 21",
+   "moznosti": [
+    "7",
+    "21",
+    "63"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 3x = 21, x = 7.",
+   "chyba": "x + x + x jsou tři x. Sečti je a pak děl."
+  },
+  "kroky": [
+   "Sečteme levou stranu: x + x = 2x.",
+   "Rovnice je 2x = 10, obě strany vydělíme dvěma.",
+   "x = 5. Zkouška: 5 + 5 = 10."
+  ]
+ },
+ "ROV_015": {
+  "kam": "Nejdřív se zbav čísla 2, které se přičítá, a teprve potom dělení číslem 6.",
+  "svit": [
+   "+ 2"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 5x + 3 = 23",
+   "moznosti": [
+    "1,6",
+    "4",
+    "5,2"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 5x = 20, x = 4.",
+   "chyba": "Nejdřív se zbav čísla, které se přičítá nebo odečítá, a teprve potom děl."
+  },
+  "kroky": [
+   "Od obou stran odečteme 2: 6x = 18.",
+   "Obě strany vydělíme šesti: x = 18 : 6.",
+   "x = 3. Zkouška: 6 · 3 + 2 = 20."
+  ]
+ },
+ "ROV_016": {
+  "kam": "Neznámou máš na obou stranách. Převeď členy s x na jednu stranu a čísla na druhou.",
+  "svit": [
+   "3x - 5",
+   "x + 7"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 4x − 3 = 2x + 7",
+   "moznosti": [
+    "1,667",
+    "2",
+    "5"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 2x = 10, x = 5.",
+   "chyba": "Členy s x převeď na jednu stranu, čísla na druhou, a teprve pak děl."
+  },
+  "kroky": [
+   "Od obou stran odečteme x: 2x − 5 = 7.",
+   "K oběma stranám přičteme 5: 2x = 12.",
+   "x = 6. Zkouška: 3 · 6 − 5 = 13 a 6 + 7 = 13."
+  ]
+ },
+ "ROV_017": {
+  "kam": "Neznámou máš na obou stranách. Převeď členy s x na jednu stranu a čísla na druhou.",
+  "svit": [
+   "5x",
+   "3x"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 4x + 1 = 2x + 11",
+   "moznosti": [
+    "1,667",
+    "5",
+    "6"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2x = 10, x = 5.",
+   "chyba": "Členy s x převeď na jednu stranu, čísla na druhou, a teprve pak děl."
+  },
+  "kroky": [
+   "Od obou stran odečteme 3x: 2x + 2 = 10.",
+   "Od obou stran odečteme 2: 2x = 8.",
+   "x = 4. Zkouška: 5 · 4 + 2 = 22 a 3 · 4 + 10 = 22."
+  ]
+ },
+ "ROV_018": {
+  "kam": "Číslo 4 násobí celou závorku. Buď ji roznásob, nebo obě strany nejdřív vyděl číslem 4.",
+  "svit": [
+   "4(x - 2)"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 3(x − 2) = 15",
+   "moznosti": [
+    "3",
+    "7",
+    "17"
+   ],
+   "spravna": 1,
+   "ok": "Ano: x − 2 = 5, x = 7.",
+   "chyba": "Obě strany nejdřív vyděl číslem před závorkou, nebo závorku roznásob."
+  }
+ },
+ "ROV_019": {
+  "kam": "Závorky jsou na obou stranách. Nejdřív obě roznásob, pak převeď x na jednu stranu.",
+  "svit": [
+   "3(x + 1)",
+   "2(x + 4)"
+  ],
+  "zkus": {
+   "otazka": "Roznásob: 2(x + 5)",
+   "moznosti": [
+    "2x + 10",
+    "2x + 5",
+    "2x − 10"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 2x + 10.",
+   "chyba": "Číslo před závorkou násobí oba členy uvnitř, i se znaménkem."
+  },
+  "kroky": [
+   "Roznásobíme obě závorky: 3x + 3 = 2x + 8.",
+   "Od obou stran odečteme 2x a 3: x = 8 − 3.",
+   "x = 5. Zkouška: 3 · 6 = 18 a 2 · 9 = 18."
+  ]
+ },
+ "ROV_020": {
+  "kam": "Nejdřív roznásob závorku: dvojka násobí oba členy uvnitř.",
+  "svit": [
+   "2(3x - 1)"
+  ],
+  "zkus": {
+   "otazka": "Roznásob: 3(2x − 4)",
+   "moznosti": [
+    "6x − 12",
+    "6x − 4",
+    "6x + 12"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 6x − 12.",
+   "chyba": "Číslo před závorkou násobí oba členy uvnitř, i se znaménkem."
+  }
+ },
+ "ROV_021": {
+  "kam": "Zlomky zmizí, když celou rovnici vynásobíš nejmenším číslem dělitelným 2 a 3. Čitatele dej do závorek.",
+  "svit": [
+   "\\frac{x}{2}",
+   "\\frac{x}{3}"
+  ],
+  "zkus": {
+   "otazka": "Rovnice má zlomky se jmenovateli 4 a 6. Kterým nejmenším číslem ji vynásobíš, aby zlomky zmizely?",
+   "moznosti": [
+    "10",
+    "12",
+    "24"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 12 je nejmenší číslo dělitelné 4 a 6.",
+   "chyba": "Hledáš nejmenší společný násobek jmenovatelů, ne jejich součet."
+  }
+ },
+ "ROV_022": {
+  "kam": "Zbav se zlomků: vynásob celou rovnici nejmenším číslem dělitelným 4 i 6.",
+  "svit": [
+   "\\frac{x}{4}",
+   "\\frac{x}{6}"
+  ],
+  "zkus": {
+   "otazka": "Rovnice má zlomky se jmenovateli 2 a 5. Kterým nejmenším číslem ji vynásobíš, aby zlomky zmizely?",
+   "moznosti": [
+    "7",
+    "10",
+    "20"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 10 je nejmenší číslo dělitelné 2 a 5.",
+   "chyba": "Hledáš nejmenší společný násobek jmenovatelů, ne jejich součet."
+  },
+  "kroky": [
+   "Nejmenší číslo dělitelné 4 i 6 je 12, celou rovnici vynásobíme 12.",
+   "$3x - 2x = 12$, na levé straně zůstane $x$.",
+   "$x = 12$. Zkouška: $\\frac{12}{4} - \\frac{12}{6} = 3 - 2 = 1$."
+  ]
+ },
+ "ROV_023": {
+  "kam": "Vynásob celou rovnici nejmenším číslem dělitelným 3 i 2, i tu dvojku vlevo.",
+  "svit": [
+   "\\frac{x}{3}",
+   "\\frac{x}{2}"
+  ],
+  "zkus": {
+   "otazka": "Rovnice má zlomky se jmenovateli 3 a 5. Kterým nejmenším číslem ji vynásobíš, aby zlomky zmizely?",
+   "moznosti": [
+    "8",
+    "15",
+    "30"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 15 je nejmenší číslo dělitelné 3 a 5.",
+   "chyba": "Hledáš nejmenší společný násobek jmenovatelů, ne jejich součet."
+  },
+  "kroky": [
+   "Celou rovnici vynásobíme 6, i číslo 2: $2x + 12 = 3x$.",
+   "Od obou stran odečteme $2x$: $12 = x$.",
+   "$x = 12$. Zkouška: $\\frac{12}{3} + 2 = 6$ a $\\frac{12}{2} = 6$."
+  ]
+ },
+ "ROV_024": {
+  "kam": "Na každé straně je jeden zlomek. Vynásob obě strany oběma jmenovateli (křížem) a čitatele dej do závorek.",
+  "svit": [
+   "\\frac{x+1}{2}",
+   "\\frac{x-1}{3}"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: (x + 2)/3 = (x + 4)/4",
+   "moznosti": [
+    "−4",
+    "2",
+    "4"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 4(x + 2) = 3(x + 4), 4x + 8 = 3x + 12, x = 4.",
+   "chyba": "Vynásob křížem: levý čitatel pravým jmenovatelem a naopak, čitatele v závorkách."
+  }
+ },
+ "ROV_025": {
+  "kam": "Zlomky zmizí, když celou rovnici vynásobíš nejmenším číslem dělitelným 5 a 4. Čitatele dej do závorek.",
+  "svit": [
+   "\\frac{x}{5}",
+   "\\frac{x}{4}"
+  ],
+  "zkus": {
+   "otazka": "Rovnice má zlomky se jmenovateli 3 a 8. Kterým nejmenším číslem ji vynásobíš, aby zlomky zmizely?",
+   "moznosti": [
+    "11",
+    "24",
+    "48"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 24 je nejmenší číslo dělitelné 3 a 8.",
+   "chyba": "Hledáš nejmenší společný násobek jmenovatelů, ne jejich součet."
+  }
+ },
+ "ROV_026": {
+  "kam": "U y jsou v rovnicích opačná znaménka. Když rovnice sečteš, y zmizí.",
+  "svit": [
+   "+y",
+   "-y"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš soustavu x + y = 9 a x − y = 3. Kolik je x?",
+   "moznosti": [
+    "3",
+    "6"
+   ],
+   "spravna": 1,
+   "ok": "Ano: sečtením 2x = 12, x = 6.",
+   "chyba": "Rovnice sečti, y se vyruší."
+  }
+ },
+ "ROV_027": {
+  "kam": "U y jsou v rovnicích opačná znaménka. Když rovnice sečteš, y zmizí.",
+  "svit": [
+   "+y",
+   "-y"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš soustavu x + y = 11 a x − y = 5. Kolik je x?",
+   "moznosti": [
+    "3",
+    "6",
+    "8"
+   ],
+   "spravna": 2,
+   "ok": "Ano: sečtením 2x = 16, x = 8.",
+   "chyba": "Rovnice sečti, y se vyruší."
+  }
+ },
+ "ROV_028": {
+  "kam": "x je v obou rovnicích stejné. Když jednu rovnici od druhé odečteš, x zmizí.",
+  "svit": [
+   "x+2y",
+   "x-y"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš soustavu x + 3y = 11 a x + y = 5. Kolik je y?",
+   "moznosti": [
+    "2",
+    "3",
+    "6"
+   ],
+   "spravna": 1,
+   "ok": "Ano: odečtením 2y = 6, y = 3.",
+   "chyba": "x je v obou rovnicích stejné. Odečti jednu rovnici od druhé."
+  }
+ },
+ "ROV_029": {
+  "kam": "y je v obou rovnicích stejné. Odečti jednu rovnici od druhé.",
+  "svit": [
+   "3x+y=11",
+   "x+y=5"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš soustavu 5x + y = 22 a x + y = 6. Kolik je x?",
+   "moznosti": [
+    "4",
+    "4,667",
+    "16"
+   ],
+   "spravna": 0,
+   "ok": "Ano: odečtením 4x = 16, x = 4.",
+   "chyba": "y je v obou rovnicích stejné. Odečti jednu rovnici od druhé."
+  }
+ },
+ "ROV_030": {
+  "kam": "y je v obou rovnicích stejné. Odečti první rovnici od druhé.",
+  "svit": [
+   "x+y=10",
+   "2x+y=15"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš soustavu 3x + y = 14 a x + y = 8. Kolik je x?",
+   "moznosti": [
+    "3",
+    "5,5",
+    "6"
+   ],
+   "spravna": 0,
+   "ok": "Ano: odečtením 2x = 6, x = 3.",
+   "chyba": "y je v obou rovnicích stejné. Odečti jednu rovnici od druhé."
+  },
+  "kroky": [
+   "Odečteme první rovnici od druhé: (2x + y) − (x + y) = 15 − 10.",
+   "Zbude x = 5.",
+   "Dosadíme do první: 5 + y = 10, tedy y = 5. Řešení: x = 5, y = 5."
+  ]
+ },
+ "ROV_031": {
+  "kam": "Z jednodušší druhé rovnice vyjádři x a dosaď ho do první.",
+  "svit": [
+   "x+y=5"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš soustavu x = 3y a x + y = 16. Kolik je y?",
+   "moznosti": [
+    "4",
+    "5,333",
+    "13"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 3y + y = 16, y = 4.",
+   "chyba": "Místo x dosaď do druhé rovnice to, čemu se x rovná."
+  }
+ },
+ "ROV_032": {
+  "kam": "Z první rovnice hned vidíš, čemu se rovná x. Dosaď to do druhé.",
+  "svit": [
+   "x-2y=0"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš soustavu x = 3y a 2x + y = 21. Kolik je y?",
+   "moznosti": [
+    "3",
+    "7",
+    "21"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 6y + y = 21, y = 3.",
+   "chyba": "Místo x dosaď do druhé rovnice 3y."
+  },
+  "kroky": [
+   "Z první rovnice: x = 2y.",
+   "Dosadíme do druhé: 3 · 2y + y = 7, tedy 7y = 7 a y = 1.",
+   "x = 2 · 1 = 2. Řešení: x = 2, y = 1."
+  ]
+ },
+ "ROV_033": {
+  "kam": "Z druhé rovnice vyjádři y a dosaď do první.",
+  "svit": [
+   "2x-y=0"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš soustavu y = 3x a x + y = 12. Kolik je x?",
+   "moznosti": [
+    "3",
+    "4",
+    "9"
+   ],
+   "spravna": 0,
+   "ok": "Ano: x + 3x = 12, x = 3.",
+   "chyba": "Místo y dosaď do druhé rovnice to, čemu se y rovná."
+  }
+ },
+ "ROV_034": {
+  "kam": "Mínus před závorkou otočí znaménka všech členů uvnitř.",
+  "svit": [
+   "−(x − 3)"
+  ],
+  "zkus": {
+   "otazka": "Odstraň závorku: −(2x − 5)",
+   "moznosti": [
+    "−2x + 5",
+    "−2x − 5",
+    "2x − 5"
+   ],
+   "spravna": 0,
+   "ok": "Ano: −2x + 5.",
+   "chyba": "Mínus před závorkou otočí znaménko u každého členu uvnitř."
+  }
+ },
+ "ROV_035": {
+  "kam": "Pozor na druhou závorku: mínus a trojka násobí oba členy, takže −3 · (−1) dá plus.",
+  "svit": [
+   "- 3(x-1)"
+  ],
+  "zkus": {
+   "otazka": "Roznásob: −4(x − 2)",
+   "moznosti": [
+    "−4x + 8",
+    "−4x − 2",
+    "−4x − 8"
+   ],
+   "spravna": 0,
+   "ok": "Ano: −4x + 8.",
+   "chyba": "Číslo před závorkou násobí oba členy uvnitř, i se znaménkem."
+  }
+ },
+ "ROV_036": {
+  "kam": "Synův věk označ jako jeden díl. Otec má takových dílů tři. Kolik dílů dává součet?",
+  "svit": [
+   "3× mladší",
+   "48"
+  ],
+  "zkus": {
+   "otazka": "Dcera je 4× mladší než maminka, dohromady jim je 45 let. Kolik let je dceři?",
+   "moznosti": [
+    "9",
+    "11,25",
+    "41"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 5 dílů je 45, jeden díl 9.",
+   "chyba": "Menší je jeden díl, větší 4 díly. Dohromady je to 5 dílů."
+  }
+ },
+ "ROV_037": {
+  "kam": "Číslo označ x. Zapiš obě části věty: „zvětšené o 15“ a „dvojnásobek čísla“.",
+  "svit": [
+   "zvětšené o 15",
+   "dvojnásobku čísla"
+  ],
+  "zkus": {
+   "otazka": "Číslo zvětšené o 8 se rovná trojnásobku čísla. Jaké je číslo?",
+   "moznosti": [
+    "4",
+    "8",
+    "24"
+   ],
+   "spravna": 0,
+   "ok": "Ano: x + 8 = 3x, 8 = 2x, x = 4.",
+   "chyba": "Zapiš rovnici x + 8 = 3x a převeď x na jednu stranu."
+  },
+  "kroky": [
+   "Číslo označíme x. Zvětšené o 15 je x + 15, dvojnásobek je 2x.",
+   "Rovnice: x + 15 = 2x. Od obou stran odečteme x.",
+   "x = 15. Zkouška: 15 + 15 = 30 = 2 · 15."
+  ]
+ },
+ "ROV_038": {
+  "kam": "Menší číslo označ x. Další číslo hned za ním je o 1 větší.",
+  "svit": [
+   "po sobě jdoucí",
+   "25"
+  ],
+  "zkus": {
+   "otazka": "Tři po sobě jdoucí celá čísla mají součet 30. Které je nejmenší?",
+   "moznosti": [
+    "9",
+    "10",
+    "11"
+   ],
+   "spravna": 0,
+   "ok": "Ano: x + (x + 1) + (x + 2) = 30, 3x + 3 = 30, x = 9.",
+   "chyba": "Čísla jsou x, x + 1 a x + 2. Sečti je a polož rovné součtu."
+  }
+ },
+ "ROV_039": {
+  "kam": "Polovina obvodu je délka + šířka. Šířku označ b, délka je b + 4.",
+  "svit": [
+   "32 cm",
+   "o 4 cm větší"
+  ],
+  "zkus": {
+   "otazka": "Obdélník má obvod 26 cm a délka je o 3 cm větší než šířka. Jaká je šířka?",
+   "moznosti": [
+    "5 cm",
+    "6,5 cm",
+    "8 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: délka + šířka = 13, 2 · šířka = 10, šířka 5 cm.",
+   "chyba": "Polovina obvodu je délka + šířka. Délku zapiš jako šířka + rozdíl."
+  }
+ },
+ "ROV_040": {
+  "kam": "Modrých je jeden díl, červených tři díly. Kolik dílů je dohromady?",
+  "svit": [
+   "3× více",
+   "48"
+  ],
+  "zkus": {
+   "otazka": "Ve třídě je dívek 2× více než chlapců, dohromady 27 dětí. Kolik je chlapců?",
+   "moznosti": [
+    "9",
+    "13,5",
+    "25"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 3 dílů je 27, jeden díl 9.",
+   "chyba": "Menší je jeden díl, větší 2 díly. Dohromady je to 3 dílů."
+  }
+ },
+ "ROV_041": {
+  "kam": "Zapiš dvě rovnice, jednu pro součet a druhou pro rozdíl. Když je sečteš, menší číslo zmizí.",
+  "svit": [
+   "součet 20",
+   "rozdíl 6"
+  ],
+  "zkus": {
+   "otazka": "Dvě čísla mají součet 18 a rozdíl 4. Jaké je větší?",
+   "moznosti": [
+    "7",
+    "11",
+    "14"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2x = 18 + 4 = 22, x = 11.",
+   "chyba": "Sečti rovnice x + y = 18 a x − y = 4, menší číslo se vyruší."
+  },
+  "kroky": [
+   "Větší číslo je x, menší y: x + y = 20 a x − y = 6.",
+   "Rovnice sečteme: 2x = 26, tedy x = 13.",
+   "y = 20 − 13 = 7. Čísla jsou 13 a 7."
+  ]
+ },
+ "ROV_042": {
+  "kam": "Kdyby všech 10 lístků bylo dětských, kolik by stály? Každý dospělý lístek přidá rozdíl cen.",
+  "svit": [
+   "120 Kč",
+   "70 Kč",
+   "10 lístků za 900 Kč"
+  ],
+  "zkus": {
+   "otazka": "Pohled stojí 15 Kč a dopis 25 Kč. Za 8 kusů zaplatíš 170 Kč. Kolik je dopisů?",
+   "moznosti": [
+    "3",
+    "5",
+    "8"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 8 pohledů by stálo 120 Kč, chybí 50 Kč, každý dopis přidá 10 Kč, dopisů je 5.",
+   "chyba": "Představ si, že jsou všechno levnější kusy. Kolik korun chybí a kolik přidá každý dražší kus?"
+  },
+  "kroky": [
+   "Kdyby bylo všech 10 lístků dětských: 10 · 70 = 700 Kč.",
+   "Chybí 900 − 700 = 200 Kč. Každý dospělý lístek je o 120 − 70 = 50 Kč dražší.",
+   "Dospělých lístků je 200 : 50 = 4 (dětských 6)."
+  ]
+ },
+ "ROV_043": {
+  "kam": "Nejdřív se zbav čísla 1,5. Násobení číslem 0,5 je totéž jako polovina.",
+  "svit": [
+   "+ 1,5"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 0,5x − 2 = 1",
+   "moznosti": [
+    "1,5",
+    "2",
+    "6"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 0,5x = 3, x = 6.",
+   "chyba": "Nejdřív k oběma stranám přičti 2, pak vyděl 0,5 (vynásob dvěma)."
+  },
+  "kroky": [
+   "Od obou stran odečteme 1,5: 0,5x = 2.",
+   "0,5x je polovina x, obě strany vynásobíme dvěma.",
+   "x = 4. Zkouška: 0,5 · 4 + 1,5 = 3,5."
+  ]
+ },
+ "ROV_044": {
+  "kam": "Nejdřív se zbav čísla 2,4, pak děl číslem 1,2.",
+  "svit": [
+   "- 2,4"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 1,5x − 3 = 6",
+   "moznosti": [
+    "2",
+    "4",
+    "6"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1,5x = 9, x = 6.",
+   "chyba": "Nejdřív k oběma stranám přičti 3, pak vyděl 1,5."
+  },
+  "kroky": [
+   "K oběma stranám přičteme 2,4: 1,2x = 6.",
+   "Obě strany vydělíme 1,2: x = 6 : 1,2.",
+   "x = 5. Zkouška: 1,2 · 5 − 2,4 = 3,6."
+  ]
+ },
+ "ROV_045": {
+  "kam": "Vynásob obě strany oběma jmenovateli (křížem). Čitatele dej do závorek.",
+  "svit": [
+   "\\frac{2x-1}{3}",
+   "\\frac{x+2}{2}"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: (x + 1)/2 = (x + 3)/3",
+   "moznosti": [
+    "−3",
+    "1",
+    "3"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 3(x + 1) = 2(x + 3), 3x + 3 = 2x + 6, x = 3.",
+   "chyba": "Vynásob křížem: levý čitatel pravým jmenovatelem a naopak."
+  }
+ },
+ "ROV_046": {
+  "kam": "Neznámá je ve jmenovateli. Vynásob obě strany výrazem x − 2 a pak pohlídej podmínku.",
+  "svit": [
+   "\\frac{x}{x-2}"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: x/(x − 1) = 2",
+   "moznosti": [
+    "−2",
+    "1",
+    "2"
+   ],
+   "spravna": 2,
+   "ok": "Ano: x = 2(x − 1) = 2x − 2, x = 2. Podmínka x ≠ 1 platí.",
+   "chyba": "Vynásob obě strany jmenovatelem x − 1, závorku roznásob."
+  }
+ },
+ "ROV_047": {
+  "kam": "Žádná neznámá se hned nevyruší. Vynásob rovnice tak, aby u y byla stejná čísla s opačným znaménkem.",
+  "svit": [
+   "+ 5y",
+   "− 2y"
+  ],
+  "zkus": {
+   "otazka": "Kterým číslem vynásobíš rovnici 2x + y = 7, aby se y vyrušilo s rovnicí x − 4y = 2?",
+   "moznosti": [
+    "2",
+    "4",
+    "7"
+   ],
+   "spravna": 1,
+   "ok": "Ano, pak budou u y stejná čísla s opačným znaménkem a sečtením zmizí.",
+   "chyba": "Podívej se na čísla u y v obou rovnicích. Jedno musí po vynásobení vyjít stejně jako druhé, jen s opačným znaménkem."
+  }
+ },
+ "ROV_048": {
+  "kam": "Nejdřív se v každé rovnici zbav zlomků: první vynásob nejmenším číslem dělitelným 2 i 3, druhou číslem dělitelným 3 i 4.",
+  "svit": [
+   "\\frac{x}{2}",
+   "\\frac{y}{3}"
+  ],
+  "zkus": {
+   "otazka": "Rovnice má zlomky se jmenovateli 2 a 5. Kterým nejmenším číslem ji vynásobíš, aby zlomky zmizely?",
+   "moznosti": [
+    "7",
+    "10",
+    "20"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 10 je nejmenší číslo dělitelné 2 a 5.",
+   "chyba": "Hledáš nejmenší společný násobek jmenovatelů, ne jejich součet."
+  }
+ },
+ "ROV_049": {
+  "kam": "Syn má teď s let, otec 4s. Za 6 let přičti 6 oběma, nejen synovi.",
+  "svit": [
+   "4× starší",
+   "Za 6 let bude 2× starší"
+  ],
+  "zkus": {
+   "otazka": "Mamince je teď 3× víc let než dceři. Za 10 let jí bude 2× víc. Kolik let je dceři teď?",
+   "moznosti": [
+    "6,667",
+    "10"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3d + 10 = 2(d + 10), d = 10.",
+   "chyba": "Teď má mladší d let, starší několikrát víc. Za daný počet let přičti ten počet oběma."
+  },
+  "kroky": [
+   "Syn má s let, otec 4s. Za 6 let: syn s + 6, otec 4s + 6.",
+   "Rovnice: 4s + 6 = 2(s + 6), tedy 4s + 6 = 2s + 12.",
+   "2s = 6, s = 3. Synovi jsou 3 roky, otci 12 let."
+  ]
+ },
+ "ROV_050": {
+  "kam": "Až B dohoní A, ujeli stejnou dráhu. A jede o půl hodiny déle než B.",
+  "svit": [
+   "18 km/h",
+   "O 30 minut později",
+   "24 km/h"
+  ],
+  "zkus": {
+   "otazka": "Chodec jde 4 km/h. O hodinu později za ním vyjede cyklista 12 km/h. Za kolik hodin od odchodu chodce ho dohoní?",
+   "moznosti": [
+    "1",
+    "1,5",
+    "3"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 4t = 12(t − 1), 8t = 12, t = 1,5 h.",
+   "chyba": "Dráhy se rovnají: rychlost chodce · t = rychlost cyklisty · (t − 1)."
+  }
+ },
+ "ROV_053": {
+  "kam": "Do první rovnice dosaď druhou: místo x + y napiš rovnou číslo.",
+  "svit": [
+   "x+y=4"
+  ],
+  "zkus": {
+   "otazka": "Platí a + b + c = 12 a a + b = 8. Kolik je c?",
+   "moznosti": [
+    "4",
+    "8",
+    "20"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 8 + c = 12, c = 4.",
+   "chyba": "Místo a + b dosaď do první rovnice číslo 8."
+  }
+ },
+ "ROV_054": {
+  "kam": "Lichá čísla jdou po dvou: když první je n, další jsou n + 2 a n + 4.",
+  "svit": [
+   "po sobě jdoucích lichých",
+   "51"
+  ],
+  "zkus": {
+   "otazka": "Součet tří po sobě jdoucích sudých čísel je 36. Které je nejmenší?",
+   "moznosti": [
+    "10",
+    "12",
+    "14"
+   ],
+   "spravna": 0,
+   "ok": "Ano: n + (n + 2) + (n + 4) = 36, 3n + 6 = 36, n = 10.",
+   "chyba": "Sudá čísla jdou po dvou: n, n + 2, n + 4."
+  }
+ },
+ "ROV_055": {
+  "kam": "Polovinu a třetinu zapiš jako zlomky s x. Zlomků se zbavíš vynásobením nejmenším číslem dělitelným 2 i 3.",
+  "svit": [
+   "Polovina čísla",
+   "třetina čísla"
+  ],
+  "zkus": {
+   "otazka": "Čtvrtina čísla plus polovina čísla je 18. Jaké je číslo?",
+   "moznosti": [
+    "12",
+    "24",
+    "36"
+   ],
+   "spravna": 1,
+   "ok": "Ano: x/4 + x/2 = 18, vynásobíme 4: x + 2x = 72, x = 24.",
+   "chyba": "Zapiš x/4 + x/2 = 18 a vynásob čtyřmi."
+  }
+ },
+ "ROV_056": {
+  "kam": "Vynásob rovnice tak, aby u y byla stejná čísla s opačným znaménkem.",
+  "svit": [
+   "-2y",
+   "+3y"
+  ],
+  "zkus": {
+   "otazka": "Kterým číslem vynásobíš rovnici x + 3y = 4, aby se y vyrušilo s rovnicí 2x − 6y = 2?",
+   "moznosti": [
+    "2",
+    "3",
+    "6"
+   ],
+   "spravna": 0,
+   "ok": "Ano, pak budou u y stejná čísla s opačným znaménkem a sečtením zmizí.",
+   "chyba": "Podívej se na čísla u y v obou rovnicích. Jedno musí po vynásobení vyjít stejně jako druhé, jen s opačným znaménkem."
+  }
+ },
+ "ROV_057": {
+  "kam": "Mínus a trojka před závorkou násobí oba členy uvnitř.",
+  "svit": [
+   "- 3(x + 2)"
+  ],
+  "zkus": {
+   "otazka": "Roznásob: −2(x + 4)",
+   "moznosti": [
+    "−2x − 8",
+    "−2x + 4",
+    "−2x + 8"
+   ],
+   "spravna": 0,
+   "ok": "Ano: −2x − 8.",
+   "chyba": "Číslo před závorkou násobí oba členy uvnitř, i se znaménkem."
+  }
+ },
+ "ROV_058": {
+  "kam": "Neznámá je ve jmenovateli. Vynásob obě strany x, pak zbude obyčejná rovnice.",
+  "svit": [
+   "\\frac{3}{x}"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 6/x = 3",
+   "moznosti": [
+    "2",
+    "3",
+    "18"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 6 = 3x, x = 2.",
+   "chyba": "Vynásob obě strany x, pak vyděl."
+  },
+  "kroky": [
+   "Obě strany vynásobíme $x$: $3 = 6x$.",
+   "Obě strany vydělíme šesti: $x = \\frac{3}{6}$.",
+   "$x = \\frac{1}{2}$. Zkouška: $3 : \\frac{1}{2} = 6$."
+  ]
+ },
+ "ROV_059": {
+  "kam": "Vynásob celou rovnici nejmenším číslem dělitelným 5 i 4, i tu jedničku.",
+  "svit": [
+   "\\frac{x}{5}",
+   "\\frac{x}{4}"
+  ],
+  "zkus": {
+   "otazka": "Rovnice má zlomky se jmenovateli 3 a 6. Kterým nejmenším číslem ji vynásobíš, aby zlomky zmizely?",
+   "moznosti": [
+    "6",
+    "9",
+    "18"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 6 je nejmenší číslo dělitelné 3 a 6.",
+   "chyba": "Hledáš nejmenší společný násobek jmenovatelů, ne jejich součet."
+  },
+  "kroky": [
+   "Celou rovnici vynásobíme 20: $4x = 5x - 20$.",
+   "Od obou stran odečteme $4x$ a přičteme 20: $20 = x$.",
+   "$x = 20$. Zkouška: $\\frac{20}{5} = 4$ a $\\frac{20}{4} - 1 = 4$."
+  ]
+ },
+ "ROV_060": {
+  "kam": "První rovnice říká, čemu se rovná x. Dosaď 2y místo x do druhé.",
+  "svit": [
+   "x=2y"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš soustavu x = 4y a x + y = 10. Kolik je y?",
+   "moznosti": [
+    "2",
+    "2,5",
+    "6"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 4y + y = 10, y = 2.",
+   "chyba": "Místo x dosaď do druhé rovnice to, čemu se x rovná."
+  }
+ },
+ "ROV_061": {
+  "kam": "−5x je (−5) · x. Obě strany vyděl stejným číslem, i se znaménkem.",
+  "svit": [
+   "-5x"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: −3x = 18",
+   "moznosti": [
+    "−54",
+    "−6",
+    "6"
+   ],
+   "spravna": 1,
+   "ok": "Ano: x = 18 : (−3) = −6.",
+   "chyba": "Obě strany vyděl číslem, které násobí x, i se znaménkem."
+  },
+  "kroky": [
+   "−5x znamená (−5) · x, chceme samotné x.",
+   "Obě strany vydělíme číslem −5: x = 25 : (−5).",
+   "x = −5. Zkouška: (−5) · (−5) = 25."
+  ]
+ },
+ "ROV_062": {
+  "kam": "Neznámou máš na obou stranách. Převeď členy s x na jednu stranu a čísla na druhou.",
+  "svit": [
+   "4x",
+   "2x"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 5x − 4 = 2x + 11",
+   "moznosti": [
+    "2,143",
+    "2,333",
+    "5"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 3x = 15, x = 5.",
+   "chyba": "Členy s x převeď na jednu stranu, čísla na druhou, a teprve pak děl."
+  },
+  "kroky": [
+   "Od obou stran odečteme 2x: 2x − 3 = 9.",
+   "K oběma stranám přičteme 3: 2x = 12.",
+   "x = 6. Zkouška: 4 · 6 − 3 = 21 a 2 · 6 + 9 = 21."
+  ]
+ },
+ "ROV_064": {
+  "kam": "Celý čitatel x − 2 je dělený třemi. Nejdřív zruš dělení, pak se zbav dvojky.",
+  "svit": [
+   "\\frac{x-2}{3}"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: (x + 1)/4 = 3",
+   "moznosti": [
+    "−0,25",
+    "11",
+    "13"
+   ],
+   "spravna": 1,
+   "ok": "Ano: x + 1 = 12, x = 11.",
+   "chyba": "Celý čitatel je dělený jmenovatelem. Nejdřív obě strany vynásob jmenovatelem."
+  },
+  "kroky": [
+   "Obě strany vynásobíme třemi: $x - 2 = 6$.",
+   "K oběma stranám přičteme 2: $x = 6 + 2$.",
+   "$x = 8$. Zkouška: $\\frac{8-2}{3} = 2$."
+  ]
+ },
+ "ROV_065": {
+  "kam": "Celý čitatel je dělený čtyřmi. Nejdřív obě strany vynásob čtyřmi, pak řeš jako obyčejnou rovnici.",
+  "svit": [
+   "\\frac{3x+1}{4}"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: (2x + 4)/2 = 6",
+   "moznosti": [
+    "4",
+    "8"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 2x + 4 = 12, x = 4.",
+   "chyba": "Nejdřív obě strany vynásob jmenovatelem, pak řeš jako obyčejnou rovnici."
+  }
+ },
+ "ROV_066": {
+  "kam": "Z první rovnice vyjádři y a dosaď do druhé.",
+  "svit": [
+   "2x+y=11"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš soustavu y = 10 − 3x a x + y = 6. Kolik je x?",
+   "moznosti": [
+    "−2",
+    "2",
+    "4"
+   ],
+   "spravna": 1,
+   "ok": "Ano: x + 10 − 3x = 6, −2x = −4, x = 2.",
+   "chyba": "Místo y dosaď do druhé rovnice 10 − 3x."
+  }
+ },
+ "ROV_067": {
+  "kam": "Označ cenu kila jablek j a hrušek h a zapiš dvě rovnice. Z druhé snadno vyjádříš j.",
+  "svit": [
+   "3 kg jablek a 2 kg hrušek",
+   "1 kg jablek a 3 kg hrušek"
+  ],
+  "zkus": {
+   "otazka": "2 rohlíky a 1 chléb stojí 46 Kč, 1 rohlík a 1 chléb stojí 41 Kč. Kolik stojí rohlík?",
+   "moznosti": [
+    "5 Kč",
+    "23 Kč",
+    "36 Kč"
+   ],
+   "spravna": 0,
+   "ok": "Ano: rozdíl nákupů je jeden rohlík: 46 − 41 = 5 Kč.",
+   "chyba": "Porovnej oba nákupy: čím se liší a o kolik korun?"
+  }
+ },
+ "ROV_068": {
+  "kam": "Nejdřív roznásob obě závorky. Minus jedna za závorkou zůstává zvlášť.",
+  "svit": [
+   "7(x-3)",
+   "2(x+4)"
+  ],
+  "zkus": {
+   "otazka": "Roznásob: 5(x − 4)",
+   "moznosti": [
+    "5x − 20",
+    "5x − 4",
+    "5x + 20"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 5x − 20.",
+   "chyba": "Číslo před závorkou násobí oba členy uvnitř, i se znaménkem."
+  }
+ },
+ "ROV_069": {
+  "kam": "Zlomky sečti na společného jmenovatele (x − 1)(x + 1). Vznikne kvadratická rovnice.",
+  "svit": [
+   "\\frac{1}{x-1}",
+   "\\frac{1}{x+1}"
+  ],
+  "zkus": {
+   "otazka": "Jaký je společný jmenovatel zlomků 1/(x − 2) a 1/(x + 2)?",
+   "moznosti": [
+    "(x − 2)(x + 2)",
+    "2x",
+    "x − 2 + x + 2"
+   ],
+   "spravna": 0,
+   "ok": "Ano: společný jmenovatel je součin obou jmenovatelů, (x − 2)(x + 2) = x² − 4.",
+   "chyba": "Jmenovatele nemají nic společného, proto je společný jmenovatel jejich součin."
+  }
+ },
+ "SES_ROV_01": {
+  "kam": "Nejdřív se zbav čísla −7, které se odečítá, a teprve potom dělení číslem 3.",
+  "svit": [
+   "− 7"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 4x − 5 = 15",
+   "moznosti": [
+    "2,5",
+    "5",
+    "8,75"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 4x = 20, x = 5.",
+   "chyba": "Nejdřív se zbav čísla, které se přičítá nebo odečítá, a teprve potom děl."
+  },
+  "kroky": [
+   "K oběma stranám přičteme 7: 3x = 18.",
+   "Obě strany vydělíme třemi: x = 18 : 3.",
+   "x = 6. Zkouška: 3 · 6 − 7 = 11."
+  ]
+ },
+ "SES_ROV_02": {
+  "kam": "Nejdřív se zbav čísla 8, které se přičítá, a teprve potom dělení číslem 5.",
+  "svit": [
+   "+ 8"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 4x + 6 = 26",
+   "moznosti": [
+    "0,5",
+    "5",
+    "8"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 4x = 20, x = 5.",
+   "chyba": "Nejdřív se zbav čísla, které se přičítá nebo odečítá, a teprve potom děl."
+  },
+  "kroky": [
+   "Od obou stran odečteme 8: 5x = 15.",
+   "Obě strany vydělíme pěti: x = 15 : 5.",
+   "x = 3. Zkouška: 5 · 3 + 8 = 23."
+  ]
+ },
+ "SES_ROV_03": {
+  "kam": "Neznámá se odečítá od 12. Převeď 2x na druhou stranu, ať je kladné.",
+  "svit": [
+   "− 2x"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 15 − 3x = 6",
+   "moznosti": [
+    "−3",
+    "3",
+    "7"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 15 − 6 = 3x, x = 3.",
+   "chyba": "Převeď člen s x na druhou stranu, ať je kladný. Pak už jen dělíš."
+  },
+  "kroky": [
+   "K oběma stranám přičteme 2x a odečteme 4: 12 − 4 = 2x.",
+   "8 = 2x, obě strany vydělíme dvěma.",
+   "x = 4. Zkouška: 12 − 2 · 4 = 4."
+  ]
+ },
+ "SES_ROV_04": {
+  "kam": "7x znamená 7 · x. Opačná operace k násobení ti x uvolní.",
+  "svit": [
+   "7x"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 6x = 42",
+   "moznosti": [
+    "−7",
+    "7",
+    "252"
+   ],
+   "spravna": 1,
+   "ok": "Ano: x = 42 : 6 = 7.",
+   "chyba": "Obě strany vyděl číslem, které násobí x, i se znaménkem."
+  },
+  "kroky": [
+   "7x znamená 7 · x, chceme samotné x.",
+   "Obě strany vydělíme sedmi: x = 35 : 7.",
+   "x = 5. Zkouška: 7 · 5 = 35."
+  ]
+ },
+ "SES_ROV_05": {
+  "kam": "Číslo 4 násobí celou závorku. Buď ji roznásob, nebo obě strany nejdřív vyděl číslem 4.",
+  "svit": [
+   "4(x − 1)"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 5(x − 2) = 15",
+   "moznosti": [
+    "1",
+    "5",
+    "17"
+   ],
+   "spravna": 1,
+   "ok": "Ano: x − 2 = 3, x = 5.",
+   "chyba": "Obě strany nejdřív vyděl číslem před závorkou, nebo závorku roznásob."
+  }
+ },
+ "SES_ROV_06": {
+  "kam": "Neznámou máš na obou stranách. Převeď členy s x na jednu stranu a čísla na druhou.",
+  "svit": [
+   "2x + 9",
+   "x + 17"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 3x + 4 = 2x + 11",
+   "moznosti": [
+    "1,4",
+    "7",
+    "15"
+   ],
+   "spravna": 1,
+   "ok": "Ano: x = 7, x = 7.",
+   "chyba": "Členy s x převeď na jednu stranu, čísla na druhou, a teprve pak děl."
+  },
+  "kroky": [
+   "Od obou stran odečteme x: x + 9 = 17.",
+   "Od obou stran odečteme 9: x = 17 − 9.",
+   "x = 8. Zkouška: 2 · 8 + 9 = 25 a 8 + 17 = 25."
+  ]
+ },
+ "SES_ROV_07": {
+  "kam": "Nejdřív roznásob závorku, pak sečti čísla na levé straně.",
+  "svit": [
+   "3(x + 2)"
+  ],
+  "zkus": {
+   "otazka": "Roznásob: 4(x + 3)",
+   "moznosti": [
+    "4x + 12",
+    "4x + 3",
+    "4x − 12"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 4x + 12.",
+   "chyba": "Číslo před závorkou násobí oba členy uvnitř, i se znaménkem."
+  }
+ },
+ "SES_ROV_08": {
+  "kam": "Celý čitatel je dělený dvěma. Nejdřív obě strany vynásob dvěma.",
+  "svit": [
+   "\\frac{5x - 3}{2}"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: (3x − 2)/2 = 5",
+   "moznosti": [
+    "2,667",
+    "4",
+    "12"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3x − 2 = 10, x = 4.",
+   "chyba": "Nejdřív obě strany vynásob jmenovatelem, pak řeš jako obyčejnou rovnici."
+  },
+  "kroky": [
+   "Obě strany vynásobíme dvěma: $5x - 3 = 22$.",
+   "K oběma stranám přičteme 3: $5x = 25$.",
+   "$x = 5$. Zkouška: $\\frac{25 - 3}{2} = 11$."
+  ]
+ },
+ "SES_ROV_09": {
+  "kam": "Mínus před závorkou otočí znaménka obou členů uvnitř.",
+  "svit": [
+   "− (2x − 1)"
+  ],
+  "zkus": {
+   "otazka": "Odstraň závorku: 7 −(3x − 2)",
+   "moznosti": [
+    "7 − 3x + 2",
+    "7 − 3x − 2",
+    "7 + 3x − 2"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 7 − 3x + 2.",
+   "chyba": "Mínus před závorkou otočí znaménko u každého členu uvnitř."
+  }
+ },
+ "SES_ROV_10": {
+  "kam": "Vynásob celou rovnici čtyřmi. Čitatele dej do závorek, ať násobíš celé.",
+  "svit": [
+   "\\frac{x+3}{4}",
+   "\\frac{x-1}{2}"
+  ],
+  "zkus": {
+   "otazka": "Rovnice má zlomky se jmenovateli 2 a 6. Kterým nejmenším číslem ji vynásobíš, aby zlomky zmizely?",
+   "moznosti": [
+    "6",
+    "8",
+    "12"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 6 je nejmenší číslo dělitelné 2 a 6.",
+   "chyba": "Hledáš nejmenší společný násobek jmenovatelů, ne jejich součet."
+  }
+ },
+ "SES_ROV_11": {
+  "kam": "Nejdřív roznásob obě závorky, pak převeď x na jednu stranu.",
+  "svit": [
+   "6(x − 2)",
+   "2(2x + 1)"
+  ],
+  "zkus": {
+   "otazka": "Roznásob: 3(2x + 5)",
+   "moznosti": [
+    "6x + 15",
+    "6x + 5",
+    "6x − 15"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 6x + 15.",
+   "chyba": "Číslo před závorkou násobí oba členy uvnitř, i se znaménkem."
+  }
+ },
+ "SES_ROV_12": {
+  "kam": "Vynásob celou rovnici nejmenším číslem dělitelným 5 i 2. Mínus před druhým zlomkem mění znaménka celého čitatele.",
+  "svit": [
+   "\\frac{3x+1}{5}",
+   "\\frac{x-2}{2}"
+  ],
+  "zkus": {
+   "otazka": "Rovnice má zlomky se jmenovateli 4 a 10. Kterým nejmenším číslem ji vynásobíš, aby zlomky zmizely?",
+   "moznosti": [
+    "14",
+    "20",
+    "40"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 20 je nejmenší číslo dělitelné 4 a 10.",
+   "chyba": "Hledáš nejmenší společný násobek jmenovatelů, ne jejich součet."
+  }
+ },
+ "SES_ROV_13": {
+  "kam": "Zlomky zmizí, když celou rovnici vynásobíš nejmenším číslem dělitelným 4 a 6. Čitatele dej do závorek.",
+  "svit": [
+   "\\frac{2x-3}{4}",
+   "\\frac{x+5}{6}"
+  ],
+  "zkus": {
+   "otazka": "Rovnice má zlomky se jmenovateli 6 a 9. Kterým nejmenším číslem ji vynásobíš, aby zlomky zmizely?",
+   "moznosti": [
+    "15",
+    "18",
+    "54"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 18 je nejmenší číslo dělitelné 6 a 9.",
+   "chyba": "Hledáš nejmenší společný násobek jmenovatelů, ne jejich součet."
+  }
+ },
+ "SES_ROV_14": {
+  "kam": "Nejdřív roznásob hranatou závorku trojkou, pak se zbav zlomku vynásobením dvěma.",
+  "svit": [
+   "\\frac{x-1}{2}"
+  ],
+  "zkus": {
+   "otazka": "Roznásob: 3(−2x + 4)",
+   "moznosti": [
+    "−6x + 12",
+    "−6x + 4",
+    "−6x − 12"
+   ],
+   "spravna": 0,
+   "ok": "Ano: −6x + 12.",
+   "chyba": "Číslo před závorkou násobí oba členy uvnitř, i se znaménkem."
+  }
+ },
+ "SES_ROV_15": {
+  "kam": "Zlomky zmizí, když celou rovnici vynásobíš nejmenším číslem dělitelným 3, 2 a 6. Čitatele dej do závorek.",
+  "svit": [
+   "\\frac{5x-2}{3}",
+   "\\frac{x+4}{2}",
+   "\\frac{x-1}{6}"
+  ],
+  "zkus": {
+   "otazka": "Rovnice má zlomky se jmenovateli 4 a 8. Kterým nejmenším číslem ji vynásobíš, aby zlomky zmizely?",
+   "moznosti": [
+    "8",
+    "12",
+    "32"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 8 je nejmenší číslo dělitelné 4 a 8.",
+   "chyba": "Hledáš nejmenší společný násobek jmenovatelů, ne jejich součet."
+  }
+ },
+ "SES_ROV_16": {
+  "kam": "Vynásob celou rovnici čtyřmi. Desetinné číslo 0,5 se tím také změní na celé.",
+  "svit": [
+   "0{,}5(x - 6)",
+   "\\frac{3-x}{4}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 4 · 0,5 · (x − 6)?",
+   "moznosti": [
+    "2x − 12",
+    "2x − 6",
+    "4x − 24"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 4 · 0,5 = 2 a 2(x − 6) = 2x − 12.",
+   "chyba": "Nejdřív vynásob čísla 4 · 0,5, pak roznásob závorku."
+  },
+  "kroky": [
+   "Celou rovnici vynásobíme čtyřmi: $2(x - 6) + 8 = 3 - x$.",
+   "Roznásobíme: $2x - 12 + 8 = 3 - x$, tedy $2x - 4 = 3 - x$.",
+   "Převedeme: $3x = 7$, takže $x = \\frac{7}{3}$."
+  ]
+ },
+ "SES_ROV_17": {
+  "kam": "Vynásob celou rovnici šesti, i člen 2(x − 3) bez zlomku.",
+  "svit": [
+   "2(x-3)",
+   "\\frac{x+1}{2}",
+   "\\frac{x-5}{3}"
+  ],
+  "zkus": {
+   "otazka": "Rovnice má zlomky se jmenovateli 3 a 4. Kterým nejmenším číslem ji vynásobíš, aby zlomky zmizely?",
+   "moznosti": [
+    "7",
+    "12",
+    "24"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 12 je nejmenší číslo dělitelné 3 a 4.",
+   "chyba": "Hledáš nejmenší společný násobek jmenovatelů, ne jejich součet."
+  }
+ },
+ "SES_ROV_18": {
+  "kam": "Zlomky zmizí, když celou rovnici vynásobíš nejmenším číslem dělitelným 5, 3 a 6. Čitatele dej do závorek.",
+  "svit": [
+   "\\frac{7-2x}{5}",
+   "\\frac{x+4}{3}",
+   "\\frac{2x+1}{6}"
+  ],
+  "zkus": {
+   "otazka": "Rovnice má zlomky se jmenovateli 2, 5 a 4. Kterým nejmenším číslem ji vynásobíš, aby zlomky zmizely?",
+   "moznosti": [
+    "11",
+    "20",
+    "40"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 20 je nejmenší číslo dělitelné 2, 5 a 4.",
+   "chyba": "Hledáš nejmenší společný násobek jmenovatelů, ne jejich součet."
+  }
+ },
+ "ROV3_01": {
+  "kam": "Nejmenší číslo dělitelné 4, 6 i 3 zbaví rovnici zlomků. Nezapomeň vynásobit i dvojku.",
+  "svit": [
+   "\\dfrac{x+3}{4}",
+   "\\dfrac{2x-1}{6}",
+   "\\dfrac{x}{3}"
+  ],
+  "zkus": {
+   "otazka": "Rovnice má zlomky se jmenovateli 2, 4 a 6. Kterým nejmenším číslem ji vynásobíš, aby zlomky zmizely?",
+   "moznosti": [
+    "12",
+    "48"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 12 je nejmenší číslo dělitelné 2, 4 a 6.",
+   "chyba": "Hledáš nejmenší společný násobek jmenovatelů, ne jejich součet."
+  }
+ },
+ "ROV3_02": {
+  "kam": "Nejdřív roznásob obě závorky. Pozor, před druhou je mínus.",
+  "svit": [
+   "0{,}5 \\cdot (x - 4)",
+   "0{,}2 \\cdot (3x + 1)"
+  ],
+  "zkus": {
+   "otazka": "Roznásob: −0,2 · (3x + 1)",
+   "moznosti": [
+    "−0,6x − 0,2",
+    "−0,6x + 0,2",
+    "−0,6x + 1"
+   ],
+   "spravna": 0,
+   "ok": "Ano: −0,2 · 3x = −0,6x a −0,2 · 1 = −0,2.",
+   "chyba": "Číslo −0,2 násobí oba členy v závorce, i se znaménkem."
+  }
+ },
+ "ROV3_03": {
+  "kam": "Vynásob celou rovnici šesti. Závorku s mínusem před ní roznásob opatrně.",
+  "svit": [
+   "\\dfrac{3x-1}{2}",
+   "\\dfrac{x-2}{3}"
+  ],
+  "zkus": {
+   "otazka": "Odstraň závorku: −(x − 4)",
+   "moznosti": [
+    "−x + 4",
+    "−x − 4",
+    "x − 4"
+   ],
+   "spravna": 0,
+   "ok": "Ano: −x + 4.",
+   "chyba": "Mínus před závorkou otočí znaménko u každého členu uvnitř."
+  }
+ },
+ "ROV3_04": {
+  "kam": "Použij vzorce (a + b)(a − b) = a² − b² a (a − b)² = a² − 2ab + b². Členy s x² se pak odečtou.",
+  "svit": [
+   "(x+3)(x-3)",
+   "(x-2)^{2}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je (x − 5)²?",
+   "moznosti": [
+    "x² + 25",
+    "x² − 10x + 25",
+    "x² − 25"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (a − b)² = a² − 2ab + b², tedy x² − 10x + 25.",
+   "chyba": "Druhá mocnina rozdílu má tři členy: a² − 2ab + b²."
+  }
+ },
+ "ROV3_05": {
+  "kam": "Vynásob rovnici šesti a všímej si, co zbude, když převedeš členy s x na jednu stranu.",
+  "svit": [
+   "\\dfrac{2x}{3}",
+   "\\dfrac{x-4}{6}"
+  ],
+  "zkus": {
+   "otazka": "Kolik řešení má rovnice 3x + 2 = 3x + 5?",
+   "moznosti": [
+    "nekonečně mnoho",
+    "právě jedno",
+    "žádné"
+   ],
+   "spravna": 2,
+   "ok": "Ano. Po převedení členů s x na jednu stranu se x vyruší a rozhodne, jestli zbylá rovnost platí.",
+   "chyba": "Převeď členy s x na jednu stranu. Když se x vyruší, zbylá rovnost buď platí vždy (nekonečně mnoho řešení), nebo nikdy (žádné)."
+  }
+ },
+ "ROV3_06": {
+  "kam": "Vynásob první rovnici tak, aby u y byla stejná čísla s opačným znaménkem jako ve druhé.",
+  "svit": [
+   "+ 2y",
+   "- 4y"
+  ],
+  "zkus": {
+   "otazka": "Kterým číslem vynásobíš rovnici x + y = 5, aby se y vyrušilo s rovnicí 2x − 3y = 0?",
+   "moznosti": [
+    "2",
+    "3",
+    "5"
+   ],
+   "spravna": 1,
+   "ok": "Ano, pak budou u y stejná čísla s opačným znaménkem a sečtením zmizí.",
+   "chyba": "Podívej se na čísla u y v obou rovnicích. Jedno musí po vynásobení vyjít stejně jako druhé, jen s opačným znaménkem."
+  }
+ },
+ "ROV3_07": {
+  "kam": "První rovnici zbav zlomků, z druhé vyjádři y a dosaď.",
+  "svit": [
+   "\\dfrac{x}{2}",
+   "\\dfrac{y}{3}",
+   "x - y = -2"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš soustavu y = x + 3 a x + y = 13. Kolik je x?",
+   "moznosti": [
+    "5",
+    "8",
+    "10"
+   ],
+   "spravna": 0,
+   "ok": "Ano: x + x + 3 = 13, 2x = 10, x = 5.",
+   "chyba": "Místo y dosaď do druhé rovnice x + 3."
+  }
+ },
+ "ROV3_08": {
+  "kam": "Zlomky zmizí, když celou rovnici vynásobíš nejmenším číslem dělitelným 4, 3 a 2. Čitatele dej do závorek.",
+  "svit": [
+   "\\dfrac{5x-2}{4}",
+   "\\dfrac{x+1}{3}",
+   "\\dfrac{x}{2}"
+  ],
+  "zkus": {
+   "otazka": "Rovnice má zlomky se jmenovateli 2, 5 a 10. Kterým nejmenším číslem ji vynásobíš, aby zlomky zmizely?",
+   "moznosti": [
+    "10",
+    "17",
+    "100"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 10 je nejmenší číslo dělitelné 2, 5 a 10.",
+   "chyba": "Hledáš nejmenší společný násobek jmenovatelů, ne jejich součet."
+  }
+ },
+ "ROV3_09": {
+  "kam": "Nejmenší číslo dělitelné 3, 2 i 6 zbaví rovnici zlomků. Vynásob jím i zlomek s jedenáctkou.",
+  "svit": [
+   "\\dfrac{4-x}{3}",
+   "\\dfrac{2x+1}{2}"
+  ],
+  "zkus": {
+   "otazka": "Rovnice má zlomky se jmenovateli 3, 4 a 6. Kterým nejmenším číslem ji vynásobíš, aby zlomky zmizely?",
+   "moznosti": [
+    "12",
+    "13",
+    "72"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 12 je nejmenší číslo dělitelné 3, 4 a 6.",
+   "chyba": "Hledáš nejmenší společný násobek jmenovatelů, ne jejich součet."
+  }
+ },
+ "ROV3_10": {
+  "kam": "Nekonečně mnoho řešení má soustava, když je druhá rovnice jen násobkem první. Kolikrát je 6x větší než 2x?",
+  "svit": [
+   "2x + y = 5",
+   "6x + 3y = k"
+  ],
+  "zkus": {
+   "otazka": "Pro které k má soustava x + 2y = 4 a 2x + 4y = k nekonečně mnoho řešení?",
+   "moznosti": [
+    "4",
+    "8",
+    "16"
+   ],
+   "spravna": 1,
+   "ok": "Ano: druhá rovnice je dvojnásobek první, proto k = 2 · 4 = 8.",
+   "chyba": "Druhá rovnice musí být násobkem první, i pravá strana."
+  }
+ },
+ "ROV3_11": {
+  "kam": "Postupně ruš to, co je u a: nejdřív dělení dvěma, pak násobení v, nakonec přičtení c.",
+  "svit": [
+   "(a + c)\\,v"
+  ],
+  "zkus": {
+   "otazka": "Ze vzorce s = v · t vyjádři t.",
+   "moznosti": [
+    "t = s : v",
+    "t = s · v",
+    "t = v : s"
+   ],
+   "spravna": 0,
+   "ok": "Ano: obě strany vydělíme v.",
+   "chyba": "t je násobené v. Opačná operace je dělení."
+  }
+ },
+ "ROV3_12": {
+  "kam": "Nejdřív se zbav třetiny (vynásob třemi), pak vyděl tím, co u S zbude.",
+  "svit": [
+   "\\dfrac{1}{3}\\,S\\,v"
+  ],
+  "zkus": {
+   "otazka": "Ze vzorce o = 4a vyjádři a.",
+   "moznosti": [
+    "a = 4o",
+    "a = o : 4",
+    "a = o − 4"
+   ],
+   "spravna": 1,
+   "ok": "Ano: obě strany vydělíme čtyřmi.",
+   "chyba": "a je násobené čtyřmi. Opačná operace je dělení."
+  },
+  "kroky": [
+   "Obě strany vynásobíme třemi: $3V = S\\,v$.",
+   "Obě strany vydělíme $v$, aby $S$ zůstalo samo.",
+   "$S = \\dfrac{3V}{v}$. Správně je D)."
+  ]
+ },
+ "ROV3_13": {
+  "kam": "Ruš operace v opačném pořadí: nejdřív dělení dvěma, pak odečtení b, nakonec násobení třemi.",
+  "svit": [
+   "\\dfrac{3a - b}{2}"
+  ],
+  "zkus": {
+   "otazka": "Ze vzorce y = 2x + 3 vyjádři x.",
+   "moznosti": [
+    "x = (y + 3) : 2",
+    "x = (y − 3) : 2",
+    "x = y : 2 − 3"
+   ],
+   "spravna": 1,
+   "ok": "Ano: odečteme 3 a pak vydělíme dvěma.",
+   "chyba": "Nejdřív odečti číslo, které se přičítá, a teprve pak děl."
+  }
+ },
+ "ROV3_16": {
+  "kam": "Obvod je dvakrát součet dvou sousedních stran. Z rovnice zjistíš x a teprve potom obsah.",
+  "svit": [
+   "x + 3",
+   "2x - 1"
+  ],
+  "zkus": {
+   "otazka": "Obdélník má strany x cm a (x + 2) cm, obvod je 20 cm. Jak dlouhá je kratší strana?",
+   "moznosti": [
+    "4 cm",
+    "6 cm",
+    "9 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 2(x + x + 2) = 20, 2x + 2 = 10, x = 4.",
+   "chyba": "Obvod je 2 · (součet dvou sousedních stran)."
+  }
+ },
+ "ROV3_18": {
+  "kam": "Zapiš větu po kouscích: „zvětším o 4“ je x + 4, „vynásobím třemi“ násobí celou závorku.",
+  "svit": [
+   "4",
+   "6"
+  ],
+  "zkus": {
+   "otazka": "Myslím si číslo. Přičtu k němu 5 a výsledek vynásobím 2. Dostanu 24. Jaké číslo si myslím?",
+   "moznosti": [
+    "7",
+    "9,5",
+    "17"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 2(x + 5) = 24, x + 5 = 12, x = 7.",
+   "chyba": "Zapiš větu po kouscích: přičtu → x + číslo, vynásobím → celá závorka krát číslo. Pak ruš operace odzadu."
+  }
+ },
+ "ROV3_20": {
+  "kam": "Představ si, že jsou všechna zvířata slepice. Kolik nohou by chybělo a kolik jich přidá každá ovce?",
+  "svit": [
+   "30",
+   "84"
+  ],
+  "zkus": {
+   "otazka": "Na dvoře jsou kachny a králíci, dohromady 20 hlav a 56 nohou. Kolik je králíci?",
+   "moznosti": [
+    "8",
+    "12",
+    "14"
+   ],
+   "spravna": 0,
+   "ok": "Ano: kdyby byly všechno kachny, měly by 40 nohou. Chybí 16 nohou, každé čtyřnohé zvíře přidá 2, takže čtyřnohých je 8.",
+   "chyba": "Představ si, že všechna zvířata mají jen dvě nohy. Kolik nohou chybí a kolik jich přidá každé čtyřnohé zvíře?"
+  }
+ },
+ "ROV3_21": {
+  "kam": "Buď rovnici vyřeš, nebo čísla postupně dosazuj a porovnej obě strany.",
+  "svit": [
+   "3(x - 1)",
+   "2x - 4"
+  ],
+  "zkus": {
+   "otazka": "Je číslo 2 řešením rovnice 2(x + 1) = 3x + 1?",
+   "moznosti": [
+    "Ano",
+    "Ne"
+   ],
+   "spravna": 1,
+   "ok": "Správně: vlevo vyjde 6, vpravo 7.",
+   "chyba": "Dosaď číslo místo x do levé i pravé strany a porovnej je."
+  }
+ },
+ "ROV3_22": {
+  "kam": "Roznásob závorku a podívej se, co se stane s x, když ho převedeš na jednu stranu.",
+  "svit": [
+   "2(x + 3)",
+   "2x + 5"
+  ],
+  "zkus": {
+   "otazka": "Kolik řešení má rovnice 3(x − 1) = 3x − 3?",
+   "moznosti": [
+    "nekonečně mnoho",
+    "právě jedno",
+    "žádné"
+   ],
+   "spravna": 0,
+   "ok": "Ano. Po převedení členů s x na jednu stranu se x vyruší a rozhodne, jestli zbylá rovnost platí.",
+   "chyba": "Převeď členy s x na jednu stranu. Když se x vyruší, zbylá rovnost buď platí vždy (nekonečně mnoho řešení), nebo nikdy (žádné)."
+  }
+ },
+ "ROV3_23": {
+  "kam": "Zlomky zmizí, když celou rovnici vynásobíš nejmenším číslem dělitelným 3, 4 a 2. Čitatele dej do závorek.",
+  "svit": [
+   "\\dfrac{2x - 1}{3}",
+   "\\dfrac{x + 2}{4}"
+  ],
+  "zkus": {
+   "otazka": "Rovnice má zlomky se jmenovateli 6 a 8. Kterým nejmenším číslem ji vynásobíš, aby zlomky zmizely?",
+   "moznosti": [
+    "14",
+    "24",
+    "48"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 24 je nejmenší číslo dělitelné 6 a 8.",
+   "chyba": "Hledáš nejmenší společný násobek jmenovatelů, ne jejich součet."
+  }
+ },
+ "ROV3_24": {
+  "kam": "Zapiš obě strany: „polovina čísla zvětšená o 7“ a „dvě třetiny čísla zmenšené o 1“. Pak se zbav zlomků.",
+  "svit": [
+   "7"
+  ],
+  "zkus": {
+   "otazka": "Třetina čísla zvětšená o 2 je 6. Jaké je číslo?",
+   "moznosti": [
+    "8",
+    "12",
+    "24"
+   ],
+   "spravna": 1,
+   "ok": "Ano: x/3 + 2 = 6, x/3 = 4, x = 12.",
+   "chyba": "Zapiš x/3 + 2 = 6, odečti 2 a vynásob třemi."
+  }
+ },
+ "ROV3_25": {
+  "kam": "Zlomky zmizí, když celou rovnici vynásobíš nejmenším číslem dělitelným 2 a 3. Čitatele dej do závorek.",
+  "svit": [
+   "\\dfrac{x}{2}",
+   "\\dfrac{x}{3}"
+  ],
+  "zkus": {
+   "otazka": "Rovnice má zlomky se jmenovateli 4 a 5. Kterým nejmenším číslem ji vynásobíš, aby zlomky zmizely?",
+   "moznosti": [
+    "9",
+    "20",
+    "40"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 20 je nejmenší číslo dělitelné 4 a 5.",
+   "chyba": "Hledáš nejmenší společný násobek jmenovatelů, ne jejich součet."
+  }
+ },
+ "ROV3_26": {
+  "kam": "Vynásob celou rovnici nejmenším číslem dělitelným 3 i 4 a čitatele dej do závorek. Pozor na mínus před druhým zlomkem.",
+  "svit": [
+   "\\dfrac{x - 1}{3}",
+   "\\dfrac{x + 2}{4}"
+  ],
+  "zkus": {
+   "otazka": "Rovnice má zlomky se jmenovateli 2 a 7. Kterým nejmenším číslem ji vynásobíš, aby zlomky zmizely?",
+   "moznosti": [
+    "9",
+    "14",
+    "28"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 14 je nejmenší číslo dělitelné 2 a 7.",
+   "chyba": "Hledáš nejmenší společný násobek jmenovatelů, ne jejich součet."
+  }
+ },
+ "ROV3_27": {
+  "kam": "Vynásob celou rovnici nejmenším číslem dělitelným 5 i 2, i jedničku vpravo.",
+  "svit": [
+   "\\dfrac{2x + 1}{5}",
+   "\\dfrac{x - 1}{2}"
+  ],
+  "zkus": {
+   "otazka": "Rovnice má zlomky se jmenovateli 3 a 8. Kterým nejmenším číslem ji vynásobíš, aby zlomky zmizely?",
+   "moznosti": [
+    "11",
+    "24",
+    "48"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 24 je nejmenší číslo dělitelné 3 a 8.",
+   "chyba": "Hledáš nejmenší společný násobek jmenovatelů, ne jejich součet."
+  }
+ },
+ "ROV3_28": {
+  "kam": "Vynásob celou rovnici nejmenším číslem dělitelným 4 i 3. Násobí se i samotné x.",
+  "svit": [
+   "\\dfrac{x - 3}{4}",
+   "\\dfrac{2x + 5}{3}"
+  ],
+  "zkus": {
+   "otazka": "Rovnici x + x/3 = 8 vynásobíme třemi. Co vznikne?",
+   "moznosti": [
+    "3x + x = 24",
+    "3x + x = 8",
+    "x + x = 24"
+   ],
+   "spravna": 0,
+   "ok": "Ano: každý člen se násobí třemi, i samotné x a pravá strana.",
+   "chyba": "Násob každý člen rovnice, ne jen zlomek."
+  }
+ },
+ "ROV3_29": {
+  "kam": "Desetinných čísel se zbavíš, když celou rovnici vynásobíš deseti.",
+  "svit": [
+   "0{,}4x",
+   "0{,}1x"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 0,3x + 1 = 0,1x + 2",
+   "moznosti": [
+    "1",
+    "5",
+    "15"
+   ],
+   "spravna": 1,
+   "ok": "Ano: vynásobíme deseti: 3x + 10 = x + 20, 2x = 10, x = 5.",
+   "chyba": "Vynásob celou rovnici deseti, pak řeš jako obvykle."
+  }
+ },
+ "ROV3_30": {
+  "kam": "Roznásob závorku a pak vynásob celou rovnici deseti.",
+  "svit": [
+   "0{,}5(x - 4)"
+  ],
+  "zkus": {
+   "otazka": "Roznásob: 0,5(x − 6)",
+   "moznosti": [
+    "0,5x − 3",
+    "0,5x − 6",
+    "0,5x + 3"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 0,5 · x = 0,5x a 0,5 · 6 = 3.",
+   "chyba": "Číslo před závorkou násobí oba členy uvnitř."
+  }
+ },
+ "ROV3_31": {
+  "kam": "Mínus a 0,3 před závorkou násobí oba členy. Mínus krát mínus dá plus.",
+  "svit": [
+   "- 0{,}3(2x - 5)"
+  ],
+  "zkus": {
+   "otazka": "Roznásob: −0,2(x − 5)",
+   "moznosti": [
+    "−0,2x + 1",
+    "−0,2x − 1",
+    "−0,2x + 5"
+   ],
+   "spravna": 0,
+   "ok": "Ano: −0,2 · x = −0,2x a −0,2 · (−5) = +1.",
+   "chyba": "Číslo −0,2 násobí oba členy. Mínus krát mínus je plus."
+  }
+ },
+ "ROV3_32": {
+  "kam": "Roznásob obě závorky, pak sečti členy s x na levé straně.",
+  "svit": [
+   "0{,}25(x + 8)",
+   "0{,}5(x - 2)"
+  ],
+  "zkus": {
+   "otazka": "Roznásob: 0,25(x + 4)",
+   "moznosti": [
+    "0,25x + 1",
+    "0,25x + 4",
+    "x + 1"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 0,25 · x = 0,25x a 0,25 · 4 = 1.",
+   "chyba": "Číslo před závorkou násobí oba členy uvnitř."
+  }
+ },
+ "ROV1_01": {
+  "kam": "Nejdřív se zbav čísla −5, které se odečítá, a teprve potom dělení číslem 3.",
+  "svit": [
+   "- 5"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 4x − 3 = 21",
+   "moznosti": [
+    "4,5",
+    "6",
+    "8,25"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 4x = 24, x = 6.",
+   "chyba": "Nejdřív se zbav čísla, které se přičítá nebo odečítá, a teprve potom děl."
+  }
+ },
+ "ROV1_02": {
+  "kam": "Číslo 2 násobí celou závorku. Buď ji roznásob, nebo obě strany nejdřív vyděl číslem 2.",
+  "svit": [
+   "2(x + 4)"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 3(x + 2) = 24",
+   "moznosti": [
+    "6",
+    "10",
+    "22"
+   ],
+   "spravna": 0,
+   "ok": "Ano: x + 2 = 8, x = 6.",
+   "chyba": "Obě strany nejdřív vyděl číslem před závorkou, nebo závorku roznásob."
+  }
+ },
+ "ROV1_03": {
+  "kam": "Nejdřív se zbav trojky, která se přičítá, pak zruš dělení čtyřmi.",
+  "svit": [
+   "+ 3"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: x/5 + 1 = 4",
+   "moznosti": [
+    "15",
+    "19",
+    "25"
+   ],
+   "spravna": 0,
+   "ok": "Ano: x/5 = 3, x = 15.",
+   "chyba": "Nejdřív odečti číslo, které se přičítá, a potom vynásob jmenovatelem."
+  }
+ },
+ "ROV1_04": {
+  "kam": "Neznámou máš na obou stranách. Převeď členy s x na jednu stranu a čísla na druhou.",
+  "svit": [
+   "5x",
+   "3x"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 4x + 1 = x + 13",
+   "moznosti": [
+    "2,4",
+    "4",
+    "4,667"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3x = 12, x = 4.",
+   "chyba": "Členy s x převeď na jednu stranu, čísla na druhou, a teprve pak děl."
+  }
+ },
+ "ROV1_05": {
+  "kam": "Dosazuj čísla po jednom a porovnej levou a pravou stranu. Rychlejší je rovnici vyřešit.",
+  "svit": [
+   "4x - 3",
+   "2x + 5"
+  ],
+  "zkus": {
+   "otazka": "Je číslo 3 řešením rovnice 2x + 1 = x + 4?",
+   "moznosti": [
+    "Ano",
+    "Ne"
+   ],
+   "spravna": 0,
+   "ok": "Ano: obě strany vyjdou 7.",
+   "chyba": "Dosaď číslo místo x do levé i pravé strany a porovnej je."
+  }
+ },
+ "ROV1_06": {
+  "kam": "Číslo je jeden díl, trojnásobek tři díly. Kolik dílů je dohromady?",
+  "svit": [
+   "36"
+  ],
+  "zkus": {
+   "otazka": "Součet čísla a jeho dvojnásobku je 24. Které je to číslo?",
+   "moznosti": [
+    "8",
+    "12",
+    "22"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 3 dílů je 24, jeden díl 8.",
+   "chyba": "Menší je jeden díl, větší 2 díly. Dohromady je to 3 dílů."
+  }
+ },
+ "ROV1_07": {
+  "kam": "Pravá strana je jen číslo. Zjisti, kolik je 10 : 4, a pak zruš dělení šesti.",
+  "svit": [
+   "x : 6",
+   "10 : 4"
+  ],
+  "zkus": {
+   "otazka": "Najdi x: x : 3 = 8 : 2",
+   "moznosti": [
+    "4",
+    "6",
+    "12"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 8 : 2 = 4, x = 4 · 3 = 12.",
+   "chyba": "Spočítej pravou stranu a pak vynásob tím, čím se x dělí."
+  }
+ },
+ "ROV1_08": {
+  "kam": "Zapiš dvě rovnice, jednu pro součet a druhou pro rozdíl. Když je sečteš, menší číslo zmizí.",
+  "svit": [
+   "14"
+  ],
+  "zkus": {
+   "otazka": "Součet dvou čísel je 16 a rozdíl 6. Jaké je větší?",
+   "moznosti": [
+    "5",
+    "10",
+    "11"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 2a = 16 + 6 = 22, a = 11.",
+   "chyba": "Sečti rovnice a + b = 16 a a − b = 6."
+  }
+ },
+ "ROV1_09": {
+  "kam": "Dosaď 3 místo x a porovnej levou stranu s pravou.",
+  "svit": [
+   "2x + 1 = 7"
+  ],
+  "zkus": {
+   "otazka": "Je číslo 4 řešením rovnice 3x − 2 = 9?",
+   "moznosti": [
+    "Ano",
+    "Ne"
+   ],
+   "spravna": 1,
+   "ok": "Správně: vlevo vyjde 10, vpravo 9.",
+   "chyba": "Dosaď číslo místo x do levé i pravé strany a porovnej je."
+  },
+  "kroky": [
+   "Místo x dosadíme 3 do levé strany.",
+   "Vlevo: $2 \\cdot 3 + 1 = 7$, vpravo je také 7.",
+   "Obě strany se rovnají, tvrzení je pravdivé: Ano."
+  ]
+ },
+ "ROV1_10": {
+  "kam": "Nejdřív roznásob závorku: čtyřka násobí oba členy uvnitř.",
+  "svit": [
+   "4(x - 2)"
+  ],
+  "zkus": {
+   "otazka": "Roznásob: 5(x − 3)",
+   "moznosti": [
+    "5x − 15",
+    "5x − 3",
+    "5x + 15"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 5x − 15.",
+   "chyba": "Číslo před závorkou násobí oba členy uvnitř, i se znaménkem."
+  }
+ },
+ "ROV1_11": {
+  "kam": "Evin věk označ x. Pavel je o 5 let starší, kolik mu je?",
+  "svit": [
+   "5",
+   "31"
+  ],
+  "zkus": {
+   "otazka": "Jana je o 3 roky starší než Petr, dohromady jim je 25 let. Kolik let je Petrovi?",
+   "moznosti": [
+    "11",
+    "14",
+    "22"
+   ],
+   "spravna": 0,
+   "ok": "Ano: x + (x + 3) = 25, 2x = 22, x = 11.",
+   "chyba": "Mladšímu dej x let, staršímu x + 3. Sečti a polož rovné 25."
+  }
+ },
+ "ROV2_01": {
+  "kam": "Celý čitatel je dělený třemi. Nejdřív obě strany vynásob třemi.",
+  "svit": [
+   "\\dfrac{x + 2}{3}"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: (x − 1)/2 = 5",
+   "moznosti": [
+    "3,5",
+    "9",
+    "11"
+   ],
+   "spravna": 2,
+   "ok": "Ano: x − 1 = 10, x = 11.",
+   "chyba": "Celý čitatel je dělený jmenovatelem. Nejdřív obě strany vynásob jmenovatelem."
+  }
+ },
+ "G05_47": {
+  "kam": "K neznámé x se přičítá 7. Stejnou úpravou na obou stranách ji nech samotnou.",
+  "svit": [
+   "x + 7"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: x + 9 = 16",
+   "moznosti": [
+    "7",
+    "16",
+    "25"
+   ],
+   "spravna": 0,
+   "ok": "Ano: x = 16 − 9 = 7.",
+   "chyba": "Číslo, které se k x přičítá, odečti od obou stran."
+  },
+  "kroky": [
+   "K neznámé $x$ se přičítá 7, chceme samotné $x$.",
+   "Od obou stran odečteme 7: $x = 15 - 7$.",
+   "$x = 8$. Zkouška: $8 + 7 = 15$."
+  ]
+ },
+ "G05_48": {
+  "kam": "4x znamená 4 · x. Opačná operace k násobení ti x uvolní.",
+  "svit": [
+   "4x"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 6x = 36",
+   "moznosti": [
+    "−6",
+    "6",
+    "216"
+   ],
+   "spravna": 1,
+   "ok": "Ano: x = 36 : 6 = 6.",
+   "chyba": "Obě strany vyděl číslem, které násobí x, i se znaménkem."
+  },
+  "kroky": [
+   "$4x$ znamená $4 \\cdot x$, chceme samotné $x$.",
+   "Obě strany vydělíme čtyřmi: $x = 20 : 4$.",
+   "$x = 5$. Zkouška: $4 \\cdot 5 = 20$."
+  ]
+ },
+ "G05_49": {
+  "kam": "Nejdřív se zbav čísla −3, které se odečítá, a teprve potom dělení číslem 2.",
+  "svit": [
+   "- 3"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 3x − 4 = 14",
+   "moznosti": [
+    "3,333",
+    "6",
+    "8,667"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3x = 18, x = 6.",
+   "chyba": "Nejdřív se zbav čísla, které se přičítá nebo odečítá, a teprve potom děl."
+  },
+  "kroky": [
+   "K oběma stranám přičteme 3: $2x = 10$.",
+   "Obě strany vydělíme dvěma: $x = 10 : 2$.",
+   "$x = 5$. Zkouška: $2 \\cdot 5 - 3 = 7$."
+  ]
+ },
+ "G05_50": {
+  "kam": "Nejdřív roznásob obě závorky a sečti čísla na pravé straně.",
+  "svit": [
+   "3(2x - 1)",
+   "4(x + 2)"
+  ],
+  "zkus": {
+   "otazka": "Roznásob: 2(3x − 4)",
+   "moznosti": [
+    "6x − 8",
+    "6x − 4",
+    "6x + 8"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 6x − 8.",
+   "chyba": "Číslo před závorkou násobí oba členy uvnitř, i se znaménkem."
+  }
+ },
+ "G05_51": {
+  "kam": "Mínus a dvojka před závorkou násobí oba členy uvnitř, oba vyjdou záporné.",
+  "svit": [
+   "- 2(3x + 4)"
+  ],
+  "zkus": {
+   "otazka": "Roznásob: −3(2x + 1)",
+   "moznosti": [
+    "−6x − 3",
+    "−6x + 1",
+    "−6x + 3"
+   ],
+   "spravna": 0,
+   "ok": "Ano: −6x − 3.",
+   "chyba": "Číslo před závorkou násobí oba členy uvnitř, i se znaménkem."
+  }
+ },
+ "G05_52": {
+  "kam": "Mínus před závorkou otočí znaménka obou členů uvnitř.",
+  "svit": [
+   "- (4x - 10)"
+  ],
+  "zkus": {
+   "otazka": "Odstraň závorku: 9 −(2x − 4)",
+   "moznosti": [
+    "9 − 2x + 4",
+    "9 − 2x − 4",
+    "9 + 2x − 4"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 9 − 2x + 4.",
+   "chyba": "Mínus před závorkou otočí znaménko u každého členu uvnitř."
+  }
+ },
+ "G05_53": {
+  "kam": "Roznásob obě závorky. Před druhou je mínus, takže −3 · (−5) dá plus.",
+  "svit": [
+   "- 3(2x - 5)"
+  ],
+  "zkus": {
+   "otazka": "Roznásob: −2(3x − 4)",
+   "moznosti": [
+    "−6x + 8",
+    "−6x − 4",
+    "−6x − 8"
+   ],
+   "spravna": 0,
+   "ok": "Ano: −6x + 8.",
+   "chyba": "Číslo před závorkou násobí oba členy uvnitř, i se znaménkem."
+  }
+ },
+ "G05_54": {
+  "kam": "x je tu dělené číslem 3. Opačná operace k dělení ho uvolní.",
+  "svit": [
+   "\\frac{x}{3}"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: x/4 = 7",
+   "moznosti": [
+    "11",
+    "28",
+    "32"
+   ],
+   "spravna": 1,
+   "ok": "Ano: x = 7 · 4 = 28.",
+   "chyba": "Dělení zrušíš násobením: obě strany vynásob jmenovatelem."
+  },
+  "kroky": [
+   "$\\frac{x}{3}$ znamená x děleno 3, chceme samotné $x$.",
+   "Obě strany vynásobíme třemi: $x = 6 \\cdot 3$.",
+   "$x = 18$. Zkouška: $18 : 3 = 6$."
+  ]
+ },
+ "G05_55": {
+  "kam": "2x je dělené pěti. Nejdřív zruš dělení, pak násobení dvěma.",
+  "svit": [
+   "\\frac{2x}{5}"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 3x/4 = 6",
+   "moznosti": [
+    "2",
+    "8",
+    "18"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3x = 24, x = 8.",
+   "chyba": "Nejdřív obě strany vynásob čtyřmi, pak vyděl třemi."
+  },
+  "kroky": [
+   "Obě strany vynásobíme pěti: $2x = 20$.",
+   "Obě strany vydělíme dvěma: $x = 20 : 2$.",
+   "$x = 10$. Zkouška: $\\frac{2 \\cdot 10}{5} = 4$."
+  ]
+ },
+ "G05_56": {
+  "kam": "Nejdřív se zbav jedničky, která se přičítá, potom zruš dělení dvěma.",
+  "svit": [
+   "+ 1"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: x/4 + 2 = 5",
+   "moznosti": [
+    "12",
+    "18",
+    "28"
+   ],
+   "spravna": 0,
+   "ok": "Ano: x/4 = 3, x = 12.",
+   "chyba": "Nejdřív odečti číslo, které se přičítá, a potom vynásob jmenovatelem."
+  },
+  "kroky": [
+   "Od obou stran odečteme 1: $\\frac{x}{2} = 4$.",
+   "Obě strany vynásobíme dvěma: $x = 4 \\cdot 2$.",
+   "$x = 8$. Zkouška: $8 : 2 + 1 = 5$."
+  ]
+ },
+ "G05_57": {
+  "kam": "Dosaď obě čísla do obou rovnic. Dvojice je řešením, jen když platí obě.",
+  "svit": [
+   "x + y = 6",
+   "x - y = 2"
+  ],
+  "zkus": {
+   "otazka": "Je dvojice x = 5, y = 1 řešením soustavy x + y = 6 a x − y = 3?",
+   "moznosti": [
+    "ANO",
+    "NE"
+   ],
+   "spravna": 1,
+   "ok": "Správně: první rovnice platí, ale 5 − 1 = 4, ne 3.",
+   "chyba": "Dosaď do obou rovnic. Stačí, aby jedna neplatila."
+  },
+  "kroky": [
+   "Dosadíme do první rovnice: $4 + 2 = 6$, platí.",
+   "Dosadíme do druhé rovnice: $4 - 2 = 2$, platí.",
+   "Obě rovnice platí, dvojice je řešením: ANO."
+  ]
+ },
+ "G05_58": {
+  "kam": "U y jsou v rovnicích opačná znaménka. Když rovnice sečteš, y zmizí.",
+  "svit": [
+   "x + y = 7",
+   "x - y = 1"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš soustavu x + y = 11 a x − y = 3. Kolik je x?",
+   "moznosti": [
+    "4",
+    "7",
+    "8"
+   ],
+   "spravna": 1,
+   "ok": "Ano: sečtením 2x = 14, x = 7.",
+   "chyba": "Rovnice sečti, y se vyruší."
+  },
+  "kroky": [
+   "U $y$ jsou opačná znaménka, rovnice sečteme: $2x = 8$.",
+   "$x = 4$.",
+   "Dosadíme do první: $4 + y = 7$, tedy $y = 3$."
+  ]
+ },
+ "G05_59": {
+  "kam": "Hodnotu y už znáš. Dosaď ji do druhé rovnice.",
+  "svit": [
+   "y = 3"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš soustavu y = 2 a 3x + y = 14. Kolik je x?",
+   "moznosti": [
+    "2",
+    "4",
+    "12"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3x + 2 = 14, 3x = 12, x = 4.",
+   "chyba": "Dosaď y = 2 do druhé rovnice."
+  },
+  "kroky": [
+   "Dosadíme $y = 3$ do druhé rovnice: $2x + 3 = 13$.",
+   "Od obou stran odečteme 3: $2x = 10$.",
+   "$x = 5$, $y = 3$."
+  ]
+ },
+ "G05_60": {
+  "kam": "Nejdřív obě rovnice roznásob a uprav do tvaru bez závorek, pak dosazuj.",
+  "svit": [
+   "2(x + 1)",
+   "3(y - 1)"
+  ],
+  "zkus": {
+   "otazka": "Roznásob: 3(x − 2)",
+   "moznosti": [
+    "3x − 6",
+    "3x − 2",
+    "3x + 6"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 3x − 6.",
+   "chyba": "Číslo před závorkou násobí oba členy uvnitř, i se znaménkem."
+  }
+ },
+ "G05_61": {
+  "kam": "Cenu sešitu označ x. Sešit a propiska dohromady dají celkovou cenu.",
+  "svit": [
+   "15",
+   "42"
+  ],
+  "zkus": {
+   "otazka": "Tužka a guma stojí dohromady 23 Kč, guma stojí 8 Kč. Kolik stojí tužka?",
+   "moznosti": [
+    "8 Kč",
+    "15 Kč",
+    "31 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: x + 8 = 23, x = 15 Kč.",
+   "chyba": "Zapiš x + 8 = 23 a odečti 8."
+  },
+  "kroky": [
+   "Cenu sešitu označíme $x$: $x + 15 = 42$.",
+   "Od obou stran odečteme 15: $x = 42 - 15$.",
+   "$x = 27$ Kč."
+  ]
+ },
+ "G05_62": {
+  "kam": "Zapiš větu: trojnásobek čísla je 3x, „zmenšený o 6“ znamená odečíst 6.",
+  "svit": [
+   "6",
+   "18"
+  ],
+  "zkus": {
+   "otazka": "Dvojnásobek čísla zvětšený o 5 je 17. Jaké je číslo?",
+   "moznosti": [
+    "6",
+    "11",
+    "22"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 2x + 5 = 17, 2x = 12, x = 6.",
+   "chyba": "Zapiš 2x + 5 = 17, odečti 5 a vyděl dvěma."
+  },
+  "kroky": [
+   "Rovnice: $3x - 6 = 18$.",
+   "K oběma stranám přičteme 6: $3x = 24$.",
+   "$x = 8$. Zkouška: $3 \\cdot 8 - 6 = 18$."
+  ]
+ },
+ "G05_63": {
+  "kam": "Obvod je dvakrát šířka plus dvakrát délka. Délku zapiš jako x + 4.",
+  "zkus": {
+   "otazka": "Obdélník má obvod 30 cm a délka je o 5 cm větší než šířka. Jaká je šířka?",
+   "moznosti": [
+    "5 cm",
+    "7,5 cm",
+    "10 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: délka + šířka = 15, 2 · šířka = 10, šířka 5 cm.",
+   "chyba": "Polovina obvodu je délka + šířka. Délku zapiš jako šířka + rozdíl."
+  },
+  "kroky": [
+   "Obvod: $2x + 2(x + 4) = 24$.",
+   "Roznásobíme: $4x + 8 = 24$, tedy $4x = 16$.",
+   "Šířka je $x = 4$ cm."
+  ]
+ },
+ "G05_64": {
+  "kam": "Kolik stály dohromady jen záložky? Pak to rozděl na tři stejné.",
+  "svit": [
+   "240",
+   "330"
+  ],
+  "zkus": {
+   "otazka": "5 stejných sešitů a pravítko za 12 Kč stály 62 Kč. Kolik stál jeden sešit?",
+   "moznosti": [
+    "10 Kč",
+    "12 Kč",
+    "50 Kč"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 5x + 12 = 62, 5x = 50, x = 10 Kč.",
+   "chyba": "Od celkové ceny odečti pravítko a zbytek rozděl na pět sešitů."
+  },
+  "kroky": [
+   "Rovnice: $240 + 3x = 330$.",
+   "Od obou stran odečteme 240: $3x = 90$.",
+   "$x = 30$ Kč. Správně je C)."
+  ]
+ },
+ "G05_65": {
+  "kam": "Za x let přibude x let oběma. Pak má být Martinův věk dvojnásobkem Terezina.",
+  "svit": [
+   "12",
+   "26"
+  ],
+  "zkus": {
+   "otazka": "Kubovi je 5 let a tátovi 35 let. Za kolik let bude tát třikrát starší?",
+   "moznosti": [
+    "10",
+    "20"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 35 + x = 3(5 + x), x = 10.",
+   "chyba": "Za x let přibude x let oběma. Pak zapiš, že starší má být k-krát starší."
+  }
+ },
+ "G05_67": {
+  "kam": "Janě dej x Kč, Petrovi x + 18 Kč. Po předání peněz Janě 25 Kč přidej a Petrovi uber.",
+  "svit": [
+   "18",
+   "25"
+  ],
+  "zkus": {
+   "otazka": "Ondra má o 10 Kč víc než Eva. Kdyby dal Evě 20 Kč, měla by Eva dvakrát víc než on. Kolik má Eva?",
+   "moznosti": [
+    "20 Kč",
+    "30 Kč",
+    "40 Kč"
+   ],
+   "spravna": 2,
+   "ok": "Ano: x + 20 = 2(x + 10 − 20), x + 20 = 2x − 20, x = 40 Kč.",
+   "chyba": "Evě dej x, Ondrovi x + 10. Po předání Evě 20 přidej, Ondrovi uber."
+  }
+ },
+ "G08_14": {
+  "kam": "Hledáš číslo, ke kterému po přičtení 9 dostaneš 20. Opačná operace k přičítání ti ho prozradí.",
+  "svit": [
+   "přičteš 9",
+   "dostaneš 20"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: x + 7 = 19",
+   "moznosti": [
+    "12",
+    "19",
+    "26"
+   ],
+   "spravna": 0,
+   "ok": "Ano: x = 19 − 7 = 12.",
+   "chyba": "Číslo, které se k x přičítá, odečti od obou stran."
+  },
+  "kroky": [
+   "Rovnice: x + 9 = 20.",
+   "Od obou stran odečteme 9: x = 20 − 9.",
+   "x = 11. Zkouška: 11 + 9 = 20."
+  ]
+ },
+ "G08_15": {
+  "kam": "Čtyřnásobek čísla je 4 · x. Opačná operace k násobení ti x uvolní.",
+  "svit": [
+   "Čtyřnásobek čísla x je 28"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 5x = 40",
+   "moznosti": [
+    "−8",
+    "8",
+    "200"
+   ],
+   "spravna": 1,
+   "ok": "Ano: x = 40 : 5 = 8.",
+   "chyba": "Obě strany vyděl číslem, které násobí x, i se znaménkem."
+  },
+  "kroky": [
+   "Rovnice: 4x = 28.",
+   "Obě strany vydělíme čtyřmi: x = 28 : 4.",
+   "x = 7. Zkouška: 4 · 7 = 28."
+  ]
+ },
+ "t05_01": {
+  "kam": "Nejdřív se zbav čísla 7, které se přičítá, a teprve potom dělení číslem 3.",
+  "svit": [
+   "+ 7"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 4x + 5 = 29",
+   "moznosti": [
+    "2,25",
+    "6",
+    "8,5"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 4x = 24, x = 6.",
+   "chyba": "Nejdřív se zbav čísla, které se přičítá nebo odečítá, a teprve potom děl."
+  },
+  "kroky": [
+   "Od obou stran odečteme 7: 3x = 15.",
+   "Obě strany vydělíme třemi: x = 15 : 3.",
+   "x = 5. Zkouška: 3 · 5 + 7 = 22."
+  ]
+ },
+ "t05_02": {
+  "kam": "Neznámou máš na obou stranách. Převeď členy s x na jednu stranu a čísla na druhou.",
+  "svit": [
+   "5x",
+   "2x"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 4x − 1 = x + 14",
+   "moznosti": [
+    "3",
+    "4,333",
+    "5"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 3x = 15, x = 5.",
+   "chyba": "Členy s x převeď na jednu stranu, čísla na druhou, a teprve pak děl."
+  }
+ },
+ "t05_03": {
+  "kam": "Číslo 2 násobí celou závorku. Buď ji roznásob, nebo obě strany nejdřív vyděl číslem 2.",
+  "svit": [
+   "2(x + 3)"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 3(x + 1) = 18",
+   "moznosti": [
+    "5",
+    "7",
+    "17"
+   ],
+   "spravna": 0,
+   "ok": "Ano: x + 1 = 6, x = 5.",
+   "chyba": "Obě strany nejdřív vyděl číslem před závorkou, nebo závorku roznásob."
+  }
+ },
+ "t05_04": {
+  "kam": "x je tu dělené číslem 3. Opačná operace k dělení ho uvolní.",
+  "svit": [
+   "x/3"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: x/5 = 4",
+   "moznosti": [
+    "9",
+    "20",
+    "25"
+   ],
+   "spravna": 1,
+   "ok": "Ano: x = 4 · 5 = 20.",
+   "chyba": "Dělení zrušíš násobením: obě strany vynásob jmenovatelem."
+  },
+  "kroky": [
+   "x/3 znamená x děleno 3, chceme samotné x.",
+   "Obě strany vynásobíme třemi: x = 8 · 3.",
+   "x = 24. Zkouška: 24 : 3 = 8."
+  ]
+ },
+ "t05_05": {
+  "kam": "Převeď členy s x na stranu, kde je jich víc (tam bude x kladné), a čísla na druhou.",
+  "svit": [
+   "4x",
+   "5x"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 2x + 7 = 3x + 1",
+   "moznosti": [
+    "−8",
+    "−1,2",
+    "6"
+   ],
+   "spravna": 2,
+   "ok": "Ano: −x = −6, x = 6.",
+   "chyba": "Členy s x převeď na jednu stranu, čísla na druhou, a teprve pak děl."
+  }
+ },
+ "t05_06": {
+  "kam": "Neznámá se odečítá od 7. Převeď 2x na druhou stranu, ať je kladné.",
+  "svit": [
+   "− 2x"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 11 − 2x = 3",
+   "moznosti": [
+    "−4",
+    "4",
+    "7"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 11 − 3 = 2x, x = 4.",
+   "chyba": "Převeď člen s x na druhou stranu, ať je kladný. Pak už jen dělíš."
+  },
+  "kroky": [
+   "K oběma stranám přičteme 2x a odečteme 1: 7 − 1 = 2x.",
+   "6 = 2x, obě strany vydělíme dvěma.",
+   "x = 3. Zkouška: 7 − 2 · 3 = 1."
+  ]
+ },
+ "t05_07": {
+  "kam": "Celý čitatel x − 2 je dělený čtyřmi. Nejdřív zruš dělení, pak se zbav dvojky.",
+  "svit": [
+   "(x − 2)/4"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: (x + 3)/2 = 5",
+   "moznosti": [
+    "−0,5",
+    "7",
+    "13"
+   ],
+   "spravna": 1,
+   "ok": "Ano: x + 3 = 10, x = 7.",
+   "chyba": "Celý čitatel je dělený jmenovatelem. Nejdřív obě strany vynásob jmenovatelem."
+  },
+  "kroky": [
+   "Obě strany vynásobíme čtyřmi: x − 2 = 12.",
+   "K oběma stranám přičteme 2: x = 12 + 2.",
+   "x = 14. Zkouška: (14 − 2) : 4 = 3."
+  ]
+ },
+ "t05_08": {
+  "kam": "Zapiš větu po kouscích: přičtu 15 → x + 15, vynásobím 3 → celá závorka krát 3.",
+  "svit": [
+   "Přičtu k němu 15",
+   "vynásobím 3",
+   "Dostanu 60"
+  ],
+  "zkus": {
+   "otazka": "Myslím si číslo. Přičtu k němu 3 a výsledek vynásobím 4. Dostanu 40. Jaké číslo si myslím?",
+   "moznosti": [
+    "7",
+    "9,25",
+    "13"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 4(x + 3) = 40, x + 3 = 10, x = 7.",
+   "chyba": "Zapiš větu po kouscích: přičtu → x + číslo, vynásobím → celá závorka krát číslo. Pak ruš operace odzadu."
+  }
+ },
+ "t05_09": {
+  "kam": "Nejdřív se zbav čísla 12, pak děl číslem −3. Záporné děleno záporným dá kladné.",
+  "svit": [
+   "+ 12"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: −2x + 10 = −4",
+   "moznosti": [
+    "−8",
+    "−3",
+    "7"
+   ],
+   "spravna": 2,
+   "ok": "Ano: −2x = −14, x = 7.",
+   "chyba": "Nejdřív se zbav čísla, které se přičítá nebo odečítá, a teprve potom děl."
+  },
+  "kroky": [
+   "Od obou stran odečteme 12: −3x = −6 − 12 = −18.",
+   "Obě strany vydělíme číslem −3: x = −18 : (−3).",
+   "x = 6. Zkouška: −3 · 6 + 12 = −6."
+  ]
+ },
+ "t05_10": {
+  "kam": "Na levé straně jsou dva členy s x. Nejdřív je sečti.",
+  "svit": [
+   "2x + 3x"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš: 4x + 2x = 42",
+   "moznosti": [
+    "7",
+    "10,5",
+    "21"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 6x = 42, x = 7.",
+   "chyba": "Sečti členy s x a pak děl."
+  },
+  "kroky": [
+   "Sečteme levou stranu: 2x + 3x = 5x.",
+   "Rovnice je 5x = 40, obě strany vydělíme pěti.",
+   "x = 8. Zkouška: 16 + 24 = 40."
+  ]
+ },
+ "t05_11": {
+  "kam": "Zlomky zmizí, když celou rovnici vynásobíš nejmenším číslem dělitelným 2 a 3. Čitatele dej do závorek.",
+  "svit": [
+   "x/2",
+   "x/3"
+  ],
+  "zkus": {
+   "otazka": "Rovnice má zlomky se jmenovateli 4 a 5. Kterým nejmenším číslem ji vynásobíš, aby zlomky zmizely?",
+   "moznosti": [
+    "9",
+    "20",
+    "40"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 20 je nejmenší číslo dělitelné 4 a 5.",
+   "chyba": "Hledáš nejmenší společný násobek jmenovatelů, ne jejich součet."
+  }
+ },
+ "t05_12": {
+  "kam": "U y jsou v rovnicích opačná znaménka. Když rovnice sečteš, y zmizí.",
+  "svit": [
+   "x + y = 10",
+   "x − y = 4"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš soustavu x + y = 12 a x − y = 4. Kolik je x?",
+   "moznosti": [
+    "4",
+    "8"
+   ],
+   "spravna": 1,
+   "ok": "Ano: sečtením 2x = 16, x = 8.",
+   "chyba": "Rovnice sečti, y se vyruší."
+  }
+ },
+ "t05_13": {
+  "kam": "Z první rovnice vyjádři y a dosaď do druhé.",
+  "svit": [
+   "2x + y = 7"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš soustavu y = 9 − 2x a x + y = 5. Kolik je x?",
+   "moznosti": [
+    "1",
+    "4",
+    "7"
+   ],
+   "spravna": 1,
+   "ok": "Ano: x + 9 − 2x = 5, −x = −4, x = 4.",
+   "chyba": "Místo y dosaď do druhé rovnice 9 − 2x."
+  }
+ },
+ "t05_14": {
+  "kam": "Syn má x let, otec 3x. Za 12 let přičti 12 oběma.",
+  "svit": [
+   "třikrát tolik",
+   "Za 12 let",
+   "dvakrát tolik"
+  ],
+  "zkus": {
+   "otazka": "Mamince je teď 4× víc let než synovi. Za 9 let jí bude 3× víc. Kolik let je synovi teď?",
+   "moznosti": [
+    "6,75",
+    "9",
+    "18"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 4d + 9 = 3(d + 9), d = 18.",
+   "chyba": "Teď má mladší d let, starší několikrát víc. Za daný počet let přičti ten počet oběma."
+  }
+ },
+ "t05_15": {
+  "kam": "Označ cenu kávičky k a čaje č. Vynásob rovnice tak, aby u k byla stejná čísla, a odečti je.",
+  "svit": [
+   "3 kávičky a 2 čaje",
+   "2 kávičky a 5 čajů"
+  ],
+  "zkus": {
+   "otazka": "2 jogurty a 1 rohlík stojí 34 Kč, 1 jogurt a 1 rohlík stojí 19 Kč. Kolik stojí jogurt?",
+   "moznosti": [
+    "4 Kč",
+    "15 Kč",
+    "17 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: rozdíl nákupů je jeden jogurt: 34 − 19 = 15 Kč.",
+   "chyba": "Porovnej oba nákupy: čím se liší a o kolik korun?"
+  }
+ },
+ "t05_16": {
+  "kam": "Roznásob obě závorky. Před druhou je mínus, takže −2 násobí x i jedničku.",
+  "svit": [
+   "3(2x − 4)",
+   "− 2(x + 1)"
+  ],
+  "zkus": {
+   "otazka": "Roznásob: −3(x + 2)",
+   "moznosti": [
+    "−3x − 6",
+    "−3x + 2",
+    "−3x + 6"
+   ],
+   "spravna": 0,
+   "ok": "Ano: −3x − 6.",
+   "chyba": "Číslo před závorkou násobí oba členy uvnitř, i se znaménkem."
+  }
+ },
+ "t05_17": {
+  "kam": "Z první rovnice snadno vyjádříš y. Dosaď ho do druhé.",
+  "svit": [
+   "3x − y = 5"
+  ],
+  "zkus": {
+   "otazka": "Vyřeš soustavu y = 2x + 1 a x + y = 16. Kolik je x?",
+   "moznosti": [
+    "3",
+    "5",
+    "7,5"
+   ],
+   "spravna": 1,
+   "ok": "Ano: x + 2x + 1 = 16, 3x = 15, x = 5.",
+   "chyba": "Místo y dosaď do druhé rovnice 2x + 1."
+  }
+ },
+ "t05_18": {
+  "kam": "Zlomky zmizí, když celou rovnici vynásobíš nejmenším číslem dělitelným 4 a 3. Čitatele dej do závorek.",
+  "svit": [
+   "(3x−1)/4",
+   "(x+2)/3"
+  ],
+  "zkus": {
+   "otazka": "Rovnice má zlomky se jmenovateli 6 a 8. Kterým nejmenším číslem ji vynásobíš, aby zlomky zmizely?",
+   "moznosti": [
+    "14",
+    "24",
+    "48"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 24 je nejmenší číslo dělitelné 6 a 8.",
+   "chyba": "Hledáš nejmenší společný násobek jmenovatelů, ne jejich součet."
+  }
+ },
+ "t05_19": {
+  "kam": "Představ si, že jsou všechna zvířata slepice. Kolik nohou by chybělo a kolik jich přidá každý králík?",
+  "svit": [
+   "celkem 30 kusů",
+   "86 noh"
+  ],
+  "zkus": {
+   "otazka": "Na dvoře jsou kachny a králíci, dohromady 25 hlav a 70 nohou. Kolik je kachen?",
+   "moznosti": [
+    "10",
+    "15",
+    "17,5"
+   ],
+   "spravna": 1,
+   "ok": "Ano: kdyby byly všechno kachny, měly by 50 nohou. Chybí 20 nohou, každé čtyřnohé zvíře přidá 2, takže čtyřnohých je 10.",
+   "chyba": "Představ si, že všechna zvířata mají jen dvě nohy. Kolik nohou chybí a kolik jich přidá každé čtyřnohé zvíře?"
+  }
+ },
+ "t05_20": {
+  "kam": "Lichá čísla jdou po dvou: když první je x, další jsou x + 2 a x + 4.",
+  "svit": [
+   "po sobě jdoucích lichých",
+   "51"
+  ],
+  "zkus": {
+   "otazka": "Součet tří po sobě jdoucích lichých čísel je 39. Které je nejmenší?",
+   "moznosti": [
+    "9",
+    "11",
+    "13"
+   ],
+   "spravna": 1,
+   "ok": "Ano: x + (x + 2) + (x + 4) = 39, 3x + 6 = 39, x = 11.",
+   "chyba": "Lichá čísla jdou po dvou: x, x + 2, x + 4."
+  }
+ }
+}
