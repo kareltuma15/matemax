@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect as zakladniExpect } from "@playwright/test";
 import { nastavUroven } from "./pomoc-uroven";
 import {
   ODMENY, TRUHLY, vychoziStav, krystaly, krystalyZaOdpoved, pripis, dokoncenyTrenink, zapocitejOdhad,
@@ -7,8 +7,10 @@ import {
 } from "../src/lib/sbirka";
 import { allExamples } from "../src/data/examples";
 
-// Sekce Hexík načítá 3D pokojíček; bez grafické karty v souběžných testech pomalu
-test.beforeEach(() => test.slow());
+// 3D Hexík, pokojíček a truhly se v testech kreslí bez grafické karty: při souběhu celé sady je stránka i desítky
+// sekund vytížená. Testy souboru proto běží za sebou (ne naráz na všech workerech), s delším limitem i čekáním.
+test.describe.configure({ mode: "serial", timeout: 180_000 });
+const expect = zakladniExpect.configure({ timeout: 20_000 });
 
 // Sbírka MateMax (1. etapa herního systému, 16. 11. 2026): Hexík u příkladu, krystaly, šatník a truhly.
 
@@ -150,7 +152,7 @@ test("stránka Hexík: koupit a nasadit podobu, otevřít truhlu za krystaly", a
   await expect(page.getByTestId("otevrit-mistrovska")).toBeEnabled();
 
   await page.getByTestId("otevrit-krystalova").click();
-  await expect(page.getByTestId("odhaleni")).toContainText(/běžná|neobvyklá|vzácná|legendární/, { timeout: 15000 });
+  await expect(page.getByTestId("odhaleni")).toContainText(/běžná|neobvyklá|vzácná|legendární/, { timeout: 45_000 });
   await page.getByTestId("odhaleni-hotovo").click();
   await expect(page.getByTestId("sbirka-krystaly")).not.toContainText("1000 ");
 

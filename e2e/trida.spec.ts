@@ -138,7 +138,7 @@ test("domov přihlášeného páťáka má horní lištu, spodní navigaci a nic
   await context.route("**/rest/v1/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: "[]" }));
   await page.addInitScript(() => localStorage.setItem("matemax-trida", "5"));
   await page.goto("/");
-  await expect(page.getByTestId("dashboard-5")).toBeVisible();
+  await expect(page.getByTestId("dashboard-5")).toBeVisible({ timeout: 30_000 }); // Domov s 3D Hexíkem, při souběhu pomalý
   // Na mobilu je profil ve spodní navigaci, na počítači i v horní liště; stačí, že je kam kliknout.
   await expect(page.locator('a[href="/profil"]:visible').first()).toBeVisible();
   await expect(page.locator('a[href="/trenink"]:visible').first()).toBeVisible();
@@ -147,6 +147,7 @@ test("domov přihlášeného páťáka má horní lištu, spodní navigaci a nic
 });
 
 test("patička: bez zvolené třídy „pro 5. a 9. třídu“, vždy odkaz na zásady ochrany osobních údajů (Karel 3. 12. 2026)", async ({ page }) => {
+  test.slow(); // trénink s 3D Hexíkem se při souběhu celé sady načítá pomalu
   await page.goto("/trenink");
   await expect(page.locator("footer")).toContainText("Matematika pro 5. a 9. třídu");
   await expect(page.getByTestId("paticka-zasady")).toHaveAttribute("href", "https://www.matematika-snadno.cz/ochrana-osobnich-udaju");

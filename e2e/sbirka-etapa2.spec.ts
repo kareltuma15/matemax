@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect as zakladniExpect } from "@playwright/test";
 import {
   ODMENY, TRUHLY, vychoziStav, krystaly, otevriTruhlu, dostupnostTruhly, slucSbirku, nasadOdmenu, kupOdmenu,
   ziskejDoporuceni, doporuceniKOtevreni, novaZvladnutaTemata, dnesniMise, misePriOdpovedi, splnMise, postupMise,
@@ -6,8 +6,10 @@ import {
 } from "../src/lib/sbirka";
 import { buildReportHtml } from "../src/lib/report-rodice";
 
-// Sekce Hexík načítá 3D pokojíček; bez grafické karty v souběžných testech pomalu
-test.beforeEach(() => test.slow());
+// 3D Hexík, pokojíček a truhly se v testech kreslí bez grafické karty: při souběhu celé sady je stránka i desítky
+// sekund vytížená. Testy souboru proto běží za sebou (ne naráz na všech workerech), s delším limitem i čekáním.
+test.describe.configure({ mode: "serial", timeout: 180_000 });
+const expect = zakladniExpect.configure({ timeout: 20_000 });
 
 // Sbírka MateMax, 2. etapa (17. 11. 2026): vzhled appky, pozadí profilu, Truhla doporučení, denní mise, odměny v e-mailu rodičům.
 
@@ -187,7 +189,7 @@ test("Sbírka: denní mise s plamínkem a Truhla doporučení, když na ni má �
   await expect(page.getByTestId("mise-pocet")).toHaveText("0/3");
   await expect(page.getByTestId("truhla-doporuceni")).toContainText("čeká 1");
   await page.getByTestId("otevrit-doporuceni").click();
-  await expect(page.getByTestId("odhaleni")).toContainText(/neobvyklá|vzácná|legendární/, { timeout: 15000 });
+  await expect(page.getByTestId("odhaleni")).toContainText(/neobvyklá|vzácná|legendární/, { timeout: 45_000 });
   await page.getByTestId("odhaleni-hotovo").click();
   await expect(page.getByTestId("otevrit-doporuceni")).toBeDisabled();
 });

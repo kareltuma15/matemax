@@ -48,7 +48,8 @@ test.describe("chráněné trasy přesměrují nepřihlášeného", () => {
 test.describe("admin není dostupný bez přihlášení", () => {
   test("/admin → /prihlaseni", async ({ page }) => {
     await page.goto("/admin");
-    await expect(page).toHaveURL(/\/prihlaseni/);
+    // přesměrování dělá prohlížeč až po načtení skriptů stránky, při souběhu celé sady to trvá déle
+    await expect(page).toHaveURL(/\/prihlaseni/, { timeout: 30_000 });
   });
 
   for (const endpoint of ["/api/admin/users", "/api/admin/stats", "/api/admin/testy"]) {
@@ -133,6 +134,7 @@ test("bezpečnostní hlavičky jsou nastavené", async ({ request }) => {
 
 // Měření úvodní stránky (16. 11. 2026): při odchodu se pošle, jak dlouho tam návštěvník byl, kam doscrolloval a kolikrát klikl.
 test("úvodní stránka: měření pošle odchod s časem, scrollem a poslední sekcí", async ({ page }) => {
+  test.slow(); // úvod s 3D Hexíkem se při souběhu celé sady načítá pomalu
   const udalosti: Record<string, unknown>[] = [];
   await page.route("**/api/t", async (route) => {
     try { udalosti.push(JSON.parse(route.request().postData() ?? "{}")); } catch { /* ignoruj */ }
@@ -140,8 +142,15 @@ test("úvodní stránka: měření pošle odchod s časem, scrollem a poslední 
   });
   await page.goto("/");
   await expect(page.locator('[data-sekce="uvod"]')).toBeVisible();
-  await page.mouse.wheel(0, 2500);
-  await page.waitForTimeout(400);
+  // Měření se zapne až po hydrataci (pošle page_viewed); při souběhu testů to trvá, scroll předtím by se nezapočítal
+  await expect.poll(() => udalosti.some((u) => u.e === "page_viewed"), { timeout: 20_000 }).toBe(true);
+  // Kolečko myši; kdyby se pod zátěží nepohnulo, posun stránky skriptem (měření poslouchá událost scroll stejně)
+  await expect.poll(async () => {
+    await page.mouse.wheel(0, 2500);
+    await page.waitForTimeout(300);
+    if (await page.evaluate(() => window.scrollY) === 0) await page.evaluate(() => window.scrollBy(0, 2500));
+    return page.evaluate(() => window.scrollY);
+  }, { timeout: 30_000 }).toBeGreaterThan(0);
   await page.locator('a[href^="/registrace"]:visible').first().click();
   await page.waitForURL(/registrace/);
   await expect.poll(() => udalosti.find((u) => u.e === "page_left")).toBeTruthy();
@@ -156,6 +165,7 @@ test("úvodní stránka: měření pošle odchod s časem, scrollem a poslední 
 // Reklama na Facebooku (22. 11. 2026): klik z Facebooku (fbclid) nebo utm se drží celou návštěvu,
 // takže i registrace o pár stránek dál se přiřadí ke kampani.
 test("kampaň: zdroj z první stránky (fbclid / utm) se posílá i z dalších stránek", async ({ page }) => {
+  test.slow(); // úvod s 3D Hexíkem se při souběhu celé sady načítá pomalu
   const udalosti: Record<string, unknown>[] = [];
   await page.route("**/api/t", async (route) => {
     try { udalosti.push(JSON.parse(route.request().postData() ?? "{}")); } catch { /* ignoruj */ }

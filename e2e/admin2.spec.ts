@@ -110,8 +110,14 @@ test.describe("nový admin (demo data)", () => {
   test("režim sdílení skryje jména a e-maily", async ({ page }) => {
     await page.goto("/admin/novy/zaci");
     await expect(page.getByTestId("a2-zak").first()).toBeVisible({ timeout: 30_000 });
-    await page.getByTestId("a2-sdileni").click();
-    await expect(page.getByTestId("a2-sdileni")).toHaveAttribute("aria-pressed", "true");
+    // Při souběhu testů může klik přijít dřív, než se tlačítko oživí (hydratace): zkusit znovu, dokud není zapnuté.
+    // Přepnutí jde přes server (tlačítko je mezitím zakázané), znovu klikat jen po jeho dokončení, ať se režim nevypne.
+    const sdileni = page.getByTestId("a2-sdileni");
+    await expect(async () => {
+      await expect(sdileni).toBeEnabled({ timeout: 15_000 });
+      if ((await sdileni.getAttribute("aria-pressed")) !== "true") await sdileni.click();
+      await expect(sdileni).toHaveAttribute("aria-pressed", "true", { timeout: 10_000 });
+    }).toPass({ timeout: 45_000 });
     await expect(page.getByTestId("a2-zak").first()).toContainText(/Žák [A-Z]+/);
     const text = await page.locator("main").innerText();
     expect(text).not.toMatch(/@example\.invalid/);
@@ -128,7 +134,8 @@ test.describe("nový admin (demo data)", () => {
     await expect(page.getByTestId("admin2")).toBeVisible({ timeout: 30_000 });
     await page.getByTestId("a2-hledat").click();
     await page.locator("#a2-hledat-pole").fill("Eliš");
-    await page.getByTestId("a2-hledani").getByRole("button", { name: /Eliška/ }).click();
+    // Jen karta žáka („Eliška 9. třída…“): jméno Eliška je i v zadání některých úloh (5. třída), ty se najdou taky
+    await page.getByTestId("a2-hledani").getByRole("button", { name: /^Eliška 9\. třída/ }).first().click();
     await expect(page).toHaveURL(/\/admin\/novy\/zaci\//);
   });
 

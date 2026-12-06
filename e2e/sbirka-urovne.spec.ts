@@ -1,10 +1,12 @@
-import { test, expect } from "@playwright/test";
+import { test, expect as zakladniExpect } from "@playwright/test";
 import { ODMENY, vychoziStav, krystaly, kupOdmenu, otevriTruhlu, naroku, slucSbirku, najdiOdmenu, type SbirkaStav } from "../src/lib/sbirka";
 import { prahUrovne, urovenZXP, odmenaUrovne, zapisUroven, dalsiVelkaOdmena, krystalyZaUroven } from "../src/lib/urovne";
 import { hexikSvg } from "../src/lib/hexik-svg";
 
-// Sekce Hexík načítá 3D pokojíček; bez grafické karty v souběžných testech pomalu
-test.beforeEach(() => test.slow());
+// 3D Hexík, pokojíček a truhly se v testech kreslí bez grafické karty: při souběhu celé sady je stránka i desítky
+// sekund vytížená. Testy souboru proto běží za sebou (ne naráz na všech workerech), s delším limitem i čekáním.
+test.describe.configure({ mode: "serial", timeout: 180_000 });
+const expect = zakladniExpect.configure({ timeout: 20_000 });
 
 // XP úrovně s odměnami a jeden společný boss (17. 11. 2026).
 

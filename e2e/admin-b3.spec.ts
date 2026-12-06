@@ -84,7 +84,7 @@ test.describe("nový admin, fáze B3 (demo data)", () => {
     await expect(page.getByTestId("a2-uceni-zaka")).toContainText("Posledních");
     await expect(page.getByTestId("a2-kopirovat-claude")).toBeVisible();
     await page.goto(`/admin/novy/zaci/${id}?tab=testy`);
-    await expect(page.getByTestId("admin2")).toContainText(/test nanečisto|Propojeno/);
+    await expect(page.getByTestId("admin2")).toContainText(/testu? nanečisto|Propojeno/i); // i prázdný stav „Bez testu nanečisto.“ (záleží na demo žákovi)
     await page.goto(`/admin/novy/zaci/${id}?tab=rodina`);
     await expect(page.getByTestId("a2-rodina-zaka")).toBeVisible();
     await page.goto("/admin/novy/zaci");
@@ -116,9 +116,11 @@ test("appka žáka: mezerník a Enter v poznámce k nahlášené chybě píšou 
   const ex = allExamples.find((e) => !e.moznosti && !e.image && !e.podulohy && !e.prirazeni && !e.latex && /^\d{1,4}$/.test(e.odpoved) && !e.trida)!;
   await page.goto(`/nahled?ids=${ex.id}`);
   const pole = page.locator("input[type=text], input[inputmode]").first();
-  await pole.fill(ex.odpoved);
-  await pole.press("Enter");
-  await expect(page.getByText("Správně!")).toBeVisible();
+  // Při souběhu testů může Enter přijít dřív, než se stránka oživí (hydratace): zkusit znovu, dokud není vyhodnoceno
+  await expect(async () => {
+    if (!(await page.getByText("Správně!").isVisible())) { await pole.fill(ex.odpoved); await pole.press("Enter"); }
+    await expect(page.getByText("Správně!")).toBeVisible({ timeout: 3_000 });
+  }).toPass({ timeout: 25_000 });
   await page.getByTestId("nahlasit-chybu").click();
   const poznamka = page.getByTestId("nahlasit-formular").locator("textarea");
   await poznamka.click();

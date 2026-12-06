@@ -1,5 +1,6 @@
 import { test, expect, type BrowserContext } from "@playwright/test";
 import { sestavDoporucenouSadu } from "../src/lib/doporuceni";
+import { novinky } from "../src/lib/novinky";
 
 // Dárek po testu nanečisto (ochutnávka, Karel 20. 11. 2026): bez Premium 10 příkladů zdarma
 // z každého doporučeného Premium tématu, dítěti žádná cena, ta je jen v rámečku Pro rodiče.
@@ -138,8 +139,15 @@ test("Domov na počítači: týden i s tréninky z jiného zařízení, kroky He
 
 // Karel 22. 11. 2026 (mockup domov-pocitac.html): na počítači mise a Boss vlevo vedle sebe, velký odpočet adventu
 // místo řádku „Za 9 dní“, vpravo jen přehledy. Na telefonu odpočet hned pod rámečkem Pro rodiče, mise dole.
+// Odpočet ukazuje první „Brzy“ novinku z kroniky. Od 29. 11. je v kronice novinka Cvičný test (datum 29. 11.), která
+// před 29. 11. vychází jako „Brzy“ a předběhne advent – proto den, kdy je advent první „Brzy“ (teď 29. 11., za 2 dny).
+const DEN_ADVENT = Array.from({ length: 13 }, (_, i) => `2026-11-${String(18 + i).padStart(2, "0")}`)
+  .find((d) => novinky(d, 9).find((n) => n.stav === "brzy")?.vizual === "truhla-vanocni");
 test("Domov: rozložení na počítači a velký odpočet adventu", async ({ page, context }, info) => {
-  await page.clock.setFixedTime(new Date("2026-11-22T10:00:00"));
+  test.slow(); // Domov s 3D Hexíkem se při souběhu celé sady načítá pomalu
+  expect(DEN_ADVENT, "v kronice musí být den před 1. 12., kdy je adventní kalendář první „Brzy“ novinka").toBeTruthy();
+  const dni = novinky(DEN_ADVENT!, 9).find((n) => n.stav === "brzy")!.dniDoStartu;
+  await page.clock.setFixedTime(new Date(`${DEN_ADVENT}T10:00:00`));
   await falesnaRelace(context);
   await page.addInitScript(() => { localStorage.setItem("matemax-trida", "9"); localStorage.setItem("matemax-diag-done", "1"); });
   const pc = info.project.name === "desktop";
@@ -147,12 +155,12 @@ test("Domov: rozložení na počítači a velký odpočet adventu", async ({ pag
   await page.goto("/");
   const odpocet = page.getByTestId("chysta-se");
   await expect(odpocet).toBeVisible({ timeout: 20_000 });
-  await expect(page.getByTestId("chysta-se-dni")).toContainText("9");
+  await expect(page.getByTestId("chysta-se-dni")).toContainText(String(dni));
   await expect(odpocet).toContainText("7 věcí, které jinde nejsou");
   await odpocet.getByRole("button", { name: "Podívat se, co bude v okénkách" }).click();
   await expect(page.getByTestId("chysta-se-veci").locator("li")).toHaveCount(7);
-  // malý řádek „Za 9 dní…“ v novinkách už není
-  await expect(page.getByTestId("novinky-domov")).not.toContainText("Za 9 dní");
+  // malý řádek „Za N dní…“ v novinkách už není
+  await expect(page.getByTestId("novinky-domov")).not.toContainText(`Za ${dni} d`);
   const mise = page.getByTestId("domov-mise-boss");
   const box = async (l: import("@playwright/test").Locator) => (await l.boundingBox())!;
   if (pc) {

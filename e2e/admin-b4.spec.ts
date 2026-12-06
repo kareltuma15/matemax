@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
-import { minulyTyden, tydenVKostce, shrnutiProClauda, vyhodnot } from "../src/lib/admin2/plan";
+import { minulyTyden, tydenVKostce, shrnutiProClauda, vyhodnot, nactiExperimenty, klicZapisu } from "../src/lib/admin2/plan";
+import { KRONIKA } from "../src/lib/obsah-kronika";
 import { demoData } from "../src/lib/admin2/demo";
 import { mapaDnu } from "../src/lib/admin2/metriky";
 import { demoUdalosti, navstevy, stranky, formular } from "../src/lib/admin2/navstevy";
@@ -39,7 +40,12 @@ test.describe("plán (bez prohlížeče)", () => {
 
 test.describe("růst a chování (bez prohlížeče)", () => {
   test("trychtýř neroste a každý krok obsahuje jen lidi z předchozího; účty zvlášť", () => {
-    const ud = demoUdalosti(new Date(Date.now() - 30 * 86400000).toISOString());
+    // Demo návštěvy se generují od „teď“ a návštěva se dělí podle dne (Praha): podle denní doby běhu testu
+    // pak některá přejde přes půlnoc a druhá půlka nemá kroky. Proto pevné „teď“.
+    const realneTed = Date.now;
+    Date.now = () => Date.parse("2026-12-02T12:00:00Z");
+    let ud: ReturnType<typeof demoUdalosti>;
+    try { ud = demoUdalosti("2026-11-02T12:00:00.000Z"); } finally { Date.now = realneTed; }
     for (const v of ["registrace", "uvod", "email", "vysledky"] as const) {
       const k = trychtyr(ud, v);
       for (let i = 1; i < k.length; i++) {
@@ -95,7 +101,14 @@ test.describe("nový admin, fáze B4 (demo data)", () => {
     await expect(page.getByTestId("a2-tyden")).toBeVisible({ timeout: 30_000 });
     await expect(page.getByTestId("a2-tyden")).toContainText("Pravidelní");
     await expect(page.getByTestId("a2-kopirovat-claude")).toBeVisible();
-    await expect(page.getByTestId("a2-kronika")).toContainText("Před:");
+    // Kronika ukazuje 8 nejnovějších zápisů; demo sleduje dopad jen u prvního zápisu o odměnách. Jak přibývá obsah,
+    // ten zápis z výběru vypadne – vyhodnocení „Před: … po: …“ pak kontrolujeme jen, když je vidět (výpočet hlídá test výše).
+    const kronika = page.getByTestId("a2-kronika");
+    const zapisy = KRONIKA.zapisy.filter((x) => x.datum).sort((a, b) => (a.datum! < b.datum! ? 1 : -1)).slice(0, 8);
+    await expect(kronika).toContainText(zapisy[0].popis.split(/[:(]/)[0].slice(0, 80).trim());
+    const sledovany = Object.keys(await nactiExperimenty(true))[0];
+    if (zapisy.some((x) => klicZapisu(x) === sledovany)) await expect(kronika).toContainText("Před:");
+    else await expect(kronika.getByRole("button", { name: "Sledovat dopad" }).first()).toBeVisible();
     await expect(page.getByTestId("a2-kalendar")).toContainText("Přijímačky");
   });
 

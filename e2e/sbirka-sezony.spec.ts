@@ -1,12 +1,14 @@
-import { test, expect } from "@playwright/test";
+import { test, expect as zakladniExpect, type Page } from "@playwright/test";
 import {
   ODMENY, SADY, SEZONY, vychoziStav, aktualniSezona, konecSezony, jeVNabidce, najdiOdmenu, kupOdmenu, otevriTruhlu,
   dostupnostTruhly, zapisSady, slucSbirku, postupSady, krystaly, efektHexika, domovHexika, nastavEfekt, nastavDomov, slotyHexika, type SbirkaStav,
 } from "../src/lib/sbirka";
 import { hexikSvg } from "../src/lib/hexik-svg";
 
-// Sekce Hexík načítá 3D pokojíček; bez grafické karty v souběžných testech pomalu
-test.beforeEach(() => test.slow());
+// 3D Hexík, pokojíček a truhly se v testech kreslí bez grafické karty: při souběhu celé sady je stránka i desítky
+// sekund vytížená. Testy souboru proto běží za sebou (ne naráz na všech workerech), s delším limitem i čekáním.
+test.describe.configure({ mode: "serial", timeout: 180_000 });
+const expect = zakladniExpect.configure({ timeout: 20_000 });
 
 // Sbírka MateMax: sezónní odměny a sady (17. 11. 2026).
 
@@ -152,6 +154,18 @@ test.describe("sezóny a sady: pravidla", () => {
 
 const stav = (zmeny: Record<string, unknown>) => JSON.stringify({ ...vychoziStav(), t: 1, ...zmeny });
 
+/** Ohlášení nahoře svítí jen 3,5 s (fronta): při vytíženém prohlížeči ho kontrola může minout, proto si je stránka zapisuje. */
+async function zapisujOhlaseni(page: Page) {
+  await page.addInitScript(() => {
+    const w = window as unknown as { __ohlaseni: string[] };
+    w.__ohlaseni = [];
+    new MutationObserver(() => {
+      document.querySelectorAll('[data-testid="nova-trofej"]').forEach((e) => { const t = e.textContent ?? ""; if (t && !w.__ohlaseni.includes(t)) w.__ohlaseni.push(t); });
+    }).observe(document, { childList: true, subtree: true, characterData: true });
+  });
+  return () => page.evaluate(() => (window as unknown as { __ohlaseni: string[] }).__ohlaseni.join(" | "));
+}
+
 test("Vánoce ve Sbírce: pruh sezóny, Vánoční truhla a sezónní věci v šatníku", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-12-10T10:00:00"));
   await page.addInitScript((s) => { localStorage.setItem("matemax-trida", "5"); localStorage.setItem("matemax-sbirka", s); }, stav({ ziskano: 3000 }));
@@ -160,7 +174,7 @@ test("Vánoce ve Sbírce: pruh sezóny, Vánoční truhla a sezónní věci v š
   await expect(page.getByTestId("sezona-pruh")).toContainText("6. 1.");
   await expect(page.getByTestId("truhla-sezonni")).toContainText("Vánoční truhla");
   await page.getByTestId("otevrit-sezonni").click();
-  await expect(page.getByTestId("odhaleni")).toContainText(/neobvyklá|vzácná|legendární|běžná/, { timeout: 15000 });
+  await expect(page.getByTestId("odhaleni")).toContainText(/neobvyklá|vzácná|legendární|běžná/, { timeout: 45_000 });
   await page.getByTestId("odhaleni-hotovo").click();
 
   await page.getByTestId("zalozka-satnik").click();
@@ -182,13 +196,14 @@ test("mimo sezónu: sezónní věci nejdou koupit a Vánoční truhla není", as
 });
 
 test("dokončená sada: ohlášení s domovem a bonusem, zlatý rámeček a přepínač efektu v Sadách", async ({ page }) => {
+  const ohlaseni = await zapisujOhlaseni(page);
   await page.addInitScript((s) => { localStorage.setItem("matemax-trida", "9"); localStorage.setItem("matemax-sbirka", s); },
     stav({ ziskano: 2000, mam: ["9-podoba-kyber", "9-oci-vizor", "9-vzhled-matrix"], polovinySad: { "9-kyber": "2026-11-18" }, okoli: { 9: "9-kyber" } }));
   await page.goto("/sbirka?tab=satnik");
   await page.getByTestId("typ-oslava").click();
   await page.getByTestId("odmena-teleport").click();
   await page.getByTestId("satnik-akce").click(); // koupit za 900 → sada Kyber je kompletní
-  await expect(page.getByTestId("nova-trofej")).toContainText("Sada Kyber je kompletní! Domov Neonová garáž odemčen · +200 krystalů");
+  await expect.poll(ohlaseni, { timeout: 40_000 }).toContain("Sada Kyber je kompletní! Domov Neonová garáž odemčen · +200 krystalů");
   await page.getByTestId("zalozka-sady").click();
   await expect(page.getByTestId("sada-9-kyber")).toHaveAttribute("data-hotovo", "1");
   await expect(page.getByTestId("sada-krok-domov-9-kyber")).toContainText("Hexík se nastěhuje v lednu");
@@ -201,10 +216,12 @@ test("dokončená sada: ohlášení s domovem a bonusem, zlatý rámeček a pře
 
 test("Vánoční sada v Sadách: půlka zapne sněžení, celá nastěhuje Hexíka do pokojíčku", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-12-10T10:00:00"));
+  const ohlaseni = await zapisujOhlaseni(page);
   await page.addInitScript((s) => { localStorage.setItem("matemax-trida", "5"); localStorage.setItem("matemax-sbirka", s); },
     stav({ ziskano: 2000, mam: ["5-podoba-skritek", "5-hlava-cepice", "5-vzhled-snezeni"] }));
   await page.goto("/sbirka?tab=sady", { waitUntil: "commit" });
-  await expect(page.getByTestId("nova-trofej")).toContainText("Půlka sady Vánoce! Kolem Hexíka: Sněžení");
+  // Ohlášení jdou frontou po 3,5 s a před půlkou sady můžou být trofeje a úrovně (podle toho, kolik jich mezitím přibylo)
+  await expect.poll(ohlaseni, { timeout: 90_000 }).toContain("Půlka sady Vánoce! Kolem Hexíka: Sněžení");
   await expect(page.getByTestId("sada-efekt-5-vanoce")).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByTestId("sada-krok-domov-5-vanoce")).toContainText("ještě 1");
 });
@@ -219,7 +236,8 @@ test("Vánoční pokojíček: po dokončení sady bydlí Hexík doma a domov jde
   const domov = page.getByTestId("hexik-pokoj");
   await expect(domov).toHaveAttribute("data-domov", "vanocni-pokojicek", { timeout: 20_000 });
   await expect(domov.locator("canvas").first()).toBeVisible();
-  await expect(page.getByTestId("sada-9-vanoce")).toHaveAttribute("data-hotovo", "1");
+  // Karta sady se při vytíženém prohlížeči překreslí později než pokojíček (pozorováno jen při souběhu celé sady)
+  await expect(page.getByTestId("sada-9-vanoce")).toHaveAttribute("data-hotovo", "1", { timeout: 60_000 });
   await page.getByTestId("sada-domov-9-vanoce").click();
   // bez pokoje ze sady bydlí Hexík v základním pokojíčku
   await expect(page.getByTestId("hexik-pokoj")).toHaveAttribute("data-domov", "zakladni-pokojicek");
@@ -233,6 +251,8 @@ test("Vánoční pokojíček v kvalitě Hexíka: počítadlo kouzel a celá obra
     stav({ ziskano: 500, mam: ["9-podoba-santa", "9-hlava-cepice", "9-vzhled-snezeni", "9-pozadi-vanoce"] }));
   await page.goto("/sbirka?tab=sady");
   const domov = page.getByTestId("hexik-pokoj");
+  // Nejdřív se ukáže základní pokojíček (0 z 8), Vánoční až po dokončení sady při otevření Sbírky
+  await expect(domov).toHaveAttribute("data-domov", "vanocni-pokojicek", { timeout: 60_000 });
   await expect(page.getByTestId("domov-pocitadlo")).toHaveText("✨ 2 / 8 kouzel", { timeout: 30_000 });
   await page.getByTestId("domov-cela").click();
   await expect(domov).toHaveClass(/fixed/);

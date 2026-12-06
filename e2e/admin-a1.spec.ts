@@ -171,7 +171,10 @@ test.describe("měření v prohlížeči", () => {
       try { udalosti.push(JSON.parse(route.request().postData() ?? "{}")); } catch { /* ignoruj */ }
       await route.fulfill({ status: 204 });
     });
+    test.slow(); // úvod s 3D Hexíkem se při souběhu celé sady načítá pomalu
     await page.goto("/");
+    // Klik před oživením stránky (hydratace) by se ztratil; měření se ozve page_viewed, až běží
+    await expect.poll(() => udalosti.some((u) => u.e === "page_viewed"), { timeout: 30_000 }).toBe(true);
     const sekce = page.locator('[data-sekce="zkus-priklad"]');
     await sekce.scrollIntoViewIfNeeded();
     await sekce.locator("button.u-moz").first().click();

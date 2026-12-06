@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect as zakladniExpect } from "@playwright/test";
 import {
   ODMENY, TRUHLY, vychoziStav, otevriTruhlu, dostupnostTruhly, slucSbirku, naroku, ziskejNarok, zapocitejTest,
   vyberBosse, stavBosse, bojSBossem, zapisTrofeje, TROFEJE, krystaly, ZA_BOSSE, pondeli, type SbirkaStav,
@@ -8,8 +8,11 @@ import { kandidatiNaBosse, bossTydne } from "../src/lib/boss";
 import { isTopicLocked } from "../src/lib/subscription";
 import { hexikSvg } from "../src/lib/hexik-svg";
 
-// Sekce Hexík načítá 3D pokojíček; bez grafické karty v souběžných testech pomalu
-test.beforeEach(() => test.slow());
+// 3D Hexík, pokojíček a truhly se v testech kreslí bez grafické karty: při souběhu celé sady je stránka i desítky
+// sekund vytížená. Testy souboru proto běží za sebou (ne naráz na všech workerech), s delším limitem i čekáním.
+test.describe.configure({ mode: "serial", timeout: 180_000 });
+const expect = zakladniExpect.configure({ timeout: 20_000 });
+
 
 // Sbírka MateMax, 3. etapa (17. 11. 2026): test nanečisto (kód Generálka, zlepšení), Boss týdne, trofeje, nové odměny.
 
@@ -163,7 +166,7 @@ test("Sbírka: po testu nanečisto je pozadí Generálka ve sbírce a truhly če
   await expect(page.getByTestId("truhla-generalka")).toContainText("čeká 1");
   await expect(page.getByTestId("otevrit-legendarni")).toBeEnabled();
   await page.getByTestId("otevrit-legendarni").click();
-  await expect(page.getByTestId("odhaleni")).toContainText("legendární", { timeout: 15000 });
+  await expect(page.getByTestId("odhaleni")).toContainText("legendární", { timeout: 45_000 });
   await page.getByTestId("odhaleni-hotovo").click();
   await page.getByTestId("zalozka-obchudek").click();
   await page.getByTestId("typ-pozadi").click();

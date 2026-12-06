@@ -1,4 +1,9 @@
-import { test, expect, type BrowserContext, type Page } from "@playwright/test";
+import { test, expect as zakladniExpect, type BrowserContext, type Page } from "@playwright/test";
+
+// 3D Hexík, pokojíček a truhly se v testech kreslí bez grafické karty: při souběhu celé sady je stránka i desítky
+// sekund vytížená. Testy souboru proto běží za sebou (ne naráz na všech workerech), s delším limitem i čekáním.
+test.describe.configure({ mode: "serial", timeout: 180_000 });
+const expect = zakladniExpect.configure({ timeout: 20_000 });
 
 // Propojení rodiče s dítětem (mockup schválil Karel 23. 11. 2026): propojení platí jen se souhlasem,
 // společný e-mail v profilu, karta souhlasu na Domově, odpověď rodiči neprozradí, jestli účet existuje.
@@ -45,7 +50,7 @@ test("Domov: rodič žádá, dítě povolí, karta zmizí", async ({ page, conte
   const odeslano = await falesneRodice(page, [{ id: "r1", email: "petra@example.com", stav: "ceka_na_tebe", stejny: false }]);
   await page.goto("/");
   const karta = page.getByTestId("souhlas-rodice");
-  await expect(karta).toContainText("petra@example.com", { timeout: 20_000 });
+  await expect(karta).toContainText("petra@example.com", { timeout: 45_000 });
   await expect(karta).not.toContainText("Kč");
   await page.getByTestId("souhlas-rodice-povolit").click();
   await expect(karta).toHaveCount(0);
@@ -109,7 +114,7 @@ for (const sirka of [320, 375]) {
       { id: "r2", email: "druhy.rodic.s.dlouhym.emailem@example.com", stav: "ceka_na_rodice", stejny: false },
     ]);
     await page.goto("/");
-    await expect(page.getByTestId("souhlas-rodice")).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByTestId("souhlas-rodice")).toBeVisible({ timeout: 45_000 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(sirka);
     if (!PROFIL) return;
     await page.goto(PROFIL);

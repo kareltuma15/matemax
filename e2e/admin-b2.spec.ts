@@ -53,6 +53,9 @@ test.describe("nový admin, fáze B2 (demo data)", () => {
     expect(await page.getByTestId("a2-zprava").count()).toBeGreaterThan(10);
     await expect(page.getByTestId("a2-dorucitelnost")).toContainText("Vráceno");
     await page.getByRole("link", { name: /Problémy/ }).click();
+    // Filtr je přechod na jinou adresu; při souběhu testů trvá déle než výchozích 7 s
+    await expect(page).toHaveURL(/filtr=problemy/, { timeout: 30_000 });
+    await expect(page.getByRole("link", { name: /Problémy/ })).toHaveAttribute("aria-current", "true", { timeout: 30_000 });
     await expect(page.getByTestId("a2-zprava").first()).toContainText("Vráceno");
     await page.getByTestId("a2-tab-sablony").click();
     await expect(page.getByTestId("a2-sablona").first()).toContainText("Trénovali do 48 h");
