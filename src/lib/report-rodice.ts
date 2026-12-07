@@ -133,6 +133,11 @@ export function buildReportHtml(r: ReportData): string {
     ? `<p style="margin:10px 0 0;font-size:14px;color:${GREEN};font-weight:700;">🎯 Cíl ${o.cil} bodů je splněný.</p>`
     : `<p style="margin:10px 0 0;font-size:14px;color:#D9D8FE;">🎯 Cíl, který si ${jmeno} nastavil/a: <b style="color:#fff;">${o.cil} bodů</b>, chybí ještě ${doCile} ${bodySlovo(doCile!)}.</p>`;
 
+  // Test nanečisto z Vyhodnocení testů: odhad z něj vychází (lib/odhad-vypocet.ts, Karel 7. 12. 2026)
+  const testText = o.test?.celkem
+    ? `<p style="margin:10px 0 0;font-size:14px;color:#D9D8FE;">📝 V testu nanečisto ${Number(o.test.d.slice(8, 10))}. ${Number(o.test.d.slice(5, 7))}. získal/a ${jmeno} <b style="color:#fff;">${o.test.celkem.pts} z ${o.test.celkem.max} bodů</b>. Odhad vychází z tohoto testu a posouvá ho trénink v appce.</p>`
+    : "";
+
   const odhadBlok = o.bezDat
     ? `<tr><td style="padding:24px 32px 8px;">
         <table width="100%" cellpadding="0" cellspacing="0" style="background:#F4F3FF;border:1px solid #DCDAFB;border-radius:16px;"><tr><td style="padding:18px 20px;">
@@ -150,6 +155,7 @@ export function buildReportHtml(r: ReportData): string {
           ${cilPct !== null ? `<p style="margin:4px 0 0;font-size:11px;color:#C9C7F5;text-align:right;">cíl ${o.cil} b.</p>` : ""}
           <p style="margin:12px 0 0;">${pilulkaZmeny(o.zmena, t)}</p>
           ${cilText}
+          ${testText}
         </td></tr></table>
       </td></tr>
       ${grafTydnu(o)}`;

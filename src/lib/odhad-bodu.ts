@@ -11,9 +11,10 @@ import { loadGamification } from "./gamification";
 import { localSaveOdhad, localLoadOdhady, type OdhadZaznam } from "./odhad-historie";
 import { localLoadSessions } from "./storage";
 import { localDateStr } from "./date";
+import { nactiZTestu, nactiTestyGrafu, type BodTestu } from "./odhad-test";
 import type { Trida } from "@/types";
 
-export { MAX_BODU, BODY_TEMAT, spocitejOdhad } from "./odhad-vypocet";
+export { MAX_BODU, BODY_TEMAT, spocitejOdhad, popisTestu } from "./odhad-vypocet";
 export type { BodyTematu, Odhad } from "./odhad-vypocet";
 import { spocitejOdhad, BODY_TEMAT, type Odhad } from "./odhad-vypocet";
 
@@ -31,6 +32,8 @@ export interface Vyvoj {
   zmena14: number | null;
   /** Změna bodů po tématech za 14 dní. */
   zmenaTemat: Record<string, number | null>;
+  /** Testy nanečisto pro graf (kosočtverce), nejstarší první. */
+  testy: BodTestu[];
 }
 
 const DEN = 86400000;
@@ -39,7 +42,8 @@ const DEN = 86400000;
 export function nactiVyvoj(trida: Trida, ted: Date = new Date()): Vyvoj {
   const stats = loadGamification().topicStats;
   const diag = nactiDiag();
-  const odhad = spocitejOdhad(trida, stats, diag);
+  // Propojený žák: odhad vychází z posledního testu nanečisto (lib/odhad-test.ts)
+  const odhad = spocitejOdhad(trida, stats, diag, nactiZTestu(trida));
 
   let historie = localLoadOdhady(trida);
   if (historie.length === 0 && !odhad.bezDat) historie = zpetnyOdhad(trida, stats, diag, ted);
@@ -59,6 +63,7 @@ export function nactiVyvoj(trida: Trida, ted: Date = new Date()): Vyvoj {
     odhad,
     tydny,
     zmena14: pred14 ? odhad.celkem - pred14.b : null,
+    testy: odhad.test ? nactiTestyGrafu(trida) : [],
     zmenaTemat: Object.fromEntries(odhad.temata.map((t) => [t.tema, pred14 ? Math.round((t.body - (pred14.t[t.tema] ?? 0)) * 10) / 10 : null])),
   };
 }

@@ -1,4 +1,7 @@
 import type { OdhadDitete } from "@/lib/odhad-server";
+import { popisTestu } from "@/lib/odhad-vypocet";
+
+const cs = (n: number) => String(n).replace(".", ",");
 
 /** Odhad bodů dítěte pro rodiče: číslo z 50, posun od minulého reportu, cíl, týdny a body po tématech. */
 export default function OdhadRodic({ odhad: o, jmeno }: { odhad: OdhadDitete; jmeno: string }) {
@@ -31,6 +34,11 @@ export default function OdhadRodic({ odhad: o, jmeno }: { odhad: OdhadDitete; jm
               {o.zmena > 0 ? `▲ +${o.zmena}` : o.zmena < 0 ? `▼ ${o.zmena}` : "beze změny"} od minulého týdne
             </span>
           )}
+          {o.test && (
+            <span className="px-2.5 py-1 rounded-full text-xs font-extrabold" style={{ background: "#F5A623", color: "#0D1B3E" }} data-testid="odhad-rodic-test">
+              {popisTestu(o.test).replace("Test ", "Test nanečisto ")}
+            </span>
+          )}
           {o.cil && <span style={{ color: "#D9D8FE" }}>🎯 cíl {o.cil} b.{o.cil > o.celkem ? `, chybí ${o.cil - o.celkem}` : ", splněno"}</span>}
         </div>
         {sloupce.length >= 2 && (
@@ -58,15 +66,24 @@ export default function OdhadRodic({ odhad: o, jmeno }: { odhad: OdhadDitete; jm
             <div key={t.tema} className="py-2">
               <div className="flex justify-between text-sm">
                 <span className="font-semibold" style={{ color: "#0D1B3E" }}>{t.label}</span>
-                <span style={{ color: "#5F6982" }}><b style={{ color: "#0D1B3E" }}>{String(t.body).replace(".", ",")}</b> / {t.max} b.</span>
+                <span style={{ color: "#5F6982" }}><b style={{ color: "#0D1B3E" }}>{cs(t.body)}</b> / {t.max} b.</span>
               </div>
+              {t.test && (
+                <p className="text-xs mt-0.5" style={{ color: "#8A93AA" }}>
+                  v testu {cs(t.test.pts)} z {cs(t.test.max)}{t.test.n > 0 ? ` · od testu ${t.test.n} příkl., ${Math.round((t.test.ok / t.test.n) * 100)} %` : ""}
+                </p>
+              )}
               <div className="h-1.5 rounded-full mt-1.5" style={{ background: "#EEF0F6" }}>
                 <div className="h-full rounded-full" style={{ width: `${Math.max(3, pct * 100)}%`, background: pct >= 0.7 ? "#1F9D55" : pct >= 0.4 ? "#F5A623" : "#E0565B" }} />
               </div>
             </div>
           );
         })}
-        <p className="text-xs mt-2" style={{ color: "#8A93AA" }}>Odhad je orientační: počítá se z úspěšnosti v appce a z toho, kolik bodů za téma bývá v testu.</p>
+        <p className="text-xs mt-2" style={{ color: "#8A93AA" }}>
+          {o.test
+            ? "Odhad je orientační: vychází z posledního testu nanečisto a každý příklad vyřešený v appce od testu ho v tématu posune."
+            : "Odhad je orientační: počítá se z úspěšnosti v appce a z toho, kolik bodů za téma bývá v testu."}
+        </p>
       </div>
     </div>
   );

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odhad bodů z testu</title>
+<meta name="claude:search" content="Mockup aplikace MateMax: odhad bodů u přijímaček, který vychází ze skutečného testu nanečisto a trénink ho posouvá. Telefonní náhledy domovské stránky a profilu ve třech situacích, vždy dnešní stav vedle nového, s grafem vývoje a body po tématech. Pod tím vysvětlení výpočtu a otázky k rozhodnutí.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: věcný pracovní návrh pro majitele appky, česky, krátce
+   IDEA: obrazovky appky v telefonu vedle sebe, dnešní stav proti novému
+   PICTURE: dva telefony (Domov + Profil) s kartou odhadu, grafem a tématy
+   COLOUR and TYPE: barvy MateMaxu (navy, fialová, oranžová), DM Sans
+   LAYOUT: nahoře přepínač situací, pod ním dvojice telefonů, pak výpočet a otázky */
+:root{color-scheme:light dark;--bg:light-dark(#F4F5FB,#0B1124);--ink:light-dark(#0D1B3E,#E8EBF6);--mut:light-dark(#5F6982,#A3ABC4);--karta:light-dark(#fff,#151D36);--hrana:light-dark(#DDE2EF,#2A3456);--fial:#5B55D6;--fial2:light-dark(#4741B8,#B9B5F2);--bub:light-dark(#ECEBFC,#24245A);--oranz:#F5A623;--navy:#0D1B3E}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+.obal{max-width:1180px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,14px) 60px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;font-weight:900;margin:0 0 10px;text-wrap:balance}
+h2{font-size:24px;line-height:1.15;font-weight:900;margin:36px 0 10px}
+.uvod{max-width:760px;margin:0}
+.uvod p{margin:0 0 10px}
+.pruh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0;padding:12px 14px;background:var(--karta);border:1px solid var(--hrana);border-radius:16px}
+.pruh b{font-size:14px}
+.prep{display:inline-flex;flex-wrap:wrap;background:var(--bub);border-radius:18px;padding:3px;gap:2px}
+.prep button{border:0;background:transparent;font:inherit;font-weight:800;font-size:14px;color:var(--fial2);padding:9px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+.prep button.on{background:var(--fial);color:#fff}
+.prep button:focus-visible{outline:3px solid var(--oranz);outline-offset:2px}
+.popis-sit{font-size:15px;color:var(--mut);margin:0 0 18px;max-width:780px}
+.dvojice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.sloupec h3{font-size:15px;font-weight:900;margin:0 0 10px;display:flex;gap:8px;align-items:center}
+.znak{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
+.znak.dnes{background:light-dark(#F0F1F6,#262E48);color:var(--mut)}
+.znak.nove{background:#FFF1DC;color:#7A4A00}
+.telefony{display:flex;flex-wrap:wrap;gap:14px}
+.tel{width:300px;max-width:100%;background:light-dark(#F6F7FC,#0F1630);border:8px solid light-dark(#1B2440,#2E3A62);border-radius:34px;padding:14px 10px;display:flex;flex-direction:column;gap:10px}
+.tel .nad{font-size:11px;font-weight:800;color:var(--mut);text-align:center}
+.mm{background:var(--karta);border-radius:18px;padding:12px 14px;box-shadow:0 2px 10px rgba(13,27,62,.07);font-size:13px;color:var(--mut)}
+.mm .t{font-weight:800;color:var(--mut)}
+.mm .cislo{font-size:28px;font-weight:900;color:var(--ink);line-height:1.1}
+.mm .cislo small{font-size:14px;font-weight:700;color:var(--mut)}
+.chip{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#FFF1DC;color:#7A4A00}
+.tmava{background:linear-gradient(160deg,#1E1A6B,#0D1B3E);color:#fff;border-radius:20px;padding:14px}
+.tmava .t{font-size:11px;font-weight:800;letter-spacing:.04em;color:#C9C7F5}
+.tmava .big{font-size:48px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.tmava .big small{font-size:16px;font-weight:700;color:#C9C7F5}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.15);margin:10px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F5A623,#FFC85C)}
+.zdroj{font-size:12px;color:#DCDAFB;margin:6px 0 0;line-height:1.4}
+.fig{position:relative;height:110px;margin-top:10px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.leg{display:flex;gap:12px;font-size:11px;color:#C9C7F5;margin-top:4px;flex-wrap:wrap}
+.leg span{display:inline-flex;align-items:center;gap:5px}
+.temata{background:var(--karta);border-radius:18px;padding:10px 12px;display:flex;flex-direction:column;gap:9px}
+.tm .r{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:800;color:var(--ink)}
+.tm .r span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tm .b{height:7px;border-radius:99px;background:light-dark(#EEF0F6,#26304E);overflow:hidden;margin:3px 0 2px}
+.tm .b i{display:block;height:100%;background:var(--fial);border-radius:99px}
+.tm .s{font-size:11.5px;color:var(--mut)}
+.prazdne{font-size:13px;color:#DCDAFB;margin:8px 0 0}
+.mail{background:var(--karta);border:1px dashed var(--hrana);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--ink)}
+.mail b{display:block;font-size:11px;color:var(--mut);margin-bottom:2px}
+.vypocet{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+.box{background:var(--karta);border:1px solid var(--hrana);border-radius:18px;padding:16px 18px}
+.box p,.box li{margin:0 0 8px}
+.box ol,.box ul{padding-left:20px;margin:0}
+.zkus label{display:block;font-weight:800;font-size:14px;margin:10px 0 2px}
+.zkus input[type=range]{width:100%;accent-color:var(--fial);height:32px}
+.zkus .vys{display:flex;align-items:baseline;gap:10px;margin-top:10px;padding:12px;border-radius:14px;background:var(--bub)}
+.zkus .vys b{font-size:30px;font-weight:900;color:var(--fial2);font-variant-numeric:tabular-nums}
+.otazka{background:var(--karta);border:2px solid var(--oranz);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.otazka h3{margin:0 0 6px;font-size:17px}
+.otazka p{margin:0 0 6px}
+.mala{font-size:13px;color:var(--mut)}
+@media(max-width:900px){.dvojice,.vypocet{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:360px){.tel{border-width:5px;padding:10px 7px}}
+@media(prefers-reduced-motion:no-preference){.bar i,.tm .b i{transition:width .5s ease}}
+</style>
+</head>
+<body>
+<div class="obal">
+  <h1>Odhad bodů začne ze skutečného testu nanečisto</h1>
+  <div class="uvod">
+    <p><b>Dnes</b> počítá MateMax odhad jen z diagnostiky a tréninku v appce. Výsledky z Vyhodnocení testů se do odhadu vůbec nedostanou. Žák, který má v testu 17 bodů a ještě netrénoval, odhad nevidí. Po tréninku mu vyjde číslo, které s testem nemusí souviset.</p>
+    <p><b>Nově</b> bude výchozím bodem poslední test nanečisto. Trénink od testu ho v každém tématu posouvá nahoru nebo dolů. Platí to jen pro žáky propojené s Vyhodnocením, protože jen od nich máme body za všechna témata.</p>
+  </div>
+
+  <div class="pruh">
+    <b>Situace:</b>
+    <div class="prep" role="tablist" aria-label="Situace">
+      <button type="button" data-s="0" class="on">1 · Hned po propojení</button>
+      <button type="button" data-s="1">2 · Po 2 týdnech tréninku</button>
+      <button type="button" data-s="2">3 · Přijde další test</button>
+    </div>
+  </div>
+  <p class="popis-sit" id="popisSit"></p>
+
+  <div class="dvojice">
+    <div class="sloupec"><h3><span class="znak dnes">Dnes</span> Jak to vypadá teď</h3><div class="telefony" id="dnes"></div></div>
+    <div class="sloupec"><h3><span class="znak nove">Nově</span> Odhad vychází z testu</h3><div class="telefony" id="nove"></div></div>
+  </div>
+  <p class="mala" style="margin-top:12px">Ukázkový žák 9. třídy s vymyšlenými čísly. Rozložení bodů v 1. testu odpovídá tomu, co od Vyhodnocení skutečně chodí.</p>
+
+  <h2>Jak se odhad počítá</h2>
+  <div class="vypocet">
+    <div class="box">
+      <ol>
+        <li><b>Start z testu.</b> V každém tématu se vezme podíl bodů z testu (třeba geometrie 0 z 9 = 0 %) a vynásobí se body, které za téma bývají u přijímaček. Hned po propojení tak odhad vyjde skoro stejně jako test. Může se lišit asi o bod, protože test nanečisto nemá přesně stejné rozložení bodů jako přijímačky.</li>
+        <li><b>Trénink posouvá.</b> Test se v tématu počítá jako 20 vyřešených příkladů. Každý příklad od testu přidá svůj díl: po 20 příkladech se test a trénink počítají napůl, po 60 příkladech má trénink tři čtvrtiny.</li>
+        <li><b>Novější test nahradí starší.</b> Po dalším testu se začíná znovu od něj a počítá se jen trénink po něm.</li>
+        <li><b>Témata, která v testu nebyla</b> (u 5. třídy třeba obsah a obvod), se počítají jako dnes z tréninku a diagnostiky.</li>
+        <li>Totéž číslo uvidí žák na Domově a v profilu a rodič v přehledu i v pondělním e-mailu.</li>
+      </ol>
+    </div>
+    <div class="box zkus">
+      <b>Vyzkoušej na jednom tématu: geometrie (9 bodů u přijímaček)</b>
+      <label for="vTest">Body v testu: <span id="oTest"></span> z 9</label>
+      <input id="vTest" type="range" min="0" max="9" value="0">
+      <label for="vN">Příkladů od testu: <span id="oN"></span></label>
+      <input id="vN" type="range" min="0" max="80" value="30">
+      <label for="vU">Úspěšnost v tréninku: <span id="oU"></span> %</label>
+      <input id="vU" type="range" min="0" max="100" step="5" value="70">
+      <label>Test se počítá jako</label>
+      <div class="prep" id="vT"><button type="button" data-t="20" class="on">20 příkladů</button><button type="button" data-t="40">40 příkladů</button></div>
+      <div class="vys"><b id="oVys"></b><span>z 9 bodů za geometrii</span></div>
+      <p class="mala" id="oVysl" style="margin-top:8px"></p>
+    </div>
+  </div>
+
+  <h2>Co potřebuju rozhodnout</h2>
+  <div class="otazka">
+    <h3>1. Jak rychle má trénink převzít odhad od testu?</h3>
+    <p><b>A) Test = 20 příkladů (doporučuji).</b> Odhad reaguje na trénink už během týdne, žák vidí, že se snaha počítá.</p>
+    <p><b>B) Test = 40 příkladů.</b> Odhad drží blíž testu a pohne se až po delším tréninku. Je opatrnější, protože trénink v appce bývá lehčí než test.</p>
+  </div>
+  <div class="otazka">
+    <h3>2. Ukazovat výsledek testu i vedle odhadu?</h3>
+    <p><b>A) Ano (doporučuji).</b> Na Domově oranžový štítek „Test 14. 11.: 17 b.“, v grafu kosočtverec za každý test, u témat „v testu 0 z 9“, v e-mailu rodičům věta s výsledkem testu.</p>
+    <p><b>B) Ne.</b> Jen jedno číslo, odhad, bez zmínky o testu.</p>
+  </div>
+  <p class="mala">Mění se jen výpočet a pár popisků na Domově, v profilu a u rodičů. Databáze se nemění, výsledky testů už v ní máme. Formát dat s Vyhodnocením zůstává stejný.</p>
+</div>
+
+<script>
+{
+const VAHY = { zlomky: 6, vyrazy: 6, rovnice: 6, geometrie: 9, slovni_ulohy: 10, grafy_logika: 5, konstrukce: 4, uhly: 4 };
+const NAZ = { zlomky: "Zlomky", vyrazy: "Výrazy", rovnice: "Rovnice", geometrie: "Geometrie", slovni_ulohy: "Slovní úlohy", grafy_logika: "Grafy a logika", konstrukce: "Konstrukce", uhly: "Úhly" };
+const T1 = { d: "14. 11.", pts: { zlomky: [4, 6], vyrazy: [1, 5], rovnice: [6, 9], geometrie: [0, 9], slovni_ulohy: [3, 8], grafy_logika: [0, 4], konstrukce: [0, 6], uhly: [3, 3] } };
+const T2 = { d: "12. 12.", pts: { zlomky: [5, 6], vyrazy: [3, 5], rovnice: [7, 9], geometrie: [4, 9], slovni_ulohy: [4, 8], grafy_logika: [2, 4], konstrukce: [2, 6], uhly: [3, 3] } };
+const TREN = { geometrie: [30, 70], vyrazy: [25, 80], konstrukce: [10, 60] };
+const SIT = [
+  { test: T1, tren: {}, testy: [[0, 17]], linie: [[0, null]], linieDnes: [], popis: "Žák se propojil s Vyhodnocením, přišel výsledek 1. testu (17 z 50) a v MateMaxu zatím nic neřešil." },
+  { test: T1, tren: TREN, testy: [[0, 17]], linie: [[0, 17], [1, 19], [2, 22], [3, null]], linieDnes: [[1, 3], [2, 7], [3, null]], popis: "Od testu trénoval geometrii (30 příkladů, 70 % správně), výrazy (25 příkladů, 80 %) a konstrukce (10 příkladů, 60 %)." },
+  { test: T2, tren: {}, trenDnes: TREN, testy: [[0, 17], [4, 30]], linie: [[0, 17], [1, 19], [2, 22], [3, "s2"], [4, null]], linieDnes: [[1, 3], [2, 7], [3, null], [4, null]], popis: "Přišel výsledek 2. testu z 12. 12. (30 z 50). Odhad začne znovu od něj, trénink před ním už se nepočítá." },
+];
+let s = 0, TV = 20;
+const r1 = (x) => Math.round(x * 10) / 10;
+const cz = (x) => String(r1(x)).replace(".", ",");
+function nove(sit, T = TV) {
+  return Object.keys(VAHY).map((k) => {
+    const [p, m] = sit.test.pts[k];
+    const tr = sit.tren[k];
+    const acc = tr ? (p / m * 100 * T + tr[1] * tr[0]) / (T + tr[0]) : p / m * 100;
+    return { k, max: VAHY[k], body: VAHY[k] * acc / 100, test: [p, m], tr };
+  });
+}
+function dnesni(sit) {
+  return Object.keys(VAHY).map((k) => {
+    const tr = (sit.trenDnes ?? sit.tren)[k];
+    const sk = tr ? tr[1] * Math.min(1, tr[0] / 30) : 0;
+    return { k, max: VAHY[k], body: VAHY[k] * sk / 100, tr };
+  });
+}
+const soucet = (t) => Math.round(t.reduce((a, x) => a + x.body, 0));
+function graf(sit, cel, nov) {
+  const body = (nov ? sit.linie : sit.linieDnes).map(([x, y]) => [x, y === "s2" ? soucet(nove(SIT[1])) : y ?? cel]);
+  return `<div class="fig"><svg data-g='${JSON.stringify({ body, testy: nov ? sit.testy : [] })}'></svg></div>
+    <div class="leg"><span><svg width="16" height="8"><line x1="0" y1="4" x2="16" y2="4" stroke="#F5A623" stroke-width="3"/></svg>odhad</span>${nov ? '<span><svg width="10" height="10"><rect x="1.5" y="1.5" width="7" height="7" fill="#fff" transform="rotate(45 5 5)"/></svg>test nanečisto</span>' : ""}</div>`;
+}
+function kreslGrafy() {
+  for (const g of document.querySelectorAll(".fig svg")) {
+    const { body, testy } = JSON.parse(g.dataset.g);
+    const W = g.clientWidth, H = g.clientHeight, X = (i) => 8 + i * (W - 16) / 4, Y = (v) => H - 14 - v / 50 * (H - 24);
+    const pop = ["14. 11.", "21. 11.", "28. 11.", "5. 12.", "12. 12."].map((t, i) => `<text x="${X(i)}" y="${H}" fill="#A9A6E8" font-size="10" text-anchor="middle">${W < 200 && i % 2 ? "" : t}</text>`).join("");
+    let h = `<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(255,255,255,.15)"/>` + pop;
+    if (body.length > 1) h += `<polyline points="${body.map(([x, y]) => `${X(x)},${Y(y)}`).join(" ")}" fill="none" stroke="#F5A623" stroke-width="3" stroke-linejoin="round"/>`;
+    for (const [x, y] of body) h += `<circle cx="${X(x)}" cy="${Y(y)}" r="3.5" fill="#F5A623"/>`;
+    if (body.length && !testy.some((q) => q[0] === body[body.length - 1][0])) { const [x, y] = body[body.length - 1]; h += `<text x="${X(x) - 6}" y="${Y(y) - 9}" fill="#FFC85C" font-size="12" font-weight="800" text-anchor="end">${y}</text>`; }
+    for (const [x, y] of testy) h += `<rect x="${X(x) - 5}" y="${Y(y) - 5}" width="10" height="10" fill="#fff" transform="rotate(45 ${X(x)} ${Y(y)})"/><text x="${x === 4 ? X(x) - 9 : X(x) + 9}" y="${Y(y) + 17}" fill="#fff" font-size="11" font-weight="800" text-anchor="${x === 4 ? "end" : "start"}">test ${y}</text>`;
+    if (!body.length && !testy.length) h += `<text x="${W / 2}" y="${H / 2}" fill="#C9C7F5" font-size="12" text-anchor="middle">zatím bez dat</text>`;
+    g.innerHTML = h;
+  }
+}
+function temata(t, nov) {
+  return `<div class="temata">${t.map((x) => `<div class="tm"><div class="r"><span>${NAZ[x.k]}</span><span>${cz(x.body)} z ${x.max} b.</span></div><div class="b"><i style="width:${Math.max(2, x.body / x.max * 100)}%"></i></div><div class="s">${nov ? `v testu ${x.test[0]} z ${x.test[1]}${x.tr ? ` · od testu ${x.tr[0]} příkladů, ${x.tr[1]} %` : ""}` : (x.tr ? `${x.tr[0]} příkladů, ${x.tr[1]} %` : "zatím nic")}</div></div>`).join("")}</div>`;
+}
+function vykresli() {
+  const sit = SIT[s];
+  document.getElementById("popisSit").textContent = sit.popis;
+  const d = dnesni(sit), n = nove(sit), cd = soucet(d), cn = soucet(n);
+  const bezDat = !Object.keys(sit.trenDnes ?? sit.tren).length;
+  const testTxt = sit.test === T2 ? "Test 12. 12.: 30 b." : "Test 14. 11.: 17 b.";
+  document.getElementById("dnes").innerHTML = `
+    <div class="tel"><div class="nad">Domov</div><div class="mm"><div class="t">Odhad u přijímaček</div>${bezDat ? '<div style="margin-top:4px">Vyřeš pár příkladů a odhad ti ukážu.</div>' : `<div class="cislo">${cd}<small> / 50 b.</small></div>`}</div></div>
+    <div class="tel"><div class="nad">Profil</div><div class="tmava"><div class="t">ODHAD U PŘIJÍMAČEK</div>${bezDat ? '<p class="prazdne">Zatím nemám z čeho počítat. Začni trénovat a odhad se ukáže.</p>' : `<div class="big">${cd} <small>z 50 bodů</small></div><div class="bar"><i style="width:${cd * 2}%"></i></div>`}${graf(sit, cd, false)}</div>${temata(d, false)}
+    <div class="mail"><b>Pondělní e-mail rodičům</b>${bezDat ? "Odhad zatím není, dítě ještě netrénovalo." : `Odhad u přijímaček: ${cd} z 50 bodů.`}</div></div>`;
+  document.getElementById("nove").innerHTML = `
+    <div class="tel"><div class="nad">Domov</div><div class="mm"><div class="t">Odhad u přijímaček</div><div class="cislo">${cn}<small> / 50 b.</small></div><span class="chip">${testTxt}</span></div></div>
+    <div class="tel"><div class="nad">Profil</div><div class="tmava"><div class="t">ODHAD U PŘIJÍMAČEK</div><div class="big">${cn} <small>z 50 bodů</small></div><div class="bar"><i style="width:${cn * 2}%"></i></div>
+    <p class="zdroj">${!Object.keys(sit.tren).length ? `Vychází z testu nanečisto (${sit.test.d}). Trénink ho bude posouvat.` : `Vychází z testu nanečisto (${sit.test.d}, 17 b.) a z tvého tréninku od té doby.`}</p>${graf(sit, cn, true)}</div>${temata(n, true)}
+    <div class="mail"><b>Pondělní e-mail rodičům</b>Odhad u přijímaček: ${cn} z 50 bodů (v testu nanečisto ${sit.test.d}: ${sit.test === T2 ? 30 : 17} bodů).</div></div>`;
+  kreslGrafy();
+}
+function zkus() {
+  const p = +vTest.value, n = +vN.value, u = +vU.value;
+  oTest.textContent = p; oN.textContent = n; oU.textContent = u;
+  const acc = (p / 9 * 100 * TV + u * n) / (TV + n);
+  oVys.textContent = cz(9 * acc / 100);
+  oVysl.textContent = `Test má teď váhu ${Math.round(TV / (TV + n) * 100)} %, trénink ${Math.round(n / (TV + n) * 100)} %.`;
+}
+document.querySelectorAll("[data-s]").forEach((b) => b.addEventListener("click", () => {
+  s = +b.dataset.s; document.querySelectorAll("[data-s]").forEach((x) => x.classList.toggle("on", x === b)); vykresli();
+}));
+document.querySelectorAll("[data-t]").forEach((b) => b.addEventListener("click", () => {
+  TV = +b.dataset.t; document.querySelectorAll("[data-t]").forEach((x) => x.classList.toggle("on", x === b)); zkus(); vykresli();
+}));
+const vTest = document.getElementById("vTest"), vN = document.getElementById("vN"), vU = document.getElementById("vU");
+const oTest = document.getElementById("oTest"), oN = document.getElementById("oN"), oU = document.getElementById("oU"), oVys = document.getElementById("oVys"), oVysl = document.getElementById("oVysl");
+[vTest, vN, vU].forEach((i) => i.addEventListener("input", zkus));
+const ro = new ResizeObserver(() => kreslGrafy()); ro.observe(document.body);
+vykresli(); zkus();
+}
+</script>
+</body>

@@ -480,6 +480,7 @@ export default function ProfilPage() {
       "matemax-session-history", "matemax-session-draft", "matemax-progress-milestones",
       "matemax-dny-server", // počty příkladů po dnech ze serveru (dnyTreninku)
       "matemax-sbirka", // krystaly a odměny: přihlášenému se obnoví ze zálohy
+      "matemax-odhad-test", // poslední test nanečisto pro odhad (lib/odhad-test.ts)
       "matemax-trida", // jinak by si další účet na stejném zařízení převzal třídu toho předchozího
     ];
     keysToRemove.forEach((k) => localStorage.removeItem(k));

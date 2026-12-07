@@ -7,21 +7,30 @@ import { supabase } from "@/lib/supabase";
 import { temaStyl } from "@/lib/barvy-temat";
 import { isTopicLocked } from "@/lib/subscription";
 import { maDovednosti } from "@/lib/dovednosti";
-import { nactiVyvoj, type Vyvoj } from "@/lib/odhad-bodu";
+import { nactiVyvoj, popisTestu, type Vyvoj } from "@/lib/odhad-bodu";
+import { obnovZTestu, type BodTestu } from "@/lib/odhad-test";
+import { localDateStr } from "@/lib/date";
 import { TEMA_LABELS, type Trida } from "@/types";
 
 const cs = (n: number) => n.toLocaleString("cs-CZ", { maximumFractionDigits: 1 });
 const KLIC_CILE = (trida: Trida) => `matemax-cil-body-${trida}`;
+const prikladu = (n: number) => (n === 1 ? "příklad" : n >= 2 && n <= 4 ? "příklady" : "příkladů");
 const tydnu = (n: number) => (n === 1 ? "týden" : n >= 2 && n <= 4 ? "týdny" : "týdnů");
 
 /**
  * Graf odhadu za 8 týdnů na tmavé kartě. Čáry kreslí SVG (roztažené na šířku), body, hodnoty a popisky
  * jsou HTML, takže písmo má stejnou velikost na telefonu i na monitoru. Týdny bez dat se vynechají.
  */
-function Graf({ tydny, cil, max }: { tydny: (number | null)[]; cil: number | null; max: number }) {
+function Graf({ tydny, cil, max, testy = [] }: { tydny: (number | null)[]; cil: number | null; max: number; testy?: BodTestu[] }) {
   const n = tydny.length;
   const X = (i: number) => (i / (n - 1)) * 100;
   const Y = (v: number) => (1 - v / max) * 100;
+  // Testy nanečisto (kosočtverce): vodorovně podle dne testu, svisle body přepočtené na maximum odhadu
+  const dnesPoledne = new Date(`${localDateStr()}T12:00:00`).getTime();
+  const kosoctverce = testy
+    .map((t) => ({ ...t, i: (n - 1) - (dnesPoledne - new Date(`${t.d}T12:00:00`).getTime()) / (7 * 86400000) }))
+    .filter((t) => t.i >= 0 && t.i <= n - 1)
+    .map((t) => ({ ...t, x: X(t.i), y: Y(Math.min(max, (t.pts / t.max) * max)) }));
   const body = tydny.map((v, i) => (v === null ? null : { i, v, x: X(i), y: Y(v) })).filter((b): b is { i: number; v: number; x: number; y: number } => b !== null);
   const cara = body.map((b) => `${b.x},${b.y}`).join(" ");
   const ted = new Date();
@@ -58,6 +67,14 @@ function Graf({ tydny, cil, max }: { tydny: (number | null)[]; cil: number | nul
             <polyline points={cara} fill="none" stroke="#B9B6FF" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
           </svg>
         )}
+        {kosoctverce.map((t) => (
+          <div key={t.d} className="absolute" style={{ left: `${t.x}%`, top: `${t.y}%` }} data-testid="graf-test">
+            <span className="absolute block w-2.5 h-2.5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-white" style={{ boxShadow: "0 0 0 2px #0D1B3E" }} />
+            <span className={`absolute top-2 text-[11px] font-extrabold whitespace-nowrap tabular-nums ${t.x > 70 ? "right-1.5" : "left-1.5"}`} style={{ color: "#fff" }}>
+              test {t.pts}
+            </span>
+          </div>
+        ))}
         {body.map((b, k) => {
           const posl = k === body.length - 1;
           return (
@@ -87,6 +104,12 @@ function Graf({ tydny, cil, max }: { tydny: (number | null)[]; cil: number | nul
           </span>
         ))}
       </div>
+      {kosoctverce.length > 0 && (
+        <div className="ml-7 mt-2 flex gap-4 text-[11px]" style={{ color: "#C9C7F5" }}>
+          <span className="flex items-center gap-1.5"><i className="block w-4 h-[3px] rounded" style={{ background: "#B9B6FF" }} />odhad</span>
+          <span className="flex items-center gap-1.5"><i className="block w-2 h-2 rotate-45 bg-white" />test nanečisto</span>
+        </div>
+      )}
     </div>
   );
 }
@@ -117,6 +140,20 @@ export default function PostupPrehled({ trida, isPremium, cilUctu }: Props) {
     if (c) setNavrhCile(c);
   }, [trida, cilUctu]);
 
+  // Test nanečisto z Vyhodnocení testů (lib/odhad-test.ts): po obnově ze serveru odhad přepočítat
+  useEffect(() => {
+    if (!supabase) return;
+    let zruseno = false;
+    void supabase.auth.getSession().then(async ({ data }) => {
+      const uid = data.session?.user.id;
+      if (!uid) return;
+      await obnovZTestu(uid, trida);
+      // přepočítat vždy (i bez změny): zrušený předchozí běh mohl test uložit, ale odhad už nepřepočítal
+      if (!zruseno) setVyvoj(nactiVyvoj(trida));
+    });
+    return () => { zruseno = true; };
+  }, [trida]);
+
   async function ulozCil(hodnota: number) {
     const c = Math.max(5, Math.min(50, Math.round(hodnota)));
     setCil(c);
@@ -126,7 +163,7 @@ export default function PostupPrehled({ trida, isPremium, cilUctu }: Props) {
   }
 
   if (!vyvoj) return <div className="skeleton rounded-[22px]" style={{ height: 360 }} />;
-  const { odhad, tydny, zmenaTemat } = vyvoj;
+  const { odhad, tydny, zmenaTemat, testy } = vyvoj;
 
   if (odhad.bezDat) {
     return (
@@ -168,6 +205,11 @@ export default function PostupPrehled({ trida, isPremium, cilUctu }: Props) {
           {zmenaCelkem !== null && zmenaCelkem !== 0 && (
             <span className="self-start text-[13px] font-extrabold px-2.5 py-1 rounded-full" style={zmenaCelkem > 0 ? { background: "rgba(52,211,153,.18)", color: "#7CE3B0" } : { background: "rgba(255,255,255,.12)", color: "#D9D8FE" }}>
               {zmenaCelkem > 0 ? `▲ +${zmenaCelkem}` : `▼ ${zmenaCelkem}`} b. za {tydnuSDaty} {tydnu(tydnuSDaty)}
+            </span>
+          )}
+          {odhad.test && (
+            <span className="self-start text-[13px] font-extrabold px-2.5 py-1 rounded-full" style={{ background: "#F5A623", color: "#0D1B3E" }} data-testid="odhad-test">
+              {popisTestu(odhad.test)}
             </span>
           )}
           <div className="relative h-2.5 rounded-full mt-2" style={{ background: "rgba(255,255,255,.16)" }}>
@@ -215,9 +257,11 @@ export default function PostupPrehled({ trida, isPremium, cilUctu }: Props) {
 
         <div className="mt-5 @2xl:mt-0 flex flex-col">
           <span className="text-xs font-extrabold uppercase tracking-wider" style={{ color: "#C9C7F5" }}>Vývoj za {tydny.length - 1} {tydnu(tydny.length - 1)}</span>
-          <Graf tydny={tydny} cil={cil} max={odhad.max} />
+          <Graf tydny={tydny} cil={cil} max={odhad.max} testy={testy} />
           <span className="text-xs mt-3" style={{ color: "#9C99D9" }}>
-            Odhad počítá, jak ti jdou jednotlivá témata a kolik bodů za ně bývá v testu. Je orientační: čím víc trénuješ, tím je přesnější.
+            {odhad.test
+              ? "Odhad vychází z tvého posledního testu nanečisto. Každý příklad, který od testu vyřešíš, ho v tématu posune nahoru nebo dolů."
+              : "Odhad počítá, jak ti jdou jednotlivá témata a kolik bodů za ně bývá v testu. Je orientační: čím víc trénuješ, tím je přesnější."}
           </span>
         </div>
       </div>
@@ -271,6 +315,12 @@ export default function PostupPrehled({ trida, isPremium, cilUctu }: Props) {
                   <span className="block h-2 rounded-full overflow-hidden mt-1.5" style={{ background: "var(--tema-tint)" }}>
                     <i className="block h-full rounded-full" style={{ width: `${Math.max(2, Math.round((t.body / t.max) * 100))}%`, background: "var(--tema-barva)" }} />
                   </span>
+                  {t.test && (
+                    <span className="block text-xs mt-1" style={{ color: "#5F6982" }} data-testid="tema-test">
+                      v testu {cs(t.test.pts)} z {cs(t.test.max)}
+                      {t.test.n > 0 && ` · od testu ${t.test.n} ${prikladu(t.test.n)}, ${Math.round((t.test.ok / t.test.n) * 100)} %`}
+                    </span>
+                  )}
                 </span>
                 <span className="text-right tabular-nums">
                   <b className="text-sm" style={{ color: "#0D1B3E" }}>{cs(t.body)} / {t.max} b.</b>

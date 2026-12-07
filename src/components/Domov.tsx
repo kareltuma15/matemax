@@ -35,7 +35,8 @@ import { KodNeplatnyHlaska, MamKodZTestu } from "@/components/hexik/KodZTestu";
 import DenniMise from "@/components/hexik/DenniMise";
 import { nazevTematu, kratkeDatum, dniDo } from "@/lib/doporuceni";
 import { darekZDoporuceni, pouzitoLokalne, zbyva, DAREK_NA_TEMA } from "@/lib/ochutnavka";
-import { nactiVyvoj, type Vyvoj } from "@/lib/odhad-bodu";
+import { nactiVyvoj, popisTestu, type Vyvoj } from "@/lib/odhad-bodu";
+import { obnovZTestu } from "@/lib/odhad-test";
 import ProRodice from "@/components/ProRodice";
 import ChystaSe from "@/components/hexik/ChystaSe";
 import SouhlasRodice from "@/components/SouhlasRodice";
@@ -176,6 +177,14 @@ export default function Domov({ session, trida, xp, streak, diagDone }: Props) {
     window.addEventListener("matemax-progress-update", nacti);
     return () => window.removeEventListener("matemax-progress-update", nacti);
   }, [trida, isPremium, session.user.user_metadata]);
+
+  // Test nanečisto z Vyhodnocení testů: odhad z něj vychází (lib/odhad-test.ts), po obnově ze serveru přepočítat
+  useEffect(() => {
+    let zruseno = false;
+    // přepočítat vždy (i bez změny): zrušený předchozí běh mohl test uložit, ale odhad už nepřepočítal
+    void obnovZTestu(session.user.id, trida).then(() => { if (!zruseno) setVyvoj(nactiVyvoj(trida)); });
+    return () => { zruseno = true; };
+  }, [session.user.id, trida]);
 
   // Diagnostika ze serveru (po přihlášení na novém zařízení ji místní úložiště ještě nemá)
   useEffect(() => {
@@ -471,6 +480,11 @@ export default function Domov({ session, trida, xp, streak, diagDone }: Props) {
                   <b className="text-xl lg:text-[34px] lg:leading-none lg:mt-1 tabular-nums" style={{ color: "#0D1B3E" }}>
                     {odhad.celkem}<span className="lg:text-lg lg:font-bold" style={{ color: "#5F6982" }}> / {odhad.max} b.</span>
                   </b>
+                  {odhad.test && (
+                    <span className="self-start rounded-full px-2 py-0.5 text-[11px] lg:text-xs font-extrabold" style={{ background: "#FFF1D6", color: "#8A5A00" }} data-testid="domov-odhad-test">
+                      {popisTestu(odhad.test)}
+                    </span>
+                  )}
                   {vyvoj?.zmena14 != null && vyvoj.zmena14 !== 0 ? (
                     <span className="font-bold" style={{ color: vyvoj.zmena14 > 0 ? "#14753A" : "#8A93AA" }}>
                       {vyvoj.zmena14 > 0 ? `↑ +${vyvoj.zmena14}` : `↓ ${vyvoj.zmena14}`} b. za 2 týdny

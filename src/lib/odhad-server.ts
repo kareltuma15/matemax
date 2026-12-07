@@ -4,9 +4,11 @@
  * Počítá se stejně jako v profilu žáka: úspěšnost po tématech ze zálohy gamifikace (user_gamification)
  * + diagnostika (diagnostic_results) → spocitejOdhad. Týdenní vývoj si server pamatuje v app_metadata
  * dítěte (`odhad_tydny`, zapisuje jen pondělní report), protože historie v profilu žije jen v prohlížeči.
+ * U žáka propojeného s Vyhodnocením testů vychází odhad z posledního testu nanečisto (vysledky_testy)
+ * a tréninků od dne testu (procvicovani), stejně jako v appce (lib/odhad-test.ts).
  */
 import type { SupabaseClient, User } from "@supabase/supabase-js";
-import { spocitejOdhad, MAX_BODU } from "./odhad-vypocet";
+import { spocitejOdhad, posledniTest, prikladyZTreninku, MAX_BODU, type Odhad, type RadekTestu, type ZTestu } from "./odhad-vypocet";
 import { temaLabel, type Trida } from "@/types";
 
 type Pocty = Record<string, { correct: number; total: number }>;
@@ -20,7 +22,9 @@ export interface OdhadDitete {
   bezDat: boolean;
   /** Cíl, který si žák nastavil v profilu (null = nenastavil). */
   cil: number | null;
-  temata: { tema: string; label: string; body: number; max: number }[];
+  temata: { tema: string; label: string; body: number; max: number; test?: { pts: number; max: number; n: number; ok: number } }[];
+  /** Poslední test nanečisto, ze kterého odhad vychází (null/chybí = počítá se jen z appky). */
+  test?: Odhad["test"];
   /** Kde dítě může přidat nejvíc bodů. */
   nejvicBodu: { label: string; chybi: number } | null;
   /** Odhad v minulých pondělních reportech (nejstarší první). */
@@ -46,11 +50,23 @@ function tydnyUzivatele(user: User | null | undefined): TydenniZaznam[] {
     .sort((a, b) => a.d.localeCompare(b.d));
 }
 
+/** Poslední test nanečisto dítěte + příklady od dne testu. Chyba nebo žádný test = null (odhad jen z appky). */
+export async function zTestuDitete(admin: SupabaseClient, userId: string, trida: Trida): Promise<ZTestu | null> {
+  const { data: testy, error } = await admin.from("vysledky_testy")
+    .select("g, test_n, test_d, celkem, temata, prijato_at").eq("user_id", userId);
+  if (error || !testy?.length) return null;
+  const test = posledniTest(testy as RadekTestu[], trida);
+  if (!test) return null;
+  const { data: tr } = await admin.from("procvicovani").select("temata").eq("user_id", userId).gt("datum", test.d).limit(5000);
+  return { test, odTestu: prikladyZTreninku((tr ?? []) as { temata: unknown }[]) };
+}
+
 export async function odhadDitete(admin: SupabaseClient, user: User, dnes: string): Promise<OdhadDitete> {
   const trida = tridaUzivatele(user);
-  const [{ data: gam }, { data: diagRows }] = await Promise.all([
+  const [{ data: gam }, { data: diagRows }, zTestu] = await Promise.all([
     admin.from("user_gamification").select("state").eq("user_id", user.id).maybeSingle(),
     admin.from("diagnostic_results").select("tema, correct, total").eq("user_id", user.id),
+    zTestuDitete(admin, user.id, trida),
   ]);
   const stats = ((gam as { state?: { topicStats?: Pocty } } | null)?.state?.topicStats ?? {}) as Pocty;
   const diag: Pocty = {};
@@ -58,8 +74,8 @@ export async function odhadDitete(admin: SupabaseClient, user: User, dnes: strin
     diag[r.tema] = { correct: r.correct, total: r.total };
   }
 
-  const o = spocitejOdhad(trida, stats, diag);
-  const temata = o.temata.map((t) => ({ tema: t.tema, label: temaLabel(t.tema), body: t.body, max: t.max }));
+  const o = spocitejOdhad(trida, stats, diag, zTestu);
+  const temata = o.temata.map((t) => ({ tema: t.tema, label: temaLabel(t.tema), body: t.body, max: t.max, ...(t.test ? { test: t.test } : {}) }));
   const rezerva = [...temata].sort((a, b) => (b.max - b.body) - (a.max - a.body))[0];
   const tydny = tydnyUzivatele(user).filter((z) => z.d < dnes);
   const posledni = tydny[tydny.length - 1];
@@ -69,6 +85,7 @@ export async function odhadDitete(admin: SupabaseClient, user: User, dnes: strin
     celkem: o.celkem,
     max: o.max,
     bezDat: o.bezDat,
+    test: o.test,
     cil: cilUzivatele(user),
     temata,
     nejvicBodu: !o.bezDat && rezerva && rezerva.max - rezerva.body >= 1
