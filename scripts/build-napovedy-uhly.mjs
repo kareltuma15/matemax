@@ -104,7 +104,12 @@ n("GEO_080", "Vnější úhly každého mnohoúhelníku mají dohromady 360°. U
   ["Vnější úhly mnohoúhelníku mají dohromady vždy 360°.", "Pravidelný dvanáctiúhelník má 12 stejných vnějších úhlů.", "Jeden vnější úhel: 360° : 12 = 30°."]);
 
 // ═════ Obrázkové úlohy s rovnoběžkami a mnohoúhelníky ═════
-n("UHL_D1", "Najdi na obrázku daný úhel a vyznačený úhel. Tvoří spolu s příčkou písmeno Z?", ["rovnoběžné", "vyznačeného úhlu (?)"], Z.strid(48));
+// UHL_D1, UHL_L1_07: daný i vyznačený úhel jsou střídavé VNĚJŠÍ – písmeno Z vede přes jejich vrcholové úhly (stejně kreslí obrázek)
+n("UHL_D1", "Najdi daný úhel a vyznačený úhel. Oba leží u příčky, každý u jiné rovnoběžky a na opačné straně příčky.", ["rovnoběžné", "vyznačeného úhlu (?)"], Z.strid(48),
+  [
+  "Naproti danému úhlu je vrcholový úhel a ten je stejně velký. Stejně tak naproti otazníku.",
+  "Oba vrcholové úhly leží v rozích písmene Z. Jsou to střídavé úhly a ty jsou u rovnoběžek shodné.",
+  "Vyznačený úhel má 65°."]);
 n("UHL_D2", "Leží vyznačený úhel s daným úhlem vedle sebe na jedné přímce? Pak mají dohromady 180°.", ["rovnoběžné", "vyznačeného úhlu (?)"], Z.vedl(64));
 n("UHL_D3", "Leží oba úhly u svých rovnoběžek na stejném místě (jako písmeno F)? Pak jsou shodné.", ["rovnoběžné", "vyznačeného úhlu (?)"], Z.souhl(128));
 n("GEO_D1", "Všechny tři úhly trojúhelníku mají dohromady 180°. Dva z nich znáš.", ["α = 60°", "β = 70°"], Z.troj(45, 75));
@@ -124,7 +129,11 @@ n("UHL_L1_03", "Rovnostranný trojúhelník má všechny tři úhly stejné. Kol
 n("UHL_L1_04", "Úhel u A je pravý. Na úhly u B a C zbývá 180° − 90°.", ["pravý úhel", "úhel 35°"], Z.pravouhly(28));
 n("UHL_L1_05", "Vrcholové úhly leží proti sobě přes průsečík. Jaké jsou?", ["75°", "vrcholový úhel α"], Z.vrch(64));
 n("UHL_L1_06", "Úhel 55° a α leží vedle sebe na přímce. Kolik mají dohromady?", ["úhel 55°", "vedlejší úhel α"], Z.vedl(48));
-n("UHL_L1_07", "Střídavé úhly tvoří s příčkou písmeno Z. Jsou u rovnoběžek shodné.", ["rovnoběžné", "střídavého úhlu (?)"], Z.strid(62));
+n("UHL_L1_07", "Střídavé úhly jsou u rovnoběžek shodné. Tady leží oba vně rovnoběžek, písmeno Z najdeš přes jejich vrcholové úhly.", ["rovnoběžné", "střídavého úhlu (?)"], Z.strid(62),
+  [
+  "Naproti danému úhlu je vrcholový úhel a ten je stejně velký. Stejně tak naproti otazníku.",
+  "Oba vrcholové úhly leží v rozích písmene Z. Jsou to střídavé úhly a ty jsou u rovnoběžek shodné.",
+  "Vyznačený úhel má 55°."]);
 n("UHL_L1_08", "Souhlasné úhly leží u obou rovnoběžek na stejném místě (jako písmeno F).", ["rovnoběžné", "souhlasného úhlu (?)"], Z.souhl(83));
 
 // ═════ Úhly – 2. úroveň ═════

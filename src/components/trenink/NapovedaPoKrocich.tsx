@@ -5,6 +5,7 @@ import type { DBExample } from "@/types";
 import MathText from "@/components/MathText";
 import MathDisplay from "@/components/MathDisplay";
 import { HEX_BODY } from "@/components/HexIkona";
+import TaskImageView from "@/components/TaskImageView";
 import { oznacNapovedu } from "@/lib/odpovedi-log";
 import { CISLO_DRUHU, NAZEV_DRUHU, nactiNapovedy, rozdelProSvit, stupneNapovedy, type DruhStupne, type StupenNapovedy } from "@/lib/napovedy";
 
@@ -132,6 +133,12 @@ export function NapovedaPanel({ example, napoveda, vyzva, vysledek, poVsem }: {
               <p className="text-[11px] font-extrabold uppercase tracking-wider" style={{ color: "#5B55D6" }}>
                 Nápověda {i + 1} · {NAZEV_DRUHU[s.druh]}
               </p>
+              {/* kreslení do obrázku (lib/kresleni.ts): jen v nejnovějším stupni, každý stupeň přidá vrstvu */}
+              {i === otevreno - 1 && example.image?.kind === "parametric" && (
+                <div data-testid="napoveda-obrazek">
+                  <TaskImageView image={example.image} kresleni={{ id: example.id, stupen: CISLO_DRUHU[s.druh], jenSKreslenim: true }} />
+                </div>
+              )}
               <div className="flex items-start gap-2.5">
                 <svg aria-hidden="true" width="34" height="34" viewBox="0 0 48 48" className="shrink-0">
                   <polygon points={HEX_BODY} fill="#5B55D6" />

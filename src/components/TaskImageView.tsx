@@ -1,20 +1,41 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import type { TaskImage } from "@/types";
+import { nactiKresleni, type KresleniUlohy } from "@/lib/kresleni";
 import DiagramView from "./DiagramView";
+
+/** Zápis kreslení nápovědy pro úlohu (lib/kresleni.ts); načte se, až když žák otevře nápovědu. */
+function useKresleni(id: string | undefined, stupen: number): KresleniUlohy | null {
+  const [zapis, setZapis] = useState<{ id: string; z: KresleniUlohy | null } | null>(null);
+  const potreba = !!id && stupen > 0;
+  useEffect(() => {
+    if (!potreba || !id) return;
+    let zivy = true;
+    void nactiKresleni().then((vse) => { if (zivy) setZapis({ id, z: vse[id] ?? null }); });
+    return () => { zivy = false; };
+  }, [id, potreba]);
+  return zapis && zapis.id === id ? zapis.z : null;
+}
 
 /**
  * Vykreslí obrázek úlohy podle hybridního modelu:
  *  - "parametric" → ostré, dark-mode-aware SVG přes DiagramView (opakující se typy),
  *  - "static"     → obrázek ze souboru v public/obrazky/ (nepravidelný dlouhý ocas).
  *
+ * `kresleni` = id úlohy a stupeň nápovědy: do parametrického obrázku se kreslí postup (KresleniVrstva). Kreslený obrázek
+ * je v nejnovějším otevřeném stupni nápovědy (NapovedaPanel), protože horní obrázek bývá po otevření nápovědy mimo obrazovku.
+ *
  * Statický obrázek dostává bílé pozadí a rámeček, aby figura s tmavými tahy byla
  * čitelná i v tmavém režimu (statika na téma nereaguje). Preferuj SVG s
  * průhledným pozadím. Viz docs/OBRAZKOVE_ULOHY_STRATEGIE.md.
  */
-export default function TaskImageView({ image }: { image: TaskImage }) {
+export default function TaskImageView({ image, kresleni }: { image: TaskImage; kresleni?: { id: string; stupen: number; jenSKreslenim?: boolean } }) {
+  const zapis = useKresleni(image.kind === "parametric" ? kresleni?.id : undefined, kresleni?.stupen ?? 0);
+  // obrázek v nápovědě: jen když má úloha kreslení (jinak by se obrázek zbytečně zopakoval)
+  if (kresleni?.jenSKreslenim && (image.kind !== "parametric" || !zapis)) return null;
   if (image.kind === "parametric") {
-    return <DiagramView diagram={image.diagram} />;
+    return <DiagramView diagram={image.diagram} kresleni={zapis && kresleni ? { zapis, stupen: kresleni.stupen } : undefined} />;
   }
 
   if (image.kind === "tabulka") {

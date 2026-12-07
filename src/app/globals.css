@@ -1166,3 +1166,26 @@ html[data-vzhled="lava"], .mm-swatch[data-vz="lava"] { --vz-pozadi: radial-gradi
   --nav-bg: rgba(255,255,255,0.95); --input-bg: #ffffff;
   color-scheme: light; color: var(--text-primary);
 }
+
+/* Kreslení nápovědy do obrázku (components/KresleniVrstva.tsx, Karel schválil 7. 12. 2026): oranžové zvýraznění
+   jako rozsvícené zadání, popisky hnědé s bílým lemem, výsledek zelený; nové čáry se dokreslí */
+.kr-svit { stroke: #F59E0B; stroke-opacity: .45; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.kr-oblouk { stroke: #F59E0B; stroke-width: 4.5; fill: none; stroke-linecap: round; }
+.kr-plocha { fill: #F59E0B; fill-opacity: .2; stroke: none; }
+.kr-cara { stroke: #F59E0B; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.kr-pismeno-cara { stroke: #F59E0B; stroke-opacity: .6; stroke-width: 7; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.kr-popis { fill: #B45309; font-weight: 800; font-size: 13px; stroke: #fff; stroke-width: 3.5px; paint-order: stroke; stroke-linejoin: round; }
+.kr-vysledek { fill: #14753A; font-weight: 900; font-size: 15px; stroke: #fff; stroke-width: 4px; paint-order: stroke; stroke-linejoin: round; }
+.kr-pruh { fill: #B45309; font-weight: 800; stroke: #fff; stroke-width: 3px; paint-order: stroke; }
+.kr-pruh-reseni { fill: #14753A; }
+.kr-mezera { stroke: #fff; stroke-width: 12; fill: none; }
+.kr-prekryt { fill: currentColor; font-size: 15px; font-weight: 700; stroke: #fff; stroke-width: 4px; paint-order: stroke; stroke-linejoin: round; }
+.kr-kresli { stroke-dasharray: 1; stroke-dashoffset: 1; animation: kr-kresli .9s ease-out forwards; }
+@keyframes kr-kresli { to { stroke-dashoffset: 0; } }
+.kr-objev { animation: kr-objev .45s ease both; }
+@keyframes kr-objev { from { opacity: 0; } to { opacity: 1; } }
+.kr-skryva [data-k] { transition: opacity .3s; }
+@media (prefers-reduced-motion: reduce) {
+  .kr-kresli { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
+  .kr-objev { animation: none; }
+}

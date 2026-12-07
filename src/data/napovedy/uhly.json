@@ -146,7 +146,7 @@
   ]
  },
  "UHL_D1": {
-  "kam": "Najdi na obrázku daný úhel a vyznačený úhel. Tvoří spolu s příčkou písmeno Z?",
+  "kam": "Najdi daný úhel a vyznačený úhel. Oba leží u příčky, každý u jiné rovnoběžky a na opačné straně příčky.",
   "svit": [
    "rovnoběžné",
    "vyznačeného úhlu (?)"
@@ -161,7 +161,12 @@
    "spravna": 1,
    "ok": "Ano, střídavé úhly jsou shodné: 48°.",
    "chyba": "Střídavé úhly u rovnoběžek (jako písmeno Z) jsou stejně velké."
-  }
+  },
+  "kroky": [
+   "Naproti danému úhlu je vrcholový úhel a ten je stejně velký. Stejně tak naproti otazníku.",
+   "Oba vrcholové úhly leží v rozích písmene Z. Jsou to střídavé úhly a ty jsou u rovnoběžek shodné.",
+   "Vyznačený úhel má 65°."
+  ]
  },
  "UHL_D2": {
   "kam": "Leží vyznačený úhel s daným úhlem vedle sebe na jedné přímce? Pak mají dohromady 180°.",
@@ -465,7 +470,7 @@
   }
  },
  "UHL_L1_07": {
-  "kam": "Střídavé úhly tvoří s příčkou písmeno Z. Jsou u rovnoběžek shodné.",
+  "kam": "Střídavé úhly jsou u rovnoběžek shodné. Tady leží oba vně rovnoběžek, písmeno Z najdeš přes jejich vrcholové úhly.",
   "svit": [
    "rovnoběžné",
    "střídavého úhlu (?)"
@@ -480,7 +485,12 @@
    "spravna": 1,
    "ok": "Ano, střídavé úhly jsou shodné: 62°.",
    "chyba": "Střídavé úhly u rovnoběžek (jako písmeno Z) jsou stejně velké."
-  }
+  },
+  "kroky": [
+   "Naproti danému úhlu je vrcholový úhel a ten je stejně velký. Stejně tak naproti otazníku.",
+   "Oba vrcholové úhly leží v rozích písmene Z. Jsou to střídavé úhly a ty jsou u rovnoběžek shodné.",
+   "Vyznačený úhel má 55°."
+  ]
  },
  "UHL_L1_08": {
   "kam": "Souhlasné úhly leží u obou rovnoběžek na stejném místě (jako písmeno F).",

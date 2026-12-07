@@ -1,6 +1,10 @@
 "use client";
 
+import { useId } from "react";
 import type { Diagram } from "@/types";
+import { oblouk, bodyUhelPricka, bodyTrojuhelnik, bodyObdelnik, bodyMnohouhelnik, bodyKvadr, LICHOBEZNIK, KRUH, PAPRSKY, VALEC, ROVNOBEZNIK } from "@/lib/diagram-geometrie";
+import type { KresleniUlohy } from "@/lib/kresleni";
+import KresleniVrstva, { VYSKA_PRUHU, skrytePopisky } from "./KresleniVrstva";
 
 /**
  * Vykreslí parametrický diagram úlohy jako SVG. Barvy dědí přes currentColor,
@@ -11,7 +15,12 @@ import type { Diagram } from "@/types";
 
 const AKCENT = "#2E6DA4";
 
-export default function DiagramView({ diagram }: { diagram: Diagram }) {
+export default function DiagramView({ diagram, kresleni }: { diagram: Diagram; kresleni?: { zapis: KresleniUlohy; stupen: number } }) {
+  const kreslim = kresleni && kresleni.stupen > 0;
+  const pruh = kreslim && kresleni.stupen >= 2;
+  const skryt = kreslim ? skrytePopisky(kresleni.zapis, kresleni.stupen) : [];
+  // <style> uvnitř SVG platí pro celou stránku – skrývání popisků se omezí jen na tento obrázek
+  const trida = `kr-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   return (
     <div
       className="w-full flex justify-center my-1"
@@ -19,8 +28,11 @@ export default function DiagramView({ diagram }: { diagram: Diagram }) {
       role="img"
       aria-label="Obrázek k úloze"
     >
-      <svg viewBox="0 0 320 210" width="100%" style={{ maxWidth: 340 }}>
+      <svg viewBox={`0 0 320 ${210 + (pruh ? VYSKA_PRUHU : 0)}`} width="100%" style={{ maxWidth: 340 }} className={skryt.length ? `kr-skryva ${trida}` : undefined} data-kresleni={kreslim ? kresleni.stupen : undefined}>
+        {skryt.length > 0 && <style>{skryt.map((k) => `.${trida} [data-k="${k}"]`).join(",") + "{opacity:0}"}</style>}
+        {kreslim && <KresleniVrstva diagram={diagram} zapis={kresleni.zapis} stupen={kresleni.stupen} vrstva="pod" />}
         {renderDiagram(diagram)}
+        {kreslim && <KresleniVrstva diagram={diagram} zapis={kresleni.zapis} stupen={kresleni.stupen} vrstva="nad" />}
       </svg>
     </div>
   );
@@ -46,49 +58,23 @@ function renderDiagram(d: Diagram) {
 }
 
 // ── Oblouk úhlu mezi dvěma rameny (úhly ve stupních) + popisek na ose ─────────
-function Oblouk({ cx, cy, a1, a2, label, r = 18 }: { cx: number; cy: number; a1: number; a2: number; label: string; r?: number }) {
-  const rad = (deg: number) => (deg * Math.PI) / 180;
-  // Nejkratší (menší) úhel mezi rameny — kreslíme právě ten.
-  const d = ((a2 - a1 + 540) % 360) - 180; // -180..180
-  const sweep = d > 0 ? 1 : 0;
-  const A = [cx + r * Math.cos(rad(a1)), cy + r * Math.sin(rad(a1))];
-  const B = [cx + r * Math.cos(rad(a2)), cy + r * Math.sin(rad(a2))];
-  const mid = a1 + d / 2;
-  // Delší popisky (např. „126°30′") posadíme výrazně dál od středu, ať se
-  // netlučou se šikmými rameny (široký popisek v úzkém klínu by je jinak křížil).
-  const dlouhy = label.length > 3;
-  const lr = r + (dlouhy ? 30 : 15);
-  const L = [cx + lr * Math.cos(rad(mid)), cy + lr * Math.sin(rad(mid))];
+// Nejkratší (menší) úhel mezi rameny; delší popisky (např. „126°30′") sedí dál od středu, ať nekříží ramena.
+// Geometrie je v lib/diagram-geometrie.ts (sdílí ji kreslení nápovědy). `k` = jméno popisku pro skrytí při kreslení.
+function Oblouk({ cx, cy, a1, a2, label, r = 18, k }: { cx: number; cy: number; a1: number; a2: number; label: string; r?: number; k?: string }) {
+  const o = oblouk(cx, cy, a1, a2, r, label);
   return (
     <g>
-      <path d={`M ${A[0].toFixed(1)} ${A[1].toFixed(1)} A ${r} ${r} 0 0 ${sweep} ${B[0].toFixed(1)} ${B[1].toFixed(1)}`} fill="none" stroke={AKCENT} strokeWidth="2.5" />
-      <text x={L[0].toFixed(1)} y={L[1].toFixed(1)} fontSize={dlouhy ? "11.5" : "13"} fontWeight="800" fill={AKCENT} stroke="none" textAnchor="middle" dominantBaseline="middle">{label}</text>
+      <path d={o.d} fill="none" stroke={AKCENT} strokeWidth="2.5" />
+      <text data-k={k} x={o.popisek.x.toFixed(1)} y={o.popisek.y.toFixed(1)} fontSize={o.dlouhy ? "11.5" : "13"} fontWeight="800" fill={AKCENT} stroke="none" textAnchor="middle" dominantBaseline="middle">{label}</text>
     </g>
   );
 }
 
 // ── Rovnoběžky p ∥ q proťaté příčkou ─────────────────────────────────────────
 function UhelPricka({ d }: { d: Extract<Diagram, { typ: "uhel_pricka" }> }) {
-  const pY = 70, qY = 150;
-  const Tbot: [number, number] = [120, 190];
-  const Ttop: [number, number] = [230, 30];
-  const xAt = (y: number) => Tbot[0] + ((y - Tbot[1]) / (Ttop[1] - Tbot[1])) * (Ttop[0] - Tbot[0]);
-  const P1: [number, number] = [xAt(pY), pY]; // průsečík s p
-  const P2: [number, number] = [xAt(qY), qY]; // průsečík s q
-  // Úhly ramen (ve stupních, obrazovkové souřadnice y dolů)
-  const ang = (V: [number, number], T: [number, number]) => (Math.atan2(T[1] - V[1], T[0] - V[0]) * 180) / Math.PI;
-  const upP1 = ang(P1, Ttop), downP1 = ang(P1, Tbot);
-  const upP2 = ang(P2, Ttop), downP2 = ang(P2, Tbot);
-  const RIGHT = 0, LEFT = 180;
-
-  // Daný úhel = ostrý vpravo nahoře u P1 (mezi p vpravo a příčkou vzhůru).
-  // Hledaný podle vztahu:
-  const hledany = {
-    souhlasny: { cx: P2[0], cy: P2[1], a1: RIGHT, a2: upP2 },   // stejná poloha u P2
-    stridavy:  { cx: P2[0], cy: P2[1], a1: LEFT, a2: downP2 },  // protilehlý roh u P2
-    vedlejsi:  { cx: P1[0], cy: P1[1], a1: LEFT, a2: upP1 },    // vedlejší (180−daný)
-    vrcholovy: { cx: P1[0], cy: P1[1], a1: LEFT, a2: downP1 },  // vrcholový u P1
-  }[d.hledany];
+  // Daný úhel = ostrý vpravo nahoře u P1 (mezi p vpravo a příčkou vzhůru); hledaný podle vztahu
+  // (souhlasný = stejná poloha u P2, střídavý = protilehlý roh u P2, vedlejší a vrcholový u P1).
+  const { pY, qY, Tbot, Ttop, dany, hledany } = bodyUhelPricka(d.hledany);
 
   return (
     <g stroke="currentColor" strokeWidth="2" fill="none">
@@ -104,9 +90,9 @@ function UhelPricka({ d }: { d: Extract<Diagram, { typ: "uhel_pricka" }> }) {
       <text x="20" y={pY + 4} fontSize="14" fontWeight="700" fill="currentColor" stroke="none">p</text>
       <text x="20" y={qY + 4} fontSize="14" fontWeight="700" fill="currentColor" stroke="none">q</text>
       {/* daný úhel */}
-      <Oblouk cx={P1[0]} cy={P1[1]} a1={RIGHT} a2={upP1} label={`${d.danyUhel}°`} />
+      <Oblouk {...dany} label={`${d.danyUhel}°`} k="dany" />
       {/* hledaný úhel */}
-      <Oblouk cx={hledany.cx} cy={hledany.cy} a1={hledany.a1} a2={hledany.a2} label="?" />
+      <Oblouk {...hledany} label="?" k="hledany" />
     </g>
   );
 }
@@ -117,10 +103,7 @@ function Trojuhelnik({ d }: { d: Extract<Diagram, { typ: "trojuhelnik" }> }) {
   // neznámý a nemůžeme podle něj kreslit), vykresli ho tak, aby vrchol A
   // OPRAVDU svíral 90°, ne jen s textovým „90°" nalepeným na obecný trojúhelník.
   // (Rozšíření na pravý úhel u B/C lze doplnit stejným způsobem, až bude potřeba.)
-  const pravyUhelA = d.alfa === 90 && d.hledany !== "alfa";
-  const A: [number, number] = pravyUhelA ? [60, 175] : [40, 175];
-  const B: [number, number] = pravyUhelA ? [260, 175] : [280, 175];
-  const C: [number, number] = pravyUhelA ? [60, 45] : [150, 40];
+  const { pravyUhelA, A, B, C, popisky: P } = bodyTrojuhelnik(d);
   const uhelLabel = (which: "alfa" | "beta" | "gama", val?: number) =>
     d.hledany === which ? "?" : val !== undefined ? `${val}°` : null;
   return (
@@ -135,48 +118,29 @@ function Trojuhelnik({ d }: { d: Extract<Diagram, { typ: "trojuhelnik" }> }) {
       <text x={B[0] + 6} y={B[1] + 6} fontSize="15" fontWeight="700" fill="currentColor" stroke="none">B</text>
       <text x={C[0] - 4} y={C[1] - 8} fontSize="15" fontWeight="700" fill="currentColor" stroke="none">C</text>
       {/* úhly */}
-      {uhelLabel("alfa", d.alfa) && <text x={A[0] + 26} y={A[1] - 12} fontSize="14" fontWeight="700" fill={AKCENT} stroke="none">{uhelLabel("alfa", d.alfa)}</text>}
-      {uhelLabel("beta", d.beta) && <text x={B[0] - 34} y={B[1] - 12} fontSize="14" fontWeight="700" fill={AKCENT} stroke="none" textAnchor="end">{uhelLabel("beta", d.beta)}</text>}
-      {uhelLabel("gama", d.gama) && <text x={C[0]} y={C[1] + 26} fontSize="14" fontWeight="700" fill={AKCENT} stroke="none" textAnchor="middle">{uhelLabel("gama", d.gama)}</text>}
+      {uhelLabel("alfa", d.alfa) && <text data-k="alfa" x={P.alfa.x} y={P.alfa.y} fontSize="14" fontWeight="700" fill={AKCENT} stroke="none">{uhelLabel("alfa", d.alfa)}</text>}
+      {uhelLabel("beta", d.beta) && <text data-k="beta" x={P.beta.x} y={P.beta.y} fontSize="14" fontWeight="700" fill={AKCENT} stroke="none" textAnchor="end">{uhelLabel("beta", d.beta)}</text>}
+      {uhelLabel("gama", d.gama) && <text data-k="gama" x={P.gama.x} y={P.gama.y} fontSize="14" fontWeight="700" fill={AKCENT} stroke="none" textAnchor="middle">{uhelLabel("gama", d.gama)}</text>}
       {/* strany */}
-      {d.strany?.c && <text x={(A[0] + B[0]) / 2} y={A[1] + 20} fontSize="13" fill="currentColor" stroke="none" textAnchor="middle">{d.strany.c}</text>}
-      {d.strany?.b && <text x={(A[0] + C[0]) / 2 - 14} y={(A[1] + C[1]) / 2} fontSize="13" fill="currentColor" stroke="none" textAnchor="end">{d.strany.b}</text>}
-      {d.strany?.a && <text x={(B[0] + C[0]) / 2 + 14} y={(B[1] + C[1]) / 2} fontSize="13" fill="currentColor" stroke="none">{d.strany.a}</text>}
+      {d.strany?.c && <text data-k="c" x={P.c.x} y={P.c.y} fontSize="13" fill="currentColor" stroke="none" textAnchor="middle">{d.strany.c}</text>}
+      {d.strany?.b && <text data-k="b" x={P.b.x} y={P.b.y} fontSize="13" fill="currentColor" stroke="none" textAnchor="end">{d.strany.b}</text>}
+      {d.strany?.a && <text data-k="a" x={P.a.x} y={P.a.y} fontSize="13" fill="currentColor" stroke="none">{d.strany.a}</text>}
     </g>
   );
-}
-
-// Vytáhne první číslo z popisku kóty ("6 cm" → 6, "3,5 m" → 3.5). Null, když
-// popisek číslo neobsahuje (pak se použije neutrální čtvercový poměr).
-function parseKotaNumber(s?: string): number | null {
-  if (!s) return null;
-  const m = s.match(/-?\d+(?:[.,]\d+)?/);
-  if (!m) return null;
-  return parseFloat(m[0].replace(",", "."));
 }
 
 // ── Obdélník s kótami ────────────────────────────────────────────────────────
 // Poměr stran ODPOVÍDÁ zadaným číslům — čtverec (6×6) se tak i skutečně
 // vykreslí jako čtverec, ne jako obdélník s dosazenými popisky.
 function Obdelnik({ d }: { d: Extract<Diagram, { typ: "obdelnik" }> }) {
-  const wNum = parseKotaNumber(d.sirka);
-  const hNum = parseKotaNumber(d.vyska);
-  const maxW = 200, maxH = 130;
-  let rw = 180, rh = 100; // fallback, když popisek nemá číslo
-  if (wNum && hNum) {
-    const scale = Math.min(maxW / wNum, maxH / hNum);
-    rw = wNum * scale;
-    rh = hNum * scale;
-  }
-  const cx = 160, cy = 108;
-  const x0 = cx - rw / 2, y0 = cy - rh / 2;
+  const { cx, cy, rw, rh, x0, y0 } = bodyObdelnik(d);
   return (
     <g stroke="currentColor" strokeWidth="2" fill="none">
       <rect x={x0} y={y0} width={rw} height={rh} fill={`${AKCENT}14`} />
       {/* kóta šířky */}
-      <text x={cx} y={y0 + rh + 20} fontSize="14" fontWeight="600" fill={AKCENT} stroke="none" textAnchor="middle">{d.sirka}</text>
+      <text data-k="sirka" x={cx} y={y0 + rh + 20} fontSize="14" fontWeight="600" fill={AKCENT} stroke="none" textAnchor="middle">{d.sirka}</text>
       {/* kóta výšky */}
-      <text x={x0 - 12} y={cy} fontSize="14" fontWeight="600" fill={AKCENT} stroke="none" textAnchor="middle" transform={`rotate(-90 ${x0 - 12} ${cy})`}>{d.vyska}</text>
+      <text data-k="vyska" x={x0 - 12} y={cy} fontSize="14" fontWeight="600" fill={AKCENT} stroke="none" textAnchor="middle" transform={`rotate(-90 ${x0 - 12} ${cy})`}>{d.vyska}</text>
     </g>
   );
 }
@@ -184,35 +148,33 @@ function Obdelnik({ d }: { d: Extract<Diagram, { typ: "obdelnik" }> }) {
 // ── Lichoběžník se základnami a ∥ c a výškou v ───────────────────────────────
 function Lichobeznik({ d }: { d: Extract<Diagram, { typ: "lichobeznik" }> }) {
   // Rovnoramenný obrys: dolní základna širší, horní vycentrovaná.
-  const yTop = 60, yBot = 160;
-  const botL = 45, botR = 275;
-  const topL = 95, topR = 225;
+  const { yTop, yBot, botL, botR, topL, topR } = LICHOBEZNIK;
   return (
     <g stroke="currentColor" strokeWidth="2" fill="none">
       <polygon points={`${botL},${yBot} ${botR},${yBot} ${topR},${yTop} ${topL},${yTop}`} fill={`${AKCENT}14`} />
       {/* horní základna c */}
-      {d.c && <text x={(topL + topR) / 2} y={yTop - 8} fontSize="13" fontWeight="600" fill={AKCENT} stroke="none" textAnchor="middle">{d.c}</text>}
+      {d.c && <text data-k="c" x={(topL + topR) / 2} y={yTop - 8} fontSize="13" fontWeight="600" fill={AKCENT} stroke="none" textAnchor="middle">{d.c}</text>}
       {/* dolní základna a */}
-      {d.a && <text x={(botL + botR) / 2} y={yBot + 18} fontSize="13" fontWeight="600" fill={AKCENT} stroke="none" textAnchor="middle">{d.a}</text>}
+      {d.a && <text data-k="a" x={(botL + botR) / 2} y={yBot + 18} fontSize="13" fontWeight="600" fill={AKCENT} stroke="none" textAnchor="middle">{d.a}</text>}
       {/* výška v — svislá čárkovaná kóta uvnitř */}
       {d.vyska && (
         <>
           <line x1={topL} y1={yTop} x2={topL} y2={yBot} strokeWidth="1.3" strokeDasharray="4 3" stroke={AKCENT} />
           {/* popisek dovnitř vpravo od čárkované čáry — mimo levé rameno */}
-          <text x={topL + 8} y={(yTop + yBot) / 2} fontSize="13" fontWeight="600" fill={AKCENT} stroke="none" textAnchor="start" dominantBaseline="middle">{d.vyska}</text>
+          <text data-k="v" x={topL + 8} y={(yTop + yBot) / 2} fontSize="13" fontWeight="600" fill={AKCENT} stroke="none" textAnchor="start" dominantBaseline="middle">{d.vyska}</text>
         </>
       )}
       {/* levé rameno d */}
-      {d.d && <text x={(botL + topL) / 2 - 8} y={(yTop + yBot) / 2} fontSize="12" fill="currentColor" stroke="none" textAnchor="end" dominantBaseline="middle">{d.d}</text>}
+      {d.d && <text data-k="d" x={(botL + topL) / 2 - 8} y={(yTop + yBot) / 2} fontSize="12" fill="currentColor" stroke="none" textAnchor="end" dominantBaseline="middle">{d.d}</text>}
       {/* pravé rameno b */}
-      {d.b && <text x={(botR + topR) / 2 + 8} y={(yTop + yBot) / 2} fontSize="12" fill="currentColor" stroke="none" dominantBaseline="middle">{d.b}</text>}
+      {d.b && <text data-k="b" x={(botR + topR) / 2 + 8} y={(yTop + yBot) / 2} fontSize="12" fill="currentColor" stroke="none" dominantBaseline="middle">{d.b}</text>}
     </g>
   );
 }
 
 // ── Kruh s poloměrem nebo průměrem ───────────────────────────────────────────
 function Kruh({ d }: { d: Extract<Diagram, { typ: "kruh" }> }) {
-  const cx = 160, cy = 108, r = 72;
+  const { cx, cy, r } = KRUH;
   return (
     <g stroke="currentColor" strokeWidth="2" fill="none">
       <circle cx={cx} cy={cy} r={r} fill={`${AKCENT}14`} />
@@ -221,13 +183,13 @@ function Kruh({ d }: { d: Extract<Diagram, { typ: "kruh" }> }) {
         <>
           {/* průměr — vodorovná úsečka přes střed */}
           <line x1={cx - r} y1={cy} x2={cx + r} y2={cy} strokeWidth="1.6" stroke={AKCENT} />
-          <text x={cx} y={cy - 8} fontSize="13" fontWeight="600" fill={AKCENT} stroke="none" textAnchor="middle">{d.prumer}</text>
+          <text data-k="d" x={cx} y={cy - 8} fontSize="13" fontWeight="600" fill={AKCENT} stroke="none" textAnchor="middle">{d.prumer}</text>
         </>
       ) : d.polomer ? (
         <>
           {/* poloměr — úsečka ze středu doprava */}
           <line x1={cx} y1={cy} x2={cx + r} y2={cy} strokeWidth="1.6" stroke={AKCENT} />
-          <text x={cx + r / 2} y={cy - 8} fontSize="13" fontWeight="600" fill={AKCENT} stroke="none" textAnchor="middle">{d.polomer}</text>
+          <text data-k="r" x={cx + r / 2} y={cy - 8} fontSize="13" fontWeight="600" fill={AKCENT} stroke="none" textAnchor="middle">{d.polomer}</text>
         </>
       ) : null}
     </g>
@@ -373,34 +335,17 @@ function SloupcovyGraf({ d }: { d: Extract<Diagram, { typ: "sloupce" }> }) {
 
 // ── Mnohoúhelník s vnitřními úhly ────────────────────────────────────────────
 // Vrcholy z předlohy (schéma, ne k měřítku); úhly nese popisek, null = „?".
-const MNOHO_PRESETY: Record<number, [number, number][]> = {
-  3: [[160, 40], [280, 175], [40, 175]],
-  4: [[58, 64], [252, 48], [276, 168], [44, 178]],
-  5: [[160, 34], [286, 118], [236, 186], [84, 186], [34, 118]],
-  6: [[110, 40], [210, 40], [286, 108], [210, 176], [110, 176], [34, 108]],
-};
-
 function Mnohouhelnik({ d }: { d: Extract<Diagram, { typ: "mnohouhelnik" }> }) {
-  const n = d.uhly.length;
-  const V = MNOHO_PRESETY[n] ??
-    d.uhly.map((_, i) => {
-      const a = (-90 + (360 / n) * i) * (Math.PI / 180);
-      return [160 + 120 * Math.cos(a), 108 + 84 * Math.sin(a)] as [number, number];
-    });
-  const cx = V.reduce((s, p) => s + p[0], 0) / n;
-  const cy = V.reduce((s, p) => s + p[1], 0) / n;
+  const { V, popisky } = bodyMnohouhelnik(d.uhly);
 
   return (
     <g stroke="currentColor" strokeWidth="2" fill="none">
       <polygon points={V.map((p) => `${p[0]},${p[1]}`).join(" ")} fill={`${AKCENT}14`} />
-      {V.map((p, i) => {
+      {popisky.map((l, i) => {
         // popisek úhlu posunutý od vrcholu ke středu
-        const dx = cx - p[0], dy = cy - p[1];
-        const len = Math.hypot(dx, dy) || 1;
-        const lx = p[0] + (dx / len) * 30, ly = p[1] + (dy / len) * 30;
         const u = d.uhly[i];
         return (
-          <text key={`u${i}`} x={lx.toFixed(1)} y={(ly + 4).toFixed(1)} fontSize="13" fontWeight="700" fill={AKCENT} stroke="none" textAnchor="middle">
+          <text key={`u${i}`} data-k={`u:${i}`} x={l.x.toFixed(1)} y={l.y.toFixed(1)} fontSize="13" fontWeight="700" fill={AKCENT} stroke="none" textAnchor="middle">
             {u === null ? "?" : `${u}°`}
           </text>
         );
@@ -416,39 +361,9 @@ function Teleso({ d }: { d: Extract<Diagram, { typ: "teleso" }> }) {
 }
 
 function Kvadr({ d }: { d: Extract<Diagram, { typ: "teleso" }> }) {
-  const krychle = d.tvar === "krychle";
-  const aL = krychle ? d.a : d.a;              // šířka (krychle: hrana)
-  const bL = krychle ? d.a : d.b;              // hloubka
-  const cL = krychle ? d.a : d.c;              // výška
-
-  // Rozměry stěn ODPOVÍDAJÍ zadaným číslům — krychle (a=a=a) tak i vizuálně
-  // vypadá jako krychle (čtvercová přední stěna), ne jako obecný kvádr se
-  // stejnými popisky nalepenými na fixní tvar (stejná třída chyby jako dřív
-  // u Obdelnik — viz parseKotaNumber výše).
-  const aNum = parseKotaNumber(aL), bNum = parseKotaNumber(bL), cNum = parseKotaNumber(cL);
-  const maxFW = 150, maxFH = 95;
-  let fw = 132, fh = 96, depLen = 48.8; // fallback = původní fixní proporce
-  if (aNum && cNum) {
-    const scale = Math.min(maxFW / aNum, maxFH / cNum);
-    fw = aNum * scale;
-    fh = cNum * scale;
-    // Hloubka: stejné měřítko jako přední stěna, ale mírně omezené, ať
-    // šikmá projekce zůstane čitelná i pro hodně "hluboké" kvádry.
-    if (bNum) depLen = Math.min(Math.max(bNum * scale, 28), 68);
-  }
-  const depAngleRad = Math.atan2(-28, 40); // původní úhel odsazení (~35° nahoru-vpravo)
-  const dep: [number, number] = [depLen * Math.cos(depAngleRad), depLen * Math.sin(depAngleRad)];
-
-  // Vycentrovat celý tvar (přední stěna + odsazení) do plátna.
-  const totalW = fw + dep[0], totalH = fh - dep[1];
-  const FTL: [number, number] = [160 - totalW / 2, 100 - totalH / 2 - dep[1]];
-  const FTR: [number, number] = [FTL[0] + fw, FTL[1]];
-  const FBR: [number, number] = [FTL[0] + fw, FTL[1] + fh];
-  const FBL: [number, number] = [FTL[0], FTL[1] + fh];
-  const BTL: [number, number] = [FTL[0] + dep[0], FTL[1] + dep[1]];
-  const BTR: [number, number] = [FTR[0] + dep[0], FTR[1] + dep[1]];
-  const BBR: [number, number] = [FBR[0] + dep[0], FBR[1] + dep[1]];
-  const BBL: [number, number] = [FBL[0] + dep[0], FBL[1] + dep[1]];
+  // Rozměry stěn ODPOVÍDAJÍ zadaným číslům — krychle (a=a=a) tak i vizuálně vypadá jako krychle
+  // (čtvercová přední stěna), ne jako obecný kvádr s nalepenými popisky. Body v lib/diagram-geometrie.ts.
+  const { aL, bL, cL, FTL, FTR, FBR, FBL, BTL, BTR, BBR, BBL, popisky } = bodyKvadr(d);
   const pts = (arr: [number, number][]) => arr.map((p) => `${p[0]},${p[1]}`).join(" ");
   return (
     <g stroke="currentColor" strokeWidth="2" fill="none">
@@ -463,34 +378,24 @@ function Kvadr({ d }: { d: Extract<Diagram, { typ: "teleso" }> }) {
       <polygon points={pts([FTR, FBR, BBR, BTR])} fill={`${AKCENT}18`} />
       <polygon points={pts([FTL, FTR, FBR, FBL])} fill={`${AKCENT}0c`} />
       {/* kóty šířky a výšky — přímo pod/vedle hrany, jednoznačné samy o sobě */}
-      {aL && <text x={(FBL[0] + FBR[0]) / 2} y={FBL[1] + 17} fontSize="13" fontWeight="600" fill={AKCENT} stroke="none" textAnchor="middle">{aL}</text>}
-      {cL && <text x={FBL[0] - 7} y={(FTL[1] + FBL[1]) / 2 + 4} fontSize="13" fontWeight="600" fill={AKCENT} stroke="none" textAnchor="end">{cL}</text>}
+      {aL && <text data-k="a" x={popisky.a.x} y={popisky.a.y} fontSize="13" fontWeight="600" fill={AKCENT} stroke="none" textAnchor="middle">{aL}</text>}
+      {cL && <text data-k="c" x={popisky.c.x} y={popisky.c.y} fontSize="13" fontWeight="600" fill={AKCENT} stroke="none" textAnchor="end">{cL}</text>}
       {/* hloubka: popisek OTOČENÝ podél směru hrany FTR–BTR — stejná konvence
           jako u výšky Obdelnik (otočený text = "jede" po hraně, kterou
           popisuje). Barevná hrana i kótovací čára s vynášecími čarami
           (předchozí pokusy) na malém mobilním displeji nestačily. Otočený
           text vizuálně kopíruje přesně tu jednu šikmou čáru, takže je
           jednoznačné, ke které patří, i bez dalších pomocných prvků. */}
-      {bL && (() => {
-        const angleDeg = (Math.atan2(dep[1], dep[0]) * 180) / Math.PI;
-        // levá hloubková hrana (FTL–BTL) místo pravé — vlevo nahoře je v obrázku
-        // volné místo, vpravo nahoře to koliduje s rohem karty/rámečkem
-        const mid: [number, number] = [(FTL[0] + BTL[0]) / 2, (FTL[1] + BTL[1]) / 2];
-        const eLen = Math.hypot(dep[0], dep[1]) || 1;
-        const ux = dep[0] / eLen, uy = dep[1] / eLen;
-        const perp: [number, number] = [uy, -ux]; // kolmo vlevo-nahoru, pryč od tělesa
-        const lx = mid[0] + perp[0] * 20, ly = mid[1] + perp[1] * 20;
-        return (
-          <text x={lx} y={ly} fontSize="13" fontWeight="700" fill={AKCENT} stroke="none" textAnchor="middle" transform={`rotate(${angleDeg.toFixed(1)} ${lx} ${ly})`}>{bL}</text>
-        );
-      })()}
+      {bL && (
+        <text data-k="b" x={popisky.b.x} y={popisky.b.y} fontSize="13" fontWeight="700" fill={AKCENT} stroke="none" textAnchor="middle" transform={`rotate(${(popisky.b.rotate ?? 0).toFixed(1)} ${popisky.b.x} ${popisky.b.y})`}>{bL}</text>
+      )}
     </g>
   );
 }
 
 // ── Rovnoběžník ABCD s úhly (styl CERMAT, i vnější 4α) ───────────────────────
 function Rovnobeznik({ d }: { d: Extract<Diagram, { typ: "rovnobeznik" }> }) {
-  const A: [number, number] = [60, 150], B: [number, number] = [210, 150], C: [number, number] = [258, 66], D: [number, number] = [108, 66];
+  const { A, B, C, D } = ROVNOBEZNIK;
   const ang = (from: [number, number], to: [number, number]) => (Math.atan2(to[1] - from[1], to[0] - from[0]) * 180) / Math.PI;
   const u = d.uhly ?? {};
   return (
@@ -503,12 +408,12 @@ function Rovnobeznik({ d }: { d: Extract<Diagram, { typ: "rovnobeznik" }> }) {
       <text x={C[0] + 5} y={C[1] - 4} fontSize="14" fontWeight="700" fill="currentColor" stroke="none">C</text>
       <text x={D[0] - 14} y={D[1] - 4} fontSize="14" fontWeight="700" fill="currentColor" stroke="none">D</text>
       {/* vnitřní úhly */}
-      {u.A && <Oblouk cx={A[0]} cy={A[1]} a1={ang(A, B)} a2={ang(A, D)} label={u.A} r={20} />}
-      {u.B && <Oblouk cx={B[0]} cy={B[1]} a1={ang(B, A)} a2={ang(B, C)} label={u.B} r={20} />}
-      {u.C && <Oblouk cx={C[0]} cy={C[1]} a1={ang(C, B)} a2={ang(C, D)} label={u.C} r={20} />}
-      {u.D && <Oblouk cx={D[0]} cy={D[1]} a1={ang(D, A)} a2={ang(D, C)} label={u.D} r={20} />}
+      {u.A && <Oblouk cx={A[0]} cy={A[1]} a1={ang(A, B)} a2={ang(A, D)} label={u.A} r={20} k="A" />}
+      {u.B && <Oblouk cx={B[0]} cy={B[1]} a1={ang(B, A)} a2={ang(B, C)} label={u.B} r={20} k="B" />}
+      {u.C && <Oblouk cx={C[0]} cy={C[1]} a1={ang(C, B)} a2={ang(C, D)} label={u.C} r={20} k="C" />}
+      {u.D && <Oblouk cx={D[0]} cy={D[1]} a1={ang(D, A)} a2={ang(D, C)} label={u.D} r={20} k="D" />}
       {/* vnější úhel u A (mezi prodlouženou základnou a AD) */}
-      {d.vnejsiA && <Oblouk cx={A[0]} cy={A[1]} a1={180} a2={ang(A, D)} label={d.vnejsiA} r={26} />}
+      {d.vnejsiA && <Oblouk cx={A[0]} cy={A[1]} a1={180} a2={ang(A, D)} label={d.vnejsiA} r={26} k="vnejsiA" />}
     </g>
   );
 }
@@ -583,7 +488,7 @@ function Figuralni({ d }: { d: Extract<Diagram, { typ: "figuralni" }> }) {
 
 // ── Přímky/paprsky jedním bodem (těžší úhly) ─────────────────────────────────
 function Paprsky({ d }: { d: Extract<Diagram, { typ: "paprsky" }> }) {
-  const cx = 160, cy = 108, R = 88;
+  const { cx, cy, R } = PAPRSKY;
   const rad = (deg: number) => (deg * Math.PI) / 180;
   const at = (deg: number, rr: number): [number, number] => [cx + rr * Math.cos(rad(deg)), cy + rr * Math.sin(rad(deg))];
   return (
@@ -610,14 +515,14 @@ function Paprsky({ d }: { d: Extract<Diagram, { typ: "paprsky" }> }) {
           const corner: [number, number] = [p1[0] + p2[0] - cx, p1[1] + p2[1] - cy];
           return <path key={`u${i}`} d={`M ${p1[0].toFixed(1)} ${p1[1].toFixed(1)} L ${corner[0].toFixed(1)} ${corner[1].toFixed(1)} L ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`} stroke={AKCENT} strokeWidth="1.6" />;
         }
-        return <Oblouk key={`u${i}`} cx={cx} cy={cy} a1={a1} a2={a2} label={u.popis} r={u.r ?? 20} />;
+        return <Oblouk key={`u${i}`} cx={cx} cy={cy} a1={a1} a2={a2} label={u.popis} r={u.r ?? 20} k={`uhel:${i}`} />;
       })}
     </g>
   );
 }
 
 function Valec({ d }: { d: Extract<Diagram, { typ: "teleso" }> }) {
-  const cx = 150, topY = 56, botY = 152, rx = 62, ry = 17;
+  const { cx, topY, botY, rx, ry } = VALEC;
   return (
     <g stroke="currentColor" strokeWidth="2" fill="none">
       {/* plášť */}
@@ -634,11 +539,11 @@ function Valec({ d }: { d: Extract<Diagram, { typ: "teleso" }> }) {
           <line x1={cx} y1={topY} x2={cx + rx} y2={topY} strokeWidth="1.5" stroke={AKCENT} />
           <circle cx={cx} cy={topY} r="2" fill="currentColor" stroke="none" />
           {/* poloměr: popisek nad horní podstavu, mimo elipsu (jinak se překrývá) */}
-          <text x={cx} y={topY - ry - 5} fontSize="12.5" fontWeight="600" fill={AKCENT} stroke="none" textAnchor="middle">{d.r}</text>
+          <text data-k="r" x={cx} y={topY - ry - 5} fontSize="12.5" fontWeight="600" fill={AKCENT} stroke="none" textAnchor="middle">{d.r}</text>
         </>
       )}
       {/* výška */}
-      {d.v && <text x={cx + rx + 8} y={(topY + botY) / 2 + 4} fontSize="12.5" fontWeight="600" fill={AKCENT} stroke="none" textAnchor="start">{d.v}</text>}
+      {d.v && <text data-k="v" x={cx + rx + 8} y={(topY + botY) / 2 + 4} fontSize="12.5" fontWeight="600" fill={AKCENT} stroke="none" textAnchor="start">{d.v}</text>}
     </g>
   );
 }
