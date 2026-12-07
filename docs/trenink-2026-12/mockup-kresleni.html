@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MateMax – nápověda, která kreslí do obrázku (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#0D1B3E; --fial:#5B55D6; --fial2:#4741B8; --bublina:#ECEBFC; --hrana:#DDE2EF; --akcent:#2E6DA4; --fix:#F59E0B; --fix-svetla:#FFE7B8; --zelena:#14753A; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"DM Sans",system-ui,sans-serif; color:var(--navy); background:#F4F5FB; }
+  .obal { max-width:1180px; margin:0 auto; padding:24px 16px 60px; }
+  h1 { font-size:28px; font-weight:900; margin:0 0 8px; }
+  .uvod { max-width:760px; font-size:16px; line-height:1.55; }
+  .uvod p { margin:0 0 10px; }
+  .pruh { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:18px 0 24px; padding:12px 14px; background:#fff; border:1px solid var(--hrana); border-radius:16px; }
+  .pruh b { font-size:14px; }
+  .prepinac { display:inline-flex; background:var(--bublina); border-radius:999px; padding:3px; }
+  .prepinac button { border:0; background:transparent; font:inherit; font-weight:800; font-size:14px; color:var(--fial2); padding:8px 14px; border-radius:999px; cursor:pointer; }
+  .prepinac button.aktivni { background:var(--fial); color:#fff; }
+  .mrizka { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:20px; }
+  .karta { background:#fff; border-radius:24px; box-shadow:0 2px 14px rgba(13,27,62,.07); padding:18px 16px 16px; display:flex; flex-direction:column; gap:12px; }
+  .stitek { align-self:flex-start; font-size:13px; font-weight:800; color:var(--fial2); background:#EDEBFF; padding:5px 12px; border-radius:999px; }
+  .zadani { font-size:17px; font-weight:800; line-height:1.4; margin:0; }
+  .obr { color:var(--navy); display:flex; justify-content:center; }
+  .obr svg { width:100%; max-width:340px; overflow:visible; }
+  .stupen { border:1px solid var(--hrana); border-radius:16px; padding:12px; display:flex; flex-direction:column; gap:8px; min-height:118px; }
+  .stupen .nad { font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--fial); }
+  .radek { display:flex; gap:10px; align-items:flex-start; }
+  .hex { width:34px; height:34px; flex-shrink:0; }
+  .bublina { background:var(--bublina); border-radius:4px 14px 14px 14px; padding:8px 12px; font-size:14.5px; line-height:1.4; margin:0; }
+  .bublina.vysl { background:var(--zelena); color:#fff; font-weight:800; border-radius:12px; }
+  .tlacitka { display:flex; gap:8px; }
+  .napovez { flex:1; border:0; border-radius:14px; background:var(--bublina); color:var(--fial2); font:inherit; font-weight:800; font-size:15px; padding:12px 14px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; }
+  .napovez:disabled { opacity:.55; cursor:default; }
+  .tecky { display:inline-flex; gap:4px; }
+  .tecky i { width:7px; height:7px; border-radius:50%; background:#C9C6F2; }
+  .tecky i.on { background:var(--fial); }
+  .znovu { border:1px solid var(--hrana); background:#fff; border-radius:14px; font:inherit; font-weight:700; font-size:14px; padding:0 14px; cursor:pointer; color:var(--navy); }
+  .poznamka { font-size:13px; color:#55607A; line-height:1.45; margin:0; }
+
+  /* Vrstvy kreslení: stupeň N ukáže vrstvy s1..sN */
+  .vrstva { opacity:0; transition:opacity .35s; }
+  .k[data-st="1"] .s1, .k[data-st="2"] .s1, .k[data-st="3"] .s1, .k[data-st="4"] .s1 { opacity:1; }
+  .k[data-st="2"] .s2, .k[data-st="3"] .s2, .k[data-st="4"] .s2 { opacity:1; }
+  .k[data-st="3"] .s3, .k[data-st="4"] .s3 { opacity:1; }
+  .k[data-st="4"] .s4 { opacity:1; }
+  .k[data-st="4"] .skryj4 { opacity:0; }
+  .k[data-st="3"] .skryj3, .k[data-st="4"] .skryj3 { opacity:0; }
+  .skryj1, .skryj3, .skryj4 { transition:opacity .35s; }
+  .k:not([data-st="0"]) .skryj1 { opacity:0; }
+  .fix { stroke:var(--fix); stroke-opacity:.42; stroke-width:9; stroke-linecap:round; fill:none; }
+  .fix-oblouk { stroke:var(--fix); stroke-width:4.5; fill:none; }
+  .cara { stroke:var(--fix); stroke-width:3; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+  .cara-tl { stroke:var(--fix); stroke-opacity:.55; stroke-width:7; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+  .popis { fill:#B45309; font-weight:800; font-size:13px; stroke:#fff; stroke-width:3.5px; paint-order:stroke; }
+  .popis-zel { fill:var(--zelena); font-weight:900; font-size:15px; stroke:#fff; stroke-width:4px; paint-order:stroke; }
+  .vypln { fill:var(--fix); fill-opacity:.2; stroke:none; }
+
+  /* Varianta A: kreslí se postupně (jako tužkou) */
+  .anim .k .kresli { stroke-dasharray:1; stroke-dashoffset:1; }
+  .anim .k[data-st="1"] .s1 .kresli, .anim .k[data-st="2"] .s1 .kresli, .anim .k[data-st="3"] .s1 .kresli, .anim .k[data-st="4"] .s1 .kresli,
+  .anim .k[data-st="2"] .s2 .kresli, .anim .k[data-st="3"] .s2 .kresli, .anim .k[data-st="4"] .s2 .kresli,
+  .anim .k[data-st="3"] .s3 .kresli, .anim .k[data-st="4"] .s3 .kresli,
+  .anim .k[data-st="4"] .s4 .kresli { animation:kresli .9s ease-out forwards; }
+  .anim .k .s2 .kresli.pozde, .anim .k .s3 .kresli.pozde { animation-delay:.7s; }
+  @keyframes kresli { to { stroke-dashoffset:0; } }
+  .anim .k[data-st="1"] .s1 .puls { animation:puls 1.2s ease-in-out 2; transform-box:fill-box; transform-origin:center; }
+  @keyframes puls { 50% { opacity:.35; } }
+  .anim .k .s3 .preklop { transform-box:fill-box; transition:transform .9s ease-in-out .4s; }
+  .k[data-st="3"] .preklop.l, .k[data-st="4"] .preklop.l { }
+
+  .otazky { margin-top:34px; background:#fff; border-radius:24px; padding:22px 20px; box-shadow:0 2px 14px rgba(13,27,62,.07); }
+  .otazky h2 { margin:0 0 6px; font-size:22px; font-weight:900; }
+  .otazka { border-top:1px solid var(--hrana); padding:16px 0 4px; }
+  .otazka h3 { margin:0 0 8px; font-size:17px; font-weight:800; }
+  .otazka p, .otazka li { font-size:15px; line-height:1.5; }
+  .otazka ol { margin:6px 0 0; padding-left:22px; }
+  .dop { display:inline-block; font-size:12px; font-weight:800; color:#fff; background:var(--zelena); border-radius:999px; padding:2px 9px; margin-left:6px; vertical-align:middle; }
+  .cisla { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0 0; }
+  .cisla div { background:#F3F5FB; border-radius:14px; padding:10px 14px; font-size:14px; }
+  .cisla b { display:block; font-size:22px; font-weight:900; }
+</style>
+</head>
+<body>
+<div class="obal">
+  <h1>Nápověda, která kreslí do obrázku</h1>
+  <div class="uvod">
+    <p><b>Co to je:</b> U úloh s obrázkem (úhly, geometrie) dnes nápověda jen píše. Žák pak musí sám najít, o kterou čáru nebo úhel v obrázku jde. Nově bude každý stupeň nápovědy kreslit přímo do obrázku úlohy: 1. stupeň zvýrazní, kam se dívat, 2. dokreslí pomocnou čáru, 3. ukáže celý postup v obrázku, 4. zapíše výsledek.</p>
+    <p><b>Jak si to vyzkoušet:</b> U každé úlohy klepej na „Napověz víc“. Jsou to skutečné úlohy z appky s texty nápověd, které už v appce jsou. Pod bublinou bude dál „Zkus sám“ a kroky postupu jako dnes; tady jsou vynechané, aby bylo vidět hlavně kreslení.</p>
+  </div>
+
+  <div class="pruh">
+    <b>Jak se má kreslit:</b>
+    <div class="prepinac" role="group" aria-label="Varianta kreslení">
+      <button type="button" class="aktivni" data-varianta="anim">A) Kreslí se postupně, jako tužkou</button>
+      <button type="button" data-varianta="hned">B) Objeví se hned</button>
+    </div>
+  </div>
+
+  <div class="mrizka" id="mrizka">
+
+    <!-- 1) Vedlejší úhly – obrázek z paprsků -->
+    <article class="karta k" data-st="0" data-texty='[
+      "",
+      "Úhel 55° a α leží vedle sebe na přímce p. Kolik mají dohromady?",
+      "Takhle začni: oba úhly spolu vyplní půlkruh nad přímkou p. To je přímý úhel, má 180°.",
+      "Celý postup: α = 180° − 55°. Poslední krok dopočítej sám.",
+      "α = 125°"]'>
+      <span class="stitek">Úhly · Vedlejší úhly</span>
+      <p class="zadani">Na přímce p leží úhel 55° a vedle něj úhel α. Jak velký je vedlejší úhel α?</p>
+      <div class="obr"><svg viewBox="0 0 320 210" aria-label="Obrázek k úloze">
+        <g class="vrstva s1"><line class="fix kresli" pathLength="1" x1="72" y1="108" x2="248" y2="108"/></g>
+        <g class="vrstva s3"><path class="vypln" d="M160 108 L194.4 58.9 A60 60 0 0 0 100 108 Z"/></g>
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="160" y1="108" x2="248" y2="108"/><line x1="160" y1="108" x2="72" y2="108"/>
+          <line x1="160" y1="108" x2="210.5" y2="35.9"/><line x1="160" y1="108" x2="109.5" y2="180.1"/>
+        </g>
+        <text x="258" y="112" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle">p</text>
+        <text x="216" y="31" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle">r</text>
+        <circle cx="160" cy="108" r="2.5" fill="currentColor"/>
+        <path d="M182 108 A22 22 0 0 0 172.6 90" fill="none" stroke="#2E6DA4" stroke-width="2.5"/>
+        <text x="193" y="91" font-size="13" font-weight="800" fill="#2E6DA4" text-anchor="middle" dominant-baseline="middle">55°</text>
+        <path d="M177.2 83.4 A30 30 0 0 0 130 108" fill="none" stroke="#2E6DA4" stroke-width="2.5"/>
+        <text class="skryj4" x="139" y="68" font-size="13" font-weight="800" fill="#2E6DA4" text-anchor="middle" dominant-baseline="middle">α</text>
+        <g class="vrstva s1"><path class="fix-oblouk puls" d="M182 108 A22 22 0 0 0 172.6 90"/></g>
+        <g class="vrstva s2"><path class="cara kresli" pathLength="1" d="M220 108 A60 60 0 0 0 100 108"/><text class="popis" x="160" y="40" text-anchor="middle">180°</text></g>
+        <g class="vrstva s3"><text class="popis skryj4" x="60" y="62" text-anchor="middle">α = 180° − 55°</text></g>
+        <g class="vrstva s4"><text class="popis-zel" x="139" y="68" text-anchor="middle" dominant-baseline="middle">125°</text></g>
+      </svg></div>
+      <div class="stupen"><span class="nad">Nápověda se otevře po klepnutí</span><div class="radek"><svg class="hex" viewBox="0 0 48 48"><polygon points="24,3 43,14 43,34 24,45 5,34 5,14" fill="#5B55D6"/><circle cx="18.8" cy="21.8" r="2.4" fill="#fff"/><circle cx="30.8" cy="21.8" r="2.4" fill="#fff"/><path d="M18 29 q6 5 12 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><p class="bublina">Když si nevíš rady, klepni na Napověz víc.</p></div></div>
+      <div class="tlacitka"><button type="button" class="napovez"><span>💡 Napověz víc</span><span class="tecky"><i></i><i></i><i></i><i></i></span></button><button type="button" class="znovu">Znovu</button></div>
+    </article>
+
+    <!-- 2) Střídavé úhly – rovnoběžky s příčkou -->
+    <article class="karta k" data-st="0" data-texty='[
+      "",
+      "Najdi daný úhel 65° a vyznačený úhel. Oba leží u příčky, každý u jiné rovnoběžky.",
+      "Takhle začni: naproti úhlu 65° je vrcholový úhel a ten je stejně velký. Stejně tak naproti otazníku.",
+      "Teď obtáhni písmeno Z: oba vrcholové úhly leží v jeho rozích. Úhly v rozích Z (střídavé) jsou shodné. Kolik tedy má otazník?",
+      "Vyznačený úhel má 65°."]'>
+      <span class="stitek">Úhly · Rovnoběžky</span>
+      <p class="zadani">Přímky p a q jsou rovnoběžné. Urči velikost vyznačeného úhlu (?).</p>
+      <div class="obr"><svg viewBox="0 0 320 210" aria-label="Obrázek k úloze">
+        <g class="vrstva s1 skryj3"><line class="fix kresli" pathLength="1" x1="30" y1="70" x2="295" y2="70"/><line class="fix kresli" pathLength="1" x1="30" y1="150" x2="295" y2="150"/></g>
+        <g class="vrstva s3"><path class="cara-tl kresli" pathLength="1" d="M40 70 L202.5 70 L147.5 150 L290 150"/></g>
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="30" y1="70" x2="295" y2="70"/><line x1="30" y1="150" x2="295" y2="150"/>
+          <line x1="120" y1="190" x2="230" y2="30"/>
+          <path d="M285 66 l8 4 l-8 4"/><path d="M285 146 l8 4 l-8 4"/>
+        </g>
+        <text x="20" y="74" font-size="14" font-weight="700" fill="currentColor">p</text>
+        <text x="20" y="154" font-size="14" font-weight="700" fill="currentColor">q</text>
+        <path d="M220.5 70 A18 18 0 0 0 212.7 55.2" fill="none" stroke="#2E6DA4" stroke-width="2.5"/>
+        <text x="232" y="55" font-size="13" font-weight="800" fill="#2E6DA4" text-anchor="middle" dominant-baseline="middle">65°</text>
+        <path d="M129.5 150 A18 18 0 0 0 137.3 164.8" fill="none" stroke="#2E6DA4" stroke-width="2.5"/>
+        <text class="skryj4" x="118" y="166" font-size="13" font-weight="800" fill="#2E6DA4" text-anchor="middle" dominant-baseline="middle">?</text>
+        <g class="vrstva s1"><path class="fix-oblouk puls" d="M220.5 70 A18 18 0 0 0 212.7 55.2"/><path class="fix-oblouk puls" d="M129.5 150 A18 18 0 0 0 137.3 164.8"/></g>
+        <g class="vrstva s2">
+          <path class="fix-oblouk kresli" pathLength="1" d="M184.5 70 A18 18 0 0 0 192.3 84.8"/>
+          <text class="popis" x="172" y="86" text-anchor="middle" dominant-baseline="middle">65°</text>
+          <path class="fix-oblouk kresli pozde" pathLength="1" d="M157.7 135.2 A18 18 0 0 1 165.5 150"/>
+          <text class="popis skryj3" x="177" y="135" text-anchor="middle" dominant-baseline="middle">?</text>
+        </g>
+        <g class="vrstva s3"><text class="popis" x="210" y="122" font-size="22" text-anchor="middle">Z</text><text class="popis" x="178" y="135" text-anchor="middle" dominant-baseline="middle">65°</text></g>
+        <g class="vrstva s4"><text class="popis-zel" x="116" y="166" text-anchor="middle" dominant-baseline="middle">65°</text></g>
+      </svg></div>
+      <div class="stupen"><span class="nad">Nápověda se otevře po klepnutí</span><div class="radek"><svg class="hex" viewBox="0 0 48 48"><polygon points="24,3 43,14 43,34 24,45 5,34 5,14" fill="#5B55D6"/><circle cx="18.8" cy="21.8" r="2.4" fill="#fff"/><circle cx="30.8" cy="21.8" r="2.4" fill="#fff"/><path d="M18 29 q6 5 12 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><p class="bublina">Když si nevíš rady, klepni na Napověz víc.</p></div></div>
+      <div class="tlacitka"><button type="button" class="napovez"><span>💡 Napověz víc</span><span class="tecky"><i></i><i></i><i></i><i></i></span></button><button type="button" class="znovu">Znovu</button></div>
+    </article>
+
+    <!-- 3) Součet úhlů v trojúhelníku -->
+    <article class="karta k" data-st="0" data-texty='[
+      "",
+      "Všechny tři úhly trojúhelníku mají dohromady 180°. Dva z nich znáš.",
+      "Takhle začni: vrcholem C veď rovnoběžku se stranou AB. Úhly α a β se k ní přenesou, takže u C leží všechny tři úhly vedle sebe na přímce. Dohromady mají 180°.",
+      "Celý postup: γ = 180° − 60° − 70°. Poslední krok dopočítej sám.",
+      "γ = 50°"]'>
+      <span class="stitek">Úhly · Vnitřní úhly trojúhelníku</span>
+      <p class="zadani">V trojúhelníku ABC je α = 60° a β = 70°. Urči velikost úhlu γ.</p>
+      <div class="obr"><svg viewBox="0 0 320 210" aria-label="Obrázek k úloze">
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="40,175 280,175 150,40" fill="#2E6DA414"/>
+        </g>
+        <text x="26" y="181" font-size="15" font-weight="700" fill="currentColor">A</text>
+        <text x="286" y="181" font-size="15" font-weight="700" fill="currentColor">B</text>
+        <text x="146" y="30" font-size="15" font-weight="700" fill="currentColor">C</text>
+        <text x="66" y="163" font-size="14" font-weight="700" fill="#2E6DA4">60°</text>
+        <text x="246" y="163" font-size="14" font-weight="700" fill="#2E6DA4" text-anchor="end">70°</text>
+        <text class="skryj4" x="150" y="78" font-size="14" font-weight="700" fill="#2E6DA4" text-anchor="middle">?</text>
+        <g class="vrstva s1"><path class="fix-oblouk puls" d="M62 175 A22 22 0 0 0 53.9 158"/><path class="fix-oblouk puls" d="M258 175 A22 22 0 0 1 264.8 159.2"/></g>
+        <g class="vrstva s2">
+          <line class="cara kresli" pathLength="1" x1="40" y1="40" x2="260" y2="40" stroke-dasharray="1" />
+          <path class="fix-oblouk kresli pozde" pathLength="1" d="M124 40 A26 26 0 0 0 133.6 60.2"/>
+          <path class="fix-oblouk kresli pozde" pathLength="1" d="M168 58.7 A26 26 0 0 0 176 40"/>
+          <text class="popis" x="106" y="60" text-anchor="middle">60°</text>
+          <text class="popis" x="195" y="60" text-anchor="middle">70°</text>
+        </g>
+        <g class="vrstva s3"><path class="vypln" d="M150 40 L165.2 55.9 A22 22 0 0 1 136.1 57 Z"/></g>
+        <g class="vrstva s4"><text class="popis-zel" x="150" y="80" text-anchor="middle">50°</text></g>
+      </svg></div>
+      <div class="stupen"><span class="nad">Nápověda se otevře po klepnutí</span><div class="radek"><svg class="hex" viewBox="0 0 48 48"><polygon points="24,3 43,14 43,34 24,45 5,34 5,14" fill="#5B55D6"/><circle cx="18.8" cy="21.8" r="2.4" fill="#fff"/><circle cx="30.8" cy="21.8" r="2.4" fill="#fff"/><path d="M18 29 q6 5 12 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><p class="bublina">Když si nevíš rady, klepni na Napověz víc.</p></div></div>
+      <div class="tlacitka"><button type="button" class="napovez"><span>💡 Napověz víc</span><span class="tecky"><i></i><i></i><i></i><i></i></span></button><button type="button" class="znovu">Znovu</button></div>
+    </article>
+
+    <!-- 4) Obsah lichoběžníku – kreslení jde po krocích postupu: údaje → vzorec → dosazení → výsledek -->
+    <article class="karta k" data-st="0" data-texty='[
+      "",
+      "K obsahu lichoběžníku potřebuješ obě základny a, c a výšku v. V obrázku jsou zvýrazněné.",
+      "Takhle začni: obsah lichoběžníku S = (a + c) : 2 · v.",
+      "Dosaď: S = (12 + 8) : 2 · 5 = 10 · 5. Poslední krok dopočítej sám.",
+      "S = 50 cm²"]'>
+      <span class="stitek">Geometrie · Obsah lichoběžníku</span>
+      <p class="zadani">Lichoběžník má základny 12 cm a 8 cm, výšku 5 cm. Urči jeho obsah.</p>
+      <div class="obr"><svg viewBox="0 0 320 210" aria-label="Obrázek k úloze">
+        <g class="vrstva s1"><line class="fix kresli" pathLength="1" x1="95" y1="60" x2="225" y2="60"/><line class="fix kresli" pathLength="1" x1="45" y1="160" x2="275" y2="160"/></g>
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="45,160 275,160 225,60 95,60" fill="#2E6DA414"/>
+        </g>
+        <line x1="95" y1="60" x2="95" y2="160" stroke="#2E6DA4" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <g class="skryj1"><text x="160" y="52" font-size="13" font-weight="600" fill="#2E6DA4" text-anchor="middle">8 cm</text>
+        <text x="160" y="178" font-size="13" font-weight="600" fill="#2E6DA4" text-anchor="middle">12 cm</text>
+        <text x="103" y="114" font-size="13" font-weight="600" fill="#2E6DA4">5 cm</text></g>
+        <g class="vrstva s1"><line class="fix puls" x1="95" y1="62" x2="95" y2="158" stroke-width="6"/>
+          <text class="popis" x="160" y="52" text-anchor="middle">c = 8 cm</text>
+          <text class="popis" x="160" y="178" text-anchor="middle">a = 12 cm</text>
+          <text class="popis" x="103" y="114">v = 5 cm</text></g>
+        <g class="vrstva s2 skryj3"><text class="popis" x="160" y="203" font-size="15" text-anchor="middle">S = (a + c) : 2 · v</text></g>
+        <g class="vrstva s3 skryj4"><text class="popis" x="160" y="203" font-size="15" text-anchor="middle">S = (12 + 8) : 2 · 5 = 10 · 5</text></g>
+        <g class="vrstva s4"><text class="popis-zel" x="192" y="140" font-size="17" text-anchor="middle">S = 50 cm²</text></g>
+      </svg></div>
+      <div class="stupen"><span class="nad">Nápověda se otevře po klepnutí</span><div class="radek"><svg class="hex" viewBox="0 0 48 48"><polygon points="24,3 43,14 43,34 24,45 5,34 5,14" fill="#5B55D6"/><circle cx="18.8" cy="21.8" r="2.4" fill="#fff"/><circle cx="30.8" cy="21.8" r="2.4" fill="#fff"/><path d="M18 29 q6 5 12 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><p class="bublina">Když si nevíš rady, klepni na Napověz víc.</p></div></div>
+      <div class="tlacitka"><button type="button" class="napovez"><span>💡 Napověz víc</span><span class="tecky"><i></i><i></i><i></i><i></i></span></button><button type="button" class="znovu">Znovu</button></div>
+    </article>
+  </div>
+
+  <section class="otazky">
+    <h2>Rozhodnuto 7. 12.: kreslit postupně (A), hotové obrázky překreslit všechny (c), kreslení jde po krocích postupu</h2>
+    <div class="cisla">
+      <div><b>65 úloh</b>obrázek kreslí appka sama z čísel (31 úhly, 34 geometrie). Kreslení nápovědy jde naprogramovat pro všechny najednou.</div>
+      <div><b>100 úloh</b>má hotový obrázek (73 úhly, 27 geometrie). Appka do něj „nevidí“, kreslení se musí ke každé úloze zadat ručně.</div>
+    </div>
+    <div class="otazka">
+      <h3>1. Kreslit postupně, nebo hned? <span class="dop">doporučuju A</span></h3>
+      <p>Přepni nahoře mezi A a B a projdi si úlohy. <b>A</b> kreslí čáry asi za sekundu, jako by je táhl tužkou, takže oko ví, kam se dívat. <b>B</b> je ukáže okamžitě. Kdo má v telefonu vypnuté animace, dostane vždycky B.</p>
+    </div>
+    <div class="otazka">
+      <h3>2. Co se 100 úlohami s hotovým obrázkem? <span class="dop">doporučuju b)</span></h3>
+      <ol type="a">
+        <li>Nechat jim jen textovou nápovědu jako dnes.</li>
+        <li>Ručně dopsat kreslení k úlohám, u kterých žáci berou nápovědu nejčastěji (podle adminu Učení → Jak se učí), postupně po dávkách. Zbytek zatím s textem.</li>
+        <li>Překreslit je všechny tak, aby je appka kreslila sama. To je nejvíc práce a u složitých obrázků z přijímaček hrozí, že se obrázek změní.</li>
+      </ol>
+    </div>
+    <div class="otazka">
+      <h3>3. Co jsem při tom našel</h3>
+      <p>U úloh s rovnoběžkami, kde je daný úhel nad přímkou p a hledaný pod přímkou q (střídavé úhly „vně“ rovnoběžek), dnešní nápověda radí „Tvoří spolu s příčkou písmeno Z?“. Výsledek je správně, ale ty dva úhly v rozích Z neleží, leží naproti nim. Při kreslení je to hned vidět, proto v návrhu postup má dva kroky: nejdřív vrcholový úhel, pak písmeno Z. Text nápovědy u těchto úloh opravím spolu s kreslením.</p>
+    </div>
+    <div class="otazka">
+      <h3>4. Ještě k mobilu</h3>
+      <p>Na telefonu je obrázek nad políčkem pro odpověď a nápověda pod ním. Po klepnutí na „Napověz víc“ appka obrazovku posune tak, aby byl vidět obrázek i bublina zároveň. Ověřím to na 320 a 375 px.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+  document.querySelectorAll(".k").forEach((k) => {
+    const texty = JSON.parse(k.dataset.texty);
+    const nadpisy = ["", "Nápověda 1 · Kam se dívat", "Nápověda 2 · První krok", "Nápověda 3 · Celý postup", "Řešení"];
+    const btn = k.querySelector(".napovez"), lbl = btn.querySelector("span"), tecky = btn.querySelectorAll(".tecky i");
+    const nad = k.querySelector(".stupen .nad"), bub = k.querySelector(".stupen .bublina");
+    const ukaz = (st) => {
+      k.dataset.st = String(st);
+      tecky.forEach((t, i) => t.classList.toggle("on", i < st));
+      nad.textContent = st ? nadpisy[st] : "Nápověda se otevře po klepnutí";
+      bub.textContent = st ? texty[st] : "Když si nevíš rady, klepni na Napověz víc.";
+      bub.classList.toggle("vysl", st === 4);
+      lbl.textContent = st === 3 ? "💡 Ukaž řešení" : st === 4 ? "Hotovo" : st === 2 ? "💡 Ukaž celý postup" : "💡 Napověz víc";
+      btn.disabled = st === 4;
+    };
+    btn.addEventListener("click", () => ukaz(Math.min(4, Number(k.dataset.st) + 1)));
+    k.querySelector(".znovu").addEventListener("click", () => ukaz(0));
+  });
+  const mr = document.getElementById("mrizka");
+  const nastav = (v) => {
+    document.body.classList.toggle("anim", v === "anim");
+    document.querySelectorAll("[data-varianta]").forEach((b) => b.classList.toggle("aktivni", b.dataset.varianta === v));
+    document.querySelectorAll(".k").forEach((k) => { const s = k.dataset.st; k.dataset.st = "0"; void k.offsetWidth; k.dataset.st = s; });
+  };
+  document.querySelectorAll("[data-varianta]").forEach((b) => b.addEventListener("click", () => nastav(b.dataset.varianta)));
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) nastav("hned"); else nastav("anim");
+</script>
+</body>
+</html>

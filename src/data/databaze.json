@@ -11015,8 +11015,11 @@
         "kind": "parametric",
         "diagram": {
           "typ": "trojuhelnik",
-          "alfa": 40,
-          "hledany": "beta"
+          "gama": 40,
+          "strany": {
+            "a": "a",
+            "b": "a"
+          }
         }
       },
       "zadani": "Rovnoramenný trojúhelník má úhel u hlavního vrcholu 40°. Jak velký je vnější úhel u jednoho z úhlů při základně?",
@@ -11041,7 +11044,7 @@
           "hledany": "beta",
           "strany": {
             "a": "a",
-            "c": "a"
+            "b": "a"
           }
         }
       },
@@ -11827,9 +11830,9 @@
         "diagram": {
           "typ": "trojuhelnik",
           "strany": {
-            "a": "12 cm",
+            "a": "10 cm",
             "b": "10 cm",
-            "c": "10 cm"
+            "c": "12 cm"
           }
         }
       },
