@@ -249,14 +249,28 @@ test("Vánoční pokojíček v kvalitě Hexíka: počítadlo kouzel a celá obra
   await page.clock.setFixedTime(new Date("2026-12-10T10:00:00"));
   await page.addInitScript((s) => { localStorage.setItem("matemax-trida", "9"); localStorage.setItem("matemax-sbirka", s); localStorage.setItem("matemax-domov-kouzla-vanocni-pokojicek", JSON.stringify(["krb", "hrnek"])); },
     stav({ ziskano: 500, mam: ["9-podoba-santa", "9-hlava-cepice", "9-vzhled-snezeni", "9-pozadi-vanoce"] }));
+  // Stránka si zapisuje každý stav pokojíčku a karty sady: ve Vánočním pokojíčku se nesmí na chvíli ukázat starší stav
+  // (počítadlo 0 z 8, karta sady nedokončená). Dřív se to stávalo vždy, na pomalém zařízení i na desítky sekund.
+  await page.addInitScript(() => {
+    const w = window as unknown as { __stavy: string[] };
+    w.__stavy = [];
+    new MutationObserver(() => {
+      const pokoj = document.querySelector('[data-testid="hexik-pokoj"]');
+      if (pokoj?.getAttribute("data-domov") !== "vanocni-pokojicek") return;
+      const s = `${document.querySelector('[data-testid="domov-pocitadlo"]')?.textContent ?? "-"} | sada ${document.querySelector('[data-testid="sada-9-vanoce"]')?.getAttribute("data-hotovo") ?? "-"}`;
+      if (w.__stavy.at(-1) !== s) w.__stavy.push(s);
+    }).observe(document, { childList: true, subtree: true, characterData: true, attributes: true });
+  });
   await page.goto("/sbirka?tab=sady");
   const domov = page.getByTestId("hexik-pokoj");
-  // Nejdřív se ukáže základní pokojíček (0 z 8), Vánoční až po dokončení sady při otevření Sbírky
   await expect(domov).toHaveAttribute("data-domov", "vanocni-pokojicek", { timeout: 60_000 });
   await expect(page.getByTestId("domov-pocitadlo")).toHaveText("✨ 2 / 8 kouzel", { timeout: 30_000 });
+  const stavy = await page.evaluate(() => (window as unknown as { __stavy: string[] }).__stavy);
+  for (const s of stavy) expect(s, `zaznamenané stavy: ${stavy.join(" → ")}`).toMatch(/^(-|✨ 2 \/ 8 kouzel) \| sada (1|-)$/);
+  // Přepnutí na celou obrazovku překreslí 3D scénu ve velkém: bez grafické karty a při souběhu to trvá i desítky sekund
   await page.getByTestId("domov-cela").click();
-  await expect(domov).toHaveClass(/fixed/);
-  await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe("hidden");
+  await expect(domov).toHaveClass(/fixed/, { timeout: 60_000 });
+  await expect.poll(() => page.evaluate(() => document.body.style.overflow), { timeout: 60_000 }).toBe("hidden");
   await page.keyboard.press("Escape");
   await expect(domov).not.toHaveClass(/fixed/);
 });

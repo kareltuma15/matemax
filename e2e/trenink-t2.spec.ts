@@ -189,6 +189,10 @@ test.describe("trénink v prohlížeči", () => {
     await nastavUroven(page, "zlomky:*", 2);
     await page.goto("/trenink?tema=zlomky");
     await expect(page.getByTestId("uroven-cip")).toHaveAttribute("data-uroven", "2", { timeout: 20_000 });
+    // Ve vývojovém režimu se úvodní sada skládá dvakrát (React Strict Mode): počkat, až se ustálí, jinak se přeskočení
+    // může trefit do úlohy, kterou druhé složení vymění
+    await page.waitForLoadState("networkidle");
+    await page.waitForTimeout(500);
     await odpovezSpatne(page);
     await expect(page.getByTestId("uroven-zprava")).toHaveCount(0);
     await odpovezSpatne(page);

@@ -88,7 +88,8 @@ test("8. prosince: okénko po tréninku jde otevřít ve Sbírce a Domov ukáže
   await expect(page.getByTestId("okno-9")).toHaveAttribute("data-stav", "budouci");
   await expect(page.getByTestId("okno-4")).toHaveAttribute("data-stav", "zmeskane");
   await page.getByTestId("okno-8").click({ force: true });
-  await expect(page.getByTestId("kalendar-odhal")).toContainText("Vánoční svetr", { timeout: 5000 });
+  // Odhalení po 3D animaci otevření: při souběhu celé sady (bez grafické karty) trvá déle než 5 s
+  await expect(page.getByTestId("kalendar-odhal")).toContainText("Vánoční svetr", { timeout: 30_000 });
   await page.getByRole("button", { name: "Nasadit" }).click();
   await expect(page.getByTestId("okno-8")).toHaveAttribute("data-stav", "otevreno");
   const sbirka = await page.evaluate(() => JSON.parse(localStorage.getItem("matemax-sbirka") ?? "{}"));

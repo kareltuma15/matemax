@@ -66,6 +66,8 @@ export default function DomovHexika({ trida, odkaz = true, hero = false, pod, za
       if (!umi3D() || !dm.jeHotovyDomov(domovId)) { setBez3D(true); return; }
       const seznam = await dm.kouzlaDomova(domovId);
       if (zruseno || !plocha.current) return;
+      // Objevená kouzla znovu se seznamem: počítadlo se ukáže až s ním a nesmí ukázat starší stav (0 z 8)
+      setObjevena(nactiObjevena(domovId));
       setKouzla(seznam);
       canvas = document.createElement("canvas");
       canvas.className = "block w-full h-full";
