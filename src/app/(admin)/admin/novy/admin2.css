@@ -277,3 +277,6 @@ a.a2-krok:hover { border-color: var(--a-akcent); }
 .a2-akt4 { display: inline-flex; gap: 1.5px; align-items: center; }
 .a2-akt4 i { width: 5px; height: 14px; border-radius: 1.5px; background: var(--a-linka); display: block; }
 .a2-akt4 i.ano { background: var(--a-ok); }
+/* Obecná tabulka s řazením (TabulkaRazeni) – první sloupec drží při posunu do strany */
+.a2-tabr .lepi1 { position: sticky; left: 0; z-index: 1; min-width: 130px; max-width: 200px; box-shadow: 6px 0 6px -6px rgba(13,27,62,.15); }
+.a2-zm { font-size: 12px; font-weight: 800; white-space: nowrap; }
