@@ -63,7 +63,7 @@ test.describe("nový admin, fáze B3 (demo data)", () => {
   test("Učení: témata od nejslabšího, úlohy s příznaky, mřížka, opakování", async ({ page }) => {
     await page.goto("/admin/novy/uceni");
     await expect(page.getByTestId("a2-temata")).toBeVisible({ timeout: 30_000 });
-    expect(await page.getByTestId("a2-tema").count()).toBeGreaterThanOrEqual(3);
+    expect(await page.getByTestId("a2-uc-temata-radek").count()).toBeGreaterThanOrEqual(3);
     await page.getByTestId("a2-tab-ulohy").click();
     await page.getByRole("group", { name: "Příznak" }).getByRole("link", { name: /podezřelá/ }).click();
     await expect(page.getByTestId("a2-uloha").first()).toContainText("ZLO2_14");

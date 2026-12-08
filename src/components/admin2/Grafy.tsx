@@ -99,7 +99,7 @@ export function Mini({ rada, barva = "var(--a-akcent)", plna }: { rada: number[]
 }
 
 /** Čára „teď“ s plochou, tečkovaně minulé období a dole sloupce (např. registrace) ve vlastním měřítku. */
-export function CaraSrovnani({ body, popis, testid }: { body: { stitek: string; ted: number; pred: number; sloupec: number }[]; popis: string; testid?: string }) {
+export function CaraSrovnani({ body, popis, testid, nazevSloupce = "registrace" }: { body: { stitek: string; ted: number; pred: number; sloupec: number }[]; popis: string; testid?: string; nazevSloupce?: string }) {
   const W = 640, H = 290, L = 30, R = 8, T = 14, B = 30, SL = 46;
   const max = Math.max(1, ...body.flatMap((b) => [b.ted, b.pred]));
   const maxS = Math.max(1, ...body.map((b) => b.sloupec));
@@ -123,7 +123,7 @@ export function CaraSrovnani({ body, popis, testid }: { body: { stitek: string; 
           const h = (b.sloupec / maxS) * SL;
           return (
             <g key={i}>
-              <title>{`${b.stitek}: ${b.ted} (minule ${b.pred}), registrace ${b.sloupec}`}</title>
+              <title>{`${b.stitek}: ${b.ted} (minule ${b.pred}), ${nazevSloupce} ${b.sloupec}`}</title>
               <rect x={x(i) - sirka / 2} y={H - B - h} width={sirka} height={Math.max(0, h)} rx="2" fill="#F5A623" />
               <rect x={x(i) - Math.max(6, sirka) / 2} y={T} width={Math.max(6, sirka)} height={H - T - B} fill="transparent" />
             </g>
