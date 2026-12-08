@@ -80,7 +80,7 @@ export async function spocitejDoporuceni(zaci: Zak[], dny: DnyAktivity, n: Nasta
     const v = (r: { properties: unknown }[] | null) => new Set((r ?? []).map((x) => (x.properties as Record<string, string> | null)?.v).filter(Boolean)).size;
     const o = v(otevreli), s = v(odeslali);
     if (o >= p.registraceMinOtevreni && (s / o) * 100 < p.registraceMinPodil) {
-      pridej({ pravidlo: "registrace_konverze", oblast: "rust", titulek: `Registrace: ${o} otevřelo, ${s} odeslalo (7 dní)`, proc: "Většina přišla rovnou z reklamy a odešla do pár sekund. Zkontroluj umístění reklamy (Audience Network) a pole, u kterého lidé končí.", lide: [], akce: { typ: "odkaz", text: "Kde lidé končí", href: "/admin/navstevnost" } }, 1.5);
+      pridej({ pravidlo: "registrace_konverze", oblast: "rust", titulek: `Registrace: ${o} otevřelo, ${s} odeslalo (7 dní)`, proc: "Většina přišla rovnou z reklamy a odešla do pár sekund. Zkontroluj umístění reklamy (Audience Network) a pole, u kterého lidé končí.", lide: [], akce: { typ: "odkaz", text: "Kde lidé končí", href: "/admin/novy/chovani?tab=formulare" } }, 1.5);
     }
   }
 

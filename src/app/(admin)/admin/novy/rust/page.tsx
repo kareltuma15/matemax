@@ -90,7 +90,7 @@ export default async function Rust({ searchParams }: { searchParams: SP }) {
         <section className="a2-sekce">
           <h2 className="a2-h2"><span>Generátor odkazů</span></h2>
           <GeneratorOdkazu demo={z.k.demo} />
-          <Link className="a2-btn a2-sek a2-male" href="/admin/analytika" style={{ alignSelf: "flex-start" }}>Zadat útratu za reklamu (starý vzhled)</Link>
+          <Link className="a2-btn a2-sek a2-male" href="/admin/novy/analytika" style={{ alignSelf: "flex-start" }}>Zadat útratu za reklamu (Analytika)</Link>
         </section>
       </div>
     );

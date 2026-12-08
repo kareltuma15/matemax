@@ -77,7 +77,7 @@ export async function nactiUtratu(k: Kontext, od: string): Promise<Map<string, n
   const m = new Map<string, number>();
   if (k.demo) { m.set("fb · 120250280402450491", 840); return m; }
   if (!supabaseAdmin) return m;
-  const { data } = await supabaseAdmin.from("analytics_events").select("properties, created_at").eq("event_name", "admin_utrata").order("created_at").limit(2000);
+  const { data } = await supabaseAdmin.from("analytics_events").select("properties, created_at").in("event_name", ["ad_spend_saved", "admin_utrata"]).order("created_at").limit(5000); // ukládá se jako ad_spend_saved (api/admin/analytika)
   const posledni = new Map<string, { zdroj: string; castka: number }>();
   for (const r of data ?? []) { const p = (r.properties ?? {}) as Record<string, unknown>; const den = String(p.den ?? ""); if (den >= od.slice(0, 10)) posledni.set(`${den}|${p.zdroj}`, { zdroj: String(p.zdroj ?? ""), castka: Number(p.castka ?? 0) }); }
   for (const x of posledni.values()) m.set(x.zdroj, (m.get(x.zdroj) ?? 0) + x.castka);

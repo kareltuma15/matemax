@@ -23,6 +23,7 @@ export const SEKCE: Sekce[] = [
   { klic: "plan", nazev: "Plán", href: "/admin/novy/plan", mobil: true },
   { klic: "uceni", nazev: "Učení", href: "/admin/novy/uceni" },
   { klic: "hexik", nazev: "Hexík a hra", href: "/admin/novy/hexik" },
+  { klic: "analytika", nazev: "Analytika", href: "/admin/novy/analytika" },
   { klic: "obsah", nazev: "Obsah", href: "/admin/obsah", pozn: "starý vzhled" },
   { klic: "hlas", nazev: "Hlas", href: "/admin/novy/hlas", pozn: "fáze C" },
   { klic: "chovani", nazev: "Chování", href: "/admin/novy/chovani" },

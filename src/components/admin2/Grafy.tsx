@@ -82,3 +82,94 @@ export function Legenda({ polozky }: { polozky: { barva: string; nazev: string; 
     </div>
   );
 }
+
+const stitekOsy: React.CSSProperties = { position: "absolute", fontSize: 11, color: "var(--a-slaby)", lineHeight: 1, whiteSpace: "nowrap", pointerEvents: "none" };
+
+/** Malý graf do dlaždice (čára s plochou). */
+export function Mini({ rada, barva = "var(--a-akcent)", plna }: { rada: number[]; barva?: string; plna?: boolean }) {
+  if (rada.length < 2) return null;
+  const w = 92, h = 30, max = Math.max(1, ...rada), n = rada.length - 1;
+  const body = rada.map((v, i) => `${((i / n) * w).toFixed(1)},${(h - 3 - (v / max) * (h - 6)).toFixed(1)}`).join(" ");
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} width={plna ? "100%" : w} height={h} preserveAspectRatio={plna ? "none" : undefined} aria-hidden="true" style={{ flex: "none", display: "block" }}>
+      <polyline points={`0,${h} ${body} ${w},${h}`} fill={barva} opacity="0.12" stroke="none" />
+      <polyline points={body} fill="none" stroke={barva} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
+}
+
+/** Čára „teď“ s plochou, tečkovaně minulé období a dole sloupce (např. registrace) ve vlastním měřítku. */
+export function CaraSrovnani({ body, popis, testid }: { body: { stitek: string; ted: number; pred: number; sloupec: number }[]; popis: string; testid?: string }) {
+  const W = 640, H = 290, L = 30, R = 8, T = 14, B = 30, SL = 46;
+  const max = Math.max(1, ...body.flatMap((b) => [b.ted, b.pred]));
+  const maxS = Math.max(1, ...body.map((b) => b.sloupec));
+  const n = Math.max(1, body.length - 1);
+  const x = (i: number) => L + ((W - L - R) * i) / n;
+  const y = (v: number) => T + (H - T - B - SL - 6) * (1 - v / max);
+  const cara = (k: "ted" | "pred") => body.map((b, i) => `${x(i).toFixed(1)},${y(b[k]).toFixed(1)}`).join(" ");
+  const mrizka = [...new Set([0, 0.5, 1].map((p) => Math.round(max * p)))];
+  const krokPopisku = Math.max(1, Math.ceil(body.length / 6));
+  const sirka = Math.max(2, ((W - L - R) / body.length) * 0.55);
+  return (
+    <div style={{ position: "relative" }} data-testid={testid}>
+      {mrizka.map((v) => <span key={v} aria-hidden="true" style={{ ...stitekOsy, left: 0, top: `calc(${(y(v) / H) * 100}% - 6px)` }}>{v}</span>)}
+      {body.map((b, i) => (i % krokPopisku === 0 ? <span key={i} aria-hidden="true" style={{ ...stitekOsy, left: `${(x(i) / W) * 100}%`, bottom: 0, transform: i === 0 ? "none" : "translateX(-50%)" }}>{b.stitek}</span> : null))}
+      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", height: "auto", display: "block" }} role="img" aria-label={popis}>
+        {mrizka.map((v) => <line key={v} x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke="var(--a-linka)" strokeDasharray={v ? "3 4" : undefined} />)}
+        <polyline points={`${x(0)},${y(0)} ${cara("ted")} ${x(body.length - 1)},${y(0)}`} fill="var(--a-akcent)" opacity="0.1" stroke="none" />
+        <polyline points={cara("pred")} fill="none" stroke="#9C98E6" strokeWidth="2" strokeDasharray="5 5" strokeLinejoin="round" />
+        <polyline points={cara("ted")} fill="none" stroke="var(--a-akcent)" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+        {body.map((b, i) => {
+          const h = (b.sloupec / maxS) * SL;
+          return (
+            <g key={i}>
+              <title>{`${b.stitek}: ${b.ted} (minule ${b.pred}), registrace ${b.sloupec}`}</title>
+              <rect x={x(i) - sirka / 2} y={H - B - h} width={sirka} height={Math.max(0, h)} rx="2" fill="#F5A623" />
+              <rect x={x(i) - Math.max(6, sirka) / 2} y={T} width={Math.max(6, sirka)} height={H - T - B} fill="transparent" />
+            </g>
+          );
+        })}
+        <line x1={L} x2={W - R} y1={H - B} y2={H - B} stroke="var(--a-linka)" />
+      </svg>
+    </div>
+  );
+}
+
+/** Koláč (prstenec) s podíly. */
+export function Kobliha({ casti, popis }: { casti: { nazev: string; hodnota: number; barva: string }[]; popis: string }) {
+  const r = 44, o = 2 * Math.PI * r, soucet = casti.reduce((a, c) => a + c.hodnota, 0);
+  let posun = 0;
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+      <svg viewBox="0 0 120 120" width="104" height="104" role="img" aria-label={popis} style={{ flex: "none" }}>
+        <circle cx="60" cy="60" r={r} fill="none" stroke="var(--a-linka)" strokeWidth="20" />
+        {soucet > 0 && casti.map((c) => {
+          const delka = (c.hodnota / soucet) * o;
+          const el = <circle key={c.nazev} cx="60" cy="60" r={r} fill="none" stroke={c.barva} strokeWidth="20" strokeDasharray={`${delka} ${o}`} strokeDashoffset={-posun} transform="rotate(-90 60 60)" />;
+          posun += delka;
+          return el;
+        })}
+      </svg>
+      <div style={{ fontSize: 13.5, lineHeight: 1.9 }}>
+        {casti.map((c) => <div key={c.nazev}><span style={{ color: c.barva }}>●</span> {c.nazev} <b>{soucet ? Math.round((c.hodnota / soucet) * 100) : 0} %</b> <span className="a2-s">({c.hodnota})</span></div>)}
+      </div>
+    </div>
+  );
+}
+
+/** Mapa den × dvouhodinový blok, sytější = víc lidí. */
+export function MapaDnu({ mapa, dny, testid }: { mapa: number[][]; dny: string[]; testid?: string }) {
+  const max = Math.max(1, ...mapa.flat());
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "26px repeat(12, minmax(0, 1fr))", gap: 3, fontSize: 10.5, color: "var(--a-slaby)" }} data-testid={testid} role="img" aria-label="Kdy lidé chodí: den v týdnu a dvouhodinový blok">
+      <span />
+      {Array.from({ length: 12 }, (_, b) => <span key={b} style={{ textAlign: "center" }}>{b % 2 === 0 ? b * 2 : ""}</span>)}
+      {mapa.map((r, d) => (
+        <div key={d} style={{ display: "contents" }}>
+          <span style={{ alignSelf: "center" }}>{dny[d]}</span>
+          {r.map((n, b) => <span key={b} title={`${dny[d]} ${b * 2}–${b * 2 + 2} h: ${n} lidí`} style={{ aspectRatio: "1.3", borderRadius: 4, background: n ? `color-mix(in srgb, var(--a-akcent) ${Math.round(12 + (n / max) * 88)}%, white)` : "var(--a-bg)" }} />)}
+        </div>
+      ))}
+    </div>
+  );
+}
