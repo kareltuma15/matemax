@@ -37,7 +37,7 @@ test.describe("výpočet (bez prohlížeče)", () => {
       ev("checkout_started", "2026-12-06T10:05:00Z", {}, "U2"),
     ];
     const platby = platbyZUdalosti([ev("invoice_paid", "2026-12-06T10:10:00Z", { castka: 9900, mena: "czk", duvod: "subscription_create" }, "U2")]);
-    const k = krokyPremium(ud as Parameters<typeof krokyPremium>[0], platby, "2026-12-01", "2026-12-08");
+    const k = krokyPremium(ud.map((u) => ({ ...u, p: u.properties })), platby, "2026-12-01", "2026-12-08");
     expect(k.map((x) => x.pocet)).toEqual([2, 1, 1]);
   });
 
