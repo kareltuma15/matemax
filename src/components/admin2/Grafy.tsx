@@ -99,7 +99,7 @@ export function Mini({ rada, barva = "var(--a-akcent)", plna }: { rada: number[]
 }
 
 /** Čára „teď“ s plochou, tečkovaně minulé období a dole sloupce (např. registrace) ve vlastním měřítku. */
-export function CaraSrovnani({ body, popis, testid, nazevSloupce = "registrace" }: { body: { stitek: string; ted: number; pred: number; sloupec: number }[]; popis: string; testid?: string; nazevSloupce?: string }) {
+export function CaraSrovnani({ body, popis, testid, nazevSloupce = "registrace", znacky = [] }: { body: { stitek: string; ted: number; pred: number; sloupec: number }[]; popis: string; testid?: string; nazevSloupce?: string; /** svislé značky (poznámky do grafu) u bodu s indexem i */ znacky?: { i: number; text: string }[] }) {
   const W = 640, H = 290, L = 30, R = 8, T = 14, B = 30, SL = 46;
   const max = Math.max(1, ...body.flatMap((b) => [b.ted, b.pred]));
   const maxS = Math.max(1, ...body.map((b) => b.sloupec));
@@ -130,6 +130,13 @@ export function CaraSrovnani({ body, popis, testid, nazevSloupce = "registrace" 
           );
         })}
         <line x1={L} x2={W - R} y1={H - B} y2={H - B} stroke="var(--a-linka)" />
+        {znacky.map((z, j) => (
+          <g key={`z${j}`} data-testid="a2-znacka">
+            <title>{`${body[z.i]?.stitek ?? ""}: ${z.text}`}</title>
+            <line x1={x(z.i)} x2={x(z.i)} y1={T} y2={H - B} stroke="#E0565B" strokeWidth="1.5" strokeDasharray="2 3" />
+            <circle cx={x(z.i)} cy={T + 2} r={5} fill="#E0565B" />
+          </g>
+        ))}
       </svg>
     </div>
   );

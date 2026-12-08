@@ -7,7 +7,7 @@ import { supabaseAdmin } from "./supabase-admin";
 
 export type AuditAkce =
   | "premium_udeleno" | "premium_odebrano" | "diagnostika_resetovana" | "testovaci_zmeneno"
-  | "karta_otevrena" | "utrata_zapsana" | "poznamka_zapsana" | "email_odeslan_rucne" | "hodnoceni_ulozeno"
+  | "karta_otevrena" | "utrata_zapsana" | "poznamka_grafu" | "poznamka_zapsana" | "email_odeslan_rucne" | "hodnoceni_ulozeno"
   | "export_ucty" | "doporuceni_zmeneno" | "ukol_zmenen" | "poznamka_zaka" | "stitek_zmenen" | "nastaveni_zmeneno"
   | "trida_zmenena" | "zebricek_zmenen" | "reset_hesla_odeslan" | "ucet_deaktivovan" | "ucet_smazan"
   | "schranka_zmenena" | "hromadne_odeslano" | "kolecko_dokonceno" | "upozorneni_prectena" | "uloha_zkontrolovana";

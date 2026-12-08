@@ -144,7 +144,7 @@ export function jakSeUci(odp: Odpoved[], udalosti: Udalost[], zaci: string[]): J
 }
 
 let demoCache: Udalost[] | null = null;
-function demoUdalosti(): Udalost[] {
+export function demoUdalosti(): Udalost[] {
   if (demoCache) return demoCache;
   const uid = (i: number) => `00000000-0000-4000-8000-${String(i + 1).padStart(12, "0")}`;
   const t = (h: number) => new Date(Date.now() - h * 3_600_000).toISOString();

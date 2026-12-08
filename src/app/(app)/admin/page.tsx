@@ -12,7 +12,7 @@ const IKONA: Record<PolozkaPozornosti["druh"], [string, string]> = {
   premium: ["⏳", "#FDECEC"], odpada: ["📉", "#FFF4E6"], diagnostika: ["🩺", "#FFF4E6"], zpetna: ["💬", "#E8F4FF"],
   propojeni: ["🔗", "#E8F4FF"], chyby: ["⚠️", "#FDECEC"], novinky: ["📰", "#E9F8EF"],
 };
-const ODKAZ: Partial<Record<PolozkaPozornosti["druh"], [string, string]>> = { chyby: ["/admin/navstevnost", "Statistiky"], novinky: ["/admin/obsah", "Obsah"] };
+const ODKAZ: Partial<Record<PolozkaPozornosti["druh"], [string, string]>> = { chyby: ["/admin/novy/chovani", "Chování"], novinky: ["/admin/obsah", "Obsah"] };
 
 /**
  * Řídicí panel adminu (Karel 19. 11. 2026): co dnes potřebuje pozornost, dnešek, byznys a učení.
@@ -46,7 +46,7 @@ export default function AdminPanel() {
           <h1 className="text-2xl font-black text-white">Řídicí panel</h1>
         </div>
         <div className="flex flex-wrap gap-2">
-          {[["/admin/analytika", "📈 Analytika"], ["/admin/navstevnost", "📊 Statistiky"], ["/admin/testy", "📝 Testy"], ["/admin/obsah", "📚 Obsah"], ["/admin/emaily", "✉️ E-maily"]].map(([h, t]) => (
+          {[["/admin/novy/analytika", "📈 Analytika"], ["/admin/testy", "📝 Testy"], ["/admin/obsah", "📚 Obsah"], ["/admin/emaily", "✉️ E-maily"]].map(([h, t]) => (
             <Link key={h} href={h} className="px-3 py-2 rounded-xl text-sm font-bold" style={{ background: "rgba(255,255,255,.14)", color: "#fff", border: "1px solid rgba(255,255,255,.25)" }}>{t}</Link>
           ))}
         </div>
