@@ -58,7 +58,7 @@ test.describe("nový admin, fáze B2 (demo data)", () => {
     await expect(page.getByRole("link", { name: /Problémy/ })).toHaveAttribute("aria-current", "true", { timeout: 30_000 });
     await expect(page.getByTestId("a2-zprava").first()).toContainText("Vráceno");
     await page.getByTestId("a2-tab-sablony").click();
-    await expect(page.getByTestId("a2-sablona").first()).toContainText("Trénovali do 48 h");
+    await expect(page.getByTestId("a2-sablony")).toContainText("Trénovali do 48 h");
   });
 
   test("hromadné odeslání: segment → šablona → náhled konkrétní zprávy → test", async ({ page }) => {

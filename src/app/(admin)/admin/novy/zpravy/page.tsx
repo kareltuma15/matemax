@@ -8,10 +8,16 @@ import { zobraz } from "@/lib/admin2/sdileni";
 import { kdy, doba } from "@/lib/admin2/cas";
 import { malyVzorek, podil } from "@/lib/admin2/mala-cisla";
 import { ChybiMigraceB, DRUHY_SCHRANKY, dopadSablon, dorucitelnost, kroky, nactiSchranku, nactiZpravy, nazevSablony, nazevStavu, type Polozka, type StavRadek, type Zprava } from "@/lib/admin2/zpravy";
-import { isoPred } from "@/lib/admin2/metriky";
+import { isoPred, posunDen } from "@/lib/admin2/metriky";
+import { pragueDateStr } from "@/lib/date";
+import { Legenda, SloupceDnu } from "@/components/admin2/Grafy";
+import TabulkaRazeni from "@/components/admin2/TabulkaRazeni";
+import RadaDlazdic from "@/components/admin2/RadaDlazdic";
+import { prehledZprav } from "@/lib/admin2/zpravy-prehled";
 
 /**
- * Zprávy (fáze B2, ZP-01 až ZP-08, ZP-13): Schránka, odeslané zprávy se stavy a šablony s dopadem.
+ * Zprávy (fáze B2, ZP-01 až ZP-08, ZP-13): Schránka, odeslané zprávy se stavy a šablony s dopadem. Odeslané a Šablony ve stylu
+ * Wixu (mockup 8. 12. 2026): dlaždice 30 dní proti předchozím 30, zprávy po dnech, tabulky k řazení.
  * Stará sekce E-maily (náhledy šablon, denní běh nanečisto) zůstává dostupná odkazem.
  */
 export const metadata = { title: "Zprávy · MateMax Admin" };
@@ -48,14 +54,22 @@ export default async function Zpravy({ searchParams }: { searchParams: SP }) {
   try {
     const [schranka, zz] = await Promise.all([
       nactiSchranku(z.k, { stav: "vse" }),
-      tab === "schranka" ? Promise.resolve({ zpravy: [] as Zprava[], stavy: new Map<string, StavRadek[]>() }) : nactiZpravy(z.k, { od: isoPred(30) }),
+      tab === "schranka" ? Promise.resolve({ zpravy: [] as Zprava[], stavy: new Map<string, StavRadek[]>() }) : nactiZpravy(z.k, { od: isoPred(61) }),
     ]);
     data = { schranka, ...zz };
   } catch (e) {
     if (!(e instanceof ChybiMigraceB)) throw e;
   }
   const chybi = !data;
-  const { schranka, zpravy, stavy } = data ?? { schranka: [] as Polozka[], zpravy: [] as Zprava[], stavy: new Map<string, StavRadek[]>() };
+  const { schranka, zpravy: zpravy60, stavy } = data ?? { schranka: [] as Polozka[], zpravy: [] as Zprava[], stavy: new Map<string, StavRadek[]>() };
+  // Načítá se 60 dní kvůli srovnání; seznamy a dopad ukazují posledních 30
+  const dnes = pragueDateStr();
+  const od30 = posunDen(dnes, -29);
+  const zpravy = zpravy60.filter((m) => pragueDateStr(new Date(m.odeslano_at)) >= od30);
+  const prehled = tab === "schranka" ? null : prehledZprav(zpravy60, stavy, z.dny, dnes);
+  const dlazdiceZprav = prehled ? (
+    <RadaDlazdic testid="a2-zp-dlazdice" dlazdice={prehled.dlazdice.map((d) => ({ ...d, text: d.format === "procenta" ? `${d.hodnota} %` : d.hodnota.toLocaleString("cs-CZ") }))} />
+  ) : null;
   const pocetNovych = schranka.filter((p) => p.stav === "nove").length;
   let telo: React.ReactNode = null;
   {
@@ -100,31 +114,37 @@ export default async function Zpravy({ searchParams }: { searchParams: SP }) {
             {FILTRY_ODESLANE.map(([k, n]) => <Link key={k} className="a2-cip" aria-current={filtr === k ? "true" : undefined} href={odkaz({ filtr: k === "vse" ? null : k })}>{n}{k === "problemy" ? <b>{zpravy.filter((m) => kroky(m, stavy.get(m.id) ?? []).problem).length}</b> : null}</Link>)}
             <Link className="a2-cip" aria-pressed={!bezTestu} href={odkaz({ testy: bezTestu ? "1" : null })}>{bezTestu ? "Ukázat testovací" : "Skrýt testovací"}</Link>
           </div>
-          <div className="a2-dva">
+          {dlazdiceZprav}
+          <section className="a2-karta">
+            <h2 className="a2-h2"><span>Zprávy po dnech</span><span>30 dní</span></h2>
+            <SloupceDnu data={prehled!.poDnech.map((d) => ({ d: d.d, hodnoty: [d.zakum, d.rodicum, d.push], popis: `${d.d.slice(8, 10)}. ${Number(d.d.slice(5, 7))}.: žákům ${d.zakum}, rodičům ${d.rodicum}, push ${d.push}` }))} barvy={["var(--a-akcent)", "#F5A623", "#9C98E6"]} popis="Odeslané zprávy po dnech podle příjemce a kanálu" kazdy={5} vyska={160} testid="a2-zp-graf" />
+            <Legenda polozky={[{ barva: "var(--a-akcent)", nazev: "e-mail žákům" }, { barva: "#F5A623", nazev: "e-mail rodičům" }, { barva: "#9C98E6", nazev: "push" }]} />
+          </section>
+          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             <section className="a2-sekce">
               <h2 className="a2-h2">Za 30 dní · {vyber.length}</h2>
               {vyber.length === 0 ? <Prazdne titulek="Žádné zprávy.">Log zpráv běží od 27. 11. Starší e-maily jsou jen v sekci E-maily (starý vzhled).</Prazdne> : (
-                <div className="a2-karta" data-testid="a2-odeslane">
-                  {vyber.slice(0, 200).map((m) => {
-                    const kr = kroky(m, stavy.get(m.id) ?? []);
-                    const posledni = (stavy.get(m.id) ?? []).at(-1);
-                    return (
-                      <div key={m.id} className="a2-zprava" data-testid="a2-zprava">
-                        <span className="a2-t">{m.user_id && zakMapa.has(m.user_id) ? <Link href={`/admin/novy/zaci/${m.user_id}?tab=zpravy`}>{komu(m)}</Link> : komu(m)} · {m.predmet ?? nazevSablony(m.sablona)}</span>
-                        <span className="a2-tecky" aria-label={`Stav: ${nazevStavu(m.stav)}`} title={nazevStavu(m.stav)}>
-                          <b className={kr.odeslano ? "ok" : "sp"} /><b className={kr.problem ? "sp" : kr.doruceno ? "ok" : ""} /><b className={kr.kliknuto ? "ok" : ""} /><b className={kr.odpoved ? "ok" : ""} />
+                <TabulkaRazeni popis="Odeslané zprávy" testid="a2-odeslane" minSirka={640} radky={vyber.slice(0, 300).map((m) => {
+                  const kr = kroky(m, stavy.get(m.id) ?? []);
+                  const posledni = (stavy.get(m.id) ?? []).at(-1);
+                  const textStavu = kr.problem ? `${nazevStavu(m.stav)}${posledni?.detail && STAV_DETAIL.has(m.stav) ? `: ${posledni.detail}` : ""}` : kr.odpoved ? `odpověděl za ${doba(m.odeslano_at, (stavy.get(m.id) ?? []).find((x) => x.stav === "odpovezeno")?.cas ?? m.stav_at)}` : nazevStavu(m.stav).toLowerCase();
+                  return {
+                    id: m.id,
+                    bunky: {
+                      komu: { v: komu(m), z: <span style={{ fontWeight: 700 }}>{m.user_id && zakMapa.has(m.user_id) ? <Link href={`/admin/novy/zaci/${m.user_id}?tab=zpravy`} style={{ color: "var(--a-modra)" }}>{komu(m)}</Link> : komu(m)}</span> },
+                      co: { v: m.predmet ?? nazevSablony(m.sablona), z: <span><span style={{ display: "block", maxWidth: 260, overflow: "hidden", textOverflow: "ellipsis" }}>{m.predmet ?? nazevSablony(m.sablona)}</span><span className="a2-s">{m.kanal === "push" ? "push" : "e-mail"} · {nazevSablony(m.sablona)}{m.testovaci ? " · test" : ""}</span></span> },
+                      kdy: { v: m.odeslano_at, z: <span className="a2-s">{kdy(m.odeslano_at)}</span> },
+                      stav: { v: kr.problem ? 0 : kr.odpoved ? 4 : kr.kliknuto ? 3 : kr.doruceno ? 2 : 1, z: (
+                        <span data-testid="a2-zprava" style={{ display: "inline-flex", flexDirection: "column", alignItems: "flex-end", gap: 2 }}>
+                          <span className="a2-tecky" aria-label={`Stav: ${nazevStavu(m.stav)}`} title={nazevStavu(m.stav)}><b className={kr.odeslano ? "ok" : "sp"} /><b className={kr.problem ? "sp" : kr.doruceno ? "ok" : ""} /><b className={kr.kliknuto ? "ok" : ""} /><b className={kr.odpoved ? "ok" : ""} /></span>
+                          <span className="a2-s" style={kr.problem ? { color: "var(--a-spatne)", fontWeight: 800 } : undefined}>{textStavu}</span>
                         </span>
-                        <span className="a2-s" style={{ gridColumn: "1 / -1" }}>
-                          {m.kanal === "push" ? "push" : "e-mail"} · {nazevSablony(m.sablona)} · {kdy(m.odeslano_at)}
-                          {kr.problem ? <> · <b style={{ color: "var(--a-spatne)" }}>{nazevStavu(m.stav)}{posledni?.detail && STAV_DETAIL.has(m.stav) ? `: ${posledni.detail}` : ""}</b></> : kr.odpoved ? ` · odpověděl za ${doba(m.odeslano_at, (stavy.get(m.id) ?? []).find((s) => s.stav === "odpovezeno")?.cas ?? m.stav_at)}` : ` · ${nazevStavu(m.stav).toLowerCase()}`}
-                          {m.testovaci ? " · test" : ""}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
+                      ) },
+                    },
+                  };
+                })} sloupce={[{ klic: "komu", nazev: "Komu" }, { klic: "co", nazev: "Zpráva" }, { klic: "kdy", nazev: "Kdy", sestupne: true }, { klic: "stav", nazev: "Stav", cislo: true }]} />
               )}
-              <p className="a2-s">Tečky: odesláno · doručeno (u push zobrazeno) · kliknuto · odpověděl. Otevření jsou jen orientační, proto je neukazuju jako tečku.</p>
+              <p className="a2-s">Tečky: odesláno · doručeno (u push zobrazeno) · kliknuto · odpověděl. Otevření jsou jen orientační, proto je neukazuju jako tečku. Řazení podle stavu: od problémů po odpovědi.</p>
             </section>
             <section className="a2-sekce">
               <h2 className="a2-h2">Doručitelnost · 30 dní</h2>
@@ -142,21 +162,31 @@ export default async function Zpravy({ searchParams }: { searchParams: SP }) {
       const dopad = dopadSablon(zpravy, stavy, z.dny);
       telo = (
         <>
-          <p className="a2-s">Za posledních 30 dní, bez testovacích zpráv. Dopad = kolik různých žáků po zprávě trénovalo (den zprávy nebo dva další dny).</p>
+          {dlazdiceZprav}
+          <p className="a2-s">Za posledních 30 dní, bez testovacích zpráv. Trénovali do 48 h = kolik různých žáků po zprávě trénovalo (den zprávy nebo dva další dny; u reportu rodičům dítě). Klepnutím na záhlaví seřadíš.</p>
           {dopad.length === 0 ? <Prazdne titulek="Zatím žádná data.">Log zpráv běží od 27. 11., první čísla budou po prvních připomínkách (denně 16:00).</Prazdne> : (
-            <div className="a2-dlazdice" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 260px), 1fr))" }} data-testid="a2-sablony">
-              {dopad.map((d) => (
-                <div key={d.sablona} className="a2-karta" data-testid="a2-sablona">
-                  <div className="a2-radek a2-mezi"><span className="a2-t">{d.nazev}</span>{malyVzorek(d.zaci) && <span className="a2-maly">malý vzorek</span>}</div>
-                  <span className="a2-s">odesláno {d.odeslano} · {d.kanal === "push" ? "zobrazeno" : "doručeno"} {d.doruceno} · kliknuto {d.kliknuto}{d.odpovedi ? ` · odpovědi ${d.odpovedi}` : ""}{d.problemy ? ` · problémy ${d.problemy}` : ""}</span>
-                  <span className="a2-s"><b style={{ color: "var(--a-text)" }}>Trénovali do 48 h: {podil(d.trenovali, d.zaci)}</b> <Info>Počítá se po dnech: žák s tréninkem v den zprávy nebo v dalších dvou dnech. Trénoval = dokončil trénink, test nebo diagnostiku. U reportu rodičům se počítá dítě.</Info></span>
-                  <span className="a2-radek">
-                    {d.lide.length > 0 && <Link className="a2-btn a2-sek a2-male" href={`/admin/novy/zaci?ids=${d.lide.join(",")}`}>Komu ({d.zaci})</Link>}
-                    {d.lideTrenovali.length > 0 && <Link className="a2-btn a2-sek a2-male" href={`/admin/novy/zaci?ids=${d.lideTrenovali.join(",")}`}>Trénovali ({d.trenovali})</Link>}
-                  </span>
-                </div>
-              ))}
-            </div>
+            <TabulkaRazeni popis="Šablony a jejich dopad" testid="a2-sablony" minSirka={860} vychozi={{ klic: "odeslano", sestupne: true }} radky={dopad.map((d) => {
+              const pDor = d.odeslano ? Math.round((d.doruceno / d.odeslano) * 100) : null, pKlik = d.doruceno ? Math.round((d.kliknuto / d.doruceno) * 100) : null, pTr = d.zaci ? Math.round((d.trenovali / d.zaci) * 100) : null;
+              return {
+                id: d.sablona,
+                bunky: {
+                  sablona: { v: d.nazev, z: <span><b>{d.nazev}</b>{malyVzorek(d.zaci) ? <span className="a2-maly" style={{ marginLeft: 6 }}>malý vzorek</span> : null}<br /><span className="a2-s">{d.kanal === "push" ? "push" : "e-mail"}</span></span> },
+                  odeslano: { v: d.odeslano, z: <b>{d.odeslano}</b> },
+                  doruceno: { v: pDor, z: pDor === null ? "–" : `${pDor} %` },
+                  kliknuto: { v: pKlik, z: pKlik === null ? "–" : `${pKlik} %` },
+                  odpovedi: { v: d.odpovedi, z: d.odpovedi },
+                  problemy: { v: d.problemy, z: d.problemy ? <span className="a2-stitek spatne">{d.problemy}</span> : <span className="a2-s">0</span> },
+                  trenovali: { v: pTr, z: <span title={`${d.trenovali} z ${d.zaci} žáků`}><b>{pTr === null ? "–" : `${pTr} %`}</b> <span className="a2-s">({d.trenovali} z {d.zaci})</span></span> },
+                  lide: { v: null, z: <span className="a2-radek" style={{ gap: 4, justifyContent: "flex-end", flexWrap: "nowrap" }}>
+                    {d.lide.length > 0 && <Link className="a2-btn a2-sek a2-male" href={`/admin/novy/zaci?ids=${d.lide.join(",")}`}>Komu</Link>}
+                    {d.lideTrenovali.length > 0 && <Link className="a2-btn a2-sek a2-male" href={`/admin/novy/zaci?ids=${d.lideTrenovali.join(",")}`}>Trénovali</Link>}
+                  </span> },
+                },
+              };
+            })} sloupce={[
+              { klic: "sablona", nazev: "Šablona" }, { klic: "odeslano", nazev: "Odesláno", cislo: true }, { klic: "doruceno", nazev: "Doručeno", cislo: true }, { klic: "kliknuto", nazev: "Kliknuto", cislo: true },
+              { klic: "odpovedi", nazev: "Odpovědi", cislo: true }, { klic: "problemy", nazev: "Problémy", cislo: true }, { klic: "trenovali", nazev: "Trénovali do 48 h", cislo: true }, { klic: "lide", nazev: "Žáci", cislo: true },
+            ]} />
           )}
           <Link className="a2-btn a2-akc" href="/admin/novy/zpravy/hromadne" style={{ alignSelf: "flex-start" }}>Hromadné odeslání</Link>
         </>

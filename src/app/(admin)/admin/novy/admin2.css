@@ -281,3 +281,6 @@ a.a2-krok:hover { border-color: var(--a-akcent); }
 .a2-tabr .lepi1 { position: sticky; left: 0; z-index: 1; min-width: 130px; max-width: 200px; box-shadow: 6px 0 6px -6px rgba(13,27,62,.15); }
 .a2-zm { font-size: 12px; font-weight: 800; white-space: nowrap; }
 .a2-kroky.a2-kroky3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 1280px) { .a2-andl.a2-andl6 { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+/* Dlouhý čip (např. název segmentu) se na úzkém telefonu zalomí místo přetečení (320 px) */
+.a2-cipy .a2-cip { max-width: 100%; white-space: normal; text-align: left; }
