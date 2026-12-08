@@ -23,3 +23,17 @@ export async function ulozUtratu(den: string, zdroj: string, castka: number, kli
   await zapisAudit({ adminId: admin.id, akce: "utrata_zapsana", detail: { den, zdroj: z, castka: c, kliky: k } });
   refresh();
 }
+
+/** Poznámka do grafu návštěvníků (např. „spuštěna reklama“, „nová úvodní stránka“), ukládá se jako chart_note_added { den, text }. */
+export async function ulozPoznamku(den: string, text: string): Promise<void> {
+  const admin = await vyzadujAdmina();
+  if (await jeE2e()) return;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(den)) throw new Error("Chybí den");
+  const t = text.trim().slice(0, 120);
+  if (!t) throw new Error("Napiš text poznámky");
+  if (!supabaseAdmin) throw new Error("Chybí připojení k databázi");
+  const { error } = await supabaseAdmin.from("analytics_events").insert({ user_id: null, event_name: "chart_note_added", properties: { den, text: t } });
+  if (error) throw new Error(error.message);
+  await zapisAudit({ adminId: admin.id, akce: "poznamka_grafu", detail: { den, text: t } });
+  refresh();
+}

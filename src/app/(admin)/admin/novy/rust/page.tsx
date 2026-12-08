@@ -4,7 +4,10 @@ import GeneratorOdkazu from "@/components/admin2/GeneratorOdkazu";
 import { Info, Prazdne } from "@/components/admin2/Prvky";
 import { nactiZaklad } from "@/lib/admin2/stranka";
 import { bezMigrace } from "@/lib/admin2/data";
-import { isoPred } from "@/lib/admin2/metriky";
+import { isoPred, posunDen } from "@/lib/admin2/metriky";
+import { cislaPenez, dlazdicePenez, krokyPremium, nactiPlatby } from "@/lib/admin2/analytika-zbytek";
+import RadaDlazdic from "@/components/admin2/RadaDlazdic";
+import KrokyUbytek from "@/components/admin2/KrokyUbytek";
 import { podil } from "@/lib/admin2/mala-cisla";
 import { zobraz } from "@/lib/admin2/sdileni";
 import { nactiUdalosti } from "@/lib/admin2/navstevy";
@@ -20,6 +23,8 @@ export const metadata = { title: "Růst · MateMax Admin" };
 type SP = Promise<Record<string, string | string[] | undefined>>;
 const TABY = [["prehled", "Přehled"], ["trychtyr", "Trychtýř"], ["zdroje", "Zdroje a odkazy"], ["retence", "Retence"], ["penize", "Peníze"]] as const;
 const OBDOBI = [["7", "7 dní"], ["30", "30 dní"], ["90", "90 dní"]] as const;
+/** Od kdy se ukládají platby z webhooků Stripe (dřív = bez srovnání). */
+const PLATBY_OD = "2026-11-27";
 const min = (m: number | null) => (m === null ? "" : m < 1 ? "do minuty" : m < 60 ? `${Math.round(m)} min` : m < 1440 ? `${Math.round(m / 60)} h` : `${Math.round(m / 1440)} d`);
 
 function Trychtyr({ kroky, nazev }: { kroky: Krok[]; nazev: string }) {
@@ -166,31 +171,60 @@ export default async function Rust({ searchParams }: { searchParams: SP }) {
       </section>
     );
   } else {
-    const p = await penize(z.k, z.zaci, od);
+    // Peníze ve stylu Wixu (8. 12. 2026): dlaždice proti stejně dlouhému předchozímu období, příjem po dnech podle druhu, cesta k platbě.
+    const odP = posunDen(dnes, -(dni - 1)), predDo = posunDen(odP, -1), predOd = posunDen(odP, -dni);
+    const [p, pl, udP] = await Promise.all([penize(z.k, z.zaci, od), nactiPlatby(z.k, isoPred(dni * 2 + 1)), nactiUdalosti(z.k, od, pocitani)]);
     const testy = z.zaci.filter((x) => x.propojeno_vysledky);
+    const a = cislaPenez(pl.platby, pl.webhooky, odP, dnes);
+    const b = predOd >= PLATBY_OD ? cislaPenez(pl.platby, pl.webhooky, predOd, predDo) : null;
+    const kc = (n: number) => `${n.toLocaleString("cs-CZ")} Kč`;
+    const dlazdice = dlazdicePenez(a, b).map((d) => ({ ...d, text: d.kc ? kc(d.hodnota) : d.hodnota.toLocaleString("cs-CZ"), rada: [] as number[] }));
+    const poDnech = Array.from({ length: dni }, (_, n) => {
+      const d = posunDen(odP, n), v = pl.platby.filter((x) => x.den === d);
+      const suma = (druh: string) => v.filter((x) => x.druh === druh).reduce((s2, x) => s2 + x.castka, 0);
+      return { d, hodnoty: [suma("predplatne"), suma("pas"), suma("test")], popis: `${Number(d.slice(8, 10))}. ${Number(d.slice(5, 7))}.: předplatné ${kc(suma("predplatne"))}, Pas ${kc(suma("pas"))}, online test ${kc(suma("test"))}${suma("vraceno") ? `, vráceno ${kc(suma("vraceno"))}` : ""}` };
+    });
+    const pas = z.zaci.filter((x) => x.premium === "pas");
     telo = (
-      <div className="a2-dva" data-testid="a2-penize">
+      <div className="a2-sekce" data-testid="a2-penize">
         <section className="a2-sekce">
-          <h2 className="a2-h2"><span>Peníze</span><Info>Platící = aktivní předplatné Premium přes Stripe (99 Kč měsíčně). Zaplacené a vrácené platby, nová a zrušená předplatná a selhané platby z webhooků Stripe, ukládají se od 27. 11. 2026.</Info></h2>
-          <div className="a2-karta">
-            <span className="a2-radek" style={{ gap: 16 }}><span><b style={{ fontSize: 22 }}>{p.mesicne.toLocaleString("cs-CZ")} Kč</b><br /><span className="a2-s">měsíčně · {p.platici.length} platí</span></span></span>
-            <span className="a2-s">Za {dni} dní: zaplaceno {p.zaplaceno.toLocaleString("cs-CZ")} Kč · vráceno {p.vraceno.toLocaleString("cs-CZ")} Kč · nová předplatná {p.nova} · zrušená {p.zrusena} · selhané platby {p.selhalo}</span>
-            {p.platici.length > 0 && <Link className="a2-s" style={{ color: "var(--a-modra)" }} href={`/admin/novy/zaci?ids=${p.platici.join(",")}`}>Platící žáci</Link>}
-          </div>
-          <div className="a2-karta">
-            <b>Ruční a zkušební Premium ({p.rucne.length})</b>
+          <h2 className="a2-h2"><span>Peníze za {dni} dní</span><Info>Z webhooků Stripe, ukládají se od 27. 11. 2026. Srovnání je s předchozími {dni} dny; dokud předchozí období sahá před 27. 11., srovnání se neukazuje.</Info></h2>
+          <RadaDlazdic dlazdice={dlazdice} testid="a2-pn-dlazdice" />
+        </section>
+        <div className="a2-dva">
+          <section className="a2-karta" data-testid="a2-pn-graf">
+            <h2 className="a2-h2"><span>Příjem po dnech</span><span>{kc(a.prijem)}</span></h2>
+            <SloupceDnu data={poDnech} barvy={["var(--a-akcent)", "#F5A623", "#9C98E6"]} popis="Příjem po dnech podle druhu platby" kazdy={dni <= 7 ? 1 : dni <= 30 ? 5 : 15} vyska={170} />
+            <Legenda polozky={[{ barva: "var(--a-akcent)", nazev: "Předplatné Premium" }, { barva: "#F5A623", nazev: "Pas do přijímaček" }, { barva: "#9C98E6", nazev: "Online test" }]} />
+          </section>
+          <section className="a2-karta" data-testid="a2-pn-cesta">
+            <h2 className="a2-h2"><span>Od Premium k platbě</span><Info>Otevřeli Premium a Začali platit = různí lidé (denní otisk návštěvníka nebo účet). Zaplatili = nové předplatné nebo Pas, obnovy se nepočítají.</Info></h2>
+            <KrokyUbytek kroky={krokyPremium(udP, pl.platby, odP, dnes)} />
+            <span className="a2-s">Za {dni} dní. Lidé se mezi kroky můžou lišit (návštěvník bez účtu zaplatí až po registraci), proto berte úbytek orientačně.</span>
+          </section>
+        </div>
+        <div className="a2-dva">
+          <section className="a2-karta" data-testid="a2-pn-ted">
+            <h2 className="a2-h2"><span>Teď</span><Info>Platící = aktivní předplatné Premium přes Stripe (99 Kč měsíčně). Pas do přijímaček je jedna platba s Premium do 30. 4. 2027.</Info></h2>
+            <span className="a2-radek" style={{ gap: 24, flexWrap: "wrap" }}>
+              <span><b style={{ fontSize: 22 }}>{kc(p.mesicne)}</b><br /><span className="a2-s">měsíčně z předplatného · {p.platici.length} platí</span></span>
+              <span><b style={{ fontSize: 22 }}>{pas.length}</b><br /><span className="a2-s">s Pasem do přijímaček</span></span>
+            </span>
+            <span className="a2-radek" style={{ gap: 12, flexWrap: "wrap" }}>
+              {p.platici.length > 0 && <Link className="a2-s" style={{ color: "var(--a-modra)" }} href={`/admin/novy/zaci?ids=${p.platici.join(",")}`}>Platící žáci</Link>}
+              {pas.length > 0 && <Link className="a2-s" style={{ color: "var(--a-modra)" }} href={`/admin/novy/zaci?ids=${pas.map((x) => x.id).join(",")}`}>Žáci s Pasem</Link>}
+            </span>
+            <b style={{ marginTop: 8 }}>Ruční a zkušební Premium ({p.rucne.length})</b>
             {!p.rucne.length && <span className="a2-s">Nikdo.</span>}
             {p.rucne.map((r) => <span key={r.id} className="a2-radek a2-mezi"><Link href={`/admin/novy/zaci/${r.id}?tab=platby`} style={{ color: "var(--a-modra)" }}>{jm(r.id)}</Link><span className="a2-s">{r.do ? `do ${new Date(r.do).toLocaleDateString("cs-CZ")}` : "bez konce"}</span></span>)}
-          </div>
-        </section>
-        <section className="a2-sekce">
-          <h2 className="a2-h2"><span>Testy nanečisto → MateMax</span><Info>Kolik žákům z testů nanečisto propojilo účet (Mám kód z testu). Kolik žáků bylo na testech celkem, ví Vyhodnocení, MateMax zatím ne, proto cíl 40 % zatím nejde spočítat.</Info></h2>
-          <div className="a2-karta">
+          </section>
+          <section className="a2-karta" data-testid="a2-pn-testy">
+            <h2 className="a2-h2"><span>Testy nanečisto → MateMax</span><Info>Kolik žáků z testů nanečisto propojilo účet (Mám kód z testu). Kolik žáků bylo na testech celkem, ví Vyhodnocení, MateMax zatím ne, proto cíl 40 % zatím nejde spočítat.</Info></h2>
             <span className="a2-s">Propojených účtů: <b>{testy.length}</b>{testy.length ? <> · <Link href={`/admin/novy/zaci?segment=z_testu`} style={{ color: "var(--a-modra)" }}>otevřít</Link></> : ""}</span>
             <span className="a2-s">Z nich trénovali za posledních 7 dní: {testy.filter((x) => x.dny_7 > 0).length} · Premium: {testy.filter((x) => x.premium !== "zdarma").length}</span>
             <span className="a2-s">Cíl sezóny: aspoň 3 rodiny s Kompletní přípravou do 28. 2. (prodej je ve Wixu, napojení ve fázi D).</span>
-          </div>
-        </section>
+          </section>
+        </div>
       </div>
     );
   }

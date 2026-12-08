@@ -4,6 +4,7 @@ import { Info, Prazdne } from "@/components/admin2/Prvky";
 import { Mini, Pruhy } from "@/components/admin2/Grafy";
 import TabulkaRazeni from "@/components/admin2/TabulkaRazeni";
 import { ZmenaDlazdice } from "@/components/admin2/Zmena";
+import Kroky from "@/components/admin2/KrokyUbytek";
 import { nactiZaklad } from "@/lib/admin2/stranka";
 import { bezMigrace } from "@/lib/admin2/data";
 import { isoPred } from "@/lib/admin2/metriky";
@@ -25,26 +26,6 @@ const OBDOBI = [["1", "Dnes"], ["7", "7 dní"], ["30", "30 dní"]] as const;
 const hodnota = (d: DlazdiceChovani) => (d.format === "procenta" ? `${d.hodnota} %` : d.format === "desetiny" ? d.hodnota.toLocaleString("cs-CZ", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : d.hodnota.toLocaleString("cs-CZ"));
 const cas = (s: number | null) => (s === null ? "–" : s < 60 ? `${s} s` : `${Math.floor(s / 60)} min${s % 60 ? ` ${s % 60} s` : ""}`);
 const lidi = (n: number) => (n === 1 ? "člověk" : n >= 2 && n <= 4 ? "lidé" : "lidí");
-
-/** Kroky formuláře s úbytkem mezi nimi (jako cesta k platbě v Růstu). */
-function Kroky({ kroky, testid }: { kroky: { nazev: string; pocet: number }[]; testid?: string }) {
-  const prvni = kroky[0]?.pocet ?? 0;
-  return (
-    <div className="a2-kroky a2-kroky3" data-testid={testid}>
-      {kroky.map((k, i) => {
-        const pred = i ? kroky[i - 1].pocet : null;
-        return (
-          <div key={k.nazev} className="a2-krok">
-            <span className="a2-s">{k.nazev}</span>
-            <b style={{ fontSize: 22, fontWeight: 900 }}>{k.pocet}</b>
-            <span className="a2-pruh"><span style={{ width: `${prvni ? (k.pocet / prvni) * 100 : 0}%` }} /></span>
-            <span className="a2-s">{pred === null ? "100 %" : pred ? `−${pred - k.pocet} · zůstalo ${Math.round((k.pocet / pred) * 100)} %` : "–"}</span>
-          </div>
-        );
-      })}
-    </div>
-  );
-}
 
 export default async function Chovani({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
