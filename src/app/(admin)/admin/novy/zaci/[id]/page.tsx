@@ -19,17 +19,19 @@ import type { Zak } from "@/lib/admin2/typy";
 import { DRUHY_SCHRANKY, kroky as krokyZpravy, nazevSablony, nazevStavu, platbyZaka, zpravyZaka } from "@/lib/admin2/zpravy";
 import { kdy } from "@/lib/admin2/cas";
 import { ZalozkaRodina, ZalozkaTesty, ZalozkaUceni } from "@/components/admin2/KartaUceni";
+import ZalozkaHexik from "@/components/admin2/ZalozkaHexik";
+import { nactiHexikZaka } from "@/lib/admin2/hexik-zak";
 
 /**
  * Karta žáka (ZA-04 až ZA-09) jako stránka s vlastní adresou: hlavička, shrnutí jednou větou,
- * rychlé akce, aktivace s časy a záložky Přehled, Časová osa, Platby, Učení, Testy, Zprávy a Rodina.
+ * rychlé akce, aktivace s časy a záložky Přehled, Časová osa, Platby, Učení, Hexík (8. 12. 2026), Testy, Zprávy a Rodina.
  * Otevření karty se zapisuje do auditu.
  */
 export const metadata = { title: "Žák · MateMax Admin" };
 type P = Promise<{ id: string }>;
 type SP = Promise<Record<string, string | string[] | undefined>>;
 
-const ZALOZKY: [string, string, string | null][] = [["prehled", "Přehled", null], ["osa", "Časová osa", null], ["platby", "Platby", null], ["uceni", "Učení", null], ["testy", "Testy", null], ["zpravy", "Zprávy", null], ["rodina", "Rodina", null]];
+const ZALOZKY: [string, string, string | null][] = [["prehled", "Přehled", null], ["osa", "Časová osa", null], ["platby", "Platby", null], ["uceni", "Učení", null], ["hexik", "Hexík", null], ["testy", "Testy", null], ["zpravy", "Zprávy", null], ["rodina", "Rodina", null]];
 const TYPY: [TypUdalosti | "", string][] = [["", "Vše"], ["trenink", "Trénink"], ["zpravy", "Zprávy"], ["platby", "Platby"], ["ucet", "Účet"], ["admin", "Admin"]];
 const cas = (iso: string | null) => (iso ? new Date(iso).toLocaleString("cs-CZ", { timeZone: "Europe/Prague", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }) : "");
 const za = (od: string, doo: string | null) => { if (!doo) return ""; const m = Math.round((Date.parse(doo) - Date.parse(od)) / 60000); return m < 60 ? `za ${Math.max(0, m)} min` : m < 1440 ? `za ${Math.round(m / 60)} h` : `za ${Math.round(m / 1440)} d`; };
@@ -95,6 +97,7 @@ export default async function KartaZaka({ params, searchParams }: { params: P; s
     const prezdivka = prezdivkaUctu(id, meta);
     const zpr = zalozka === "zpravy" ? await zpravyZaka(z.k, id) : null;
     const platby = zalozka === "platby" ? await platbyZaka(z.k, id) : [];
+    const hexik = zalozka === "hexik" ? await nactiHexikZaka(z.k, id, vyber.trida, new Set(dnyZaka), dnes) : null;
     const odkazTab = (t: string) => `/admin/novy/zaci/${id}${t === "prehled" ? "" : `?tab=${t}`}`;
 
     const osaVypis = (omezit?: number) => {
@@ -222,6 +225,7 @@ export default async function KartaZaka({ params, searchParams }: { params: P; s
           </section>
         )}
         {zalozka === "uceni" && <ZalozkaUceni k={z.k} zak={vyber} dny={z.dny} pseudonym={z.ps.get(id) ?? "Žák"} />}
+        {zalozka === "hexik" && hexik && <ZalozkaHexik h={hexik} />}
         {zalozka === "testy" && <ZalozkaTesty k={z.k} zak={vyber} />}
         {zalozka === "rodina" && <ZalozkaRodina k={z.k} zak={vyber} zaci={z.zaci} ps={z.ps} />}
       </>

@@ -130,8 +130,13 @@ test.describe("nový admin, fáze B4 (demo data)", () => {
     await expect(page.getByTestId("a2-souhlasy")).toContainText("Návrh uchovávání");
   });
 
-  test("Růst: trychtýř po lidech, zdroje s generátorem odkazů, retence, peníze", async ({ page }) => {
+  test("Růst: přehled (cesta k platbě, registrace po týdnech, retence), trychtýř po lidech, zdroje s generátorem odkazů, retence, peníze", async ({ page }) => {
     await page.goto("/admin/novy/rust");
+    await expect(page.getByTestId("a2-cesta")).toContainText("Založili účet", { timeout: 30_000 });
+    await expect(page.getByTestId("a2-cesta").locator(".a2-krok")).toHaveCount(8);
+    await expect(page.getByTestId("a2-reg-tydny")).toBeVisible();
+    await expect(page.getByTestId("a2-retence-prehled")).toContainText("%");
+    await page.getByTestId("a2-tab-trychtyr").click();
     await expect(page.getByTestId("a2-trychtyr").first()).toBeVisible({ timeout: 30_000 });
     await expect(page.getByTestId("admin2")).toContainText("Odeslali registraci");
     await page.getByTestId("a2-tab-zdroje").click();

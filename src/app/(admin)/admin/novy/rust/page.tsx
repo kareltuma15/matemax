@@ -8,16 +8,17 @@ import { isoPred } from "@/lib/admin2/metriky";
 import { podil } from "@/lib/admin2/mala-cisla";
 import { zobraz } from "@/lib/admin2/sdileni";
 import { nactiUdalosti } from "@/lib/admin2/navstevy";
-import { NAZVY_VSTUPU, kohorty, nactiUtratu, penize, trychtyr, trychtyrUctu, zdroje, type Krok, type Vstup } from "@/lib/admin2/rust";
+import { NAZVY_VSTUPU, cestaKPlatbe, kohorty, nactiUtratu, penize, registracePoTydnech, trychtyr, trychtyrUctu, zdroje, type Krok, type Vstup } from "@/lib/admin2/rust";
+import { Legenda, SloupceDnu } from "@/components/admin2/Grafy";
 import { pragueDateStr } from "@/lib/date";
 
 /**
- * Růst (fáze B4, RU-01 až RU-05, RU-08): trychtýř po lidech, zdroje s cenou za aktivovaného, generátor odkazů, retence a peníze.
+ * Růst (fáze B4, RU-01 až RU-05, RU-08; přehled ve stylu Wixu podle mockupu 8. 12. 2026): cesta od návštěvy k platbě, registrace po týdnech podle zdroje, retence v %; detail: trychtýř po lidech, zdroje s cenou za aktivovaného, generátor odkazů, retence a peníze.
  * Návštěvy webu jsou anonymní denní otisky bez cookies: jeden člověk ve dvou dnech = dvě návštěvy. Lidi počítáme jen u účtů.
  */
 export const metadata = { title: "Růst · MateMax Admin" };
 type SP = Promise<Record<string, string | string[] | undefined>>;
-const TABY = [["trychtyr", "Trychtýř"], ["zdroje", "Zdroje a odkazy"], ["retence", "Retence"], ["penize", "Peníze"]] as const;
+const TABY = [["prehled", "Přehled"], ["trychtyr", "Trychtýř"], ["zdroje", "Zdroje a odkazy"], ["retence", "Retence"], ["penize", "Peníze"]] as const;
 const OBDOBI = [["7", "7 dní"], ["30", "30 dní"], ["90", "90 dní"]] as const;
 const min = (m: number | null) => (m === null ? "" : m < 1 ? "do minuty" : m < 60 ? `${Math.round(m)} min` : m < 1440 ? `${Math.round(m / 60)} h` : `${Math.round(m / 1440)} d`);
 
@@ -39,19 +40,70 @@ function Trychtyr({ kroky, nazev }: { kroky: Krok[]; nazev: string }) {
 export default async function Rust({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const demo = sp.demo === "1";
-  const tab = TABY.some(([k]) => k === sp.tab) ? (sp.tab as string) : "trychtyr";
+  const tab = TABY.some(([k]) => k === sp.tab) ? (sp.tab as string) : "prehled";
   const dni = OBDOBI.some(([k]) => k === sp.dni) ? Number(sp.dni) : 30;
   const vstup = (["registrace", "uvod", "email", "vysledky"] as Vstup[]).includes(sp.vstup as Vstup) ? (sp.vstup as Vstup) : "registrace";
   const z = await bezMigrace(() => nactiZaklad(demo));
   if (!z) return <Stranka sekce="rust" titulek="Růst" demo={demo}><ChybaMigrace /></Stranka>;
   const od = isoPred(dni), dnes = pragueDateStr(), odDen = od.slice(0, 10);
   const pocitani = new Set(z.zaci.map((x) => x.id));
-  const ud = tab === "trychtyr" || tab === "zdroje" ? await nactiUdalosti(z.k, od, pocitani) : [];
+  const ud = tab === "trychtyr" || tab === "zdroje" || tab === "prehled" ? await nactiUdalosti(z.k, od, pocitani) : [];
   const odkaz = (zmeny: Record<string, string | null>) => { const q = new URLSearchParams(); for (const [k, v] of Object.entries(sp)) if (typeof v === "string" && v) q.set(k, v); for (const [k, v] of Object.entries(zmeny)) { if (v) q.set(k, v); else q.delete(k); } return `/admin/novy/rust${q.toString() ? `?${q}` : ""}`; };
   const jm = (id: string) => { const x = z.zaci.find((y) => y.id === id); return x ? zobraz(x, z.k.sdileni, z.ps).jmeno : "?"; };
 
   let telo: React.ReactNode;
-  if (tab === "trychtyr") {
+  if (tab === "prehled") {
+    const kroky = cestaKPlatbe(ud, z.zaci, odDen, dnes);
+    const tydnu = dni <= 30 ? 8 : 13;
+    const rt = registracePoTydnech(z.zaci, z.nastaveni.kampane, tydnu, dnes);
+    const k = kohorty(z.zaci, z.dny, 6, dnes);
+    const dm = (d: string) => new Date(d + "T12:00:00").toLocaleDateString("cs-CZ", { day: "numeric", month: "numeric" });
+    telo = (
+      <>
+        <section className="a2-karta" data-testid="a2-cesta">
+          <h2 className="a2-h2"><span>Cesta od návštěvy k platbě</span><Info>První tři kroky jsou návštěvníci bez účtu (denní otisk, bez cookies), od „Založili účet“ jsou to účty žáků bez testovacích a admina. Mezi těmito částmi se odpad nepočítá, protože jeden člověk může mít víc denních otisků.</Info></h2>
+          <div className="a2-kroky">
+            {kroky.map((x, i) => {
+              const pred = i > 0 && kroky[i - 1].ucty === x.ucty ? kroky[i - 1].pocet : null;
+              const obsah = (
+                <>
+                  <span className="a2-s">{x.nazev}</span>
+                  <b>{x.pocet}</b>
+                  {pred !== null ? <small className={pred - x.pocet > 0 ? "ztrata" : ""}>{pred - x.pocet > 0 ? `−${pred - x.pocet} · zůstalo ${pred ? Math.round((x.pocet / pred) * 100) : 0} %` : "nikdo neodpadl"}</small> : <small>{x.ucty ? "účty žáků" : "bez účtu"}</small>}
+                </>
+              );
+              return x.ucty && x.ids.length ? <Link key={x.nazev} href={`/admin/novy/zaci?ids=${x.ids.join(",")}`} className={`a2-krok${x.ucty ? " ucty" : ""}`}>{obsah}</Link> : <div key={x.nazev} className={`a2-krok${x.ucty ? " ucty" : ""}`}>{obsah}</div>;
+            })}
+          </div>
+          <span className="a2-s">Za {dni} dní. Červeně kolik lidí odpadlo proti předchozímu kroku. Klepnutím na krok s účty otevřeš ty žáky.</span>
+        </section>
+        <div className="a2-dva">
+          <section className="a2-karta" data-testid="a2-reg-tydny">
+            <h2 className="a2-h2"><span>Registrace po týdnech podle zdroje</span><span>{tydnu} týdnů</span></h2>
+            <SloupceDnu kazdy={2} data={rt.tydny.map((d, i) => ({ d, hodnoty: rt.zdroje.map((x) => x.hodnoty[i]), popis: `Týden od ${dm(d)}: ${rt.zdroje.filter((x) => x.hodnoty[i]).map((x) => `${x.nazev} ${x.hodnoty[i]}`).join(", ") || "nikdo"}` }))} barvy={rt.zdroje.map((x) => x.barva)} popis="Registrace po týdnech podle zdroje" />
+            <Legenda polozky={rt.zdroje.map((x) => ({ barva: x.barva, nazev: x.nazev }))} />
+          </section>
+          <section className="a2-karta" data-testid="a2-retence-prehled">
+            <h2 className="a2-h2"><span>Retence</span><Link href={odkaz({ tab: "retence" })}>detail</Link></h2>
+            {!k.length ? <span className="a2-s">Zatím žádní žáci.</span> : (
+              <div style={{ overflowX: "auto" }}>
+                <table className="a2-tab a2-kohorta">
+                  <thead><tr><th>Týden</th><th className="c">Žáků</th>{[1, 2, 3, 4, 5].map((n) => <th key={n} className="c">{n}. t.</th>)}</tr></thead>
+                  <tbody>{k.map((r) => (
+                    <tr key={r.tyden}>
+                      <td>{dm(r.tyden)}</td><td className="c"><b>{r.zaci.length}</b></td>
+                      {[0, 1, 2, 3, 4].map((i) => { const b = r.tydny[i]; if (!b) return <td key={i} />; const p = Math.round((b.aktivni.length / r.zaci.length) * 100); return <td key={i} className="c"><span className="a2-pct" style={{ background: `color-mix(in srgb, var(--a-ok) ${Math.round(8 + p * 0.85)}%, white)`, color: p >= 55 ? "#fff" : "var(--a-text)" }} title={`${b.aktivni.length} z ${r.zaci.length}`}>{p} %</span></td>; })}
+                    </tr>
+                  ))}</tbody>
+                </table>
+              </div>
+            )}
+            <span className="a2-s">Řádek = žáci registrovaní v týdnu. Buňka = kolik % z nich trénovalo v 1., 2., 3.… týdnu po registraci. Čím zelenější, tím víc jich pořád trénuje.</span>
+          </section>
+        </div>
+      </>
+    );
+  } else if (tab === "trychtyr") {
     const anon = trychtyr(ud, vstup), ucty = trychtyrUctu(z.zaci, odDen, dnes);
     telo = (
       <>
@@ -90,7 +142,7 @@ export default async function Rust({ searchParams }: { searchParams: SP }) {
         <section className="a2-sekce">
           <h2 className="a2-h2"><span>Generátor odkazů</span></h2>
           <GeneratorOdkazu demo={z.k.demo} />
-          <Link className="a2-btn a2-sek a2-male" href="/admin/analytika" style={{ alignSelf: "flex-start" }}>Zadat útratu za reklamu (starý vzhled)</Link>
+          <Link className="a2-btn a2-sek a2-male" href="/admin/novy/analytika" style={{ alignSelf: "flex-start" }}>Zadat útratu za reklamu (Analytika)</Link>
         </section>
       </div>
     );
@@ -145,7 +197,7 @@ export default async function Rust({ searchParams }: { searchParams: SP }) {
 
   return (
     <Stranka sekce="rust" titulek="Růst" demo={demo}>
-      <nav className="a2-zalozky" aria-label="Části Růstu">{TABY.map(([k, n]) => <Link key={k} href={odkaz({ tab: k === "trychtyr" ? null : k })} aria-current={tab === k ? "page" : undefined} data-testid={`a2-tab-${k}`}>{n}</Link>)}</nav>
+      <nav className="a2-zalozky" aria-label="Části Růstu">{TABY.map(([k, n]) => <Link key={k} href={odkaz({ tab: k === "prehled" ? null : k })} aria-current={tab === k ? "page" : undefined} data-testid={`a2-tab-${k}`}>{n}</Link>)}</nav>
       {tab !== "retence" && <div className="a2-cipy" role="group" aria-label="Období">{OBDOBI.map(([k, n]) => <Link key={k} className="a2-cip" aria-current={dni === Number(k) ? "true" : undefined} href={odkaz({ dni: k === "30" ? null : k })}>{n}</Link>)}</div>}
       {telo}
     </Stranka>

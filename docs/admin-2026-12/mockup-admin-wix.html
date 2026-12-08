@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: Hexík u žáka, Analytika a sekce adminu</title>
+<style>
+  :root { --navy:#0D1B3E; --fial:#5B55D6; --fial2:#ECEBFC; --text:#0D1B3E; --mut:#5F6982; --mut2:#8A93AA; --line:#E4E6EF; --bg:#F5F6FA; --zel:#14753A; --zel2:#E2F4E9; --cer:#B4232F; --cer2:#FDECEC; --ora:#F5A623; --ora2:#FFF1D6; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--text); background:#fff; }
+  .uvod { max-width: 1180px; margin: 0 auto; padding: 28px 20px 8px; }
+  .uvod h1 { font-size: 26px; margin: 0 0 8px; }
+  .uvod p { color: var(--mut); line-height: 1.55; margin: 6px 0; max-width: 860px; }
+  .taby { display:flex; gap:8px; flex-wrap:wrap; max-width:1180px; margin: 14px auto 0; padding: 0 20px; position: sticky; top: 0; background: #fff; z-index: 5; padding-top: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .taby button { font: inherit; font-weight: 800; font-size: 14px; border: 1.5px solid var(--line); background:#fff; color: var(--text); padding: 9px 14px; border-radius: 999px; cursor: pointer; }
+  .taby button[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color:#fff; }
+  .scena { display:none; max-width: 1180px; margin: 0 auto; padding: 18px 20px 40px; }
+  .scena.on { display:block; }
+  .proc { background: var(--fial2); border-radius: 14px; padding: 12px 16px; color: #2E2A8A; font-size: 14px; line-height: 1.5; margin-bottom: 16px; }
+  /* rám adminu */
+  .ram { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: grid; grid-template-columns: 200px minmax(0,1fr); background: var(--bg); }
+  .bok { background:#fff; border-right:1px solid var(--line); padding: 14px 10px; font-size: 14px; }
+  .bok .logo { display:flex; align-items:center; gap:8px; font-weight:900; margin: 0 6px 14px; }
+  .bok .logo i { width:26px; height:26px; border-radius:7px; background: var(--navy); color:#fff; font-style:normal; font-size:11px; display:grid; place-items:center; }
+  .bok a { display:block; padding: 8px 10px; border-radius: 9px; color: var(--text); text-decoration:none; font-weight:600; }
+  .bok a.on { background: var(--fial2); color: var(--fial); font-weight: 800; }
+  .bok a small { float:right; color: var(--mut2); font-weight:600; font-size:11px; }
+  .bok a.nove::after { content:"nové"; float:right; background: var(--ora); color: var(--navy); font-size:10px; font-weight:900; padding:1px 6px; border-radius:6px; }
+  .obsah { padding: 18px; min-width: 0; }
+  .hlav { display:flex; align-items:center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .hlav h2 { margin:0; font-size: 20px; }
+  .drob { color: var(--fial); font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+  .cipy { display:flex; gap:6px; flex-wrap:wrap; }
+  .cip { border:1.5px solid var(--line); background:#fff; border-radius:999px; padding: 6px 11px; font-size: 13px; font-weight: 800; }
+  .cip.on { background: var(--navy); border-color: var(--navy); color:#fff; }
+  .karta { background:#fff; border:1px solid var(--line); border-radius: 16px; padding: 16px; min-width: 0; }
+  .karta h3 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--mut); display:flex; justify-content: space-between; gap: 8px; }
+  .karta h3 span { text-transform:none; letter-spacing:0; font-weight:600; color: var(--mut2); }
+  .mrizka { display:grid; gap: 14px; }
+  .g2 { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .g21 { grid-template-columns: minmax(0,2fr) minmax(0,1fr); }
+  .kpi { display:grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .dlazdice { background:#fff; border:1px solid var(--line); border-radius: 14px; padding: 12px 14px 8px; min-width: 0; }
+  .dlazdice .n { font-size: 12.5px; color: var(--mut); font-weight: 700; }
+  .dlazdice .v { font-size: 26px; font-weight: 900; margin-top: 2px; display:flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .zm { font-size: 12px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+  .zm.nah { background: var(--zel2); color: var(--zel); } .zm.dol { background: var(--cer2); color: var(--cer); } .zm.st { background: #EEF0F6; color: var(--mut); }
+  .dlazdice svg { display:block; width:100%; height: 34px; margin-top: 4px; }
+  .pozn { font-size: 12px; color: var(--mut2); margin-top: 6px; line-height: 1.45; }
+  table { width:100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align:left; font-size: 11.5px; color: var(--mut2); font-weight: 800; text-transform: uppercase; letter-spacing: .05em; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 9px 8px; border-bottom: 1px solid #F0F1F6; vertical-align: middle; }
+  td.c, th.c { text-align: right; font-variant-numeric: tabular-nums; }
+  .tabw { overflow-x: auto; }
+  .pruh { height: 8px; border-radius: 99px; background: #EEF0F6; overflow: hidden; min-width: 60px; }
+  .pruh i { display:block; height:100%; border-radius: 99px; background: var(--fial); }
+  .radek { display:grid; grid-template-columns: minmax(0,1.3fr) minmax(0,2fr) auto; gap: 10px; align-items:center; padding: 6px 0; font-size: 13.5px; }
+  .legenda { display:flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--mut); margin-top: 6px; }
+  .legenda i { display:inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+  .tecka { display:inline-block; width:8px; height:8px; border-radius:50%; background:#22C55E; box-shadow: 0 0 0 4px rgba(34,197,94,.2); margin-right: 8px; }
+  .stitek { font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 6px; white-space: nowrap; }
+  .zak-hlava { display:flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .zak-taby { display:flex; gap: 2px; border-bottom: 1px solid var(--line); margin: 14px 0; overflow-x: auto; }
+  .zak-taby span { padding: 9px 12px; font-weight: 700; font-size: 14px; color: var(--mut); white-space: nowrap; }
+  .zak-taby span.on { color: var(--fial); border-bottom: 2.5px solid var(--fial); }
+  .zak-taby span.on::after { content: " nové"; font-size: 10px; background: var(--ora); color: var(--navy); border-radius: 5px; padding: 1px 5px; margin-left: 4px; font-weight: 900; }
+  .hexkarta { background: linear-gradient(160deg, #2A2477, #0D1B3E 75%); color:#fff; border-radius: 18px; padding: 18px; display:grid; grid-template-columns: 130px minmax(0,1fr); gap: 18px; align-items: center; }
+  .hexkarta .velke { font-size: 30px; font-weight: 900; }
+  .hexkarta .m { color: #C9C7F5; font-size: 13px; }
+  .hexkarta .cisla { display:grid; grid-template-columns: repeat(auto-fit, minmax(110px,1fr)); gap: 10px; margin-top: 12px; }
+  .hexkarta .cisla div { background: rgba(255,255,255,.08); border-radius: 12px; padding: 8px 10px; }
+  .hexkarta .cisla b { display:block; font-size: 19px; }
+  .hexkarta .cisla span { font-size: 12px; color: #C9C7F5; }
+  .osa li { list-style: none; display:grid; grid-template-columns: 70px 26px minmax(0,1fr) auto; gap: 8px; align-items: center; padding: 7px 0; border-bottom: 1px solid #F0F1F6; font-size: 13.5px; }
+  .osa { margin: 0; padding: 0; }
+  .osa .cas { color: var(--mut2); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .vhled { border-left: 4px solid var(--ora); background: var(--ora2); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; line-height: 1.5; color: #4A3500; }
+  .tepl { display:grid; grid-template-columns: 34px repeat(12, minmax(0,1fr)); gap: 3px; font-size: 10.5px; color: var(--mut2); }
+  .tepl b { font-weight: 600; }
+  .tepl i { display:block; aspect-ratio: 1.6; border-radius: 4px; }
+  .kohorta td { text-align:center; font-size: 12.5px; font-weight: 700; padding: 6px 4px; border-radius: 6px; }
+  .kroky { display:grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; align-items: end; }
+  .krok { text-align:center; }
+  .krok .sl { background: var(--fial); border-radius: 10px 10px 4px 4px; margin: 0 auto; width: 70%; }
+  .krok b { display:block; font-size: 20px; margin-top: 6px; }
+  .krok span { font-size: 12px; color: var(--mut); display:block; line-height: 1.3; }
+  .krok em { display:block; font-style: normal; font-size: 12px; font-weight: 800; color: var(--cer); margin-top: 4px; }
+  .otazky { margin-top: 26px; display:grid; gap: 14px; }
+  .otazka { border: 1.5px solid var(--line); border-radius: 16px; padding: 16px; }
+  .otazka h3 { margin: 0 0 8px; font-size: 16px; }
+  .otazka p { margin: 6px 0; color: var(--mut); line-height: 1.5; font-size: 14px; }
+  .otazka b { color: var(--text); }
+  .srovnani { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+  .srovnani div { border-radius: 14px; padding: 12px 14px; font-size: 13.5px; line-height: 1.5; }
+  .srovnani .dnes { background: #F3F4F8; color: var(--mut); }
+  .srovnani .nove { background: var(--zel2); color: #0F4F2A; }
+  .srovnani > div > b:first-child { display:block; margin-bottom: 4px; color: var(--text); }
+  .srovnani b { color: var(--text); }
+  @media (max-width: 900px) {
+    .ram { grid-template-columns: minmax(0,1fr); }
+    .bok { display:none; }
+    .g2, .g3, .g21, .srovnani { grid-template-columns: minmax(0,1fr); }
+    .hexkarta { grid-template-columns: minmax(0,1fr); justify-items: start; }
+    .kroky { grid-template-columns: repeat(5, minmax(0,1fr)); gap: 4px; }
+    .krok b { font-size: 16px; }
+    .obsah { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="uvod">
+  <h1>Admin: Hexík u žáka, Analytika jako ve Wixu, sekce s grafy</h1>
+  <p>Karel 8. 12.: v kartě žáka chybí všechno o Hexíkovi, analytika je proti Wixu slabá a sekce kromě Domů jsou proti Wixu hodně pozadu. Návrh má tři části (přepínají se nahoře). Všechna čísla jsou <b>vymyšlená ukázková data</b>, žádný skutečný žák.</p>
+  <p>Všechno jde postavit z dat, která už sbíráme (Sbírka žáka, měření stránek a herních funkcí od 1. 12.). Nic nového se o žácích neukládá a nic se nenahrává.</p>
+</div>
+<div class="taby" role="tablist">
+  <button role="tab" aria-selected="true" data-s="s1">1 · Hexík v kartě žáka</button>
+  <button role="tab" aria-selected="false" data-s="s2">2 · Analytika (jako Wix)</button>
+  <button role="tab" aria-selected="false" data-s="s3">3 · Ostatní sekce: Růst a Žáci</button>
+  <button role="tab" aria-selected="false" data-s="s4">Otázky k rozhodnutí</button>
+</div>
+
+<!-- ───────── 1 · HEXÍK U ŽÁKA ───────── -->
+<section class="scena on" id="s1">
+  <div class="srovnani">
+    <div class="dnes"><b>Dnes</b>Karta žáka má záložky Přehled, Časová osa, Platby, Učení, Testy, Zprávy a Rodina. O Hexíkovi nic: kolik má krystalů, co si koupil, jestli chodí pro truhly, jestli ho hra drží u tréninku. To je vidět jen souhrnně za všechny v sekci Hexík a hra.</div>
+    <div class="nove"><b>Nově</b>Záložka <b>Hexík</b> u každého žáka: jak daleko Hexík vyrostl, krystaly v čase, co kupuje, truhly a co z nich padlo, sady, mise a boss, kde v sekci Hexík tráví čas. Hlavně odpověď na otázku: <b>pomáhá mu hra trénovat?</b></div>
+  </div>
+  <div class="ram">
+    <nav class="bok"><div class="logo"><i>M²</i>MateMax Admin</div><a>Dnes</a><a class="on">Žáci</a><a>Zprávy</a><a>Plán</a><a>Učení</a><a>Hexík a hra</a><a class="nove">Analytika</a><a>Chování</a><a>Růst</a><a>Systém</a></nav>
+    <div class="obsah">
+      <div class="drob">← Žáci › Marek</div>
+      <div class="karta zak-hlava">
+        <span style="width:44px;height:44px;border-radius:50%;background:var(--fial);color:#fff;display:grid;place-items:center;font-weight:900">Ma</span>
+        <div style="min-width:0"><b style="font-size:20px">Marek</b> <span class="stitek" style="background:var(--fial2);color:var(--fial)">9. tř.</span> <span class="stitek" style="background:var(--zel2);color:var(--zel)">aktivní</span> <span class="stitek" style="background:var(--ora2);color:#8A5A00">Premium</span>
+          <div class="pozn" style="margin-top:3px">Přišel 30. 9. · Facebook (příspěvek) · naposledy včera · 34 dní s tréninkem · odhad 24 b. (test 14. 11.: 17 b.)</div></div>
+      </div>
+      <div class="zak-taby"><span>Přehled</span><span>Časová osa</span><span>Platby</span><span>Učení</span><span class="on">Hexík</span><span>Testy</span><span>Zprávy</span><span>Rodina</span></div>
+
+      <div class="hexkarta">
+        <svg viewBox="0 0 48 48" width="120" height="120" aria-hidden="true"><polygon points="24,3 43,14 43,34 24,45 5,34 5,14" fill="#8D89E8"/><circle cx="18" cy="21" r="4" fill="#fff"/><circle cx="30" cy="21" r="4" fill="#fff"/><circle cx="18.8" cy="21.8" r="2" fill="#0D1B3E"/><circle cx="30.8" cy="21.8" r="2" fill="#0D1B3E"/><path d="M17 30 q7 5 14 0" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M12 9 q12 -9 24 0 l-2 4 q-10 -6 -20 0z" fill="#E0565B"/><rect x="14" y="36" width="20" height="4" rx="2" fill="#F5A623"/></svg>
+        <div style="min-width:0">
+          <div class="m">Hexík · etapa 3 z 5</div>
+          <div class="velke">Kamarád</div>
+          <div class="m">Nasazeno: zimní čepice, šála, efekt Sněžení (sada Zima) · pokojíček Vánoční chaloupka, 6 kusů vybavení</div>
+          <div class="cisla">
+            <div><b>312 💎</b><span>zůstatek</span></div>
+            <div><b>934</b><span>získáno celkem</span></div>
+            <div><b>622</b><span>utraceno (8 nákupů)</span></div>
+            <div><b>11</b><span>otevřených truhel</span></div>
+            <div><b>4</b><span>trofeje</span></div>
+            <div><b>41 min</b><span>v sekci Hexík (30 dní)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vhled" style="margin:14px 0">💡 <b>Hra ho drží:</b> v týdnech, kdy otevřel zlatou truhlu, trénoval průměrně 4,5 dne, bez ní 2 dny. Utrácí hned, co získá (zůstatek nikdy nepřesáhl 350), takže ho táhne hlavně Obchůdek. Sadu Zima má z poloviny, chybí mu 2 kusy.</div>
+
+      <div class="mrizka g21">
+        <div class="karta">
+          <h3>Krystaly po dnech <span>30 dní</span></h3>
+          <svg id="grafKrystaly" viewBox="0 0 600 190" style="width:100%;height:auto;display:block"></svg>
+          <div class="legenda"><span><i style="background:var(--fial)"></i>získal učením</span><span><i style="background:var(--ora)"></i>utratil</span><span><i style="background:#22C55E;height:8px;width:8px;border-radius:50%"></i>den s tréninkem</span></div>
+        </div>
+        <div class="karta">
+          <h3>Kde tráví čas <span>30 dní</span></h3>
+          <div id="casti"></div>
+          <div class="pozn">Minuty z měření sekce Hexík (od 1. 12.).</div>
+        </div>
+      </div>
+
+      <div class="mrizka g3" style="margin-top:14px">
+        <div class="karta">
+          <h3>Truhly</h3>
+          <table><tr><td>Denní</td><td class="c"><b>7</b></td></tr><tr><td>Zlatá (týdenní)</td><td class="c"><b>2</b></td></tr><tr><td>Za splněný plán / téma</td><td class="c"><b>2</b></td></tr><tr><td>Padlo vzácných / legendárních</td><td class="c"><b>3 / 0</b></td></tr></table>
+          <div class="pozn">Neotevřená teď: 1 denní (čeká od včera).</div>
+        </div>
+        <div class="karta">
+          <h3>Mise a boss týdne</h3>
+          <table><tr><td>Denní mise tento týden</td><td class="c"><b>5 ze 7</b></td></tr><tr><td>Mise za 30 dní</td><td class="c"><b>19</b></td></tr><tr><td>Boss: bojoval / porazil</td><td class="c"><b>3 / 2</b></td></tr><tr><td>Adventní okénka</td><td class="c"><b>6 z 8</b></td></tr></table>
+        </div>
+        <div class="karta">
+          <h3>Sady a trofeje</h3>
+          <table><tr><td>Zima</td><td class="c"><span class="stitek" style="background:var(--ora2);color:#8A5A00">půlka · 4/6</span></td></tr><tr><td>Vesmír</td><td class="c"><span class="stitek" style="background:var(--zel2);color:var(--zel)">hotová 2. 12.</span></td></tr><tr><td>Trofeje</td><td class="c">Série 7 dní, První boss, Sběratel, Zlatá truhla</td></tr></table>
+        </div>
+      </div>
+
+      <div class="karta" style="margin-top:14px">
+        <h3>Herní události <span>nejnovější nahoře</span></h3>
+        <ul class="osa">
+          <li><span class="cas">dnes 17:42</span><span>🛒</span><span>Koupil <b>Lampičku</b> do pokojíčku</span><b>−120 💎</b></li>
+          <li><span class="cas">dnes 17:30</span><span>🎁</span><span>Denní truhla: <b>Šála</b> (běžná)</span><span class="stitek" style="background:#EEF0F6;color:var(--mut)">běžná</span></li>
+          <li><span class="cas">včera 19:05</span><span>⚔️</span><span>Porazil <b>bosse týdne</b> (zlomky)</span><b>+60 💎</b></li>
+          <li><span class="cas">6. 12.</span><span>🏆</span><span>Trofej <b>Série 7 dní</b></span><span></span></li>
+          <li><span class="cas">5. 12.</span><span>🎁</span><span>Zlatá truhla: <b>Polární záře</b> (vzácná)</span><span class="stitek" style="background:var(--zel2);color:var(--zel)">vzácná</span></li>
+          <li><span class="cas">2. 12.</span><span>✨</span><span>Dokončil sadu <b>Vesmír</b></span><b>+100 💎</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 2 · ANALYTIKA ───────── -->
+<section class="scena" id="s2">
+  <div class="srovnani">
+    <div class="dnes"><b>Dnes</b>Analytika je ve starém adminu na dvou místech (Návštěvnost a Analytika). Jsou to převážně tabulky a čísla bez grafu v čase, bez srovnání s minulým obdobím na první pohled a bez přehledu „odkud lidé přišli a co dělali“. Na Domově je jen 6 malých čísel.</div>
+    <div class="nove"><b>Nově</b>Sekce <b>Analytika</b> v novém adminu po vzoru Wixu: velký graf návštěvníků v čase proti minulému období, dlaždice s posunem v %, kdo je v appce teď, zdroje s registracemi, nejnavštěvovanější stránky, zařízení, noví a vracející se, kdy lidé chodí. Staré stránky se po přechodu zruší.</div>
+  </div>
+  <div class="ram">
+    <nav class="bok"><div class="logo"><i>M²</i>MateMax Admin</div><a>Dnes</a><a>Žáci</a><a>Zprávy</a><a>Plán</a><a>Učení</a><a>Hexík a hra</a><a class="on nove">Analytika</a><a>Chování</a><a>Růst</a><a>Systém</a></nav>
+    <div class="obsah">
+      <div class="hlav">
+        <h2>Analytika</h2>
+        <div class="cipy"><span class="cip">Dnes</span><span class="cip">7 dní</span><span class="cip on">30 dní</span><span class="cip">90 dní</span><span class="cip">Vlastní</span><span class="cip">Obě třídy ▾</span></div>
+      </div>
+      <div class="pozn" style="margin:-6px 0 12px">8. 11. – 7. 12. proti 9. 10. – 7. 11. · bez testovacích účtů, admina a robotů</div>
+
+      <div class="kpi" id="kpi"></div>
+
+      <div class="mrizka g21">
+        <div class="karta">
+          <h3>Návštěvníci po dnech <span>tečkovaně minulé období</span></h3>
+          <svg id="grafNavst" viewBox="0 0 640 290" style="width:100%;height:auto;display:block"></svg>
+          <div class="legenda"><span><i style="background:var(--fial)"></i>návštěvníci</span><span><i style="background:#B9B6FF;border-top:2px dashed #8D89E8;height:0"></i>minulé období</span><span><i style="background:var(--ora)"></i>registrace</span></div>
+        </div>
+        <div class="karta">
+          <h3>Teď v MateMaxu <span>živě</span></h3>
+          <div style="font-size:34px;font-weight:900"><span class="tecka"></span>3</div>
+          <div class="pozn" style="margin-bottom:8px">2 žáci s účtem, 1 návštěvník bez účtu</div>
+          <table><tr><td>Trénink · zlomky</td><td class="c">1</td></tr><tr><td>Hexík · Obchůdek</td><td class="c">1</td></tr><tr><td>Úvodní stránka</td><td class="c">1</td></tr></table>
+          <h3 style="margin-top:16px">Noví a vracející se</h3>
+          <svg viewBox="0 0 120 120" width="110" height="110" style="float:left;margin-right:10px"><circle cx="60" cy="60" r="44" fill="none" stroke="#EEF0F6" stroke-width="20"/><circle cx="60" cy="60" r="44" fill="none" stroke="#5B55D6" stroke-width="20" stroke-dasharray="174 277" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="44" fill="none" stroke="#F5A623" stroke-width="20" stroke-dasharray="102 277" stroke-dashoffset="-174" transform="rotate(-90 60 60)"/></svg>
+          <div style="font-size:13.5px;line-height:1.9;padding-top:16px"><span style="color:var(--fial)">●</span> vracející se <b>63 %</b><br><span style="color:var(--ora)">●</span> noví <b>37 %</b></div>
+        </div>
+      </div>
+
+      <div class="mrizka g2" style="margin-top:14px">
+        <div class="karta">
+          <h3>Odkud přišli <span>návštěvníci → registrace</span></h3>
+          <div class="tabw"><table id="zdroje"><tr><th>Zdroj</th><th></th><th class="c">Návštěvníci</th><th class="c">Registrace</th><th class="c">Konv.</th></tr></table></div>
+          <div class="pozn">Konverze = kolik návštěvníků z daného zdroje si založilo účet. Reklama na FB má navíc útratu a cenu za účet (dnes ve starém adminu, přejde sem).</div>
+        </div>
+        <div class="karta">
+          <h3>Nejnavštěvovanější stránky</h3>
+          <div class="tabw"><table id="stranky"><tr><th>Stránka</th><th class="c">Lidé</th><th class="c">Zobrazení</th><th class="c">Prům. čas</th><th class="c">Odchody</th></tr></table></div>
+        </div>
+      </div>
+
+      <div class="mrizka g3" style="margin-top:14px">
+        <div class="karta">
+          <h3>Zařízení</h3>
+          <div id="zarizeni"></div>
+          <div class="pozn">Konverze na registraci: mobil 4,1 %, počítač 9,8 %.</div>
+        </div>
+        <div class="karta" style="grid-column: span 2">
+          <h3>Kdy lidé chodí <span>den × hodina, víc fialové = víc lidí</span></h3>
+          <div class="tepl" id="tepl"></div>
+          <div class="pozn">Nejvíc se trénuje po 16:00 a v neděli večer. Připomínka v 16:00 tak chodí ve správný čas.</div>
+        </div>
+      </div>
+      <div class="pozn" style="margin-top:12px">Polohu (město, kraj) záměrně neměříme, kvůli ochraně údajů dětí se IP adresy neukládají. Wix ji ukazuje, my ne.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 3 · OSTATNÍ SEKCE ───────── -->
+<section class="scena" id="s3">
+  <div class="srovnani">
+    <div class="dnes"><b>Dnes</b>Sekce jsou hlavně seznamy textu s tenkými pruhy: Růst ukazuje jen dva trychtýře a zbytek obrazovky je prázdný, Žáci je dlouhý seznam karet, kde se nedají porovnat čísla ani řadit podle sloupců.</div>
+    <div class="nove"><b>Nově</b>Stejný styl jako Domů a Analytika: nahoře dlaždice se srovnáním, pod nimi graf v čase, pak tabulky, které jdou řadit kliknutím na sloupec. Ukázka na Růstu a Žácích, stejně se pak předělá Učení, Chování, Zprávy a Plán.</div>
+  </div>
+  <div class="ram">
+    <nav class="bok"><div class="logo"><i>M²</i>MateMax Admin</div><a>Dnes</a><a>Žáci</a><a>Zprávy</a><a>Plán</a><a>Učení</a><a>Hexík a hra</a><a class="nove">Analytika</a><a>Chování</a><a class="on">Růst</a><a>Systém</a></nav>
+    <div class="obsah">
+      <div class="hlav"><h2>Růst</h2><div class="cipy"><span class="cip">7 dní</span><span class="cip on">30 dní</span><span class="cip">90 dní</span></div></div>
+      <div class="karta">
+        <h3>Cesta od návštěvy k platbě <span>30 dní · červeně kolik odpadlo</span></h3>
+        <div class="kroky" id="kroky"></div>
+      </div>
+      <div class="mrizka g2" style="margin-top:14px">
+        <div class="karta">
+          <h3>Registrace po týdnech podle zdroje</h3>
+          <svg id="grafZdroje" viewBox="0 0 520 210" style="width:100%;height:auto;display:block"></svg>
+          <div class="legenda" id="legZdroje"></div>
+        </div>
+        <div class="karta">
+          <h3>Retence <span>kolik % se vrátilo v týdnu po registraci</span></h3>
+          <div class="tabw"><table class="kohorta" id="kohorta"></table></div>
+          <div class="pozn">Řádek = žáci registrovaní v daném týdnu. Čím zelenější, tím víc jich pořád trénuje.</div>
+        </div>
+      </div>
+
+      <div class="hlav" style="margin-top:24px"><h2>Žáci</h2><div class="cipy"><span class="cip on">Všichni 24</span><span class="cip">Noví 5</span><span class="cip">Usínají 4</span><span class="cip">Premium 4</span><span class="cip">Z testů 4</span><span class="cip">Export CSV</span></div></div>
+      <div class="karta tabw">
+        <table id="zaci"><tr><th>Žák ▾</th><th>Třída</th><th>Zdroj</th><th class="c">Naposledy ▾</th><th>Aktivita 4 týdny</th><th class="c">Dní tréninku</th><th class="c">Úspěšnost</th><th class="c">Odhad</th><th class="c">💎</th><th>Stav</th></tr></table>
+        <div class="pozn">Kliknutím na název sloupce se řadí, kliknutím na řádek se otevře karta žáka. Na telefonu zůstanou jméno, naposledy a stav, zbytek se odsune vodorovně.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── OTÁZKY ───────── -->
+<section class="scena" id="s4">
+  <div class="otazky">
+    <div class="otazka">
+      <h3>1. V jakém pořadí stavět?</h3>
+      <p><b>A) Hexík u žáka → Analytika → ostatní sekce (doporučuji).</b> Hexík u žáka je nejmenší a chybí ti nejvíc, hotový může být do 2 dnů. Analytika potom (asi 2–3 dny), ostatní sekce postupně po jedné, aby to nebrzdilo online test 12. 12.</p>
+      <p><b>B) Nejdřív Analytika</b>, pak Hexík u žáka a sekce.</p>
+    </div>
+    <div class="otazka">
+      <h3>2. Staré stránky Návštěvnost a Analytika</h3>
+      <p><b>A) Po přechodu zrušit (doporučuji)</b>, všechno bude jen v novém adminu, odkaz z Domů povede do nové Analytiky.</p>
+      <p><b>B) Nechat ještě měsíc vedle sebe</b> pro kontrolu, že čísla sedí.</p>
+    </div>
+    <div class="otazka">
+      <h3>3. Které další sekce předělat nejdřív?</h3>
+      <p>Návrh pořadí: <b>Růst a Žáci</b> (jako v ukázce) → <b>Učení</b> (úlohy a témata s grafy úspěšnosti) → <b>Chování</b> → <b>Zprávy a Plán</b>. Obsah a Testy (dnes ve starém vzhledu) přejdou do nového nakonec. Napiš, jestli chceš jiné pořadí, nebo co tě na kterých sekcích štve nejvíc.</p>
+    </div>
+    <div class="otazka">
+      <h3>Co se nemění</h3>
+      <p>Nic nového se o žácích neukládá, nic se nenahrává, poloha se neměří. Studentská část appky beze změny. Všechno půjde napřed do větve, do produkce až po tvém „nasaď“.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+// přepínání scén
+document.querySelectorAll(".taby button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll(".taby button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+  document.querySelectorAll(".scena").forEach((s) => s.classList.toggle("on", s.id === b.dataset.s));
+  window.scrollTo({ top: document.querySelector(".taby").offsetTop - 2 });
+}));
+const ns = "http://www.w3.org/2000/svg";
+const el = (t, a, p) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); p && p.appendChild(e); return e; };
+let seed = 7; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// 1 · krystaly po dnech
+(() => {
+  const s = document.getElementById("grafKrystaly"), W = 600, H = 190, L = 34, B = 160, n = 30;
+  const zisk = Array.from({ length: n }, (_, i) => (r() < 0.72 ? Math.round(15 + r() * 45) : 0));
+  const utr = Array.from({ length: n }, (_, i) => (r() < 0.22 ? Math.round(60 + r() * 90) : 0));
+  const max = 160, Y = (v) => B - (v / max) * (B - 12), bw = (W - L - 8) / n;
+  [0, 50, 100, 150].forEach((v) => { el("line", { x1: L, x2: W, y1: Y(v), y2: Y(v), stroke: "#EEF0F6" }, s); el("text", { x: L - 6, y: Y(v) + 4, "text-anchor": "end", "font-size": 11, fill: "#8A93AA" }, s).textContent = v; });
+  zisk.forEach((v, i) => {
+    const x = L + i * bw + 2;
+    if (v) el("rect", { x, y: Y(v), width: bw * 0.42, height: B - Y(v), rx: 2, fill: "#5B55D6" }, s);
+    if (utr[i]) el("rect", { x: x + bw * 0.44, y: Y(utr[i]), width: bw * 0.42, height: B - Y(utr[i]), rx: 2, fill: "#F5A623" }, s);
+    if (v) el("circle", { cx: x + bw * 0.4, cy: B + 10, r: 3, fill: "#22C55E" }, s);
+  });
+  ["8. 11.", "18. 11.", "28. 11.", "dnes"].forEach((t, k) => el("text", { x: L + (k / 3) * (W - L - 20) + 6, y: H - 2, "font-size": 11, fill: "#8A93AA", "text-anchor": k === 3 ? "end" : "start" }, s).textContent = t);
+})();
+// 1 · kde tráví čas
+document.getElementById("casti").innerHTML = [["Obchůdek", 12], ["Pokojíček", 9], ["Truhly", 7], ["Šatník", 6], ["Sady", 4], ["Cesta úrovní", 3]]
+  .map(([n, v]) => `<div class="radek"><span>${n}</span><span class="pruh"><i style="width:${v / 12 * 100}%"></i></span><b>${v} min</b></div>`).join("");
+
+// 2 · dlaždice
+const spark = (vals, barva) => { const mx = Math.max(...vals), mn = Math.min(...vals); const pts = vals.map((v, i) => `${(i / (vals.length - 1)) * 100},${30 - ((v - mn) / (mx - mn || 1)) * 26}`).join(" "); return `<svg viewBox="0 0 100 34" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="${barva}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`; };
+const rada = (z, k, n = 14) => Array.from({ length: n }, (_, i) => z + i * k + (r() - 0.5) * z * 0.5);
+document.getElementById("kpi").innerHTML = [
+  ["Návštěvníci", "1 284", "+18 %", "nah", rada(30, 1.4)], ["Návštěvy", "2 917", "+22 %", "nah", rada(70, 3)],
+  ["Nové registrace", "61", "+57 %", "nah", rada(1, 0.25)], ["Konverze na registraci", "4,8 %", "+1,2 b.", "nah", rada(3.5, 0.1)],
+  ["Prům. délka návštěvy", "6:40", "+0:35", "nah", rada(5, 0.1)], ["Odešli hned", "38 %", "−4 b.", "nah", rada(44, -0.4)],
+].map(([n, v, z, c, d]) => `<div class="dlazdice"><div class="n">${n}</div><div class="v">${v}<span class="zm ${c}">${z}</span></div>${spark(d, "#5B55D6")}</div>`).join("");
+// 2 · velký graf
+(() => {
+  const s = document.getElementById("grafNavst"), W = 640, H = 290, L = 36, B = 256, n = 30;
+  const ted = Array.from({ length: n }, (_, i) => Math.round(28 + i * 0.9 + Math.sin(i / 1.1) * 9 + r() * 12 + (i % 7 === 6 ? 14 : 0)));
+  const min = Array.from({ length: n }, (_, i) => Math.round(24 + i * 0.4 + Math.sin(i / 1.3) * 7 + r() * 9));
+  const reg = Array.from({ length: n }, () => Math.round(r() * 4));
+  const max = 80, X = (i) => L + (i / (n - 1)) * (W - L - 10), Y = (v) => B - (v / max) * (B - 10);
+  [0, 20, 40, 60, 80].forEach((v) => { el("line", { x1: L, x2: W - 10, y1: Y(v), y2: Y(v), stroke: "#EEF0F6" }, s); el("text", { x: L - 6, y: Y(v) + 4, "text-anchor": "end", "font-size": 11, fill: "#8A93AA" }, s).textContent = v; });
+  reg.forEach((v, i) => v && el("rect", { x: X(i) - 4, y: Y(v * 4), width: 8, height: B - Y(v * 4), rx: 2, fill: "#F5A623", opacity: .85 }, s));
+  const d = (a) => a.map((v, i) => `${X(i)},${Y(v)}`).join(" ");
+  el("polygon", { points: `${X(0)},${B} ${d(ted)} ${X(n - 1)},${B}`, fill: "#5B55D6", opacity: .12 }, s);
+  el("polyline", { points: d(min), fill: "none", stroke: "#8D89E8", "stroke-width": 2, "stroke-dasharray": "5 5" }, s);
+  el("polyline", { points: d(ted), fill: "none", stroke: "#5B55D6", "stroke-width": 3, "stroke-linejoin": "round" }, s);
+  el("circle", { cx: X(n - 1), cy: Y(ted[n - 1]), r: 5, fill: "#5B55D6", stroke: "#fff", "stroke-width": 2 }, s);
+  ["8. 11.", "15. 11.", "22. 11.", "29. 11.", "7. 12."].forEach((t, k) => el("text", { x: X(Math.round(k * (n - 1) / 4)), y: H - 4, "font-size": 11, fill: "#8A93AA", "text-anchor": k === 0 ? "start" : k === 4 ? "end" : "middle" }, s).textContent = t);
+})();
+// 2 · zdroje, stránky, zařízení, teplotní mapa
+document.getElementById("zdroje").insertAdjacentHTML("beforeend", [["Facebook (příspěvky)", 412, 14], ["FB reklama", 301, 9], ["Google", 228, 12], ["Přímo / neznámo", 196, 8], ["Výsledky testu", 87, 11], ["E-mail", 41, 5], ["Leták", 19, 2]]
+  .map(([n, v, g]) => `<tr><td>${n}</td><td style="width:18%"><div class="pruh"><i style="width:${v / 412 * 100}%"></i></div></td><td class="c">${v}</td><td class="c"><b>${g}</b></td><td class="c">${(g / v * 100).toFixed(1).replace(".", ",")} %</td></tr>`).join(""));
+document.getElementById("stranky").insertAdjacentHTML("beforeend", [["Úvodní stránka", 980, 1410, "0:48", "41 %"], ["Domov žáka", 214, 3120, "2:10", "9 %"], ["Trénink", 188, 2604, "7:35", "12 %"], ["Hexík", 142, 1180, "3:05", "6 %"], ["Registrace", 167, 201, "1:02", "48 %"], ["Testy", 96, 240, "1:20", "22 %"], ["Premium", 61, 88, "0:55", "54 %"]]
+  .map(([n, a, b, c, d]) => `<tr><td>${n}</td><td class="c">${a}</td><td class="c">${b}</td><td class="c">${c}</td><td class="c">${d}</td></tr>`).join(""));
+document.getElementById("zarizeni").innerHTML = [["Mobil", 71], ["Počítač", 25], ["Tablet", 4]]
+  .map(([n, v]) => `<div class="radek"><span>${n}</span><span class="pruh"><i style="width:${v}%"></i></span><b>${v} %</b></div>`).join("");
+(() => {
+  const dny = ["Po", "Út", "St", "Čt", "Pá", "So", "Ne"], h = [8, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21];
+  let html = "<span></span>" + h.map((x) => `<b>${x}</b>`).join("");
+  dny.forEach((d, di) => { html += `<b>${d}</b>`; h.forEach((x) => { let v = (x >= 16 && x <= 20 ? 0.55 : 0.12) + r() * 0.3 + (di === 6 && x >= 18 ? 0.3 : 0) + (di === 5 ? -0.1 : 0); v = Math.max(0.05, Math.min(1, v)); html += `<i style="background:rgba(91,85,214,${v.toFixed(2)})" title="${d} ${x}:00"></i>`; }); });
+  document.getElementById("tepl").innerHTML = html;
+})();
+
+// 3 · kroky trychtýře
+(() => {
+  const k = [["Návštěvníci", 1284], ["Registrace", 61], ["Diagnostika", 44], ["1. trénink", 31], ["Premium", 4]];
+  document.getElementById("kroky").innerHTML = k.map(([n, v], i) => {
+    const vyska = 30 + Math.sqrt(v / 1284) * 110;
+    const odp = i ? Math.round((1 - v / k[i - 1][1]) * 100) : null;
+    return `<div class="krok"><div class="sl" style="height:${vyska}px;opacity:${1 - i * 0.12}"></div><b>${v.toLocaleString("cs-CZ")}</b><span>${n}</span>${odp !== null ? `<em>−${odp} %</em>` : "<em style='color:transparent'>.</em>"}</div>`;
+  }).join("");
+})();
+// 3 · registrace po týdnech podle zdroje (skládané sloupce)
+(() => {
+  const s = document.getElementById("grafZdroje"), W = 520, B = 180, L = 26, zdroje = [["Facebook", "#5B55D6"], ["FB reklama", "#8D89E8"], ["Google", "#F5A623"], ["Výsledky testu", "#1F9D55"], ["Ostatní", "#C9CDE0"]];
+  const tydny = ["13. 10.", "20. 10.", "27. 10.", "3. 11.", "10. 11.", "17. 11.", "24. 11.", "1. 12."];
+  const max = 24, Y = (v) => (v / max) * (B - 14), bw = (W - L) / tydny.length;
+  [0, 8, 16, 24].forEach((v) => { el("line", { x1: L, x2: W, y1: B - Y(v), y2: B - Y(v), stroke: "#EEF0F6" }, s); el("text", { x: L - 5, y: B - Y(v) + 4, "text-anchor": "end", "font-size": 11, fill: "#8A93AA" }, s).textContent = v; });
+  tydny.forEach((t, i) => {
+    let y = B; zdroje.forEach(([, c], z) => { const v = Math.round(r() * (z < 3 ? 5 : 3) + (i > 4 && z === 3 ? 3 : 0) + i * 0.2); if (!v) return; el("rect", { x: L + i * bw + bw * 0.18, y: y - Y(v), width: bw * 0.64, height: Y(v), fill: c }, s); y -= Y(v); });
+    el("text", { x: L + i * bw + bw / 2, y: B + 16, "text-anchor": "middle", "font-size": 10.5, fill: "#8A93AA" }, s).textContent = t;
+  });
+  document.getElementById("legZdroje").innerHTML = zdroje.map(([n, c]) => `<span><i style="background:${c};height:8px;width:8px;border-radius:2px"></i>${n}</span>`).join("");
+})();
+// 3 · kohorty
+(() => {
+  const radky = [["3. 11.", 9, [100, 67, 56, 44, 44]], ["10. 11.", 12, [100, 58, 50, 42]], ["17. 11.", 14, [100, 64, 43]], ["24. 11.", 11, [100, 55]], ["1. 12.", 15, [100]]];
+  let html = "<tr><th style='text-align:left'>Týden</th><th class='c'>Žáků</th>" + [0, 1, 2, 3, 4].map((t) => `<th>T${t}</th>`).join("") + "</tr>";
+  radky.forEach(([t, n, v]) => { html += `<tr><td style="text-align:left;font-weight:600">${t}</td><td class="c" style="font-weight:600">${n}</td>` + [0, 1, 2, 3, 4].map((i) => v[i] == null ? "<td></td>" : `<td style="background:rgba(31,157,85,${(v[i] / 100 * 0.75 + 0.08).toFixed(2)});color:${v[i] > 55 ? "#fff" : "#0F4F2A"}">${v[i]} %</td>`).join("") + "</tr>"; });
+  document.getElementById("kohorta").innerHTML = html;
+})();
+// 3 · tabulka žáků
+(() => {
+  const st = { aktivní: ["var(--zel2)", "var(--zel)"], usíná: ["var(--ora2)", "#8A5A00"], nový: ["var(--fial2)", "var(--fial)"], nezačal: ["#EEF0F6", "var(--mut)"] };
+  const zaci = [["Marek", 9, "Facebook", "včera", 34, 79, 24, 312, "aktivní"], ["Eliška", 9, "Google", "včera", 40, 63, 21, 540, "aktivní"], ["David", 5, "FB reklama", "dnes", 31, 94, 33, 205, "aktivní"], ["Adéla", 9, "Výsledky testu", "před 2 d", 14, 74, 19, 130, "aktivní"], ["Barbora", 9, "Facebook", "před 11 d", 7, 59, 12, 44, "usíná"], ["Lukáš", 9, "Výsledky testu", "dnes", 0, null, 17, 0, "nový"], ["Veronika", 5, "Leták", "—", 0, null, null, 0, "nezačal"]];
+  document.getElementById("zaci").insertAdjacentHTML("beforeend", zaci.map(([n, t, z, p, d, u, o, k, s]) => {
+    const akt = Array.from({ length: 28 }, (_, i) => (d && r() < d / 45 ? 1 : 0));
+    const sv = `<svg viewBox="0 0 112 14" width="112" height="14">${akt.map((a, i) => `<rect x="${i * 4}" y="${a ? 0 : 10}" width="3" height="${a ? 14 : 4}" rx="1" fill="${a ? "#5B55D6" : "#E4E6EF"}"/>`).join("")}</svg>`;
+    return `<tr><td><b>${n}</b></td><td>${t}.</td><td>${z}</td><td class="c">${p}</td><td>${sv}</td><td class="c">${d}</td><td class="c">${u == null ? "—" : u + " %"}</td><td class="c">${o == null ? "—" : o + " b."}</td><td class="c">${k}</td><td><span class="stitek" style="background:${st[s][0]};color:${st[s][1]}">${s}</span></td></tr>`;
+  }).join(""));
+})();
+</script>
+</body>
+</html>

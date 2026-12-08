@@ -56,7 +56,7 @@ export function TedVAppce({ zaci, anonymne, sdileni }: { zaci: { id: string; jme
 export function Analytika({ obdobi, r, metriky, adresa }: { obdobi: ObdobiDomu; r: Rozsah; metriky: Metrika[]; adresa: (o: ObdobiDomu) => string }) {
   return (
     <section className="a2-karta" aria-labelledby="h-analytika" data-testid="a2-analytika" style={{ gap: 8 }}>
-      <h2 className="a2-h2" id="h-analytika" style={{ margin: 0 }}><span style={{ fontSize: 16, textTransform: "none", letterSpacing: 0, color: "var(--a-text)" }}>Analytika</span><Link href="/admin/navstevnost">víc přehledů</Link></h2>
+      <h2 className="a2-h2" id="h-analytika" style={{ margin: 0 }}><span style={{ fontSize: 16, textTransform: "none", letterSpacing: 0, color: "var(--a-text)" }}>Analytika</span><Link href="/admin/novy/analytika">víc přehledů</Link></h2>
       <nav className="a2-cipy" aria-label="Období">
         {OBDOBI_DOMU.map((o) => <Link key={o.id} href={adresa(o.id)} className="a2-cip" aria-current={o.id === obdobi ? "true" : undefined} data-testid={`a2-obdobi-${o.id}`}>{o.nazev}</Link>)}
       </nav>

@@ -115,7 +115,7 @@ export default async function Dnes({ searchParams }: { searchParams: SP }) {
               <span className="a2-cip">{od.treninku} {od.treninku === 1 ? "trénink" : od.treninku >= 2 && od.treninku <= 4 ? "tréninky" : "tréninků"} · {zaku(od.trenovalo)}</span>
               <span className="a2-cip">{od.platby} {od.platby === 1 ? "platba" : od.platby >= 2 && od.platby <= 4 ? "platby" : "plateb"}</span>
               <span className="a2-cip">{od.zpetna} zpětné vazby</span>
-              <Link className="a2-cip" href="/admin/navstevnost" style={od.chyby ? { borderColor: "var(--a-spatne)", color: "var(--a-spatne)" } : undefined}>{od.chyby} {od.chyby === 1 ? "chyba" : od.chyby >= 2 && od.chyby <= 4 ? "chyby" : "chyb"}</Link>
+              <Link className="a2-cip" href="/admin/novy/nastaveni#zdravi" style={od.chyby ? { borderColor: "var(--a-spatne)", color: "var(--a-spatne)" } : undefined}>{od.chyby} {od.chyby === 1 ? "chyba" : od.chyby >= 2 && od.chyby <= 4 ? "chyby" : "chyb"}</Link>
             </div>
           )}
           {noviOd.length > 0 && (
