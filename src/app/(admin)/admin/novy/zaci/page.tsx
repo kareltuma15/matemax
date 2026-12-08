@@ -10,9 +10,11 @@ import { nazevZdroje } from "@/lib/admin2/nastaveni";
 import { zobraz } from "@/lib/admin2/sdileni";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { pragueDateStr } from "@/lib/date";
+import { nactiSbirky } from "@/lib/admin2/hra";
+import { posunDen } from "@/lib/admin2/metriky";
 
 /**
- * Žáci (ZA-01 až ZA-03): hledání, segmenty jako čipy, karty žáků s tečkami aktivace, řazení,
+ * Žáci (ZA-01 až ZA-03): hledání, segmenty jako čipy, tabulka žáků s řazením podle sloupců (mockup 8. 12. 2026), tečky aktivace,
  * hromadné akce a export. ?metrika=… ukáže přesně ty lidi, kteří stojí za dlaždicí na Dnes.
  */
 export const metadata = { title: "Žáci · MateMax Admin" };
@@ -55,6 +57,8 @@ export default async function Zaci({ searchParams }: { searchParams: SP }) {
       const { data } = await supabaseAdmin.from("admin_stitky").select("user_id, stitek").limit(5000);
       for (const r of data ?? []) stitkyMapa.set(r.user_id as string, [...(stitkyMapa.get(r.user_id as string) ?? []), r.stitek as string]);
     }
+    const sbirky = await nactiSbirky(z.k, seznam).catch(() => new Map() as Awaited<ReturnType<typeof nactiSbirky>>);
+    const dny28 = Array.from({ length: 28 }, (_, i) => posunDen(dnes, i - 27));
     const karty: KartaZaka[] = seznam.map((x) => {
       const st = stavZaka(x, z.nastaveni, dnes);
       const pred = dnyMezi(denZ(x.registrace), dnes);
@@ -66,6 +70,12 @@ export default async function Zaci({ searchParams }: { searchParams: SP }) {
         posledni: x.posledni_aktivita ? `naposledy ${dnyMezi(x.posledni_aktivita, dnes) === 0 ? "dnes" : `před ${dnyMezi(x.posledni_aktivita, dnes)} d`}` : "zatím netrénoval",
         treninky: `${x.dny_celkem} ${x.dny_celkem === 1 ? "den" : x.dny_celkem >= 2 && x.dny_celkem <= 4 ? "dny" : "dní"} s tréninkem${u !== null ? ` · ${u} % (${x.odpovedi})` : ""}`,
         kroky: krokyAktivace(x), stitky: stitkyMapa.get(x.id) ?? [],
+        zdroj: nazevZdroje(x.zdroj, z.nastaveni.kampane), registrace: x.registrace,
+        naposledy: x.posledni_aktivita ? dnyMezi(x.posledni_aktivita, dnes) : null,
+        dny: x.dny_celkem, uspesnost: u, odpovedi: x.odpovedi,
+        krystaly: sbirky.has(x.id) ? (sbirky.get(x.id)!.ziskano ?? 0) - (sbirky.get(x.id)!.utraceno ?? 0) : null,
+        aktivita: dny28.map((d) => (z.dny.get(x.id)?.has(d) ? 1 : 0)),
+        poradiStavu: ["aktivni", "novy", "usina", "spi", "nezacal"].indexOf(st),
       };
     });
 

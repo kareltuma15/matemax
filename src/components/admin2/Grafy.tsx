@@ -17,14 +17,14 @@ export interface SloupecDne {
 }
 
 /** Skládané sloupce po dnech + tečky pod osou + značky nad sloupci. */
-export function SloupceDnu({ data, barvy, popis, vyska = 190, testid }: { data: SloupecDne[]; barvy: string[]; popis: string; vyska?: number; testid?: string }) {
+export function SloupceDnu({ data, barvy, popis, vyska = 190, testid, kazdy = 7 }: { data: SloupecDne[]; barvy: string[]; popis: string; vyska?: number; testid?: string; /** popisek osy u každého n-tého sloupce */ kazdy?: number }) {
   const W = 600, H = vyska, L = 30, R = 6, T = 18, B = 34;
   const max = Math.max(1, ...data.map((x) => x.hodnoty.reduce((a, b) => a + b, 0)));
   const krok = (W - L - R) / Math.max(1, data.length);
   const sirka = Math.max(3, krok * 0.68);
   const y = (v: number) => T + (H - T - B) * (1 - v / max);
-  const mrizka = [...new Set([0, 0.5, 1].map((p) => Math.round(max * p)))];
-  const popisky = data.map((x, i) => ({ x, i })).filter(({ i }) => i % 7 === 0 || (i === data.length - 1 && i % 7 >= 4));
+  const mrizka = [...new Set([0, max / 2, max].filter((v) => Number.isInteger(v) || max >= 10).map(Math.round))];
+  const popisky = data.map((x, i) => ({ x, i })).filter(({ i }) => i % kazdy === 0 || (i === data.length - 1 && i % kazdy >= Math.ceil(kazdy / 2)));
   // Popisky os jsou HTML nad grafem, aby měly stejnou velikost na telefonu i na počítači (SVG se škáluje)
   const stitek: React.CSSProperties = { position: "absolute", fontSize: 11, color: "var(--a-slaby)", lineHeight: 1, whiteSpace: "nowrap", pointerEvents: "none" };
   return (
@@ -107,7 +107,7 @@ export function CaraSrovnani({ body, popis, testid }: { body: { stitek: string; 
   const x = (i: number) => L + ((W - L - R) * i) / n;
   const y = (v: number) => T + (H - T - B - SL - 6) * (1 - v / max);
   const cara = (k: "ted" | "pred") => body.map((b, i) => `${x(i).toFixed(1)},${y(b[k]).toFixed(1)}`).join(" ");
-  const mrizka = [...new Set([0, 0.5, 1].map((p) => Math.round(max * p)))];
+  const mrizka = [...new Set([0, max / 2, max].filter((v) => Number.isInteger(v) || max >= 10).map(Math.round))];
   const krokPopisku = Math.max(1, Math.ceil(body.length / 6));
   const sirka = Math.max(2, ((W - L - R) / body.length) * 0.55);
   return (

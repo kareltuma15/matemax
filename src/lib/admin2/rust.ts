@@ -128,3 +128,49 @@ export async function penize(k: Kontext, zaci: Zak[], od: string) {
   } else if (k.demo) { zaplaceno = 99; nova = 1; }
   return { platici: platici.map((z) => z.id), mesicne: platici.length * CENA_PREMIUM, rucne: rucne.map((z) => ({ id: z.id, do: z.premium_do })), zaplaceno, vraceno, nova, zrusena, selhalo, meriSeOd: "2026-11-27" };
 }
+
+// ── Přehled Růstu ve stylu Wixu (mockup 8. 12. 2026, část 3) ──
+
+export interface KrokCesty { nazev: string; pocet: number; ucty: boolean; ids: string[] }
+
+/**
+ * Cesta od návštěvy k platbě za období: anonymní kroky (návštěvník bez účtu → otevřel registraci → odeslal) z denních
+ * otisků, od založení účtu žáci (diagnostika → 1. trénink do 24 h → návrat 2. den → Premium). Obě části mají jiný
+ * základ (otisk dne vs. účet), proto se odpad mezi „odeslali“ a „účet“ nepočítá.
+ */
+export function cestaKPlatbe(ud: Udalost[], zaci: Zak[], od: string, doo: string): KrokCesty[] {
+  const v = new Set<string>(), reg = new Set<string>(), odeslali = new Set<string>();
+  for (const u of ud) {
+    const o = osoba(u); if (!o || !o.startsWith("v:")) continue;
+    if (u.event_name === "page_viewed") { v.add(o); if (cesta(u) === "/registrace") reg.add(o); }
+    if (u.event_name === "signup_submitted" || u.event_name === "signup_google_started") odeslali.add(o);
+  }
+  const novi = zaci.filter((z) => { const d = denZ(z.registrace); return d >= od && d <= doo; });
+  const diag = novi.filter((z) => z.diagnostika), tren = diag.filter(aktivovan), navrat = tren.filter((z) => z.vratil_2den);
+  const prem = novi.filter((z) => z.premium === "stripe" || z.premium === "pas");
+  const a = (nazev: string, s: Set<string>): KrokCesty => ({ nazev, pocet: s.size, ucty: false, ids: [] });
+  const u = (nazev: string, zz: Zak[]): KrokCesty => ({ nazev, pocet: zz.length, ucty: true, ids: zz.map((z) => z.id) });
+  return [a("Návštěvníci bez účtu", v), a("Otevřeli registraci", reg), a("Odeslali registraci", odeslali), u("Založili účet", novi), u("Diagnostika", diag), u("1. trénink do 24 h", tren), u("Vrátili se 2. den", navrat), u("Zaplatili Premium", prem)];
+}
+
+export const BARVY_ZDROJU = ["#5B55D6", "#F5A623", "#0E8A7E", "#E0565B", "#8A93AA"];
+
+/** Registrace po týdnech (od pondělí) podle sloučeného zdroje: 4 nejčastější zdroje + ostatní. */
+export function registracePoTydnech(zaci: Zak[], kampane: Record<string, string>, tydnu: number, dnes = pragueDateStr()): { tydny: string[]; zdroje: { nazev: string; barva: string; hodnoty: number[] }[] } {
+  const pondeli = (d: string) => { const w = new Date(d + "T12:00:00Z").getUTCDay(); return posunDen(d, -((w + 6) % 7)); };
+  const posledni = pondeli(dnes);
+  const tydny = Array.from({ length: tydnu }, (_, i) => posunDen(posledni, -7 * (tydnu - 1 - i)));
+  const poZdroji = new Map<string, number[]>();
+  for (const z of zaci) {
+    const i = tydny.indexOf(pondeli(denZ(z.registrace)));
+    if (i < 0) continue;
+    const n = sloucenyZdroj(z.zdroj ?? "přímo", kampane);
+    const r = poZdroji.get(n) ?? new Array(tydnu).fill(0);
+    r[i]++; poZdroji.set(n, r);
+  }
+  const serazene = [...poZdroji].sort((a, b) => b[1].reduce((x, y) => x + y, 0) - a[1].reduce((x, y) => x + y, 0));
+  const hlavni = serazene.slice(0, 4), zbytek = serazene.slice(4);
+  const zdroje = hlavni.map(([nazev, hodnoty], i) => ({ nazev, barva: BARVY_ZDROJU[i], hodnoty }));
+  if (zbytek.length) zdroje.push({ nazev: "Ostatní", barva: BARVY_ZDROJU[4], hodnoty: tydny.map((_, i) => zbytek.reduce((s, [, r]) => s + r[i], 0)) });
+  return { tydny, zdroje };
+}
