@@ -3577,13 +3577,13 @@
       "tema": "slovni_ulohy",
       "podtema": "procenta",
       "obtiznost": 3,
-      "zadani": "Prodejce kupuje zboží za 200 Kč, prodává za 280 Kč. Procentuální marže?",
+      "zadani": "Prodejce kupuje zboží za 200 Kč a prodává ho za 280 Kč. O kolik procent je prodejní cena vyšší než nákupní?",
       "odpoved": "40 %",
       "reseni_kroky": [
-        "Marže = zisk vztažený k NÁKUPNÍ ceně (ne k prodejní!)",
-        "Zisk: 280 − 200 = 80 Kč",
-        "Procentuální marže: 80 ÷ 200 × 100 = 40 %",
-        "Pozor: markup (na nákupní cenu) ≠ marže (na prodejní cenu). Toto je markup = 40 %"
+        "Procenta počítáme z ceny, se kterou porovnáváme – z nákupní ceny 200 Kč",
+        "Rozdíl cen (zisk): 280 − 200 = 80 Kč",
+        "Podíl ze základu: 80 : 200 = 0,4",
+        "0,4 · 100 = 40 %, prodejní cena je o 40 % vyšší než nákupní"
       ],
       "cas_sekund": 90,
       "sm2_interval": 1
@@ -3810,11 +3810,12 @@
       "tema": "slovni_ulohy",
       "podtema": "pomer_meritko",
       "obtiznost": 3,
-      "zadani": "Hokej: 3 góly dohromady za 2 zápasy. 1. zápas: méně o 1 gól. Skóre?",
-      "odpoved": "1:2",
+      "zadani": "Hokejový tým dal ve dvou zápasech dohromady 3 góly. V 1. zápase dal o 1 gól méně než ve 2. zápase. Kolik gólů dal tým v 1. zápase?",
+      "odpoved": "1 gól",
       "reseni_kroky": [
-        "g1+g2=3, g2=g1+1",
-        "2g1+1=3, g1=1, g2=2"
+        "V 1. zápase g gólů, ve 2. zápase o 1 víc: g + 1",
+        "Dohromady: g + (g + 1) = 3, tedy 2g + 1 = 3",
+        "2g = 2, g = 1 – v 1. zápase dal tým 1 gól (ve 2. zápase 2 góly)"
       ],
       "cas_sekund": 90,
       "sm2_interval": 1

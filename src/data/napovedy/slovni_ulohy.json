@@ -3664,12 +3664,7 @@
    "spravna": 0,
    "ok": "Ano: 1 · 6 = 6, 6 : 2 = 3.",
    "chyba": "Kratší doba znamená víc pracovníků. Celá práce = počet · doba."
-  },
-  "kroky": [
-   "Celá práce: 1 · 8 = 8 dní práce.",
-   "Má být hotová za 2 dny: 8 : 2.",
-   "8 : 2 = 4. Tolik tkadlen je potřeba."
-  ]
+  }
  },
  "SLO_043": {
   "kam": "Nepřímá úměra: víc dělníků znamená kratší dobu. Celá práce (počet · doba) zůstává stejná.",
@@ -5226,8 +5221,7 @@
   "kam": "Počet gólů v 1. zápase označ g. Ve 2. zápase padl o gól víc a dohromady byly 3 góly.",
   "svit": [
    "3 góly",
-   "2 zápasy",
-   "méně o 1 gól"
+   "o 1 gól méně"
   ],
   "zkus": {
    "otazka": "Za 2 zápasy dal tým 7 gólů, ve 2. zápase o 3 víc než v 1. Kolik gólů padlo v 1. zápase?",
@@ -5239,12 +5233,7 @@
    "spravna": 0,
    "ok": "Ano: 2g + 3 = 7, g = 2.",
    "chyba": "1. zápas g, 2. zápas g + 3."
-  },
-  "kroky": [
-   "V 1. zápase g gólů, ve 2. zápase g + 1.",
-   "g + (g + 1) = 3, tedy 2g = 2 a g = 1.",
-   "V 1. zápase 1 gól, ve 2. zápase 2 góly, zapsáno 1:2."
-  ]
+  }
  },
  "SLO_059": {
   "kam": "Cenu dětské vstupenky označ c, dospělá je c + 60. Dohromady 180.",
