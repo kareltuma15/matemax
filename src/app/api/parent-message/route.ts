@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
+import { normEmail } from "@/lib/rodic-link";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
@@ -39,6 +40,16 @@ export async function POST(req: NextRequest) {
   if (!supabaseAdmin) {
     return NextResponse.json({ error: "Admin client not configured" }, { status: 503 });
   }
+
+  // Zprávu dítěti smí poslat jen rodič s potvrzeným propojením (dřív stačilo znát ID dítěte)
+  const { data: propojeni } = await supabaseAdmin
+    .from("parent_child_link")
+    .select("id")
+    .eq("parent_email", normEmail(user.email))
+    .eq("child_user_id", childUserId)
+    .eq("verified", true)
+    .limit(1);
+  if (!propojeni?.length) return NextResponse.json({ error: "Dítě není s tímto účtem propojené" }, { status: 403 });
 
   const { error } = await supabaseAdmin.from("parent_messages").insert({
     parent_email: user.email,

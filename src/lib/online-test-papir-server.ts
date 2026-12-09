@@ -139,6 +139,8 @@ export async function stahniChybejiciDefinice(ted = new Date()): Promise<{ staze
   const dnes = pragueDateStr(ted);
   for (const s of (data ?? []) as PapirTermin[]) {
     if (!jePapir(s)) continue;
+    // Skrytý ostrý termín (zrušený / odložený) se nestahuje – jinak by se celý den po 5 minutách ptal Vyhodnocení
+    if (!s.vysledky_zkouska && !s.is_published) continue;
     const denTestu = pragueDateStr(new Date(s.scheduled_at));
     const patek = pragueDateStr(new Date(new Date(s.scheduled_at).getTime() - 24 * 60 * MIN));
     if (!s.vysledky_zkouska && dnes < patek && dnes !== denTestu) continue;

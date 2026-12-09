@@ -42,6 +42,8 @@ test("API: bez přihlášení se nikdo nepropojí a neplatný odkaz rodiče nepr
   expect((await request.get("/api/parent-link/dite")).status()).toBe(401);
   expect((await request.post("/api/parent-link/dite", { data: { akce: "stejny" } })).status()).toBe(401);
   expect((await request.post("/api/parent-link/potvrdit", { data: { t: "neplatny" } })).status()).toBe(400);
+  // Zprávu dítěti nepošle nikdo bez přihlášení (a přihlášený jen s ověřeným propojením, viz api/parent-message)
+  expect((await request.post("/api/parent-message", { data: { message: "ahoj", childUserId: "00000000-0000-0000-0000-000000000000" } })).status()).toBe(401);
 });
 
 test("Domov: rodič žádá, dítě povolí, karta zmizí", async ({ page, context }) => {
