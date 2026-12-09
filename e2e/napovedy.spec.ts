@@ -7,6 +7,7 @@ import zlomky from "../src/data/napovedy/zlomky.json";
 import geometrie from "../src/data/napovedy/geometrie.json";
 import uhly from "../src/data/napovedy/uhly.json";
 import rovnice from "../src/data/napovedy/rovnice.json";
+import vyrazy from "../src/data/napovedy/vyrazy.json";
 
 /**
  * Nápověda po krocích (Karel schválil mockup i pravidla 1. 12. 2026): 4 stupně od „kam se dívat“ po řešení,
@@ -116,6 +117,22 @@ test.describe("pravidla nápovědy (bez prohlížeče)", () => {
     }
   });
 
+  test("výrazy: nápověda u všech úloh, všechny 4 stupně, Zkus sám s jiným výsledkem než úloha (9. 12.)", () => {
+    const z = vyrazy as Record<string, { kam: string; svit?: string[]; kroky?: string[]; zkus?: { moznosti: string[]; spravna: number } }>;
+    const ulohy = examples.filter((e) => e.tema === "vyrazy");
+    expect(ulohy.length).toBeGreaterThan(150);
+    expect(ulohy.filter((e) => !z[e.id]).map((e) => e.id)).toEqual([]);
+    for (const e of ulohy) {
+      const n = z[e.id];
+      expect(n.kam.length, e.id).toBeGreaterThan(15);
+      for (const s of n.svit ?? []) expect(e.zadani, e.id).toContain(s);
+      expect(n.zkus, e.id).toBeTruthy();
+      expect(n.zkus!.spravna, e.id).toBeGreaterThanOrEqual(0);
+      expect(n.zkus!.moznosti[n.zkus!.spravna].replace(/s+/g, ""), e.id).not.toBe(String(e.odpoved).replace(/s+/g, ""));
+      expect(stupneNapovedy(e, n as never).map((s) => s.druh), e.id).toEqual(["kam", "krok", "postup", "reseni"]);
+    }
+  });
+
   test("zlomky: nápověda u všech úloh tématu, Zkus sám má správnou možnost", () => {
     const z = zlomky as Record<string, { kam: string; zkus?: { moznosti: string[]; spravna: number } }>;
     const ids = examples.filter((e) => e.tema === "zlomky").map((e) => e.id);
@@ -203,6 +220,24 @@ test("rovnice: x na obou stranách radí převést členy, rozsvítí obě stran
   await tl.click();
   await expect(page.getByTestId("napoveda-zkus")).toBeVisible();
   await page.getByTestId("napoveda-zkus").getByRole("button").filter({ hasText: /^5$/ }).click();
+  await expect(page.getByTestId("napoveda-zkus")).toContainText("Ano");
+  await tl.click();
+  await expect(page.getByTestId("napoveda-stupen-3")).toContainText("dopočítej sám");
+  await tl.click();
+  await expect(page.getByTestId("napoveda-vysledek")).toBeVisible();
+  await bezPreteceni(page);
+});
+
+test("výrazy: dosazení záporného čísla radí závorku, rozsvítí výraz, Zkus sám a 4 stupně; mobil bez přetékání", async ({ page }) => {
+  await page.goto("/nahled?ids=SES_VYR_11");
+  const tl = page.getByTestId("napoveda-tlacitko");
+  await expect(tl).toBeVisible({ timeout: 30_000 });
+  await tl.click();
+  await expect(page.getByTestId("napoveda-stupen-1")).toContainText("do závorky");
+  await expect(page.locator(".katex .colorbox").first()).toBeVisible();
+  await tl.click();
+  await expect(page.getByTestId("napoveda-zkus")).toBeVisible();
+  await page.getByTestId("napoveda-zkus").getByRole("button").filter({ hasText: /^55$/ }).click();
   await expect(page.getByTestId("napoveda-zkus")).toContainText("Ano");
   await tl.click();
   await expect(page.getByTestId("napoveda-stupen-3")).toContainText("dopočítej sám");
