@@ -1,0 +1,6053 @@
+{
+ "PRO_001": {
+  "kam": "10 % je desetina celku, stačí vydělit deseti.",
+  "svit": [
+   "10 %",
+   "200"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 10 % z čísla 400?",
+   "moznosti": [
+    "4",
+    "40",
+    "400"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 400 : 100 · 10 = 40.",
+   "chyba": "Procento je setina: nejdřív vyděl stem, pak vynásob počtem procent."
+  },
+  "kroky": [
+   "10 % = 10/100 = 0,1.",
+   "Vynásobíme celek: 200 · 0,1 = 20.",
+   "Kontrola: 1 % z 200 je 2, 10krát víc je 20."
+  ]
+ },
+ "PRO_002": {
+  "kam": "25 % je čtvrtina celku.",
+  "svit": [
+   "25 %",
+   "80"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 25 % z čísla 160?",
+   "moznosti": [
+    "4",
+    "40",
+    "400"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 160 : 100 · 25 = 40.",
+   "chyba": "Procento je setina: nejdřív vyděl stem, pak vynásob počtem procent."
+  },
+  "kroky": [
+   "25 % = 25/100 = 0,25.",
+   "Vynásobíme celek: 80 · 0,25 = 20.",
+   "Kontrola: 1 % z 80 je 0,8, 25krát víc je 20."
+  ]
+ },
+ "PRO_003": {
+  "kam": "50 % je polovina celku.",
+  "svit": [
+   "50 %",
+   "140"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 50 % z čísla 280?",
+   "moznosti": [
+    "14",
+    "140",
+    "1 400"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 280 : 100 · 50 = 140.",
+   "chyba": "Procento je setina: nejdřív vyděl stem, pak vynásob počtem procent."
+  },
+  "kroky": [
+   "50 % = 50/100 = 0,5.",
+   "Vynásobíme celek: 140 · 0,5 = 70.",
+   "Kontrola: 1 % z 140 je 1,4, 50krát víc je 70."
+  ]
+ },
+ "PRO_004": {
+  "kam": "1 % je setina celku: vyděl stem.",
+  "svit": [
+   "1 %",
+   "500"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 1 % z čísla 1 000?",
+   "moznosti": [
+    "1",
+    "10",
+    "100"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 1 000 : 100 · 1 = 10.",
+   "chyba": "Procento je setina: nejdřív vyděl stem, pak vynásob počtem procent."
+  },
+  "kroky": [
+   "1 % = 1/100 = 0,01.",
+   "Vynásobíme celek: 500 · 0,01 = 5.",
+   "Kontrola: 1 % z 500 je 5, 1krát víc je 5."
+  ]
+ },
+ "PRO_005": {
+  "kam": "Procento je setina celku. Najdi 1 % (vyděl stem) a vynásob ho počtem procent.",
+  "svit": [
+   "20 %",
+   "450"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 20 % z čísla 900?",
+   "moznosti": [
+    "18",
+    "180",
+    "1 800"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 900 : 100 · 20 = 180.",
+   "chyba": "Procento je setina: nejdřív vyděl stem, pak vynásob počtem procent."
+  },
+  "kroky": [
+   "20 % = 20/100 = 0,2.",
+   "Vynásobíme celek: 450 · 0,2 = 90.",
+   "Kontrola: 1 % z 450 je 4,5, 20krát víc je 90."
+  ]
+ },
+ "PRO_006": {
+  "kam": "75 % jsou tři čtvrtiny celku.",
+  "svit": [
+   "75 %",
+   "200"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 75 % z čísla 400?",
+   "moznosti": [
+    "30",
+    "300",
+    "3 000"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 400 : 100 · 75 = 300.",
+   "chyba": "Procento je setina: nejdřív vyděl stem, pak vynásob počtem procent."
+  },
+  "kroky": [
+   "75 % = 75/100 = 0,75.",
+   "Vynásobíme celek: 200 · 0,75 = 150.",
+   "Kontrola: 1 % z 200 je 2, 75krát víc je 150."
+  ]
+ },
+ "PRO_007": {
+  "kam": "Procento je setina celku. Najdi 1 % (vyděl stem) a vynásob ho počtem procent.",
+  "svit": [
+   "5 %",
+   "60"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 5 % z čísla 120?",
+   "moznosti": [
+    "0,6",
+    "6",
+    "60"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 120 : 100 · 5 = 6.",
+   "chyba": "Procento je setina: nejdřív vyděl stem, pak vynásob počtem procent."
+  },
+  "kroky": [
+   "5 % = 5/100 = 0,05.",
+   "Vynásobíme celek: 60 · 0,05 = 3.",
+   "Kontrola: 1 % z 60 je 0,6, 5krát víc je 3."
+  ]
+ },
+ "PRO_008": {
+  "kam": "Procento je setina celku. Najdi 1 % (vyděl stem) a vynásob ho počtem procent.",
+  "svit": [
+   "30 %",
+   "90"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 30 % z čísla 180?",
+   "moznosti": [
+    "5,4",
+    "54",
+    "540"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 180 : 100 · 30 = 54.",
+   "chyba": "Procento je setina: nejdřív vyděl stem, pak vynásob počtem procent."
+  },
+  "kroky": [
+   "30 % = 30/100 = 0,3.",
+   "Vynásobíme celek: 90 · 0,3 = 27.",
+   "Kontrola: 1 % z 90 je 0,9, 30krát víc je 27."
+  ]
+ },
+ "PRO_013": {
+  "kam": "100 % je celý celek.",
+  "svit": [
+   "100 %",
+   "37"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 100 % z čísla 74?",
+   "moznosti": [
+    "7,4",
+    "74",
+    "740"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 74 : 100 · 100 = 74.",
+   "chyba": "Procento je setina: nejdřív vyděl stem, pak vynásob počtem procent."
+  },
+  "kroky": [
+   "100 % = 100/100 = 1.",
+   "Vynásobíme celek: 37 · 1 = 37.",
+   "Kontrola: 1 % z 37 je 0,37, 100krát víc je 37."
+  ]
+ },
+ "PRO_014": {
+  "kam": "Procento je setina celku. Najdi 1 % (vyděl stem) a vynásob ho počtem procent.",
+  "svit": [
+   "40 %",
+   "250"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 40 % z čísla 500?",
+   "moznosti": [
+    "20",
+    "200",
+    "2 000"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 500 : 100 · 40 = 200.",
+   "chyba": "Procento je setina: nejdřív vyděl stem, pak vynásob počtem procent."
+  },
+  "kroky": [
+   "40 % = 40/100 = 0,4.",
+   "Vynásobíme celek: 250 · 0,4 = 100.",
+   "Kontrola: 1 % z 250 je 2,5, 40krát víc je 100."
+  ]
+ },
+ "PRO_015": {
+  "kam": "Procento je setina celku. Najdi 1 % (vyděl stem) a vynásob ho počtem procent.",
+  "svit": [
+   "15 %",
+   "120"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 15 % z čísla 240?",
+   "moznosti": [
+    "3,6",
+    "36",
+    "360"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 240 : 100 · 15 = 36.",
+   "chyba": "Procento je setina: nejdřív vyděl stem, pak vynásob počtem procent."
+  },
+  "kroky": [
+   "15 % = 15/100 = 0,15.",
+   "Vynásobíme celek: 120 · 0,15 = 18.",
+   "Kontrola: 1 % z 120 je 1,2, 15krát víc je 18."
+  ]
+ },
+ "PRO_033": {
+  "kam": "Procento je setina celku. Najdi 1 % (vyděl stem) a vynásob ho počtem procent.",
+  "svit": [
+   "120 %",
+   "250"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 120 % z čísla 500?",
+   "moznosti": [
+    "60",
+    "600",
+    "6 000"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 500 : 100 · 120 = 600.",
+   "chyba": "Procento je setina: nejdřív vyděl stem, pak vynásob počtem procent."
+  },
+  "kroky": [
+   "120 % = 120/100 = 1,2.",
+   "Vynásobíme celek: 250 · 1,2 = 300.",
+   "Kontrola: 1 % z 250 je 2,5, 120krát víc je 300."
+  ]
+ },
+ "PRO_034": {
+  "kam": "Procento je setina celku. Najdi 1 % (vyděl stem) a vynásob ho počtem procent.",
+  "svit": [
+   "0,5 %",
+   "2 000"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 0,5 % z čísla 4 000?",
+   "moznosti": [
+    "2",
+    "20",
+    "200"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 4 000 : 100 · 0,5 = 20.",
+   "chyba": "Procento je setina: nejdřív vyděl stem, pak vynásob počtem procent."
+  },
+  "kroky": [
+   "0,5 % = 0,5/100 = 0,005.",
+   "Vynásobíme celek: 2 000 · 0,005 = 10.",
+   "Kontrola: 1 % z 2 000 je 20, 0,5krát víc je 10."
+  ]
+ },
+ "PRO_040": {
+  "kam": "Procento je setina celku. Najdi 1 % (vyděl stem) a vynásob ho počtem procent.",
+  "svit": [
+   "12,5 %",
+   "160"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 12,5 % z čísla 320?",
+   "moznosti": [
+    "4",
+    "40",
+    "400"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 320 : 100 · 12,5 = 40.",
+   "chyba": "Procento je setina: nejdřív vyděl stem, pak vynásob počtem procent."
+  },
+  "kroky": [
+   "12,5 % = 12,5/100 = 0,125.",
+   "Vynásobíme celek: 160 · 0,125 = 20.",
+   "Kontrola: 1 % z 160 je 1,6, 12,5krát víc je 20."
+  ]
+ },
+ "PRO_056": {
+  "kam": "Procento je setina celku. Najdi 1 % (vyděl stem) a vynásob ho počtem procent.",
+  "svit": [
+   "37,5 %",
+   "240"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 37,5 % z čísla 480?",
+   "moznosti": [
+    "18",
+    "180",
+    "1 800"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 480 : 100 · 37,5 = 180.",
+   "chyba": "Procento je setina: nejdřív vyděl stem, pak vynásob počtem procent."
+  },
+  "kroky": [
+   "37,5 % = 37,5/100 = 0,375.",
+   "Vynásobíme celek: 240 · 0,375 = 90.",
+   "Kontrola: 1 % z 240 je 2,4, 37,5krát víc je 90."
+  ]
+ },
+ "PRO_058": {
+  "kam": "200 % je dvojnásobek celku.",
+  "svit": [
+   "200 %",
+   "45"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 200 % z čísla 90?",
+   "moznosti": [
+    "18",
+    "180",
+    "1 800"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 90 : 100 · 200 = 180.",
+   "chyba": "Procento je setina: nejdřív vyděl stem, pak vynásob počtem procent."
+  },
+  "kroky": [
+   "200 % = 200/100 = 2.",
+   "Vynásobíme celek: 45 · 2 = 90.",
+   "Kontrola: 1 % z 45 je 0,45, 200krát víc je 90."
+  ]
+ },
+ "PRO_064": {
+  "kam": "150 % je celek a ještě jeho polovina.",
+  "svit": [
+   "150 %",
+   "60"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 150 % z čísla 120?",
+   "moznosti": [
+    "18",
+    "180",
+    "1 800"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 120 : 100 · 150 = 180.",
+   "chyba": "Procento je setina: nejdřív vyděl stem, pak vynásob počtem procent."
+  },
+  "kroky": [
+   "150 % = 150/100 = 1,5.",
+   "Vynásobíme celek: 60 · 1,5 = 90.",
+   "Kontrola: 1 % z 60 je 0,6, 150krát víc je 90."
+  ]
+ },
+ "t03_01": {
+  "kam": "Procento je setina celku. Najdi 1 % (vyděl stem) a vynásob ho počtem procent.",
+  "svit": [
+   "15 %",
+   "80"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 15 % z čísla 160?",
+   "moznosti": [
+    "2,4",
+    "24",
+    "240"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 160 : 100 · 15 = 24.",
+   "chyba": "Procento je setina: nejdřív vyděl stem, pak vynásob počtem procent."
+  },
+  "kroky": [
+   "15 % = 15/100 = 0,15.",
+   "Vynásobíme celek: 80 · 0,15 = 12.",
+   "Kontrola: 1 % z 80 je 0,8, 15krát víc je 12."
+  ]
+ },
+ "t03_06": {
+  "kam": "Promile (‰) je tisícina celku. Spočítej 1 ‰ (vyděl tisícem) a vynásob počtem promile.",
+  "svit": [
+   "5 ‰",
+   "4 000"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 5 ‰ z čísla 8 000?",
+   "moznosti": [
+    "4",
+    "40",
+    "400"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 8 000 : 1000 · 5 = 40.",
+   "chyba": "Promile je tisícina: vyděl tisícem a vynásob počtem promile."
+  },
+  "kroky": [
+   "5 ‰ = 5/1000 = 0,005.",
+   "Vynásobíme celek: 4 000 · 0,005 = 20.",
+   "Kontrola: 1 ‰ z 4 000 je 4, 5krát víc je 20."
+  ]
+ },
+ "PRO_045": {
+  "kam": "Ptá se na 64 % z 200 uchazečů. Procento je setina: najdi 1 % a vynásob.",
+  "svit": [
+   "200 uchazečů",
+   "64 %"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 64 % z čísla 400?",
+   "moznosti": [
+    "25,6",
+    "256",
+    "2 560"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 400 : 100 · 64 = 256.",
+   "chyba": "Procento je setina: nejdřív vyděl stem, pak vynásob počtem procent."
+  },
+  "kroky": [
+   "64 % = 64/100 = 0,64.",
+   "Vynásobíme celek: 200 · 0,64 = 128.",
+   "Kontrola: 1 % z 200 je 2, 64krát víc je 128."
+  ]
+ },
+ "PRO_066": {
+  "kam": "Správně odpověděl na 80 % z 25 otázek. 80 % jsou čtyři pětiny celku.",
+  "svit": [
+   "25 otázek",
+   "80 %"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 80 % z čísla 50?",
+   "moznosti": [
+    "4",
+    "40",
+    "400"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 50 : 100 · 80 = 40.",
+   "chyba": "Procento je setina: nejdřív vyděl stem, pak vynásob počtem procent."
+  },
+  "kroky": [
+   "80 % = 80/100 = 0,8.",
+   "Vynásobíme celek: 25 · 0,8 = 20.",
+   "Kontrola: 1 % z 25 je 0,25, 80krát víc je 20."
+  ]
+ },
+ "G06_43": {
+  "kam": "20 % je pětina celku. Nebo spočítej 10 % (vyděl deseti) a zdvojnásob.",
+  "svit": [
+   "250 Kč",
+   "20 %"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 20 % z čísla 500?",
+   "moznosti": [
+    "10",
+    "100",
+    "1 000"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 500 : 100 · 20 = 100.",
+   "chyba": "Procento je setina: nejdřív vyděl stem, pak vynásob počtem procent."
+  },
+  "kroky": [
+   "20 % = 20/100 = 0,2.",
+   "Vynásobíme celek: 250 · 0,2 = 50 Kč.",
+   "Kontrola: 1 % z 250 je 2,5, 20krát víc je 50 Kč."
+  ]
+ },
+ "t03_10": {
+  "kam": "Promile (‰) je tisícina. Spočítej 1 ‰ z průtoku (vyděl tisícem) a vynásob 3,5.",
+  "svit": [
+   "2 000 litrů",
+   "3,5 ‰"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 3,5 ‰ z čísla 4 000?",
+   "moznosti": [
+    "1,4",
+    "14",
+    "140"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 4 000 : 1000 · 3,5 = 14.",
+   "chyba": "Promile je tisícina: vyděl tisícem a vynásob počtem promile."
+  },
+  "kroky": [
+   "3,5 ‰ = 3,5/1000 = 0,0035.",
+   "Vynásobíme celek: 2 000 · 0,0035 = 7 l.",
+   "Kontrola: 1 ‰ z 2 000 je 2, 3,5krát víc je 7 l."
+  ]
+ },
+ "PRO_009": {
+  "kam": "Procenta říkají, kolik setin celku tvoří část. Vyděl část celkem a výsledek vynásob stem.",
+  "svit": [
+   "15",
+   "50"
+  ],
+  "zkus": {
+   "otazka": "Kolik procent je 9 z 45?",
+   "moznosti": [
+    "20 %",
+    "36 %",
+    "500 %"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 9 : 45 = 0,2, to je 20 %.",
+   "chyba": "Část vyděl celkem (ne naopak) a výsledek vynásob stem."
+  },
+  "kroky": [
+   "Celek je 50, část je 15.",
+   "Podíl části a celku: 15 : 50 = 0,3.",
+   "Na procenta vynásobíme stem: 0,3 · 100 = 30 %."
+  ]
+ },
+ "PRO_010": {
+  "kam": "Procenta říkají, kolik setin celku tvoří část. Vyděl část celkem a výsledek vynásob stem.",
+  "svit": [
+   "12",
+   "60"
+  ],
+  "zkus": {
+   "otazka": "Kolik procent je 18 z 40?",
+   "moznosti": [
+    "22 %",
+    "45 %",
+    "222,22 %"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 18 : 40 = 0,45, to je 45 %.",
+   "chyba": "Část vyděl celkem (ne naopak) a výsledek vynásob stem."
+  },
+  "kroky": [
+   "Celek je 60, část je 12.",
+   "Podíl části a celku: 12 : 60 = 0,2.",
+   "Na procenta vynásobíme stem: 0,2 · 100 = 20 %."
+  ]
+ },
+ "PRO_011": {
+  "kam": "Procenta říkají, kolik setin celku tvoří část. Vyděl část celkem a výsledek vynásob stem.",
+  "svit": [
+   "3",
+   "4"
+  ],
+  "zkus": {
+   "otazka": "Kolik procent je 1 z 4?",
+   "moznosti": [
+    "3 %",
+    "25 %",
+    "400 %"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 1 : 4 = 0,25, to je 25 %.",
+   "chyba": "Část vyděl celkem (ne naopak) a výsledek vynásob stem."
+  },
+  "kroky": [
+   "Celek je 4, část je 3.",
+   "Podíl části a celku: 3 : 4 = 0,75.",
+   "Na procenta vynásobíme stem: 0,75 · 100 = 75 %."
+  ]
+ },
+ "PRO_012": {
+  "kam": "Procenta říkají, kolik setin celku tvoří část. Vyděl část celkem a výsledek vynásob stem.",
+  "svit": [
+   "1",
+   "8"
+  ],
+  "zkus": {
+   "otazka": "Kolik procent je 3 z 8?",
+   "moznosti": [
+    "5 %",
+    "37,5 %",
+    "266,67 %"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3 : 8 = 0,375, to je 37,5 %.",
+   "chyba": "Část vyděl celkem (ne naopak) a výsledek vynásob stem."
+  },
+  "kroky": [
+   "Celek je 8, část je 1.",
+   "Podíl části a celku: 1 : 8 = 0,125.",
+   "Na procenta vynásobíme stem: 0,125 · 100 = 12,5 %."
+  ]
+ },
+ "PRO_035": {
+  "kam": "Procenta říkají, kolik setin celku tvoří část. Vyděl část celkem a výsledek vynásob stem.",
+  "svit": [
+   "34 bodů z 40"
+  ],
+  "zkus": {
+   "otazka": "Žák dostal 18 bodů z 20. Kolik % úspěšnosti?",
+   "moznosti": [
+    "2 %",
+    "90 %",
+    "111,11 %"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 18 : 20 = 0,9, to je 90 %.",
+   "chyba": "Část vyděl celkem (ne naopak) a výsledek vynásob stem."
+  },
+  "kroky": [
+   "Celek je 40, část je 34.",
+   "Podíl části a celku: 34 : 40 = 0,85.",
+   "Na procenta vynásobíme stem: 0,85 · 100 = 85 %."
+  ]
+ },
+ "PRO_042": {
+  "kam": "Procenta říkají, kolik setin celku tvoří část. Vyděl část celkem a výsledek vynásob stem.",
+  "svit": [
+   "42 bodů z 60"
+  ],
+  "zkus": {
+   "otazka": "Výsledek testu: 45 bodů z 50. Kolik % úspěšnosti?",
+   "moznosti": [
+    "5 %",
+    "90 %",
+    "111,11 %"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 45 : 50 = 0,9, to je 90 %.",
+   "chyba": "Část vyděl celkem (ne naopak) a výsledek vynásob stem."
+  },
+  "kroky": [
+   "Celek je 60, část je 42.",
+   "Podíl části a celku: 42 : 60 = 0,7.",
+   "Na procenta vynásobíme stem: 0,7 · 100 = 70 %."
+  ]
+ },
+ "PRO_050": {
+  "kam": "Zlomek je podíl čitatele a jmenovatele. Vyděl je a vynásob stem (nebo rozšiř zlomek na jmenovatel 100).",
+  "svit": [
+   "7/20"
+  ],
+  "zkus": {
+   "otazka": "Vyjádři jako procento: 3/25",
+   "moznosti": [
+    "12 %",
+    "22 %",
+    "833,33 %"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 3 : 25 = 0,12, to je 12 %.",
+   "chyba": "Část vyděl celkem (ne naopak) a výsledek vynásob stem."
+  },
+  "kroky": [
+   "Celek je 20, část je 7.",
+   "Podíl části a celku: 7 : 20 = 0,35.",
+   "Na procenta vynásobíme stem: 0,35 · 100 = 35 %."
+  ]
+ },
+ "PRO_059": {
+  "kam": "Procenta říkají, kolik setin celku tvoří část. Vyděl část celkem a výsledek vynásob stem.",
+  "svit": [
+   "7 z 28"
+  ],
+  "zkus": {
+   "otazka": "Kolik procent je 9 z 60?",
+   "moznosti": [
+    "15 %",
+    "51 %",
+    "666,67 %"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 9 : 60 = 0,15, to je 15 %.",
+   "chyba": "Část vyděl celkem (ne naopak) a výsledek vynásob stem."
+  },
+  "kroky": [
+   "Celek je 28, část je 7.",
+   "Podíl části a celku: 7 : 28 = 0,25.",
+   "Na procenta vynásobíme stem: 0,25 · 100 = 25 %."
+  ]
+ },
+ "PRO_062": {
+  "kam": "Procenta říkají, kolik setin celku tvoří část. Vyděl část celkem a výsledek vynásob stem.",
+  "svit": [
+   "150 studentů",
+   "126"
+  ],
+  "zkus": {
+   "otazka": "Z 60 studentů splnilo zkoušku 45. Kolik procent?",
+   "moznosti": [
+    "15 %",
+    "75 %",
+    "133,33 %"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 45 : 60 = 0,75, to je 75 %.",
+   "chyba": "Část vyděl celkem (ne naopak) a výsledek vynásob stem."
+  },
+  "kroky": [
+   "Celek je 150, část je 126.",
+   "Podíl části a celku: 126 : 150 = 0,84.",
+   "Na procenta vynásobíme stem: 0,84 · 100 = 84 %."
+  ]
+ },
+ "PRO_070": {
+  "kam": "Procenta říkají, kolik setin celku tvoří část. Vyděl část celkem a výsledek vynásob stem.",
+  "svit": [
+   "3 kusy",
+   "12 kusů"
+  ],
+  "zkus": {
+   "otazka": "Kolik procent je 6 z 30?",
+   "moznosti": [
+    "20 %",
+    "24 %",
+    "500 %"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 6 : 30 = 0,2, to je 20 %.",
+   "chyba": "Část vyděl celkem (ne naopak) a výsledek vynásob stem."
+  },
+  "kroky": [
+   "Celek je 12, část je 3.",
+   "Podíl části a celku: 3 : 12 = 0,25.",
+   "Na procenta vynásobíme stem: 0,25 · 100 = 25 %."
+  ]
+ },
+ "t03_07": {
+  "kam": "Procenta říkají, kolik setin celku tvoří část. Vyděl část celkem a výsledek vynásob stem.",
+  "svit": [
+   "450 žáků",
+   "36 žáků"
+  ],
+  "zkus": {
+   "otazka": "Ve škole je 600 žáků, 30 z nich hraje šachy. Kolik procent?",
+   "moznosti": [
+    "5 %",
+    "570 %",
+    "2 000 %"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 30 : 600 = 0,05, to je 5 %.",
+   "chyba": "Část vyděl celkem (ne naopak) a výsledek vynásob stem."
+  },
+  "kroky": [
+   "Celek je 450, část je 36.",
+   "Podíl části a celku: 36 : 450 = 0,08.",
+   "Na procenta vynásobíme stem: 0,08 · 100 = 8 %."
+  ]
+ },
+ "t03_09": {
+  "kam": "Procenta říkají, kolik setin celku tvoří část. Vyděl část celkem a výsledek vynásob stem.",
+  "svit": [
+   "45",
+   "180"
+  ],
+  "zkus": {
+   "otazka": "Kolik procent je 30 z 150?",
+   "moznosti": [
+    "20 %",
+    "120 %",
+    "500 %"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 30 : 150 = 0,2, to je 20 %.",
+   "chyba": "Část vyděl celkem (ne naopak) a výsledek vynásob stem."
+  },
+  "kroky": [
+   "Celek je 180, část je 45.",
+   "Podíl části a celku: 45 : 180 = 0,25.",
+   "Na procenta vynásobíme stem: 0,25 · 100 = 25 %."
+  ]
+ },
+ "PRO_016": {
+  "kam": "Znáš jen část celku a víš, kolik procent tvoří. Zjisti, kolik je 1 %, a pak celých 100 %.",
+  "svit": [
+   "25 %",
+   "15"
+  ],
+  "zkus": {
+   "otazka": "25 % z čísla je 12. Jaké je číslo?",
+   "moznosti": [
+    "3",
+    "37",
+    "48"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1 % je 12 : 25 = 0,48, 100 % je 48.",
+   "chyba": "Hledáš celek (100 %), ne procenta z čísla. Nejdřív 1 % = část : počet procent."
+  },
+  "kroky": [
+   "25 % … 15, hledáme celek, tedy 100 %.",
+   "1 % je 15 : 25 = 0,6.",
+   "100 % je 100 · 0,6 = 60."
+  ]
+ },
+ "PRO_017": {
+  "kam": "Znáš jen část celku a víš, kolik procent tvoří. Zjisti, kolik je 1 %, a pak celých 100 %.",
+  "svit": [
+   "10 %",
+   "8"
+  ],
+  "zkus": {
+   "otazka": "10 % z čísla je 6. Jaké je číslo?",
+   "moznosti": [
+    "0,6",
+    "16",
+    "60"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1 % je 6 : 10 = 0,6, 100 % je 60.",
+   "chyba": "Hledáš celek (100 %), ne procenta z čísla. Nejdřív 1 % = část : počet procent."
+  },
+  "kroky": [
+   "10 % … 8, hledáme celek, tedy 100 %.",
+   "1 % je 8 : 10 = 0,8.",
+   "100 % je 100 · 0,8 = 80."
+  ]
+ },
+ "PRO_018": {
+  "kam": "Znáš jen část celku a víš, kolik procent tvoří. Zjisti, kolik je 1 %, a pak celých 100 %.",
+  "svit": [
+   "30 %",
+   "18"
+  ],
+  "zkus": {
+   "otazka": "20 % z čísla je 9. Jaké je číslo?",
+   "moznosti": [
+    "1,8",
+    "29",
+    "45"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1 % je 9 : 20 = 0,45, 100 % je 45.",
+   "chyba": "Hledáš celek (100 %), ne procenta z čísla. Nejdřív 1 % = část : počet procent."
+  },
+  "kroky": [
+   "30 % … 18, hledáme celek, tedy 100 %.",
+   "1 % je 18 : 30 = 0,6.",
+   "100 % je 100 · 0,6 = 60."
+  ]
+ },
+ "PRO_021": {
+  "kam": "Znáš jen část celku a víš, kolik procent tvoří. Zjisti, kolik je 1 %, a pak celých 100 %.",
+  "svit": [
+   "60 %",
+   "180 dívek"
+  ],
+  "zkus": {
+   "otazka": "40 % žáků školy jsou chlapci, to je 100 chlapců. Kolik žáků má škola?",
+   "moznosti": [
+    "40",
+    "140",
+    "250"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1 % je 100 : 40 = 2,5, 100 % je 250.",
+   "chyba": "Hledáš celek (100 %), ne procenta z čísla. Nejdřív 1 % = část : počet procent."
+  },
+  "kroky": [
+   "60 % … 180, hledáme celek, tedy 100 %.",
+   "1 % je 180 : 60 = 3.",
+   "100 % je 100 · 3 = 300."
+  ]
+ },
+ "PRO_036": {
+  "kam": "Znáš jen část celku a víš, kolik procent tvoří. Zjisti, kolik je 1 %, a pak celých 100 %.",
+  "svit": [
+   "80 %",
+   "64"
+  ],
+  "zkus": {
+   "otazka": "40 % z čísla je 18. Jaké je číslo?",
+   "moznosti": [
+    "7,2",
+    "45",
+    "58"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 1 % je 18 : 40 = 0,45, 100 % je 45.",
+   "chyba": "Hledáš celek (100 %), ne procenta z čísla. Nejdřív 1 % = část : počet procent."
+  },
+  "kroky": [
+   "80 % … 64, hledáme celek, tedy 100 %.",
+   "1 % je 64 : 80 = 0,8.",
+   "100 % je 100 · 0,8 = 80."
+  ]
+ },
+ "PRO_037": {
+  "kam": "Znáš jen část celku a víš, kolik procent tvoří. Zjisti, kolik je 1 %, a pak celých 100 %.",
+  "svit": [
+   "150 kusů",
+   "60 %"
+  ],
+  "zkus": {
+   "otazka": "Obchod prodal 120 kusů, což je 75 % skladu. Kolik kusů je na skladě?",
+   "moznosti": [
+    "90",
+    "160",
+    "195"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 1 % je 120 : 75 = 1,6, 100 % je 160.",
+   "chyba": "Hledáš celek (100 %), ne procenta z čísla. Nejdřív 1 % = část : počet procent."
+  },
+  "kroky": [
+   "60 % … 150, hledáme celek, tedy 100 %.",
+   "1 % je 150 : 60 = 2,5.",
+   "100 % je 100 · 2,5 = 250."
+  ]
+ },
+ "PRO_044": {
+  "kam": "Znáš jen část celku a víš, kolik procent tvoří. Zjisti, kolik je 1 %, a pak celých 100 %.",
+  "svit": [
+   "45 %",
+   "27"
+  ],
+  "zkus": {
+   "otazka": "35 % z čísla je 14. Jaké je číslo?",
+   "moznosti": [
+    "4,9",
+    "40",
+    "49"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 1 % je 14 : 35 = 0,4, 100 % je 40.",
+   "chyba": "Hledáš celek (100 %), ne procenta z čísla. Nejdřív 1 % = část : počet procent."
+  },
+  "kroky": [
+   "45 % … 27, hledáme celek, tedy 100 %.",
+   "1 % je 27 : 45 = 0,6.",
+   "100 % je 100 · 0,6 = 60."
+  ]
+ },
+ "t03_03": {
+  "kam": "Znáš jen část celku a víš, kolik procent tvoří. Zjisti, kolik je 1 %, a pak celých 100 %.",
+  "svit": [
+   "20 %",
+   "14"
+  ],
+  "zkus": {
+   "otazka": "20 % z čísla je 9. Jaké je číslo?",
+   "moznosti": [
+    "1,8",
+    "29",
+    "45"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1 % je 9 : 20 = 0,45, 100 % je 45.",
+   "chyba": "Hledáš celek (100 %), ne procenta z čísla. Nejdřív 1 % = část : počet procent."
+  },
+  "kroky": [
+   "20 % … 14, hledáme celek, tedy 100 %.",
+   "1 % je 14 : 20 = 0,7.",
+   "100 % je 100 · 0,7 = 70."
+  ]
+ },
+ "PRO_022": {
+  "kam": "Sleva 25 % znamená, že zaplatíš jen 75 % ceny. Spočítej slevu v korunách a odečti ji.",
+  "svit": [
+   "800 Kč",
+   "25 %"
+  ],
+  "zkus": {
+   "otazka": "Zboží za 600 Kč je se slevou 20 %. Kolik zaplatíš?",
+   "moznosti": [
+    "120 Kč",
+    "480 Kč",
+    "720 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 600 − 120 = 480 Kč (80 % z 600).",
+   "chyba": "Slevu nejdřív spočítej v korunách a pak ji od ceny odečti."
+  },
+  "kroky": [
+   "25 % z 800 Kč je 800 · 0,25 = 200 Kč.",
+   "Odečteme: 800 − 200.",
+   "Nová cena: 600 Kč (= 75 % z 800 Kč)."
+  ]
+ },
+ "PRO_023": {
+  "kam": "Ptá se na ušetřenou částku, tedy jen na slevu v korunách, ne na novou cenu.",
+  "svit": [
+   "350 Kč",
+   "30 %"
+  ],
+  "zkus": {
+   "otazka": "Bunda stojí 900 Kč, sleva 20 %. Kolik ušetříš?",
+   "moznosti": [
+    "45 Kč",
+    "180 Kč",
+    "720 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 20 % z 900 je 900 · 0,2 = 180 Kč.",
+   "chyba": "Ptá se jen na procenta z původní hodnoty: hodnota · počet procent : 100."
+  },
+  "kroky": [
+   "Sleva je 30 % z 350 Kč.",
+   "30 % = 0,3.",
+   "350 · 0,3 = 105 Kč."
+  ]
+ },
+ "PRO_026": {
+  "kam": "Zvýšení o 8 % znamená 108 % původního platu. Spočítej 8 % a přičti je.",
+  "svit": [
+   "25 000 Kč",
+   "8 %"
+  ],
+  "zkus": {
+   "otazka": "Plat 20 000 Kč se zvýšil o 5 %. Jaký je nový plat?",
+   "moznosti": [
+    "1 000 Kč",
+    "19 000 Kč",
+    "21 000 Kč"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 20 000 + 1 000 = 21 000 Kč (105 % z 20 000).",
+   "chyba": "Zdražení nejdřív spočítej v korunách a pak ho k ceně přičti."
+  },
+  "kroky": [
+   "8 % z 25 000 Kč je 25 000 · 0,08 = 2 000 Kč.",
+   "Přičteme: 25 000 + 2 000.",
+   "Nový plat: 27 000 Kč (= 108 % z 25 000 Kč)."
+  ]
+ },
+ "PRO_027": {
+  "kam": "Za rok přibude úrok 3 % z vkladu. Ptá se, kolik dostaneš celkem, tedy vklad i úrok.",
+  "svit": [
+   "10 000 Kč",
+   "3 %"
+  ],
+  "zkus": {
+   "otazka": "Vložíš 20 000 Kč na 2 % ročně na 1 rok. Kolik dostaneš?",
+   "moznosti": [
+    "400 Kč",
+    "19 600 Kč",
+    "20 400 Kč"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 20 000 + 400 = 20 400 Kč (102 % z 20 000).",
+   "chyba": "Zdražení nejdřív spočítej v korunách a pak ho k ceně přičti."
+  },
+  "kroky": [
+   "3 % z 10 000 Kč je 10 000 · 0,03 = 300 Kč.",
+   "Přičteme: 10 000 + 300.",
+   "Celkem dostaneš: 10 300 Kč (= 103 % z 10 000 Kč)."
+  ]
+ },
+ "PRO_028": {
+  "kam": "Úrok za rok je 5 % z půjčené částky. Ptá se jen na úrok, ne na celou částku.",
+  "svit": [
+   "20 000 Kč",
+   "5 %"
+  ],
+  "zkus": {
+   "otazka": "Úvěr 30 000 Kč, 4 % ročně. Kolik zaplatíš úroků za rok?",
+   "moznosti": [
+    "1 200 Kč",
+    "7 500 Kč",
+    "28 800 Kč"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 4 % z 30 000 je 30 000 · 0,04 = 1 200 Kč.",
+   "chyba": "Ptá se jen na procenta z původní hodnoty: hodnota · počet procent : 100."
+  },
+  "kroky": [
+   "Úrok je 5 % z 20 000 Kč.",
+   "5 % = 0,05.",
+   "20 000 · 0,05 = 1 000 Kč."
+  ]
+ },
+ "PRO_043": {
+  "kam": "Ptá se na slevu v korunách, ne na novou cenu. Spočítej 15 % z původní ceny.",
+  "svit": [
+   "450 Kč",
+   "15 %"
+  ],
+  "zkus": {
+   "otazka": "Původní cena 300 Kč, sleva 15 %. Jaká je sleva v korunách?",
+   "moznosti": [
+    "20 Kč",
+    "45 Kč",
+    "255 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 15 % z 300 je 300 · 0,15 = 45 Kč.",
+   "chyba": "Ptá se jen na procenta z původní hodnoty: hodnota · počet procent : 100."
+  },
+  "kroky": [
+   "Sleva je 15 % z 450 Kč.",
+   "15 % = 0,15.",
+   "450 · 0,15 = 67,50 Kč."
+  ]
+ },
+ "PRO_052": {
+  "kam": "Marže 30 % se přičítá k nákupní ceně: prodejní cena je 130 % nákupní.",
+  "svit": [
+   "30 %",
+   "700 Kč"
+  ],
+  "zkus": {
+   "otazka": "Nákupní cena je 400 Kč, marže 25 %. Prodejní cena?",
+   "moznosti": [
+    "100 Kč",
+    "300 Kč",
+    "500 Kč"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 400 + 100 = 500 Kč (125 % z 400).",
+   "chyba": "Zdražení nejdřív spočítej v korunách a pak ho k ceně přičti."
+  },
+  "kroky": [
+   "30 % z 700 Kč je 700 · 0,3 = 210 Kč.",
+   "Přičteme: 700 + 210.",
+   "Prodejní cena: 910 Kč (= 130 % z 700 Kč)."
+  ]
+ },
+ "SLD1_06": {
+  "kam": "25 % je čtvrtina ceny. Spočítej slevu v korunách a odečti ji od ceny.",
+  "svit": [
+   "280 Kč",
+   "25 %"
+  ],
+  "zkus": {
+   "otazka": "Mikina stojí 360 Kč, sleva 25 %. Kolik zaplatíme?",
+   "moznosti": [
+    "90 Kč",
+    "270 Kč",
+    "450 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 360 − 90 = 270 Kč (75 % z 360).",
+   "chyba": "Slevu nejdřív spočítej v korunách a pak ji od ceny odečti."
+  },
+  "kroky": [
+   "25 % z 280 Kč je 280 · 0,25 = 70 Kč.",
+   "Odečteme: 280 − 70.",
+   "Nová cena: 210 Kč (= 75 % z 280 Kč)."
+  ]
+ },
+ "SLD1_07": {
+  "kam": "Úrok za rok jsou 3 % z uložené částky. Ptá se jen na úrok.",
+  "svit": [
+   "3 %",
+   "20 000 Kč"
+  ],
+  "zkus": {
+   "otazka": "Na účet s úrokem 2 % ročně uložíš 15 000 Kč. Kolik korun úroku dostaneš za rok?",
+   "moznosti": [
+    "300 Kč",
+    "7 500 Kč",
+    "14 700 Kč"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 2 % z 15 000 je 15 000 · 0,02 = 300 Kč.",
+   "chyba": "Ptá se jen na procenta z původní hodnoty: hodnota · počet procent : 100."
+  },
+  "kroky": [
+   "Úrok je 3 % z 20 000 Kč.",
+   "3 % = 0,03.",
+   "20 000 · 0,03 = 600 Kč."
+  ]
+ },
+ "SLD1_09": {
+  "kam": "Zdražení o 15 % znamená 115 % původní ceny. Spočítej 15 % a přičti je.",
+  "svit": [
+   "400 Kč",
+   "15 %"
+  ],
+  "zkus": {
+   "otazka": "Kniha stála 300 Kč a zdražila o 10 %. Kolik stojí nyní?",
+   "moznosti": [
+    "30 Kč",
+    "270 Kč",
+    "330 Kč"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 300 + 30 = 330 Kč (110 % z 300).",
+   "chyba": "Zdražení nejdřív spočítej v korunách a pak ho k ceně přičti."
+  },
+  "kroky": [
+   "15 % z 400 Kč je 400 · 0,15 = 60 Kč.",
+   "Přičteme: 400 + 60.",
+   "Nová cena: 460 Kč (= 115 % z 400 Kč)."
+  ]
+ },
+ "G06_44": {
+  "kam": "10 % je desetina ceny. Spočítej ji a odečti od původní ceny.",
+  "svit": [
+   "600 Kč",
+   "10 %"
+  ],
+  "zkus": {
+   "otazka": "Batoh stál 800 Kč a zlevnil o 10 %. Kolik stojí po slevě?",
+   "moznosti": [
+    "80 Kč",
+    "720 Kč",
+    "880 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 800 − 80 = 720 Kč (90 % z 800).",
+   "chyba": "Slevu nejdřív spočítej v korunách a pak ji od ceny odečti."
+  },
+  "kroky": [
+   "10 % z 600 Kč je 600 · 0,1 = 60 Kč.",
+   "Odečteme: 600 − 60.",
+   "Nová cena: 540 Kč (= 90 % z 600 Kč)."
+  ]
+ },
+ "G06_45": {
+  "kam": "25 % je čtvrtina ceny. Spočítej ji a přičti k původní ceně.",
+  "svit": [
+   "120 Kč",
+   "25 %"
+  ],
+  "zkus": {
+   "otazka": "Lístek stál 160 Kč a zdražil o 25 %. Kolik stojí teď?",
+   "moznosti": [
+    "40 Kč",
+    "120 Kč",
+    "200 Kč"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 160 + 40 = 200 Kč (125 % z 160).",
+   "chyba": "Zdražení nejdřív spočítej v korunách a pak ho k ceně přičti."
+  },
+  "kroky": [
+   "25 % z 120 Kč je 120 · 0,25 = 30 Kč.",
+   "Přičteme: 120 + 30.",
+   "Nová cena: 150 Kč (= 125 % z 120 Kč)."
+  ]
+ },
+ "t03_04": {
+  "kam": "Sleva 25 % znamená, že zaplatíš jen 75 % ceny. Spočítej slevu a odečti ji.",
+  "svit": [
+   "800 Kč",
+   "25 %"
+  ],
+  "zkus": {
+   "otazka": "Bunda za 1 200 Kč je zlevněná o 25 %. Jaká je nová cena?",
+   "moznosti": [
+    "300 Kč",
+    "900 Kč",
+    "1 500 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 1 200 − 300 = 900 Kč (75 % z 1 200).",
+   "chyba": "Slevu nejdřív spočítej v korunách a pak ji od ceny odečti."
+  },
+  "kroky": [
+   "25 % z 800 Kč je 800 · 0,25 = 200 Kč.",
+   "Odečteme: 800 − 200.",
+   "Nová cena: 600 Kč (= 75 % z 800 Kč)."
+  ]
+ },
+ "t03_05": {
+  "kam": "Zvýšení o 8 % znamená 108 % původního platu. Spočítej 8 % a přičti je.",
+  "svit": [
+   "25 000 Kč",
+   "8 %"
+  ],
+  "zkus": {
+   "otazka": "Plat 30 000 Kč se zvýší o 10 %. Jaký je nový plat?",
+   "moznosti": [
+    "3 000 Kč",
+    "27 000 Kč",
+    "33 000 Kč"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 30 000 + 3 000 = 33 000 Kč (110 % z 30 000).",
+   "chyba": "Zdražení nejdřív spočítej v korunách a pak ho k ceně přičti."
+  },
+  "kroky": [
+   "8 % z 25 000 Kč je 25 000 · 0,08 = 2 000 Kč.",
+   "Přičteme: 25 000 + 2 000.",
+   "Nový plat: 27 000 Kč (= 108 % z 25 000 Kč)."
+  ]
+ },
+ "t03_12": {
+  "kam": "DPH se přičítá k ceně bez daně: zaplatíš 121 % ceny.",
+  "svit": [
+   "1 200 Kč",
+   "21 %"
+  ],
+  "zkus": {
+   "otazka": "Cena bez DPH je 500 Kč, DPH 21 %. Kolik zaplatíte?",
+   "moznosti": [
+    "105 Kč",
+    "395 Kč",
+    "605 Kč"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 500 + 105 = 605 Kč (121 % z 500).",
+   "chyba": "Zdražení nejdřív spočítej v korunách a pak ho k ceně přičti."
+  },
+  "kroky": [
+   "21 % z 1 200 Kč je 1 200 · 0,21 = 252 Kč.",
+   "Přičteme: 1 200 + 252.",
+   "Cena s DPH: 1 452 Kč (= 121 % z 1 200 Kč)."
+  ]
+ },
+ "PRO_019": {
+  "kam": "320 Kč není původní hodnota, je to stav po slevě: jen 80 % původní hodnoty. Hledáš celých 100 %.",
+  "svit": [
+   "20 %",
+   "320 Kč"
+  ],
+  "zkus": {
+   "otazka": "Po slevě 25 % stojí zboží 450 Kč. Kolik stálo původně?",
+   "moznosti": [
+    "475 Kč",
+    "562,5 Kč",
+    "600 Kč"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 450 Kč je 75 %, 1 % je 6, 100 % je 600 Kč.",
+   "chyba": "Procenta slevy se počítají z původní ceny, ne z té nové. Nová cena je 75 % původní."
+  },
+  "kroky": [
+   "Po slevě je to 100 % − 20 % = 80 % původní hodnoty.",
+   "80 % … 320 Kč, takže 1 % je 320 : 80 = 4.",
+   "100 % je 100 · 4 = 400 Kč."
+  ]
+ },
+ "PRO_020": {
+  "kam": "575 Kč není původní hodnota, je to stav po zdražení: jen 115 % původní hodnoty. Hledáš celých 100 %.",
+  "svit": [
+   "15 %",
+   "575 Kč"
+  ],
+  "zkus": {
+   "otazka": "Po zdražení o 20 % stojí produkt 360 Kč. Kolik stál dřív?",
+   "moznosti": [
+    "288 Kč",
+    "300 Kč",
+    "340 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 360 Kč je 120 %, 1 % je 3, 100 % je 300 Kč.",
+   "chyba": "Procenta zdražení se počítají z původní ceny, ne z té nové. Nová cena je 120 % původní."
+  },
+  "kroky": [
+   "Po zdražení je to 100 % + 15 % = 115 % původní hodnoty.",
+   "115 % … 575 Kč, takže 1 % je 575 : 115 = 5.",
+   "100 % je 100 · 5 = 500 Kč."
+  ]
+ },
+ "PRO_057": {
+  "kam": "19 000 obyvatel je stav po poklesu o 5 %, tedy jen 95 % původního počtu. Hledáš celých 100 %.",
+  "svit": [
+   "o 5 %",
+   "19 000"
+  ],
+  "zkus": {
+   "otazka": "Počet obyvatel klesl o 10 % na 9 000. Jaký byl původní počet?",
+   "moznosti": [
+    "9 010 obyvatel",
+    "9 900 obyvatel",
+    "10 000 obyvatel"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 9 000 obyvatel je 90 %, 1 % je 100, 100 % je 10 000 obyvatel.",
+   "chyba": "Procenta slevy se počítají z původní ceny, ne z té nové. Nová cena je 90 % původní."
+  },
+  "kroky": [
+   "Po poklesu je to 100 % − 5 % = 95 % původní hodnoty.",
+   "95 % … 19 000 obyvatel, takže 1 % je 19 000 : 95 = 200.",
+   "100 % je 100 · 200 = 20 000 obyvatel."
+  ]
+ },
+ "PRO_069": {
+  "kam": "Prodejní cena 280 Kč je 140 % výrobní ceny. Hledáš výrobní cenu, tedy 100 %.",
+  "svit": [
+   "o 40 % vyšší",
+   "280 Kč"
+  ],
+  "zkus": {
+   "otazka": "Prodejní cena je o 25 % vyšší než výrobní a činí 500 Kč. Jaká je výrobní cena?",
+   "moznosti": [
+    "375 Kč",
+    "400 Kč",
+    "475 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 500 Kč je 125 %, 1 % je 4, 100 % je 400 Kč.",
+   "chyba": "Procenta zdražení se počítají z původní ceny, ne z té nové. Nová cena je 125 % původní."
+  },
+  "kroky": [
+   "Po zdražení je to 100 % + 40 % = 140 % původní hodnoty.",
+   "140 % … 280 Kč, takže 1 % je 280 : 140 = 2.",
+   "100 % je 100 · 2 = 200 Kč."
+  ]
+ },
+ "t03_08": {
+  "kam": "350 Kč není původní hodnota, je to stav po slevě: jen 70 % původní hodnoty. Hledáš celých 100 %.",
+  "svit": [
+   "30 %",
+   "350 Kč"
+  ],
+  "zkus": {
+   "otazka": "Po slevě 20 % stojí zboží 240 Kč. Jaká byla původní cena?",
+   "moznosti": [
+    "260 Kč",
+    "288 Kč",
+    "300 Kč"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 240 Kč je 80 %, 1 % je 3, 100 % je 300 Kč.",
+   "chyba": "Procenta slevy se počítají z původní ceny, ne z té nové. Nová cena je 80 % původní."
+  }
+ },
+ "t03_13": {
+  "kam": "2 300 Kč není původní hodnota, je to stav po zdražení: jen 115 % původní hodnoty. Hledáš celých 100 %.",
+  "svit": [
+   "o 15 %",
+   "2 300 Kč"
+  ],
+  "zkus": {
+   "otazka": "Cena po zdražení o 10 % je 1 100 Kč. Jaká byla původní cena?",
+   "moznosti": [
+    "990 Kč",
+    "1 000 Kč",
+    "1 090 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 1 100 Kč je 110 %, 1 % je 10, 100 % je 1 000 Kč.",
+   "chyba": "Procenta zdražení se počítají z původní ceny, ne z té nové. Nová cena je 110 % původní."
+  }
+ },
+ "PRO_024": {
+  "kam": "Nejdřív zjisti, o kolik se hodnota změnila. Procenta pak počítej z původní hodnoty, ne z té druhé.",
+  "svit": [
+   "240 Kč",
+   "180 Kč"
+  ],
+  "zkus": {
+   "otazka": "Cena se změnila z 200 Kč na 170 Kč. O kolik procent?",
+   "moznosti": [
+    "15 %",
+    "17,65 %",
+    "30 %"
+   ],
+   "spravna": 0,
+   "ok": "Ano: změna 30, 30 : 200 = 0,15, to je 15 %.",
+   "chyba": "Rozdíl vyděl původní hodnotou, ne tou novou."
+  },
+  "kroky": [
+   "Změna: 240 − 180 = 60.",
+   "Porovnáme se základem 240: 60 : 240 = 0,25.",
+   "0,25 · 100 = 25 %."
+  ]
+ },
+ "PRO_025": {
+  "kam": "Nejdřív zjisti, o kolik se hodnota změnila. Procenta pak počítej z původní hodnoty, ne z té druhé.",
+  "svit": [
+   "500 Kč",
+   "600 Kč"
+  ],
+  "zkus": {
+   "otazka": "Cena se změnila z 400 Kč na 500 Kč. O kolik procent?",
+   "moznosti": [
+    "20 %",
+    "25 %",
+    "100 %"
+   ],
+   "spravna": 1,
+   "ok": "Ano: změna 100, 100 : 400 = 0,25, to je 25 %.",
+   "chyba": "Rozdíl vyděl původní hodnotou, ne tou novou."
+  },
+  "kroky": [
+   "Změna: 600 − 500 = 100.",
+   "Porovnáme se základem 500: 100 : 500 = 0,2.",
+   "0,2 · 100 = 20 %."
+  ]
+ },
+ "PRO_032": {
+  "kam": "Nejdřív zjisti, o kolik se hodnota změnila. Procenta pak počítej z původní hodnoty, ne z té druhé.",
+  "svit": [
+   "1 200 Kč",
+   "960 Kč"
+  ],
+  "zkus": {
+   "otazka": "Cena se změnila z 800 Kč na 600 Kč. O kolik procent?",
+   "moznosti": [
+    "25 %",
+    "33,33 %",
+    "200 %"
+   ],
+   "spravna": 0,
+   "ok": "Ano: změna 200, 200 : 800 = 0,25, to je 25 %.",
+   "chyba": "Rozdíl vyděl původní hodnotou, ne tou novou."
+  },
+  "kroky": [
+   "Změna: 1 200 − 960 = 240.",
+   "Porovnáme se základem 1 200: 240 : 1 200 = 0,2.",
+   "0,2 · 100 = 20 %."
+  ]
+ },
+ "PRO_038": {
+  "kam": "Nejdřív zjisti, o kolik se hodnota změnila. Procenta pak počítej z čísla 60, se kterým porovnáváš, ne z té druhé.",
+  "svit": [
+   "75",
+   "60"
+  ],
+  "zkus": {
+   "otazka": "O kolik procent je 46 větší než 40?",
+   "moznosti": [
+    "6 %",
+    "13,04 %",
+    "15 %"
+   ],
+   "spravna": 2,
+   "ok": "Ano: změna 6, 6 : 40 = 0,15, to je 15 %.",
+   "chyba": "Rozdíl vyděl čísla 60, se kterým porovnáváš, ne tou novou."
+  },
+  "kroky": [
+   "Změna: 75 − 60 = 15.",
+   "Porovnáme se základem 60: 15 : 60 = 0,25.",
+   "0,25 · 100 = 25 %."
+  ]
+ },
+ "PRO_039": {
+  "kam": "Nejdřív zjisti, o kolik se hodnota změnila. Procenta pak počítej z čísla 100, se kterým porovnáváš, ne z té druhé.",
+  "svit": [
+   "80",
+   "100"
+  ],
+  "zkus": {
+   "otazka": "O kolik procent je 35 menší než 50?",
+   "moznosti": [
+    "15 %",
+    "30 %",
+    "42,86 %"
+   ],
+   "spravna": 1,
+   "ok": "Ano: změna 15, 15 : 50 = 0,3, to je 30 %.",
+   "chyba": "Rozdíl vyděl čísla 100, se kterým porovnáváš, ne tou novou."
+  },
+  "kroky": [
+   "Změna: 100 − 80 = 20.",
+   "Porovnáme se základem 100: 20 : 100 = 0,2.",
+   "0,2 · 100 = 20 %."
+  ]
+ },
+ "PRO_060": {
+  "kam": "Nejdřív zjisti, o kolik se hodnota změnila. Procenta pak počítej z původní hodnoty, ne z té druhé.",
+  "svit": [
+   "40 Kč",
+   "46 Kč"
+  ],
+  "zkus": {
+   "otazka": "Káva zdražila z 30 Kč na 36 Kč. O kolik procent?",
+   "moznosti": [
+    "6 %",
+    "16,67 %",
+    "20 %"
+   ],
+   "spravna": 2,
+   "ok": "Ano: změna 6, 6 : 30 = 0,2, to je 20 %.",
+   "chyba": "Rozdíl vyděl původní hodnotou, ne tou novou."
+  },
+  "kroky": [
+   "Změna: 46 − 40 = 6.",
+   "Porovnáme se základem 40: 6 : 40 = 0,15.",
+   "0,15 · 100 = 15 %."
+  ]
+ },
+ "t03_15": {
+  "kam": "Nejdřív zjisti, o kolik se hodnota změnila. Procenta pak počítej z původní hodnoty, ne z té druhé.",
+  "svit": [
+   "520 žáků",
+   "494"
+  ],
+  "zkus": {
+   "otazka": "Škola měla loni 400 žáků, letos 360. O kolik procent klesl počet žáků?",
+   "moznosti": [
+    "10 %",
+    "11,11 %",
+    "40 %"
+   ],
+   "spravna": 0,
+   "ok": "Ano: změna 40, 40 : 400 = 0,1, to je 10 %.",
+   "chyba": "Rozdíl vyděl původní hodnotou, ne tou novou."
+  },
+  "kroky": [
+   "Změna: 520 − 494 = 26.",
+   "Porovnáme se základem 520: 26 : 520 = 0,05.",
+   "0,05 · 100 = 5 %."
+  ]
+ },
+ "PRO_029": {
+  "kam": "Ptá se na chlapce, ne na dívky. Spočítej dívky a odečti je, nebo rovnou: chlapci tvoří zbytek do 100 %.",
+  "svit": [
+   "30 žáků",
+   "40 % dívek"
+  ],
+  "zkus": {
+   "otazka": "Ve třídě 20 žáků je 45 % dívek. Kolik je chlapců?",
+   "moznosti": [
+    "9",
+    "10",
+    "11"
+   ],
+   "spravna": 2,
+   "ok": "Ano: chlapci tvoří 55 %, 0,55 · 20 = 11.",
+   "chyba": "Spočítal jsi dívky. Chlapci jsou zbytek: 100 % − 45 % = 55 %."
+  },
+  "kroky": [
+   "Dívek je 40 % z 30: 0,4 · 30 = 12.",
+   "Chlapci jsou zbytek: 30 − 12 = 18.",
+   "Nebo rovnou: chlapci tvoří 100 % − 40 % = 60 % a 0,6 · 30 = 18."
+  ]
+ },
+ "PRO_030": {
+  "kam": "Ptá se na dospělé. Děti tvoří 35 %, dospělí zbytek do 100 %.",
+  "svit": [
+   "1200 obyvatel",
+   "35 %"
+  ],
+  "zkus": {
+   "otazka": "Obec má 800 obyvatel, 15 % jsou děti. Kolik je dospělých?",
+   "moznosti": [
+    "120",
+    "680",
+    "785"
+   ],
+   "spravna": 1,
+   "ok": "Ano: děti 0,15 · 800 = 120, dospělí 800 − 120 = 680.",
+   "chyba": "Spočítej děti a odečti je od všech obyvatel."
+  },
+  "kroky": [
+   "Děti: 35 % z 1 200 = 0,35 · 1 200 = 420.",
+   "Dospělí jsou zbytek: 1 200 − 420 = 780.",
+   "Kontrola: dospělí tvoří 65 % a 0,65 · 1 200 = 780."
+  ]
+ },
+ "PRO_031": {
+  "kam": "Druhé procento se počítá z už zdražené ceny, ne z původní. Proto se změny nevyruší. Převeď je na násobení.",
+  "svit": [
+   "zdražilo o 10 %",
+   "zlevnilo o 10 %"
+  ],
+  "zkus": {
+   "otazka": "Zboží zdražilo o 20 %, pak zlevnilo o 20 %. Kolik procent původní ceny stojí?",
+   "moznosti": [
+    "96 %",
+    "100 %",
+    "104 %"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 1,2 · 0,8 = 0,96, tedy 96 %.",
+   "chyba": "Zlevnění se počítá z vyšší ceny, proto ubere víc, než zdražení přidalo."
+  },
+  "kroky": [
+   "Zdražení o 10 % = násobení 1,10, zlevnění o 10 % = násobení 0,90.",
+   "1,10 · 0,90 = 0,99, zboží stojí 99 % původní ceny.",
+   "Výsledná změna je −1 % (zlevnilo o 1 %)."
+  ]
+ },
+ "PRO_041": {
+  "kam": "Druhé zdražení se počítá z už zdražené ceny. Převeď obě změny na násobení a vynásob je.",
+  "svit": [
+   "o 25 %",
+   "o dalších 20 %"
+  ],
+  "zkus": {
+   "otazka": "Cena vzrostla o 10 % a pak o dalších 10 %. Celkové navýšení?",
+   "moznosti": [
+    "11 %",
+    "20 %",
+    "21 %"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1,1 · 1,1 = 1,21.",
+   "chyba": "Procenta se nesčítají, změny se násobí: 1,1 · 1,1."
+  },
+  "kroky": [
+   "Zdražení o 25 % = násobení 1,25, o 20 % = násobení 1,20.",
+   "1,25 · 1,20 = 1,50.",
+   "Cena je 150 % původní, celkové navýšení je 50 % (ne 45 %)."
+  ]
+ },
+ "PRO_046": {
+  "kam": "Druhé zvýšení o 4 % se počítá z už zvýšeného platu, ne z 30 000 Kč.",
+  "svit": [
+   "30 000 Kč",
+   "o 5 %",
+   "o 4 %"
+  ],
+  "zkus": {
+   "otazka": "Plat 20 000 Kč vzrostl o 10 %, pak o 5 %. Výsledný plat?",
+   "moznosti": [
+    "22 000 Kč",
+    "23 000 Kč",
+    "23 100 Kč"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 20 000 · 1,1 = 22 000 a 22 000 · 1,05 = 23 100 Kč.",
+   "chyba": "Druhé zvýšení počítej z už zvýšeného platu."
+  },
+  "kroky": [
+   "Po prvním zvýšení: 30 000 · 1,05 = 31 500 Kč.",
+   "Druhé zvýšení je 4 % z 31 500 Kč: 31 500 · 1,04.",
+   "31 500 · 1,04 = 32 760 Kč."
+  ]
+ },
+ "PRO_047": {
+  "kam": "Každý rok klesá cena o 10 % z ceny předchozího roku, ne z původní. Každý rok tedy násobíš 0,9.",
+  "svit": [
+   "o 10 %",
+   "3 letech",
+   "1 000 Kč"
+  ],
+  "zkus": {
+   "otazka": "Cena 2 000 Kč klesá každý rok o 10 %. Kolik bude po 2 letech?",
+   "moznosti": [
+    "1 600 Kč",
+    "1 620 Kč",
+    "1 800 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2 000 · 0,9 = 1 800 a 1 800 · 0,9 = 1 620 Kč.",
+   "chyba": "Druhý rok se odečítá 10 % z už snížené ceny."
+  },
+  "kroky": [
+   "Po 1. roce: 1 000 · 0,9 = 900 Kč.",
+   "Po 2. roce: 900 · 0,9 = 810 Kč.",
+   "Po 3. roce: 810 · 0,9 = 729 Kč."
+  ]
+ },
+ "PRO_048": {
+  "kam": "Každý rok auto ztratí 15 % z hodnoty na začátku roku. Zbude 85 %, násob tedy 0,85.",
+  "svit": [
+   "300 000 Kč",
+   "15 %",
+   "2 letech"
+  ],
+  "zkus": {
+   "otazka": "Auto za 200 000 Kč ztrácí každý rok 10 % hodnoty. Hodnota po 2 letech?",
+   "moznosti": [
+    "160 000 Kč",
+    "162 000 Kč",
+    "180 000 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 200 000 · 0,9 · 0,9 = 162 000 Kč.",
+   "chyba": "Druhý rok ztratí 10 % z už nižší hodnoty."
+  },
+  "kroky": [
+   "Každý rok zůstane 100 % − 15 % = 85 % hodnoty.",
+   "Po 1. roce: 300 000 · 0,85 = 255 000 Kč.",
+   "Po 2. roce: 255 000 · 0,85 = 216 750 Kč."
+  ]
+ },
+ "PRO_049": {
+  "kam": "Rozdíl porovnávej s menším číslem 3/4, z toho se procenta počítají.",
+  "svit": [
+   "5/4",
+   "3/4"
+  ],
+  "zkus": {
+   "otazka": "O kolik procent je 3/2 větší než 1/2?",
+   "moznosti": [
+    "100 %",
+    "200 %",
+    "300 %"
+   ],
+   "spravna": 1,
+   "ok": "Ano: rozdíl 1, a 1 : 1/2 = 2, tedy 200 %.",
+   "chyba": "Rozdíl vyděl tím menším číslem a vynásob stem."
+  },
+  "kroky": [
+   "Rozdíl: 5/4 − 3/4 = 2/4 = 1/2.",
+   "Porovnáme s menším číslem: (1/2) : (3/4) = 1/2 · 4/3 = 2/3.",
+   "2/3 · 100 ≈ 66,7 %."
+  ]
+ },
+ "PRO_051": {
+  "kam": "Složené úročení: úrok se každý rok přičte a další rok se úročí i on. Každý rok násobíš 1,04.",
+  "svit": [
+   "50 000 Kč",
+   "4 %",
+   "3 letech"
+  ],
+  "zkus": {
+   "otazka": "Vložíš 10 000 Kč na 10 % ročně. Kolik bude na účtu po 2 letech (složené úročení)?",
+   "moznosti": [
+    "11 000 Kč",
+    "12 000 Kč",
+    "12 100 Kč"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 10 000 · 1,1 · 1,1 = 12 100 Kč.",
+   "chyba": "Druhý rok se úročí i úrok z prvního roku."
+  },
+  "kroky": [
+   "Po 1. roce: 50 000 · 1,04 = 52 000 Kč.",
+   "Po 2. roce: 52 000 · 1,04 = 54 080 Kč.",
+   "Po 3. roce: 54 080 · 1,04 = 56 243,20 Kč."
+  ]
+ },
+ "PRO_053": {
+  "kam": "Obě slevy převeď na násobení: po slevě 20 % zbude 0,8 ceny, po slevě 25 % zbude 0,75 z už zlevněné ceny.",
+  "svit": [
+   "20 % a 25 %",
+   "360 Kč"
+  ],
+  "zkus": {
+   "otazka": "Po dvou slevách 10 % a 50 % stojí zboží 90 Kč. Původní cena?",
+   "moznosti": [
+    "144 Kč",
+    "200 Kč",
+    "225 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 0,9 · 0,5 = 0,45 a 90 : 0,45 = 200 Kč.",
+   "chyba": "Slevy se nesčítají. Zbylé části ceny vynásob (0,9 · 0,5) a cenou vyděl."
+  }
+ },
+ "PRO_054": {
+  "kam": "Původní počet žáků označ x. Napiš, kolik bylo chlapců a co platí po příchodu 3 chlapců (přibudou i do celé třídy).",
+  "svit": [
+   "40 %",
+   "3 noví chlapci",
+   "polovinu"
+  ],
+  "zkus": {
+   "otazka": "Ve třídě je x žáků, 40 % jsou chlapci. Kolik chlapců bude po příchodu 3 nových chlapců?",
+   "moznosti": [
+    "0,4x + 3",
+    "0,4(x + 3)",
+    "0,4x"
+   ],
+   "spravna": 0,
+   "ok": "Ano: k původním 0,4x chlapcům přibudou 3.",
+   "chyba": "Noví chlapci se přičtou k počtu chlapců; 40 % se počítá jen z původní třídy."
+  }
+ },
+ "PRO_055": {
+  "kam": "Každý rok násobíš 1,06. Hledáš, kolikátá mocnina čísla 1,06 poprvé přesáhne 1,3 (13 000 : 10 000).",
+  "svit": [
+   "10 000 Kč",
+   "6%",
+   "13 000 Kč"
+  ],
+  "zkus": {
+   "otazka": "Kolik bude 10 000 Kč s výnosem 6 % ročně po 2 letech?",
+   "moznosti": [
+    "11 000 Kč",
+    "11 200 Kč",
+    "11 236 Kč"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 10 000 · 1,06 · 1,06 = 11 236 Kč.",
+   "chyba": "Výnos druhého roku se počítá i z výnosu prvního roku."
+  }
+ },
+ "PRO_061": {
+  "kam": "Zlevnění o 20 % se počítá z už zdražené ceny, takže se změny nevyruší. Převeď je na násobení.",
+  "svit": [
+   "zdražilo o 20 %",
+   "zlevnilo o 20 %"
+  ],
+  "zkus": {
+   "otazka": "Zboží zdražilo o 50 % a pak zlevnilo o 50 %. Kolik procent původní ceny stojí?",
+   "moznosti": [
+    "50 %",
+    "75 %",
+    "100 %"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 1,5 · 0,5 = 0,75.",
+   "chyba": "Zlevnění se počítá z vyšší ceny, proto ubere víc."
+  }
+ },
+ "PRO_063": {
+  "kam": "Každá sleva se počítá z už zlevněné ceny. Spočítej, kolik procent ceny po všech slevách zbude.",
+  "svit": [
+   "10 %, 5 %, 2 %",
+   "1 000 Kč"
+  ],
+  "zkus": {
+   "otazka": "Dvě slevy 10 % a 10 % z ceny 1 000 Kč. Kolik zaplatíš?",
+   "moznosti": [
+    "800 Kč",
+    "810 Kč",
+    "900 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 1 000 · 0,9 · 0,9 = 810 Kč.",
+   "chyba": "Druhá sleva je z už zlevněné ceny 900 Kč."
+  }
+ },
+ "PRO_065": {
+  "kam": "Úrok 12 % je za celý rok. Půjčka trvá jen část roku, tak zjisti jakou.",
+  "svit": [
+   "5 000 Kč",
+   "12 %",
+   "6 měsíců"
+  ],
+  "zkus": {
+   "otazka": "Půjčka 10 000 Kč na 6 % ročně na 3 měsíce. Kolik zaplatíš úroků?",
+   "moznosti": [
+    "150 Kč",
+    "300 Kč",
+    "600 Kč"
+   ],
+   "spravna": 0,
+   "ok": "Ano: roční úrok 600 Kč, 3 měsíce jsou čtvrtina roku: 150 Kč.",
+   "chyba": "Roční úrok vynásob částí roku (3 měsíce = 1/4 roku)."
+  },
+  "kroky": [
+   "Roční úrok: 12 % z 5 000 Kč = 0,12 · 5 000 = 600 Kč.",
+   "6 měsíců je polovina roku.",
+   "Úrok za půl roku: 600 : 2 = 300 Kč."
+  ]
+ },
+ "PRO_067": {
+  "kam": "Nejdřív zjisti celé číslo (100 %) z toho, že 15 % je 12. Teprve z něj spočítej 40 %.",
+  "svit": [
+   "15 %",
+   "je 12",
+   "40 %"
+  ],
+  "zkus": {
+   "otazka": "10 % čísla je 7. Jaké je 30 % tohoto čísla?",
+   "moznosti": [
+    "2,1",
+    "21",
+    "70"
+   ],
+   "spravna": 1,
+   "ok": "Ano: celé číslo je 70 a 30 % z něj je 21.",
+   "chyba": "Nejdřív celek (100 %), pak z něj nová procenta."
+  },
+  "kroky": [
+   "1 % čísla je 12 : 15 = 0,8.",
+   "Celé číslo (100 %) je 100 · 0,8 = 80.",
+   "40 % z 80 je 0,4 · 80 = 32."
+  ]
+ },
+ "SLO_001": {
+  "kam": "Dráha = rychlost · čas. Rychlost říká, kolik kilometrů ujedeš za 1 hodinu.",
+  "svit": [
+   "2 hodiny",
+   "80 km/h"
+  ],
+  "zkus": {
+   "otazka": "Autem jedeš 3 hodiny rychlostí 70 km/h. Jakou vzdálenost ujedeš?",
+   "moznosti": [
+    "23,33 km",
+    "73 km",
+    "210 km"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 70 · 3 = 210 km.",
+   "chyba": "Rychlost (km za hodinu) vynásob počtem hodin."
+  },
+  "kroky": [
+   "Za 1 hodinu ujede 80 km.",
+   "Za 2 h ujede 2krát víc: 80 · 2.",
+   "80 · 2 = 160 km."
+  ]
+ },
+ "SLO_002": {
+  "kam": "Průměrná rychlost = dráha : čas, tedy kolik kilometrů připadá na 1 hodinu.",
+  "svit": [
+   "45 km",
+   "3 hodiny"
+  ],
+  "zkus": {
+   "otazka": "Běžec uběhne 24 km za 2 hodiny. Jaká je jeho průměrná rychlost?",
+   "moznosti": [
+    "8,33 km/h",
+    "12 km/h",
+    "48 km/h"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 24 : 2 = 12 km/h.",
+   "chyba": "Dráhu vyděl časem v hodinách."
+  },
+  "kroky": [
+   "Celá dráha 45 km, celý čas 3 h.",
+   "Na 1 hodinu připadá 45 : 3 km.",
+   "45 : 3 = 15 km/h."
+  ]
+ },
+ "SLO_003": {
+  "kam": "Čas = dráha : rychlost. Zjisti, kolikrát se kilometry za hodinu vejdou do celé dráhy.",
+  "svit": [
+   "120 km",
+   "60 km/h"
+  ],
+  "zkus": {
+   "otazka": "Autem jedete 150 km rychlostí 50 km/h. Jak dlouho jedete?",
+   "moznosti": [
+    "0,33 h",
+    "3 h",
+    "7 500 h"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 150 : 50 = 3 h.",
+   "chyba": "Dráhu vyděl rychlostí, ne naopak."
+  },
+  "kroky": [
+   "Za každou hodinu ujede 60 km.",
+   "Na 120 km potřebuje 120 : 60 hodin.",
+   "120 : 60 = 2 h."
+  ]
+ },
+ "SLO_031": {
+  "kam": "Dráha = rychlost · čas. Rychlost říká, kolik kilometrů ujedeš za 1 hodinu.",
+  "svit": [
+   "40 km/h",
+   "3 hodiny"
+  ],
+  "zkus": {
+   "otazka": "Auto jede 50 km/h. Kolik urazí za 4 hodiny?",
+   "moznosti": [
+    "12,5 km",
+    "54 km",
+    "200 km"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 50 · 4 = 200 km.",
+   "chyba": "Rychlost (km za hodinu) vynásob počtem hodin."
+  },
+  "kroky": [
+   "Za 1 hodinu ujede 40 km.",
+   "Za 3 h ujede 3krát víc: 40 · 3.",
+   "40 · 3 = 120 km."
+  ]
+ },
+ "SLO_051": {
+  "kam": "Čas = dráha : rychlost. Zjisti, kolikrát se kilometry za hodinu vejdou do celé dráhy.",
+  "svit": [
+   "30 km/h",
+   "90 km"
+  ],
+  "zkus": {
+   "otazka": "Kočár jede 20 km/h. Za kolik hodin ujede 50 km?",
+   "moznosti": [
+    "0,4 h",
+    "2,5 h",
+    "1 000 h"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 50 : 20 = 2,5 h.",
+   "chyba": "Dráhu vyděl rychlostí, ne naopak."
+  },
+  "kroky": [
+   "Za každou hodinu ujede 30 km.",
+   "Na 90 km potřebuje 90 : 30 hodin.",
+   "90 : 30 = 3 h."
+  ]
+ },
+ "G06_49": {
+  "kam": "Dráha = rychlost · čas. Rychlost říká, kolik kilometrů ujedeš za 1 hodinu.",
+  "svit": [
+   "3 hodiny",
+   "18 km/h"
+  ],
+  "zkus": {
+   "otazka": "Cyklista jede 2 hodiny rychlostí 16 km/h. Kolik km ujede?",
+   "moznosti": [
+    "8 km",
+    "18 km",
+    "32 km"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 16 · 2 = 32 km.",
+   "chyba": "Rychlost (km za hodinu) vynásob počtem hodin."
+  },
+  "kroky": [
+   "Za 1 hodinu ujede 18 km.",
+   "Za 3 h ujede 3krát víc: 18 · 3.",
+   "18 · 3 = 54 km."
+  ]
+ },
+ "G06_50": {
+  "kam": "Čas = dráha : rychlost. Zjisti, kolikrát se kilometry za hodinu vejdou do celé dráhy.",
+  "svit": [
+   "120 km",
+   "60 km/h"
+  ],
+  "zkus": {
+   "otazka": "Vlak ujel 180 km rychlostí 60 km/h. Kolik hodin jel?",
+   "moznosti": [
+    "0,33 h",
+    "3 h",
+    "10 800 h"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 180 : 60 = 3 h.",
+   "chyba": "Dráhu vyděl rychlostí, ne naopak."
+  },
+  "kroky": [
+   "Za každou hodinu ujede 60 km.",
+   "Na 120 km potřebuje 120 : 60 hodin.",
+   "120 : 60 = 2 h."
+  ]
+ },
+ "G06_51": {
+  "kam": "Průměrná rychlost = dráha : čas, tedy kolik kilometrů připadá na 1 hodinu.",
+  "svit": [
+   "12 km",
+   "2 hodiny"
+  ],
+  "zkus": {
+   "otazka": "Běžec uběhl 15 km za 3 hodiny. Jakou měl průměrnou rychlost?",
+   "moznosti": [
+    "5 km/h",
+    "20 km/h",
+    "45 km/h"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 15 : 3 = 5 km/h.",
+   "chyba": "Dráhu vyděl časem v hodinách."
+  },
+  "kroky": [
+   "Celá dráha 12 km, celý čas 2 h.",
+   "Na 1 hodinu připadá 12 : 2 km.",
+   "12 : 2 = 6 km/h."
+  ]
+ },
+ "t08_01": {
+  "kam": "Dráha = rychlost · čas. Rychlost říká, kolik kilometrů ujedeš za 1 hodinu.",
+  "svit": [
+   "18 km/h",
+   "2,5 hodiny"
+  ],
+  "zkus": {
+   "otazka": "Cyklista jede rychlostí 20 km/h po dobu 1,5 hodiny. Jakou vzdálenost ujede?",
+   "moznosti": [
+    "13,33 km",
+    "21,5 km",
+    "30 km"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 20 · 1,5 = 30 km.",
+   "chyba": "Rychlost (km za hodinu) vynásob počtem hodin."
+  },
+  "kroky": [
+   "Za 1 hodinu ujede 18 km.",
+   "Za 2,5 h ujede 2,5krát víc: 18 · 2,5.",
+   "18 · 2,5 = 45 km."
+  ]
+ },
+ "t08_02": {
+  "kam": "Čas = dráha : rychlost. Zjisti, kolikrát se kilometry za hodinu vejdou do celé dráhy.",
+  "svit": [
+   "120 km",
+   "80 km/h"
+  ],
+  "zkus": {
+   "otazka": "Vzdálenost je 150 km, auto jede 60 km/h. Za jak dlouho dojede?",
+   "moznosti": [
+    "0,4 h",
+    "2,5 h",
+    "9 000 h"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 150 : 60 = 2,5 h.",
+   "chyba": "Dráhu vyděl rychlostí, ne naopak."
+  },
+  "kroky": [
+   "Za každou hodinu ujede 80 km.",
+   "Na 120 km potřebuje 120 : 80 hodin.",
+   "120 : 80 = 1,5 h. To je 1 h 30 min."
+  ]
+ },
+ "t08_03": {
+  "kam": "Průměrná rychlost = dráha : čas, tedy kolik kilometrů připadá na 1 hodinu.",
+  "svit": [
+   "210 km",
+   "3,5 hodiny"
+  ],
+  "zkus": {
+   "otazka": "Vlak ujel 175 km za 2,5 hodiny. Jaká je jeho průměrná rychlost?",
+   "moznosti": [
+    "1,43 km/h",
+    "70 km/h",
+    "437,5 km/h"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 175 : 2,5 = 70 km/h.",
+   "chyba": "Dráhu vyděl časem v hodinách."
+  },
+  "kroky": [
+   "Celá dráha 210 km, celý čas 3,5 h.",
+   "Na 1 hodinu připadá 210 : 3,5 km.",
+   "210 : 3,5 = 60 km/h."
+  ]
+ },
+ "SLO_005": {
+  "kam": "Jdou proti sobě, takže se každou hodinu přiblíží o součet svých rychlostí.",
+  "svit": [
+   "15 km",
+   "4 km/h a 6 km/h"
+  ],
+  "zkus": {
+   "otazka": "Dva pěší jdou proti sobě ze vzdálenosti 20 km rychlostmi 3 a 5 km/h. Za jak dlouho se setkají?",
+   "moznosti": [
+    "2,5 h",
+    "4 h",
+    "10 h"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 20 : (3 + 5) = 2,5 h.",
+   "chyba": "Když jdou proti sobě, rychlosti se sčítají."
+  }
+ },
+ "SLO_066": {
+  "kam": "Jdou proti sobě, takže se každou hodinu přiblíží o součet svých rychlostí.",
+  "svit": [
+   "90 km",
+   "25 a 20 km/h"
+  ],
+  "zkus": {
+   "otazka": "Dva cyklisté jedou proti sobě ze vzdálenosti 60 km rychlostmi 18 a 22 km/h. Za jak dlouho se setkají?",
+   "moznosti": [
+    "1,5 h",
+    "2,73 h",
+    "15 h"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 60 : (18 + 22) = 1,5 h.",
+   "chyba": "Když jdou proti sobě, rychlosti se sčítají."
+  },
+  "kroky": [
+   "Vzdálenost mezi nimi se každou hodinu zmenší o 25 + 20 = 45 km.",
+   "Překonat potřebují 90 km: 90 : 45.",
+   "90 : 45 = 2 h."
+  ]
+ },
+ "t08_06": {
+  "kam": "Jdou proti sobě, takže se každou hodinu přiblíží o součet svých rychlostí.",
+  "svit": [
+   "24 km",
+   "4 km/h",
+   "2 km/h"
+  ],
+  "zkus": {
+   "otazka": "Dva chodci jdou proti sobě ze vzdálenosti 18 km rychlostmi 5 a 4 km/h. Za jak dlouho se setkají?",
+   "moznosti": [
+    "2 h",
+    "3,6 h",
+    "18 h"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 18 : (5 + 4) = 2 h.",
+   "chyba": "Když jdou proti sobě, rychlosti se sčítají."
+  },
+  "kroky": [
+   "Vzdálenost mezi nimi se každou hodinu zmenší o 4 + 2 = 6 km.",
+   "Překonat potřebují 24 km: 24 : 6.",
+   "24 : 6 = 4 h."
+  ]
+ },
+ "SLO_057": {
+  "kam": "Jdou opačnými směry, takže se každou hodinu vzdálí o součet svých rychlostí.",
+  "svit": [
+   "opačnými směry",
+   "5 km/h",
+   "20 km/h",
+   "50 km"
+  ],
+  "zkus": {
+   "otazka": "Dva jdou opačnými směry rychlostmi 4 a 6 km/h. Za jak dlouho jsou 15 km od sebe?",
+   "moznosti": [
+    "1,5 h",
+    "2,5 h",
+    "7,5 h"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 15 : (4 + 6) = 1,5 h.",
+   "chyba": "Když jdou od sebe, vzdálenost roste součtem rychlostí."
+  }
+ },
+ "SLO_069": {
+  "kam": "Jdou opačnými směry, takže se každou hodinu vzdálí o součet svých rychlostí.",
+  "svit": [
+   "opačných směrech",
+   "35 a 25 km/h",
+   "300 km"
+  ],
+  "zkus": {
+   "otazka": "Dvě lodě plují od sebe rychlostmi 30 a 20 km/h. Za jak dlouho jsou 200 km od sebe?",
+   "moznosti": [
+    "4 h",
+    "6,67 h",
+    "20 h"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 200 : (30 + 20) = 4 h.",
+   "chyba": "Když jdou od sebe, vzdálenost roste součtem rychlostí."
+  },
+  "kroky": [
+   "Vzdálenost mezi nimi se každou hodinu zvětší o 35 + 25 = 60 km.",
+   "Získat potřebují 300 km: 300 : 60.",
+   "300 : 60 = 5 h."
+  ]
+ },
+ "SLO_004": {
+  "kam": "Druhý vlak vyjíždí o hodinu později, první má proto náskok. Druhý ho dohání rozdílem rychlostí.",
+  "svit": [
+   "8:00",
+   "100 km/h",
+   "9:00",
+   "150 km/h"
+  ],
+  "zkus": {
+   "otazka": "První vlak má náskok 60 km a jede 80 km/h, druhý 100 km/h za ním. Za kolik hodin ho dožene?",
+   "moznosti": [
+    "0,75 h",
+    "2 h",
+    "3 h"
+   ],
+   "spravna": 2,
+   "ok": "Ano: přibližuje se o 20 km/h, 60 : 20 = 3 h.",
+   "chyba": "Při dohánění se rychlosti odečítají: 100 − 80 = 20 km/h."
+  }
+ },
+ "SLO_006": {
+  "kam": "Průměrná rychlost není průměr 80 a 120. Spočítej čas tam a čas zpět, pak celá dráha : celý čas.",
+  "svit": [
+   "200 km",
+   "80 km/h",
+   "120 km/h"
+  ],
+  "zkus": {
+   "otazka": "Tam 60 km rychlostí 30 km/h, zpět rychlostí 60 km/h. Průměrná rychlost?",
+   "moznosti": [
+    "40 km/h",
+    "45 km/h",
+    "90 km/h"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 2 h + 1 h = 3 h, 120 km : 3 h = 40 km/h.",
+   "chyba": "Spočítej oba časy; pomalejší úsek trvá déle, proto průměr není 45."
+  }
+ },
+ "SLO_007": {
+  "kam": "Nejdřív převeď 45 minut na hodiny, pak zjisti rychlost (nebo kolik ujde za 15 minut).",
+  "svit": [
+   "3 km",
+   "45 minut",
+   "2 hodiny"
+  ],
+  "zkus": {
+   "otazka": "Chodec ujde 2 km za 30 minut. Jak daleko ujde za 3 hodiny?",
+   "moznosti": [
+    "4 km",
+    "6 km",
+    "12 km"
+   ],
+   "spravna": 2,
+   "ok": "Ano: rychlost 4 km/h, za 3 h ujde 12 km.",
+   "chyba": "30 minut je půl hodiny, rychlost je tedy 2 · 2 = 4 km/h."
+  }
+ },
+ "SLO_008": {
+  "kam": "Po proudu se rychlost lodi a proudu sčítá, proti proudu odečítá. Rozdíl obou rychlostí jsou dva proudy.",
+  "svit": [
+   "40 km/h",
+   "24 km/h"
+  ],
+  "zkus": {
+   "otazka": "Po proudu 30 km/h, proti proudu 20 km/h. Rychlost proudu?",
+   "moznosti": [
+    "5 km/h",
+    "10 km/h",
+    "25 km/h"
+   ],
+   "spravna": 0,
+   "ok": "Ano: rozdíl 10 km/h jsou dva proudy, jeden je 5 km/h.",
+   "chyba": "Rozdíl rychlostí je dvojnásobek proudu, ještě ho vyděl dvěma."
+  }
+ },
+ "SLO_009": {
+  "kam": "Jedou proti sobě, přibližují se součtem rychlostí. Z času setkání pak spočítej, kolik ujel vlak A.",
+  "svit": [
+   "60 km/h",
+   "90 km/h",
+   "300 km"
+  ],
+  "zkus": {
+   "otazka": "Vlaky 40 km/h a 60 km/h jedou proti sobě, vzdálenost 250 km. Za jak dlouho se setkají?",
+   "moznosti": [
+    "2,5 h",
+    "6,25 h",
+    "12,5 h"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 250 : (40 + 60) = 2,5 h.",
+   "chyba": "Proti sobě se rychlosti sčítají: 40 + 60 = 100 km/h."
+  }
+ },
+ "SLO_010": {
+  "kam": "Čas převeď na hodiny: 30 minut je půl hodiny. Pak dráha : čas.",
+  "svit": [
+   "42,2 km",
+   "3h 30 min"
+  ],
+  "zkus": {
+   "otazka": "Běžec uběhl 10 km za 1 h 15 min. Průměrná rychlost?",
+   "moznosti": [
+    "7,5 km/h",
+    "8 km/h",
+    "8,7 km/h"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 1 h 15 min = 1,25 h a 10 : 1,25 = 8 km/h.",
+   "chyba": "15 minut je čtvrt hodiny: 1 h 15 min = 1,25 h, ne 1,15 h."
+  }
+ },
+ "SLO_032": {
+  "kam": "Jedou proti sobě, přibližují se součtem rychlostí. Čas setkání přičti k 9:00; desetiny hodiny převeď na minuty.",
+  "svit": [
+   "180 km",
+   "9:00",
+   "90 km/h",
+   "60 km/h"
+  ],
+  "zkus": {
+   "otazka": "Města jsou 100 km od sebe. Auta vyjedou proti sobě v 8:00 rychlostmi 30 a 50 km/h. Kdy se setkají?",
+   "moznosti": [
+    "9:15",
+    "9:25",
+    "10:00"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 100 : 80 = 1,25 h = 1 h 15 min, tedy v 9:15.",
+   "chyba": "1,25 h není 1 h 25 min: 0,25 h je čtvrt hodiny, 15 minut."
+  },
+  "kroky": [
+   "Přibližují se rychlostí 90 + 60 = 150 km/h.",
+   "Setkají se za 180 : 150 = 1,2 h = 1 h 12 min (0,2 h = 12 min).",
+   "9:00 + 1 h 12 min = 10:12."
+  ]
+ },
+ "SLO_037": {
+  "kam": "Rychlost je v kilometrech za hodinu, čas v minutách. Převeď 45 minut na část hodiny.",
+  "svit": [
+   "800 km/h",
+   "45 minut"
+  ],
+  "zkus": {
+   "otazka": "Letadlo letí 600 km/h. Kolik uletí za 20 minut?",
+   "moznosti": [
+    "120 km",
+    "200 km",
+    "300 km"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 20 minut je třetina hodiny, 600 : 3 = 200 km.",
+   "chyba": "20 minut je 1/3 hodiny, ne 0,2 hodiny."
+  }
+ },
+ "SLO_038": {
+  "kam": "2 h 30 min není 2,3 h. Převeď minuty na část hodiny a pak dráha : čas.",
+  "svit": [
+   "160 km",
+   "2 h 30 min"
+  ],
+  "zkus": {
+   "otazka": "Autobus ujel 90 km za 1 h 30 min. Průměrná rychlost?",
+   "moznosti": [
+    "60 km/h",
+    "69,23 km/h",
+    "90 km/h"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 1 h 30 min = 1,5 h a 90 : 1,5 = 60 km/h.",
+   "chyba": "30 minut je půl hodiny: 1 h 30 min = 1,5 h."
+  },
+  "kroky": [
+   "30 minut je půl hodiny: 2 h 30 min = 2,5 h.",
+   "Rychlost = dráha : čas = 160 : 2,5.",
+   "160 : 2,5 = 64 km/h."
+  ]
+ },
+ "SLO_041": {
+  "kam": "Zjisti, jak dlouho cesta trvá (dráha : rychlost), převeď to na minuty a odečti od času příjezdu.",
+  "svit": [
+   "5 km daleko",
+   "15 km/h",
+   "9:55"
+  ],
+  "zkus": {
+   "otazka": "Do školy je 3 km, jdeš 6 km/h a chceš tam být v 8:00. Kdy vyrazíš?",
+   "moznosti": [
+    "7:30",
+    "7:50",
+    "8:30"
+   ],
+   "spravna": 0,
+   "ok": "Ano: cesta trvá půl hodiny, 8:00 − 30 min = 7:30.",
+   "chyba": "Čas cesty odečti od času příjezdu, nepřičítej ho."
+  },
+  "kroky": [
+   "Cesta trvá 5 : 15 = 1/3 hodiny.",
+   "1/3 hodiny je 60 : 3 = 20 minut.",
+   "9:55 − 20 min = 9:35."
+  ]
+ },
+ "SLO_042": {
+  "kam": "Do 9:00 získají výletníci náskok. Auto je pak dohání rozdílem rychlostí. Výsledek převeď na minuty.",
+  "svit": [
+   "8:00",
+   "rychlostí 6 km/h",
+   "9:00",
+   "66 km/h"
+  ],
+  "zkus": {
+   "otazka": "Chodec má náskok 8 km a jde 4 km/h, auto ho dohání rychlostí 44 km/h. Za kolik minut ho dožene?",
+   "moznosti": [
+    "10 min",
+    "12 min",
+    "20 min"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 8 : (44 − 4) = 0,2 h = 12 min.",
+   "chyba": "Při dohánění se rychlosti odečítají; 0,2 h je 12 minut."
+  }
+ },
+ "SLO_048": {
+  "kam": "Průměrná rychlost není průměr 20 a 25. Spočítej čas každého kola, pak celá dráha : celý čas.",
+  "svit": [
+   "10 km",
+   "20 km/h",
+   "25 km/h"
+  ],
+  "zkus": {
+   "otazka": "Okruh 12 km: 1. kolo 12 km/h, 2. kolo 24 km/h. Průměrná rychlost?",
+   "moznosti": [
+    "16 km/h",
+    "18 km/h",
+    "36 km/h"
+   ],
+   "spravna": 0,
+   "ok": "Ano: časy 1 h a 0,5 h, 24 km : 1,5 h = 16 km/h.",
+   "chyba": "Pomalejší kolo trvá déle, proto průměr není 18."
+  },
+  "kroky": [
+   "Čas 1. kola: 10 : 20 = 0,5 h, čas 2. kola: 10 : 25 = 0,4 h.",
+   "Celkem 20 km za 0,9 h.",
+   "Průměrná rychlost: 20 : 0,9 ≈ 22,2 km/h."
+  ]
+ },
+ "SLO_053": {
+  "kam": "Jedou proti sobě, přibližují se součtem rychlostí. Z času setkání spočítej, kolik ujel první vlak.",
+  "svit": [
+   "360 km",
+   "80 a 100 km/h"
+  ],
+  "zkus": {
+   "otazka": "Města jsou 200 km od sebe, vlaky jedou proti sobě 40 a 60 km/h. Kde se setkají od prvního města?",
+   "moznosti": [
+    "80 km",
+    "100 km",
+    "120 km"
+   ],
+   "spravna": 0,
+   "ok": "Ano: setkají se za 2 h, první ujede 40 · 2 = 80 km.",
+   "chyba": "Pomalejší vlak ujede méně, nesetkají se v polovině."
+  },
+  "kroky": [
+   "Přibližují se rychlostí 80 + 100 = 180 km/h.",
+   "Setkají se za 360 : 180 = 2 h.",
+   "První vlak ujede 80 · 2 = 160 km."
+  ]
+ },
+ "SLO_067": {
+  "kam": "Spočítej rychlost vlaku i autobusu (dráha : čas) a odečti je.",
+  "svit": [
+   "360 km za 3 h",
+   "za 6 h"
+  ],
+  "zkus": {
+   "otazka": "Auto ujede 240 km za 3 h, kolo za 10 h. O kolik km/h je auto rychlejší?",
+   "moznosti": [
+    "24 km/h",
+    "56 km/h",
+    "80 km/h"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 80 − 24 = 56 km/h.",
+   "chyba": "Spočítej obě rychlosti a pak je odečti."
+  }
+ },
+ "SLO_068": {
+  "kam": "Za 30 minut získá auto náskok. Motocykl ho dohání rozdílem rychlostí.",
+  "svit": [
+   "80 km/h",
+   "o 30 min později",
+   "120 km/h"
+  ],
+  "zkus": {
+   "otazka": "Auto jede 60 km/h a má náskok 45 km. Motorka jede 90 km/h. Za jak dlouho ho dožene?",
+   "moznosti": [
+    "0,3 h",
+    "0,5 h",
+    "1,5 h"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 45 : (90 − 60) = 1,5 h.",
+   "chyba": "Při dohánění se rychlosti odečítají: 90 − 60 = 30 km/h."
+  }
+ },
+ "SLO2_04": {
+  "kam": "Měřítko je na obrázku. Vzdálenost z mapy převeď na skutečnou v km, pak čas = dráha : rychlost.",
+  "svit": [
+   "12 cm",
+   "6 km/h"
+  ],
+  "zkus": {
+   "otazka": "Chodec jde 4 km/h. Za kolik minut ujde 3 km?",
+   "moznosti": [
+    "12 min",
+    "45 min",
+    "75 min"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3 : 4 = 0,75 h = 45 minut.",
+   "chyba": "Dráhu vyděl rychlostí a hodiny převeď na minuty (· 60)."
+  }
+ },
+ "SLO2_07": {
+  "kam": "Auto jede od 8:00 samo, motorka až od 8:30. Zjisti, kolik auto ujelo za půl hodiny; pak se vozidla sbližují součtem rychlostí.",
+  "svit": [
+   "8:00",
+   "60 km/h",
+   "8:30",
+   "90 km/h",
+   "270 km"
+  ],
+  "zkus": {
+   "otazka": "Dvě auta jedou proti sobě rychlostmi 40 a 60 km/h, vzdálenost 150 km. Za jak dlouho se potkají?",
+   "moznosti": [
+    "1,5 h",
+    "3,75 h",
+    "7,5 h"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 150 : 100 = 1,5 h.",
+   "chyba": "Proti sobě se rychlosti sčítají."
+  }
+ },
+ "SLO2_08": {
+  "kam": "Zvol si délku trasy (třeba 360 km), spočítej čas na obou úsecích a pak celá dráha : celý čas. Průměr 90 a 120 nestačí.",
+  "svit": [
+   "první třetinu",
+   "90 km/h",
+   "dvě třetiny",
+   "120 km/h"
+  ],
+  "zkus": {
+   "otazka": "Auto jelo 1 hodinu rychlostí 60 km/h a 1 hodinu rychlostí 90 km/h. Průměrná rychlost?",
+   "moznosti": [
+    "72 km/h",
+    "75 km/h",
+    "150 km/h"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 150 km za 2 h = 75 km/h.",
+   "chyba": "Celou dráhu vyděl celým časem."
+  }
+ },
+ "SLO3_24": {
+  "kam": "Z Petrovy rychlosti zjisti, kolik mu po 30 minutách zbývalo. Jana měla stejný zbytek, takže víš, kolik ujela za 30 minut.",
+  "svit": [
+   "12kilometrové",
+   "60 minut",
+   "13,5kilometrovou",
+   "po 30 minutách"
+  ],
+  "zkus": {
+   "otazka": "Petr ujede 12 km za 60 minut. Kolik ujede za 20 minut?",
+   "moznosti": [
+    "3 km",
+    "4 km",
+    "6 km"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 20 minut je třetina hodiny, 12 : 3 = 4 km.",
+   "chyba": "Stálá rychlost: za třetinu času ujede třetinu dráhy."
+  }
+ },
+ "t08_09": {
+  "kam": "Za hodinu získá chodec náskok. Cyklista ho dohání rozdílem rychlostí.",
+  "svit": [
+   "8:00",
+   "rychlostí 5 km/h",
+   "O hodinu později",
+   "15 km/h"
+  ],
+  "zkus": {
+   "otazka": "Chodec má náskok 3 km a jde 4 km/h, cyklista jede 16 km/h. Za kolik minut ho dohoní?",
+   "moznosti": [
+    "9 min",
+    "15 min",
+    "45 min"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3 : (16 − 4) = 0,25 h = 15 minut.",
+   "chyba": "Při dohánění se rychlosti odečítají."
+  }
+ },
+ "t08_11": {
+  "kam": "Jedou proti sobě, přibližují se součtem rychlostí. Z času setkání spočítej, kolik ujel vlak A.",
+  "svit": [
+   "80 km/h",
+   "60 km/h",
+   "350 km"
+  ],
+  "zkus": {
+   "otazka": "Vlaky 50 a 70 km/h jedou proti sobě ze vzdálenosti 240 km. Za jak dlouho se setkají?",
+   "moznosti": [
+    "2 h",
+    "4,8 h",
+    "12 h"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 240 : 120 = 2 h.",
+   "chyba": "Proti sobě se rychlosti sčítají."
+  }
+ },
+ "t08_14": {
+  "kam": "Průměrná rychlost není průměr 60 a 90. Spočítej čas tam i zpět a pak celá dráha : celý čas.",
+  "svit": [
+   "60 km/h",
+   "90 km/h",
+   "180 km"
+  ],
+  "zkus": {
+   "otazka": "Tam 120 km rychlostí 40 km/h, zpět 60 km/h. Průměrná rychlost?",
+   "moznosti": [
+    "48 km/h",
+    "50 km/h",
+    "100 km/h"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 3 h + 2 h = 5 h, 240 : 5 = 48 km/h.",
+   "chyba": "Spočítej oba časy, pomalejší úsek trvá déle."
+  }
+ },
+ "t08_16": {
+  "kam": "Vlak předjíždí chodce, takže vůči němu jede rozdílem rychlostí a musí ujet svou délku. Metry za sekundu převeď na km/h.",
+  "svit": [
+   "4 km/h",
+   "200 m",
+   "18 sekund"
+  ],
+  "zkus": {
+   "otazka": "Kolik km/h je 10 m/s?",
+   "moznosti": [
+    "10 km/h",
+    "36 km/h",
+    "600 km/h"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 10 m/s = 36 000 m za hodinu = 36 km/h.",
+   "chyba": "Hodina má 3 600 s: m/s vynásob 3,6."
+  }
+ },
+ "t08_18": {
+  "kam": "Jdou opačnými směry, takže se vzdalují součtem rychlostí. Z času pak spočítej dráhu každého.",
+  "svit": [
+   "5 km/h",
+   "3 km/h",
+   "32 km"
+  ],
+  "zkus": {
+   "otazka": "Dva jdou od sebe rychlostmi 4 a 6 km/h. Za jak dlouho jsou 25 km od sebe?",
+   "moznosti": [
+    "2,5 h",
+    "6,25 h",
+    "12,5 h"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 25 : 10 = 2,5 h.",
+   "chyba": "Od sebe se vzdálenost zvětšuje součtem rychlostí."
+  }
+ },
+ "t08_20": {
+  "kam": "Do 10:30 jede auto samo a získá náskok. Motocykl ho pak dohání rozdílem rychlostí.",
+  "svit": [
+   "9:00",
+   "90 km/h",
+   "10:30",
+   "120 km/h"
+  ],
+  "zkus": {
+   "otazka": "Auto má náskok 60 km a jede 80 km/h, motorka 100 km/h. Za kolik hodin ho dohoní?",
+   "moznosti": [
+    "0,6 h",
+    "0,75 h",
+    "3 h"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 60 : (100 − 80) = 3 h.",
+   "chyba": "Při dohánění se rychlosti odečítají."
+  }
+ },
+ "SLO_027": {
+  "kam": "Vlak přejede most, až z něj sjede i jeho konec: ujede délku mostu i svou. Rychlost převeď na metry za sekundu.",
+  "svit": [
+   "500 m",
+   "100 m",
+   "60 km/h"
+  ],
+  "zkus": {
+   "otazka": "Vlak dlouhý 50 m přejíždí most 250 m rychlostí 36 km/h (10 m/s). Za kolik sekund ho přejede?",
+   "moznosti": [
+    "8,33 s",
+    "25 s",
+    "30 s"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 300 m : 10 m/s = 30 s.",
+   "chyba": "Připočti i délku vlaku: 250 + 50 = 300 m."
+  },
+  "kroky": [
+   "Vlak musí ujet most i svou délku: 500 + 100 = 600 m.",
+   "60 km/h = 60 000 m za 60 minut, tedy 1 000 m za minutu.",
+   "600 m ujede za 0,6 minuty = 36 sekund."
+  ]
+ },
+ "SLO_011": {
+  "kam": "Celá zeď je jeden celek a staví se rovnoměrně, každý den stejný díl.",
+  "svit": [
+   "6 dní",
+   "1 den"
+  ],
+  "zkus": {
+   "otazka": "Kohoutek naplní nádrž za 5 hodin. Jakou část naplní za 2 hodiny?",
+   "moznosti": [
+    "1/5",
+    "2/5",
+    "5/2"
+   ],
+   "spravna": 1,
+   "ok": "Ano: za hodinu 1/5, za 2 hodiny 2/5.",
+   "chyba": "Za jednu hodinu je to 1/5 nádrže, za dvě hodiny dvakrát víc."
+  },
+  "kroky": [
+   "Celou zeď (1 celek) postaví za 6 dní.",
+   "Každý den postaví stejný díl: 1 : 6.",
+   "Za 1 den postaví 1/6 zdi."
+  ]
+ },
+ "SLO_012": {
+  "kam": "Neporovnávej časy, ale výkony: kolik práce udělá každý za hodinu. Výkony sečti.",
+  "svit": [
+   "4 h",
+   "6 h"
+  ],
+  "zkus": {
+   "otazka": "A zvládne práci za 3 h, B za 6 h. Jak dlouho ji zvládnou spolu?",
+   "moznosti": [
+    "2 h",
+    "4,5 h",
+    "9 h"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 1/3 + 1/6 = 1/2 za hodinu, celá práce za 2 h.",
+   "chyba": "Časy se nesčítají ani neprůměrují. Sečti výkony 1/3 + 1/6."
+  }
+ },
+ "SLO_070": {
+  "kam": "Neporovnávej časy, ale výkony: kolik práce udělá každý za hodinu. Výkony sečti.",
+  "svit": [
+   "4 h",
+   "6 h"
+  ],
+  "zkus": {
+   "otazka": "Petr dodělá práci za 2 h, Pavel za 6 h. Za jak dlouho spolu?",
+   "moznosti": [
+    "1,5 h",
+    "4 h",
+    "8 h"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 1/2 + 1/6 = 2/3 za hodinu, celá práce za 1,5 h.",
+   "chyba": "Sečti výkony 1/2 + 1/6 a celek (1) jimi vyděl."
+  }
+ },
+ "t08_05": {
+  "kam": "Neporovnávej časy, ale výkony: kolik práce udělá každý za hodinu. Výkony sečti.",
+  "svit": [
+   "6 hodin",
+   "3 hodiny"
+  ],
+  "zkus": {
+   "otazka": "Adam zvládne práci za 4 hodiny, Bořek za 12 hodin. Jak dlouho spolu?",
+   "moznosti": [
+    "3 h",
+    "8 h",
+    "16 h"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 1/4 + 1/12 = 4/12 = 1/3 za hodinu, tedy 3 h.",
+   "chyba": "Časy se nesčítají ani neprůměrují. Sečti výkony 1/4 + 1/12."
+  }
+ },
+ "t08_12": {
+  "kam": "Neporovnávej časy, ale výkony: kolik nádrže vypumpuje každé čerpadlo za hodinu. Výkony sečti.",
+  "svit": [
+   "6 h",
+   "4 h"
+  ],
+  "zkus": {
+   "otazka": "Čerpadla vypumpují nádrž za 3 h a za 6 h. Jak dlouho spolu?",
+   "moznosti": [
+    "2 h",
+    "4,5 h",
+    "9 h"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 1/3 + 1/6 = 1/2, tedy 2 h.",
+   "chyba": "Sečti výkony a celek jimi vyděl."
+  }
+ },
+ "SLO_013": {
+  "kam": "Kohoutek za hodinu přidá 1/3 nádrže, výpust ubere 1/5. Odečti a zjisti, kolik přibude za hodinu.",
+  "svit": [
+   "3 h",
+   "5 h"
+  ],
+  "zkus": {
+   "otazka": "Kohoutek plní nádrž za 2 h, výpust ji vyprazdňuje za 6 h. Za jak dlouho se naplní?",
+   "moznosti": [
+    "1,5 h",
+    "3 h",
+    "4 h"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 1/2 − 1/6 = 1/3 za hodinu, tedy 3 h.",
+   "chyba": "Výpust práci ubírá, její výkon odečti."
+  }
+ },
+ "SLO_015": {
+  "kam": "Výkon B označ b, výkon A je pak 3b. Spolu za hodinu udělají 4b a za 3 hodiny celou práci.",
+  "svit": [
+   "3× rychleji",
+   "3 hodiny"
+  ],
+  "zkus": {
+   "otazka": "A pracuje 2× rychleji než B. Spolu dokončí práci za 2 hodiny. Za jak dlouho by ji dokončil B sám?",
+   "moznosti": [
+    "3 h",
+    "4 h",
+    "6 h"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 3b = 1/2, b = 1/6, B sám za 6 h.",
+   "chyba": "Výkon B je b, A je 2b, spolu 3b za hodinu."
+  }
+ },
+ "SLO_028": {
+  "kam": "Zahradník udělá za hodinu 1/4 louky. Zjisti, kolik zbylo po první hodině a kolik z toho za další hodinu udělal pomocník.",
+  "svit": [
+   "4 hodiny",
+   "Po 1 hodině",
+   "za další hodinu"
+  ],
+  "zkus": {
+   "otazka": "Zahradník pokosí louku za 6 hodin. Jakou část pokosí za 2 hodiny?",
+   "moznosti": [
+    "1/3",
+    "1/2",
+    "1/4"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 2/6 = 1/3.",
+   "chyba": "Za hodinu 1/6 louky, za dvě hodiny 2/6."
+  }
+ },
+ "SLO_033": {
+  "kam": "Spočítej, jakou část bazénu napustí obě čerpadla za hodinu, a zjisti, kolikrát se vejde do 3/4.",
+  "svit": [
+   "6 h",
+   "4 h",
+   "3/4"
+  ],
+  "zkus": {
+   "otazka": "Dvě čerpadla napustí bazén každé za 2 h. Za jak dlouho spolu napustí polovinu?",
+   "moznosti": [
+    "0,5 h",
+    "1 h",
+    "2 h"
+   ],
+   "spravna": 0,
+   "ok": "Ano: spolu za hodinu celý bazén, polovinu za půl hodiny.",
+   "chyba": "Spolu za hodinu 1/2 + 1/2 = 1 bazén."
+  },
+  "kroky": [
+   "Za hodinu: 1/6 + 1/4 = 2/12 + 3/12 = 5/12 bazénu.",
+   "Na 3/4 bazénu: 3/4 : 5/12 = 3/4 · 12/5 = 9/5 h = 1,8 h.",
+   "1,8 h = 1 h + 0,8 · 60 min = 1 h 48 min."
+  ]
+ },
+ "SLO_058": {
+  "kam": "Za den udělá stavitel 1/120 domu, oba spolu 1/80. Výkon pomocníka je rozdíl.",
+  "svit": [
+   "120 dní",
+   "80 dní"
+  ],
+  "zkus": {
+   "otazka": "Malíř vymaluje byt za 6 dní, s pomocníkem za 4 dny. Za kolik dní by to pomocník udělal sám?",
+   "moznosti": [
+    "2 dny",
+    "10 dní",
+    "12 dní"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1/4 − 1/6 = 1/12, tedy 12 dní.",
+   "chyba": "Odečti výkony, ne dny: 1/4 − 1/6."
+  },
+  "kroky": [
+   "Stavitel za den: 1/120 domu, oba spolu: 1/80 domu.",
+   "Pomocník za den: 1/80 − 1/120 = 3/240 − 2/240 = 1/240 domu.",
+   "Sám by dům postavil za 240 dní."
+  ]
+ },
+ "SLO_071": {
+  "kam": "Čerpadlo A za hodinu přidá 1/8 nádrže, B ubere 1/12. Odečti a zjisti, kolik přibude za hodinu.",
+  "svit": [
+   "8 h",
+   "12 h"
+  ],
+  "zkus": {
+   "otazka": "Kohoutek plní nádrž za 4 h, výpust ji vyprazdňuje za 6 h. Za jak dlouho se naplní?",
+   "moznosti": [
+    "2 h",
+    "10 h",
+    "12 h"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1/4 − 1/6 = 1/12, tedy 12 h.",
+   "chyba": "Výkon výpusti odečti od výkonu kohoutku."
+  },
+  "kroky": [
+   "Za hodinu přiteče 1/8 a odteče 1/12 nádrže.",
+   "Za hodinu přibude 1/8 − 1/12 = 3/24 − 2/24 = 1/24 nádrže.",
+   "Nádrž se naplní za 24 hodin."
+  ]
+ },
+ "SLO2_10": {
+  "kam": "Za hodinu spočítej, kolik přitečou obě trubky a kolik odteče. Přítoky sečti, odtok odečti.",
+  "svit": [
+   "6 hodin",
+   "12 hodin",
+   "8 hodin"
+  ],
+  "zkus": {
+   "otazka": "Přítok naplní bazén za 3 h, odtok ho vypustí za 6 h. Oba otevřené, za jak dlouho se naplní?",
+   "moznosti": [
+    "2 h",
+    "6 h",
+    "9 h"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 1/3 − 1/6 = 1/6, tedy 6 h.",
+   "chyba": "Odtok výkon ubírá, odečti ho."
+  }
+ },
+ "SLO2_11": {
+  "kam": "Spočítej, jakou část zakázky udělají spolu za 5 dní. Zbytek dělá truhlář sám svým tempem.",
+  "svit": [
+   "12 dní",
+   "20 dní",
+   "5 dní"
+  ],
+  "zkus": {
+   "otazka": "Truhlář udělá zakázku za 12 dní. Jakou část udělá za 3 dny?",
+   "moznosti": [
+    "1/4",
+    "1/3",
+    "1/9"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 3/12 = 1/4.",
+   "chyba": "Za den 1/12, za 3 dny třikrát víc."
+  }
+ },
+ "SLD3_09": {
+  "kam": "Za hodinu vyčerpají spolu 1/6 + 1/12 bazénu. Zjisti, kolik zbude po 2 hodinách; zbytek čerpá jen první čerpadlo.",
+  "svit": [
+   "6 hodin",
+   "12 hodin",
+   "2 hodiny"
+  ],
+  "zkus": {
+   "otazka": "Čerpadla vyčerpají za hodinu 1/3 a 1/6 bazénu. Kolik vyčerpají spolu za hodinu?",
+   "moznosti": [
+    "1/2",
+    "1/9",
+    "2/9"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 1/3 + 1/6 = 2/6 + 1/6 = 3/6 = 1/2.",
+   "chyba": "Zlomky převeď na společný jmenovatel a sečti."
+  }
+ },
+ "SLD3_10": {
+  "kam": "A a B spolu za den udělají 1/12 + 1/6 práce. Zjisti, kolik zbylo po 3 dnech; tu část udělal C za 2 dny.",
+  "svit": [
+   "12 dní",
+   "6 dní",
+   "3 dny",
+   "2 dny"
+  ],
+  "zkus": {
+   "otazka": "C udělá 1/5 práce za 2 dny. Za kolik dní udělá celou práci?",
+   "moznosti": [
+    "2,5 dne",
+    "7 dní",
+    "10 dní"
+   ],
+   "spravna": 2,
+   "ok": "Ano: celá práce je 5 pětin, 5 · 2 = 10 dní.",
+   "chyba": "Pětina práce trvá 2 dny, celá práce pětkrát déle."
+  }
+ },
+ "G06_53": {
+  "kam": "Celý plot natře za 8 hodin, každou hodinu stejný díl.",
+  "svit": [
+   "8 hodin",
+   "2 hodiny"
+  ],
+  "zkus": {
+   "otazka": "Petr natře plot za 6 hodin. Jakou část natře za 2 hodiny?",
+   "moznosti": [
+    "1/3",
+    "1/4",
+    "2/3"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 2/6 = 1/3.",
+   "chyba": "Za hodinu 1/6 plotu, za dvě hodiny 2/6, zkrať."
+  },
+  "kroky": [
+   "Za 1 hodinu natře 1/8 plotu.",
+   "Za 2 hodiny 2/8 plotu.",
+   "Zkrátíme: 2/8 = 1/4."
+  ]
+ },
+ "G06_54": {
+  "kam": "Jeden trávník trvá 4 hodiny. Kolikrát se to vejde do 12 hodin?",
+  "svit": [
+   "4 hodiny",
+   "12 hodin"
+  ],
+  "zkus": {
+   "otazka": "Trávník posekají za 3 hodiny. Kolik trávníků posekají za 15 hodin?",
+   "moznosti": [
+    "5",
+    "12",
+    "45"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 15 : 3 = 5.",
+   "chyba": "Celý čas vyděl časem na jeden trávník."
+  },
+  "kroky": [
+   "Jeden trávník trvá 4 hodiny.",
+   "12 hodin je 12 : 4 = 3krát víc času.",
+   "Posekají 3 trávníky."
+  ]
+ },
+ "G06_55": {
+  "kam": "Spočítej, jakou část bytu uklidí spolu za hodinu. Zbytek pak uklízí jen Filip svým tempem.",
+  "svit": [
+   "6 hodin",
+   "3 hodiny",
+   "Hodinu"
+  ],
+  "zkus": {
+   "otazka": "Filip uklidí byt za 3 hodiny. Kolik hodin potřebuje na třetinu bytu?",
+   "moznosti": [
+    "1 h",
+    "3 h",
+    "9 h"
+   ],
+   "spravna": 0,
+   "ok": "Ano: třetina bytu trvá třetinu času, 1 hodinu.",
+   "chyba": "Za hodinu uklidí 1/3 bytu."
+  }
+ },
+ "G06_56": {
+  "kam": "Zjisti, kolik nádrže napustí obě čerpadla za první hodinu. Zbytek pak napouští jen první čerpadlo.",
+  "svit": [
+   "6 hodin",
+   "3 hodiny",
+   "po 1 hodině"
+  ],
+  "zkus": {
+   "otazka": "Čerpadlo napustí nádrž za 6 hodin. Za kolik hodin napustí polovinu?",
+   "moznosti": [
+    "2 h",
+    "3 h",
+    "12 h"
+   ],
+   "spravna": 1,
+   "ok": "Ano: polovina nádrže za polovinu času.",
+   "chyba": "Za hodinu 1/6 nádrže, polovina jsou 3/6."
+  }
+ },
+ "t08_08": {
+  "kam": "Výkon je část nádrže za hodinu: první kohoutek 1/4, druhý 1/3. Doba 1,5 hodiny na poměr výkonů nemá vliv.",
+  "svit": [
+   "4 hodiny",
+   "3 hodiny"
+  ],
+  "zkus": {
+   "otazka": "Jeden kohoutek naplní nádrž za 2 h, druhý za 6 h. Poměr jejich výkonů?",
+   "moznosti": [
+    "1 : 3",
+    "2 : 6",
+    "3 : 1"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1/2 : 1/6 = 3 : 1.",
+   "chyba": "Rychlejší kohoutek má větší výkon: porovnej 1/2 a 1/6."
+  }
+ },
+ "t08_15": {
+  "kam": "Spočítej, kolik díla udělá A za 4 hodiny. Zbytek udělá B za 8 hodin.",
+  "svit": [
+   "4 hodiny",
+   "8 hodin",
+   "12 hodin"
+  ],
+  "zkus": {
+   "otazka": "A udělá dílo za 10 hodin. Kolik díla udělá za 2 hodiny?",
+   "moznosti": [
+    "1/5",
+    "1/2",
+    "2/5"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 2/10 = 1/5.",
+   "chyba": "Za hodinu 1/10 díla, za 2 hodiny dvakrát víc."
+  }
+ },
+ "t08_19": {
+  "kam": "Zjisti, kolik nádrže napustí A za první 2 hodiny. Zbytek pak plní obě pumpy spolu.",
+  "svit": [
+   "8 h",
+   "12 h",
+   "2 h sám"
+  ],
+  "zkus": {
+   "otazka": "Pumpy plní nádrž za 6 h a za 12 h. Kolik nádrže napustí spolu za hodinu?",
+   "moznosti": [
+    "1/4",
+    "1/18",
+    "1/9"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 2/12 + 1/12 = 3/12 = 1/4.",
+   "chyba": "Výkony 1/6 a 1/12 sečti přes společný jmenovatel."
+  }
+ },
+ "SLD1_01": {
+  "kam": "Přímá úměra: kolikrát víc, tolikrát víc. Zjisti nejdřív, kolik připadá na 1 kg.",
+  "svit": [
+   "3 kg",
+   "84 Kč",
+   "5 kg"
+  ],
+  "zkus": {
+   "otazka": "2 kg hrušek stojí 70 Kč. Kolik stojí 3 kg?",
+   "moznosti": [
+    "46,67 Kč",
+    "71 Kč",
+    "105 Kč"
+   ],
+   "spravna": 2,
+   "ok": "Ano: na 1 je 70 : 2 = 35, na 3 je 105 Kč.",
+   "chyba": "Nepřičítej rozdíl. Zjisti, kolik připadá na jeden kus, a vynásob."
+  },
+  "kroky": [
+   "Na 1 kg připadá 84 : 3 = 28 Kč.",
+   "Na 5 kg je to 5krát víc: 5 · 28.",
+   "5 · 28 = 140 Kč."
+  ]
+ },
+ "SLD1_02": {
+  "kam": "Přímá úměra: kolikrát víc, tolikrát víc. Zjisti nejdřív, kolik připadá na 1 km.",
+  "svit": [
+   "100 km",
+   "6 litrů",
+   "250 km"
+  ],
+  "zkus": {
+   "otazka": "Auto spotřebuje 5 l na 100 km. Kolik litrů na 400 km?",
+   "moznosti": [
+    "1,25 l",
+    "20 l",
+    "305 l"
+   ],
+   "spravna": 1,
+   "ok": "Ano: na 1 je 5 : 100 = 0,05, na 400 je 20 l.",
+   "chyba": "Nepřičítej rozdíl. Zjisti, kolik připadá na jeden kus, a vynásob."
+  },
+  "kroky": [
+   "Na 1 km připadá 6 : 100 = 0,06 l.",
+   "Na 250 km je to 250krát víc: 250 · 0,06.",
+   "250 · 0,06 = 15 l."
+  ]
+ },
+ "SLD1_04": {
+  "kam": "Přímá úměra: kolikrát víc, tolikrát víc. Zjisti nejdřív, kolik připadá na 1 sendvič.",
+  "svit": [
+   "12 sendvičů",
+   "300 g",
+   "20 sendvičů"
+  ],
+  "zkus": {
+   "otazka": "Na 10 palačinek je potřeba 200 g mouky. Kolik na 15 palačinek?",
+   "moznosti": [
+    "133,33 g",
+    "205 g",
+    "300 g"
+   ],
+   "spravna": 2,
+   "ok": "Ano: na 1 je 200 : 10 = 20, na 15 je 300 g.",
+   "chyba": "Nepřičítej rozdíl. Zjisti, kolik připadá na jeden kus, a vynásob."
+  },
+  "kroky": [
+   "Na 1 sendvič připadá 300 : 12 = 25 g.",
+   "Na 20 sendvičů je to 20krát víc: 20 · 25.",
+   "20 · 25 = 500 g."
+  ]
+ },
+ "G06_48": {
+  "kam": "Přímá úměra: kolikrát víc, tolikrát víc. Zjisti nejdřív, kolik připadá na 1 sešit.",
+  "svit": [
+   "Tři stejné sešity",
+   "90 Kč",
+   "5 takových sešitů"
+  ],
+  "zkus": {
+   "otazka": "4 sešity stojí 100 Kč. Kolik stojí 7 sešitů?",
+   "moznosti": [
+    "57,14 Kč",
+    "103 Kč",
+    "175 Kč"
+   ],
+   "spravna": 2,
+   "ok": "Ano: na 1 je 100 : 4 = 25, na 7 je 175 Kč.",
+   "chyba": "Nepřičítej rozdíl. Zjisti, kolik připadá na jeden kus, a vynásob."
+  },
+  "kroky": [
+   "Na 1 sešit připadá 90 : 3 = 30 Kč.",
+   "Na 5 sešitů je to 5krát víc: 5 · 30.",
+   "5 · 30 = 150 Kč."
+  ]
+ },
+ "t01_06": {
+  "kam": "Přímá úměra: kolikrát víc, tolikrát víc. Zjisti nejdřív, kolik připadá na 1 hodinu.",
+  "svit": [
+   "4 hodiny",
+   "60 výrobků",
+   "7 hodin"
+  ],
+  "zkus": {
+   "otazka": "Za 3 hodiny vyrobí 45 výrobků. Kolik za 5 hodin?",
+   "moznosti": [
+    "27 výrobků",
+    "47 výrobků",
+    "75 výrobků"
+   ],
+   "spravna": 2,
+   "ok": "Ano: na 1 je 45 : 3 = 15, na 5 je 75 výrobků.",
+   "chyba": "Nepřičítej rozdíl. Zjisti, kolik připadá na jeden kus, a vynásob."
+  },
+  "kroky": [
+   "Na 1 hodinu připadá 60 : 4 = 15 výrobků.",
+   "Na 7 hodin je to 7krát víc: 7 · 15.",
+   "7 · 15 = 105 výrobků."
+  ]
+ },
+ "t01_07": {
+  "kam": "Přímá úměra: kolikrát víc, tolikrát víc. Zjisti nejdřív, kolik připadá na 1 porci.",
+  "svit": [
+   "4 porce",
+   "320 g",
+   "6 porcí"
+  ],
+  "zkus": {
+   "otazka": "Na 2 porce je potřeba 150 g rýže. Kolik na 5 porcí?",
+   "moznosti": [
+    "60 g",
+    "153 g",
+    "375 g"
+   ],
+   "spravna": 2,
+   "ok": "Ano: na 1 je 150 : 2 = 75, na 5 je 375 g.",
+   "chyba": "Nepřičítej rozdíl. Zjisti, kolik připadá na jeden kus, a vynásob."
+  },
+  "kroky": [
+   "Na 1 porci připadá 320 : 4 = 80 g.",
+   "Na 6 porcí je to 6krát víc: 6 · 80.",
+   "6 · 80 = 480 g."
+  ]
+ },
+ "t01_13": {
+  "kam": "Přímá úměra: kolikrát víc, tolikrát víc. Zjisti nejdřív, kolik připadá na 1 hodinu.",
+  "svit": [
+   "80 ks za 2 hodiny",
+   "7,5 hodiny"
+  ],
+  "zkus": {
+   "otazka": "Stroj vyrobí 30 ks za 2 hodiny. Kolik za 5 hodin?",
+   "moznosti": [
+    "12 ks",
+    "33 ks",
+    "75 ks"
+   ],
+   "spravna": 2,
+   "ok": "Ano: na 1 je 30 : 2 = 15, na 5 je 75 ks.",
+   "chyba": "Nepřičítej rozdíl. Zjisti, kolik připadá na jeden kus, a vynásob."
+  },
+  "kroky": [
+   "Na 1 hodinu připadá 80 : 2 = 40 ks.",
+   "Na 7,5 hodiny je to 7,5krát víc: 7,5 · 40.",
+   "7,5 · 40 = 300 ks."
+  ]
+ },
+ "t08_07": {
+  "kam": "Přímá úměra: kolikrát víc, tolikrát víc. Zjisti nejdřív, kolik připadá na 1 km.",
+  "svit": [
+   "7 l na 100 km",
+   "350 km"
+  ],
+  "zkus": {
+   "otazka": "Auto spotřebuje 6 l na 100 km. Kolik na 250 km?",
+   "moznosti": [
+    "2,4 l",
+    "15 l",
+    "156 l"
+   ],
+   "spravna": 1,
+   "ok": "Ano: na 1 je 6 : 100 = 0,06, na 250 je 15 l.",
+   "chyba": "Nepřičítej rozdíl. Zjisti, kolik připadá na jeden kus, a vynásob."
+  },
+  "kroky": [
+   "Na 1 km připadá 7 : 100 = 0,07 l.",
+   "Na 350 km je to 350krát víc: 350 · 0,07.",
+   "350 · 0,07 = 24,5 l."
+  ]
+ },
+ "SLD1_03": {
+  "kam": "Nepřímá úměra: víc dělníků znamená kratší dobu. Celá práce (počet · doba) zůstává stejná.",
+  "svit": [
+   "Čtyři dělníci",
+   "6 dní",
+   "osm"
+  ],
+  "zkus": {
+   "otazka": "3 dělníci to zvládnou za 8 dní. Za kolik dní 6 dělníků?",
+   "moznosti": [
+    "4 dny",
+    "5 dní",
+    "16 dní"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 3 · 8 = 24, 24 : 6 = 4 dny.",
+   "chyba": "Víc pracovníků práci zrychlí, doba se zkrátí. Celá práce = počet · doba."
+  },
+  "kroky": [
+   "Celá práce: 4 · 6 = 24 dělníkodnů.",
+   "Rozdělíme ji na 8: 24 : 8.",
+   "24 : 8 = 3 dny."
+  ]
+ },
+ "SLD1_12": {
+  "kam": "Nepřímá úměra: víc pracovníků znamená kratší dobu. Celá práce (počet · doba) zůstává stejná.",
+  "svit": [
+   "Dva stejně rychlí pracovníci",
+   "10 dní",
+   "jeden z nich sám"
+  ],
+  "zkus": {
+   "otazka": "Tři stejně rychlí pracovníci udělají práci za 4 dny. Za kolik dní ji udělá jeden?",
+   "moznosti": [
+    "1,33 dne",
+    "6 dní",
+    "12 dní"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 3 · 4 = 12, 12 : 1 = 12 dní.",
+   "chyba": "Víc pracovníků práci zrychlí, doba se zkrátí. Celá práce = počet · doba."
+  },
+  "kroky": [
+   "Celá práce: 2 · 10 = 20 dní práce.",
+   "Jeden ji dělá sám, takže potřebuje všech 20 dní práce.",
+   "20 : 1 = 20 dní."
+  ]
+ },
+ "SLD1_14": {
+  "kam": "Nepřímá úměra: víc kopáčů znamená kratší dobu. Celá práce (počet · doba) zůstává stejná.",
+  "svit": [
+   "Tři stejně rychlí kopáči",
+   "4 hodiny",
+   "šest kopáčů"
+  ],
+  "zkus": {
+   "otazka": "2 kopáči vykopou jámu za 9 hodin. Za jak dlouho 3 kopáči?",
+   "moznosti": [
+    "6 hodiny",
+    "8 hodiny",
+    "13,5 hodiny"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 2 · 9 = 18, 18 : 3 = 6 hodiny.",
+   "chyba": "Víc pracovníků práci zrychlí, doba se zkrátí. Celá práce = počet · doba."
+  },
+  "kroky": [
+   "Celá práce: 3 · 4 = 12 kopáčohodin.",
+   "Rozdělíme ji na 6: 12 : 6.",
+   "12 : 6 = 2 hodiny."
+  ]
+ },
+ "G06_52": {
+  "kam": "Nepřímá úměra: víc malířů znamená kratší dobu. Celá práce (počet · doba) zůstává stejná.",
+  "svit": [
+   "Jeden malíř",
+   "6 hodin",
+   "dva stejně rychlí malíři"
+  ],
+  "zkus": {
+   "otazka": "Jeden malíř to zvládne za 8 hodin. Za kolik hodin 4 malíři?",
+   "moznosti": [
+    "2 h",
+    "5 h",
+    "32 h"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 1 · 8 = 8, 8 : 4 = 2 h.",
+   "chyba": "Víc pracovníků práci zrychlí, doba se zkrátí. Celá práce = počet · doba."
+  },
+  "kroky": [
+   "Celá práce: 1 · 6 = 6 hodin práce.",
+   "Rozdělíme ji na 2: 6 : 2.",
+   "6 : 2 = 3 h."
+  ]
+ },
+ "SLO_014": {
+  "kam": "Nepřímá úměra: víc dělníků znamená kratší dobu. Celá práce (počet · doba) zůstává stejná.",
+  "svit": [
+   "5 dělníků",
+   "8 dní",
+   "4 dělníci"
+  ],
+  "zkus": {
+   "otazka": "6 dělníků dokončí práci za 4 dny. Kolik dní potřebují 3 dělníci?",
+   "moznosti": [
+    "2 dny",
+    "7 dní",
+    "8 dní"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 6 · 4 = 24, 24 : 3 = 8 dní.",
+   "chyba": "Víc pracovníků práci zrychlí, doba se zkrátí. Celá práce = počet · doba."
+  }
+ },
+ "t01_16": {
+  "kam": "Nepřímá úměra: víc dělníků znamená kratší dobu. Celá práce (počet · doba) zůstává stejná.",
+  "svit": [
+   "6 dělníků",
+   "8 dní",
+   "4 dělníci"
+  ],
+  "zkus": {
+   "otazka": "4 dělníci to zvládnou za 9 dní. Za kolik dní 6 dělníků?",
+   "moznosti": [
+    "6 dní",
+    "7 dní",
+    "13,5 dne"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 4 · 9 = 36, 36 : 6 = 6 dní.",
+   "chyba": "Víc pracovníků práci zrychlí, doba se zkrátí. Celá práce = počet · doba."
+  },
+  "kroky": [
+   "Celá práce: 6 · 8 = 48 dělníkodnů.",
+   "Rozdělíme ji na 4: 48 : 4.",
+   "48 : 4 = 12 dní."
+  ]
+ },
+ "t08_04": {
+  "kam": "Nepřímá úměra: víc dělníků znamená kratší dobu. Celá práce (počet · doba) zůstává stejná.",
+  "svit": [
+   "5 dělníků",
+   "12 dní",
+   "1 dělník"
+  ],
+  "zkus": {
+   "otazka": "4 dělníci postaví zeď za 5 dní. Kolik dní potřebuje 1 dělník?",
+   "moznosti": [
+    "1,25 dne",
+    "8 dní",
+    "20 dní"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 4 · 5 = 20, 20 : 1 = 20 dní.",
+   "chyba": "Víc pracovníků práci zrychlí, doba se zkrátí. Celá práce = počet · doba."
+  },
+  "kroky": [
+   "Celá práce: 5 · 12 = 60 dělníkodnů.",
+   "Jeden ji dělá sám, takže potřebuje všech 60 dělníkodnů.",
+   "60 : 1 = 60 dní."
+  ]
+ },
+ "t08_10": {
+  "kam": "Nepřímá úměra: víc tkadlen znamená kratší dobu. Celá práce (počet · doba) zůstává stejná.",
+  "svit": [
+   "1 tkadlena",
+   "8 dní",
+   "2 dny"
+  ],
+  "zkus": {
+   "otazka": "Jeden zedník postaví zeď za 6 dní. Kolik zedníků ji postaví za 2 dny?",
+   "moznosti": [
+    "3",
+    "4",
+    "5"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 1 · 6 = 6, 6 : 2 = 3.",
+   "chyba": "Kratší doba znamená víc pracovníků. Celá práce = počet · doba."
+  }
+ },
+ "SLO_043": {
+  "kam": "Nepřímá úměra: víc dělníků znamená kratší dobu. Celá práce (počet · doba) zůstává stejná.",
+  "svit": [
+   "10 dní",
+   "15 dělníků",
+   "6 dní"
+  ],
+  "zkus": {
+   "otazka": "8 dělníků postaví most za 6 dní. Kolik dělníků je třeba na 4 dny?",
+   "moznosti": [
+    "10",
+    "12",
+    "13"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 8 · 6 = 48, 48 : 4 = 12.",
+   "chyba": "Kratší doba znamená víc pracovníků. Celá práce = počet · doba."
+  },
+  "kroky": [
+   "Celá práce: 15 · 10 = 150 dělníkodnů.",
+   "Má být hotová za 6 dní: 150 : 6.",
+   "150 : 6 = 25. Tolik dělníků je potřeba."
+  ]
+ },
+ "SLD2_04": {
+  "kam": "Nepřímá úměra: víc kopáčů znamená kratší dobu. Celá práce (počet · doba) zůstává stejná.",
+  "svit": [
+   "Patnáct kopáčů",
+   "8 dní",
+   "5 dní"
+  ],
+  "zkus": {
+   "otazka": "12 kopáčů vykope příkop za 5 dní. Kolik kopáčů je třeba na 3 dny?",
+   "moznosti": [
+    "14",
+    "20",
+    "21"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 12 · 5 = 60, 60 : 3 = 20.",
+   "chyba": "Kratší doba znamená víc pracovníků. Celá práce = počet · doba."
+  },
+  "kroky": [
+   "Celá práce: 15 · 8 = 120 kopáčodnů.",
+   "Má být hotová za 5 dní: 120 : 5.",
+   "120 : 5 = 24. Tolik kopáčů je potřeba."
+  ]
+ },
+ "SLD1_05": {
+  "kam": "Délka výletu se nemění. Zjisti ji (rychlost · čas) a vyděl novou rychlostí.",
+  "svit": [
+   "4 km/h",
+   "3 hodiny",
+   "6 km/h"
+  ],
+  "zkus": {
+   "otazka": "Rychlostí 5 km/h trvá cesta 4 hodiny. Jak dlouho rychlostí 8 km/h?",
+   "moznosti": [
+    "1 h",
+    "2,5 h",
+    "6,4 h"
+   ],
+   "spravna": 1,
+   "ok": "Ano: cesta má 20 km, 20 : 8 = 2,5 h.",
+   "chyba": "Rychleji znamená kratší dobu: nejdřív délka cesty, pak : nová rychlost."
+  },
+  "kroky": [
+   "Délka výletu: 4 · 3 = 12 km.",
+   "Rychlostí 6 km/h: 12 : 6.",
+   "12 : 6 = 2 hodiny."
+  ]
+ },
+ "SLD1_08": {
+  "kam": "Nejdřív spočítej, kolik stojí tři sešity. Zbytek z 88 Kč připadá na dvě tužky.",
+  "svit": [
+   "3 sešity a 2 tužky",
+   "88 Kč",
+   "24 Kč"
+  ],
+  "zkus": {
+   "otazka": "Za 2 sešity a 3 tužky zaplatíme 70 Kč, sešit stojí 20 Kč. Kolik stojí tužka?",
+   "moznosti": [
+    "10 Kč",
+    "15 Kč",
+    "30 Kč"
+   ],
+   "spravna": 0,
+   "ok": "Ano: tužky stojí 70 − 40 = 30 Kč, jedna 10 Kč.",
+   "chyba": "Od celkové ceny odečti sešity a zbytek vyděl počtem tužek."
+  },
+  "kroky": [
+   "Tři sešity: 3 · 24 = 72 Kč.",
+   "Na dvě tužky zbývá 88 − 72 = 16 Kč.",
+   "Jedna tužka: 16 : 2 = 8 Kč."
+  ]
+ },
+ "SLD1_10": {
+  "kam": "Zjisti, kolik ušetří za jeden měsíc (třetina kapesného), a vynásob počtem měsíců v roce.",
+  "svit": [
+   "1 500 Kč",
+   "třetinu",
+   "za rok"
+  ],
+  "zkus": {
+   "otazka": "Kapesné je 800 Kč měsíčně a čtvrtinu z něj šetří. Kolik ušetří za rok?",
+   "moznosti": [
+    "200 Kč",
+    "2 400 Kč",
+    "3 200 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: měsíčně 200 Kč, za rok 12 · 200 = 2 400 Kč.",
+   "chyba": "Nejdřív úspora za měsíc, pak · 12."
+  },
+  "kroky": [
+   "Za měsíc ušetří 1 500 : 3 = 500 Kč.",
+   "Rok má 12 měsíců.",
+   "Za rok ušetří 12 · 500 = 6 000 Kč."
+  ]
+ },
+ "SLD1_11": {
+  "kam": "Zjisti, kolikrát se doba jednoho pokoje vejde do 18 hodin.",
+  "svit": [
+   "6 hodin",
+   "18 hodin"
+  ],
+  "zkus": {
+   "otazka": "Malíř vymaluje pokoj za 4 hodiny. Kolik pokojů za 20 hodin?",
+   "moznosti": [
+    "5",
+    "16",
+    "80"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 20 : 4 = 5.",
+   "chyba": "Celý čas vyděl časem na jeden pokoj."
+  },
+  "kroky": [
+   "Jeden pokoj trvá 6 hodin.",
+   "Za 18 hodin: 18 : 6.",
+   "18 : 6 = 3 pokoje."
+  ]
+ },
+ "SLD1_13": {
+  "kam": "Každou minutu naplní stejný díl vany. Celá vana trvá 12 minut.",
+  "svit": [
+   "12 minut",
+   "3 minuty"
+  ],
+  "zkus": {
+   "otazka": "Kohoutek naplní vanu za 10 minut. Jakou část naplní za 4 minuty?",
+   "moznosti": [
+    "1/4",
+    "2/5",
+    "5/2"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 4/10 = 2/5.",
+   "chyba": "Za minutu 1/10 vany, za 4 minuty 4/10, zkrať."
+  },
+  "kroky": [
+   "Za 1 minutu naplní 1/12 vany.",
+   "Za 3 minuty naplní 3krát víc: 3/12 vany.",
+   "3/12 = 1/4 vany."
+  ]
+ },
+ "SLD2_01": {
+  "kam": "Z tabulky zjisti cenu jednoho sešitu (cena : počet sešitů) a vynásob dvanácti.",
+  "svit": [
+   "12 sešitů"
+  ],
+  "zkus": {
+   "otazka": "5 sešitů stojí 45 Kč. Kolik stojí 8 sešitů?",
+   "moznosti": [
+    "48 Kč",
+    "72 Kč",
+    "81 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: jeden sešit 9 Kč, 8 · 9 = 72 Kč.",
+   "chyba": "Nejdřív cena jednoho sešitu, pak · počet."
+  },
+  "kroky": [
+   "Z tabulky: 5 sešitů stojí 40 Kč.",
+   "Jeden sešit: 40 : 5 = 8 Kč.",
+   "12 sešitů: 12 · 8 = 96 Kč."
+  ]
+ },
+ "SLD2_02": {
+  "kam": "Celá práce je 6 · 10 hodin čerpadla. Odečti, co se udělalo za první 4 hodiny, a zbytek rozděl mezi zbylá čerpadla.",
+  "svit": [
+   "Šest čerpadel",
+   "10 hodin",
+   "Po 4 hodinách",
+   "dvě čerpadla"
+  ],
+  "zkus": {
+   "otazka": "4 čerpadla vyčerpají nádrž za 6 hodin. Za kolik hodin ji vyčerpají 3 čerpadla?",
+   "moznosti": [
+    "4,5 h",
+    "7 h",
+    "8 h"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 4 · 6 = 24 hodin čerpadla, 24 : 3 = 8 h.",
+   "chyba": "Méně čerpadel znamená delší dobu (nepřímá úměra)."
+  },
+  "kroky": [
+   "Celá práce: 6 · 10 = 60 hodin čerpadla.",
+   "Za 4 hodiny se udělalo 6 · 4 = 24, zbývá 60 − 24 = 36.",
+   "Čtyři čerpadla: 36 : 4 = 9 hodin."
+  ]
+ },
+ "SLD2_03": {
+  "kam": "Nejdřív převeď kilogramy na dekagramy (1 kg = 100 dkg). Pak přímá úměra.",
+  "svit": [
+   "75 dkg",
+   "30 koláčů",
+   "2 kg"
+  ],
+  "zkus": {
+   "otazka": "Z 50 dkg mouky je 20 koláčů. Kolik koláčů je z 1 kg mouky?",
+   "moznosti": [
+    "40",
+    "70",
+    "100"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 1 kg = 100 dkg, dvakrát víc mouky, dvakrát víc koláčů.",
+   "chyba": "Převeď kg na dkg: 1 kg = 100 dkg."
+  },
+  "kroky": [
+   "2 kg = 200 dkg.",
+   "Z 1 dkg je 30 : 75 = 0,4 koláče.",
+   "Z 200 dkg: 200 · 0,4 = 80 koláčů."
+  ]
+ },
+ "SLD3_01": {
+  "kam": "Zásoba = počet turistů · počet dní. Odečti, co spotřebovali za 3 dny, a zbytek rozděl mezi všechny turisty.",
+  "svit": [
+   "12 turistů",
+   "15 dní",
+   "Po 3 dnech",
+   "dalších 6 turistů"
+  ],
+  "zkus": {
+   "otazka": "Zásoba vystačí 10 lidem na 6 dní. Na kolik dní vystačí 15 lidem?",
+   "moznosti": [
+    "1 den",
+    "4 dny",
+    "9 dní"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 10 · 6 = 60, 60 : 15 = 4 dny.",
+   "chyba": "Víc lidí, méně dní (nepřímá úměra)."
+  },
+  "kroky": [
+   "Celá zásoba: 12 · 15 = 180 turistodnů.",
+   "Za 3 dny spotřebovali 12 · 3 = 36, zbývá 180 − 36 = 144.",
+   "Turistů je teď 18: 144 : 18 = 8 dní."
+  ]
+ },
+ "SLD3_02": {
+  "kam": "Zjisti, kolik housek upeče jeden pekař za jednu hodinu. Pak vynásob počtem pekařů i hodin.",
+  "svit": [
+   "Osm pekařů",
+   "6 hodin",
+   "480 housek",
+   "pět pekařů",
+   "8 hodin"
+  ],
+  "zkus": {
+   "otazka": "4 pekaři upečou za 5 hodin 200 housek. Kolik upeče 1 pekař za 1 hodinu?",
+   "moznosti": [
+    "10",
+    "40",
+    "50"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 200 : (4 · 5) = 10.",
+   "chyba": "Vyděl počtem pekařů i počtem hodin."
+  },
+  "kroky": [
+   "Jeden pekař za hodinu: 480 : (8 · 6) = 480 : 48 = 10 housek.",
+   "Pět pekařů za 8 hodin odpracuje 5 · 8 = 40 pekařohodin.",
+   "40 · 10 = 400 housek. Správně je D)."
+  ]
+ },
+ "SLD3_03": {
+  "kam": "Dráha se nemění. Spočítej ji, pak novou dobu jízdy a porovnej ji s původními 3 hodinami.",
+  "svit": [
+   "80 km/h",
+   "3 hodiny",
+   "100 km/h"
+  ],
+  "zkus": {
+   "otazka": "Cesta trvá 2 hodiny při 60 km/h. Jak dlouho trvá při 80 km/h?",
+   "moznosti": [
+    "1 h",
+    "1,5 h",
+    "2,67 h"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 120 km : 80 = 1,5 h.",
+   "chyba": "Rychleji znamená kratší dobu: délka cesty : nová rychlost."
+  }
+ },
+ "SLD3_04": {
+  "kam": "Počet strojů · počet hodin je stálý (nepřímá úměra). Spočítej ho z tabulky a vyděl čtyřmi.",
+  "svit": [
+   "Čtyři stroje",
+   "16 hodin"
+  ],
+  "zkus": {
+   "otazka": "Tři stroje to zvládnou za 20 hodin. Za kolik hodin dva stroje?",
+   "moznosti": [
+    "13,33 h",
+    "19 h",
+    "30 h"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 3 · 20 = 60, 60 : 2 = 30 h.",
+   "chyba": "Méně strojů znamená delší dobu."
+  },
+  "kroky": [
+   "Z tabulky: 3 stroje · 20 hodin = 60 strojohodin (stejně v ostatních sloupcích).",
+   "Čtyři stroje: 60 : 4 = 15 hodin.",
+   "15 hodin není 16 hodin, tvrzení je nepravdivé — Ne."
+  ]
+ },
+ "SLD3_05": {
+  "kam": "Počet strojů · počet hodin je stálý (nepřímá úměra). Spočítej ho z tabulky a vyděl osmi.",
+  "svit": [
+   "Osm strojů",
+   "7,5 hodiny"
+  ],
+  "zkus": {
+   "otazka": "Tři stroje to zvládnou za 20 hodin. Za kolik hodin pět strojů?",
+   "moznosti": [
+    "12 h",
+    "15 h",
+    "33,33 h"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 60 : 5 = 12 h.",
+   "chyba": "Víc strojů znamená kratší dobu: 60 : počet strojů."
+  },
+  "kroky": [
+   "Z tabulky: 3 · 20 = 60 strojohodin.",
+   "Osm strojů: 60 : 8 = 7,5 hodiny.",
+   "Souhlasí s tvrzením — Ano."
+  ]
+ },
+ "SLD3_06": {
+  "kam": "Víc strojů práci zrychlí. Co se stane s dobou, když je strojů dvakrát víc?",
+  "svit": [
+   "dvojnásobném počtu strojů"
+  ],
+  "zkus": {
+   "otazka": "Dva stroje to zvládnou za 12 hodin. Kolik hodin potřebují čtyři stroje?",
+   "moznosti": [
+    "6 h",
+    "12 h",
+    "24 h"
+   ],
+   "spravna": 0,
+   "ok": "Ano: dvakrát víc strojů, poloviční doba.",
+   "chyba": "Nepřímá úměra: dvakrát víc strojů, poloviční čas."
+  },
+  "kroky": [
+   "Počet strojů · doba = 60 je stálé, jde o nepřímou úměru.",
+   "Např. 3 stroje 20 h, 6 strojů 10 h: dvakrát víc strojů, poloviční doba.",
+   "Doba se zkrátí na polovinu, nezdvojnásobí se — Ne."
+  ]
+ },
+ "SLD3_07": {
+  "kam": "První hodina stojí 120 Kč, zbylé hodiny (je jich x − 1) po 80 Kč. Zapiš to a roznásob.",
+  "svit": [
+   "první hodina stojí 120 Kč",
+   "každá další hodina 80 Kč"
+  ],
+  "zkus": {
+   "otazka": "První hodina stojí 100 Kč, každá další 50 Kč. Kolik stojí půjčení na 4 hodiny?",
+   "moznosti": [
+    "200 Kč",
+    "250 Kč",
+    "300 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 100 + 3 · 50 = 250 Kč.",
+   "chyba": "Další hodiny jsou jen 3, první se platí zvlášť."
+  },
+  "kroky": [
+   "První hodina 120 Kč, dalších x − 1 hodin po 80 Kč.",
+   "Cena: 120 + 80 · (x − 1) = 120 + 80x − 80.",
+   "Výsledek 80x + 40. Správně je B)."
+  ]
+ },
+ "SLD3_08": {
+  "kam": "Cena za n hodin je 80n + 40. Zapiš cenu pro Evu (x hodin) a pro Janu (x + 2 hodin) a obě sečti.",
+  "svit": [
+   "x + 2 hodin",
+   "1 360 Kč"
+  ],
+  "zkus": {
+   "otazka": "Cena za n hodin je 80n + 40 Kč. Kolik stojí 5 hodin?",
+   "moznosti": [
+    "400 Kč",
+    "440 Kč",
+    "600 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 80 · 5 + 40 = 440 Kč.",
+   "chyba": "Za n dosaď 5 a nezapomeň přičíst 40."
+  }
+ },
+ "SLO_039": {
+  "kam": "Zjisti, kolik kusů vyrobí jeden stroj za jednu hodinu. Pak spočítej, kolik strojů je třeba.",
+  "svit": [
+   "3 stroje",
+   "300 ks za 5 hodin",
+   "400 ks za 4 hodiny"
+  ],
+  "zkus": {
+   "otazka": "2 stroje vyrobí 120 ks za 3 hodiny. Kolik kusů vyrobí 1 stroj za 1 hodinu?",
+   "moznosti": [
+    "20",
+    "40",
+    "60"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 120 : (2 · 3) = 20.",
+   "chyba": "Vyděl počtem strojů i počtem hodin."
+  },
+  "kroky": [
+   "Jeden stroj za hodinu: 300 : (3 · 5) = 20 ks.",
+   "Na 400 ks za 4 hodiny je potřeba 400 : 4 = 100 ks za hodinu.",
+   "100 : 20 = 5 strojů."
+  ]
+ },
+ "SLO_049": {
+  "kam": "Spočítej, kolik hodin odpracují všichni dohromady, a vynásob hodinovou mzdou.",
+  "svit": [
+   "6 lidí",
+   "8 hodin",
+   "250 Kč/h"
+  ],
+  "zkus": {
+   "otazka": "4 lidé pracují 5 hodin za 200 Kč/h. Celkové náklady?",
+   "moznosti": [
+    "1 800 Kč",
+    "2 000 Kč",
+    "4 000 Kč"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 4 · 5 = 20 hodin, 20 · 200 = 4 000 Kč.",
+   "chyba": "Nejdřív hodiny všech dohromady (lidé · hodiny), pak · mzda."
+  }
+ },
+ "SLO_052": {
+  "kam": "Za každou hodinu přibude stejný počet kusů. Kolik hodin pracuje?",
+  "svit": [
+   "15 kusů za hodinu",
+   "4 hodiny"
+  ],
+  "zkus": {
+   "otazka": "Pekař upeče 12 rohlíků za minutu. Kolik za 7 minut?",
+   "moznosti": [
+    "19",
+    "70",
+    "84"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 12 · 7 = 84.",
+   "chyba": "Počet za minutu vynásob počtem minut."
+  },
+  "kroky": [
+   "Za 1 hodinu udělá 15 kusů.",
+   "Za 4 hodiny udělá 4krát víc: 4 · 15.",
+   "4 · 15 = 60 kusů."
+  ]
+ },
+ "SLO2_13": {
+  "kam": "Zásoba je stálá: počet koní · počet dní. Odečti, co spotřebovali za prvních 8 dní.",
+  "svit": [
+   "6 koní",
+   "Po 8 dnech",
+   "2 koně"
+  ],
+  "zkus": {
+   "otazka": "Zásoba vystačí 5 koním na 12 dní. Na kolik dní vystačí 3 koním?",
+   "moznosti": [
+    "7,2 dne",
+    "10 dní",
+    "20 dní"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 5 · 12 = 60, 60 : 3 = 20 dní.",
+   "chyba": "Méně koní, víc dní (nepřímá úměra)."
+  }
+ },
+ "SLO2_14": {
+  "kam": "Zjisti, kolik chleba sní jedno dítě za jeden den. Pak vynásob počtem dětí i dní.",
+  "svit": [
+   "15 dětí",
+   "3 dny",
+   "45 kg",
+   "20 dětí",
+   "6 dní"
+  ],
+  "zkus": {
+   "otazka": "10 dětí sní za 2 dny 20 kg chleba. Kolik sní 5 dětí za 4 dny?",
+   "moznosti": [
+    "10 kg",
+    "20 kg",
+    "40 kg"
+   ],
+   "spravna": 1,
+   "ok": "Ano: dítě za den 1 kg, 5 · 4 · 1 = 20 kg.",
+   "chyba": "Spotřeba roste s počtem dětí i dní."
+  }
+ },
+ "SLO2_15": {
+  "kam": "Víc dělníků znamená méně dní (nepřímá úměra). Celá práce je počet dělníků · počet dní.",
+  "svit": [
+   "Deset dělníků",
+   "12 dní",
+   "o 4 dny dříve"
+  ],
+  "zkus": {
+   "otazka": "6 dělníků to zvládne za 10 dní. Kolik dělníků je třeba na 5 dní?",
+   "moznosti": [
+    "3",
+    "11",
+    "12"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 6 · 10 = 60, 60 : 5 = 12.",
+   "chyba": "Neodečítej ani nepřičítej dny, počítej přes celou práci."
+  }
+ },
+ "t08_13": {
+  "kam": "Zásoba = počet vojáků · počet dní. Nemění se, jen se rozdělí mezi víc vojáků.",
+  "svit": [
+   "12 vojákům",
+   "30 dní",
+   "6 nových vojáků"
+  ],
+  "zkus": {
+   "otazka": "Zásoba vystačí 8 lidem na 9 dní. Na kolik dní vystačí 12 lidem?",
+   "moznosti": [
+    "5 dní",
+    "6 dní",
+    "13,5 dne"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 8 · 9 = 72, 72 : 12 = 6 dní.",
+   "chyba": "Víc lidí, méně dní."
+  }
+ },
+ "t08_17": {
+  "kam": "Spasení louky = počet krav · počet dní (stejné pro obě stáda). Rozděl ho na 6 dní.",
+  "svit": [
+   "10 krav",
+   "12 dní",
+   "6 dní"
+  ],
+  "zkus": {
+   "otazka": "Louku spase 8 ovcí za 6 dní. Kolik ovcí ji spase za 4 dny?",
+   "moznosti": [
+    "3",
+    "10",
+    "12"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 8 · 6 = 48, 48 : 4 = 12.",
+   "chyba": "Kratší doba, víc zvířat."
+  }
+ },
+ "GEO_058": {
+  "kam": "Měřítko 1 : … říká, kolikrát je skutečnost větší než mapa. Vynásob a centimetry převeď na kilometry (1 km = 100 000 cm).",
+  "svit": [
+   "1:50 000",
+   "3 cm"
+  ],
+  "zkus": {
+   "otazka": "Na mapě 1 : 50 000 měří úsek 4 cm. Kolik km je to ve skutečnosti?",
+   "moznosti": [
+    "0,2 km",
+    "2 km",
+    "20 km"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 4 · 50 000 = 200 000 cm = 2 km.",
+   "chyba": "1 km = 1 000 m = 100 000 cm. Hlídej počet nul."
+  },
+  "kroky": [
+   "Skutečnost: 3 cm · 50 000 = 150 000 cm.",
+   "150 000 cm = 1 500 m.",
+   "1 500 m = 1,5 km."
+  ]
+ },
+ "SLD1_16": {
+  "kam": "Měřítko 1 : … říká, kolikrát je skutečnost větší než mapa. Vynásob a centimetry převeď na kilometry (1 km = 100 000 cm).",
+  "svit": [
+   "1 : 50 000",
+   "6 cm"
+  ],
+  "zkus": {
+   "otazka": "Na mapě 1 : 50 000 měří úsek 8 cm. Kolik km je to ve skutečnosti?",
+   "moznosti": [
+    "0,4 km",
+    "4 km",
+    "40 km"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 8 · 50 000 = 400 000 cm = 4 km.",
+   "chyba": "1 km = 1 000 m = 100 000 cm. Hlídej počet nul."
+  },
+  "kroky": [
+   "Skutečnost: 6 cm · 50 000 = 300 000 cm.",
+   "300 000 cm = 3 000 m.",
+   "3 000 m = 3 km."
+  ]
+ },
+ "G06_46": {
+  "kam": "Měřítko 1 : … říká, kolikrát je skutečnost větší než mapa. Vynásob a centimetry převeď na kilometry (1 km = 100 000 cm).",
+  "svit": [
+   "1 : 50 000",
+   "4 cm"
+  ],
+  "zkus": {
+   "otazka": "Na mapě 1 : 50 000 měří úsek 6 cm. Kolik km je to ve skutečnosti?",
+   "moznosti": [
+    "0,3 km",
+    "3 km",
+    "30 km"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 6 · 50 000 = 300 000 cm = 3 km.",
+   "chyba": "1 km = 1 000 m = 100 000 cm. Hlídej počet nul."
+  },
+  "kroky": [
+   "Skutečnost: 4 cm · 50 000 = 200 000 cm.",
+   "200 000 cm = 2 000 m.",
+   "2 000 m = 2 km."
+  ]
+ },
+ "t01_03": {
+  "kam": "Měřítko 1 : … říká, kolikrát je skutečnost větší než mapa. Vynásob a centimetry převeď na kilometry (1 km = 100 000 cm).",
+  "svit": [
+   "1 : 50 000",
+   "6 cm"
+  ],
+  "zkus": {
+   "otazka": "Na mapě 1 : 50 000 měří úsek 5 cm. Kolik km je to ve skutečnosti?",
+   "moznosti": [
+    "0,25 km",
+    "2,5 km",
+    "25 km"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 5 · 50 000 = 250 000 cm = 2,5 km.",
+   "chyba": "1 km = 1 000 m = 100 000 cm. Hlídej počet nul."
+  }
+ },
+ "SLD1_15": {
+  "kam": "Sečti díly poměru, zjisti hmotnost jednoho dílu. Štěrk tvoří 3 díly.",
+  "svit": [
+   "2 : 3",
+   "20 kg"
+  ],
+  "zkus": {
+   "otazka": "Písek a štěrk jsou v poměru 1 : 4. Kolik kg štěrku je ve 30 kg směsi?",
+   "moznosti": [
+    "6 kg",
+    "7,5 kg",
+    "24 kg"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 5 dílů, díl 6 kg, štěrk 4 · 6 = 24 kg.",
+   "chyba": "Dílů je 1 + 4 = 5, ne 4."
+  },
+  "kroky": [
+   "Směs má 2 + 3 = 5 dílů.",
+   "Jeden díl váží 20 : 5 = 4 kg.",
+   "Štěrk tvoří 3 díly: 3 · 4 = 12 kg."
+  ]
+ },
+ "SLD1_17": {
+  "kam": "Chlapci jsou 3 díly. Z jejich počtu zjisti, kolik žáků je jeden díl.",
+  "svit": [
+   "3 : 2",
+   "Chlapců je 15"
+  ],
+  "zkus": {
+   "otazka": "Poměr chlapců a dívek je 4 : 5, chlapců je 12. Kolik je dívek?",
+   "moznosti": [
+    "9,6",
+    "13",
+    "15"
+   ],
+   "spravna": 2,
+   "ok": "Ano: díl je 3 žáci, dívek 5 · 3 = 15.",
+   "chyba": "Jeden díl = počet chlapců : jejich díly."
+  },
+  "kroky": [
+   "Chlapci tvoří 3 díly, to je 15 žáků.",
+   "Jeden díl: 15 : 3 = 5 žáků.",
+   "Dívky tvoří 2 díly: 2 · 5 = 10."
+  ]
+ },
+ "SLD1_18": {
+  "kam": "4 cm na plánu odpovídají 12 km. Na 1 cm připadá čtvrtina.",
+  "svit": [
+   "12 km",
+   "4 cm"
+  ],
+  "zkus": {
+   "otazka": "Na plánu odpovídá 20 km úsečce 5 cm. Kolik km je 1 cm?",
+   "moznosti": [
+    "4 km",
+    "15 km",
+    "100 km"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 20 : 5 = 4 km.",
+   "chyba": "Skutečnou vzdálenost vyděl počtem centimetrů."
+  },
+  "kroky": [
+   "4 cm na plánu odpovídají 12 km ve skutečnosti.",
+   "1 cm je čtyřikrát méně: 12 : 4.",
+   "12 : 4 = 3 km."
+  ]
+ },
+ "G06_47": {
+  "kam": "Sečti díly poměru, zjisti, kolik je jeden díl. Menší část má 2 díly.",
+  "svit": [
+   "60 jablek",
+   "2 : 3"
+  ],
+  "zkus": {
+   "otazka": "Rozděl 40 jablek v poměru 3 : 5. Kolik bude v menší části?",
+   "moznosti": [
+    "15",
+    "24",
+    "25"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 8 dílů, díl 5, menší část 3 · 5 = 15.",
+   "chyba": "Dílů je 3 + 5 = 8."
+  },
+  "kroky": [
+   "Celkem je 2 + 3 = 5 dílů.",
+   "Jeden díl: 60 : 5 = 12 jablek.",
+   "Menší část má 2 díly: 2 · 12 = 24 jablek."
+  ]
+ },
+ "SLO_079": {
+  "kam": "Sečti díly poměru, zjisti, kolik je jeden díl, a vynásob jím každé číslo poměru.",
+  "svit": [
+   "2:3:5",
+   "součet 80"
+  ],
+  "zkus": {
+   "otazka": "Rozděl 60 v poměru 1 : 2 : 3.",
+   "moznosti": [
+    "6, 12, 18",
+    "10, 20, 30",
+    "20, 20, 20"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 6 dílů, díl 10.",
+   "chyba": "Dílů je 1 + 2 + 3 = 6."
+  },
+  "kroky": [
+   "Dílů je 2 + 3 + 5 = 10.",
+   "Jeden díl: 80 : 10 = 8.",
+   "Čísla: 2 · 8 = 16, 3 · 8 = 24, 5 · 8 = 40."
+  ]
+ },
+ "GEO_053": {
+  "kam": "Při zvětšení se obě strany násobí stejným číslem. Zjisti ho z kratší strany.",
+  "svit": [
+   "10×15 cm",
+   "25 cm"
+  ],
+  "zkus": {
+   "otazka": "Fotka 9×12 cm se zvětší, kratší strana bude 18 cm. Jak dlouhá bude delší strana?",
+   "moznosti": [
+    "21 cm",
+    "24 cm",
+    "27 cm"
+   ],
+   "spravna": 1,
+   "ok": "Ano: zvětšení 2krát, 12 · 2 = 24 cm.",
+   "chyba": "Strany se násobí, nepřičítá se k nim stejné číslo."
+  },
+  "kroky": [
+   "Kratší strana 10 cm se zvětší na 25 cm.",
+   "Zvětšení: 25 : 10 = 2,5krát.",
+   "Delší strana: 15 · 2,5 = 37,5 cm."
+  ]
+ },
+ "t01_01": {
+  "kam": "Sečti díly poměru, zjisti, kolik je jeden díl, a vynásob jím obě čísla poměru.",
+  "svit": [
+   "90",
+   "2 : 3"
+  ],
+  "zkus": {
+   "otazka": "Rozděl číslo 40 v poměru 1 : 3.",
+   "moznosti": [
+    "10 a 30",
+    "13,3 a 26,7",
+    "20 a 20"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 4 díly, díl 10.",
+   "chyba": "Dílů je 1 + 3 = 4."
+  }
+ },
+ "t01_02": {
+  "kam": "Celkem jsou 1 + 3 díly. Jan dostane 3 díly.",
+  "svit": [
+   "120 Kč",
+   "1 : 3"
+  ],
+  "zkus": {
+   "otazka": "Dva si rozdělí 100 Kč v poměru 2 : 3. Kolik dostane druhý?",
+   "moznosti": [
+    "40 Kč",
+    "60 Kč",
+    "75 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 5 dílů po 20 Kč, druhý 3 · 20 = 60 Kč.",
+   "chyba": "Dílů je 2 + 3 = 5."
+  }
+ },
+ "t01_04": {
+  "kam": "Skutečnou délku převeď na centimetry a vyděl číslem z měřítka.",
+  "svit": [
+   "12 km",
+   "1 : 200 000"
+  ],
+  "zkus": {
+   "otazka": "Silnice měří 5 km. Jak dlouhá je na mapě 1 : 100 000?",
+   "moznosti": [
+    "0,5 cm",
+    "5 cm",
+    "50 cm"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 500 000 cm : 100 000 = 5 cm.",
+   "chyba": "1 km = 100 000 cm, pak vyděl měřítkem."
+  },
+  "kroky": [
+   "12 km = 12 000 m = 1 200 000 cm.",
+   "Na mapě je to 200 000krát kratší: 1 200 000 : 200 000.",
+   "1 200 000 : 200 000 = 6 cm."
+  ]
+ },
+ "t01_05": {
+  "kam": "Najdi největší číslo, kterým jdou vydělit obě čísla, a obě jím vyděl.",
+  "svit": [
+   "36 : 48"
+  ],
+  "zkus": {
+   "otazka": "Zjednoduš poměr 24 : 36.",
+   "moznosti": [
+    "2 : 3",
+    "3 : 4",
+    "4 : 6"
+   ],
+   "spravna": 0,
+   "ok": "Ano: obě čísla vydělíme 12.",
+   "chyba": "Děl největším společným dělitelem, ať už nejde dál krátit."
+  }
+ },
+ "t01_08": {
+  "kam": "Dívky napiš první (15 : 12) a oba členy vyděl jejich největším společným dělitelem.",
+  "svit": [
+   "15 dívek",
+   "12 chlapců"
+  ],
+  "zkus": {
+   "otazka": "Ve třídě je 12 dívek a 18 chlapců. Poměr dívek k chlapcům v základním tvaru?",
+   "moznosti": [
+    "2 : 3",
+    "3 : 2",
+    "12 : 18"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 12 : 18, vyděleno šesti, je 2 : 3.",
+   "chyba": "Pořadí je dívky : chlapci a krať, dokud to jde."
+  }
+ },
+ "t01_09": {
+  "kam": "Každý rozměr vynásob 50 a centimetry převeď na metry.",
+  "svit": [
+   "1 : 50",
+   "6 cm × 4 cm"
+  ],
+  "zkus": {
+   "otazka": "Plán v měřítku 1 : 100, stůl na plánu měří 2 cm. Skutečná délka?",
+   "moznosti": [
+    "0,2 m",
+    "2 m",
+    "20 m"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2 · 100 = 200 cm = 2 m.",
+   "chyba": "Vynásob měřítkem a převeď cm na m (: 100)."
+  },
+  "kroky": [
+   "Délka: 6 · 50 = 300 cm.",
+   "Šířka: 4 · 50 = 200 cm.",
+   "300 cm = 3 m a 200 cm = 2 m, pokoj má 3 m × 2 m."
+  ]
+ },
+ "t01_10": {
+  "kam": "Sečti díly poměru, zjisti objem jednoho dílu. Líh tvoří 3 díly.",
+  "svit": [
+   "7 : 3",
+   "20 litrech"
+  ],
+  "zkus": {
+   "otazka": "Šťáva a voda jsou v poměru 1 : 4, celkem 10 l. Kolik je šťávy?",
+   "moznosti": [
+    "2 l",
+    "2,5 l",
+    "8 l"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 5 dílů po 2 l, šťáva 1 díl.",
+   "chyba": "Dílů je 1 + 4 = 5."
+  }
+ },
+ "t01_11": {
+  "kam": "Sečti všechny díly, zjisti hodnotu jednoho dílu a vynásob jí každé číslo poměru.",
+  "svit": [
+   "360 Kč",
+   "2 : 3 : 4"
+  ],
+  "zkus": {
+   "otazka": "Rozděl 120 Kč v poměru 1 : 2 : 3.",
+   "moznosti": [
+    "10, 20, 30 Kč",
+    "20, 40, 60 Kč",
+    "40, 40, 40 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 6 dílů po 20 Kč.",
+   "chyba": "Dílů je 1 + 2 + 3 = 6."
+  }
+ },
+ "t01_12": {
+  "kam": "Vzdálenost z mapy převeď na skutečnou v km, pak čas = dráha : rychlost a převeď na minuty.",
+  "svit": [
+   "1 : 25 000",
+   "8,4 cm",
+   "5 km/h"
+  ],
+  "zkus": {
+   "otazka": "Turista jde 4 km/h. Za kolik minut ujde 2 km?",
+   "moznosti": [
+    "8 min",
+    "30 min",
+    "50 min"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2 : 4 = 0,5 h = 30 minut.",
+   "chyba": "Hodiny převeď na minuty (· 60)."
+  }
+ },
+ "t01_14": {
+  "kam": "Z obvodu zjisti součet délky a šířky (polovina obvodu). Ten rozděl v poměru 5 : 3.",
+  "svit": [
+   "5 : 3",
+   "80 cm"
+  ],
+  "zkus": {
+   "otazka": "Poměr stran obdélníku je 1 : 2, obvod 30 cm. Kratší strana?",
+   "moznosti": [
+    "5 cm",
+    "7,5 cm",
+    "10 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: a + b = 15, 3 díly po 5 cm.",
+   "chyba": "Obvod jsou dvě délky a dvě šířky; nejdřív ho vyděl dvěma."
+  }
+ },
+ "t01_15": {
+  "kam": "Výšku budovy převeď na centimetry a zjisti, kolikrát je větší než na fotografii.",
+  "svit": [
+   "45 m",
+   "9 cm"
+  ],
+  "zkus": {
+   "otazka": "Strom vysoký 10 m je na fotce 4 cm. V jakém měřítku je fotka?",
+   "moznosti": [
+    "1 : 250",
+    "1 : 25",
+    "1 : 2,5"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 1 000 cm : 4 = 250.",
+   "chyba": "Obě délky musí být ve stejných jednotkách (cm)."
+  },
+  "kroky": [
+   "45 m = 4 500 cm.",
+   "Skutečnost je 4 500 : 9 = 500krát větší.",
+   "Měřítko je 1 : 500."
+  ]
+ },
+ "t01_17": {
+  "kam": "Spočítej čistou látku v každém roztoku (objem · koncentrace) a vyděl ji celkovým objemem.",
+  "svit": [
+   "3 litry s 20% koncentrací",
+   "7 litrů s 60% koncentrací"
+  ],
+  "zkus": {
+   "otazka": "Smíchá se 1 l 10% a 3 l 50% roztoku. Výsledná koncentrace?",
+   "moznosti": [
+    "30 %",
+    "40 %",
+    "60 %"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 0,1 + 1,5 = 1,6 l látky ve 4 l, to je 40 %.",
+   "chyba": "Neprůměruj procenta, každý roztok má jiný objem."
+  }
+ },
+ "t01_18": {
+  "kam": "Spočítej hodnotu jednoho dílu. Rozdíl Pavla a Simony je 7 − 3 dílů.",
+  "svit": [
+   "3 : 5 : 7",
+   "180 000 Kč"
+  ],
+  "zkus": {
+   "otazka": "Zisk 60 000 Kč se dělí v poměru 1 : 2 : 3. O kolik dostane třetí víc než první?",
+   "moznosti": [
+    "10 000 Kč",
+    "20 000 Kč",
+    "30 000 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: díl 10 000 Kč, rozdíl 2 díly.",
+   "chyba": "Rozdíl je (3 − 1) dílů."
+  }
+ },
+ "t01_19": {
+  "kam": "Nejdřív převeď oba rozměry na skutečné metry, teprve pak spočítej obsah.",
+  "svit": [
+   "1 : 500",
+   "6 cm × 4 cm"
+  ],
+  "zkus": {
+   "otazka": "Na plánu 1 : 100 má čtverec stranu 3 cm. Jaký je skutečný obsah?",
+   "moznosti": [
+    "3 m²",
+    "9 m²",
+    "900 m²"
+   ],
+   "spravna": 1,
+   "ok": "Ano: strana 3 m, obsah 9 m².",
+   "chyba": "Nejdřív strany na metry, pak násob."
+  }
+ },
+ "t01_20": {
+  "kam": "Věky zapiš jako 7k a 2k. Za 6 let přibude 6 oběma a poměr bude 8 : 3.",
+  "svit": [
+   "7 : 2",
+   "Za 6 let",
+   "8 : 3"
+  ],
+  "zkus": {
+   "otazka": "Otec a syn mají věky v poměru 7 : 2 a jeden díl je 5 let. Kolik je otci?",
+   "moznosti": [
+    "10",
+    "14",
+    "35"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 7 · 5 = 35.",
+   "chyba": "Otec má 7 dílů."
+  }
+ },
+ "SLO2_06": {
+  "kam": "Nejdřív převeď obě strany na skutečné metry, pak spočítej obsah a převeď na ary.",
+  "svit": [
+   "6 cm a 4 cm",
+   "1 : 500",
+   "1 a = 100 m²"
+  ],
+  "zkus": {
+   "otazka": "Na plánu 1 : 1 000 měří strana 2 cm. Kolik metrů ve skutečnosti?",
+   "moznosti": [
+    "2 m",
+    "20 m",
+    "200 m"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2 000 cm = 20 m.",
+   "chyba": "Vynásob měřítkem a cm převeď na m."
+  }
+ },
+ "SLO_016": {
+  "kam": "Spočítej, kolik čisté látky je v každém roztoku (objem · koncentrace). Pak celkem látky : celkový objem.",
+  "svit": [
+   "3 litry 20% roztoku",
+   "2 litry 50% roztoku"
+  ],
+  "zkus": {
+   "otazka": "Smísíme 1 l 10% a 1 l 30% roztoku. Výsledná koncentrace?",
+   "moznosti": [
+    "15 %",
+    "20 %",
+    "40 %"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 0,4 l látky ve 2 l, to je 20 %.",
+   "chyba": "Látku sečti, objemy sečti a vyděl."
+  }
+ },
+ "SLO_017": {
+  "kam": "Neznámé množství 30% roztoku označ x. Látka z obou roztoků dohromady se rovná látce ve výsledku (x + 6 litrů).",
+  "svit": [
+   "30% roztoku",
+   "6 litrům 10% roztoku",
+   "20%"
+  ],
+  "zkus": {
+   "otazka": "Kolik čisté látky je ve 4 litrech 30% roztoku?",
+   "moznosti": [
+    "0,3 l",
+    "1,2 l",
+    "12 l"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 4 · 0,3 = 1,2 l.",
+   "chyba": "Objem vynásob koncentrací jako desetinným číslem (30 % = 0,3)."
+  }
+ },
+ "SLO_018": {
+  "kam": "Označ x gramů drahého čaje, levného je pak 200 − x. Cena směsi = cena drahé části + cena levné části.",
+  "svit": [
+   "120 Kč/100g",
+   "80 Kč/100g",
+   "200g za 95 Kč/100g"
+  ],
+  "zkus": {
+   "otazka": "Smícháme 100 g čaje za 120 Kč/100 g a 100 g čaje za 80 Kč/100 g. Kolik stojí 100 g směsi?",
+   "moznosti": [
+    "95 Kč",
+    "100 Kč",
+    "200 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 200 g stojí 200 Kč, 100 g tedy 100 Kč.",
+   "chyba": "Sečti ceny obou dílů a vyděl dvěma (je jich stejně)."
+  },
+  "kroky": [
+   "200 g směsi za 95 Kč/100 g stojí 190 Kč. Gram drahého čaje stojí 1,20 Kč, levného 0,80 Kč.",
+   "Drahého x g: 1,2x + 0,8 · (200 − x) = 190, tedy 0,4x + 160 = 190.",
+   "0,4x = 30, x = 75 g drahého a 200 − 75 = 125 g levného."
+  ]
+ },
+ "SLO_019": {
+  "kam": "Označ x gramů první slitiny, druhé je 100 − x. Měď z obou slitin dohromady se rovná mědi ve výsledku.",
+  "svit": [
+   "20% Cu",
+   "80% Cu",
+   "100g s 50% Cu"
+  ],
+  "zkus": {
+   "otazka": "Kolik gramů mědi je ve 40 g slitiny s 20 % Cu?",
+   "moznosti": [
+    "2 g",
+    "8 g",
+    "20 g"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 40 · 0,2 = 8 g.",
+   "chyba": "Hmotnost vynásob podílem mědi (20 % = 0,2)."
+  }
+ },
+ "SLO_020": {
+  "kam": "Vodou se množství soli nezmění. Spočítej sůl v původním roztoku a vyděl ji novým objemem.",
+  "svit": [
+   "200 ml vody",
+   "300 ml 15% roztoku"
+  ],
+  "zkus": {
+   "otazka": "K 100 ml 20% roztoku přidáme 100 ml vody. Nová koncentrace?",
+   "moznosti": [
+    "5 %",
+    "10 %",
+    "20 %"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 20 ml soli ve 200 ml, to je 10 %.",
+   "chyba": "Sůl zůstává, objem se zvětší."
+  }
+ },
+ "SLO_034": {
+  "kam": "Procenta sirupu počítej z celé směsi (voda i sirup dohromady), ne jen z vody.",
+  "svit": [
+   "10 l vody",
+   "5 l sirupu"
+  ],
+  "zkus": {
+   "otazka": "3 l vody a 1 l sirupu. Kolik procent tvoří sirup?",
+   "moznosti": [
+    "25 %",
+    "33,3 %",
+    "75 %"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 1 : 4 = 0,25.",
+   "chyba": "Celek je voda i sirup: 3 + 1 = 4 l."
+  }
+ },
+ "SLO_044": {
+  "kam": "Vodou se množství kyseliny nezmění. Spočítej čistou kyselinu a vyděl ji novým objemem.",
+  "svit": [
+   "4 l vody",
+   "1 l 60% kyseliny"
+  ],
+  "zkus": {
+   "otazka": "K 1 l 50% kyseliny přilijeme 1 l vody. Výsledná koncentrace?",
+   "moznosti": [
+    "10 %",
+    "25 %",
+    "50 %"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 0,5 l kyseliny ve 2 l.",
+   "chyba": "Kyselina zůstává, objem se zvětší."
+  }
+ },
+ "SLO_072": {
+  "kam": "Spočítej čistou látku v každém roztoku (objem · koncentrace) a vyděl ji celkovým objemem.",
+  "svit": [
+   "3 l 40% roztoku",
+   "2 l 20% roztoku"
+  ],
+  "zkus": {
+   "otazka": "1 l 60% roztoku a 1 l 20% roztoku. Výsledná koncentrace?",
+   "moznosti": [
+    "30 %",
+    "40 %",
+    "80 %"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 0,8 l látky ve 2 l.",
+   "chyba": "Látky sečti, objemy sečti a vyděl."
+  },
+  "kroky": [
+   "Látka: 3 · 0,4 = 1,2 l a 2 · 0,2 = 0,4 l.",
+   "Celkem 1,2 + 0,4 = 1,6 l látky v 5 l roztoku.",
+   "1,6 : 5 = 0,32 = 32 %."
+  ]
+ },
+ "SLO_073": {
+  "kam": "Přidaný cukr zvýší množství cukru i hmotnost celého roztoku. Označ ho x a napiš: cukr : celý roztok = 0,5.",
+  "svit": [
+   "200 g 30% roztoku",
+   "50% roztok"
+  ],
+  "zkus": {
+   "otazka": "Ve 100 g roztoku je 20 g cukru. Přidáme 10 g cukru. Kolik procent cukru má nový roztok?",
+   "moznosti": [
+    "20 %",
+    "27,27 %",
+    "30 %"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 30 g cukru ve 110 g roztoku.",
+   "chyba": "Přidaný cukr zvětší i celou hmotnost roztoku."
+  },
+  "kroky": [
+   "Cukru je 0,3 · 200 = 60 g.",
+   "Přidáme x g cukru: (60 + x) : (200 + x) = 0,5, tedy 60 + x = 100 + 0,5x.",
+   "0,5x = 40, x = 80 g."
+  ]
+ },
+ "SLO_021": {
+  "kam": "Za 5 let zestárne o 5 let otec i syn. Označ věk syna s, otce 4s, a napiš, co platí za 5 let.",
+  "svit": [
+   "4× starší",
+   "Za 5 let",
+   "3× starší"
+  ],
+  "zkus": {
+   "otazka": "Synovi je s let, otec je 4× starší. Kolik let bude otci za 5 let?",
+   "moznosti": [
+    "4s + 5",
+    "4(s + 5)",
+    "4s"
+   ],
+   "spravna": 0,
+   "ok": "Ano: k dnešnímu věku 4s přibude 5 let.",
+   "chyba": "Za 5 let přibude 5 let k věku otce, nenásobí se."
+  }
+ },
+ "SLO_022": {
+  "kam": "Za x let přibude x let matce i dceři. Napiš: věk matky za x let = 2 · věk dcery za x let.",
+  "svit": [
+   "36 let",
+   "dceři 12",
+   "2× starší"
+  ],
+  "zkus": {
+   "otazka": "Matce je 40 let, dceři 10. Za kolik let bude matka 3× starší?",
+   "moznosti": [
+    "5 let",
+    "10 let",
+    "20 let"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 40 + 5 = 45 = 3 · 15.",
+   "chyba": "Obě osoby zestárnou o stejný počet let."
+  }
+ },
+ "SLO_023": {
+  "kam": "Synův věk označ s, otec je s + 30. Dohromady mají 54.",
+  "svit": [
+   "54",
+   "o 30 let starší"
+  ],
+  "zkus": {
+   "otazka": "Součet věků matky a dcery je 50, matka je o 24 let starší. Kolik je dceři?",
+   "moznosti": [
+    "13 let",
+    "24 let",
+    "37 let"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 2d + 24 = 50, d = 13.",
+   "chyba": "Rozdíl odečti a zbytek rozděl na dva stejné díly."
+  }
+ },
+ "SLO_024": {
+  "kam": "Před x lety byli oba o x let mladší. Napiš: babiččin věk tehdy = 7 · vnukův věk tehdy.",
+  "svit": [
+   "60 let",
+   "vnukovi 12",
+   "7× více"
+  ],
+  "zkus": {
+   "otazka": "Otci je 40 let, synovi 16. Před kolika lety byl otec 4× starší?",
+   "moznosti": [
+    "6 let",
+    "8 let",
+    "10 let"
+   ],
+   "spravna": 1,
+   "ok": "Ano: před 8 lety 32 = 4 · 8.",
+   "chyba": "Od obou věků odečti stejný počet let."
+  }
+ },
+ "SLO_025": {
+  "kam": "Průměr 14 u tří sourozenců znamená, že součet jejich věků je 3 · 14. Nejstaršího dopočítáš z nejmladšího.",
+  "svit": [
+   "14 let",
+   "o 6 let starší",
+   "11 let"
+  ],
+  "zkus": {
+   "otazka": "Průměrný věk tří dětí je 10 let. Dvěma je 8 a 9 let. Kolik je třetímu?",
+   "moznosti": [
+    "10 let",
+    "11 let",
+    "13 let"
+   ],
+   "spravna": 2,
+   "ok": "Ano: součet 30, 30 − 8 − 9 = 13.",
+   "chyba": "Z průměru nejdřív spočítej součet (průměr · počet)."
+  },
+  "kroky": [
+   "Součet věků tří sourozenců: 3 · 14 = 42 let.",
+   "Nejmladší 11 let, nejstarší 11 + 6 = 17 let.",
+   "Střední: 42 − 11 − 17 = 14 let."
+  ]
+ },
+ "SLO_035": {
+  "kam": "Před t lety byli oba o t let mladší. Napiš: Evin věk tehdy = 2 · Adamův věk tehdy.",
+  "svit": [
+   "15 let",
+   "9 let",
+   "2× více"
+  ],
+  "zkus": {
+   "otazka": "Janě je 20 let, bratrovi 12. Před kolika lety byla 2× starší?",
+   "moznosti": [
+    "2 roky",
+    "4 roky",
+    "8 let"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 16 = 2 · 8.",
+   "chyba": "Od obou věků odečti stejný počet let."
+  }
+ },
+ "SLO_045": {
+  "kam": "Rozdíl věků se s léty nemění. Když bude Pavel za 4 roky o 8 let starší, je o 8 let starší už teď.",
+  "svit": [
+   "2× starší",
+   "Za 4 roky",
+   "o 8 let starší"
+  ],
+  "zkus": {
+   "otazka": "Jana je 3× starší než Eva a je o 10 let starší. Kolik je Evě?",
+   "moznosti": [
+    "5 let",
+    "10 let",
+    "15 let"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 3e − e = 10, e = 5.",
+   "chyba": "Rozdíl 3e − e = 2e se rovná deseti."
+  },
+  "kroky": [
+   "Rozdíl věků zůstává stejný, takže už teď je Pavel o 8 let starší: p − t = 8.",
+   "Pavel je 2× starší: p = 2t, tedy 2t − t = 8 a t = 8.",
+   "Tomášovi je 8 let, Pavlovi 2 · 8 = 16 let."
+  ]
+ },
+ "SLO_074": {
+  "kam": "Za x let přibude x let otci i synovi. Napiš: otcův věk za x let = 3 · synův věk za x let.",
+  "svit": [
+   "Otci 42",
+   "synovi 12",
+   "3× tolik"
+  ],
+  "zkus": {
+   "otazka": "Otci je 50 let, synovi 20. Za kolik let bude otec 2× starší?",
+   "moznosti": [
+    "5 let",
+    "10 let",
+    "15 let"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 60 = 2 · 30.",
+   "chyba": "Oba zestárnou o stejný počet let."
+  }
+ },
+ "SLO_075": {
+  "kam": "Věk vnučky označ v, babičce je 5v. Kolik let mají dohromady?",
+  "svit": [
+   "5× tolik",
+   "72 let"
+  ],
+  "zkus": {
+   "otazka": "Otci je 4× tolik co synovi, dohromady mají 50 let. Kolik je synovi?",
+   "moznosti": [
+    "10 let",
+    "12,5 let",
+    "40 let"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 5s = 50, s = 10.",
+   "chyba": "Dohromady je to s + 4s = 5s."
+  }
+ },
+ "SLO_077": {
+  "kam": "Petrovy peníze označ P, Jan má 2P. Po předání 100 Kč má Jan o 100 méně a Petr o 100 víc.",
+  "svit": [
+   "2× více peněz",
+   "100 Kč",
+   "stejně"
+  ],
+  "zkus": {
+   "otazka": "Eva má 3× víc kuliček než Ida. Eva dá Idě 10 kuliček a mají stejně. Kolik kuliček měla Ida?",
+   "moznosti": [
+    "10",
+    "20",
+    "30"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 3i − 10 = i + 10, i = 10.",
+   "chyba": "Eva ubude 10 a Idě 10 přibude."
+  }
+ },
+ "SLO_078": {
+  "kam": "Počet chlapců označ c, dívek je 30 − c. Součet bodů všech = 30 · 7,2 = 7c + 7,5 · (30 − c).",
+  "svit": [
+   "30 žáků",
+   "7,2 b",
+   "Chlapci 7 b",
+   "7,5 b"
+  ],
+  "zkus": {
+   "otazka": "Ve skupině 10 žáků je průměr 8 bodů. Kolik bodů mají všichni dohromady?",
+   "moznosti": [
+    "8",
+    "18",
+    "80"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 10 · 8 = 80.",
+   "chyba": "Součet = průměr · počet."
+  }
+ },
+ "SLO_046": {
+  "kam": "Sečti oba nákupy (dostaneš cenu 8 jablek a 8 hrušek) a odečti je (rozdíl jablko − hruška).",
+  "svit": [
+   "5 jablek a 3 hrušky",
+   "37 Kč",
+   "3 jablka a 5 hrušek",
+   "35 Kč"
+  ],
+  "zkus": {
+   "otazka": "Jablko a hruška stojí dohromady 9 Kč, jablko je o 1 Kč dražší. Kolik stojí hruška?",
+   "moznosti": [
+    "4 Kč",
+    "5 Kč",
+    "8 Kč"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 2h + 1 = 9, h = 4 Kč.",
+   "chyba": "Hruška h, jablko h + 1."
+  }
+ },
+ "SLO_047": {
+  "kam": "Cenu dětské vstupenky označ c. Dospělá je 2c, takže jeden dospělý stojí jako dvě děti.",
+  "svit": [
+   "2× cena dětské",
+   "2 dospělé a 3 děti",
+   "350 Kč"
+  ],
+  "zkus": {
+   "otazka": "Dospělá vstupenka je 2× dražší než dětská. 2 dospělí a 1 dítě zaplatí 200 Kč. Dětská cena?",
+   "moznosti": [
+    "40 Kč",
+    "80 Kč",
+    "100 Kč"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 4c + c = 5c = 200, c = 40 Kč.",
+   "chyba": "Dospělí jsou 2 · 2c = 4c."
+  },
+  "kroky": [
+   "Dětská vstupenka c, dospělá 2c.",
+   "2 dospělí a 3 děti: 2 · 2c + 3c = 7c = 350.",
+   "c = 350 : 7 = 50 Kč."
+  ]
+ },
+ "SLO_056": {
+  "kam": "Počet gólů v 1. zápase označ g. Ve 2. zápase padl o gól víc a dohromady byly 3 góly.",
+  "svit": [
+   "3 góly",
+   "o 1 gól méně"
+  ],
+  "zkus": {
+   "otazka": "Za 2 zápasy dal tým 7 gólů, ve 2. zápase o 3 víc než v 1. Kolik gólů padlo v 1. zápase?",
+   "moznosti": [
+    "2",
+    "4",
+    "5"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 2g + 3 = 7, g = 2.",
+   "chyba": "1. zápas g, 2. zápas g + 3."
+  }
+ },
+ "SLO_059": {
+  "kam": "Cenu dětské vstupenky označ c, dospělá je c + 60. Dohromady 180.",
+  "svit": [
+   "180 Kč",
+   "o 60 Kč dražší"
+  ],
+  "zkus": {
+   "otazka": "Dvě vstupenky stojí dohromady 150 Kč, jedna je o 50 Kč dražší. Kolik stojí levnější?",
+   "moznosti": [
+    "50 Kč",
+    "75 Kč",
+    "100 Kč"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 2c + 50 = 150, c = 50 Kč.",
+   "chyba": "Levnější c, dražší c + 50."
+  },
+  "kroky": [
+   "Dětská c, dospělá c + 60.",
+   "c + (c + 60) = 180, tedy 2c = 120.",
+   "c = 60 Kč (dospělá 120 Kč)."
+  ]
+ },
+ "SLO_060": {
+  "kam": "Prodej 1. dne označ d. Další dny jsou d + 20 a d + 40. Součet je 480 kg.",
+  "svit": [
+   "3 dnech",
+   "480 kg",
+   "o 20 kg více"
+  ],
+  "zkus": {
+   "otazka": "Za 3 dny prodali 90 kg, každý den o 10 kg víc než předchozí. Kolik 1. den?",
+   "moznosti": [
+    "10 kg",
+    "20 kg",
+    "30 kg"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3d + 30 = 90, d = 20.",
+   "chyba": "Dny jsou d, d + 10, d + 20."
+  },
+  "kroky": [
+   "1. den d, 2. den d + 20, 3. den d + 40.",
+   "d + (d + 20) + (d + 40) = 3d + 60 = 480.",
+   "3d = 420, d = 140 kg."
+  ]
+ },
+ "SLO_061": {
+  "kam": "Číslo označ x. „O 3 větší než jeho polovina“ zapiš jako x/2 + 3.",
+  "svit": [
+   "o 3 větší",
+   "polovina"
+  ],
+  "zkus": {
+   "otazka": "Číslo je o 6 větší než jeho třetina. Jaké je to číslo?",
+   "moznosti": [
+    "9",
+    "12",
+    "18"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 9 = 3 + 6.",
+   "chyba": "x = x/3 + 6, tedy 2x/3 = 6."
+  }
+ },
+ "SLO_062": {
+  "kam": "Dvě po sobě jdoucí čísla jsou n a n + 1. Hledej dvě sousední čísla se součinem 72 (pomůže odmocnina z 72).",
+  "svit": [
+   "po sobě jdoucích",
+   "72"
+  ],
+  "zkus": {
+   "otazka": "Součin dvou po sobě jdoucích přirozených čísel je 30. Jaká jsou?",
+   "moznosti": [
+    "2 a 15",
+    "3 a 10",
+    "5 a 6"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 5 · 6 = 30.",
+   "chyba": "Po sobě jdoucí čísla se liší o 1."
+  }
+ },
+ "SLO_063": {
+  "kam": "Šířku označ x, délka je x + 7. Obsah x · (x + 7) = 60. Zkus dvojice čísel s rozdílem 7 a součinem 60.",
+  "svit": [
+   "60 cm²",
+   "o 7 cm větší"
+  ],
+  "zkus": {
+   "otazka": "Obdélník má obsah 24 cm² a délka je o 2 cm větší než šířka. Rozměry?",
+   "moznosti": [
+    "2 × 12 cm",
+    "3 × 8 cm",
+    "4 × 6 cm"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 4 · 6 = 24 a 6 − 4 = 2.",
+   "chyba": "Hledej součin 24 s rozdílem 2."
+  },
+  "kroky": [
+   "Šířka x, délka x + 7: x · (x + 7) = 60.",
+   "Hledáme dvě čísla s rozdílem 7 a součinem 60: 5 · 12 = 60.",
+   "Šířka 5 cm, délka 12 cm."
+  ]
+ },
+ "SLO_064": {
+  "kam": "Číslo označ x: x² + 3x = 40. Zkoušej malá kladná čísla, nebo vyřeš kvadratickou rovnici.",
+  "svit": [
+   "čtverce čísla",
+   "trojnásobku",
+   "40"
+  ],
+  "zkus": {
+   "otazka": "Součet čtverce čísla a dvojnásobku téhož čísla je 15. Jaké je kladné číslo?",
+   "moznosti": [
+    "3",
+    "5",
+    "7,5"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 9 + 6 = 15.",
+   "chyba": "Dosaď a zkontroluj: x² + 2x = 15."
+  },
+  "kroky": [
+   "Rovnice: x² + 3x = 40, tedy x² + 3x − 40 = 0.",
+   "Rozklad: (x + 8)(x − 5) = 0, kořeny 5 a −8.",
+   "Kladné číslo je 5 (zkouška: 25 + 15 = 40)."
+  ]
+ },
+ "SLO_065": {
+  "kam": "Původní stranu označ x. Nový obdélník má strany x + 4 a x + 2 a obsah 120 m².",
+  "svit": [
+   "o 4 m",
+   "o 2 m",
+   "120 m²"
+  ],
+  "zkus": {
+   "otazka": "Čtverec o straně x se v jednom směru prodlouží o 1 m a ve druhém o 2 m, obsah je 30 m². Původní strana?",
+   "moznosti": [
+    "3 m",
+    "4 m",
+    "5 m"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 5 · 6 = 30.",
+   "chyba": "Strany jsou x + 1 a x + 2."
+  },
+  "kroky": [
+   "Rovnice: (x + 4) · (x + 2) = 120.",
+   "Hledáme dvě čísla s rozdílem 2 a součinem 120: 12 · 10 = 120, tedy x + 4 = 12.",
+   "x = 8 m (zkouška: 12 · 10 = 120)."
+  ]
+ },
+ "SLO_076": {
+  "kam": "Počet dospělých označ d, dětí je 60 − d. Tržba = 50 · d + 30 · (60 − d).",
+  "svit": [
+   "60 vstupenek",
+   "50 Kč",
+   "30 Kč",
+   "2400 Kč"
+  ],
+  "zkus": {
+   "otazka": "Prodáno 10 vstupenek po 40 Kč a po 20 Kč, tržba 300 Kč. Kolik bylo vstupenek za 40 Kč?",
+   "moznosti": [
+    "5",
+    "7,5",
+    "10"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 40d + 20(10 − d) = 300, d = 5.",
+   "chyba": "Dražších d, levnějších 10 − d."
+  },
+  "kroky": [
+   "Dospělých d, dětí 60 − d.",
+   "50d + 30 · (60 − d) = 2 400, tedy 20d + 1 800 = 2 400.",
+   "20d = 600, d = 30 dospělých."
+  ]
+ },
+ "SLO_054": {
+  "kam": "Průměr = součet všech věků : počet lidí. Lidí je 5.",
+  "svit": [
+   "80 let",
+   "třem dětem",
+   "30 let"
+  ],
+  "zkus": {
+   "otazka": "Dvěma rodičům je dohromady 70 let, dvěma dětem dohromady 22 let. Průměrný věk rodiny?",
+   "moznosti": [
+    "23 let",
+    "30,67 let",
+    "46 let"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 92 : 4 = 23.",
+   "chyba": "Dělíš počtem lidí, ne počtem skupin."
+  }
+ },
+ "SLO_055": {
+  "kam": "Ptá se na chlapce. Dívky tvoří 60 %, chlapci zbytek do 100 %.",
+  "svit": [
+   "25 žáků",
+   "60 % dívek"
+  ],
+  "zkus": {
+   "otazka": "Ve třídě 20 žáků je 55 % dívek. Kolik je chlapců?",
+   "moznosti": [
+    "9",
+    "11",
+    "45"
+   ],
+   "spravna": 0,
+   "ok": "Ano: chlapci 45 %, 0,45 · 20 = 9.",
+   "chyba": "Spočítal jsi dívky. Chlapci jsou zbytek do 100 %."
+  }
+ },
+ "SLO_036": {
+  "kam": "Spočítej cenu každého druhu zvlášť (kilogramy · cena za kg) a sečti.",
+  "svit": [
+   "25, 30 a 40 Kč/kg",
+   "2 kg prvního, 3 kg druhého, 1 kg třetího"
+  ],
+  "zkus": {
+   "otazka": "Koupíme 2 kg jablek za 20 Kč/kg a 1 kg hrušek za 35 Kč/kg. Kolik zaplatíme?",
+   "moznosti": [
+    "55 Kč",
+    "75 Kč",
+    "110 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 40 + 35 = 75 Kč.",
+   "chyba": "Každý druh zvlášť: kg · cena, pak sečti."
+  }
+ },
+ "SLO_026": {
+  "kam": "Kilometry převeď na metry. Každá otáčka posune kolo o jeden obvod.",
+  "svit": [
+   "2 m",
+   "10 km"
+  ],
+  "zkus": {
+   "otazka": "Kolo má obvod 1,5 m. Kolik otáček udělá na 3 km?",
+   "moznosti": [
+    "2",
+    "2 000",
+    "4 500"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3 000 m : 1,5 m = 2 000.",
+   "chyba": "Nejdřív km na metry (· 1 000), pak : obvod."
+  }
+ },
+ "SLO_029": {
+  "kam": "Obsah je délka krát šířka. Prodloužení o 20 % je násobení 1,2, zúžení o 10 % násobení 0,9.",
+  "svit": [
+   "o 20 %",
+   "o 10 %"
+  ],
+  "zkus": {
+   "otazka": "Délka i šířka obdélníku se zvětší o 10 %. Jak se změní obsah?",
+   "moznosti": [
+    "o 10 %",
+    "o 20 %",
+    "o 21 %"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1,1 · 1,1 = 1,21.",
+   "chyba": "Změny délky a šířky se násobí, nesčítají."
+  },
+  "kroky": [
+   "Nová délka 1,2a, nová šířka 0,9b.",
+   "Nový obsah: 1,2a · 0,9b = 1,08ab.",
+   "Obsah je 108 % původního, zvětšil se o 8 % (ne o 10 %)."
+  ]
+ },
+ "SLO_030": {
+  "kam": "Druhý den se počítá z toho, co zbylo po prvním dni, ne z celé trasy.",
+  "svit": [
+   "60 km",
+   "2/5",
+   "1/3 zbytku"
+  ],
+  "zkus": {
+   "otazka": "Turisté mají ujít 40 km. První den ujdou 1/4 trasy. Kolik km zbývá?",
+   "moznosti": [
+    "10 km",
+    "30 km",
+    "36 km"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 1/4 ze 40 je 10, zbývá 30 km.",
+   "chyba": "Spočítej ušlou část a odečti ji od celé trasy."
+  }
+ },
+ "SLO_040": {
+  "kam": "Zisk porovnej s nákupní cenou: procenta se tu počítají ze 200 Kč.",
+  "svit": [
+   "200 Kč",
+   "280 Kč"
+  ],
+  "zkus": {
+   "otazka": "Zboží koupené za 500 Kč se prodává za 600 Kč. O kolik procent je prodejní cena vyšší než nákupní?",
+   "moznosti": [
+    "16,67 %",
+    "20 %",
+    "100 %"
+   ],
+   "spravna": 1,
+   "ok": "Ano: zisk 100 Kč, 100 : 500 = 0,2.",
+   "chyba": "Zisk vyděl nákupní cenou."
+  }
+ },
+ "SLO_050": {
+  "kam": "Cenu výrobku ber jako 1. Materiál je 0,6 a práce 0,4. Každou část zdraž zvlášť a sečti.",
+  "svit": [
+   "60 %",
+   "40 %",
+   "o 10 %",
+   "o 15 %"
+  ],
+  "zkus": {
+   "otazka": "Výrobek: materiál 50 %, práce 50 %. Materiál zdraží o 10 %, práce o 20 %. Nárůst ceny?",
+   "moznosti": [
+    "10 %",
+    "15 %",
+    "30 %"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 0,55 + 0,6 = 1,15.",
+   "chyba": "Každou část zdraž zvlášť podle jejího podílu, pak sečti."
+  }
+ },
+ "SLO_080": {
+  "kam": "Druhá sleva se počítá z už zlevněné ceny. Převeď slevy na násobení.",
+  "svit": [
+   "o 20 %",
+   "o dalších 10 %"
+  ],
+  "zkus": {
+   "otazka": "Zboží se zlevní o 10 % a pak o dalších 10 %. Celkové zlevnění?",
+   "moznosti": [
+    "1 %",
+    "19 %",
+    "20 %"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 0,9 · 0,9 = 0,81, sleva 19 %.",
+   "chyba": "Procenta se nesčítají, zbylé části ceny se násobí."
+  }
+ },
+ "SLO2_01": {
+  "kam": "Autem jezdí 15 % třídy a to je 6 žáků. Z toho zjisti, kolik žáků má celá třída. Podíl autobusu dopočítej do 100 %.",
+  "svit": [
+   "Autem jezdí do školy 6 žáků",
+   "autobusem nebo pěšky"
+  ],
+  "zkus": {
+   "otazka": "10 % třídy jsou 3 žáci. Kolik žáků má třída?",
+   "moznosti": [
+    "13",
+    "30",
+    "300"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 1 % je 0,3 žáka, 100 % je 30.",
+   "chyba": "Z části (3 žáci = 10 %) dopočítej celých 100 %."
+  }
+ },
+ "SLO2_02": {
+  "kam": "Z grafu sečti prodeje prvních tří čtvrtletí, spočítej jejich průměr a zvětši ho o 20 %. Nakonec sečti všechna čtyři čtvrtletí.",
+  "svit": [
+   "o 20 % více",
+   "průměr prvních tří čtvrtletí",
+   "za celý rok"
+  ],
+  "zkus": {
+   "otazka": "Průměr je 200 kol. Kolik je o 20 % více?",
+   "moznosti": [
+    "40",
+    "220",
+    "240"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 200 · 1,2 = 240.",
+   "chyba": "20 % z 200 je 40 a přičti je."
+  }
+ },
+ "SLO2_03": {
+  "kam": "Zdražení o 25 % a pak zlevnění o 20 % převeď na násobení. Co vyjde, když ta dvě čísla vynásobíš?",
+  "svit": [
+   "o 25 %",
+   "o 20 %",
+   "o 50 Kč",
+   "1 150 Kč"
+  ],
+  "zkus": {
+   "otazka": "Cena 1 000 Kč se zvýší o 25 % a pak sníží o 20 %. Kolik stojí?",
+   "moznosti": [
+    "950 Kč",
+    "1 000 Kč",
+    "1 050 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 1,25 · 0,8 = 1, cena se nezmění.",
+   "chyba": "Změny se násobí: 1,25 · 0,8."
+  }
+ },
+ "SLO2_16": {
+  "kam": "Cenu obou tarifů zapiš jako výraz s počtem minut x (paušál + cena za minutu · x) a polož je rovno.",
+  "svit": [
+   "dva tarify",
+   "stejně drahé"
+  ],
+  "zkus": {
+   "otazka": "Tarif A: 100 Kč + 2 Kč za minutu, tarif B: 200 Kč + 1 Kč za minutu. Při kolika minutách jsou stejně drahé?",
+   "moznosti": [
+    "50 minut",
+    "100 minut",
+    "300 minut"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 100 + 2x = 200 + x, x = 100.",
+   "chyba": "Polož ceny rovno a vyřeš rovnici."
+  }
+ },
+ "SLO2_17": {
+  "kam": "Druhá sleva se počítá z už zlevněné ceny a kupón se odečítá až nakonec. Ptá se na úsporu, ne na cenu.",
+  "svit": [
+   "12 000 Kč",
+   "o 15 %",
+   "o dalších 10 %",
+   "500 Kč"
+  ],
+  "zkus": {
+   "otazka": "Kolo za 10 000 Kč zlevní o 10 % a pak o dalších 10 %. Kolik stojí?",
+   "moznosti": [
+    "8 000 Kč",
+    "8 100 Kč",
+    "9 000 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 10 000 · 0,9 · 0,9 = 8 100 Kč.",
+   "chyba": "Druhá sleva je z ceny 9 000 Kč."
+  }
+ },
+ "SLO2_18": {
+  "kam": "Doplatek je zbytek ceny po záloze, tedy 70 %. Z něj zjisti celou cenu, zlevni ji o 10 % a spočítej 30 %.",
+  "svit": [
+   "zálohu 30 % ceny",
+   "14 700 Kč",
+   "o 10 % levnější"
+  ],
+  "zkus": {
+   "otazka": "Doplatek 70 % ceny je 7 000 Kč. Jaká je celá cena?",
+   "moznosti": [
+    "4 900 Kč",
+    "9 100 Kč",
+    "10 000 Kč"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1 % je 100 Kč, 100 % je 10 000 Kč.",
+   "chyba": "Doplatek je 70 %, ne 100 %."
+  }
+ },
+ "SLO3_19": {
+  "kam": "Počet míst pro trenéry se nemění. Spočítej loňskou kapacitu (24 je osmina) a letošní (24 je 5 %), pak je odečti.",
+  "svit": [
+   "24 míst",
+   "jednu osminu",
+   "5 %"
+  ],
+  "zkus": {
+   "otazka": "10 míst je 5 % kapacity. Jaká je kapacita?",
+   "moznosti": [
+    "50",
+    "200",
+    "500"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 1 % jsou 2 místa, 100 % je 200.",
+   "chyba": "Část vyděl procenty a vynásob stem."
+  }
+ },
+ "SLO3_20": {
+  "kam": "Pšenice a žito mají v diagramu svůj podíl. Oves a ječmen jsou zbytek do 100 %. Kolik procent jsou dvě pětiny?",
+  "svit": [
+   "dvě pětiny"
+  ],
+  "zkus": {
+   "otazka": "Kolik procent jsou tři pětiny?",
+   "moznosti": [
+    "30 %",
+    "35 %",
+    "60 %"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 3/5 = 0,6 = 60 %.",
+   "chyba": "Jedna pětina je 20 %."
+  }
+ },
+ "SLO3_21": {
+  "kam": "Nejdřív zjisti celkovou hmotnost: oves a ječmen tvoří zbytek do 100 %. Pak spočítej žito a pšenici z jejich procent.",
+  "svit": [
+   "48 tun ovsa",
+   "42 tun ječmene",
+   "1 : 2"
+  ],
+  "zkus": {
+   "otazka": "Žita je 30 t, pšenice 90 t. Jaký je poměr žita k pšenici?",
+   "moznosti": [
+    "1 : 3",
+    "1 : 2",
+    "3 : 1"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 30 : 90 = 1 : 3.",
+   "chyba": "Pořadí je žito : pšenice a zkrať."
+  }
+ },
+ "SLO3_22": {
+  "kam": "Oves a ječmen dohromady tvoří zbytek do 100 %. Z jejich hmotnosti zjisti celek a porovnej ho s 210 t.",
+  "svit": [
+   "48 tun ovsa",
+   "42 tun ječmene",
+   "210 tun"
+  ],
+  "zkus": {
+   "otazka": "90 t je 30 % nákladu. Kolik tun má celý náklad?",
+   "moznosti": [
+    "120 t",
+    "270 t",
+    "300 t"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 90 : 0,3 = 300 t.",
+   "chyba": "Část vyděl podílem (30 % = 0,3)."
+  }
+ },
+ "SLO3_23": {
+  "kam": "Počty chlapců a dívek zapiš jako 2k a 3k. Po změně (chlapci + 3, dívky − 2) se mají rovnat.",
+  "svit": [
+   "2 : 3",
+   "3 noví chlapci",
+   "2 dívky"
+  ],
+  "zkus": {
+   "otazka": "Chlapců a dívek je v poměru 1 : 2, celkem 12 žáků. Kolik je dívek?",
+   "moznosti": [
+    "4",
+    "6",
+    "8"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 3 díly po 4, dívky 2 díly.",
+   "chyba": "Dílů je 1 + 2 = 3."
+  }
+ },
+ "SLO3_25": {
+  "kam": "Celá stezka je x. Eva ušla jen část a ptá se na zbytek do celku.",
+  "svit": [
+   "pět šestin"
+  ],
+  "zkus": {
+   "otazka": "Cesta má délku x, ujdeš tři čtvrtiny. Který výraz udává zbytek?",
+   "moznosti": [
+    "3x/4",
+    "x/3",
+    "x/4"
+   ],
+   "spravna": 2,
+   "ok": "Ano: x − 3x/4 = x/4.",
+   "chyba": "Zbytek = celek − ušlá část."
+  },
+  "kroky": [
+   "Ke studánce ušla 5/6 délky stezky: 5/6 · x = 5x/6.",
+   "Zbytek je celá délka minus ušlý úsek: x − 5x/6.",
+   "x − 5x/6 = x/6. Správně je A)."
+  ]
+ },
+ "SLO3_26": {
+  "kam": "Celou délku stezky označ x. Zapiš, kde Eva klíče našla (5/6 x minus čtvrtina z toho), a že odtud zbývalo 9 km.",
+  "svit": [
+   "pět šestin",
+   "o čtvrtinu vzdálenosti",
+   "9 km"
+  ],
+  "zkus": {
+   "otazka": "Stezka měří 24 km. Kolik km je 5/6 z ní?",
+   "moznosti": [
+    "4 km",
+    "20 km",
+    "28,8 km"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 24 : 6 · 5 = 20 km.",
+   "chyba": "Vyděl jmenovatelem a vynásob čitatelem."
+  }
+ },
+ "SLO3_27": {
+  "kam": "Postupuj sekundu po sekundě: každou sekundu +2, v násobcích 3 ještě +6, v násobcích 4 ještě −8.",
+  "svit": [
+   "2 kuličky",
+   "6 kuliček",
+   "8 kuliček",
+   "12. sekundy"
+  ],
+  "zkus": {
+   "otazka": "Kolik kuliček je v nádobě na konci 4. sekundy?",
+   "moznosti": [
+    "6",
+    "8",
+    "14"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 2, 4, 12, pak 14 − 8 = 6.",
+   "chyba": "Ve 3. sekundě přidá i robot B, ve 4. odebere robot C."
+  }
+ },
+ "SLO3_28": {
+  "kam": "Pokračuj v počítání po sekundách. Hlídej, kdy nastanou akce B (násobky 3) a C (násobky 4).",
+  "svit": [
+   "přesáhl 30"
+  ],
+  "zkus": {
+   "otazka": "Kolik kuliček je v nádobě na konci 6. sekundy?",
+   "moznosti": [
+    "10",
+    "16",
+    "22"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2, 4, 12, 6, 8, 16.",
+   "chyba": "V 6. sekundě přidá robot A i robot B."
+  }
+ },
+ "SLO3_29": {
+  "kam": "Poplatek se platí jednou za rok, vstupné za každý vstup zvlášť. Kolik zaplatí za x vstupů?",
+  "svit": [
+   "800 Kč",
+   "za každý vstup platí 90 Kč"
+  ],
+  "zkus": {
+   "otazka": "Roční poplatek je 500 Kč a vstup 50 Kč. Kolik zaplatíš za 10 vstupů?",
+   "moznosti": [
+    "550 Kč",
+    "1 000 Kč",
+    "5 500 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 500 + 10 · 50 = 1 000 Kč.",
+   "chyba": "Poplatek jen jednou, vstupné · počet vstupů."
+  },
+  "kroky": [
+   "Jednorázový poplatek: 800 Kč (jen jednou).",
+   "Za x vstupů po 90 Kč: 90 · x = 90x Kč.",
+   "Celkem 800 + 90x. Správně je B)."
+  ]
+ },
+ "SLO3_30": {
+  "kam": "Počet vstupů označ x. Zapiš, kolik zaplatil Tomáš (poplatek + vstupy) a kolik Lucie, a že Lucie zaplatila o 700 Kč víc.",
+  "svit": [
+   "800 Kč",
+   "90 Kč",
+   "150 Kč",
+   "o 700 Kč více"
+  ],
+  "zkus": {
+   "otazka": "Tomáš zaplatí 800 + 90x Kč, Lucie 150x Kč. Kolik zaplatí Lucie za 10 vstupů?",
+   "moznosti": [
+    "1 500 Kč",
+    "1 700 Kč",
+    "2 300 Kč"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 150 · 10 = 1 500 Kč.",
+   "chyba": "Lucie platí jen vstupné, žádný poplatek."
+  }
+ },
+ "t03_02": {
+  "kam": "Ptá se na chybějící. Nejdřív zjisti, kolik žáků chybělo, pak kolik procent je to ze 40.",
+  "svit": [
+   "40 žáků",
+   "24"
+  ],
+  "zkus": {
+   "otazka": "Ze 20 žáků bylo 15 přítomno. Kolik procent žáků chybělo?",
+   "moznosti": [
+    "5 %",
+    "25 %",
+    "75 %"
+   ],
+   "spravna": 1,
+   "ok": "Ano: chybělo 5 z 20, to je 25 %.",
+   "chyba": "Spočítal jsi přítomné. Chybějící = všichni − přítomní."
+  },
+  "kroky": [
+   "Chybělo 40 − 24 = 16 žáků.",
+   "Podíl chybějících: 16 : 40 = 0,4.",
+   "0,4 · 100 = 40 %."
+  ]
+ },
+ "t03_11": {
+  "kam": "Druhé zdražení se počítá z už zdražené ceny. Zvol původní cenu 100 a počítej postupně.",
+  "svit": [
+   "o 10 % a pak ještě o 10 %"
+  ],
+  "zkus": {
+   "otazka": "Cena vzrostla o 20 % a pak ještě o 20 %. O kolik procent celkem?",
+   "moznosti": [
+    "20 %",
+    "40 %",
+    "44 %"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1,2 · 1,2 = 1,44.",
+   "chyba": "Procenta se nesčítají, změny se násobí."
+  }
+ },
+ "t03_16": {
+  "kam": "Složené úročení: druhý rok se úročí i úrok z prvního roku. Každý rok násob 1,05.",
+  "svit": [
+   "10 000 Kč",
+   "2 roky",
+   "5 %"
+  ],
+  "zkus": {
+   "otazka": "Vklad 1 000 Kč na 10 % ročně, složeně na 2 roky. Kolik bude na účtu?",
+   "moznosti": [
+    "1 100 Kč",
+    "1 200 Kč",
+    "1 210 Kč"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1 000 · 1,1 · 1,1 = 1 210 Kč.",
+   "chyba": "Druhý rok se úročí i úrok z prvního roku."
+  },
+  "kroky": [
+   "Každý rok se částka zvětší na 105 %, tedy násobí 1,05.",
+   "Po 1. roce: 10 000 · 1,05 = 10 500 Kč.",
+   "Po 2. roce: 10 500 · 1,05 = 11 025 Kč."
+  ]
+ },
+ "t03_17": {
+  "kam": "Znáš část (1,2 g), která tvoří 0,8 ‰ celku. Hledáš celek: nejdřív 1 ‰, pak celých 1 000 ‰.",
+  "svit": [
+   "0,8 ‰",
+   "1,2 gramu"
+  ],
+  "zkus": {
+   "otazka": "2 g jsou 4 ‰ celku. Kolik gramů je celek?",
+   "moznosti": [
+    "8 g",
+    "50 g",
+    "500 g"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1 ‰ je 0,5 g, celek 1 000 · 0,5 = 500 g.",
+   "chyba": "Promile je tisícina, celek je 1 000 ‰."
+  }
+ },
+ "t03_18": {
+  "kam": "Každý rok zbyde 85 % hodnoty z předchozího roku. Násob 0,85 třikrát.",
+  "svit": [
+   "15 %",
+   "400 000 Kč",
+   "3 letech"
+  ],
+  "zkus": {
+   "otazka": "Auto za 100 000 Kč ztrácí ročně 20 % hodnoty. Hodnota po 2 letech?",
+   "moznosti": [
+    "60 000 Kč",
+    "64 000 Kč",
+    "80 000 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 100 000 · 0,8 · 0,8 = 64 000 Kč.",
+   "chyba": "Druhý rok ztratí 20 % z už nižší hodnoty."
+  }
+ },
+ "t03_19": {
+  "kam": "Obě slevy převeď na násobení (0,8 a 0,75) a zjisti, kolik procent původní ceny zbude.",
+  "svit": [
+   "20 % a 25 %",
+   "480 Kč"
+  ],
+  "zkus": {
+   "otazka": "Po dvou slevách 50 % a 20 % stojí zboží 400 Kč. Jaká byla původní cena?",
+   "moznosti": [
+    "571,43 Kč",
+    "1 000 Kč",
+    "1 333,33 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 0,5 · 0,8 = 0,4 a 400 : 0,4 = 1 000 Kč.",
+   "chyba": "Slevy se nesčítají; zbylé části ceny vynásob."
+  }
+ },
+ "t03_20": {
+  "kam": "Zlevnění se počítá z už zdražené ceny. Zvol původní cenu 100 a počítej postupně.",
+  "svit": [
+   "zvýšila cenu o 20 %",
+   "snížila o 20 %"
+  ],
+  "zkus": {
+   "otazka": "Cena 200 Kč se zvýší o 10 % a pak sníží o 10 %. Kolik stojí?",
+   "moznosti": [
+    "198 Kč",
+    "200 Kč",
+    "202 Kč"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 200 · 1,1 · 0,9 = 198 Kč.",
+   "chyba": "Snížení je z vyšší ceny, proto ubere víc."
+  }
+ }
+}

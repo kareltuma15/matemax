@@ -1,0 +1,3935 @@
+{
+ "MOC_001": {
+  "kam": "Exponent 2 říká, kolikrát se základ 2 násobí sám sebou.",
+  "svit": [
+   "2^{2}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $3^{2}$.",
+   "moznosti": [
+    "3",
+    "6",
+    "9"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $3 \\cdot 3 = 9$.",
+   "chyba": "Na druhou znamená 2× stejný činitel, ne 3 · 2."
+  },
+  "kroky": [
+   "$2^{2}$ znamená dva stejné činitele: $2 \\cdot 2$.",
+   "Základ násobíme sám sebou. Exponent 2 neříká „krát dva“.",
+   "$2 \\cdot 2 = 4$, tedy $2^{2} = 4$."
+  ]
+ },
+ "MOC_002": {
+  "kam": "Exponent 2 říká, kolikrát se základ 3 násobí sám sebou. Není to 3 · 2.",
+  "svit": [
+   "3^{2}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $4^{2}$.",
+   "moznosti": [
+    "4",
+    "8",
+    "16"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $4 \\cdot 4 = 16$.",
+   "chyba": "Na druhou znamená 2× stejný činitel, ne 4 · 2."
+  },
+  "kroky": [
+   "$3^{2}$ znamená dva stejné činitele: $3 \\cdot 3$.",
+   "Základ násobíme sám sebou. Exponent 2 neříká „krát dva“.",
+   "$3 \\cdot 3 = 9$, tedy $3^{2} = 9$."
+  ]
+ },
+ "MOC_003": {
+  "kam": "Exponent 2 říká, kolikrát se základ 4 násobí sám sebou. Není to 4 · 2.",
+  "svit": [
+   "4^{2}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $5^{2}$.",
+   "moznosti": [
+    "5",
+    "10",
+    "25"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $5 \\cdot 5 = 25$.",
+   "chyba": "Na druhou znamená 2× stejný činitel, ne 5 · 2."
+  },
+  "kroky": [
+   "$4^{2}$ znamená dva stejné činitele: $4 \\cdot 4$.",
+   "Základ násobíme sám sebou. Exponent 2 neříká „krát dva“.",
+   "$4 \\cdot 4 = 16$, tedy $4^{2} = 16$."
+  ]
+ },
+ "MOC_004": {
+  "kam": "Exponent 2 říká, kolikrát se základ 5 násobí sám sebou. Není to 5 · 2.",
+  "svit": [
+   "5^{2}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $6^{2}$.",
+   "moznosti": [
+    "6",
+    "12",
+    "36"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $6 \\cdot 6 = 36$.",
+   "chyba": "Na druhou znamená 2× stejný činitel, ne 6 · 2."
+  },
+  "kroky": [
+   "$5^{2}$ znamená dva stejné činitele: $5 \\cdot 5$.",
+   "Základ násobíme sám sebou. Exponent 2 neříká „krát dva“.",
+   "$5 \\cdot 5 = 25$, tedy $5^{2} = 25$."
+  ]
+ },
+ "MOC_005": {
+  "kam": "Exponent 2 říká, kolikrát se základ 6 násobí sám sebou. Není to 6 · 2.",
+  "svit": [
+   "6^{2}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $7^{2}$.",
+   "moznosti": [
+    "7",
+    "14",
+    "49"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $7 \\cdot 7 = 49$.",
+   "chyba": "Na druhou znamená 2× stejný činitel, ne 7 · 2."
+  },
+  "kroky": [
+   "$6^{2}$ znamená dva stejné činitele: $6 \\cdot 6$.",
+   "Základ násobíme sám sebou. Exponent 2 neříká „krát dva“.",
+   "$6 \\cdot 6 = 36$, tedy $6^{2} = 36$."
+  ]
+ },
+ "MOC_006": {
+  "kam": "Exponent 2 říká, kolikrát se základ 7 násobí sám sebou. Není to 7 · 2.",
+  "svit": [
+   "7^{2}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $8^{2}$.",
+   "moznosti": [
+    "8",
+    "16",
+    "64"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $8 \\cdot 8 = 64$.",
+   "chyba": "Na druhou znamená 2× stejný činitel, ne 8 · 2."
+  },
+  "kroky": [
+   "$7^{2}$ znamená dva stejné činitele: $7 \\cdot 7$.",
+   "Základ násobíme sám sebou. Exponent 2 neříká „krát dva“.",
+   "$7 \\cdot 7 = 49$, tedy $7^{2} = 49$."
+  ]
+ },
+ "MOC_007": {
+  "kam": "Exponent 2 říká, kolikrát se základ 10 násobí sám sebou. Není to 10 · 2.",
+  "svit": [
+   "10^{2}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $10^{3}$.",
+   "moznosti": [
+    "30",
+    "100",
+    "1 000"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $10 \\cdot 10 \\cdot 10 = 1000$.",
+   "chyba": "Na třetí znamená 3× stejný činitel, ne 10 · 3."
+  },
+  "kroky": [
+   "$10^{2}$ znamená dva stejné činitele: $10 \\cdot 10$.",
+   "Základ násobíme sám sebou. Exponent 2 neříká „krát dva“.",
+   "$10 \\cdot 10 = 100$, tedy $10^{2} = 100$."
+  ]
+ },
+ "MOC_016": {
+  "kam": "Exponent 3 říká, kolikrát se základ 2 násobí sám sebou. Není to 2 · 3.",
+  "svit": [
+   "2^{3}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $3^{3}$.",
+   "moznosti": [
+    "6",
+    "9",
+    "27"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $3 \\cdot 3 \\cdot 3 = 27$.",
+   "chyba": "Na třetí znamená 3× stejný činitel, ne 3 · 3."
+  },
+  "kroky": [
+   "$2^{3}$ znamená tři stejné činitele: $2 \\cdot 2 \\cdot 2$.",
+   "Násobíme postupně: $2 \\cdot 2 = 4$.",
+   "$4 \\cdot 2 = 8$, tedy $2^{3} = 8$."
+  ]
+ },
+ "MOC_017": {
+  "kam": "Exponent 3 říká, kolikrát se základ 3 násobí sám sebou.",
+  "svit": [
+   "3^{3}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $4^{3}$.",
+   "moznosti": [
+    "12",
+    "16",
+    "64"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $4 \\cdot 4 \\cdot 4 = 64$.",
+   "chyba": "Na třetí znamená 3× stejný činitel, ne 4 · 3."
+  },
+  "kroky": [
+   "$3^{3}$ znamená tři stejné činitele: $3 \\cdot 3 \\cdot 3$.",
+   "Násobíme postupně: $3 \\cdot 3 = 9$.",
+   "$9 \\cdot 3 = 27$, tedy $3^{3} = 27$."
+  ]
+ },
+ "MOC_018": {
+  "kam": "Exponent 4 říká, kolikrát se základ 2 násobí sám sebou. Není to 2 · 4.",
+  "svit": [
+   "2^{4}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $3^{4}$.",
+   "moznosti": [
+    "12",
+    "27",
+    "81"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $3 \\cdot 3 \\cdot 3 \\cdot 3 = 81$.",
+   "chyba": "Na čtvrtou znamená 4× stejný činitel, ne 3 · 4."
+  },
+  "kroky": [
+   "$2^{4}$ znamená čtyři stejné činitele: $2 \\cdot 2 \\cdot 2 \\cdot 2$.",
+   "Násobíme postupně: $2 \\cdot 2 = 4$, $4 \\cdot 2 = 8$.",
+   "$8 \\cdot 2 = 16$, tedy $2^{4} = 16$."
+  ]
+ },
+ "MOC_019": {
+  "kam": "Mocní se celá závorka i s mínusem. Spočítej, kolik mínusů se násobí: sudý počet rozhodne o znaménku.",
+  "svit": [
+   "(-3)^{2}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $(-4)^{2}$.",
+   "moznosti": [
+    "−16",
+    "−8",
+    "16"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $(-4) \\cdot (-4) = 16$.",
+   "chyba": "Sudý počet mínusů dá plus, lichý počet mínus. Na druhou je sudý."
+  },
+  "kroky": [
+   "$(-3)^{2}$ znamená dva stejné činitele: $(-3) \\cdot (-3)$.",
+   "Násobíme dvě záporná čísla, mínus krát mínus dává plus.",
+   "$(-3) \\cdot (-3) = 9$, tedy $(-3)^{2} = 9$."
+  ]
+ },
+ "MOC_020": {
+  "kam": "Mocní se celá závorka i s mínusem. Spočítej, kolik mínusů se násobí: lichý počet rozhodne o znaménku.",
+  "svit": [
+   "(-2)^{3}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $(-3)^{3}$.",
+   "moznosti": [
+    "−27",
+    "−9",
+    "27"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $(-3) \\cdot (-3) \\cdot (-3) = -27$.",
+   "chyba": "Sudý počet mínusů dá plus, lichý počet mínus. Na třetí je lichý."
+  },
+  "kroky": [
+   "$(-2)^{3}$ znamená tři stejné činitele: $(-2) \\cdot (-2) \\cdot (-2)$.",
+   "Násobíme postupně: $(-2) \\cdot (-2) = 4$.",
+   "$4 \\cdot (-2) = -8$, tedy $(-2)^{3} = -8$."
+  ]
+ },
+ "MOC_027": {
+  "kam": "Exponent 5 říká, kolikrát se základ 2 násobí sám sebou. Není to 2 · 5.",
+  "svit": [
+   "2^{5}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $3^{5}$.",
+   "moznosti": [
+    "15",
+    "81",
+    "243"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $3 \\cdot 3 \\cdot 3 \\cdot 3 \\cdot 3 = 243$.",
+   "chyba": "Na pátou znamená 5× stejný činitel, ne 3 · 5."
+  },
+  "kroky": [
+   "$2^{5}$ znamená 5 stejných činitelů: $2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2$.",
+   "Násobíme postupně: $2 \\cdot 2 = 4$, $4 \\cdot 2 = 8$, $8 \\cdot 2 = 16$.",
+   "$16 \\cdot 2 = 32$, tedy $2^{5} = 32$."
+  ]
+ },
+ "MOC_032": {
+  "kam": "Exponent 10 říká, kolikrát se základ 2 násobí sám sebou. Není to 2 · 10.",
+  "svit": [
+   "2^{10}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $2^{9}$.",
+   "moznosti": [
+    "18",
+    "256",
+    "512"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 = 512$.",
+   "chyba": "Na devátou znamená 9× stejný činitel, ne 2 · 9."
+  },
+  "kroky": [
+   "$2^{10}$ znamená 10 stejných činitelů: $2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2$.",
+   "Násobíme postupně: $2 \\cdot 2 = 4$, $4 \\cdot 2 = 8$, $8 \\cdot 2 = 16$, $16 \\cdot 2 = 32$, $32 \\cdot 2 = 64$, $64 \\cdot 2 = 128$, $128 \\cdot 2 = 256$, $256 \\cdot 2 = 512$.",
+   "$512 \\cdot 2 = 1024$, tedy $2^{10} = 1024$."
+  ]
+ },
+ "MOC_033": {
+  "kam": "Exponent 4 říká, kolikrát se základ 3 násobí sám sebou. Není to 3 · 4.",
+  "svit": [
+   "3^{4}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $4^{4}$.",
+   "moznosti": [
+    "16",
+    "64",
+    "256"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $4 \\cdot 4 \\cdot 4 \\cdot 4 = 256$.",
+   "chyba": "Na čtvrtou znamená 4× stejný činitel, ne 4 · 4."
+  },
+  "kroky": [
+   "$3^{4}$ znamená čtyři stejné činitele: $3 \\cdot 3 \\cdot 3 \\cdot 3$.",
+   "Násobíme postupně: $3 \\cdot 3 = 9$, $9 \\cdot 3 = 27$.",
+   "$27 \\cdot 3 = 81$, tedy $3^{4} = 81$."
+  ]
+ },
+ "MOC_041": {
+  "kam": "Exponent 3 říká, kolikrát se základ 4 násobí sám sebou. Není to 4 · 3.",
+  "svit": [
+   "4^{3}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $5^{3}$.",
+   "moznosti": [
+    "15",
+    "25",
+    "125"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $5 \\cdot 5 \\cdot 5 = 125$.",
+   "chyba": "Na třetí znamená 3× stejný činitel, ne 5 · 3."
+  },
+  "kroky": [
+   "$4^{3}$ znamená tři stejné činitele: $4 \\cdot 4 \\cdot 4$.",
+   "Násobíme postupně: $4 \\cdot 4 = 16$.",
+   "$16 \\cdot 4 = 64$, tedy $4^{3} = 64$."
+  ]
+ },
+ "MOC_042": {
+  "kam": "Mocní se celá závorka i s mínusem. Spočítej, kolik mínusů se násobí: sudý počet rozhodne o znaménku.",
+  "svit": [
+   "(−4)^{2}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $(-5)^{2}$.",
+   "moznosti": [
+    "−25",
+    "−10",
+    "25"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $(-5) \\cdot (-5) = 25$.",
+   "chyba": "Sudý počet mínusů dá plus, lichý počet mínus. Na druhou je sudý."
+  },
+  "kroky": [
+   "$(−4)^{2}$ znamená dva stejné činitele: $(-4) \\cdot (-4)$.",
+   "Násobíme dvě záporná čísla, mínus krát mínus dává plus.",
+   "$(-4) \\cdot (-4) = 16$, tedy $(−4)^{2} = 16$."
+  ]
+ },
+ "MOC_051": {
+  "kam": "Exponent 7 říká, kolikrát se základ 2 násobí sám sebou. Není to 2 · 7.",
+  "svit": [
+   "2^{7}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $3^{7}$.",
+   "moznosti": [
+    "21",
+    "729",
+    "2 187"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $3 \\cdot 3 \\cdot 3 \\cdot 3 \\cdot 3 \\cdot 3 \\cdot 3 = 2187$.",
+   "chyba": "Na sedmou znamená 7× stejný činitel, ne 3 · 7."
+  },
+  "kroky": [
+   "$2^{7}$ znamená 7 stejných činitelů: $2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2$.",
+   "Násobíme postupně: $2 \\cdot 2 = 4$, $4 \\cdot 2 = 8$, $8 \\cdot 2 = 16$, $16 \\cdot 2 = 32$, $32 \\cdot 2 = 64$.",
+   "$64 \\cdot 2 = 128$, tedy $2^{7} = 128$."
+  ]
+ },
+ "MOC_052": {
+  "kam": "Exponent 8 říká, kolikrát se základ 2 násobí sám sebou. Není to 2 · 8.",
+  "svit": [
+   "2^{8}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $2^{7}$.",
+   "moznosti": [
+    "14",
+    "64",
+    "128"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 = 128$.",
+   "chyba": "Na sedmou znamená 7× stejný činitel, ne 2 · 7."
+  },
+  "kroky": [
+   "$2^{8}$ znamená 8 stejných činitelů: $2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2$.",
+   "Násobíme postupně: $2 \\cdot 2 = 4$, $4 \\cdot 2 = 8$, $8 \\cdot 2 = 16$, $16 \\cdot 2 = 32$, $32 \\cdot 2 = 64$, $64 \\cdot 2 = 128$.",
+   "$128 \\cdot 2 = 256$, tedy $2^{8} = 256$."
+  ]
+ },
+ "MOC_054": {
+  "kam": "Mocní se celá závorka i s mínusem. Spočítej, kolik mínusů se násobí: sudý počet rozhodne o znaménku.",
+  "svit": [
+   "(−2)^{4}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $(-3)^{4}$.",
+   "moznosti": [
+    "−81",
+    "−12",
+    "81"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $(-3) \\cdot (-3) \\cdot (-3) \\cdot (-3) = 81$.",
+   "chyba": "Sudý počet mínusů dá plus, lichý počet mínus. Na čtvrtou je sudý."
+  },
+  "kroky": [
+   "$(−2)^{4}$ znamená čtyři stejné činitele: $(-2) \\cdot (-2) \\cdot (-2) \\cdot (-2)$.",
+   "Násobíme postupně: $(-2) \\cdot (-2) = 4$, $4 \\cdot (-2) = -8$.",
+   "$(-8) \\cdot (-2) = 16$, tedy $(−2)^{4} = 16$."
+  ]
+ },
+ "MOC_055": {
+  "kam": "Mocní se celá závorka i s mínusem. Spočítej, kolik mínusů se násobí: sudý počet rozhodne o znaménku.",
+  "svit": [
+   "(−3)^{4}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $(-4)^{4}$.",
+   "moznosti": [
+    "−256",
+    "−16",
+    "256"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $(-4) \\cdot (-4) \\cdot (-4) \\cdot (-4) = 256$.",
+   "chyba": "Sudý počet mínusů dá plus, lichý počet mínus. Na čtvrtou je sudý."
+  },
+  "kroky": [
+   "$(−3)^{4}$ znamená čtyři stejné činitele: $(-3) \\cdot (-3) \\cdot (-3) \\cdot (-3)$.",
+   "Násobíme postupně: $(-3) \\cdot (-3) = 9$, $9 \\cdot (-3) = -27$.",
+   "$(-27) \\cdot (-3) = 81$, tedy $(−3)^{4} = 81$."
+  ]
+ },
+ "MOC_063": {
+  "kam": "Exponent 9 říká, kolikrát se základ 2 násobí sám sebou. Není to 2 · 9.",
+  "svit": [
+   "2^{9}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $2^{8}$.",
+   "moznosti": [
+    "16",
+    "128",
+    "256"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 = 256$.",
+   "chyba": "Na osmou znamená 8× stejný činitel, ne 2 · 8."
+  },
+  "kroky": [
+   "$2^{9}$ znamená 9 stejných činitelů: $2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2$.",
+   "Násobíme postupně: $2 \\cdot 2 = 4$, $4 \\cdot 2 = 8$, $8 \\cdot 2 = 16$, $16 \\cdot 2 = 32$, $32 \\cdot 2 = 64$, $64 \\cdot 2 = 128$, $128 \\cdot 2 = 256$.",
+   "$256 \\cdot 2 = 512$, tedy $2^{9} = 512$."
+  ]
+ },
+ "MOC_008": {
+  "kam": "Hledáš číslo, které vynásobené samo sebou dá 4. Pomůžou druhé mocniny, které znáš zpaměti.",
+  "svit": [
+   "\\sqrt{4}"
+  ],
+  "zkus": {
+   "otazka": "Které číslo je $\\sqrt{16}$?",
+   "moznosti": [
+    "3",
+    "4",
+    "5"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $4 \\cdot 4 = 16$.",
+   "chyba": "Zkus číslo vynásobit samo sebou. Musí vyjít přesně 16."
+  },
+  "kroky": [
+   "Hledáme nezáporné číslo, které vynásobené samo sebou dá $4$.",
+   "$1 \\cdot 1 = 1$ je málo, zkusíme o jedna víc.",
+   "$2 \\cdot 2 = 4$, tedy $\\sqrt{4} = 2$."
+  ]
+ },
+ "MOC_009": {
+  "kam": "Hledáš číslo, které vynásobené samo sebou dá 9. Pomůžou druhé mocniny, které znáš zpaměti.",
+  "svit": [
+   "\\sqrt{9}"
+  ],
+  "zkus": {
+   "otazka": "Které číslo je $\\sqrt{25}$?",
+   "moznosti": [
+    "4",
+    "5",
+    "6"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $5 \\cdot 5 = 25$.",
+   "chyba": "Zkus číslo vynásobit samo sebou. Musí vyjít přesně 25."
+  },
+  "kroky": [
+   "Hledáme nezáporné číslo, které vynásobené samo sebou dá $9$.",
+   "$2 \\cdot 2 = 4$ je málo, zkusíme o jedna víc.",
+   "$3 \\cdot 3 = 9$, tedy $\\sqrt{9} = 3$."
+  ]
+ },
+ "MOC_010": {
+  "kam": "Hledáš číslo, které vynásobené samo sebou dá 16. Pomůžou druhé mocniny, které znáš zpaměti.",
+  "svit": [
+   "\\sqrt{16}"
+  ],
+  "zkus": {
+   "otazka": "Které číslo je $\\sqrt{25}$?",
+   "moznosti": [
+    "4",
+    "5",
+    "6"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $5 \\cdot 5 = 25$.",
+   "chyba": "Zkus číslo vynásobit samo sebou. Musí vyjít přesně 25."
+  },
+  "kroky": [
+   "Hledáme nezáporné číslo, které vynásobené samo sebou dá $16$.",
+   "$3 \\cdot 3 = 9$ je málo, zkusíme o jedna víc.",
+   "$4 \\cdot 4 = 16$, tedy $\\sqrt{16} = 4$."
+  ]
+ },
+ "MOC_011": {
+  "kam": "Hledáš číslo, které vynásobené samo sebou dá 25. Pomůžou druhé mocniny, které znáš zpaměti.",
+  "svit": [
+   "\\sqrt{25}"
+  ],
+  "zkus": {
+   "otazka": "Které číslo je $\\sqrt{36}$?",
+   "moznosti": [
+    "5",
+    "6",
+    "7"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $6 \\cdot 6 = 36$.",
+   "chyba": "Zkus číslo vynásobit samo sebou. Musí vyjít přesně 36."
+  },
+  "kroky": [
+   "Hledáme nezáporné číslo, které vynásobené samo sebou dá $25$.",
+   "$4 \\cdot 4 = 16$ je málo, zkusíme o jedna víc.",
+   "$5 \\cdot 5 = 25$, tedy $\\sqrt{25} = 5$."
+  ]
+ },
+ "MOC_012": {
+  "kam": "Hledáš číslo, které vynásobené samo sebou dá 36. Pomůžou druhé mocniny, které znáš zpaměti.",
+  "svit": [
+   "\\sqrt{36}"
+  ],
+  "zkus": {
+   "otazka": "Které číslo je $\\sqrt{49}$?",
+   "moznosti": [
+    "6",
+    "7",
+    "8"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $7 \\cdot 7 = 49$.",
+   "chyba": "Zkus číslo vynásobit samo sebou. Musí vyjít přesně 49."
+  },
+  "kroky": [
+   "Hledáme nezáporné číslo, které vynásobené samo sebou dá $36$.",
+   "$5 \\cdot 5 = 25$ je málo, zkusíme o jedna víc.",
+   "$6 \\cdot 6 = 36$, tedy $\\sqrt{36} = 6$."
+  ]
+ },
+ "MOC_013": {
+  "kam": "Hledáš číslo, které vynásobené samo sebou dá 49. Pomůžou druhé mocniny, které znáš zpaměti.",
+  "svit": [
+   "\\sqrt{49}"
+  ],
+  "zkus": {
+   "otazka": "Které číslo je $\\sqrt{64}$?",
+   "moznosti": [
+    "7",
+    "8",
+    "9"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $8 \\cdot 8 = 64$.",
+   "chyba": "Zkus číslo vynásobit samo sebou. Musí vyjít přesně 64."
+  },
+  "kroky": [
+   "Hledáme nezáporné číslo, které vynásobené samo sebou dá $49$.",
+   "$6 \\cdot 6 = 36$ je málo, zkusíme o jedna víc.",
+   "$7 \\cdot 7 = 49$, tedy $\\sqrt{49} = 7$."
+  ]
+ },
+ "MOC_014": {
+  "kam": "Hledáš číslo, které vynásobené samo sebou dá 64. Pomůžou druhé mocniny, které znáš zpaměti.",
+  "svit": [
+   "\\sqrt{64}"
+  ],
+  "zkus": {
+   "otazka": "Které číslo je $\\sqrt{81}$?",
+   "moznosti": [
+    "8",
+    "9",
+    "10"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $9 \\cdot 9 = 81$.",
+   "chyba": "Zkus číslo vynásobit samo sebou. Musí vyjít přesně 81."
+  },
+  "kroky": [
+   "Hledáme nezáporné číslo, které vynásobené samo sebou dá $64$.",
+   "$7 \\cdot 7 = 49$ je málo, zkusíme o jedna víc.",
+   "$8 \\cdot 8 = 64$, tedy $\\sqrt{64} = 8$."
+  ]
+ },
+ "MOC_015": {
+  "kam": "Hledáš číslo, které vynásobené samo sebou dá 100. Pomůžou druhé mocniny, které znáš zpaměti.",
+  "svit": [
+   "\\sqrt{100}"
+  ],
+  "zkus": {
+   "otazka": "Které číslo je $\\sqrt{121}$?",
+   "moznosti": [
+    "10",
+    "11",
+    "12"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $11 \\cdot 11 = 121$.",
+   "chyba": "Zkus číslo vynásobit samo sebou. Musí vyjít přesně 121."
+  },
+  "kroky": [
+   "Hledáme nezáporné číslo, které vynásobené samo sebou dá $100$.",
+   "$9 \\cdot 9 = 81$ je málo, zkusíme o jedna víc.",
+   "$10 \\cdot 10 = 100$, tedy $\\sqrt{100} = 10$."
+  ]
+ },
+ "MOC_021": {
+  "kam": "Hledáš číslo, které vynásobené samo sebou dá 121. Pomůžou druhé mocniny, které znáš zpaměti.",
+  "svit": [
+   "\\sqrt{121}"
+  ],
+  "zkus": {
+   "otazka": "Které číslo je $\\sqrt{144}$?",
+   "moznosti": [
+    "11",
+    "12",
+    "13"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $12 \\cdot 12 = 144$.",
+   "chyba": "Zkus číslo vynásobit samo sebou. Musí vyjít přesně 144."
+  }
+ },
+ "MOC_022": {
+  "kam": "Hledáš číslo, které vynásobené samo sebou dá 144. Pomůžou druhé mocniny, které znáš zpaměti.",
+  "svit": [
+   "\\sqrt{144}"
+  ],
+  "zkus": {
+   "otazka": "Které číslo je $\\sqrt{169}$?",
+   "moznosti": [
+    "12",
+    "13",
+    "14"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $13 \\cdot 13 = 169$.",
+   "chyba": "Zkus číslo vynásobit samo sebou. Musí vyjít přesně 169."
+  }
+ },
+ "MOC_030": {
+  "kam": "Hledáš číslo, které vynásobené samo sebou dá 169. Pomůžou druhé mocniny, které znáš zpaměti.",
+  "svit": [
+   "\\sqrt{169}"
+  ],
+  "zkus": {
+   "otazka": "Které číslo je $\\sqrt{196}$?",
+   "moznosti": [
+    "13",
+    "14",
+    "15"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $14 \\cdot 14 = 196$.",
+   "chyba": "Zkus číslo vynásobit samo sebou. Musí vyjít přesně 196."
+  }
+ },
+ "MOC_043": {
+  "kam": "Hledáš číslo, které vynásobené samo sebou dá 225. Pomůžou druhé mocniny, které znáš zpaměti.",
+  "svit": [
+   "\\sqrt{225}"
+  ],
+  "zkus": {
+   "otazka": "Které číslo je $\\sqrt{196}$?",
+   "moznosti": [
+    "13",
+    "14",
+    "15"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $14 \\cdot 14 = 196$.",
+   "chyba": "Zkus číslo vynásobit samo sebou. Musí vyjít přesně 196."
+  },
+  "kroky": [
+   "Hledáme nezáporné číslo, které vynásobené samo sebou dá $225$.",
+   "$14 \\cdot 14 = 196$ je málo, zkusíme o jedna víc.",
+   "$15 \\cdot 15 = 225$, tedy $\\sqrt{225} = 15$."
+  ]
+ },
+ "MOC_062": {
+  "kam": "Hledáš číslo, které vynásobené samo sebou dá 256. Pomůžou druhé mocniny, které znáš zpaměti.",
+  "svit": [
+   "\\sqrt{256}"
+  ],
+  "zkus": {
+   "otazka": "Které číslo je $\\sqrt{289}$?",
+   "moznosti": [
+    "16",
+    "17",
+    "18"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $17 \\cdot 17 = 289$.",
+   "chyba": "Zkus číslo vynásobit samo sebou. Musí vyjít přesně 289."
+  },
+  "kroky": [
+   "Hledáme nezáporné číslo, které vynásobené samo sebou dá $256$.",
+   "$15 \\cdot 15 = 225$ je málo, zkusíme o jedna víc.",
+   "$16 \\cdot 16 = 256$, tedy $\\sqrt{256} = 16$."
+  ]
+ },
+ "MOC_025": {
+  "kam": "Nejdřív spočítej každou mocninu a odmocninu zvlášť, teprve potom sčítej a odčítej.",
+  "svit": [
+   "3^{2} + 4^{2}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $4^{2} + 5^{2}$.",
+   "moznosti": [
+    "18",
+    "41",
+    "51"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $16 + 25 = 41$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: 3² = 3 · 3, ne 3 · 2."
+  },
+  "kroky": [
+   "$3^{2} = 3 \\cdot 3 = 9$.",
+   "$4^{2} = 4 \\cdot 4 = 16$.",
+   "Sečteme: $9 + 16 = 25$."
+  ]
+ },
+ "MOC_026": {
+  "kam": "Nejdřív spočítej každou mocninu a odmocninu zvlášť, teprve potom sčítej a odčítej.",
+  "svit": [
+   "5^{2} − 3^{2}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $6^{2} - 4^{2}$.",
+   "moznosti": [
+    "4",
+    "20",
+    "30"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $36 - 16 = 20$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: 3² = 3 · 3, ne 3 · 2."
+  },
+  "kroky": [
+   "$5^{2} = 5 \\cdot 5 = 25$.",
+   "$3^{2} = 3 \\cdot 3 = 9$.",
+   "Sečteme: $25 - 9 = 16$."
+  ]
+ },
+ "MOC_036": {
+  "kam": "Nejdřív spočítej každou mocninu zvlášť, potom je vynásob.",
+  "svit": [
+   "6^{2} \\times 2^{3}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $7^{2} \\cdot 3^{3}$.",
+   "moznosti": [
+    "126",
+    "1 323",
+    "1 333"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $49 \\cdot 27 = 1323$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: 3² = 3 · 3, ne 3 · 2."
+  },
+  "kroky": [
+   "$6^{2} = 6 \\cdot 6 = 36$.",
+   "$2^{3} = 2 \\cdot 2 \\cdot 2 = 8$.",
+   "Vynásobíme: $36 \\cdot 8 = 288$."
+  ]
+ },
+ "MOC_040": {
+  "kam": "Nejdřív spočítej každou mocninu a odmocninu zvlášť, teprve potom sčítej a odčítej.",
+  "svit": [
+   "10^{3} − 10^{2}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $2^{3} - 2^{2}$.",
+   "moznosti": [
+    "2",
+    "4",
+    "6"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $8 - 4 = 4$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: 3² = 3 · 3, ne 3 · 2."
+  },
+  "kroky": [
+   "$10^{3} = 10 \\cdot 10 \\cdot 10 = 1000$.",
+   "$10^{2} = 10 \\cdot 10 = 100$.",
+   "Sečteme: $1000 - 100 = 900$."
+  ]
+ },
+ "MOC_050": {
+  "kam": "Nejdřív spočítej každou mocninu a odmocninu zvlášť, teprve potom sčítej a odčítej.",
+  "svit": [
+   "1^{2} + 2^{2} + 3^{2} + 4^{2}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $1^{2} + 3^{2} + 4^{2} + 5^{2}$.",
+   "moznosti": [
+    "26",
+    "51",
+    "61"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $1 + 9 + 16 + 25 = 51$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: 3² = 3 · 3, ne 3 · 2."
+  },
+  "kroky": [
+   "Nejdřív spočítáme každou mocninu a odmocninu zvlášť, teprve potom sčítáme a odčítáme.",
+   "$1^{2} = 1 \\cdot 1 = 1$. $2^{2} = 2 \\cdot 2 = 4$. $3^{2} = 3 \\cdot 3 = 9$. $4^{2} = 4 \\cdot 4 = 16$.",
+   "Sečteme: $1 + 4 + 9 + 16 = 30$."
+  ]
+ },
+ "MOC_058": {
+  "kam": "Nejdřív spočítej každou mocninu a odmocninu zvlášť, teprve potom sčítej a odčítej.",
+  "svit": [
+   "5^{3} − 5^{2}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $6^{3} - 6^{2}$.",
+   "moznosti": [
+    "6",
+    "180",
+    "190"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $216 - 36 = 180$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: 3² = 3 · 3, ne 3 · 2."
+  },
+  "kroky": [
+   "$5^{3} = 5 \\cdot 5 \\cdot 5 = 125$.",
+   "$5^{2} = 5 \\cdot 5 = 25$.",
+   "Sečteme: $125 - 25 = 100$."
+  ]
+ },
+ "MOC_059": {
+  "kam": "Nejdřív spočítej každou mocninu a odmocninu zvlášť, teprve potom sčítej a odčítej.",
+  "svit": [
+   "4^{3} + 2^{4}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $5^{3} + 3^{4}$.",
+   "moznosti": [
+    "27",
+    "206",
+    "216"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $125 + 81 = 206$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: 3² = 3 · 3, ne 3 · 2."
+  },
+  "kroky": [
+   "$4^{3} = 4 \\cdot 4 \\cdot 4 = 64$.",
+   "$2^{4} = 2 \\cdot 2 \\cdot 2 \\cdot 2 = 16$.",
+   "Sečteme: $64 + 16 = 80$."
+  ]
+ },
+ "MOC_029": {
+  "kam": "Odmocnina platí pro celý výraz pod ní. Nejdřív ho celý spočítej, teprve potom odmocni.",
+  "svit": [
+   "\\sqrt{3^{2} + 4^{2}}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $\\sqrt{6^{2} + 8^{2}}$.",
+   "moznosti": [
+    "10",
+    "14",
+    "100"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $36 + 64 = 100$ a odmocnina je 10.",
+   "chyba": "Odmocnina se nedá rozdělit na sčítance. Nejdřív spočítej celý výraz pod ní, pak odmocni."
+  }
+ },
+ "MOC_031": {
+  "kam": "Odmocnina platí pro celý výraz pod ní. Nejdřív ho celý spočítej, teprve potom odmocni.",
+  "svit": [
+   "\\sqrt{5^{2} + 12^{2}}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $\\sqrt{9^{2} + 12^{2}}$.",
+   "moznosti": [
+    "15",
+    "21",
+    "225"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $81 + 144 = 225$ a odmocnina je 15.",
+   "chyba": "Odmocnina se nedá rozdělit na sčítance. Nejdřív spočítej celý výraz pod ní, pak odmocni."
+  }
+ },
+ "MOC_038": {
+  "kam": "Odmocnina platí pro celý výraz pod ní. Nejdřív ho celý spočítej, teprve potom odmocni.",
+  "svit": [
+   "\\sqrt{10^{2} − 8^{2}}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $\\sqrt{5^{2} - 3^{2}}$.",
+   "moznosti": [
+    "2",
+    "4",
+    "16"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $25 - 9 = 16$ a odmocnina je 4.",
+   "chyba": "Odmocnina se nedá rozdělit na sčítance. Nejdřív spočítej celý výraz pod ní, pak odmocni."
+  }
+ },
+ "MOC_046": {
+  "kam": "Odmocnina platí pro celý výraz pod ní. Nejdřív ho celý spočítej, teprve potom odmocni.",
+  "svit": [
+   "\\sqrt{6^{2} + 8^{2}}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $\\sqrt{3^{2} + 4^{2}}$.",
+   "moznosti": [
+    "5",
+    "7",
+    "25"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $9 + 16 = 25$ a odmocnina je 5.",
+   "chyba": "Odmocnina se nedá rozdělit na sčítance. Nejdřív spočítej celý výraz pod ní, pak odmocni."
+  },
+  "kroky": [
+   "Nejdřív výraz pod odmocninou: $6^{2} = 6 \\cdot 6 = 36$ a $8^{2} = 8 \\cdot 8 = 64$.",
+   "Pod odmocninou je $36 + 64 = 100$.",
+   "$\\sqrt{100} = 10$, protože $10 \\cdot 10 = 100$."
+  ]
+ },
+ "MOC_053": {
+  "kam": "Odmocnina platí pro celý výraz pod ní. Nejdřív ho celý spočítej, teprve potom odmocni.",
+  "svit": [
+   "\\sqrt{13^{2} − 5^{2}}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $\\sqrt{10^{2} - 6^{2}}$.",
+   "moznosti": [
+    "4",
+    "8",
+    "64"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $100 - 36 = 64$ a odmocnina je 8.",
+   "chyba": "Odmocnina se nedá rozdělit na sčítance. Nejdřív spočítej celý výraz pod ní, pak odmocni."
+  },
+  "kroky": [
+   "Nejdřív výraz pod odmocninou: $13^{2} = 13 \\cdot 13 = 169$ a $5^{2} = 5 \\cdot 5 = 25$.",
+   "Pod odmocninou je $169 - 25 = 144$.",
+   "$\\sqrt{144} = 12$, protože $12 \\cdot 12 = 144$."
+  ]
+ },
+ "MOC_049": {
+  "kam": "Odmocnina platí pro celý výraz pod ní. Nejdřív ho celý spočítej, teprve potom odmocni.",
+  "svit": [
+   "\\sqrt{16 \\cdot 25}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $\\sqrt{9 \\cdot 16}$.",
+   "moznosti": [
+    "7",
+    "12",
+    "72"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $3 \\cdot 4 = 12$.",
+   "chyba": "Odmocni každého činitele zvlášť a výsledky vynásob."
+  },
+  "kroky": [
+   "Odmocnina ze součinu je součin odmocnin: $\\sqrt{16 \\cdot 25} = \\sqrt{16} \\cdot \\sqrt{25}$.",
+   "Odmocníme každé číslo: $\\sqrt{16} = 4$ (protože $4 \\cdot 4 = 16$), $\\sqrt{25} = 5$ (protože $5 \\cdot 5 = 25$).",
+   "$4 \\cdot 5 = 20$."
+  ]
+ },
+ "MOC_057": {
+  "kam": "Odmocnina platí pro celý výraz pod ní. Nejdřív ho celý spočítej, teprve potom odmocni.",
+  "svit": [
+   "\\sqrt{4 \\cdot 9 \\cdot 25}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $\\sqrt{4 \\cdot 16 \\cdot 9}$.",
+   "moznosti": [
+    "9",
+    "24",
+    "288"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $2 \\cdot 4 \\cdot 3 = 24$.",
+   "chyba": "Odmocni každého činitele zvlášť a výsledky vynásob."
+  },
+  "kroky": [
+   "Odmocnina ze součinu je součin odmocnin: $\\sqrt{4 \\cdot 9 \\cdot 25} = \\sqrt{4} \\cdot \\sqrt{9} \\cdot \\sqrt{25}$.",
+   "Odmocníme každé číslo: $\\sqrt{4} = 2$ (protože $2 \\cdot 2 = 4$), $\\sqrt{9} = 3$ (protože $3 \\cdot 3 = 9$), $\\sqrt{25} = 5$ (protože $5 \\cdot 5 = 25$).",
+   "$2 \\cdot 3 \\cdot 5 = 30$."
+  ]
+ },
+ "MOC_023": {
+  "kam": "Obě mocniny mají stejný základ. Při násobení se exponenty sčítají, pak mocninu spočítej.",
+  "svit": [
+   "2^{3} \\cdot 2^{2}"
+  ],
+  "zkus": {
+   "otazka": "Zapiš jako jednu mocninu: $3^{2} \\cdot 3^{4}$",
+   "moznosti": [
+    "$3^{6}$",
+    "$3^{8}$",
+    "$9^{6}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: při násobení se exponenty sčítají, $2 + 4 = 6$.",
+   "chyba": "Stejný základ, násobení: exponenty sečti, nenásob je."
+  },
+  "kroky": [
+   "Stejný základ 2, při násobení exponenty sečteme: $3 + 2 = 5$.",
+   "$2^{3} \\cdot 2^{2} = 2^{5}$.",
+   "$2^{5} = 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 = 32$."
+  ]
+ },
+ "MOC_024": {
+  "kam": "Obě mocniny mají stejný základ. Při dělení se exponenty odčítají, pak mocninu spočítej.",
+  "svit": [
+   "4^{4} \\div 4^{2}"
+  ],
+  "zkus": {
+   "otazka": "Zapiš jako jednu mocninu: $5^{6} : 5^{4}$",
+   "moznosti": [
+    "$5^{2}$",
+    "$5^{10}$",
+    "$5^{1.5}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: při dělení se exponenty odčítají, $6 - 4 = 2$.",
+   "chyba": "Stejný základ, dělení: exponenty odečti."
+  },
+  "kroky": [
+   "Stejný základ 4, při dělení exponenty odečteme: $4 - 2 = 2$.",
+   "$4^{4} : 4^{2} = 4^{2}$.",
+   "$4^{2} = 4 \\cdot 4 = 16$."
+  ]
+ },
+ "MOC_044": {
+  "kam": "Obě mocniny mají stejný základ. Při násobení se exponenty sčítají, pak mocninu spočítej.",
+  "svit": [
+   "3^{3} \\cdot 3^{2}"
+  ],
+  "zkus": {
+   "otazka": "Zapiš jako jednu mocninu: $2^{4} \\cdot 2^{3}$",
+   "moznosti": [
+    "$2^{7}$",
+    "$4^{7}$",
+    "$2^{12}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: při násobení se exponenty sčítají, $4 + 3 = 7$.",
+   "chyba": "Stejný základ, násobení: exponenty sečti, nenásob je."
+  },
+  "kroky": [
+   "Stejný základ 3, exponenty sečteme: $3 + 2 = 5$.",
+   "$3^{3} \\cdot 3^{2} = 3^{5}$.",
+   "$3^{5} = 3 \\cdot 3 \\cdot 3 \\cdot 3 \\cdot 3 = 243$."
+  ]
+ },
+ "MOC_045": {
+  "kam": "Obě mocniny mají stejný základ. Při dělení se exponenty odčítají, pak mocninu spočítej.",
+  "svit": [
+   "2^{6} \\div 2^{3}"
+  ],
+  "zkus": {
+   "otazka": "Zapiš jako jednu mocninu: $3^{5} : 3^{2}$",
+   "moznosti": [
+    "$3^{3}$",
+    "$3^{7}$",
+    "$3^{2.5}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: při dělení se exponenty odčítají, $5 - 2 = 3$.",
+   "chyba": "Stejný základ, dělení: exponenty odečti."
+  },
+  "kroky": [
+   "Stejný základ 2, exponenty odečteme: $6 - 3 = 3$.",
+   "$2^{6} : 2^{3} = 2^{3}$.",
+   "$2^{3} = 2 \\cdot 2 \\cdot 2 = 8$."
+  ]
+ },
+ "MOC_039": {
+  "kam": "Mocnina se umocňuje ještě jednou. Exponenty se v tom případě násobí.",
+  "svit": [
+   "(2^{3})^{2}"
+  ],
+  "zkus": {
+   "otazka": "Zapiš jako jednu mocninu: $(5^{2})^{3}$",
+   "moznosti": [
+    "$5^{5}$",
+    "$5^{6}$",
+    "$5^{8}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano: mocnina mocniny, exponenty se násobí: $2 \\cdot 3 = 6$.",
+   "chyba": "Mocninu umocňuješ ještě jednou, takže exponenty vynásob."
+  },
+  "kroky": [
+   "Mocnina mocniny: exponenty vynásobíme, $3\\cdot 2 = 6$.",
+   "$(2^{3})^{2} = 2^{6}$.",
+   "$2^{6} = 64$ (nebo $8^{2} = 64$)."
+  ]
+ },
+ "MOC_047": {
+  "kam": "Mocnina se umocňuje ještě jednou. Exponenty se v tom případě násobí.",
+  "svit": [
+   "(3^{2})^{3}"
+  ],
+  "zkus": {
+   "otazka": "Zapiš jako jednu mocninu: $(2^{3})^{2}$",
+   "moznosti": [
+    "$2^{5}$",
+    "$2^{6}$",
+    "$2^{9}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano: mocnina mocniny, exponenty se násobí: $3 \\cdot 2 = 6$.",
+   "chyba": "Mocninu umocňuješ ještě jednou, takže exponenty vynásob."
+  },
+  "kroky": [
+   "Mocnina mocniny: exponenty vynásobíme, $2 \\cdot 3 = 6$.",
+   "$(3^{2})^{3} = 3^{6}$ (neboli $9^{3}$).",
+   "$9 \\cdot 9 \\cdot 9 = 729$."
+  ]
+ },
+ "MOC_048": {
+  "kam": "Mocnina se umocňuje ještě jednou. Exponenty se v tom případě násobí.",
+  "svit": [
+   "(2^{2})^{3}"
+  ],
+  "zkus": {
+   "otazka": "Zapiš jako jednu mocninu: $(3^{2})^{3}$",
+   "moznosti": [
+    "$3^{5}$",
+    "$3^{6}$",
+    "$3^{8}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano: mocnina mocniny, exponenty se násobí: $2 \\cdot 3 = 6$.",
+   "chyba": "Mocninu umocňuješ ještě jednou, takže exponenty vynásob."
+  },
+  "kroky": [
+   "Mocnina mocniny: exponenty vynásobíme, $2 \\cdot 3 = 6$.",
+   "$(2^{2})^{3} = 2^{6}$ (neboli $4^{3}$).",
+   "$4 \\cdot 4 \\cdot 4 = 64$."
+  ]
+ },
+ "MOC_028": {
+  "kam": "Umocňuje se celý zlomek, tedy čitatel i jmenovatel. Jedna polovina krát jedna polovina.",
+  "svit": [
+   "(\\frac{1}{2})^{2}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $\\left(\\frac{1}{3}\\right)^{2}$",
+   "moznosti": [
+    "1/9",
+    "2/6"
+   ],
+   "spravna": 0,
+   "ok": "Ano: umocníme čitatel i jmenovatel, $\\frac{1}{9}$.",
+   "chyba": "Umocni čitatel i jmenovatel, každý zvlášť."
+  },
+  "kroky": [
+   "Umocníme čitatel i jmenovatel zvlášť: $\\left(\\frac{1}{2}\\right)^{2} = \\frac{1^{2}}{2^{2}}$.",
+   "Čitatel $1 \\cdot 1 = 1$, jmenovatel $2 \\cdot 2 = 4$.",
+   "Výsledek je $\\frac{1}{4}$."
+  ]
+ },
+ "MOC_061": {
+  "kam": "Umocňuje se celý zlomek: čitatel i jmenovatel umocni na třetí, každý zvlášť.",
+  "svit": [
+   "(\\frac{1}{3})^{3}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $\\left(\\frac{1}{2}\\right)^{3}$",
+   "moznosti": [
+    "1/8",
+    "3/6"
+   ],
+   "spravna": 0,
+   "ok": "Ano: umocníme čitatel i jmenovatel, $\\frac{1}{8}$.",
+   "chyba": "Umocni čitatel i jmenovatel, každý zvlášť."
+  },
+  "kroky": [
+   "Umocníme čitatel i jmenovatel zvlášť: $\\frac{1^{3}}{3^{3}}$.",
+   "Čitatel $1^{3} = 1$, jmenovatel $3 \\cdot 3 \\cdot 3 = 27$.",
+   "Výsledek je $\\frac{1}{27}$."
+  ]
+ },
+ "MOC_064": {
+  "kam": "Umocňuje se celý zlomek: čitatel i jmenovatel umocni na třetí, každý zvlášť.",
+  "svit": [
+   "(\\frac{2}{3})^{3}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $\\left(\\frac{3}{4}\\right)^{2}$",
+   "moznosti": [
+    "3/16",
+    "9/16",
+    "6/8"
+   ],
+   "spravna": 1,
+   "ok": "Ano: umocníme čitatel i jmenovatel, $\\frac{9}{16}$.",
+   "chyba": "Umocni čitatel i jmenovatel, každý zvlášť."
+  },
+  "kroky": [
+   "Umocníme čitatel i jmenovatel zvlášť: $\\frac{2^{3}}{3^{3}}$.",
+   "Čitatel $2 \\cdot 2 \\cdot 2 = 8$, jmenovatel $3 \\cdot 3 \\cdot 3 = 27$.",
+   "Výsledek je $\\frac{8}{27}$."
+  ]
+ },
+ "MOC_034": {
+  "kam": "Mínus jedničku násobíš sto krát. Každá dvojice mínusů dá plus. Je sto sudé, nebo liché?",
+  "svit": [
+   "(-1)^{100}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $(-1)^{57}$",
+   "moznosti": [
+    "−57",
+    "−1",
+    "1"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 57 je liché číslo, takže výsledek je −1.",
+   "chyba": "Mínus jednička: každé dvě mínus jedničky dají plus. Rozhoduje, jestli je exponent sudý, nebo lichý."
+  },
+  "kroky": [
+   "$(-1) \\cdot (-1) = 1$, každá dvojice mínus jedniček dá jedničku.",
+   "100 je sudé, takže se všechny mínusy spárují do dvojic.",
+   "$(-1)^{100} = 1$."
+  ]
+ },
+ "MOC_035": {
+  "kam": "Mínus jedničku násobíš sto jedenkrát. Každá dvojice mínusů dá plus. Zbyde nějaký mínus bez páru?",
+  "svit": [
+   "(-1)^{101}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $(-1)^{64}$",
+   "moznosti": [
+    "−64",
+    "−1",
+    "1"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 64 je sudé číslo, takže výsledek je 1.",
+   "chyba": "Mínus jednička: každé dvě mínus jedničky dají plus. Rozhoduje, jestli je exponent sudý, nebo lichý."
+  },
+  "kroky": [
+   "$(-1) \\cdot (-1) = 1$, každá dvojice mínus jedniček dá jedničku.",
+   "101 je liché, jedna mínus jednička zůstane bez páru.",
+   "$(-1)^{101} = -1$."
+  ]
+ },
+ "MOC_037": {
+  "kam": "Odmocnina platí pro celý součet pod ní. Nejdřív sečti, teprve potom odmocni.",
+  "svit": [
+   "\\sqrt{49 + 576}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $\\sqrt{36 + 64}$.",
+   "moznosti": [
+    "10",
+    "14",
+    "50"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $36 + 64 = 100$, $\\sqrt{100} = 10$.",
+   "chyba": "Neodmocňuj každé číslo zvlášť. Nejdřív sečti, pak odmocni."
+  },
+  "kroky": [
+   "Nejdřív sečteme pod odmocninou: $49 + 576 = 625$.",
+   "Hledáme číslo, které vynásobené samo sebou dá $625$. Končí na 5, zkusíme $25$.",
+   "$25 \\cdot 25 = 625$, tedy $\\sqrt{625} = 25$."
+  ]
+ },
+ "MOC_056": {
+  "kam": "Nejdřív spočítej součin v závorce, teprve potom ho umocni.",
+  "svit": [
+   "(3 \\cdot 2)^{2}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $(2 \\cdot 5)^{2}$.",
+   "moznosti": [
+    "20",
+    "50",
+    "100"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $2 \\cdot 5 = 10$, $10^{2} = 100$.",
+   "chyba": "Nejdřív závorka, pak mocnina. Na druhou znamená vynásobit samo sebou."
+  },
+  "kroky": [
+   "Nejdřív závorka: $3 \\cdot 2 = 6$.",
+   "Umocníme: $6^{2} = 6 \\cdot 6$.",
+   "$6 \\cdot 6 = 36$ (stejně jako $3^{2} \\cdot 2^{2} = 9 \\cdot 4 = 36$)."
+  ]
+ },
+ "MOC_060": {
+  "kam": "Pod odmocninou je mocnina. Spočítej ji, pak hledej číslo, které samo se sebou dá výsledek.",
+  "svit": [
+   "\\sqrt{3^{4}}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $\\sqrt{2^{4}}$.",
+   "moznosti": [
+    "2",
+    "4",
+    "8"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $2^{4} = 16$, $\\sqrt{16} = 4$.",
+   "chyba": "Nejdřív mocnina pod odmocninou, potom odmocnina."
+  },
+  "kroky": [
+   "Nejdřív mocnina pod odmocninou: $3^{4} = 3 \\cdot 3 \\cdot 3 \\cdot 3 = 81$.",
+   "Hledáme číslo, které samo se sebou dá $81$.",
+   "$9 \\cdot 9 = 81$, tedy $\\sqrt{3^{4}} = 9$."
+  ]
+ },
+ "MOC_065": {
+  "kam": "Odmocnina ze zlomku: odmocni zvlášť čitatel a zvlášť jmenovatel.",
+  "svit": [
+   "\\sqrt{\\frac{16}{25}}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $\\sqrt{\\frac{9}{49}}$.",
+   "moznosti": [
+    "3/49",
+    "3/7",
+    "9/7"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $\\sqrt{9} = 3$ a $\\sqrt{49} = 7$.",
+   "chyba": "Odmocni čitatel i jmenovatel, oba."
+  },
+  "kroky": [
+   "Odmocníme čitatel a jmenovatel zvlášť: $\\sqrt{\\frac{16}{25}} = \\frac{\\sqrt{16}}{\\sqrt{25}}$.",
+   "$\\sqrt{16} = 4$, protože $4 \\cdot 4 = 16$, a $\\sqrt{25} = 5$.",
+   "Výsledek je $\\frac{4}{5}$."
+  ]
+ },
+ "VYR_001": {
+  "kam": "Místo x napiš 3. Číslo hned před písmenem znamená násobení: 2x je 2 · x.",
+  "svit": [
+   "2x + 1"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 4$ do výrazu $2x + 1$.",
+   "moznosti": [
+    "7",
+    "9",
+    "25"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $2 \\cdot 4 + 1 = 9$.",
+   "chyba": "Číslo před písmenem násobí: 2x = 2 · x, ne číslice vedle sebe."
+  },
+  "kroky": [
+   "Dosadíme $x = 3$: $2 \\cdot 3 + 1$.",
+   "Spočítáme člen: $2 \\cdot 3 = 6$.",
+   "Výsledek: $6 + 1 = 7$."
+  ]
+ },
+ "VYR_002": {
+  "kam": "Místo x napiš 5. Pak počítej podle pořadí operací.",
+  "svit": [
+   "x − 2"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 6$ do výrazu $x − 2$.",
+   "moznosti": [
+    "2",
+    "4",
+    "6"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $6 - 2 = 4$.",
+   "chyba": "Dosaď číslo místo písmene a počítej podle pořadí operací."
+  },
+  "kroky": [
+   "Dosadíme $x = 5$: $5 - 2$.",
+   "Zbyla jen čísla, počítáme podle pořadí operací.",
+   "Výsledek: $5 - 2 = 3$."
+  ]
+ },
+ "VYR_003": {
+  "kam": "Místo a napiš 4. Číslo hned před písmenem znamená násobení: 3a je 3 · a.",
+  "svit": [
+   "3a − 2"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $a = 5$ do výrazu $3a − 2$.",
+   "moznosti": [
+    "11",
+    "13",
+    "33"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $3 \\cdot 5 - 2 = 13$.",
+   "chyba": "Číslo před písmenem násobí: 3a = 3 · a, ne číslice vedle sebe."
+  },
+  "kroky": [
+   "Dosadíme $a = 4$: $3 \\cdot 4 - 2$.",
+   "Spočítáme člen: $3 \\cdot 4 = 12$.",
+   "Výsledek: $12 - 2 = 10$."
+  ]
+ },
+ "VYR_004": {
+  "kam": "Místo x napiš 10. Číslo hned před písmenem znamená násobení: 5x je 5 · x.",
+  "svit": [
+   "5x − 3"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 11$ do výrazu $5x − 3$.",
+   "moznosti": [
+    "50",
+    "52",
+    "508"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $5 \\cdot 11 - 3 = 52$.",
+   "chyba": "Číslo před písmenem násobí: 5x = 5 · x, ne číslice vedle sebe."
+  },
+  "kroky": [
+   "Dosadíme $x = 10$: $5 \\cdot 10 - 3$.",
+   "Spočítáme člen: $5 \\cdot 10 = 50$.",
+   "Výsledek: $50 - 3 = 47$."
+  ]
+ },
+ "VYR_005": {
+  "kam": "Místo x napiš 2 a místo y napiš 3. Nejdřív spočítej mocniny, pak násobení, nakonec sčítání a odčítání.",
+  "svit": [
+   "x^{2} + y"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 3$ a $y = 5$ do výrazu $x^{2} + y$.",
+   "moznosti": [
+    "11",
+    "12",
+    "14"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $3^{2} + 5 = 14$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  },
+  "kroky": [
+   "Dosadíme $x = 2$ a $y = 3$: $2^{2} + 3$.",
+   "Spočítáme člen: $2^{2} = 4$.",
+   "Výsledek: $4 + 3 = 7$."
+  ]
+ },
+ "VYR_006": {
+  "kam": "Místo x napiš 0. Nejdřív spočítej mocniny, pak násobení, nakonec sčítání a odčítání.",
+  "svit": [
+   "x^{3} + x + 5"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 1$ do výrazu $x^{3} + x + 5$.",
+   "moznosti": [
+    "5",
+    "7",
+    "9"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $1^{3} + 1 + 5 = 7$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  },
+  "kroky": [
+   "Dosadíme $x = 0$: $0^{3} + 0 + 5$.",
+   "Spočítáme člen: $0^{3} = 0$.",
+   "Výsledek: $0 + 0 + 5 = 5$."
+  ]
+ },
+ "VYR_007": {
+  "kam": "Místo a napiš 2 a místo b napiš 3. Nejdřív spočítej mocniny, pak násobení, nakonec sčítání a odčítání.",
+  "svit": [
+   "a^{2} + b^{2}"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $a = 3$ a $b = 5$ do výrazu $a^{2} + b^{2}$.",
+   "moznosti": [
+    "16",
+    "32",
+    "34"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $3^{2} + 5^{2} = 34$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  },
+  "kroky": [
+   "Dosadíme $a = 2$ a $b = 3$: $2^{2} + 3^{2}$.",
+   "Spočítáme jednotlivé členy: $2^{2} = 4$, $3^{2} = 9$.",
+   "Výsledek: $4 + 9 = 13$."
+  ]
+ },
+ "VYR_008": {
+  "kam": "Místo n napiš 10. Čitatel a jmenovatel spočítej každý zvlášť, pak je vyděl.",
+  "svit": [
+   "\\frac{n(n+1)}{2}"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $n = 11$ do výrazu $\\frac{n(n+1)}{2}$.",
+   "moznosti": [
+    "64",
+    "66",
+    "68"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $\\frac{11 \\cdot (11 + 1)}{2} = 66$.",
+   "chyba": "Dosaď číslo místo písmene a počítej podle pořadí operací."
+  },
+  "kroky": [
+   "Dosadíme $n = 10$: $\\frac{10 \\cdot (10 + 1)}{2}$.",
+   "Čitatel: $10 \\cdot (10 + 1) = 110$, jmenovatel: $2 = 2$.",
+   "Vydělíme: $\\frac{110}{2} = 55$."
+  ]
+ },
+ "VYR_009": {
+  "kam": "Místo x napiš 4. Pak počítej podle pořadí operací.",
+  "svit": [
+   "(x − 1)(x + 1)"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 5$ do výrazu $(x − 1)(x + 1)$.",
+   "moznosti": [
+    "22",
+    "24",
+    "26"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $(5 - 1)(5 + 1) = 24$.",
+   "chyba": "Dosaď číslo místo písmene a počítej podle pořadí operací."
+  }
+ },
+ "VYR_010": {
+  "kam": "Místo x napiš 3. Nejdřív spočítej mocniny, pak násobení, nakonec sčítání a odčítání.",
+  "svit": [
+   "x^{2} − 2x + 1"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 4$ do výrazu $x^{2} − 2x + 1$.",
+   "moznosti": [
+    "−7",
+    "1",
+    "9"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $4^{2} - 2 \\cdot 4 + 1 = 9$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  }
+ },
+ "VYR_011": {
+  "kam": "Místo x napiš 2. Nejdřív spočítej závorku, teprve potom ji umocni.",
+  "svit": [
+   "(x + 3)^{2}"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 3$ do výrazu $(x + 3)^{2}$.",
+   "moznosti": [
+    "12",
+    "34",
+    "36"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $(3 + 3)^{2} = 36$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  }
+ },
+ "VYR_012": {
+  "kam": "Místo x napiš −1. Záporné číslo dej do závorky, ať neztratíš mínus.",
+  "svit": [
+   "x^{2} + x − 1"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = -2$ do výrazu $x^{2} + x − 1$.",
+   "moznosti": [
+    "−7",
+    "−1",
+    "1"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $(-2)^{2} + (-2) - 1 = 1$.",
+   "chyba": "Záporné číslo dosaď v závorce a hlídej znaménka: mínus krát mínus je plus."
+  }
+ },
+ "VYR_013": {
+  "kam": "Místo t napiš 3. Nejdřív spočítej závorku, teprve potom ji umocni.",
+  "svit": [
+   "(2t − 1)^{2}"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $t = 4$ do výrazu $(2t − 1)^{2}$.",
+   "moznosti": [
+    "14",
+    "47",
+    "49"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $(2 \\cdot 4 - 1)^{2} = 49$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  }
+ },
+ "VYR_014": {
+  "kam": "Místo a napiš 5 a místo b napiš 3. Pak počítej podle pořadí operací.",
+  "svit": [
+   "(a + b)(a − b)"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $a = 6$ a $b = 5$ do výrazu $(a + b)(a − b)$.",
+   "moznosti": [
+    "9",
+    "11",
+    "13"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $(6 + 5)(6 - 5) = 11$.",
+   "chyba": "Dosaď číslo místo písmene a počítej podle pořadí operací."
+  }
+ },
+ "VYR_015": {
+  "kam": "Místo x napiš 5. Nejdřív spočítej mocniny, pak násobení, nakonec sčítání a odčítání.",
+  "svit": [
+   "x^{2} − 3x + 2"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 6$ do výrazu $x^{2} − 3x + 2$.",
+   "moznosti": [
+    "−4",
+    "2",
+    "20"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $6^{2} - 3 \\cdot 6 + 2 = 20$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  }
+ },
+ "VYR_016": {
+  "kam": "Místo x napiš 4. Odmocninu spočítej zvlášť: hledáš číslo, které samo se sebou dá dosazené číslo.",
+  "svit": [
+   "\\sqrt{x} + \\frac{x}{2}"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 16$ do výrazu $\\sqrt{x} + \\frac{x}{2}$.",
+   "moznosti": [
+    "10",
+    "12",
+    "14"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $\\sqrt{16} + \\frac{16}{2} = 12$.",
+   "chyba": "Dosaď číslo místo písmene a počítej podle pořadí operací."
+  }
+ },
+ "VYR_017": {
+  "kam": "Místo x napiš 3. Nejdřív spočítej mocniny, pak násobení, nakonec sčítání a odčítání.",
+  "svit": [
+   "2x^{2} − x − 3"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 4$ do výrazu $2x^{2} − x − 3$.",
+   "moznosti": [
+    "9",
+    "23",
+    "25"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $2 \\cdot 4^{2} - 4 - 3 = 25$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  }
+ },
+ "VYR_018": {
+  "kam": "Místo x napiš 6 a místo y napiš 4. Pak počítej podle pořadí operací.",
+  "svit": [
+   "x + y + xy"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 7$ a $y = 6$ do výrazu $x + y + xy$.",
+   "moznosti": [
+    "53",
+    "55",
+    "57"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $7 + 6 + 7 \\cdot 6 = 55$.",
+   "chyba": "Dosaď číslo místo písmene a počítej podle pořadí operací."
+  }
+ },
+ "VYR_019": {
+  "kam": "Místo x napiš 2. Nejdřív spočítej mocniny, pak násobení, nakonec sčítání a odčítání.",
+  "svit": [
+   "x^{3} − x^{2} + x − 1"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 3$ do výrazu $x^{3} − x^{2} + x − 1$.",
+   "moznosti": [
+    "5",
+    "18",
+    "20"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $3^{3} - 3^{2} + 3 - 1 = 20$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  }
+ },
+ "VYR_020": {
+  "kam": "Místo a napiš 5 a místo b napiš 3. Nejdřív spočítej mocniny, pak násobení, nakonec sčítání a odčítání.",
+  "svit": [
+   "a^{2} − 2ab + b^{2}"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $a = 6$ a $b = 5$ do výrazu $a^{2} − 2ab + b^{2}$.",
+   "moznosti": [
+    "−69",
+    "−38",
+    "1"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $6^{2} - 2 \\cdot 6 \\cdot 5 + 5^{2} = 1$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  }
+ },
+ "VYR_021": {
+  "kam": "Místo x napiš 2. Nejdřív spočítej mocniny, pak násobení, nakonec sčítání a odčítání.",
+  "svit": [
+   "2^x + x^{2} + x"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 3$ do výrazu $2^x + x^{2} + x$.",
+   "moznosti": [
+    "17",
+    "18",
+    "20"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $2^{3} + 3^{2} + 3 = 20$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  }
+ },
+ "VYR_022": {
+  "kam": "Místo x napiš 3. Nejdřív spočítej mocniny, pak násobení, nakonec sčítání a odčítání.",
+  "svit": [
+   "x^{3} − 3x^{2} + 3x − 1"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 4$ do výrazu $x^{3} − 3x^{2} + 3x − 1$.",
+   "moznosti": [
+    "−1",
+    "27",
+    "49"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $4^{3} - 3 \\cdot 4^{2} + 3 \\cdot 4 - 1 = 27$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  }
+ },
+ "VYR_023": {
+  "kam": "Místo x napiš 6 a místo y napiš 4. Čitatel a jmenovatel spočítej každý zvlášť, pak je vyděl.",
+  "svit": [
+   "\\frac{x + y}{x − y}"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 7$ a $y = 6$ do výrazu $\\frac{x + y}{x − y}$.",
+   "moznosti": [
+    "11",
+    "13",
+    "15"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $\\frac{7 + 6}{7 - 6} = 13$.",
+   "chyba": "Dosaď číslo místo písmene a počítej podle pořadí operací."
+  }
+ },
+ "VYR_024": {
+  "kam": "Místo x napiš 2. Nejdřív spočítej mocniny, pak násobení, nakonec sčítání a odčítání.",
+  "svit": [
+   "x^{4} − 2x^{3} + x^{2}"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 3$ do výrazu $x^{4} − 2x^{3} + x^{2}$.",
+   "moznosti": [
+    "0",
+    "34",
+    "36"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $3^{4} - 2 \\cdot 3^{3} + 3^{2} = 36$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  },
+  "kroky": [
+   "Dosadíme $x = 2$: $2^{4} - 2 \\cdot 2^{3} + 2^{2}$.",
+   "Spočítáme jednotlivé členy: $2^{4} = 16$, $2 \\cdot 2^{3} = 16$, $2^{2} = 4$.",
+   "Výsledek: $16 - 16 + 4 = 4$."
+  ]
+ },
+ "VYR_025": {
+  "kam": "Místo n napiš 5. Nejdřív spočítej mocniny, pak násobení, nakonec sčítání a odčítání.",
+  "svit": [
+   "n^{2} + 2n − 3"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $n = 6$ do výrazu $n^{2} + 2n − 3$.",
+   "moznosti": [
+    "21",
+    "45",
+    "59"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $6^{2} + 2 \\cdot 6 - 3 = 45$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  },
+  "kroky": [
+   "Dosadíme $n = 5$: $5^{2} + 2 \\cdot 5 - 3$.",
+   "Spočítáme jednotlivé členy: $5^{2} = 25$, $2 \\cdot 5 = 10$.",
+   "Výsledek: $25 + 10 - 3 = 32$."
+  ]
+ },
+ "VYR_026": {
+  "kam": "Místo x napiš 4. Číslo hned před písmenem znamená násobení: 3x je 3 · x.",
+  "svit": [
+   "3x − 5"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 5$ do výrazu $3x − 5$.",
+   "moznosti": [
+    "8",
+    "10",
+    "30"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $3 \\cdot 5 - 5 = 10$.",
+   "chyba": "Číslo před písmenem násobí: 3x = 3 · x, ne číslice vedle sebe."
+  },
+  "kroky": [
+   "Dosadíme $x = 4$: $3 \\cdot 4 - 5$.",
+   "Spočítáme člen: $3 \\cdot 4 = 12$.",
+   "Výsledek: $12 - 5 = 7$."
+  ]
+ },
+ "VYR_027": {
+  "kam": "Místo a napiš 6. Číslo hned před písmenem znamená násobení: 4a je 4 · a.",
+  "svit": [
+   "4a + 2"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $a = 7$ do výrazu $4a + 2$.",
+   "moznosti": [
+    "28",
+    "30",
+    "49"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $4 \\cdot 7 + 2 = 30$.",
+   "chyba": "Číslo před písmenem násobí: 4a = 4 · a, ne číslice vedle sebe."
+  },
+  "kroky": [
+   "Dosadíme $a = 6$: $4 \\cdot 6 + 2$.",
+   "Spočítáme člen: $4 \\cdot 6 = 24$.",
+   "Výsledek: $24 + 2 = 26$."
+  ]
+ },
+ "VYR_028": {
+  "kam": "Místo n napiš 3. Pak počítej podle pořadí operací.",
+  "svit": [
+   "n \\cdot (n + 1)"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $n = 4$ do výrazu $n \\cdot (n + 1)$.",
+   "moznosti": [
+    "18",
+    "20",
+    "22"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $4 \\cdot (4 + 1) = 20$.",
+   "chyba": "Dosaď číslo místo písmene a počítej podle pořadí operací."
+  },
+  "kroky": [
+   "Dosadíme $n = 3$: $3 \\cdot (3 + 1)$.",
+   "Nejdřív závorky: $(3 + 1) = 4$.",
+   "Vynásobíme: $3 \\cdot 4 = 12$."
+  ]
+ },
+ "VYR_029": {
+  "kam": "Místo x napiš 7. Číslo hned před písmenem znamená násobení: 2x je 2 · x.",
+  "svit": [
+   "2x − 7"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 8$ do výrazu $2x − 7$.",
+   "moznosti": [
+    "7",
+    "9",
+    "21"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $2 \\cdot 8 - 7 = 9$.",
+   "chyba": "Číslo před písmenem násobí: 2x = 2 · x, ne číslice vedle sebe."
+  },
+  "kroky": [
+   "Dosadíme $x = 7$: $2 \\cdot 7 - 7$.",
+   "Spočítáme člen: $2 \\cdot 7 = 14$.",
+   "Výsledek: $14 - 7 = 7$."
+  ]
+ },
+ "VYR_030": {
+  "kam": "Místo t napiš 2. Číslo hned před písmenem znamená násobení: 5t je 5 · t.",
+  "svit": [
+   "5t + 3t"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $t = 3$ do výrazu $5t + 3t$.",
+   "moznosti": [
+    "22",
+    "24",
+    "86"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $5 \\cdot 3 + 3 \\cdot 3 = 24$.",
+   "chyba": "Číslo před písmenem násobí: 5t = 5 · t, ne číslice vedle sebe."
+  },
+  "kroky": [
+   "Dosadíme $t = 2$: $5 \\cdot 2 + 3 \\cdot 2$.",
+   "Spočítáme jednotlivé členy: $5 \\cdot 2 = 10$, $3 \\cdot 2 = 6$.",
+   "Výsledek: $10 + 6 = 16$."
+  ]
+ },
+ "VYR_031": {
+  "kam": "Místo k napiš 5. Nejdřív spočítej mocniny, pak násobení, nakonec sčítání a odčítání.",
+  "svit": [
+   "k^{2} − k"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $k = 6$ do výrazu $k^{2} − k$.",
+   "moznosti": [
+    "6",
+    "28",
+    "30"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $6^{2} - 6 = 30$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  },
+  "kroky": [
+   "Dosadíme $k = 5$: $5^{2} - 5$.",
+   "Spočítáme člen: $5^{2} = 25$.",
+   "Výsledek: $25 - 5 = 20$."
+  ]
+ },
+ "VYR_032": {
+  "kam": "Místo x napiš 8. Čitatel a jmenovatel spočítej každý zvlášť, pak je vyděl.",
+  "svit": [
+   "\\frac{x}{2} + 3"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 10$ do výrazu $\\frac{x}{2} + 3$.",
+   "moznosti": [
+    "6",
+    "8",
+    "10"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $\\frac{10}{2} + 3 = 8$.",
+   "chyba": "Dosaď číslo místo písmene a počítej podle pořadí operací."
+  },
+  "kroky": [
+   "Dosadíme $x = 8$: $\\frac{8}{2} + 3$.",
+   "Spočítáme člen: $\\frac{8}{2} = 4$.",
+   "Výsledek: $4 + 3 = 7$."
+  ]
+ },
+ "VYR_033": {
+  "kam": "Místo a napiš 3 a místo b napiš 4. Číslo hned před písmenem znamená násobení: 2a je 2 · a.",
+  "svit": [
+   "2a + b"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $a = 4$ a $b = 6$ do výrazu $2a + b$.",
+   "moznosti": [
+    "12",
+    "14",
+    "30"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $2 \\cdot 4 + 6 = 14$.",
+   "chyba": "Číslo před písmenem násobí: 2a = 2 · a, ne číslice vedle sebe."
+  },
+  "kroky": [
+   "Dosadíme $a = 3$ a $b = 4$: $2 \\cdot 3 + 4$.",
+   "Spočítáme člen: $2 \\cdot 3 = 6$.",
+   "Výsledek: $6 + 4 = 10$."
+  ]
+ },
+ "VYR_034": {
+  "kam": "Místo x napiš 3. Číslo hned před písmenem znamená násobení: 2x je 2 · x.",
+  "svit": [
+   "(2x + 1)(x − 2)"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 4$ do výrazu $(2x + 1)(x − 2)$.",
+   "moznosti": [
+    "16",
+    "18",
+    "42"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $(2 \\cdot 4 + 1)(4 - 2) = 18$.",
+   "chyba": "Číslo před písmenem násobí: 2x = 2 · x, ne číslice vedle sebe."
+  },
+  "kroky": [
+   "Dosadíme $x = 3$: $(2 \\cdot 3 + 1)(3 - 2)$.",
+   "Nejdřív závorky: $(2 \\cdot 3 + 1) = 7$, $(3 - 2) = 1$.",
+   "Vynásobíme: $7 \\cdot 1 = 7$."
+  ]
+ },
+ "VYR_035": {
+  "kam": "Místo x napiš 4. Nejdřív spočítej mocniny, pak násobení, nakonec sčítání a odčítání.",
+  "svit": [
+   "x^{2} − 2x − 8"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 5$ do výrazu $x^{2} − 2x − 8$.",
+   "moznosti": [
+    "−8",
+    "5",
+    "7"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $5^{2} - 2 \\cdot 5 - 8 = 7$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  },
+  "kroky": [
+   "Dosadíme $x = 4$: $4^{2} - 2 \\cdot 4 - 8$.",
+   "Spočítáme jednotlivé členy: $4^{2} = 16$, $2 \\cdot 4 = 8$.",
+   "Výsledek: $16 - 8 - 8 = 0$."
+  ]
+ },
+ "VYR_036": {
+  "kam": "Místo x napiš 2. Nejdřív spočítej mocniny, pak násobení, nakonec sčítání a odčítání.",
+  "svit": [
+   "3x^{2} + 2x − 1"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 3$ do výrazu $3x^{2} + 2x − 1$.",
+   "moznosti": [
+    "23",
+    "32",
+    "49"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $3 \\cdot 3^{2} + 2 \\cdot 3 - 1 = 32$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  },
+  "kroky": [
+   "Dosadíme $x = 2$: $3 \\cdot 2^{2} + 2 \\cdot 2 - 1$.",
+   "Spočítáme jednotlivé členy: $3 \\cdot 2^{2} = 12$, $2 \\cdot 2 = 4$.",
+   "Výsledek: $12 + 4 - 1 = 15$."
+  ]
+ },
+ "VYR_037": {
+  "kam": "Místo a napiš 3. Nejdřív spočítej závorku, teprve potom ji umocni.",
+  "svit": [
+   "(a + 2)^{2} − a^{2}"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $a = 4$ do výrazu $(a + 2)^{2} − a^{2}$.",
+   "moznosti": [
+    "4",
+    "18",
+    "20"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $(4 + 2)^{2} - 4^{2} = 20$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  },
+  "kroky": [
+   "Dosadíme $a = 3$: $(3 + 2)^{2} - 3^{2}$.",
+   "Spočítáme jednotlivé členy: $(3 + 2)^{2} = 25$, $3^{2} = 9$.",
+   "Výsledek: $25 - 9 = 16$."
+  ]
+ },
+ "VYR_038": {
+  "kam": "Místo x napiš 1. Nejdřív spočítej mocniny, pak násobení, nakonec sčítání a odčítání.",
+  "svit": [
+   "x^{4} + x^{3} + x^{2} + x"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 2$ do výrazu $x^{4} + x^{3} + x^{2} + x$.",
+   "moznosti": [
+    "20",
+    "28",
+    "30"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $2^{4} + 2^{3} + 2^{2} + 2 = 30$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  },
+  "kroky": [
+   "Dosadíme $x = 1$: $1^{4} + 1^{3} + 1^{2} + 1$.",
+   "Spočítáme jednotlivé členy: $1^{4} = 1$, $1^{3} = 1$, $1^{2} = 1$.",
+   "Výsledek: $1 + 1 + 1 + 1 = 4$."
+  ]
+ },
+ "VYR_039": {
+  "kam": "Místo x napiš 5 a místo y napiš 2. Nejdřív spočítej závorku, teprve potom ji umocni.",
+  "svit": [
+   "(x − y)^{2}"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 6$ a $y = 4$ do výrazu $(x − y)^{2}$.",
+   "moznosti": [
+    "2",
+    "4",
+    "6"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $(6 - 4)^{2} = 4$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  },
+  "kroky": [
+   "Dosadíme $x = 5$ a $y = 2$: $(5 - 2)^{2}$.",
+   "Nejdřív závorka: $(5 - 2) = 3$.",
+   "Pak mocnina: $3^{2} = 9$."
+  ]
+ },
+ "VYR_040": {
+  "kam": "Místo a napiš 4 a místo b napiš 2. Nejdřív spočítej mocniny, pak násobení, nakonec sčítání a odčítání.",
+  "svit": [
+   "a^{2} − b^{2}"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $a = 5$ a $b = 4$ do výrazu $a^{2} − b^{2}$.",
+   "moznosti": [
+    "2",
+    "7",
+    "9"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $5^{2} - 4^{2} = 9$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  },
+  "kroky": [
+   "Dosadíme $a = 4$ a $b = 2$: $4^{2} - 2^{2}$.",
+   "Spočítáme jednotlivé členy: $4^{2} = 16$, $2^{2} = 4$.",
+   "Výsledek: $16 - 4 = 12$."
+  ]
+ },
+ "VYR_041": {
+  "kam": "Místo x napiš −2. Záporné číslo dej do závorky, ať neztratíš mínus.",
+  "svit": [
+   "x^{2} − 3x + 2"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = -3$ do výrazu $x^{2} − 3x + 2$.",
+   "moznosti": [
+    "2",
+    "5",
+    "20"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $(-3)^{2} - 3 \\cdot (-3) + 2 = 20$.",
+   "chyba": "Záporné číslo dosaď v závorce a hlídej znaménka: mínus krát mínus je plus."
+  },
+  "kroky": [
+   "Dosadíme $x = -2$: $(-2)^{2} - 3 \\cdot (-2) + 2$.",
+   "Spočítáme jednotlivé členy: $(-2)^{2} = 4$, $3 \\cdot (-2) = -6$.",
+   "Výsledek: $4 + 6 + 2 = 12$."
+  ]
+ },
+ "VYR_042": {
+  "kam": "Místo n napiš 4. Pak počítej podle pořadí operací.",
+  "svit": [
+   "n \\cdot (n − 1) \\cdot (n − 2)"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $n = 5$ do výrazu $n \\cdot (n − 1) \\cdot (n − 2)$.",
+   "moznosti": [
+    "58",
+    "60",
+    "62"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $5 \\cdot (5 - 1) \\cdot (5 - 2) = 60$.",
+   "chyba": "Dosaď číslo místo písmene a počítej podle pořadí operací."
+  },
+  "kroky": [
+   "Dosadíme $n = 4$: $4 \\cdot (4 - 1) \\cdot (4 - 2)$.",
+   "Nejdřív závorky: $(4 - 1) = 3$, $(4 - 2) = 2$.",
+   "Vynásobíme: $4 \\cdot 3 \\cdot 2 = 24$."
+  ]
+ },
+ "VYR_043": {
+  "kam": "Místo x napiš 3. Čitatel a jmenovatel spočítej každý zvlášť, pak je vyděl.",
+  "svit": [
+   "\\frac{x + 1}{x − 1}"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 2$ do výrazu $\\frac{x + 1}{x − 1}$.",
+   "moznosti": [
+    "1",
+    "3",
+    "5"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $\\frac{2 + 1}{2 - 1} = 3$.",
+   "chyba": "Dosaď číslo místo písmene a počítej podle pořadí operací."
+  },
+  "kroky": [
+   "Dosadíme $x = 3$: $\\frac{3 + 1}{3 - 1}$.",
+   "Čitatel: $3 + 1 = 4$, jmenovatel: $3 - 1 = 2$.",
+   "Vydělíme: $\\frac{4}{2} = 2$."
+  ]
+ },
+ "VYR_044": {
+  "kam": "Místo a napiš 6 a místo b napiš 3. Čitatel a jmenovatel spočítej každý zvlášť, pak je vyděl.",
+  "svit": [
+   "\\frac{a + b}{a − b}"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $a = 7$ a $b = 5$ do výrazu $\\frac{a + b}{a − b}$.",
+   "moznosti": [
+    "4",
+    "6",
+    "8"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $\\frac{7 + 5}{7 - 5} = 6$.",
+   "chyba": "Dosaď číslo místo písmene a počítej podle pořadí operací."
+  },
+  "kroky": [
+   "Dosadíme $a = 6$ a $b = 3$: $\\frac{6 + 3}{6 - 3}$.",
+   "Čitatel: $6 + 3 = 9$, jmenovatel: $6 - 3 = 3$.",
+   "Vydělíme: $\\frac{9}{3} = 3$."
+  ]
+ },
+ "VYR_045": {
+  "kam": "Místo x napiš 9. Odmocninu spočítej zvlášť: hledáš číslo, které samo se sebou dá dosazené číslo.",
+  "svit": [
+   "\\sqrt{x} + \\frac{x}{3}"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 36$ do výrazu $\\sqrt{x} + \\frac{x}{3}$.",
+   "moznosti": [
+    "16",
+    "18",
+    "20"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $\\sqrt{36} + \\frac{36}{3} = 18$.",
+   "chyba": "Dosaď číslo místo písmene a počítej podle pořadí operací."
+  },
+  "kroky": [
+   "Dosadíme $x = 9$: $\\sqrt{9} + \\frac{9}{3}$.",
+   "Spočítáme jednotlivé členy: $\\sqrt{9} = 3$, $\\frac{9}{3} = 3$.",
+   "Výsledek: $3 + 3 = 6$."
+  ]
+ },
+ "VYR_046": {
+  "kam": "Místo x napiš 2. Nejdřív spočítej mocniny, pak násobení, nakonec sčítání a odčítání.",
+  "svit": [
+   "\\frac{x^{2} + 2x}{x + 2}"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 3$ do výrazu $\\frac{x^{2} + 2x}{x + 2}$.",
+   "moznosti": [
+    "1",
+    "3",
+    "5"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $\\frac{3^{2} + 2 \\cdot 3}{3 + 2} = 3$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  },
+  "kroky": [
+   "Dosadíme $x = 2$: $\\frac{2^{2} + 2 \\cdot 2}{2 + 2}$.",
+   "Čitatel: $2^{2} + 2 \\cdot 2 = 8$, jmenovatel: $2 + 2 = 4$.",
+   "Vydělíme: $\\frac{8}{4} = 2$."
+  ]
+ },
+ "VYR_047": {
+  "kam": "Místo a napiš 3 a místo b napiš 2. Nejdřív spočítej mocniny, pak násobení, nakonec sčítání a odčítání.",
+  "svit": [
+   "a^{3} − b^{3}"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $a = 4$ a $b = 4$ do výrazu $a^{3} − b^{3}$.",
+   "moznosti": [
+    "−2",
+    "0",
+    "2"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $4^{3} - 4^{3} = 0$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  },
+  "kroky": [
+   "Dosadíme $a = 3$ a $b = 2$: $3^{3} - 2^{3}$.",
+   "Spočítáme jednotlivé členy: $3^{3} = 27$, $2^{3} = 8$.",
+   "Výsledek: $27 - 8 = 19$."
+  ]
+ },
+ "VYR_048": {
+  "kam": "Místo x napiš 4. Nejdřív spočítej mocniny, pak násobení, nakonec sčítání a odčítání.",
+  "svit": [
+   "x^{2} − 4\\sqrt{x} + 4"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 9$ do výrazu $x^{2} − 4\\sqrt{x} + 4$.",
+   "moznosti": [
+    "10",
+    "71",
+    "73"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $9^{2} - 4\\sqrt{9} + 4 = 73$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  },
+  "kroky": [
+   "Dosadíme $x = 4$: $4^{2} - 4\\sqrt{4} + 4$.",
+   "Spočítáme jednotlivé členy: $4^{2} = 16$, $4\\sqrt{4} = 8$.",
+   "Výsledek: $16 - 8 + 4 = 12$."
+  ]
+ },
+ "VYR_049": {
+  "kam": "Místo x napiš 2. Nejdřív spočítej závorku, teprve potom ji umocni.",
+  "svit": [
+   "(x + 1)^{3} − (x − 1)^{3}"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 3$ do výrazu $(x + 1)^{3} − (x − 1)^{3}$.",
+   "moznosti": [
+    "6",
+    "54",
+    "56"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $(3 + 1)^{3} - (3 - 1)^{3} = 56$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  },
+  "kroky": [
+   "Dosadíme $x = 2$: $(2 + 1)^{3} - (2 - 1)^{3}$.",
+   "Spočítáme jednotlivé členy: $(2 + 1)^{3} = 27$, $(2 - 1)^{3} = 1$.",
+   "Výsledek: $27 - 1 = 26$."
+  ]
+ },
+ "VYR_050": {
+  "kam": "Místo x napiš 5. Nejdřív spočítej mocniny, pak násobení, nakonec sčítání a odčítání.",
+  "svit": [
+   "x^{2} − 7x + 10"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 6$ do výrazu $x^{2} − 7x + 10$.",
+   "moznosti": [
+    "−30",
+    "−20",
+    "4"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $6^{2} - 7 \\cdot 6 + 10 = 4$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  },
+  "kroky": [
+   "Dosadíme $x = 5$: $5^{2} - 7 \\cdot 5 + 10$.",
+   "Spočítáme jednotlivé členy: $5^{2} = 25$, $7 \\cdot 5 = 35$.",
+   "Výsledek: $25 - 35 + 10 = 0$."
+  ]
+ },
+ "VYR_051": {
+  "kam": "Místo x napiš 3 a místo y napiš 2. Nejdřív spočítej závorku, teprve potom ji umocni.",
+  "svit": [
+   "(x + y)^{3}"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 4$ a $y = 4$ do výrazu $(x + y)^{3}$.",
+   "moznosti": [
+    "24",
+    "510",
+    "512"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $(4 + 4)^{3} = 512$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  },
+  "kroky": [
+   "Dosadíme $x = 3$ a $y = 2$: $(3 + 2)^{3}$.",
+   "Nejdřív závorka: $(3 + 2) = 5$.",
+   "Pak mocnina: $5^{3} = 125$."
+  ]
+ },
+ "VYR_053": {
+  "kam": "Místo x napiš 6. Nejdřív spočítej mocniny, pak násobení, nakonec sčítání a odčítání.",
+  "svit": [
+   "x^{2} − x − 30"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 7$ do výrazu $x^{2} − x − 30$.",
+   "moznosti": [
+    "−23",
+    "10",
+    "12"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $7^{2} - 7 - 30 = 12$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  },
+  "kroky": [
+   "Dosadíme $x = 6$: $6^{2} - 6 - 30$.",
+   "Spočítáme člen: $6^{2} = 36$.",
+   "Výsledek: $36 - 6 - 30 = 0$."
+  ]
+ },
+ "VYR_054": {
+  "kam": "Místo x napiš 2. Nejdřív spočítej mocniny, pak násobení, nakonec sčítání a odčítání.",
+  "svit": [
+   "2^x + 3^x"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 3$ do výrazu $2^x + 3^x$.",
+   "moznosti": [
+    "33",
+    "35",
+    "37"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $2^{3} + 3^{3} = 35$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  },
+  "kroky": [
+   "Dosadíme $x = 2$: $2^{2} + 3^{2}$.",
+   "Spočítáme jednotlivé členy: $2^{2} = 4$, $3^{2} = 9$.",
+   "Výsledek: $4 + 9 = 13$."
+  ]
+ },
+ "VYR_057": {
+  "kam": "Místo x napiš 3 a místo y napiš 2. Nejdřív spočítej mocniny, pak násobení, nakonec sčítání a odčítání.",
+  "svit": [
+   "x^{4} − y^{4}"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 4$ a $y = 4$ do výrazu $x^{4} − y^{4}$.",
+   "moznosti": [
+    "−2",
+    "0",
+    "2"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $4^{4} - 4^{4} = 0$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  },
+  "kroky": [
+   "Dosadíme $x = 3$ a $y = 2$: $3^{4} - 2^{4}$.",
+   "Spočítáme jednotlivé členy: $3^{4} = 81$, $2^{4} = 16$.",
+   "Výsledek: $81 - 16 = 65$."
+  ]
+ },
+ "VYR_058": {
+  "kam": "Místo n napiš 10. Čitatel a jmenovatel spočítej každý zvlášť, pak je vyděl.",
+  "svit": [
+   "\\frac{n(n + 1)}{2} − n"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $n = 11$ do výrazu $\\frac{n(n + 1)}{2} − n$.",
+   "moznosti": [
+    "53",
+    "55",
+    "57"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $\\frac{11 \\cdot (11 + 1)}{2} - 11 = 55$.",
+   "chyba": "Dosaď číslo místo písmene a počítej podle pořadí operací."
+  },
+  "kroky": [
+   "Dosadíme $n = 10$: $\\frac{10 \\cdot (10 + 1)}{2} - 10$.",
+   "Spočítáme člen: $\\frac{10 \\cdot (10 + 1)}{2} = 55$.",
+   "Výsledek: $55 - 10 = 45$."
+  ]
+ },
+ "VYR_052": {
+  "kam": "Můžeš dosadit rovnou, nebo si všimnout vzorce: rozdíl těch dvou čtverců se dá zjednodušit na 4ab.",
+  "svit": [
+   "(a + b)^{2} − (a − b)^{2}"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $a = 4$, $b = 2$ do výrazu $(a + b)^{2} - (a - b)^{2}$.",
+   "moznosti": [
+    "8",
+    "32"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $36 - 4 = 32$ (nebo $4 \\cdot 4 \\cdot 2$).",
+   "chyba": "Nejdřív závorky, pak mocniny, nakonec odečti."
+  },
+  "kroky": [
+   "Dosadíme: $(5 + 4)^{2} - (5 - 4)^{2}$.",
+   "Závorky: $9^{2} - 1^{2} = 81 - 1$.",
+   "$81 - 1 = 80$ (podle vzorce $4ab = 4 \\cdot 5 \\cdot 4 = 80$)."
+  ]
+ },
+ "VYR_060": {
+  "kam": "Můžeš dosadit rovnou, nebo si všimnout vzorce: rozdíl těch dvou čtverců se dá zjednodušit na 4ab.",
+  "svit": [
+   "(a + b)^{2} − (a − b)^{2}"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $a = 4$, $b = 1$ do výrazu $(a + b)^{2} - (a - b)^{2}$.",
+   "moznosti": [
+    "16",
+    "24",
+    "34"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $25 - 9 = 16$ (nebo $4 \\cdot 4 \\cdot 1$).",
+   "chyba": "Nejdřív závorky, pak mocniny, nakonec odečti."
+  },
+  "kroky": [
+   "Dosadíme: $(3 + 2)^{2} - (3 - 2)^{2}$.",
+   "Závorky: $5^{2} - 1^{2} = 25 - 1$.",
+   "$25 - 1 = 24$ (podle vzorce $4ab = 4 \\cdot 3 \\cdot 2 = 24$)."
+  ]
+ },
+ "VYR_055": {
+  "kam": "Čitatel a jmenovatel spočítej zvlášť. Kdo zná vzorec, ví, že čitatel je (x + y)(x − y).",
+  "svit": [
+   "\\frac{x^{2} − y^{2}}{x + y}"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 7$, $y = 3$ do výrazu $\\frac{x^{2} - y^{2}}{x + y}$.",
+   "moznosti": [
+    "4",
+    "6",
+    "10"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $\\frac{49 - 9}{10} = \\frac{40}{10} = 4$.",
+   "chyba": "Spočítej čitatel i jmenovatel zvlášť a pak je vyděl."
+  },
+  "kroky": [
+   "Dosadíme: čitatel $3^{2} - 1^{2} = 9 - 1 = 8$.",
+   "Jmenovatel: $3 + 1 = 4$.",
+   "$\\frac{8}{4} = 2$ (podle vzorce zbyde $x - y = 3 - 1 = 2$)."
+  ]
+ },
+ "VYR_056": {
+  "kam": "Dosaď do obou částí. Závorky (a + 3)(a − 3) spočítej každou zvlášť a vynásob.",
+  "svit": [
+   "a^{2} − (a + 3)(a − 3)"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $a = 7$ do výrazu $a^{2} - (a + 2)(a - 2)$.",
+   "moznosti": [
+    "−4",
+    "4",
+    "49"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $49 - 9 \\cdot 5 = 49 - 45 = 4$.",
+   "chyba": "Spočítej obě závorky, vynásob je a výsledek odečti od a²."
+  },
+  "kroky": [
+   "Dosadíme: $5^{2} - (5 + 3)(5 - 3)$.",
+   "$5^{2} = 25$ a $(5 + 3)(5 - 3) = 8 \\cdot 2 = 16$.",
+   "$25 - 16 = 9$."
+  ]
+ },
+ "VYR_059": {
+  "kam": "Spočítej obě závorky zvlášť a vynásob je. (Kdo zná vzorec, ví, že součin je x³ − y³.)",
+  "svit": [
+   "(x^{2} + xy + y^{2})(x − y)"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 3$, $y = 1$ do výrazu $(x^{2} + xy + y^{2})(x - y)$.",
+   "moznosti": [
+    "13",
+    "24",
+    "26"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $(9 + 3 + 1) \\cdot 2 = 13 \\cdot 2 = 26$.",
+   "chyba": "Spočítej každou závorku zvlášť a pak je vynásob."
+  },
+  "kroky": [
+   "Dosadíme do první závorky: $4^{2} + 4 \\cdot 2 + 2^{2} = 16 + 8 + 4 = 28$.",
+   "Druhá závorka: $4 - 2 = 2$.",
+   "$28 \\cdot 2 = 56$ (podle vzorce $4^{3} - 2^{3} = 64 - 8 = 56$)."
+  ]
+ },
+ "SES_VYR_11": {
+  "kam": "Místo x napiš −2. Záporné číslo dej do závorky, ať neztratíš mínus.",
+  "svit": [
+   "5x^{2} − 3x + 1"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = -3$ do výrazu $5x^{2} − 3x + 1$.",
+   "moznosti": [
+    "−35",
+    "−20",
+    "55"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $5 \\cdot (-3)^{2} - 3 \\cdot (-3) + 1 = 55$.",
+   "chyba": "Záporné číslo dosaď v závorce a hlídej znaménka: mínus krát mínus je plus."
+  }
+ },
+ "G05_39": {
+  "kam": "Místo x napiš 4. Číslo hned před písmenem znamená násobení: 3x je 3 · x.",
+  "svit": [
+   "3x + 2"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 5$ do výrazu $3x + 2$.",
+   "moznosti": [
+    "15",
+    "17",
+    "37"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $3 \\cdot 5 + 2 = 17$.",
+   "chyba": "Číslo před písmenem násobí: 3x = 3 · x, ne číslice vedle sebe."
+  },
+  "kroky": [
+   "Dosadíme $x = 4$: $3 \\cdot 4 + 2$.",
+   "Spočítáme člen: $3 \\cdot 4 = 12$.",
+   "Výsledek: $12 + 2 = 14$."
+  ]
+ },
+ "G05_40": {
+  "kam": "Místo x napiš −3. Záporné číslo dej do závorky, ať neztratíš mínus.",
+  "svit": [
+   "10 - x"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = -4$ do výrazu $10 - x$.",
+   "moznosti": [
+    "12",
+    "14",
+    "16"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $10 - (-4) = 14$.",
+   "chyba": "Záporné číslo dosaď v závorce a hlídej znaménka: mínus krát mínus je plus."
+  },
+  "kroky": [
+   "Dosadíme $x = -3$: $10 - (-3)$.",
+   "Odečíst záporné číslo je totéž jako přičíst kladné.",
+   "Výsledek: $10 + 3 = 13$."
+  ]
+ },
+ "G05_41": {
+  "kam": "Místo x napiš −2. Záporné číslo dej do závorky, ať neztratíš mínus.",
+  "svit": [
+   "x^2"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = -3$ do výrazu $x^2$.",
+   "moznosti": [
+    "−9",
+    "−6",
+    "9"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $(-3)^{2} = 9$.",
+   "chyba": "Záporné číslo dosaď v závorce a hlídej znaménka: mínus krát mínus je plus."
+  },
+  "kroky": [
+   "Dosadíme $x = -2$: $(-2)^{2}$.",
+   "Nejdřív závorka: $(-2) = -2$.",
+   "Pak mocnina: $(-2)^{2} = 4$."
+  ]
+ },
+ "VYR3_03": {
+  "kam": "Místo x napiš −2 v závorce. Pozor: −x² znamená −(x²), mínus před mocninou zůstává, mocní se jen x.",
+  "svit": [
+   "−x² + 3x − 2"
+  ],
+  "zkus": {
+   "otazka": "Dosaď x = −3 do výrazu −x² + 3x − 2.",
+   "moznosti": [
+    "−20",
+    "−5",
+    "−2"
+   ],
+   "spravna": 0,
+   "ok": "Ano: −(−3)² + 3 · (−3) − 2 = −20.",
+   "chyba": "Záporné číslo dosaď v závorce a hlídej znaménka: mínus krát mínus je plus."
+  }
+ },
+ "VYR3_09": {
+  "kam": "Dosadit můžeš rovnou. Rychlejší je poznat vzorec: 25x² − 10x + 1 je druhá mocnina dvojčlenu (5x − 1).",
+  "svit": [
+   "25x^{2} - 10x + 1"
+  ],
+  "zkus": {
+   "otazka": "Dosaď $x = 4$ do výrazu $25x^{2} - 10x + 1$.",
+   "moznosti": [
+    "161",
+    "297",
+    "361"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $25 \\cdot 4^{2} - 10 \\cdot 4 + 1 = 361$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: x² = x · x, ne 2 · x."
+  }
+ },
+ "G05_31": {
+  "kam": "Exponent 3 říká, kolikrát se základ 4 násobí sám sebou. Není to 4 · 3.",
+  "svit": [
+   "4^3"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $5^{3}$.",
+   "moznosti": [
+    "15",
+    "25",
+    "125"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $5 \\cdot 5 \\cdot 5 = 125$.",
+   "chyba": "Na třetí znamená 3× stejný činitel, ne 5 · 3."
+  },
+  "kroky": [
+   "$4^{3}$ znamená tři stejné činitele: $4 \\cdot 4 \\cdot 4$.",
+   "Násobíme postupně: $4 \\cdot 4 = 16$.",
+   "$16 \\cdot 4 = 64$, tedy $4^{3} = 64$."
+  ]
+ },
+ "G05_33": {
+  "kam": "Mocní se celá závorka i s mínusem. Spočítej, kolik mínusů se násobí: sudý počet rozhodne o znaménku.",
+  "svit": [
+   "(-5)^2"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $(-6)^{2}$.",
+   "moznosti": [
+    "−36",
+    "−12",
+    "36"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $(-6) \\cdot (-6) = 36$.",
+   "chyba": "Sudý počet mínusů dá plus, lichý počet mínus. Na druhou je sudý."
+  },
+  "kroky": [
+   "$(-5)^{2}$ znamená dva stejné činitele: $(-5) \\cdot (-5)$.",
+   "Násobíme dvě záporná čísla, mínus krát mínus dává plus.",
+   "$(-5) \\cdot (-5) = 25$, tedy $(-5)^{2} = 25$."
+  ]
+ },
+ "G05_34": {
+  "kam": "Hledáš číslo, které vynásobené samo sebou dá 49. Pomůžou druhé mocniny, které znáš zpaměti.",
+  "svit": [
+   "\\sqrt{49}"
+  ],
+  "zkus": {
+   "otazka": "Které číslo je $\\sqrt{64}$?",
+   "moznosti": [
+    "7",
+    "8",
+    "9"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $8 \\cdot 8 = 64$.",
+   "chyba": "Zkus číslo vynásobit samo sebou. Musí vyjít přesně 64."
+  },
+  "kroky": [
+   "Hledáme nezáporné číslo, které vynásobené samo sebou dá $49$.",
+   "$6 \\cdot 6 = 36$ je málo, zkusíme o jedna víc.",
+   "$7 \\cdot 7 = 49$, tedy $\\sqrt{49} = 7$."
+  ]
+ },
+ "G05_36": {
+  "kam": "Nejdřív spočítej každou mocninu a odmocninu zvlášť, teprve potom sčítej a odčítej.",
+  "svit": [
+   "\\sqrt{100} - \\sqrt{36}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $\\sqrt{144} - \\sqrt{16}$.",
+   "moznosti": [
+    "4",
+    "8",
+    "64"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $12 - 4 = 8$.",
+   "chyba": "Odmocni každé číslo zvlášť a pak odečti. Odmocnina ze 144 není 72."
+  },
+  "kroky": [
+   "$\\sqrt{100} = 10$ (protože $10 \\cdot 10 = 100$).",
+   "$\\sqrt{36} = 6$ (protože $6 \\cdot 6 = 36$).",
+   "Sečteme: $10 - 6 = 4$."
+  ]
+ },
+ "t04_01": {
+  "kam": "Exponent 4 říká, kolikrát se základ 3 násobí sám sebou. Není to 3 · 4.",
+  "svit": [
+   "3^{4}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $4^{4}$.",
+   "moznosti": [
+    "16",
+    "64",
+    "256"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $4 \\cdot 4 \\cdot 4 \\cdot 4 = 256$.",
+   "chyba": "Na čtvrtou znamená 4× stejný činitel, ne 4 · 4."
+  },
+  "kroky": [
+   "$3^{4}$ znamená čtyři stejné činitele: $3 \\cdot 3 \\cdot 3 \\cdot 3$.",
+   "Násobíme postupně: $3 \\cdot 3 = 9$, $9 \\cdot 3 = 27$.",
+   "$27 \\cdot 3 = 81$, tedy $3^{4} = 81$."
+  ]
+ },
+ "t04_02": {
+  "kam": "Hledáš číslo, které vynásobené samo sebou dá 144. Pomůžou druhé mocniny, které znáš zpaměti.",
+  "svit": [
+   "\\sqrt{144}"
+  ],
+  "zkus": {
+   "otazka": "Které číslo je $\\sqrt{169}$?",
+   "moznosti": [
+    "12",
+    "13",
+    "14"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $13 \\cdot 13 = 169$.",
+   "chyba": "Zkus číslo vynásobit samo sebou. Musí vyjít přesně 169."
+  },
+  "kroky": [
+   "Hledáme nezáporné číslo, které vynásobené samo sebou dá $144$.",
+   "$11 \\cdot 11 = 121$ je málo, zkusíme o jedna víc.",
+   "$12 \\cdot 12 = 144$, tedy $\\sqrt{144} = 12$."
+  ]
+ },
+ "t04_03": {
+  "kam": "Nejdřív spočítej každou mocninu a odmocninu zvlášť, teprve potom sčítej a odčítej.",
+  "svit": [
+   "2^{5} + 3^{2}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $3^{5} + 4^{2}$.",
+   "moznosti": [
+    "23",
+    "259",
+    "269"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $243 + 16 = 259$.",
+   "chyba": "Mocnina znamená násobení stejným číslem: 3² = 3 · 3, ne 3 · 2."
+  }
+ },
+ "t04_04": {
+  "kam": "Odmocnina platí pro celý výraz pod ní. Nejdřív ho celý spočítej, teprve potom odmocni.",
+  "svit": [
+   "\\sqrt{16 \\times 25}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $\\sqrt{9 \\cdot 25}$.",
+   "moznosti": [
+    "8",
+    "15",
+    "112,5"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $3 \\cdot 5 = 15$.",
+   "chyba": "Odmocni každého činitele zvlášť a výsledky vynásob."
+  },
+  "kroky": [
+   "Odmocnina ze součinu je součin odmocnin: $\\sqrt{16 \\cdot 25} = \\sqrt{16} \\cdot \\sqrt{25}$.",
+   "Odmocníme každé číslo: $\\sqrt{16} = 4$ (protože $4 \\cdot 4 = 16$), $\\sqrt{25} = 5$ (protože $5 \\cdot 5 = 25$).",
+   "$4 \\cdot 5 = 20$."
+  ]
+ },
+ "t04_05": {
+  "kam": "Mocní se celá závorka i s mínusem. Spočítej, kolik mínusů se násobí: sudý počet rozhodne o znaménku.",
+  "svit": [
+   "(−3)^{2}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $(-4)^{2}$.",
+   "moznosti": [
+    "−16",
+    "−8",
+    "16"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $(-4) \\cdot (-4) = 16$.",
+   "chyba": "Sudý počet mínusů dá plus, lichý počet mínus. Na druhou je sudý."
+  },
+  "kroky": [
+   "$(−3)^{2}$ znamená dva stejné činitele: $(-3) \\cdot (-3)$.",
+   "Násobíme dvě záporná čísla, mínus krát mínus dává plus.",
+   "$(-3) \\cdot (-3) = 9$, tedy $(−3)^{2} = 9$."
+  ]
+ },
+ "t04_06": {
+  "kam": "Exponent 3 říká, kolikrát se deset násobí samo sebou. Každá desítka přidá jednu nulu.",
+  "svit": [
+   "10^{3}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $10^{4}$.",
+   "moznosti": [
+    "40",
+    "1 000",
+    "10 000"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $10 \\cdot 10 \\cdot 10 \\cdot 10 = 10000$.",
+   "chyba": "Na čtvrtou znamená 4× stejný činitel, ne 10 · 4."
+  },
+  "kroky": [
+   "$10^{3}$ znamená tři stejné činitele: $10 \\cdot 10 \\cdot 10$.",
+   "Násobíme postupně: $10 \\cdot 10 = 100$.",
+   "$100 \\cdot 10 = 1000$, tedy $10^{3} = 1000$."
+  ]
+ },
+ "t04_14": {
+  "kam": "Spočítej každou mocninu a odmocninu zvlášť. Pozor na nultou mocninu: každé číslo kromě nuly na nultou je 1.",
+  "svit": [
+   "4^{2} + 3^{3} - \\sqrt{49} + 2^{0}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $5^{2} + 4^{3} - \\sqrt{64} + 3^{0}$.",
+   "moznosti": [
+    "−10",
+    "82",
+    "92"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $25 + 64 - 8 + 1 = 82$.",
+   "chyba": "Mocnina znamená násobení stejným číslem (3² = 3 · 3, ne 3 · 2) a odmocnina hledá číslo, které samo se sebou dá číslo pod ní."
+  }
+ },
+ "t04_18": {
+  "kam": "Postupuj zevnitř: nejdřív výraz pod odmocninou, pak odmocnina, mocniny, násobení a nakonec odčítání.",
+  "svit": [
+   "\\sqrt{3^{2} + 4^{2}} \\times 2^{3} − (\\sqrt{25})^{2}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $\\sqrt{6^{2} + 8^{2}} \\cdot 2 - (\\sqrt{9})^{2}$.",
+   "moznosti": [
+    "11",
+    "19"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $\\sqrt{100} \\cdot 2 - 3^{2} = 20 - 9 = 11$.",
+   "chyba": "Nejdřív výraz pod odmocninou celý, potom odmocnina, pak násobení a nakonec odčítání."
+  }
+ },
+ "t04_07": {
+  "kam": "Odmocnina ze zlomku: odmocni zvlášť čitatel a zvlášť jmenovatel.",
+  "svit": [
+   "\\sqrt{\\frac{81}{25}}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $\\sqrt{\\frac{49}{16}}$.",
+   "moznosti": [
+    "7/16",
+    "7/4",
+    "49/4"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $\\sqrt{49} = 7$ a $\\sqrt{16} = 4$.",
+   "chyba": "Odmocni čitatel i jmenovatel, oba."
+  }
+ },
+ "t04_08": {
+  "kam": "Spočítej obě mocniny a porovnej je. Vyšší exponent ještě neznamená větší číslo.",
+  "svit": [
+   "2^{6}",
+   "3^{4}"
+  ],
+  "zkus": {
+   "otazka": "Které je větší: $2^{5}$, nebo $5^{2}$?",
+   "moznosti": [
+    "$2^{5}$",
+    "$5^{2}$",
+    "jsou stejné"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $2^{5} = 32$ a $5^{2} = 25$.",
+   "chyba": "Spočítej obě mocniny: $2^{5} = 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2$, $5^{2} = 5 \\cdot 5$."
+  }
+ },
+ "t04_10": {
+  "kam": "Obě mocniny mají stejný základ. Při násobení se exponenty sčítají, pak mocninu spočítej.",
+  "svit": [
+   "5^{2} \\times 5^{3}"
+  ],
+  "zkus": {
+   "otazka": "Zapiš jako jednu mocninu: $3^{2} \\cdot 3^{2}$",
+   "moznosti": [
+    "$3^{4}$",
+    "$9^{4}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: při násobení se exponenty sčítají, $2 + 2 = 4$.",
+   "chyba": "Stejný základ, násobení: exponenty sečti, nenásob je."
+  }
+ },
+ "t04_11": {
+  "kam": "Nejdřív mocnina mocniny (exponenty se násobí), pak dělení se stejným základem (exponenty se odčítají).",
+  "svit": [
+   "(2^{3})^{4}",
+   "2^{6}"
+  ],
+  "zkus": {
+   "otazka": "Zapiš jako jednu mocninu: $(3^{2})^{4}$",
+   "moznosti": [
+    "$3^{6}$",
+    "$3^{8}$",
+    "$3^{16}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano: mocnina mocniny, exponenty se násobí: $2 \\cdot 4 = 8$.",
+   "chyba": "Mocninu umocňuješ ještě jednou, takže exponenty vynásob."
+  }
+ },
+ "t04_15": {
+  "kam": "Obsah čtverce je strana krát strana. Kterou stranu musí mít čtverec, aby obsah byl 169? Obvod jsou pak čtyři strany.",
+  "svit": [
+   "169"
+  ],
+  "zkus": {
+   "otazka": "Obsah čtverce je 49 cm². Jaký je jeho obvod?",
+   "moznosti": [
+    "14 cm",
+    "28 cm",
+    "49 cm"
+   ],
+   "spravna": 1,
+   "ok": "Ano: strana je $\\sqrt{49} = 7$ cm, obvod $4 \\cdot 7 = 28$ cm.",
+   "chyba": "Nejdřív strana (odmocnina z obsahu), teprve pak obvod."
+  },
+  "kroky": [
+   "Obsah čtverce je $a \\cdot a = 169$, stranu najdeme odmocninou.",
+   "$a = \\sqrt{169} = 13$ cm, protože $13 \\cdot 13 = 169$.",
+   "Obvod: $4 \\cdot 13 = 52$ cm."
+  ]
+ },
+ "t04_16": {
+  "kam": "Nejdřív závorka, pak obě mocniny, nakonec vyděl.",
+  "svit": [
+   "(3 \\times 4)^{2} \\div 6^{2}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $(2 \\cdot 6)^{2} : 4^{2}$.",
+   "moznosti": [
+    "3",
+    "9",
+    "36"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $12^{2} : 4^{2} = 144 : 16 = 9$.",
+   "chyba": "Nejdřív závorka, pak mocniny, nakonec dělení."
+  }
+ },
+ "t04_17": {
+  "kam": "Které číslo dá samo se sebou 225? Pozor, takové číslo může být i záporné.",
+  "svit": [
+   "x^{2} = 225"
+  ],
+  "zkus": {
+   "otazka": "Kolik řešení má rovnice $x^{2} = 49$?",
+   "moznosti": [
+    "žádné",
+    "jedno: 7",
+    "dvě: 7 a −7"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $7 \\cdot 7 = 49$ i $(-7) \\cdot (-7) = 49$.",
+   "chyba": "Záporné číslo na druhou je kladné, takže vyhovuje i opačné číslo."
+  }
+ },
+ "t04_20": {
+  "kam": "Záporný exponent znamená převrácené číslo: $2^{-3} = \\frac{1}{2^{3}}$. Pak sečti dva zlomky se společným jmenovatelem.",
+  "svit": [
+   "2^{-3}",
+   "3^{-2}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $2^{-2}$.",
+   "moznosti": [
+    "−4",
+    "−1/4",
+    "1/4"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $2^{-2} = \\frac{1}{2^{2}} = \\frac{1}{4}$.",
+   "chyba": "Záporný exponent neznamená záporné číslo, ale převrácenou hodnotu."
+  }
+ },
+ "G05_32": {
+  "kam": "Mocniny mají stejný základ x. Při násobení se exponenty sčítají.",
+  "svit": [
+   "x^2 \\cdot x^5"
+  ],
+  "zkus": {
+   "otazka": "Zapiš jako jednu mocninu: $a^{3} \\cdot a^{4}$",
+   "moznosti": [
+    "$a^{7}$",
+    "$2a^{7}$",
+    "$a^{12}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $3 + 4 = 7$.",
+   "chyba": "Stejný základ, násobení: exponenty sečti."
+  },
+  "kroky": [
+   "Obě mocniny mají stejný základ $x$ a násobíme je.",
+   "Při násobení exponenty sečteme: $2 + 5 = 7$.",
+   "$x^2 \\cdot x^5 = x^7$. Správně je B)."
+  ]
+ },
+ "G05_35": {
+  "kam": "Najdi v čísle 8 činitele, který je druhou mocninou (4, 9, 16, …). Ten se dá odmocnit a vytknout před odmocninu.",
+  "svit": [
+   "\\sqrt{8}"
+  ],
+  "zkus": {
+   "otazka": "Částečně odmocni $\\sqrt{12}$.",
+   "moznosti": [
+    "2√3",
+    "3√2",
+    "4√3"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $12 = 4 \\cdot 3$ a $\\sqrt{4} = 2$.",
+   "chyba": "Hledej činitele, který je druhou mocninou, a odmocni jen ten."
+  },
+  "kroky": [
+   "Rozložíme $8 = 4 \\cdot 2$, kde 4 je druhá mocnina.",
+   "$\\sqrt{4 \\cdot 2} = \\sqrt{4} \\cdot \\sqrt{2}$.",
+   "$\\sqrt{4} = 2$, tedy $\\sqrt{8} = 2\\sqrt{2}$. Správně je B)."
+  ]
+ },
+ "G05_37": {
+  "kam": "Hledej co největší druhou mocninu, která dělí 72 (4, 9, 16, 25, 36, …). Tu odmocníš a vytkneš.",
+  "svit": [
+   "\\sqrt{72}"
+  ],
+  "zkus": {
+   "otazka": "Částečně odmocni $\\sqrt{50}$.",
+   "moznosti": [
+    "2√5",
+    "5√2",
+    "25√2"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $50 = 25 \\cdot 2$ a $\\sqrt{25} = 5$.",
+   "chyba": "Najdi největší druhou mocninu, která číslo dělí, a odmocni ji."
+  },
+  "kroky": [
+   "Největší druhá mocnina, která dělí 72, je 36: $72 = 36 \\cdot 2$.",
+   "$\\sqrt{36 \\cdot 2} = \\sqrt{36} \\cdot \\sqrt{2}$.",
+   "$\\sqrt{36} = 6$, tedy $\\sqrt{72} = 6\\sqrt{2}$. Správně je C)."
+  ]
+ },
+ "G05_38": {
+  "kam": "Odmocniny se nesčítají přímo. Nejdřív obě částečně odmocni, ať mají pod odmocninou stejné číslo.",
+  "svit": [
+   "\\sqrt{18}",
+   "\\sqrt{50}"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej $\\sqrt{8} + \\sqrt{32}$.",
+   "moznosti": [
+    "√40",
+    "6√2",
+    "8√2"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $2\\sqrt{2} + 4\\sqrt{2} = 6\\sqrt{2}$.",
+   "chyba": "Nejdřív obě odmocniny částečně odmocni, pak sečti čísla před nimi."
+  },
+  "kroky": [
+   "$\\sqrt{18} = \\sqrt{9 \\cdot 2} = 3\\sqrt{2}$.",
+   "$\\sqrt{50} = \\sqrt{25 \\cdot 2} = 5\\sqrt{2}$.",
+   "$3\\sqrt{2} + 5\\sqrt{2} = 8\\sqrt{2}$. Správně je B)."
+  ]
+ },
+ "VYR3_07": {
+  "kam": "Zapiš všechna čísla jako mocniny trojky: 9 = 3², 27 = 3³. Pak použij pravidla pro exponenty.",
+  "svit": [
+   "\\dfrac{3^{10} \\cdot 9^{4}}{27^{6}}"
+  ],
+  "zkus": {
+   "otazka": "Zapiš $9^{3}$ jako mocninu trojky.",
+   "moznosti": [
+    "$3^{5}$",
+    "$3^{6}$",
+    "$3^{9}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $9^{3} = (3^{2})^{3} = 3^{6}$.",
+   "chyba": "9 je $3^{2}$ a mocnina mocniny násobí exponenty."
+  }
+ },
+ "VYR3_08": {
+  "kam": "Najdi dvě druhé mocniny celých čísel, mezi kterými leží 300.",
+  "svit": [
+   "√300"
+  ],
+  "zkus": {
+   "otazka": "Mezi kterými celými čísly leží √50?",
+   "moznosti": [
+    "6 a 7",
+    "7 a 8",
+    "8 a 9"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 7² = 49 < 50 < 64 = 8².",
+   "chyba": "Hledej druhé mocniny těsně pod a těsně nad číslem pod odmocninou."
+  },
+  "kroky": [
+   "Hledáme druhé mocniny celých čísel kolem 300.",
+   "17² = 289 je menší než 300 a 18² = 324 je větší.",
+   "Proto 17 < √300 < 18, číslo leží mezi 17 a 18. Správně je B)."
+  ]
+ },
+ "VYR3_04": {
+  "kam": "Nepočítej obě mocniny. Rozdíl dvou druhých mocnin rozlož podle vzorce a² − b² = (a − b)(a + b).",
+  "svit": [
+   "2025² − 2024²"
+  ],
+  "zkus": {
+   "otazka": "Vypočítej bez kalkulačky 51² − 49².",
+   "moznosti": [
+    "4",
+    "100",
+    "200"
+   ],
+   "spravna": 2,
+   "ok": "Ano: (51 − 49)(51 + 49) = 2 · 100 = 200.",
+   "chyba": "Použij a² − b² = (a − b)(a + b)."
+  },
+  "kroky": [
+   "Rozdíl druhých mocnin rozložíme podle vzorce a² − b² = (a − b)(a + b).",
+   "2025² − 2024² = (2025 − 2024) · (2025 + 2024).",
+   "1 · 4049 = 4049. Správně je C)."
+  ]
+ },
+ "SES_VYR_01": {
+  "kam": "Sečti členy, které mají x (jsou stejného druhu). Samotné číslo k nim nepřičítej.",
+  "svit": [
+   "7x + 3x"
+  ],
+  "zkus": {
+   "otazka": "Uprav: $4x + 5x - 2$",
+   "moznosti": [
+    "$7x$",
+    "$9x - 2$",
+    "$9x + 2$"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $4x + 5x = 9x$, číslo $-2$ zůstává.",
+   "chyba": "Sčítáš jen členy s x. Samotné číslo k nim nepatří."
+  },
+  "kroky": [
+   "Členy s $x$ jsou $7x$ a $3x$, číslo $-5$ je jiného druhu.",
+   "Sečteme členy s $x$: $7x + 3x = 10x$.",
+   "Výsledek: $10x - 5$."
+  ]
+ },
+ "SES_VYR_02": {
+  "kam": "Seskup členy s a k sobě a čísla k sobě. Hlídej znaménko před každým členem.",
+  "svit": [
+   "4a",
+   "2a"
+  ],
+  "zkus": {
+   "otazka": "Uprav: $5a + 7 - 3a - 2$",
+   "moznosti": [
+    "$2a + 5$",
+    "$2a + 9$",
+    "$8a + 5$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $5a - 3a = 2a$, $7 - 2 = 5$.",
+   "chyba": "Znaménko patří k členu za ním: −3a a −2."
+  },
+  "kroky": [
+   "Seskupíme: $(4a + 2a) + (-9 + 6)$.",
+   "Členy s $a$: $4a + 2a = 6a$. Čísla: $-9 + 6 = -3$.",
+   "Výsledek: $6a - 3$."
+  ]
+ },
+ "SES_VYR_03": {
+  "kam": "Nejdřív roznásob závorku (trojka násobí oba členy), pak přičti x.",
+  "svit": [
+   "3(2x − 5)"
+  ],
+  "zkus": {
+   "otazka": "Roznásob a uprav: $2(3x - 4) + x$",
+   "moznosti": [
+    "$6x - 8$",
+    "$7x - 4$",
+    "$7x - 8$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $7x - 8$.",
+   "chyba": "Číslo před závorkou násobí každý člen uvnitř, i se znaménkem."
+  },
+  "kroky": [
+   "Roznásobíme: $3 \\cdot 2x - 3 \\cdot 5 = 6x - 15$.",
+   "Celý výraz: $6x - 15 + x$.",
+   "Sečteme členy s $x$: $7x - 15$."
+  ]
+ },
+ "SES_VYR_04": {
+  "kam": "Před závorkou je −2. Násobí oba členy uvnitř i se svým mínusem: −2 · (−4) dá plus.",
+  "svit": [
+   "− 2(y − 4)"
+  ],
+  "zkus": {
+   "otazka": "Roznásob a uprav: $7 - 3(y - 2)$",
+   "moznosti": [
+    "$1 - 3y$",
+    "$13 - 3y$",
+    "$13 + 3y$"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $13 - 3y$.",
+   "chyba": "Mínus před číslem u závorky patří k němu: −3 · (−2) = +6."
+  },
+  "kroky": [
+   "Roznásobíme i s mínusem: $-2 \\cdot y - 2 \\cdot (-4) = -2y + 8$.",
+   "Celý výraz: $5 - 2y + 8$.",
+   "Sečteme čísla: $13 - 2y$."
+  ]
+ },
+ "SES_VYR_05": {
+  "kam": "Najdi největší číslo, kterým jdou vydělit oba členy. To napiš před závorku.",
+  "svit": [
+   "6m + 12"
+  ],
+  "zkus": {
+   "otazka": "Vytkni: $4m + 20$",
+   "moznosti": [
+    "$4(m + 5)$",
+    "$2(m + 10)$",
+    "$4(m + 20)$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $4m : 4 = m$, $20 : 4 = 5$.",
+   "chyba": "Každý člen v závorce je původní člen vydělený vytknutým číslem."
+  },
+  "kroky": [
+   "Oba členy jsou dělitelné šesti.",
+   "$6m : 6 = m$ a $12 : 6 = 2$.",
+   "Výsledek: $6(m + 2)$. Zkouška roznásobením: $6m + 12$."
+  ]
+ },
+ "SES_VYR_06": {
+  "kam": "Nejdřív roznásob závorku i s mínusem před trojkou, pak sečti členy stejného druhu.",
+  "svit": [
+   "− 3(2p − 1)"
+  ],
+  "zkus": {
+   "otazka": "Uprav: $5p - 2(p - 3) + 1$",
+   "moznosti": [
+    "$3p - 5$",
+    "$3p + 4$",
+    "$3p + 7$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $3p + 7$.",
+   "chyba": "−2 · (−3) = +6, mínus krát mínus je plus."
+  },
+  "kroky": [
+   "Roznásobíme: $-3 \\cdot 2p - 3 \\cdot (-1) = -6p + 3$.",
+   "Celý výraz: $8p - 6p + 3 + 4$.",
+   "Sečteme: $2p + 7$."
+  ]
+ },
+ "SES_VYR_07": {
+  "kam": "Roznásob obě závorky. Před druhou je −2, takže mění znaménka obou členů v ní.",
+  "svit": [
+   "4(2x − 3)",
+   "2(x + 5)"
+  ],
+  "zkus": {
+   "otazka": "Uprav: $3(x - 2) - 2(x + 4)$",
+   "moznosti": [
+    "$x - 2$",
+    "$x + 2$",
+    "$x - 14$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $x - 14$.",
+   "chyba": "Minus před dvojkou se týká obou členů v druhé závorce."
+  },
+  "kroky": [
+   "Roznásobíme první závorku: $8x - 12$.",
+   "Roznásobíme druhou i s mínusem: $-2x - 10$.",
+   "Sečteme: $8x - 2x - 12 - 10 = 6x - 22$."
+  ]
+ },
+ "SES_VYR_08": {
+  "kam": "Roznásob obě závorky. U první násobíš 3a, takže vznikne i a². Pak sečti členy stejného druhu.",
+  "svit": [
+   "3a(a − 2)",
+   "2(1 − a)"
+  ],
+  "zkus": {
+   "otazka": "Uprav: $2a(a + 3) - a$",
+   "moznosti": [
+    "$2a + 5$",
+    "$2a^{2} + 5a$",
+    "$2a^{2} + 6a$"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $2a^{2} + 5a$.",
+   "chyba": "2a · a = 2a², ne 2a."
+  }
+ },
+ "SES_VYR_09": {
+  "kam": "Co mají oba členy společné? Najdi největší číslo i písmeno, které jde vytknout.",
+  "svit": [
+   "9k^{2} − 6k"
+  ],
+  "zkus": {
+   "otazka": "Vytkni: $10k^{2} - 15k$",
+   "moznosti": [
+    "$5k(2k - 3)$",
+    "$5k(3 - 2k)$",
+    "$5k(2k - 15)$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: společné je $5k$.",
+   "chyba": "Vytkni číslo i písmeno, které je v obou členech."
+  },
+  "kroky": [
+   "Oba členy jsou dělitelné 3 a oba obsahují $k$, vytkneme $3k$.",
+   "$9k^{2} : 3k = 3k$ a $6k : 3k = 2$.",
+   "Výsledek: $3k(3k - 2)$."
+  ]
+ },
+ "SES_VYR_10": {
+  "kam": "Dvě závorky roznásob „každý s každým“, druhou část x(x + 4) zvlášť. Mínus mezi nimi mění znaménka celé druhé části.",
+  "svit": [
+   "(2x + 3)(x − 1)",
+   "x(x + 4)"
+  ],
+  "zkus": {
+   "otazka": "Roznásob: $(x + 2)(x - 3)$",
+   "moznosti": [
+    "$x^{2} - 6$",
+    "$x^{2} - x - 6$",
+    "$x^{2} + x - 6$"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $x^{2} - 3x + 2x - 6$.",
+   "chyba": "Každý člen první závorky násobí každý člen druhé."
+  }
+ },
+ "SES_VYR_12": {
+  "kam": "Závorku na druhou rozepiš podle vzorce (a − b)² = a² − 2ab + b². Pak odečti celé y(2y + 5).",
+  "svit": [
+   "(3y − 1)^{2}",
+   "y(2y + 5)"
+  ],
+  "zkus": {
+   "otazka": "Umocni: $(2y - 1)^{2}$",
+   "moznosti": [
+    "$4y^{2} + 1$",
+    "$2y^{2} - 4y + 1$",
+    "$4y^{2} - 4y + 1$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $(2y)^{2} - 2 \\cdot 2y \\cdot 1 + 1^{2}$.",
+   "chyba": "Nezapomeň na prostřední člen $-2ab$ a umocni celé $2y$."
+  }
+ },
+ "SES_VYR_13": {
+  "kam": "Roznásob první dvě závorky. Ve druhé části násob postupně: 2x krát (−1/2) krát x.",
+  "svit": [
+   "(x + 2)(1 − x)"
+  ],
+  "zkus": {
+   "otazka": "Roznásob: $(x + 1)(2 - x)$",
+   "moznosti": [
+    "$-x^{2} + 2$",
+    "$x^{2} + x + 2$",
+    "$-x^{2} + x + 2$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $2x - x^{2} + 2 - x$.",
+   "chyba": "Každý s každým a hlídej znaménka."
+  }
+ },
+ "SES_VYR_14": {
+  "kam": "Nejdřív roznásob 2n(1 − 8n) a sečti. Zbyde rozdíl druhých mocnin a ten rozložíš podle vzorce.",
+  "svit": [
+   "2n(1 − 8n)"
+  ],
+  "zkus": {
+   "otazka": "Rozlož: $1 - 9n^{2}$",
+   "moznosti": [
+    "$(1 - 3n)^{2}$",
+    "$(1 - 3n)(1 + 3n)$",
+    "$(1 - 9n)(1 + 9n)$"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $1 - (3n)^{2} = (1 - 3n)(1 + 3n)$.",
+   "chyba": "Rozdíl druhých mocnin: $a^{2} - b^{2} = (a - b)(a + b)$."
+  }
+ },
+ "SES_VYR_15": {
+  "kam": "Spočítej zvlášť čitatel a zvlášť jmenovatel velkého zlomku. Až nakonec je vyděl.",
+  "zkus": {
+   "otazka": "Vypočítej $\\frac{\\frac{1}{2} + \\frac{1}{4}}{3}$.",
+   "moznosti": [
+    "1/4",
+    "3/8",
+    "3/4"
+   ],
+   "spravna": 0,
+   "ok": "Ano: čitatel $\\frac{3}{4}$, děleno 3 je $\\frac{1}{4}$.",
+   "chyba": "Nejdřív celý čitatel, pak dělit jmenovatelem."
+  }
+ },
+ "SES_VYR_16": {
+  "kam": "Roznásob $\\frac{1}{10}$ se závorkou i s mínusem před ní. Pak sečti členy s x a zvlášť čísla.",
+  "svit": [
+   "\\frac{1}{10}(4x - 15)"
+  ],
+  "zkus": {
+   "otazka": "Roznásob: $\\frac{1}{5}(10x - 5)$",
+   "moznosti": [
+    "$2x - 1$",
+    "$2x - 5$",
+    "$10x - 1$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $\\frac{10x}{5} - \\frac{5}{5} = 2x - 1$.",
+   "chyba": "Zlomkem vynásob oba členy v závorce."
+  }
+ },
+ "SES_VYR_17": {
+  "kam": "Roznásob obě části zvlášť. Ve druhé nejdřív závorky „každý s každým“, pak dvojkou. Nakonec vše převeď na třetiny.",
+  "svit": [
+   "\\frac{7a}{3}(a+3)",
+   "2(1-3a)(a+5)"
+  ],
+  "zkus": {
+   "otazka": "Roznásob: $(1 - a)(a + 2)$",
+   "moznosti": [
+    "$-a^{2} + 2$",
+    "$a^{2} - a + 2$",
+    "$-a^{2} - a + 2$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $a + 2 - a^{2} - 2a$.",
+   "chyba": "Každý s každým, hlídej znaménka."
+  }
+ },
+ "SES_VYR_18": {
+  "kam": "Spočítej obě velké závorky zvlášť. Dělení zlomkem je násobení převráceným zlomkem.",
+  "zkus": {
+   "otazka": "Vypočítej $\\frac{1}{2} : \\left(-\\frac{1}{4}\\right)$.",
+   "moznosti": [
+    "−2",
+    "−1/8",
+    "2"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $\\frac{1}{2} \\cdot (-4) = -2$.",
+   "chyba": "Dělíš zlomkem: vynásob převráceným zlomkem a hlídej znaménko."
+  }
+ },
+ "G05_42": {
+  "kam": "Seskup členy s x a zvlášť čísla. Znaménko patří vždy k členu za ním.",
+  "svit": [
+   "5x + 3 - 2x + 7"
+  ],
+  "zkus": {
+   "otazka": "Zjednoduš: $6x - 4 - x + 9$",
+   "moznosti": [
+    "$5x + 5$",
+    "$7x + 5$",
+    "$5x - 13$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $6x - x = 5x$, $-4 + 9 = 5$.",
+   "chyba": "Znaménko patří k členu za ním: −x, −4."
+  },
+  "kroky": [
+   "Členy s $x$: $5x - 2x = 3x$.",
+   "Čísla: $3 + 7 = 10$.",
+   "Výsledek: $3x + 10$."
+  ]
+ },
+ "G05_43": {
+  "kam": "Čtyřka před závorkou násobí každý člen uvnitř, ne jen ten první.",
+  "svit": [
+   "4(x + 2)"
+  ],
+  "zkus": {
+   "otazka": "Roznásob: $3(x + 5)$",
+   "moznosti": [
+    "$3x + 5$",
+    "$x + 15$",
+    "$3x + 15$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $3x + 15$.",
+   "chyba": "Číslo před závorkou násobí každý člen uvnitř, i se znaménkem."
+  },
+  "kroky": [
+   "Číslem 4 vynásobíme každý člen v závorce.",
+   "$4 \\cdot x + 4 \\cdot 2$.",
+   "Výsledek: $4x + 8$."
+  ]
+ },
+ "G05_44": {
+  "kam": "Najdi největší číslo, kterým jdou vydělit 6 i 9. To dej před závorku.",
+  "svit": [
+   "6x + 9"
+  ],
+  "zkus": {
+   "otazka": "Vytkni: $10x + 15$",
+   "moznosti": [
+    "$5(2x + 3)$",
+    "$2(5x + 15)$",
+    "$5(2x + 15)$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $10x : 5 = 2x$, $15 : 5 = 3$.",
+   "chyba": "Do závorky napiš členy vydělené vytknutým číslem."
+  },
+  "kroky": [
+   "Čísla 6 a 9 jsou obě dělitelná třemi.",
+   "$6x : 3 = 2x$ a $9 : 3 = 3$.",
+   "Výsledek: $3(2x + 3)$."
+  ]
+ },
+ "G05_45": {
+  "kam": "Na druhou neznamená umocnit každý člen zvlášť. Použij vzorec (a + b)² = a² + 2ab + b².",
+  "svit": [
+   "(x + 3)^2"
+  ],
+  "zkus": {
+   "otazka": "Uprav na součet: $(x + 4)^{2}$",
+   "moznosti": [
+    "$x^{2} + 16$",
+    "$x^{2} + 4x + 16$",
+    "$x^{2} + 8x + 16$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $x^{2} + 2 \\cdot 4 \\cdot x + 16$.",
+   "chyba": "Prostřední člen je dvojnásobek součinu: $2 \\cdot x \\cdot 4$."
+  },
+  "kroky": [
+   "Vzorec $(a + b)^{2} = a^{2} + 2ab + b^{2}$ pro $a = x$, $b = 3$.",
+   "$x^{2} + 2 \\cdot x \\cdot 3 + 3^{2}$.",
+   "Výsledek: $x^{2} + 6x + 9$. Správně je C)."
+  ]
+ },
+ "G05_46": {
+  "kam": "Roznásob obě závorky. Před druhou je −2, takže −2 · (−4) dá plus.",
+  "svit": [
+   "3(2x - 1)",
+   "2(x - 4)"
+  ],
+  "zkus": {
+   "otazka": "Zjednoduš: $2(3x - 2) - 3(x - 1)$",
+   "moznosti": [
+    "$3x - 1$",
+    "$3x - 7$",
+    "$3x + 1$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $3x - 1$.",
+   "chyba": "Mínus před trojkou: −3 · (−1) = +3."
+  },
+  "kroky": [
+   "Roznásobíme: $3(2x - 1) = 6x - 3$.",
+   "Roznásobíme i s mínusem: $-2(x - 4) = -2x + 8$.",
+   "Sečteme: $6x - 2x - 3 + 8 = 4x + 5$."
+  ]
+ },
+ "VYR3_01": {
+  "kam": "Spočítej 4 · 9 a všimni si, že je to druhá mocnina. 121a² je také druhá mocnina. Pak vzorec A² − B².",
+  "svit": [
+   "4 \\cdot 9 - 121a^{2}"
+  ],
+  "zkus": {
+   "otazka": "Rozlož: $25 - 49a^{2}$",
+   "moznosti": [
+    "$(5 - 7a)^{2}$",
+    "$(5 - 7a)(5 + 7a)$",
+    "$(25 - 7a)(25 + 7a)$"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $5^{2} - (7a)^{2}$.",
+   "chyba": "Rozdíl druhých mocnin: $A^{2} - B^{2} = (A - B)(A + B)$."
+  },
+  "kroky": [
+   "$4 \\cdot 9 = 36 = 6^{2}$ a $121a^{2} = (11a)^{2}$.",
+   "Máme rozdíl druhých mocnin $6^{2} - (11a)^{2}$, použijeme $A^{2} - B^{2} = (A - B)(A + B)$.",
+   "Výsledek: $(6 - 11a)(6 + 11a)$. Správně je C)."
+  ]
+ },
+ "VYR3_02": {
+  "kam": "Rozepiš (2x − 3)² podle vzorce a (2x + 3)(2x − 3) jako rozdíl čtverců. Mínus mezi nimi otočí znaménka celé druhé části.",
+  "svit": [
+   "(2x − 3)²",
+   "(2x + 3)(2x − 3)"
+  ],
+  "zkus": {
+   "otazka": "Uprav: (x − 1)² − (x + 1)(x − 1)",
+   "moznosti": [
+    "−2x",
+    "2x + 2",
+    "−2x + 2"
+   ],
+   "spravna": 2,
+   "ok": "Ano: x² − 2x + 1 − x² + 1 = −2x + 2.",
+   "chyba": "Druhou část odečti celou: −(x² − 1) = −x² + 1."
+  }
+ },
+ "VYR3_05": {
+  "kam": "Nejdřív umocni závorku podle vzorce (A − B)² = A² − 2AB + B², teprve pak celé vynásob třemi.",
+  "svit": [
+   "2n - \\dfrac{1}{3}"
+  ],
+  "zkus": {
+   "otazka": "Umocni: $\\left(3n - \\frac{1}{2}\\right)^{2}$",
+   "moznosti": [
+    "$9n^{2} + \\frac{1}{4}$",
+    "$9n^{2} - 3n + \\frac{1}{2}$",
+    "$9n^{2} - 3n + \\frac{1}{4}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $9n^{2} - 2 \\cdot 3n \\cdot \\frac{1}{2} + \\frac{1}{4}$.",
+   "chyba": "Nezapomeň na prostřední člen $-2AB$ a umocni i zlomek."
+  },
+  "kroky": [
+   "Umocníme závorku podle vzorce: $\\left(2n - \\frac{1}{3}\\right)^{2} = (2n)^{2} - 2 \\cdot 2n \\cdot \\frac{1}{3} + \\left(\\frac{1}{3}\\right)^{2}$.",
+   "To je $4n^{2} - \\frac{4}{3}n + \\frac{1}{9}$.",
+   "Vynásobíme třemi: $12n^{2} - 4n + \\frac{1}{3}$. Správně je B)."
+  ]
+ },
+ "VYR3_06": {
+  "kam": "Roznásob tři části zvlášť: rozdíl čtverců, 3(x² + 1) a 2x(x − 1). Mínus před poslední částí mění znaménka v ní.",
+  "svit": [
+   "(2 - x)(2 + x)",
+   "3(x^{2} + 1)",
+   "2x(x - 1)"
+  ],
+  "zkus": {
+   "otazka": "Uprav: $(3 - x)(3 + x) + x^{2}$",
+   "moznosti": [
+    "$9$",
+    "$9 - 2x^{2}$",
+    "$9 + 2x^{2}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $9 - x^{2} + x^{2} = 9$.",
+   "chyba": "$(3 - x)(3 + x) = 9 - x^{2}$, pak sečti."
+  }
+ },
+ "VYR3_10": {
+  "kam": "Číslo 9 je 3². Celý výraz je rozdíl dvou druhých mocnin, kde A = x + 2.",
+  "svit": [
+   "(x + 2)^{2} - 9"
+  ],
+  "zkus": {
+   "otazka": "Rozlož: $(x + 1)^{2} - 4$",
+   "moznosti": [
+    "$(x - 1)^{2}$",
+    "$(x - 1)(x + 3)$",
+    "$(x - 3)(x + 5)$"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $(x + 1 - 2)(x + 1 + 2)$.",
+   "chyba": "A² − B² = (A − B)(A + B) a za A dosaď celou závorku."
+  },
+  "kroky": [
+   "$9 = 3^{2}$, takže máme rozdíl druhých mocnin $(x + 2)^{2} - 3^{2}$.",
+   "Vzorec $A^{2} - B^{2} = (A - B)(A + B)$ s $A = x + 2$ a $B = 3$: $(x + 2 - 3)(x + 2 + 3)$.",
+   "Upravíme závorky: $(x - 1)(x + 5)$. Správně je E)."
+  ]
+ },
+ "VYR3_11": {
+  "kam": "Roznásob zlomek se závorkou, druhou část umocni podle vzorce a vynásob čtyřmi. Pak sečti stejné členy.",
+  "svit": [
+   "\\dfrac{x}{2} \\cdot (6 - 8x)",
+   "4(x - 1)^{2}"
+  ],
+  "zkus": {
+   "otazka": "Roznásob: $\\frac{x}{2} \\cdot (4 - 6x)$",
+   "moznosti": [
+    "$2x - 3x^{2}$",
+    "$2x - 6x^{2}$",
+    "$4x - 3x^{2}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $\\frac{4x}{2} - \\frac{6x^{2}}{2}$.",
+   "chyba": "Každý člen v závorce vynásob x a vyděl dvěma."
+  }
+ },
+ "VYR3_12": {
+  "kam": "Roznásob zlomek se závorkou. Druhou část umocni a vynásob −2, pozor na znaménka.",
+  "svit": [
+   "\\dfrac{x}{5} \\cdot (10x - 15)",
+   "2(x - 3)^{2}"
+  ],
+  "zkus": {
+   "otazka": "Uprav: $-2(x - 1)^{2}$",
+   "moznosti": [
+    "$-2x^{2} + 2$",
+    "$-2x^{2} - 4x - 2$",
+    "$-2x^{2} + 4x - 2$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $-2(x^{2} - 2x + 1)$.",
+   "chyba": "Nejdřív umocni, potom vynásob −2 každý člen."
+  }
+ },
+ "VYR3_13": {
+  "kam": "Roznásob zlomek se závorkou. Druhou závorku umocni a odečti celou, mínus mění všechna její znaménka.",
+  "svit": [
+   "\\dfrac{3x}{4} \\cdot (8x - 4)",
+   "(3x + 2)^{2}"
+  ],
+  "zkus": {
+   "otazka": "Uprav: $-(2x + 1)^{2}$",
+   "moznosti": [
+    "$-4x^{2} - 1$",
+    "$-4x^{2} - 4x - 1$",
+    "$-4x^{2} + 4x + 1$"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $-(4x^{2} + 4x + 1)$.",
+   "chyba": "Umocni a pak otoč znaménka všech tří členů."
+  }
+ },
+ "VYR3_14": {
+  "kam": "Roznásob zlomek se závorkou, druhou část umocni podle vzorce a vynásob dvěma. Sečti členy se stejnými písmeny.",
+  "svit": [
+   "\\dfrac{a}{2} \\cdot (4a - 2b)",
+   "2(a - b)^{2}"
+  ],
+  "zkus": {
+   "otazka": "Uprav: $2(a - b)^{2}$",
+   "moznosti": [
+    "$2a^{2} + 2b^{2}$",
+    "$2a^{2} - 2ab + 2b^{2}$",
+    "$2a^{2} - 4ab + 2b^{2}$"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $2(a^{2} - 2ab + b^{2})$.",
+   "chyba": "Nejdřív umocni (prostřední člen $-2ab$), pak vynásob dvěma."
+  }
+ },
+ "VYR3_15": {
+  "kam": "Roznásob závorky „každý s každým“. Druhou část umocni a vynásob −2, pak sečti stejné členy.",
+  "svit": [
+   "(x - 2)(x + 3)",
+   "2(x - 1)^{2}"
+  ],
+  "zkus": {
+   "otazka": "Roznásob: $(x - 3)(x + 1)$",
+   "moznosti": [
+    "$x^{2} - 3$",
+    "$x^{2} - 2x - 3$",
+    "$x^{2} + 2x - 3$"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $x^{2} + x - 3x - 3$.",
+   "chyba": "Každý člen první závorky násobí každý člen druhé."
+  }
+ }
+}

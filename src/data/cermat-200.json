@@ -2210,11 +2210,12 @@
       "tema": "slovni_ulohy",
       "podtema": "spolecna_prace",
       "obtiznost": 1,
-      "zadani": "Kobereček tká 1 tkadlena za 8 dní. Kolik tkalek ho utká za 2 dny?",
-      "odpoved": "4 tkadle",
+      "zadani": "Kobereček utká 1 tkadlena za 8 dní. Kolik tkadlen ho utká za 2 dny?",
+      "odpoved": "4 tkadleny",
       "reseni_kroky": [
-        "Nepřímá úměrnost: 1×8 = n×2",
-        "n = 8/2 = 4 tkadle"
+        "Nepřímá úměra: víc tkadlen, kratší doba – celá práce je 1 · 8 = 8 dní práce",
+        "Práci rozdělíme na 2 dny: 8 : 2",
+        "8 : 2 = 4, kobereček za 2 dny utkají 4 tkadleny"
       ],
       "cas_sekund": 90,
       "sm2_interval": 1
