@@ -9,6 +9,7 @@ import uhly from "../src/data/napovedy/uhly.json";
 import rovnice from "../src/data/napovedy/rovnice.json";
 import vyrazy from "../src/data/napovedy/vyrazy.json";
 import slovni from "../src/data/napovedy/slovni_ulohy.json";
+import grafy from "../src/data/napovedy/grafy_logika.json";
 
 /**
  * Nápověda po krocích (Karel schválil mockup i pravidla 1. 12. 2026): 4 stupně od „kam se dívat“ po řešení,
@@ -145,13 +146,34 @@ test.describe("pravidla nápovědy (bez prohlížeče)", () => {
       for (const s of n.svit ?? []) {
         expect(e.zadani, e.id).toContain(s);
         for (let i = e.zadani.indexOf(s); i >= 0; i = e.zadani.indexOf(s, i + 1)) {
-          if (/^d/.test(s)) expect(e.zadani[i - 1] ?? "", `${e.id}: ${s}`).not.toMatch(/[d,]/);
-          if (/d$/.test(s)) expect(e.zadani[i + s.length] ?? "", `${e.id}: ${s}`).not.toMatch(/d/);
+          if (/^\d/.test(s)) expect(e.zadani[i - 1] ?? "", `${e.id}: ${s}`).not.toMatch(/[\d,]/);
+          if (/\d$/.test(s)) expect(e.zadani[i + s.length] ?? "", `${e.id}: ${s}`).not.toMatch(/\d/);
         }
       }
       expect(n.zkus, e.id).toBeTruthy();
       expect(n.zkus!.spravna, e.id).toBeGreaterThanOrEqual(0);
-      expect(n.zkus!.moznosti[n.zkus!.spravna].replace(/s+/g, ""), e.id).not.toBe(String(e.odpoved).replace(/s+/g, ""));
+      expect(n.zkus!.moznosti[n.zkus!.spravna].replace(/\s+/g, ""), e.id).not.toBe(String(e.odpoved).replace(/\s+/g, ""));
+      expect(stupneNapovedy(e, n as never).map((s) => s.druh), e.id).toEqual(["kam", "krok", "postup", "reseni"]);
+    }
+  });
+
+  test("grafy a logika: nápověda u všech úloh, všechny 4 stupně, rozsvícení nechytí kus jiného čísla (9. 12.)", () => {
+    const z = grafy as Record<string, { kam: string; svit?: string[]; kroky?: string[]; zkus?: { moznosti: string[]; spravna: number } }>;
+    const ulohy = examples.filter((e) => e.tema === "grafy_logika");
+    expect(ulohy.length).toBeGreaterThan(120);
+    expect(ulohy.filter((e) => !z[e.id]).map((e) => e.id)).toEqual([]);
+    for (const e of ulohy) {
+      const n = z[e.id];
+      expect(n.kam.length, e.id).toBeGreaterThan(15);
+      for (const s of n.svit ?? []) {
+        expect(e.zadani, e.id).toContain(s);
+        const i = e.zadani.indexOf(s);
+        if (/^\d/.test(s)) expect(e.zadani[i - 1] ?? "", `${e.id}: ${s}`).not.toMatch(/[\d,]/);
+        if (/\d$/.test(s)) expect(e.zadani[i + s.length] ?? "", `${e.id}: ${s}`).not.toMatch(/\d/);
+      }
+      expect(n.zkus, e.id).toBeTruthy();
+      expect(n.zkus!.spravna, e.id).toBeGreaterThanOrEqual(0);
+      expect(n.zkus!.moznosti[n.zkus!.spravna].replace(/\s+/g, ""), e.id).not.toBe(String(e.odpoved).replace(/\s+/g, ""));
       expect(stupneNapovedy(e, n as never).map((s) => s.druh), e.id).toEqual(["kam", "krok", "postup", "reseni"]);
     }
   });
@@ -279,6 +301,24 @@ test("slovní úlohy: cena po slevě radí hledat 100 %, rozsvítí údaje v tex
   await tl.click();
   await expect(page.getByTestId("napoveda-zkus")).toBeVisible();
   await page.getByTestId("napoveda-zkus").getByRole("button").filter({ hasText: /^600 Kč$/ }).click();
+  await expect(page.getByTestId("napoveda-zkus")).toContainText("Ano");
+  await tl.click();
+  await expect(page.getByTestId("napoveda-stupen-3")).toContainText("dopočítej sám");
+  await tl.click();
+  await expect(page.getByTestId("napoveda-vysledek")).toBeVisible();
+  await bezPreteceni(page);
+});
+
+test("grafy a logika: posloupnost radí sledovat rozdíly, rozsvítí řadu, Zkus sám a 4 stupně; mobil bez přetékání", async ({ page }) => {
+  await page.goto("/nahled?ids=CIS_014");
+  const tl = page.getByTestId("napoveda-tlacitko");
+  await expect(tl).toBeVisible({ timeout: 30_000 });
+  await tl.click();
+  await expect(page.getByTestId("napoveda-stupen-1")).toContainText("rozdíly");
+  await expect(page.locator("mark.napoveda-svit")).toHaveCount(1);
+  await tl.click();
+  await expect(page.getByTestId("napoveda-zkus")).toBeVisible();
+  await page.getByTestId("napoveda-zkus").getByRole("button").filter({ hasText: /^16$/ }).click();
   await expect(page.getByTestId("napoveda-zkus")).toContainText("Ano");
   await tl.click();
   await expect(page.getByTestId("napoveda-stupen-3")).toContainText("dopočítej sám");

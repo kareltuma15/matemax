@@ -1,0 +1,2628 @@
+{
+ "CIS_001": {
+  "kam": "Porovnej vždy dvě sousední čísla. O kolik se každé další liší od předchozího? Je to pořád stejně?",
+  "svit": [
+   "2, 4, 6, 8"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 3, 6, 9, 12, …?",
+   "moznosti": [
+    "15",
+    "18",
+    "19"
+   ],
+   "spravna": 0,
+   "ok": "Ano: rozdíl je vždy 3, 12 + 3 = 15.",
+   "chyba": "Odečti dvě sousední čísla. Ten rozdíl se opakuje, přičti ho k poslednímu číslu."
+  },
+  "kroky": [
+   "Rozdíly sousedních čísel: 2; 2; 2.",
+   "Každé další číslo je o 2 větší.",
+   "8 + 2 = 10"
+  ]
+ },
+ "CIS_002": {
+  "kam": "Porovnej vždy dvě sousední čísla. O kolik se každé další liší od předchozího? Je to pořád stejně?",
+  "svit": [
+   "1, 3, 5, 7"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 2, 5, 8, 11, …?",
+   "moznosti": [
+    "14",
+    "17",
+    "18"
+   ],
+   "spravna": 0,
+   "ok": "Ano: rozdíl je vždy 3, 11 + 3 = 14.",
+   "chyba": "Odečti dvě sousední čísla. Ten rozdíl se opakuje, přičti ho k poslednímu číslu."
+  },
+  "kroky": [
+   "Rozdíly sousedních čísel: 2; 2; 2.",
+   "Každé další číslo je o 2 větší.",
+   "7 + 2 = 9"
+  ]
+ },
+ "CIS_003": {
+  "kam": "Porovnej vždy dvě sousední čísla. O kolik se každé další liší od předchozího? Je to pořád stejně?",
+  "svit": [
+   "5, 10, 15, 20"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 4, 8, 12, 16, …?",
+   "moznosti": [
+    "20",
+    "24",
+    "25"
+   ],
+   "spravna": 0,
+   "ok": "Ano: rozdíl je vždy 4, 16 + 4 = 20.",
+   "chyba": "Odečti dvě sousední čísla. Ten rozdíl se opakuje, přičti ho k poslednímu číslu."
+  },
+  "kroky": [
+   "Rozdíly sousedních čísel: 5; 5; 5.",
+   "Každé další číslo je o 5 větší.",
+   "20 + 5 = 25"
+  ]
+ },
+ "CIS_004": {
+  "kam": "Porovnej vždy dvě sousední čísla. O kolik se každé další liší od předchozího? Je to pořád stejně?",
+  "svit": [
+   "100, 90, 80, 70"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 90, 84, 78, 72, …?",
+   "moznosti": [
+    "60",
+    "61",
+    "66"
+   ],
+   "spravna": 2,
+   "ok": "Ano: rozdíl je vždy 6, 72 − 6 = 66.",
+   "chyba": "Odečti dvě sousední čísla. Ten rozdíl se opakuje, přičti ho k poslednímu číslu."
+  },
+  "kroky": [
+   "Rozdíly sousedních čísel: −10; −10; −10.",
+   "Každé další číslo je o 10 menší.",
+   "70 − 10 = 60"
+  ]
+ },
+ "CIS_005": {
+  "kam": "Tady se sousední čísla neliší o stejné číslo. Zkus, kolikrát je každé další větší (nebo menší) než předchozí.",
+  "svit": [
+   "1, 2, 4, 8"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 1, 3, 9, 27, …?",
+   "moznosti": [
+    "45",
+    "81",
+    "243"
+   ],
+   "spravna": 1,
+   "ok": "Ano: každé další číslo je 3krát větší, 27 · 3 = 81.",
+   "chyba": "Vyděl dvě sousední čísla. Kolikrát se číslo zvětší (zmenší), tolikrát ho změň i u posledního."
+  },
+  "kroky": [
+   "1 · 2 = 2, 2 · 2 = 4",
+   "Každé další číslo je 2krát větší než předchozí.",
+   "8 · 2 = 16"
+  ]
+ },
+ "CIS_006": {
+  "kam": "Tady se sousední čísla neliší o stejné číslo. Zkus, kolikrát je každé další větší (nebo menší) než předchozí.",
+  "svit": [
+   "3, 6, 12, 24"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 2, 6, 18, 54, …?",
+   "moznosti": [
+    "90",
+    "162",
+    "486"
+   ],
+   "spravna": 1,
+   "ok": "Ano: každé další číslo je 3krát větší, 54 · 3 = 162.",
+   "chyba": "Vyděl dvě sousední čísla. Kolikrát se číslo zvětší (zmenší), tolikrát ho změň i u posledního."
+  },
+  "kroky": [
+   "3 · 2 = 6, 6 · 2 = 12",
+   "Každé další číslo je 2krát větší než předchozí.",
+   "24 · 2 = 48"
+  ]
+ },
+ "CIS_007": {
+  "kam": "Zkus u každého čísla najít, jaké číslo se samo se sebou vynásobilo. Nejsou to druhé mocniny?",
+  "svit": [
+   "1, 4, 9, 16"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 9, 16, 25, 36, …?",
+   "moznosti": [
+    "47",
+    "49",
+    "64"
+   ],
+   "spravna": 1,
+   "ok": "Ano: jsou to druhé mocniny čísel 3 až 6, další je 7² = 49.",
+   "chyba": "Napiš si pod čísla, čí druhé mocniny to jsou. Pokračuj dalším číslem."
+  },
+  "kroky": [
+   "1 = 1², 4 = 2², 9 = 3², 16 = 4²",
+   "Jsou to druhé mocniny čísel 1 až 4, další je 5².",
+   "5² = 25"
+  ]
+ },
+ "CIS_008": {
+  "kam": "Porovnej vždy dvě sousední čísla. O kolik se každé další liší od předchozího? Je to pořád stejně?",
+  "svit": [
+   "0, 3, 6, 9, 12"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 1, 5, 9, 13, …?",
+   "moznosti": [
+    "17",
+    "21",
+    "22"
+   ],
+   "spravna": 0,
+   "ok": "Ano: rozdíl je vždy 4, 13 + 4 = 17.",
+   "chyba": "Odečti dvě sousední čísla. Ten rozdíl se opakuje, přičti ho k poslednímu číslu."
+  },
+  "kroky": [
+   "Rozdíly sousedních čísel: 3; 3; 3; 3.",
+   "Každé další číslo je o 3 větší.",
+   "12 + 3 = 15"
+  ]
+ },
+ "CIS_009": {
+  "kam": "Tady se sousední čísla neliší o stejné číslo. Zkus, kolikrát je každé další větší (nebo menší) než předchozí.",
+  "svit": [
+   "2, 6, 18, 54"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 1, 4, 16, 64, …?",
+   "moznosti": [
+    "112",
+    "256",
+    "1024"
+   ],
+   "spravna": 1,
+   "ok": "Ano: každé další číslo je 4krát větší, 64 · 4 = 256.",
+   "chyba": "Vyděl dvě sousední čísla. Kolikrát se číslo zvětší (zmenší), tolikrát ho změň i u posledního."
+  },
+  "kroky": [
+   "2 · 3 = 6, 6 · 3 = 18",
+   "Každé další číslo je 3krát větší než předchozí.",
+   "54 · 3 = 162"
+  ]
+ },
+ "CIS_010": {
+  "kam": "Porovnej vždy dvě sousední čísla. O kolik se každé další liší od předchozího? Je to pořád stejně?",
+  "svit": [
+   "50, 45, 40, 35"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 60, 56, 52, 48, …?",
+   "moznosti": [
+    "40",
+    "41",
+    "44"
+   ],
+   "spravna": 2,
+   "ok": "Ano: rozdíl je vždy 4, 48 − 4 = 44.",
+   "chyba": "Odečti dvě sousední čísla. Ten rozdíl se opakuje, přičti ho k poslednímu číslu."
+  },
+  "kroky": [
+   "Rozdíly sousedních čísel: −5; −5; −5.",
+   "Každé další číslo je o 5 menší.",
+   "35 − 5 = 30"
+  ]
+ },
+ "CIS_011": {
+  "kam": "Rozdíly tady pravidelné nejsou. Zkus sečíst dvě čísla vedle sebe a porovnej s tím, co následuje.",
+  "svit": [
+   "1, 1, 2, 3, 5, 8"
+  ],
+  "zkus": {
+   "otazka": "Každé číslo je součtem dvou předchozích. Které následuje: 2, 2, 4, 6, 10, …?",
+   "moznosti": [
+    "14",
+    "16",
+    "20"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 6 + 10 = 16.",
+   "chyba": "Sečti posledních dvě čísla."
+  },
+  "kroky": [
+   "1 + 1 = 2, 1 + 2 = 3",
+   "Každé číslo je součtem dvou předchozích.",
+   "5 + 8 = 13"
+  ]
+ },
+ "CIS_012": {
+  "kam": "Zkus u každého čísla najít, jaké číslo se samo se sebou vynásobilo třikrát. Nejsou to třetí mocniny?",
+  "svit": [
+   "1, 8, 27, 64"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 8, 27, 64, 125, …?",
+   "moznosti": [
+    "186",
+    "216",
+    "343"
+   ],
+   "spravna": 1,
+   "ok": "Ano: jsou to třetí mocniny čísel 2 až 5, další je 6³ = 216.",
+   "chyba": "Napiš si pod čísla, čí třetí mocniny to jsou. Pokračuj dalším číslem."
+  },
+  "kroky": [
+   "1 = 1³, 8 = 2³, 27 = 3³, 64 = 4³",
+   "Jsou to třetí mocniny čísel 1 až 4, další je 5³.",
+   "5³ = 125"
+  ]
+ },
+ "CIS_013": {
+  "kam": "Porovnej vždy dvě sousední čísla. O kolik se každé další liší od předchozího? Je to pořád stejně?",
+  "svit": [
+   "3, 7, 11, 15"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 2, 8, 14, 20, …?",
+   "moznosti": [
+    "26",
+    "32",
+    "33"
+   ],
+   "spravna": 0,
+   "ok": "Ano: rozdíl je vždy 6, 20 + 6 = 26.",
+   "chyba": "Odečti dvě sousední čísla. Ten rozdíl se opakuje, přičti ho k poslednímu číslu."
+  }
+ },
+ "CIS_014": {
+  "kam": "Odečti sousední čísla a napiš si rozdíly pod sebe. Všimni si, jak se mění samotné rozdíly.",
+  "svit": [
+   "1, 3, 6, 10, 15"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 2, 4, 7, 11, …?",
+   "moznosti": [
+    "15",
+    "16",
+    "17"
+   ],
+   "spravna": 1,
+   "ok": "Ano: rozdíly jsou 2, 3, 4, další je 5, 11 + 5 = 16.",
+   "chyba": "Rozdíly sousedních čísel rostou pokaždé o stejné číslo. Najdi další rozdíl a přičti ho."
+  }
+ },
+ "CIS_015": {
+  "kam": "Rozdíly tady pravidelné nejsou. Zkus sečíst dvě čísla vedle sebe a porovnej s tím, co následuje.",
+  "svit": [
+   "2, 3, 5, 8, 13"
+  ],
+  "zkus": {
+   "otazka": "Každé číslo je součtem dvou předchozích. Které následuje: 1, 4, 5, 9, 14, …?",
+   "moznosti": [
+    "19",
+    "23",
+    "28"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 9 + 14 = 23.",
+   "chyba": "Sečti posledních dvě čísla."
+  }
+ },
+ "CIS_016": {
+  "kam": "Tady se sousední čísla neliší o stejné číslo. Zkus, kolikrát je každé další větší (nebo menší) než předchozí.",
+  "svit": [
+   "64, 32, 16, 8"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 81, 27, 9, 3, …?",
+   "moznosti": [
+    "1",
+    "2",
+    "6"
+   ],
+   "spravna": 0,
+   "ok": "Ano: každé další číslo je 3krát menší, 3 : 3 = 1.",
+   "chyba": "Vyděl dvě sousední čísla. Kolikrát se číslo zvětší (zmenší), tolikrát ho změň i u posledního."
+  }
+ },
+ "CIS_017": {
+  "kam": "Od prvního čísla k 5. členu uděláš 4 stejných kroků. Jak velký je jeden krok?",
+  "svit": [
+   "3, 7, 11, 15, ..."
+  ],
+  "zkus": {
+   "otazka": "Jaký je 6. člen posloupnosti 2, 5, 8, 11, …?",
+   "moznosti": [
+    "17",
+    "18",
+    "20"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 2 + 5 · 3 = 17.",
+   "chyba": "K prvnímu číslu přičti (počet členů − 1) krát rozdíl, tedy 5 krát, ne 6 krát."
+  }
+ },
+ "CIS_018": {
+  "kam": "Sečti první a poslední číslo, pak druhé a předposlední. Čeho si všimneš? Kolik takových dvojic je?",
+  "svit": [
+   "1 + 2 + 3 + ... + 10"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 1 + 2 + … + 20? (Je to 20 čísel, každé o 1 větší.)",
+   "moznosti": [
+    "210",
+    "230",
+    "420"
+   ],
+   "spravna": 0,
+   "ok": "Ano: (1 + 20) · 20 : 2 = 210.",
+   "chyba": "Dvojice první + poslední dává pořád stejný součet. Vynásob ho počtem čísel a vyděl dvěma."
+  }
+ },
+ "CIS_019": {
+  "kam": "Každý další člen dostaneš násobením stejným číslem. Kterým? Pak pokračuj až k 4. členu.",
+  "svit": [
+   "2, 6, 18, ..."
+  ],
+  "zkus": {
+   "otazka": "Jaký je 5. člen posloupnosti 3, 6, 12, …?",
+   "moznosti": [
+    "24",
+    "48",
+    "96"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3, 6, 12, 24, 48.",
+   "chyba": "Násob pořád stejným číslem a počítej členy, dokud nedojdeš k tomu správnému."
+  }
+ },
+ "CIS_020": {
+  "kam": "Odečti sousední čísla a napiš si rozdíly pod sebe. Všimni si, jak se mění samotné rozdíly.",
+  "svit": [
+   "1, 2, 4, 7, 11"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 3, 4, 6, 9, 13, …?",
+   "moznosti": [
+    "17",
+    "18",
+    "19"
+   ],
+   "spravna": 1,
+   "ok": "Ano: rozdíly jsou 1, 2, 3, 4, další je 5, 13 + 5 = 18.",
+   "chyba": "Rozdíly sousedních čísel rostou pokaždé o stejné číslo. Najdi další rozdíl a přičti ho."
+  }
+ },
+ "CIS_021": {
+  "kam": "Od prvního čísla k 10. členu uděláš 9 stejných kroků. Jak velký je jeden krok?",
+  "svit": [
+   "5, 8, 11, ..."
+  ],
+  "zkus": {
+   "otazka": "Jaký je 12. člen posloupnosti 4, 6, 8, …?",
+   "moznosti": [
+    "24",
+    "26",
+    "28"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 4 + 11 · 2 = 26.",
+   "chyba": "K prvnímu číslu přičti (počet členů − 1) krát rozdíl, tedy 11 krát, ne 12 krát."
+  }
+ },
+ "CIS_022": {
+  "kam": "Tady se sousední čísla neliší o stejné číslo. Zkus, kolikrát je každé další větší (nebo menší) než předchozí.",
+  "svit": [
+   "5, 10, 20, 40"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 3, 9, 27, 81, …?",
+   "moznosti": [
+    "135",
+    "243",
+    "729"
+   ],
+   "spravna": 1,
+   "ok": "Ano: každé další číslo je 3krát větší, 81 · 3 = 243.",
+   "chyba": "Vyděl dvě sousední čísla. Kolikrát se číslo zvětší (zmenší), tolikrát ho změň i u posledního."
+  }
+ },
+ "CIS_023": {
+  "kam": "Sečti první a poslední číslo, pak druhé a předposlední. Čeho si všimneš? Kolik takových dvojic je?",
+  "svit": [
+   "2 + 4 + 6 + ... + 20"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 3 + 6 + … + 30? (Je to 10 čísel, každé o 3 větší.)",
+   "moznosti": [
+    "165",
+    "195",
+    "330"
+   ],
+   "spravna": 0,
+   "ok": "Ano: (3 + 30) · 10 : 2 = 165.",
+   "chyba": "Dvojice první + poslední dává pořád stejný součet. Vynásob ho počtem čísel a vyděl dvěma."
+  }
+ },
+ "CIS_024": {
+  "kam": "Tady se sousední čísla neliší o stejné číslo. Zkus, kolikrát je každé další větší (nebo menší) než předchozí.",
+  "svit": [
+   "256, 128, 64, 32"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 243, 81, 27, 9, …?",
+   "moznosti": [
+    "3",
+    "4",
+    "8"
+   ],
+   "spravna": 0,
+   "ok": "Ano: každé další číslo je 3krát menší, 9 : 3 = 3.",
+   "chyba": "Vyděl dvě sousední čísla. Kolikrát se číslo zvětší (zmenší), tolikrát ho změň i u posledního."
+  },
+  "kroky": [
+   "256 : 2 = 128, 128 : 2 = 64",
+   "Každé další číslo je 2krát menší než předchozí.",
+   "32 : 2 = 16"
+  ]
+ },
+ "CIS_025": {
+  "kam": "Zkus u každého čísla najít, jaké číslo se samo se sebou vynásobilo. Nejsou to druhé mocniny?",
+  "svit": [
+   "1, 4, 9, 16, 25"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 16, 25, 36, 49, …?",
+   "moznosti": [
+    "62",
+    "64",
+    "81"
+   ],
+   "spravna": 1,
+   "ok": "Ano: jsou to druhé mocniny čísel 4 až 7, další je 8² = 64.",
+   "chyba": "Napiš si pod čísla, čí druhé mocniny to jsou. Pokračuj dalším číslem."
+  }
+ },
+ "CIS_026": {
+  "kam": "Od prvního čísla k 20. členu uděláš 19 stejných kroků. Jak velký je jeden krok?",
+  "svit": [
+   "2, 5, 8, ..."
+  ],
+  "zkus": {
+   "otazka": "Jaký je 15. člen posloupnosti 1, 5, 9, …?",
+   "moznosti": [
+    "57",
+    "60",
+    "61"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 1 + 14 · 4 = 57.",
+   "chyba": "K prvnímu číslu přičti (počet členů − 1) krát rozdíl, tedy 14 krát, ne 15 krát."
+  }
+ },
+ "CIS_027": {
+  "kam": "Sečti první a poslední číslo, pak druhé a předposlední. Čeho si všimneš? Kolik takových dvojic je?",
+  "svit": [
+   "prvních 100 přirozených čísel"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 1 + 2 + … + 60? (Je to 60 čísel, každé o 1 větší.)",
+   "moznosti": [
+    "1830",
+    "1890",
+    "3660"
+   ],
+   "spravna": 0,
+   "ok": "Ano: (1 + 60) · 60 : 2 = 1830.",
+   "chyba": "Dvojice první + poslední dává pořád stejný součet. Vynásob ho počtem čísel a vyděl dvěma."
+  }
+ },
+ "CIS_028": {
+  "kam": "Od prvního čísla k 15. členu uděláš 14 stejných kroků. Jak velký je jeden krok?",
+  "svit": [
+   "10, 7, 4, ..."
+  ],
+  "zkus": {
+   "otazka": "Jaký je 10. člen posloupnosti 20, 16, 12, …?",
+   "moznosti": [
+    "−40",
+    "−20",
+    "−16"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 20 − 9 · 4 = −16.",
+   "chyba": "K prvnímu číslu přičti (počet členů − 1) krát rozdíl, tedy 9 krát, ne 10 krát."
+  }
+ },
+ "CIS_029": {
+  "kam": "Vzorec říká, co udělat s pořadím členu n. Dosaď za n číslo, které se ptá.",
+  "svit": [
+   "aₙ = n² + 1",
+   "7. člen"
+  ],
+  "zkus": {
+   "otazka": "Posloupnost aₙ = n² + 1. Jaký je 5. člen?",
+   "moznosti": [
+    "11",
+    "25",
+    "26"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 5² + 1 = 25 + 1 = 26.",
+   "chyba": "Za n dosaď 5: nejdřív umocni, pak přičti 1."
+  }
+ },
+ "CIS_030": {
+  "kam": "Tady se sousední čísla neliší o stejné číslo. Zkus, kolikrát je každé další větší (nebo menší) než předchozí.",
+  "svit": [
+   "3, 9, 27, 81"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 2, 8, 32, 128, …?",
+   "moznosti": [
+    "224",
+    "512",
+    "2048"
+   ],
+   "spravna": 1,
+   "ok": "Ano: každé další číslo je 4krát větší, 128 · 4 = 512.",
+   "chyba": "Vyděl dvě sousední čísla. Kolikrát se číslo zvětší (zmenší), tolikrát ho změň i u posledního."
+  }
+ },
+ "CIS_031": {
+  "kam": "Sečti první a poslední číslo, pak druhé a předposlední. Čeho si všimneš? Kolik takových dvojic je?",
+  "svit": [
+   "1+3+5+...+19"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 1 + 3 + … + 13? (Je to 7 čísel, každé o 2 větší.)",
+   "moznosti": [
+    "49",
+    "62",
+    "98"
+   ],
+   "spravna": 0,
+   "ok": "Ano: (1 + 13) · 7 : 2 = 49.",
+   "chyba": "Dvojice první + poslední dává pořád stejný součet. Vynásob ho počtem čísel a vyděl dvěma."
+  }
+ },
+ "CIS_032": {
+  "kam": "Každé číslo je součtem dvou předchozích. Pokračuj, dokud nedojdeš k šestému členu.",
+  "svit": [
+   "(1, 1, 2, 3, 5, ...)"
+  ],
+  "zkus": {
+   "otazka": "Každé číslo je součtem dvou předchozích: 2, 2, 4, 6, … Jaký je 6. člen?",
+   "moznosti": [
+    "10",
+    "12",
+    "16"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 2, 2, 4, 6, 10, 16.",
+   "chyba": "Sečti vždy dvě poslední čísla a počítej členy."
+  }
+ },
+ "CIS_033": {
+  "kam": "Kolik kroků vede od prvního čísla k poslednímu? Pozor, členů je o jeden víc než kroků.",
+  "svit": [
+   "5, 8, 11, ..., 50"
+  ],
+  "zkus": {
+   "otazka": "Kolik členů má posloupnost 4, 9, 14, …, 49?",
+   "moznosti": [
+    "9",
+    "10",
+    "11"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (49 − 4) : 5 = 9 kroků, členů je 10.",
+   "chyba": "Spočítej kroky: (poslední − první) : rozdíl. Členů je o jeden víc."
+  }
+ },
+ "CIS_034": {
+  "kam": "Každý další člen dostaneš násobením stejným číslem. Kterým? Pak pokračuj až k 5. členu.",
+  "svit": [
+   "1, 2, 4, 8, ..."
+  ],
+  "zkus": {
+   "otazka": "Jaký je 5. člen posloupnosti 1, 3, 9, …?",
+   "moznosti": [
+    "27",
+    "81",
+    "243"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 1, 3, 9, 27, 81.",
+   "chyba": "Násob pořád stejným číslem a počítej členy, dokud nedojdeš k tomu správnému."
+  },
+  "kroky": [
+   "Každý další člen je 2krát větší.",
+   "Členy: 1, 2, 4, 8, 16",
+   "5. člen je 16."
+  ]
+ },
+ "CIS_035": {
+  "kam": "Nejdřív každé číslo umocni, teprve potom sčítej.",
+  "svit": [
+   "1² + 2² + 3² + 4² + 5²"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 1² + 2² + 3² + 4²?",
+   "moznosti": [
+    "10",
+    "20",
+    "30"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1 + 4 + 9 + 16 = 30.",
+   "chyba": "Umocni každé číslo zvlášť (2² = 4, 3² = 9 …) a teprve pak sečti."
+  },
+  "kroky": [
+   "Umocníme: 1² = 1, 2² = 4, 3² = 9, 4² = 16, 5² = 25.",
+   "Sečteme: 1 + 4 + 9 + 16 + 25.",
+   "= 55"
+  ]
+ },
+ "CIS_036": {
+  "kam": "Porovnej vždy dvě sousední čísla. O kolik se každé další liší od předchozího? Je to pořád stejně?",
+  "svit": [
+   "4, 8, 12, 16"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 6, 12, 18, 24, …?",
+   "moznosti": [
+    "30",
+    "36",
+    "37"
+   ],
+   "spravna": 0,
+   "ok": "Ano: rozdíl je vždy 6, 24 + 6 = 30.",
+   "chyba": "Odečti dvě sousední čísla. Ten rozdíl se opakuje, přičti ho k poslednímu číslu."
+  },
+  "kroky": [
+   "Rozdíly sousedních čísel: 4; 4; 4.",
+   "Každé další číslo je o 4 větší.",
+   "16 + 4 = 20"
+  ]
+ },
+ "CIS_037": {
+  "kam": "Porovnej vždy dvě sousední čísla. O kolik se každé další liší od předchozího? Je to pořád stejně?",
+  "svit": [
+   "30, 25, 20, 15"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 40, 34, 28, 22, …?",
+   "moznosti": [
+    "10",
+    "11",
+    "16"
+   ],
+   "spravna": 2,
+   "ok": "Ano: rozdíl je vždy 6, 22 − 6 = 16.",
+   "chyba": "Odečti dvě sousední čísla. Ten rozdíl se opakuje, přičti ho k poslednímu číslu."
+  },
+  "kroky": [
+   "Rozdíly sousedních čísel: −5; −5; −5.",
+   "Každé další číslo je o 5 menší.",
+   "15 − 5 = 10"
+  ]
+ },
+ "CIS_038": {
+  "kam": "Tady se sousední čísla neliší o stejné číslo. Zkus, kolikrát je každé další větší (nebo menší) než předchozí.",
+  "svit": [
+   "2, 4, 8, 16, 32"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 1, 3, 9, 27, 81, …?",
+   "moznosti": [
+    "135",
+    "243",
+    "729"
+   ],
+   "spravna": 1,
+   "ok": "Ano: každé další číslo je 3krát větší, 81 · 3 = 243.",
+   "chyba": "Vyděl dvě sousední čísla. Kolikrát se číslo zvětší (zmenší), tolikrát ho změň i u posledního."
+  },
+  "kroky": [
+   "2 · 2 = 4, 4 · 2 = 8",
+   "Každé další číslo je 2krát větší než předchozí.",
+   "32 · 2 = 64"
+  ]
+ },
+ "CIS_039": {
+  "kam": "Tady se sousední čísla neliší o stejné číslo. Zkus, kolikrát je každé další větší (nebo menší) než předchozí.",
+  "svit": [
+   "1, 10, 100"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 2, 20, 200, …?",
+   "moznosti": [
+    "380",
+    "2000",
+    "20000"
+   ],
+   "spravna": 1,
+   "ok": "Ano: každé další číslo je 10krát větší, 200 · 10 = 2000.",
+   "chyba": "Vyděl dvě sousední čísla. Kolikrát se číslo zvětší (zmenší), tolikrát ho změň i u posledního."
+  },
+  "kroky": [
+   "1 · 10 = 10, 10 · 10 = 100",
+   "Každé další číslo je 10krát větší než předchozí.",
+   "100 · 10 = 1000"
+  ]
+ },
+ "CIS_040": {
+  "kam": "Porovnej vždy dvě sousední čísla. O kolik se každé další liší od předchozího? Je to pořád stejně?",
+  "svit": [
+   "7, 14, 21, 28"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 8, 16, 24, 32, …?",
+   "moznosti": [
+    "40",
+    "48",
+    "49"
+   ],
+   "spravna": 0,
+   "ok": "Ano: rozdíl je vždy 8, 32 + 8 = 40.",
+   "chyba": "Odečti dvě sousední čísla. Ten rozdíl se opakuje, přičti ho k poslednímu číslu."
+  },
+  "kroky": [
+   "Rozdíly sousedních čísel: 7; 7; 7.",
+   "Každé další číslo je o 7 větší.",
+   "28 + 7 = 35"
+  ]
+ },
+ "CIS_041": {
+  "kam": "Zkus u každého čísla najít, jaké číslo se samo se sebou vynásobilo. Nejsou to druhé mocniny?",
+  "svit": [
+   "36, 49, 64, 81"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 9, 16, 25, 36, …?",
+   "moznosti": [
+    "47",
+    "49",
+    "64"
+   ],
+   "spravna": 1,
+   "ok": "Ano: jsou to druhé mocniny čísel 3 až 6, další je 7² = 49.",
+   "chyba": "Napiš si pod čísla, čí druhé mocniny to jsou. Pokračuj dalším číslem."
+  },
+  "kroky": [
+   "36 = 6², 49 = 7², 64 = 8², 81 = 9²",
+   "Jsou to druhé mocniny čísel 6 až 9, další je 10².",
+   "10² = 100"
+  ]
+ },
+ "CIS_042": {
+  "kam": "Porovnej vždy dvě sousední čísla. O kolik se každé další liší od předchozího? Je to pořád stejně?",
+  "svit": [
+   "2, 5, 8, 11"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 1, 5, 9, 13, …?",
+   "moznosti": [
+    "17",
+    "21",
+    "22"
+   ],
+   "spravna": 0,
+   "ok": "Ano: rozdíl je vždy 4, 13 + 4 = 17.",
+   "chyba": "Odečti dvě sousední čísla. Ten rozdíl se opakuje, přičti ho k poslednímu číslu."
+  },
+  "kroky": [
+   "Rozdíly sousedních čísel: 3; 3; 3.",
+   "Každé další číslo je o 3 větší.",
+   "11 + 3 = 14"
+  ]
+ },
+ "CIS_043": {
+  "kam": "Rozdíly tady pravidelné nejsou. Zkus sečíst dvě čísla vedle sebe a porovnej s tím, co následuje.",
+  "svit": [
+   "2, 4, 6, 10, 16"
+  ],
+  "zkus": {
+   "otazka": "Každé číslo je součtem dvou předchozích. Které následuje: 1, 3, 4, 7, 11, …?",
+   "moznosti": [
+    "15",
+    "18",
+    "22"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 7 + 11 = 18.",
+   "chyba": "Sečti posledních dvě čísla."
+  },
+  "kroky": [
+   "2 + 4 = 6, 4 + 6 = 10",
+   "Každé číslo je součtem dvou předchozích.",
+   "10 + 16 = 26"
+  ]
+ },
+ "CIS_044": {
+  "kam": "Zkus u každého čísla najít, jaké číslo se samo se sebou vynásobilo. Nejsou to druhé mocniny?",
+  "svit": [
+   "4, 9, 16, 25, 36"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 16, 25, 36, 49, …?",
+   "moznosti": [
+    "62",
+    "64",
+    "81"
+   ],
+   "spravna": 1,
+   "ok": "Ano: jsou to druhé mocniny čísel 4 až 7, další je 8² = 64.",
+   "chyba": "Napiš si pod čísla, čí druhé mocniny to jsou. Pokračuj dalším číslem."
+  },
+  "kroky": [
+   "4 = 2², 9 = 3², 16 = 4², 25 = 5², 36 = 6²",
+   "Jsou to druhé mocniny čísel 2 až 6, další je 7².",
+   "7² = 49"
+  ]
+ },
+ "CIS_045": {
+  "kam": "Sečti první a poslední číslo, pak druhé a předposlední. Čeho si všimneš? Kolik takových dvojic je?",
+  "svit": [
+   "3 + 6 + 9 + ... + 30"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 4 + 8 + … + 40? (Je to 10 čísel, každé o 4 větší.)",
+   "moznosti": [
+    "220",
+    "260",
+    "440"
+   ],
+   "spravna": 0,
+   "ok": "Ano: (4 + 40) · 10 : 2 = 220.",
+   "chyba": "Dvojice první + poslední dává pořád stejný součet. Vynásob ho počtem čísel a vyděl dvěma."
+  },
+  "kroky": [
+   "Čísel je 10. Dvojice první + poslední: 3 + 30 = 33.",
+   "Dvojic se stejným součtem je 10 : 2 = 5.",
+   "33 · 5 = 165"
+  ]
+ },
+ "CIS_046": {
+  "kam": "Od prvního čísla k 8. členu uděláš 7 stejných kroků. Jak velký je jeden krok?",
+  "svit": [
+   "1, 4, 7, 10, ..."
+  ],
+  "zkus": {
+   "otazka": "Jaký je 9. člen posloupnosti 2, 7, 12, …?",
+   "moznosti": [
+    "42",
+    "45",
+    "47"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 2 + 8 · 5 = 42.",
+   "chyba": "K prvnímu číslu přičti (počet členů − 1) krát rozdíl, tedy 8 krát, ne 9 krát."
+  },
+  "kroky": [
+   "Rozdíl sousedních členů je 3.",
+   "Od 1. k 8. členu je to 7 kroků: 7 · 3 = 21.",
+   "1 + 21 = 22"
+  ]
+ },
+ "CIS_047": {
+  "kam": "Rozdíly tady pravidelné nejsou. Zkus sečíst tři čísla vedle sebe a porovnej s tím, co následuje.",
+  "svit": [
+   "1, 1, 2, 4, 7, 13"
+  ],
+  "zkus": {
+   "otazka": "Každé číslo je součtem tří předchozích. Které následuje: 1, 2, 3, 6, 11, …?",
+   "moznosti": [
+    "16",
+    "20",
+    "22"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3 + 6 + 11 = 20.",
+   "chyba": "Sečti posledních tři čísla."
+  },
+  "kroky": [
+   "1 + 1 + 2 = 4, 1 + 2 + 4 = 7",
+   "Každé číslo je součtem tří předchozích.",
+   "4 + 7 + 13 = 24"
+  ]
+ },
+ "CIS_048": {
+  "kam": "Vyděl každé číslo tím předchozím. Násobí se pořád stejným číslem, nebo se násobitel mění?",
+  "svit": [
+   "1, 2, 6, 24"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 2, 4, 12, 48, …? (násobí se 2, 3, 4, …)",
+   "moznosti": [
+    "96",
+    "192",
+    "240"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 48 · 5 = 240.",
+   "chyba": "Násobitel roste o jedna: ·2, ·3, ·4, takže teď ·5."
+  },
+  "kroky": [
+   "1 · 2 = 2, 2 · 3 = 6, 6 · 4 = 24",
+   "Násobitel roste o jedna, teď násobíme pěti.",
+   "24 · 5 = 120"
+  ]
+ },
+ "CIS_049": {
+  "kam": "Od prvního čísla k 12. členu uděláš 11 stejných kroků. Jak velký je jeden krok?",
+  "svit": [
+   "100, 95, 90, ..."
+  ],
+  "zkus": {
+   "otazka": "Jaký je 10. člen posloupnosti 90, 86, 82, …?",
+   "moznosti": [
+    "−40",
+    "50",
+    "54"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 90 − 9 · 4 = 54.",
+   "chyba": "K prvnímu číslu přičti (počet členů − 1) krát rozdíl, tedy 9 krát, ne 10 krát."
+  },
+  "kroky": [
+   "Rozdíl sousedních členů je −5.",
+   "Od 1. k 12. členu je to 11 kroků: 11 · 5 = 55.",
+   "100 − 55 = 45"
+  ]
+ },
+ "CIS_050": {
+  "kam": "Sečti první a poslední číslo, pak druhé a předposlední. Čeho si všimneš? Kolik takových dvojic je?",
+  "svit": [
+   "1 + 4 + 7 + ... + 28"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 2 + 5 + … + 29? (Je to 10 čísel, každé o 3 větší.)",
+   "moznosti": [
+    "155",
+    "184",
+    "310"
+   ],
+   "spravna": 0,
+   "ok": "Ano: (2 + 29) · 10 : 2 = 155.",
+   "chyba": "Dvojice první + poslední dává pořád stejný součet. Vynásob ho počtem čísel a vyděl dvěma."
+  },
+  "kroky": [
+   "Čísel je 10. Dvojice první + poslední: 1 + 28 = 29.",
+   "Dvojic se stejným součtem je 10 : 2 = 5.",
+   "29 · 5 = 145"
+  ]
+ },
+ "CIS_051": {
+  "kam": "Sečti první a poslední číslo, pak druhé a předposlední. Čeho si všimneš? Kolik takových dvojic je?",
+  "svit": [
+   "součet prvních 50 přirozených čísel"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 1 + 2 + … + 40? (Je to 40 čísel, každé o 1 větší.)",
+   "moznosti": [
+    "820",
+    "860",
+    "1640"
+   ],
+   "spravna": 0,
+   "ok": "Ano: (1 + 40) · 40 : 2 = 820.",
+   "chyba": "Dvojice první + poslední dává pořád stejný součet. Vynásob ho počtem čísel a vyděl dvěma."
+  },
+  "kroky": [
+   "Čísel je 50. Dvojice první + poslední: 1 + 50 = 51.",
+   "Dvojic se stejným součtem je 50 : 2 = 25.",
+   "51 · 25 = 1275"
+  ]
+ },
+ "CIS_052": {
+  "kam": "Rozdíly tady pravidelné nejsou. Zkus sečíst dvě čísla vedle sebe a porovnej s tím, co následuje.",
+  "svit": [
+   "3, 4, 7, 11, 18, 29"
+  ],
+  "zkus": {
+   "otazka": "Každé číslo je součtem dvou předchozích. Které následuje: 2, 5, 7, 12, 19, …?",
+   "moznosti": [
+    "26",
+    "31",
+    "38"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 12 + 19 = 31.",
+   "chyba": "Sečti posledních dvě čísla."
+  },
+  "kroky": [
+   "3 + 4 = 7, 4 + 7 = 11",
+   "Každé číslo je součtem dvou předchozích.",
+   "18 + 29 = 47"
+  ]
+ },
+ "CIS_053": {
+  "kam": "Od prvního čísla k 100. členu uděláš 99 stejných kroků. Jak velký je jeden krok?",
+  "svit": [
+   "1, 3, 5, ..."
+  ],
+  "zkus": {
+   "otazka": "Jaký je 50. člen posloupnosti 2, 5, 8, …?",
+   "moznosti": [
+    "149",
+    "150",
+    "152"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 2 + 49 · 3 = 149.",
+   "chyba": "K prvnímu číslu přičti (počet členů − 1) krát rozdíl, tedy 49 krát, ne 50 krát."
+  },
+  "kroky": [
+   "Rozdíl sousedních členů je 2.",
+   "Od 1. k 100. členu je to 99 kroků: 99 · 2 = 198.",
+   "1 + 198 = 199"
+  ]
+ },
+ "CIS_054": {
+  "kam": "Odečti sousední čísla a napiš si rozdíly pod sebe. Všimni si, jak se mění samotné rozdíly.",
+  "svit": [
+   "0, 1, 3, 6, 10, 15"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 1, 2, 4, 7, 11, …?",
+   "moznosti": [
+    "15",
+    "16",
+    "17"
+   ],
+   "spravna": 1,
+   "ok": "Ano: rozdíly jsou 1, 2, 3, 4, další je 5, 11 + 5 = 16.",
+   "chyba": "Rozdíly sousedních čísel rostou pokaždé o stejné číslo. Najdi další rozdíl a přičti ho."
+  },
+  "kroky": [
+   "Rozdíly: 1, 2, 3, 4, 5",
+   "Rozdíly rostou vždy o 1, další rozdíl je 6.",
+   "15 + 6 = 21"
+  ]
+ },
+ "CIS_055": {
+  "kam": "Sečti první a poslední číslo, pak druhé a předposlední. Čeho si všimneš? Kolik takových dvojic je?",
+  "svit": [
+   "1 + 3 + 5 + ... + 29"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 1 + 3 + … + 21? (Je to 11 čísel, každé o 2 větší.)",
+   "moznosti": [
+    "121",
+    "142",
+    "242"
+   ],
+   "spravna": 0,
+   "ok": "Ano: (1 + 21) · 11 : 2 = 121.",
+   "chyba": "Dvojice první + poslední dává pořád stejný součet. Vynásob ho počtem čísel a vyděl dvěma."
+  },
+  "kroky": [
+   "Čísel je 15. Dvojice první + poslední: 1 + 29 = 30.",
+   "Dvojic se stejným součtem je 15 : 2 = 7,5.",
+   "30 · 7,5 = 225"
+  ]
+ },
+ "CIS_056": {
+  "kam": "Nejdřív zjisti, jaký je 10. člen. Pak sečti první a desátý a použij dvojice.",
+  "svit": [
+   "prvních 10 členů",
+   "2, 5, 8, ..."
+  ],
+  "zkus": {
+   "otazka": "Jaký je součet prvních 5 členů posloupnosti 1, 4, 7, …?",
+   "moznosti": [
+    "13",
+    "30",
+    "35"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 5. člen je 13, (1 + 13) · 5 : 2 = 35.",
+   "chyba": "Najdi poslední (5.) člen, sečti ho s prvním a vynásob počtem dvojic."
+  },
+  "kroky": [
+   "10. člen: 2 + 9 · 3 = 29.",
+   "První + desátý: 2 + 29 = 31, takových dvojic je 10 : 2 = 5.",
+   "31 · 5 = 155"
+  ]
+ },
+ "CIS_057": {
+  "kam": "Kolik kroků vede od prvního čísla k poslednímu? Pozor, členů je o jeden víc než kroků.",
+  "svit": [
+   "3, 7, 11, ..., 99"
+  ],
+  "zkus": {
+   "otazka": "Kolik členů má posloupnost 2, 8, 14, …, 98?",
+   "moznosti": [
+    "16",
+    "17",
+    "18"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (98 − 2) : 6 = 16 kroků, členů je 17.",
+   "chyba": "Spočítej kroky: (poslední − první) : rozdíl. Členů je o jeden víc."
+  },
+  "kroky": [
+   "Rozdíl je 4. Od 3 do 99 je (99 − 3) : 4 = 24 kroků.",
+   "Členů je o jeden víc než kroků.",
+   "24 + 1 = 25"
+  ]
+ },
+ "CIS_058": {
+  "kam": "Za n dosaď pořadí členu. Pozor na pořadí operací: nejdřív umocni, pak násob, nakonec odečti.",
+  "svit": [
+   "aₙ = 2n² − 1",
+   "7. člen"
+  ],
+  "zkus": {
+   "otazka": "Posloupnost aₙ = 2n² − 1. Jaký je 4. člen?",
+   "moznosti": [
+    "15",
+    "31",
+    "63"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2 · 4² − 1 = 2 · 16 − 1 = 31.",
+   "chyba": "Nejdřív 4² = 16, pak · 2, nakonec − 1."
+  },
+  "kroky": [
+   "Dosadíme n = 7: 2 · 7² − 1.",
+   "7² = 49, 2 · 49 = 98.",
+   "98 − 1 = 97"
+  ]
+ },
+ "CIS_059": {
+  "kam": "Odečti sousední čísla. Rozdíly nejsou stejné, ale znáš je: nejsou to druhé mocniny?",
+  "svit": [
+   "1, 5, 14, 30, 55"
+  ],
+  "zkus": {
+   "otazka": "Rozdíly jsou druhé mocniny: 2, 3, 7, 16, … Které číslo následuje?",
+   "moznosti": [
+    "25",
+    "32",
+    "41"
+   ],
+   "spravna": 1,
+   "ok": "Ano: rozdíly 1, 4, 9, další 16, 16 + 16 = 32.",
+   "chyba": "Rozdíly jsou 1², 2², 3², … Další rozdíl je další druhá mocnina."
+  },
+  "kroky": [
+   "Rozdíly: 4, 9, 16, 25, tedy 2², 3², 4², 5².",
+   "Další rozdíl je 6² = 36.",
+   "55 + 36 = 91"
+  ]
+ },
+ "CIS_060": {
+  "kam": "Sečti první a poslední číslo, pak druhé a předposlední. Čeho si všimneš? Kolik takových dvojic je?",
+  "svit": [
+   "10 + 20 + 30 + ... + 100"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 5 + 10 + … + 50? (Je to 10 čísel, každé o 5 větší.)",
+   "moznosti": [
+    "275",
+    "325",
+    "550"
+   ],
+   "spravna": 0,
+   "ok": "Ano: (5 + 50) · 10 : 2 = 275.",
+   "chyba": "Dvojice první + poslední dává pořád stejný součet. Vynásob ho počtem čísel a vyděl dvěma."
+  },
+  "kroky": [
+   "Čísel je 10. Dvojice první + poslední: 10 + 100 = 110.",
+   "Dvojic se stejným součtem je 10 : 2 = 5.",
+   "110 · 5 = 550"
+  ]
+ },
+ "CIS_061": {
+  "kam": "Každý další člen dostaneš násobením stejným číslem. Kterým? Pak pokračuj až k 7. členu.",
+  "svit": [
+   "1, 3, 9, 27, ..."
+  ],
+  "zkus": {
+   "otazka": "Jaký je 8. člen posloupnosti 1, 2, 4, …?",
+   "moznosti": [
+    "64",
+    "128",
+    "256"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 1, 2, 4, 8, 16, 32, 64, 128.",
+   "chyba": "Násob pořád stejným číslem a počítej členy, dokud nedojdeš k tomu správnému."
+  },
+  "kroky": [
+   "Každý další člen je 3krát větší.",
+   "Členy: 1, 3, 9, 27, 81, 243, 729",
+   "7. člen je 729."
+  ]
+ },
+ "CIS_062": {
+  "kam": "Napiš si všech pět členů pod sebe a sečti je. Členy se pokaždé zdvojnásobí.",
+  "svit": [
+   "prvních 5 členů",
+   "1, 2, 4, 8, 16"
+  ],
+  "zkus": {
+   "otazka": "Jaký je součet prvních 4 členů posloupnosti 1, 3, 9, 27, …?",
+   "moznosti": [
+    "27",
+    "39",
+    "40"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1 + 3 + 9 + 27 = 40.",
+   "chyba": "Sečti právě první čtyři členy."
+  },
+  "kroky": [
+   "Prvních 5 členů: 1, 2, 4, 8, 16.",
+   "Sečteme: 1 + 2 + 4 + 8 + 16.",
+   "= 31"
+  ]
+ },
+ "CIS_063": {
+  "kam": "Porovnej každé číslo s dvojnásobkem předchozího. O kolik se liší?",
+  "svit": [
+   "1, 3, 7, 15, 31"
+  ],
+  "zkus": {
+   "otazka": "Pravidlo: číslo vynásob dvěma a přičti 1. Které následuje: 2, 5, 11, 23, …?",
+   "moznosti": [
+    "35",
+    "46",
+    "47"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 23 · 2 + 1 = 47.",
+   "chyba": "Vynásob poslední číslo dvěma a přičti jedna."
+  },
+  "kroky": [
+   "1 · 2 + 1 = 3, 3 · 2 + 1 = 7, 7 · 2 + 1 = 15",
+   "Pravidlo: předchozí číslo · 2 + 1.",
+   "31 · 2 + 1 = 63"
+  ]
+ },
+ "CIS_064": {
+  "kam": "Od prvního čísla k 50. členu uděláš 49 stejných kroků. Jak velký je jeden krok?",
+  "svit": [
+   "2, 4, 6, 8, ..."
+  ],
+  "zkus": {
+   "otazka": "Jaký je 40. člen posloupnosti 3, 6, 9, …?",
+   "moznosti": [
+    "120",
+    "121",
+    "123"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 3 + 39 · 3 = 120.",
+   "chyba": "K prvnímu číslu přičti (počet členů − 1) krát rozdíl, tedy 39 krát, ne 40 krát."
+  },
+  "kroky": [
+   "Rozdíl sousedních členů je 2.",
+   "Od 1. k 50. členu je to 49 kroků: 49 · 2 = 98.",
+   "2 + 98 = 100"
+  ]
+ },
+ "CIS_065": {
+  "kam": "Umocni čísla od 1 do 10 a sčítej postupně. Pomůže, když si mocniny napíšeš do řady.",
+  "svit": [
+   "1² + 2² + 3² + ... + 10²"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 1² + 2² + 3² + 4² + 5² + 6²?",
+   "moznosti": [
+    "21",
+    "55",
+    "91"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1 + 4 + 9 + 16 + 25 + 36 = 91.",
+   "chyba": "Umocni každé číslo a teprve pak sečti."
+  },
+  "kroky": [
+   "Mocniny: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100.",
+   "Postupně: 1 + 4 + 9 + 16 + 25 = 55, 36 + 49 + 64 + 81 + 100 = 330.",
+   "55 + 330 = 385"
+  ]
+ },
+ "KOL_1": {
+  "kam": "Najdi v grafu výseč pro zaměstnání a její procenta. Kolik je to z celého dne, tedy z 24 hodin?",
+  "svit": [
+   "24 hodin",
+   "v zaměstnání"
+  ],
+  "zkus": {
+   "otazka": "Činnost zabírá 50 % dne (24 h). Kolik je to hodin?",
+   "moznosti": [
+    "6",
+    "8",
+    "12"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 50 % je polovina, 24 : 2 = 12 hodin.",
+   "chyba": "Celý den je 100 % = 24 hodin. Procenta převeď na část z 24."
+  }
+ },
+ "KOL_2": {
+  "kam": "Najdi v grafu výseč pro spánek. Kolik procent dne zabírá? Tolik procent ze 24 hodin spočítej.",
+  "svit": [
+   "24 hodin",
+   "Kolik hodin denně spí?"
+  ],
+  "zkus": {
+   "otazka": "Činnost zabírá 20 % dne (24 h). Kolik je to hodin?",
+   "moznosti": [
+    "2,4",
+    "4",
+    "4,8"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 24 · 0,2 = 4,8 hodiny.",
+   "chyba": "20 % je 0,2. Vynásob 24 · 0,2."
+  }
+ },
+ "KOL_3": {
+  "kam": "Podívej se do grafu, kolik procent volného času připadá na sport. Tolik procent ze 144 minut spočítej a zaokrouhli.",
+  "svit": [
+   "144 minut",
+   "na sport"
+  ],
+  "zkus": {
+   "otazka": "Volný čas trvá 120 minut, sport z něj zabírá 25 %. Kolik minut?",
+   "moznosti": [
+    "25",
+    "30",
+    "48"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 120 · 0,25 = 30 minut.",
+   "chyba": "25 % je čtvrtina, 120 : 4."
+  }
+ },
+ "KOL_4": {
+  "kam": "Najdi v grafu, kolik procent žáků má nejraději matematiku. Tolik procent ze 30 žáků spočítej.",
+  "svit": [
+   "30 žáků",
+   "matematiku"
+  ],
+  "zkus": {
+   "otazka": "Ve třídě je 20 žáků, 25 % z nich má rádo tělocvik. Kolik žáků?",
+   "moznosti": [
+    "4",
+    "5",
+    "10"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 20 · 0,25 = 5 žáků.",
+   "chyba": "25 % je čtvrtina. Vyděl 20 čtyřmi."
+  }
+ },
+ "SLO_1": {
+  "kam": "Najdi pod grafem popisek čtvrtka (Čt) a přečti, kam sahá jeho sloupec na svislé ose.",
+  "svit": [
+   "ve čtvrtek"
+  ],
+  "zkus": {
+   "otazka": "Sloupec sahá přesně do poloviny mezi čáry 20 a 30. Jakou hodnotu ukazuje?",
+   "moznosti": [
+    "20",
+    "25",
+    "30"
+   ],
+   "spravna": 1,
+   "ok": "Ano, přesně uprostřed mezi 20 a 30 je 25.",
+   "chyba": "Sloupec, který končí mezi dvěma čarami, ukazuje číslo mezi nimi."
+  }
+ },
+ "SLO_2": {
+  "kam": "Přečti z grafu dva sloupce, pátek a středu. Kolik je rozdíl mezi nimi?",
+  "svit": [
+   "v pátek",
+   "ve středu",
+   "O kolik více"
+  ],
+  "zkus": {
+   "otazka": "V pondělí se prodalo 45 kusů a v úterý 28. O kolik víc v pondělí?",
+   "moznosti": [
+    "13",
+    "17",
+    "27"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 45 − 28 = 17.",
+   "chyba": "„O kolik více“ znamená odečíst menší od většího."
+  }
+ },
+ "SLO_3": {
+  "kam": "Přečti z grafu tři sloupce: pondělí, úterý a středu. Výsledek je jejich součet.",
+  "svit": [
+   "celkem od pondělí do středy"
+  ],
+  "zkus": {
+   "otazka": "Prodej: pondělí 25, úterý 30, středa 20. Kolik celkem?",
+   "moznosti": [
+    "55",
+    "65",
+    "75"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 25 + 30 + 20 = 75.",
+   "chyba": "Sečti všechny tři dny."
+  }
+ },
+ "SLO_4": {
+  "kam": "Popisky pod sloupci jsou počty sourozenců. Najdi sloupec s popiskem 1 a přečti jeho výšku.",
+  "svit": [
+   "právě 1 sourozence"
+  ],
+  "zkus": {
+   "otazka": "U popisku „2 sourozenci“ sahá sloupec k číslu 6. Kolik žáků má 2 sourozence?",
+   "moznosti": [
+    "2",
+    "6",
+    "8"
+   ],
+   "spravna": 1,
+   "ok": "Ano, výška sloupce je počet žáků: 6.",
+   "chyba": "Popisek dole říká počet sourozenců, výška sloupce počet žáků."
+  }
+ },
+ "KOL_5": {
+  "kam": "Celý koláč je 100 %. Sečti procenta, která v grafu jsou, a zjisti, kolik zbývá.",
+  "svit": [
+   "chybí údaj u volného času"
+  ],
+  "zkus": {
+   "otazka": "Koláč má části 40 %, 35 % a jednu chybějící. Kolik procent chybí?",
+   "moznosti": [
+    "15",
+    "25",
+    "35"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 100 − 40 − 35 = 25 %.",
+   "chyba": "Všechny části dohromady dávají 100 %."
+  }
+ },
+ "KOL_6": {
+  "kam": "Nejdřív zjisti, kolik procent chybí do 100 %. Teprve potom spočítej tolik procent z rozpočtu.",
+  "svit": [
+   "chybí podíl úspor",
+   "12 000 Kč"
+  ],
+  "zkus": {
+   "otazka": "Rozpočet 10 000 Kč: nájem 50 %, jídlo 30 %, zbytek úspory. Kolik Kč jsou úspory?",
+   "moznosti": [
+    "200",
+    "2000",
+    "3000"
+   ],
+   "spravna": 1,
+   "ok": "Ano: úspory jsou 20 %, 10 000 · 0,2 = 2 000 Kč.",
+   "chyba": "Nejdřív procenta úspor (100 − 50 − 30), pak tolik procent z 10 000."
+  }
+ },
+ "SLO_5": {
+  "kam": "Znáš součet za celý týden. Sečti dny, které v grafu jsou, a odečti je od celku.",
+  "svit": [
+   "celkem 140 kusů",
+   "Údaj za úterý v grafu chybí"
+  ],
+  "zkus": {
+   "otazka": "Za tři dny se prodalo 100 kusů. Pondělí 30, středa 45. Kolik v úterý?",
+   "moznosti": [
+    "15",
+    "25",
+    "55"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 100 − 30 − 45 = 25.",
+   "chyba": "Od celku odečti všechny dny, které znáš."
+  }
+ },
+ "MOZ_1": {
+  "kam": "Najdi v grafu výseč pro spánek a její procenta. Kolik je to hodin z 24?",
+  "svit": [
+   "spánek"
+  ],
+  "zkus": {
+   "otazka": "Činnost zabírá 30 % dne (24 h). Kolik je to hodin?",
+   "moznosti": [
+    "3",
+    "7",
+    "7,2"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 24 · 0,3 = 7,2 hodiny.",
+   "chyba": "30 % je 0,3. Vynásob 24 · 0,3."
+  }
+ },
+ "TAB_1": {
+  "kam": "Celkem je 140. Sečti dny, které v tabulce jsou, a odečti je od celku.",
+  "svit": [
+   "celkem 140 kusů",
+   "údaj v tabulce chybí"
+  ],
+  "zkus": {
+   "otazka": "Celkem 90 kusů: Po 20, St 25, Čt 30, Út chybí. Kolik v úterý?",
+   "moznosti": [
+    "15",
+    "25",
+    "45"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 90 − 20 − 25 − 30 = 15.",
+   "chyba": "Od celku odečti všechny známé dny."
+  }
+ },
+ "TAB_2": {
+  "kam": "V tabulce najdi sloupec „1 pes“. Přečti číslo pro Severní a pro Jižní ulici a odečti je.",
+  "svit": [
+   "právě 1 psa",
+   "Severní ulici",
+   "Jižní ulici"
+  ],
+  "zkus": {
+   "otazka": "Ve sloupci „2 psi“: Severní 1 rodina, Jižní 7 rodin. O kolik víc v Jižní?",
+   "moznosti": [
+    "6",
+    "7",
+    "8"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 7 − 1 = 6.",
+   "chyba": "Odečti menší číslo od většího."
+  }
+ },
+ "TAB_3": {
+  "kam": "Najdi v tabulce teplotu v Brně. Ostrava byla o něco chladnější, tak od ní odečti.",
+  "svit": [
+   "o 2 °C méně než v Brně"
+  ],
+  "zkus": {
+   "otazka": "V Praze bylo 8 °C a v Plzni o 3 °C méně. Kolik v Plzni?",
+   "moznosti": [
+    "3",
+    "5",
+    "11"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 8 − 3 = 5 °C.",
+   "chyba": "„O 3 méně“ znamená odečíst 3."
+  }
+ },
+ "FIG_1": {
+  "kam": "Počítej čtverečky po řadách odshora a řady sečti.",
+  "svit": [
+   "Kolik čtverečků"
+  ],
+  "zkus": {
+   "otazka": "Obrazec má řady po 1, 2 a 3 čtverečcích. Kolik čtverečků má?",
+   "moznosti": [
+    "3",
+    "5",
+    "6"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1 + 2 + 3 = 6.",
+   "chyba": "Sečti čtverečky ve všech řadách."
+  }
+ },
+ "FIG_2": {
+  "kam": "Každý obrazec má o jednu řadu víc a řady mají 1, 3, 5, … krychliček. Jakou řadu přidá 4. obrazec?",
+  "svit": [
+   "řady 1, 3, 5, …",
+   "4. obrazec"
+  ],
+  "zkus": {
+   "otazka": "Obrazec má řady 1, 3, 5, 7, 9. Kolik má krychliček?",
+   "moznosti": [
+    "16",
+    "20",
+    "25"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1 + 3 + 5 + 7 + 9 = 25 (= 5²).",
+   "chyba": "Sečti všechny řady. Součet prvních lichých čísel je druhá mocnina."
+  }
+ },
+ "FIG_3": {
+  "kam": "5. obrazec je 4. obrazec a k němu jedna nová spodní řada. Kolik krychliček má ta řada?",
+  "svit": [
+   "5. obrazec více než 4. obrazec"
+  ],
+  "zkus": {
+   "otazka": "O kolik krychliček má 4. obrazec víc než 3. obrazec?",
+   "moznosti": [
+    "5",
+    "7",
+    "9"
+   ],
+   "spravna": 1,
+   "ok": "Ano: přibude řada se 7 krychličkami.",
+   "chyba": "Řady mají 1, 3, 5, 7, … 4. obrazec přidá 4. řadu."
+  }
+ },
+ "GRA2_01": {
+  "kam": "Spočítej šedé čtverečky v prvních obrazcích a sleduj, o kolik jich pokaždé přibude.",
+  "svit": [
+   "Šedé čtverečky tvoří vždy rámeček",
+   "šestý obrazec"
+  ],
+  "zkus": {
+   "otazka": "Rámeček kolem čtverce 6 × 6 (jen okraj). Kolik má čtverečků?",
+   "moznosti": [
+    "16",
+    "20",
+    "24"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 36 − 4 · 4 = 36 − 16 = 20.",
+   "chyba": "Od všech čtverečků odečti vnitřní bílé (čtverec o 2 menší)."
+  }
+ },
+ "GRA2_02": {
+  "kam": "Přibude tolik šedých čtverců, kolik bylo bílých ve 3. obrazci. Kolik bílých čtverců tam je?",
+  "svit": [
+   "Třetí obrazec obsahuje 9 šedých čtverců",
+   "čtvrtý obrazec"
+  ],
+  "zkus": {
+   "otazka": "Kolik bílých čtverců má 3. obrazec? (1. má 1 bílý, každý bílý se rozpadne na 8 bílých a 1 šedý)",
+   "moznosti": [
+    "8",
+    "27",
+    "64"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1, 8, 64 bílých.",
+   "chyba": "Každý bílý čtverec dá 8 nových bílých. Násob osmi."
+  }
+ },
+ "GRA3_03": {
+  "kam": "Rozdíl dvou po sobě jdoucích obrazců je počet bílých čtverců v tom předchozím. Který obrazec má 64 bílých?",
+  "svit": [
+   "se liší o 64"
+  ],
+  "zkus": {
+   "otazka": "Bílých čtverců je v obrazcích 1, 8, 64, … Kolik jich bude v dalším obrazci?",
+   "moznosti": [
+    "72",
+    "128",
+    "512"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 64 · 8 = 512.",
+   "chyba": "Každý bílý čtverec se rozpadne na 8 bílých."
+  }
+ },
+ "GRA3_04": {
+  "kam": "Přečti z grafu dílky u fotbalu pro 6. a 7. třídy. „O kolik procent víc“ se počítá vzhledem k tomu menšímu.",
+  "svit": [
+   "O kolik procent více",
+   "ve fotbalovém oddílu"
+  ],
+  "zkus": {
+   "otazka": "6. třídy mají 10 dílků, 7. třídy 8 dílků. O kolik procent víc mají 6. třídy?",
+   "moznosti": [
+    "20",
+    "25",
+    "80"
+   ],
+   "spravna": 1,
+   "ok": "Ano: rozdíl 2, vzhledem k 8: 2 : 8 = 0,25 = 25 %.",
+   "chyba": "Rozdíl vyděl tím, s čím porovnáváš (7. třídy)."
+  },
+  "kroky": [
+   "Z grafu: ve fotbalovém oddílu mají 6. třídy 6 dílků a 7. třídy 4 dílky.",
+   "Rozdíl 6 − 4 = 2 dílky, porovnáváme s 7. třídami: 2 : 4 = 0,5.",
+   "0,5 = 50 %, žáků 6. tříd je o 50 % víc."
+  ]
+ },
+ "GRA3_05": {
+  "kam": "Dílky na ose nemají čísla. Fotbal má o 5 žáků víc než volejbal: o kolik dílků víc má v grafu?",
+  "svit": [
+   "o 5 žáků více než ve volejbalovém",
+   "volejbalového oddílu"
+  ],
+  "zkus": {
+   "otazka": "Rozdíl 2 dílků odpovídá 8 žákům. Kolik žáků je 5 dílků?",
+   "moznosti": [
+    "10",
+    "16",
+    "20"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1 dílek = 4 žáci, 5 · 4 = 20.",
+   "chyba": "Nejdřív zjisti, kolik žáků je jeden dílek."
+  }
+ },
+ "GRA3_06": {
+  "kam": "Sečti dílky všech 6. tříd. Poměr 2 : 3 ti řekne, kolik dílků mají dohromady 7. třídy.",
+  "svit": [
+   "poměr počtu žáků 6. tříd ku počtu žáků 7. tříd 2 : 3",
+   "v atletickém oddílu"
+  ],
+  "zkus": {
+   "otazka": "6. tříd je 10 dílků a poměr 6. : 7. třídám je 2 : 3. Kolik dílků mají 7. třídy?",
+   "moznosti": [
+    "5",
+    "12",
+    "15"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 10 : 2 · 3 = 15.",
+   "chyba": "Jeden díl poměru je 10 : 2 = 5 dílků, 7. třídy mají 3 díly."
+  }
+ },
+ "GRA3_07": {
+  "kam": "Kolik procent žáků chce do aquaparku? Z toho a z 12 žáků zjistíš, kolik je všech žáků.",
+  "svit": [
+   "Do aquaparku chce jet 12 žáků",
+   "do muzea 20 % žáků a do hor 50 % žáků",
+   "7,5 % všech žáků"
+  ],
+  "zkus": {
+   "otazka": "30 % žáků je 9 žáků. Kolik je všech žáků?",
+   "moznosti": [
+    "27",
+    "30",
+    "39"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 9 : 0,3 = 30.",
+   "chyba": "Počet žáků vyděl procenty jako desetinným číslem."
+  }
+ },
+ "GRA3_08": {
+  "kam": "Nejdřív zjisti, kolik procent žáků chce do aquaparku (zbytek do 100 %). Odtud spočítáš, kolik je všech žáků.",
+  "svit": [
+   "Do aquaparku chce jet 12 žáků",
+   "do muzea 20 % žáků a do hor 50 % žáků"
+  ],
+  "zkus": {
+   "otazka": "30 % žáků je 9 žáků. Kolik je všech žáků?",
+   "moznosti": [
+    "27",
+    "30",
+    "39"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 9 : 0,3 = 30.",
+   "chyba": "Počet žáků vyděl procenty jako desetinným číslem."
+  },
+  "kroky": [
+   "Do aquaparku chce 100 % − 50 % − 20 % = 30 % žáků.",
+   "30 % je 12 žáků, všech je 12 : 0,3 = 40.",
+   "Žáků je přesně 40, ne více než 40. Tvrzení neplatí: Ne."
+  ]
+ },
+ "GRA3_09": {
+  "kam": "Spočítej všechny žáky, pak kolik jich chce do hor. Od nich odečti lyžaře a snowboardisty.",
+  "svit": [
+   "Do aquaparku chce jet 12 žáků",
+   "do muzea 20 % žáků a do hor 50 % žáků",
+   "Na lyžování se hlásí 5 žáků, na snowboarding 3 žáci"
+  ],
+  "zkus": {
+   "otazka": "Do hor chce 15 žáků, lyžovat 6 a snowboard 2. Kolik chce na turistiku?",
+   "moznosti": [
+    "7",
+    "9",
+    "13"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 15 − 6 − 2 = 7.",
+   "chyba": "Od všech, kdo chtějí do hor, odečti lyžaře a snowboardisty."
+  }
+ },
+ "GRA3_10": {
+  "kam": "Sečti zvlášť všechny sloupce chlapců a zvlášť všechny sloupce dívek.",
+  "svit": [
+   "stejný počet dívek jako chlapců"
+  ],
+  "zkus": {
+   "otazka": "Chlapci zvolili sporty 5, 3 a 4krát, dívky 6, 2 a 4krát. Kolik je dívek?",
+   "moznosti": [
+    "11",
+    "12",
+    "24"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 6 + 2 + 4 = 12.",
+   "chyba": "Sečti všechny sloupce dívek."
+  },
+  "kroky": [
+   "Chlapci: 8 + 4 + 4 + 6 + 2 = 24.",
+   "Dívky: 2 + 7 + 8 + 4 + 3 = 24.",
+   "Počty jsou stejné, tvrzení platí: Ano."
+  ]
+ },
+ "GRA3_11": {
+  "kam": "Spočítej, kolik je všech žáků, a kolik zvolilo tenis (chlapci i dívky). Pak porovnej se čtvrtinou.",
+  "svit": [
+   "více než čtvrtina všech žáků"
+  ],
+  "zkus": {
+   "otazka": "Žáků je 40 a sport zvolilo 10 z nich. Je to víc než čtvrtina?",
+   "moznosti": [
+    "Ne, přesně čtvrtina",
+    "Ano, víc než čtvrtina",
+    "Ne, méně než čtvrtina"
+   ],
+   "spravna": 0,
+   "ok": "Ano: čtvrtina ze 40 je 10, takže je to přesně čtvrtina.",
+   "chyba": "Čtvrtina ze 40 je 40 : 4 = 10. Porovnej."
+  }
+ },
+ "GRA3_12": {
+  "kam": "Přečti, kolik chlapců a kolik dívek zvolilo fotbal. „O kolik procent víc“ se počítá vzhledem k dívkám.",
+  "svit": [
+   "o 300 % větší"
+  ],
+  "zkus": {
+   "otazka": "Chlapců je 6, dívek 3. O kolik procent je chlapců víc?",
+   "moznosti": [
+    "50",
+    "100",
+    "200"
+   ],
+   "spravna": 1,
+   "ok": "Ano: rozdíl 3, vzhledem k 3 je to 100 %.",
+   "chyba": "Rozdíl vyděl počtem dívek a převeď na procenta."
+  },
+  "kroky": [
+   "Fotbal zvolilo 8 chlapců a 2 dívky.",
+   "Chlapců je o 8 − 2 = 6 víc, vzhledem k dívkám: 6 : 2 = 3.",
+   "3 = 300 %, tvrzení platí: Ano."
+  ]
+ },
+ "GRA3_13": {
+  "kam": "Kolik bílých kruhů má první, druhý a třetí obrazec? Každá nová řada má o kruh víc než předchozí.",
+  "svit": [
+   "Každý další obrazec vznikne přidáním další řady bílých kruhů",
+   "desátý obrazec"
+  ],
+  "zkus": {
+   "otazka": "Kolik bílých kruhů má 5. obrazec (řady 1, 2, 3, 4, 5)?",
+   "moznosti": [
+    "10",
+    "15",
+    "21"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 1 + 2 + 3 + 4 + 5 = 15.",
+   "chyba": "Sečti kruhy ve všech řadách."
+  },
+  "kroky": [
+   "n-tý obrazec má řady s 1, 2, 3, …, n bílými kruhy.",
+   "Desátý obrazec: 1 + 2 + … + 10 = (1 + 10) · 10 : 2.",
+   "= 55 bílých kruhů"
+  ]
+ },
+ "GRA3_14": {
+  "kam": "Spočítej tmavé kruhy v prvních obrazcích (0, 1, …). Nejsou to druhé mocniny?",
+  "svit": [
+   "225 tmavých kruhů"
+  ],
+  "zkus": {
+   "otazka": "Tmavých kruhů je (n − 1)². Kolikátý obrazec má 49 tmavých kruhů?",
+   "moznosti": [
+    "7",
+    "8",
+    "49"
+   ],
+   "spravna": 1,
+   "ok": "Ano: (8 − 1)² = 49.",
+   "chyba": "Najdi číslo, jehož druhá mocnina je 49, a přičti 1."
+  },
+  "kroky": [
+   "Tmavých kruhů je v obrazcích 0, 1, 4, 9, tedy (n − 1)².",
+   "(n − 1)² = 225, takže n − 1 = 15.",
+   "n = 16, je to 16. obrazec"
+  ]
+ },
+ "GRA3_15": {
+  "kam": "O kolik bílých kruhů se liší sousední obrazce? Tolik kruhů má nová řada. Z toho zjistíš, kolikátý je poslední obrazec.",
+  "svit": [
+   "se liší o 17"
+  ],
+  "zkus": {
+   "otazka": "Poslední obrazec má o 9 bílých kruhů víc než předposlední. Kolik má tmavých kruhů (n − 1)²?",
+   "moznosti": [
+    "49",
+    "64",
+    "81"
+   ],
+   "spravna": 1,
+   "ok": "Ano: je to 9. obrazec, (9 − 1)² = 64.",
+   "chyba": "Rozdíl je počet kruhů v nové řadě, tedy číslo obrazce."
+  }
+ },
+ "G06_57": {
+  "kam": "Najdi pod grafem popisek středy (St) a přečti výšku jejího sloupce.",
+  "svit": [
+   "ve středu"
+  ],
+  "zkus": {
+   "otazka": "Sloupec pátku sahá k čáře 6. Kolik km uběhl v pátek?",
+   "moznosti": [
+    "5",
+    "6",
+    "7"
+   ],
+   "spravna": 1,
+   "ok": "Ano, výška sloupce je 6 km.",
+   "chyba": "Přečti číslo na svislé ose ve výšce konce sloupce."
+  },
+  "kroky": [
+   "Najdeme pod grafem popisek St (středa).",
+   "Sledujeme vršek sloupce vodorovně ke svislé ose.",
+   "Sloupec sahá k 8, Lukáš uběhl ve středu 8 km."
+  ]
+ },
+ "G06_58": {
+  "kam": "Najdi v koláči výseč s popiskem čtení a přečti její procenta.",
+  "svit": [
+   "čtení"
+  ],
+  "zkus": {
+   "otazka": "Výseč „hry“ má popisek 35 %. Kolik procent volného času tvoří hry?",
+   "moznosti": [
+    "25",
+    "35",
+    "40"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 35 %.",
+   "chyba": "Procenta jsou napsaná u výseče."
+  },
+  "kroky": [
+   "V koláči najdeme výseč s popiskem čtení.",
+   "U výseče je napsané procento.",
+   "Čtení tvoří 25 % volného času."
+  ]
+ },
+ "G06_59": {
+  "kam": "Najdi v tabulce řádek Pátek a přečti číslo vedle něj.",
+  "svit": [
+   "v pátek"
+  ],
+  "zkus": {
+   "otazka": "V řádku Čtvrtek je 22. Kolik jablek sklidili ve čtvrtek?",
+   "moznosti": [
+    "18",
+    "22",
+    "25"
+   ],
+   "spravna": 1,
+   "ok": "Ano, 22 jablek.",
+   "chyba": "Najdi řádek se dnem a přečti číslo ve druhém sloupci."
+  },
+  "kroky": [
+   "V tabulce najdeme řádek Pátek.",
+   "Ve druhém sloupci je počet jablek.",
+   "V pátek sklidili 18 jablek."
+  ]
+ },
+ "G06_60": {
+  "kam": "Najdi v grafu procenta pro sport a spočítej tolik procent z 200 žáků.",
+  "svit": [
+   "200 žáků",
+   "sport"
+  ],
+  "zkus": {
+   "otazka": "Odpovědělo 200 žáků, hudbu zvolilo 25 %. Kolik žáků?",
+   "moznosti": [
+    "25",
+    "50",
+    "75"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 200 · 0,25 = 50.",
+   "chyba": "25 % je čtvrtina. 200 : 4."
+  },
+  "kroky": [
+   "Z grafu: sport zvolilo 35 % žáků.",
+   "35 % = 0,35, spočítáme 0,35 · 200.",
+   "= 70 žáků"
+  ]
+ },
+ "G06_61": {
+  "kam": "Sečti zvlášť sloupec Jídelna a zvlášť sloupec Svačina. Pak oba součty odečti.",
+  "svit": [
+   "v jídelně než za svačiny"
+  ],
+  "zkus": {
+   "otazka": "Jídelna: 50 + 60 Kč, svačiny: 20 + 25 Kč. O kolik víc v jídelně?",
+   "moznosti": [
+    "45",
+    "65",
+    "110"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 110 − 45 = 65 Kč.",
+   "chyba": "Nejdřív oba součty, pak rozdíl."
+  }
+ },
+ "G06_62": {
+  "kam": "Skupina „méně než 60 bodů“ v grafu nemá číslo. Kolik procent zbývá do 100 %? Pak tolik procent ze 400.",
+  "svit": [
+   "400 žáků",
+   "méně než 60 bodů"
+  ],
+  "zkus": {
+   "otazka": "Koláč: 20 % a 50 %, zbytek chybí. Kolik je to žáků ze 300?",
+   "moznosti": [
+    "60",
+    "90",
+    "150"
+   ],
+   "spravna": 1,
+   "ok": "Ano: chybí 30 %, 300 · 0,3 = 90.",
+   "chyba": "Nejdřív chybějící procenta, pak tolik procent ze 300."
+  }
+ },
+ "G06_63": {
+  "kam": "Znáš součet za celý týden. Sečti dny, které v grafu jsou, a odečti je od 240.",
+  "svit": [
+   "Celkem se prodalo 240 lístků",
+   "v pátek"
+  ],
+  "zkus": {
+   "otazka": "Celkem 100 lístků, Po 20, Út 30, St 25. Kolik ve čtvrtek?",
+   "moznosti": [
+    "15",
+    "25",
+    "75"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 100 − 20 − 30 − 25 = 25.",
+   "chyba": "Od celku odečti všechny známé dny."
+  },
+  "kroky": [
+   "Z grafu: Po 30, Út 45, St 55, Čt 50 lístků.",
+   "Pondělí až čtvrtek: 30 + 45 + 55 + 50 = 180.",
+   "Na pátek zbývá 240 − 180 = 60 lístků."
+  ]
+ },
+ "G08_01": {
+  "kam": "Porovnej vždy dvě sousední čísla. O kolik se každé další liší od předchozího? Je to pořád stejně?",
+  "svit": [
+   "5, 8, 11, 14"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 4, 9, 14, 19, …?",
+   "moznosti": [
+    "24",
+    "29",
+    "30"
+   ],
+   "spravna": 0,
+   "ok": "Ano: rozdíl je vždy 5, 19 + 5 = 24.",
+   "chyba": "Odečti dvě sousední čísla. Ten rozdíl se opakuje, přičti ho k poslednímu číslu."
+  },
+  "kroky": [
+   "Rozdíly sousedních čísel: 3; 3; 3.",
+   "Každé další číslo je o 3 větší.",
+   "14 + 3 = 17"
+  ]
+ },
+ "G08_02": {
+  "kam": "Každý další člen dostaneš násobením stejným číslem. Kterým? Pak pokračuj až k 5. členu.",
+  "svit": [
+   "2, 4, 8, 16"
+  ],
+  "zkus": {
+   "otazka": "Jaký je 5. člen posloupnosti 1, 3, 9, …?",
+   "moznosti": [
+    "27",
+    "81",
+    "243"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 1, 3, 9, 27, 81.",
+   "chyba": "Násob pořád stejným číslem a počítej členy, dokud nedojdeš k tomu správnému."
+  },
+  "kroky": [
+   "Každý další člen je 2krát větší.",
+   "Členy: 2, 4, 8, 16, 32",
+   "5. člen je 32."
+  ]
+ },
+ "G08_03": {
+  "kam": "Začni u prvního čísla a každým krokem 2 odečti. Kolik kroků vede ke třetímu členu?",
+  "svit": [
+   "První člen řady je 10",
+   "o 2 menší"
+  ],
+  "zkus": {
+   "otazka": "První člen je 20 a každý další je o 3 menší. Jaký je třetí člen?",
+   "moznosti": [
+    "11",
+    "14",
+    "17"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 20 − 3 = 17, 17 − 3 = 14.",
+   "chyba": "Ke třetímu členu vedou dva kroky."
+  },
+  "kroky": [
+   "První člen je 10.",
+   "Druhý: 10 − 2 = 8.",
+   "Třetí: 8 − 2 = 6"
+  ]
+ },
+ "G08_04": {
+  "kam": "Přičítej po dvou zápalkách: první obrazec, druhý, třetí.",
+  "svit": [
+   "První obrazec má 3 zápalky",
+   "o 2 zápalky víc"
+  ],
+  "zkus": {
+   "otazka": "První obrazec má 4 zápalky, každý další o 3 víc. Kolik má třetí?",
+   "moznosti": [
+    "7",
+    "10",
+    "13"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 4, 7, 10.",
+   "chyba": "Ke třetímu obrazci přičteš dvakrát."
+  },
+  "kroky": [
+   "První obrazec: 3 zápalky.",
+   "Druhý: 3 + 2 = 5 zápalek.",
+   "Třetí: 5 + 2 = 7 zápalek"
+  ]
+ },
+ "G08_05": {
+  "kam": "Ke druhému obrazci stačí jeden krok: k tečkám prvního obrazce přičti, o kolik jich přibude.",
+  "svit": [
+   "První obrazec má 2 tečky",
+   "o 3 tečky víc"
+  ],
+  "zkus": {
+   "otazka": "První obrazec má 4 tečky, každý další o 2 víc. Kolik má druhý?",
+   "moznosti": [
+    "4",
+    "6",
+    "8"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 4 + 2 = 6.",
+   "chyba": "Přičti jednou."
+  },
+  "kroky": [
+   "První obrazec má 2 tečky.",
+   "Druhý má o 3 víc: 2 + 3.",
+   "= 5 teček"
+  ]
+ },
+ "G08_06": {
+  "kam": "Zkus najít jedno pravidlo, které z 4 udělá 9 a z 6 udělá 13. Napadne tě násobení a k tomu něco přičíst?",
+  "svit": [
+   "4 → 9, 6 → 13"
+  ],
+  "zkus": {
+   "otazka": "Pravidlo: číslo · 3 − 1. Na co se změní 5?",
+   "moznosti": [
+    "11",
+    "14",
+    "16"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 5 · 3 − 1 = 14.",
+   "chyba": "Nejdřív násob, pak odečti."
+  },
+  "kroky": [
+   "Zkusíme · 2 + 1: 4 · 2 + 1 = 9, 6 · 2 + 1 = 13. Sedí.",
+   "Pravidlo je: číslo vynásob dvěma a přičti 1.",
+   "8 · 2 + 1 = 17"
+  ]
+ },
+ "G08_07": {
+  "kam": "Obrazce mají 4, 8, 12, … čtverečků. Kolikrát čtyři má pátý obrazec?",
+  "svit": [
+   "o 4 čtverečky víc",
+   "pátý obrazec"
+  ],
+  "zkus": {
+   "otazka": "Obrazce mají 3, 6, 9, … čtverečků. Kolik má šestý?",
+   "moznosti": [
+    "15",
+    "18",
+    "21"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 6 · 3 = 18.",
+   "chyba": "n-tý obrazec má n krát tolik, kolik má první."
+  },
+  "kroky": [
+   "Obrazce mají 4, 8, 12 čtverečků.",
+   "n-tý obrazec má 4 · n čtverečků.",
+   "Pátý: 4 · 5 = 20"
+  ]
+ },
+ "G08_08": {
+  "kam": "Od prvního čísla k 7. členu uděláš 6 stejných kroků. Jak velký je jeden krok?",
+  "svit": [
+   "3, 7, 11, 15"
+  ],
+  "zkus": {
+   "otazka": "Jaký je 8. člen posloupnosti 2, 5, 8, …?",
+   "moznosti": [
+    "23",
+    "24",
+    "26"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 2 + 7 · 3 = 23.",
+   "chyba": "K prvnímu číslu přičti (počet členů − 1) krát rozdíl, tedy 7 krát, ne 8 krát."
+  },
+  "kroky": [
+   "Rozdíl sousedních členů je 4.",
+   "Od 1. k 7. členu je to 6 kroků: 6 · 4 = 24.",
+   "3 + 24 = 27"
+  ]
+ },
+ "G08_09": {
+  "kam": "Kolik židlí patří k jedné lavici? Pravidlo platí pro každý řádek tabulky.",
+  "svit": [
+   "k 5 lavicím"
+  ],
+  "zkus": {
+   "otazka": "K jednomu stolu patří 4 židle. Kolik židlí patří k 3 stolům?",
+   "moznosti": [
+    "7",
+    "12",
+    "16"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3 · 4 = 12.",
+   "chyba": "Počet stolů vynásob počtem židlí u jednoho."
+  },
+  "kroky": [
+   "Z tabulky: 1 → 2, 2 → 4, 3 → 6.",
+   "Ke každé lavici patří 2 židle.",
+   "5 · 2 = 10 židlí"
+  ]
+ },
+ "G08_10": {
+  "kam": "Představ si největší smůlu: kolik míčků můžeš vytáhnout tak, aby měl každý jinou barvu?",
+  "svit": [
+   "aspoň dva míčky stejné barvy"
+  ],
+  "zkus": {
+   "otazka": "Ve skříňce jsou míčky 4 barev. Kolik jich nejméně vytáhneš, aby dva měly stejnou barvu?",
+   "moznosti": [
+    "4",
+    "5",
+    "8"
+   ],
+   "spravna": 1,
+   "ok": "Ano: při smůle 4 různé, pátý už barvu zopakuje.",
+   "chyba": "Počet barev + 1."
+  },
+  "kroky": [
+   "Barvy jsou 3: modrá, červená, zelená.",
+   "Při největší smůle mají první 3 míčky každý jinou barvu.",
+   "Čtvrtý už barvu zopakuje: 4 míčky"
+  ]
+ },
+ "G08_11": {
+  "kam": "Kolik teček má střed a kolik každé rameno? Jak se ramena prodlužují s číslem obrazce?",
+  "svit": [
+   "20. obrazec"
+  ],
+  "zkus": {
+   "otazka": "Obrazce mají 4, 7, 10 teček (střed 1 a 3 ramena). Kolik má 10. obrazec?",
+   "moznosti": [
+    "30",
+    "31",
+    "34"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3 · 10 + 1 = 31.",
+   "chyba": "Ramena · číslo obrazce + střed."
+  }
+ },
+ "G08_12": {
+  "kam": "Hledáš největší číslo, jehož druhá mocnina je ještě menší než 200. Odhadni, které číslo umocněné dá kolem 200, a ověř i to o jedna větší.",
+  "svit": [
+   "menších než 200"
+  ],
+  "zkus": {
+   "otazka": "Kolik druhých mocnin 1², 2², 3², … je menších než 50?",
+   "moznosti": [
+    "5",
+    "7",
+    "8"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 7² = 49 < 50, 8² = 64 > 50.",
+   "chyba": "Najdi poslední mocninu pod 50."
+  }
+ },
+ "G08_13": {
+  "kam": "12 rozcestníků je jedno celé kolo. Kolik rozcestníků zbývá po celém kole?",
+  "svit": [
+   "12 rozcestníků",
+   "ušel 15 rozcestníků"
+  ],
+  "zkus": {
+   "otazka": "Okruh má 10 rozcestníků. Začneš u 2 a ujdeš 13. U kterého skončíš?",
+   "moznosti": [
+    "3",
+    "5",
+    "15"
+   ],
+   "spravna": 1,
+   "ok": "Ano: po 10 jsi zase u 2, zbývají 3: 2 + 3 = 5.",
+   "chyba": "Odečti celé kolo a zbytek přičti."
+  }
+ },
+ "t10_01": {
+  "kam": "Odečti sousední čísla a napiš si rozdíly pod sebe. Všimni si, jak se mění samotné rozdíly.",
+  "svit": [
+   "2, 5, 10, 17, 26"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje: 1, 3, 7, 13, 21, …?",
+   "moznosti": [
+    "29",
+    "31",
+    "33"
+   ],
+   "spravna": 1,
+   "ok": "Ano: rozdíly jsou 2, 4, 6, 8, další je 10, 21 + 10 = 31.",
+   "chyba": "Rozdíly sousedních čísel rostou pokaždé o stejné číslo. Najdi další rozdíl a přičti ho."
+  }
+ },
+ "t10_02": {
+  "kam": "Každý žák hraje aspoň jednu ze dvou her. Když jednu Karel nehraje, co mu zbývá?",
+  "svit": [
+   "šachy nebo fotbal",
+   "Karel nehraje fotbal"
+  ],
+  "zkus": {
+   "otazka": "Každý žák jezdí na kole nebo na koloběžce. Petra nejezdí na kole. Co platí?",
+   "moznosti": [
+    "Jezdí na koloběžce",
+    "Nejezdí na ničem",
+    "Jezdí na kole"
+   ],
+   "spravna": 0,
+   "ok": "Ano, jiná možnost jí nezbývá.",
+   "chyba": "„Nebo“ znamená aspoň jedno z toho. Když jedno vyloučíš, zbude druhé."
+  }
+ },
+ "t10_03": {
+  "kam": "Tady se sousední čísla neliší o stejné číslo. Zkus, kolikrát je každé další větší než předchozí.",
+  "svit": [
+   "3, 6, 12, 24"
+  ],
+  "zkus": {
+   "otazka": "Které číslo patří na volné místo: 2, 6, 18, ___, 162?",
+   "moznosti": [
+    "36",
+    "54",
+    "72"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 18 · 3 = 54 (a 54 · 3 = 162).",
+   "chyba": "Zjisti, kolikrát se číslo zvětší, a ověř i na čísle za mezerou."
+  },
+  "kroky": [
+   "3 · 2 = 6, 6 · 2 = 12, 12 · 2 = 24",
+   "Každý člen je dvojnásobek předchozího.",
+   "24 · 2 = 48 (kontrola: 48 · 2 = 96)"
+  ]
+ },
+ "t10_04": {
+  "kam": "Seřaď kluky podle výšky od nejvyššího. Kdo je na konci?",
+  "svit": [
+   "Adam je vyšší než Bořek",
+   "Bořek je vyšší než Cecil"
+  ],
+  "zkus": {
+   "otazka": "Eva je starší než Jana, Jana je starší než Lucie. Kdo je nejstarší?",
+   "moznosti": [
+    "Eva",
+    "Jana",
+    "Lucie"
+   ],
+   "spravna": 0,
+   "ok": "Ano: Eva > Jana > Lucie.",
+   "chyba": "Seřaď je za sebou podle obou vět."
+  },
+  "kroky": [
+   "Adam > Bořek (Adam je vyšší).",
+   "Bořek > Cecil, tedy Adam > Bořek > Cecil.",
+   "Nejmenší je Cecil"
+  ]
+ },
+ "t10_05": {
+  "kam": "Protilehlé stěny mají součet 7. Kolik musíš přičíst k číslu nahoře, aby vyšlo 7?",
+  "svit": [
+   "Protilehlé stěny dávají vždy 7",
+   "Číslo 3 je nahoře"
+  ],
+  "zkus": {
+   "otazka": "Protilehlé stěny dávají 7. Vpředu je 2. Co je vzadu?",
+   "moznosti": [
+    "4",
+    "5",
+    "6"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 7 − 2 = 5.",
+   "chyba": "Od 7 odečti číslo na viditelné stěně."
+  }
+ },
+ "t10_06": {
+  "kam": "Najdi vztah mezi třemi čísly v řádku, který platí pro první i druhý řádek. Zkus sčítat.",
+  "svit": [
+   "[2, 5, 3], [4, 10, 6]"
+  ],
+  "zkus": {
+   "otazka": "Platí a + c = b. Řádek [5, 12, ?]. Co je místo otazníku?",
+   "moznosti": [
+    "6",
+    "7",
+    "17"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 5 + 7 = 12.",
+   "chyba": "Prostřední číslo je součet krajních. Odečti."
+  }
+ },
+ "t10_08": {
+  "kam": "Spočítej, kolik míst zaberou jednociferná čísla. Pak dvojciferná po dvou místech.",
+  "svit": [
+   "na 15. místě"
+  ],
+  "zkus": {
+   "otazka": "Jaká číslice je na 12. místě řady 12345678910111213…?",
+   "moznosti": [
+    "0",
+    "1",
+    "2"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 10. a 11. místo je 10, 12. místo je první číslice čísla 11.",
+   "chyba": "1–9 zabere 9 míst, pak každé číslo 2 místa."
+  }
+ },
+ "t10_09": {
+  "kam": "Začni tím, co víš jistě: kde je hračka. Kam pak může kniha?",
+  "svit": [
+   "Kniha není v červené",
+   "Hračka je v modré"
+  ],
+  "zkus": {
+   "otazka": "Tři šuplíky: horní, prostřední, dolní. Klíče jsou v prostředním, nůžky nejsou v horním. Kde jsou nůžky?",
+   "moznosti": [
+    "V dolním",
+    "V horním",
+    "V prostředním"
+   ],
+   "spravna": 0,
+   "ok": "Ano: prostřední zabraly klíče, horní je vyloučený.",
+   "chyba": "Vyškrtej, co je obsazené nebo zakázané."
+  }
+ },
+ "t10_10": {
+  "kam": "O kolik zápalek přibude s každým dalším čtverečkem? Kolik jich má první?",
+  "svit": [
+   "1 čtvereček = 4 zápalky",
+   "10 čtverečků"
+  ],
+  "zkus": {
+   "otazka": "1 trojúhelník = 3 zápalky, 2 = 5, 3 = 7. Kolik zápalek má 6 trojúhelníků?",
+   "moznosti": [
+    "12",
+    "13",
+    "18"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2 · 6 + 1 = 13.",
+   "chyba": "Každý další přidá 2 zápalky, první má 3."
+  }
+ },
+ "t10_12": {
+  "kam": "Každé číslo je součtem dvou předchozích. Která dvě čísla jsou poslední?",
+  "svit": [
+   "1, 1, 2, 3, 5, 8, 13, 21"
+  ],
+  "zkus": {
+   "otazka": "Každé číslo je součtem dvou předchozích: 3, 4, 7, 11, … Které následuje?",
+   "moznosti": [
+    "15",
+    "18",
+    "22"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 7 + 11 = 18.",
+   "chyba": "Sečti poslední dvě čísla."
+  }
+ },
+ "t10_14": {
+  "kam": "Jak se z prvního čísla v závorce stane druhé? Zkus ho vynásobit sebou samým.",
+  "svit": [
+   "(3, 9), (5, 25), (7, 49)"
+  ],
+  "zkus": {
+   "otazka": "Druhé číslo je druhá mocnina prvního. (6, ?)",
+   "moznosti": [
+    "12",
+    "18",
+    "36"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 6² = 36.",
+   "chyba": "6 · 6."
+  }
+ },
+ "t10_16": {
+  "kam": "Začni řádkem nebo sloupcem, kde chybí jen jedno číslo. Součet je vždy 15.",
+  "svit": [
+   "součet v každém řádku, sloupci i diagonále je 15",
+   "Vlevo nahoře je 2, uprostřed 5 a pod dvojkou 7"
+  ],
+  "zkus": {
+   "otazka": "V řádku magického čtverce (součet 15) jsou 8 a 1. Jaké číslo chybí?",
+   "moznosti": [
+    "6",
+    "7",
+    "9"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 15 − 8 − 1 = 6.",
+   "chyba": "Od 15 odečti známá čísla."
+  }
+ },
+ "t10_18": {
+  "kam": "Začni podmínkami, které určují místo přesně: kdo je první a kdo poslední. Pak doplň zbytek.",
+  "svit": [
+   "(4) D skončil jako první",
+   "(5) C skončil poslední"
+  ],
+  "zkus": {
+   "otazka": "Tři běžci: X doběhl před Y, Z doběhl poslední. Jaké je pořadí?",
+   "moznosti": [
+    "X, Y, Z",
+    "Y, X, Z",
+    "Z, X, Y"
+   ],
+   "spravna": 0,
+   "ok": "Ano.",
+   "chyba": "Poslední je dané, zbývající seřaď podle první podmínky."
+  }
+ },
+ "t10_19": {
+  "kam": "Prvních 10 členů jsou druhé mocniny čísel 1 až 10. Napiš si je a sečti.",
+  "svit": [
+   "součet prvních 10 členů"
+  ],
+  "zkus": {
+   "otazka": "Jaký je součet prvních 4 členů řady 1, 4, 9, 16, …?",
+   "moznosti": [
+    "16",
+    "26",
+    "30"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1 + 4 + 9 + 16 = 30.",
+   "chyba": "Sečti první čtyři druhé mocniny."
+  }
+ }
+}

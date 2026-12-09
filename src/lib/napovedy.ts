@@ -17,7 +17,7 @@ import { kamAutomaticky } from "./napovedy-auto";
  *   - úroveň (lib/adaptivni.ts): 1. stupeň se do „3 správně za sebou“ počítá, od 2. stupně úroveň neposouvá ani nesráží.
  *
  * Text „kam se dívat“, co rozsvítit a „Zkus sám“ jsou v src/data/napovedy/<tema>.json (doplňují se po dávkách,
- * první zlomky, druhá geometrie, třetí úhly, čtvrtá rovnice, pátá výrazy, šestá slovní úlohy). Úloha bez zápisu bere 1. stupeň z tipů k tématu a další stupně z dnešního postupu.
+ * první zlomky, druhá geometrie, třetí úhly, čtvrtá rovnice, pátá výrazy, šestá slovní úlohy, sedmá grafy a logika). Úloha bez zápisu bere 1. stupeň z tipů k tématu a další stupně z dnešního postupu.
  */
 
 export type DruhStupne = "kam" | "krok" | "postup" | "reseni";
@@ -159,6 +159,7 @@ const SOUBORY: Record<string, () => Promise<{ default: unknown }>> = {
   rovnice: () => import("@/data/napovedy/rovnice.json"),
   vyrazy: () => import("@/data/napovedy/vyrazy.json"),
   slovni_ulohy: () => import("@/data/napovedy/slovni_ulohy.json"),
+  grafy_logika: () => import("@/data/napovedy/grafy_logika.json"),
 };
 const cache = new Map<string, Promise<NapovedyTematu>>();
 /** Načte zápisy nápověd tématu (prázdné, když téma ještě žádné nemá). */
