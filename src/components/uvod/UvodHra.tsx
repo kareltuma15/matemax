@@ -160,7 +160,7 @@ function VizualNovinky({ n }: { n: NovinkaVeStavu }) {
   if (n.vizual === "pokojicek") return <img src="/uvod/pokojicek.webp" alt="" className="u-nov-img" loading="lazy" style={{ objectPosition: "50% 60%" }} />;
   if (n.vizual === "pokojicek-zakladni") return <img src="/uvod/pokojicek-zakladni.webp" alt="" className="u-nov-img" loading="lazy" style={{ objectPosition: "45% 55%" }} />;
   if (n.vizual === "medaile") return <img src="/uvod/medaile.webp" alt="" className="u-nov-img" loading="lazy" style={{ objectFit: "contain", padding: 8 }} />;
-  if (n.vizual === "test") return <span className="u-nov-test" aria-hidden="true"><b>50</b><small>bodů · 70 min</small></span>;
+  if (n.vizual === "test") return <span className="u-nov-test" aria-hidden="true"><b>{n.test?.cislo ?? "50"}</b><small>{n.test?.popisek ?? "bodů · 70 min"}</small></span>;
   return <span className="u-mini-kal" aria-hidden="true">{[7, 15, 2, 20, 11, 4, 18, 9, 24, 13, 1, 23].map((d) => <i key={d} className={d === 24 ? "z" : ""}>{d}</i>)}</span>;
 }
 
