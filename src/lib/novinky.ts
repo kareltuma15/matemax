@@ -22,6 +22,8 @@ export interface Novinka {
   od?: string;
   /** Kam vede tlačítko v appce. */
   odkaz?: string;
+  /** U vizuálu „test“: velké číslo a popisek pod ním (výchozí 50 / bodů · 70 min jako celý test). */
+  test?: { cislo: string; popisek: string };
   /** Pro které třídy (bez = obě). */
   tridy?: Trida[];
 }

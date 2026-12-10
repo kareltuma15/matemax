@@ -17,6 +17,38 @@
   },
   "zapisy": [
     {
+      "datum": "2026-12-10",
+      "oblast": "videolekce",
+      "popis": "Nápověda po krocích: 4 stupně (kam se dívat s rozsvícenými údaji v zadání, první krok a Zkus sám na podobném příkladu, postup k dopočítání, celé řešení); vlastní nápovědy pro zlomky, geometrii, úhly, rovnice, výrazy, slovní úlohy, grafy a logiku 9. třídy, ostatní úlohy z tipů k tématu a postupu",
+      "novinka": {
+        "nadpis": "Nápověda po krocích",
+        "text": "Nevíš si rady? Hexík nejdřív ukáže, kam se dívat, a rozsvítí důležité údaje. Pak si krok zkusíš sám a celý postup uvidíš až nakonec.",
+        "vizual": "hexik",
+        "podoba": "klasik",
+        "etapa": 4,
+        "odkaz": "/trenink",
+        "tridy": [
+          9
+        ]
+      }
+    },
+    {
+      "datum": "2026-12-10",
+      "oblast": "videolekce",
+      "popis": "Novinka pro 5. třídu: nápověda po krocích (tipy k tématu, první krok, postup, řešení)",
+      "novinka": {
+        "nadpis": "Nápověda po krocích",
+        "text": "Nevíš si rady? Hexík ti poradí po krocích: nejdřív kam se dívat, pak první krok a celý postup až nakonec.",
+        "vizual": "hexik",
+        "podoba": "klasik",
+        "etapa": 4,
+        "odkaz": "/trenink",
+        "tridy": [
+          5
+        ]
+      }
+    },
+    {
       "datum": "2026-12-03",
       "oblast": "priklady9",
       "popis": "+13 úloh pro 9. třídu: úpravy výrazů se zlomkem a druhou mocninou jako testové úlohy s výběrem A–E (5) a rovnice se zlomky a s desetinnými čísly (8, z toho 6 těžkých); výsledky ověřené programem"
@@ -74,7 +106,11 @@
         "nadpis": "Cvičný test na 25 minut",
         "text": "Vyber si 3 témata a dostaneš 6 úloh jako u přijímaček. Body a řešení hned po odevzdání.",
         "vizual": "test",
-        "odkaz": "/cermat-test"
+        "odkaz": "/cermat-test",
+        "test": {
+          "cislo": "6",
+          "popisek": "úloh · 25 min"
+        }
       }
     },
     {
