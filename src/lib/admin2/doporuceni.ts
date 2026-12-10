@@ -39,7 +39,8 @@ export async function spocitejDoporuceni(zaci: Zak[], dny: DnyAktivity, n: Nasta
   const p = n.pravidla;
   const out: Doporuceni[] = [];
   const pridej = (d: Omit<Doporuceni, "klic" | "priorita">, nalehavost = 1) => {
-    if (!d.lide.length && d.oblast !== "obsah" && d.oblast !== "rust" && d.oblast !== "uceni") return;
+    // Bez dotčených žáků jen obsah a růst (týkají se appky). „0 žáci zapomínají…“ se dřív ukazovalo i bez lidí.
+    if (!d.lide.length && d.oblast !== "obsah" && d.oblast !== "rust") return;
     out.push({ ...d, klic: `${d.pravidlo}:${[...d.lide].sort().join(",").slice(0, 150)}`, priorita: Math.max(1, d.lide.length) * VAHA[d.oblast] * nalehavost });
   };
 
