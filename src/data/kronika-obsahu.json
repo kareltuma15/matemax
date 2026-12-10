@@ -17,6 +17,19 @@
   },
   "zapisy": [
     {
+      "datum": null,
+      "oblast": "videolekce",
+      "popis": "Nápověda po krocích: 4 stupně (kam se dívat s rozsvícenými údaji v zadání, první krok a Zkus sám na podobném příkladu, postup k dopočítání, celé řešení); vlastní nápovědy pro zlomky, geometrii, úhly, rovnice, výrazy a slovní úlohy 9. třídy, ostatní úlohy z tipů k tématu a postupu",
+      "novinka": {
+        "nadpis": "Nápověda po krocích",
+        "text": "Nevíš si rady? Hexík nejdřív ukáže, kam se dívat, a rozsvítí důležité údaje. Pak si krok zkusíš sám a celý postup uvidíš až nakonec.",
+        "vizual": "hexik",
+        "podoba": "klasik",
+        "etapa": 4,
+        "odkaz": "/trenink"
+      }
+    },
+    {
       "datum": "2026-12-03",
       "oblast": "priklady9",
       "popis": "+13 úloh pro 9. třídu: úpravy výrazů se zlomkem a druhou mocninou jako testové úlohy s výběrem A–E (5) a rovnice se zlomky a s desetinnými čísly (8, z toho 6 těžkých); výsledky ověřené programem"
