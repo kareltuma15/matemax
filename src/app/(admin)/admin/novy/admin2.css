@@ -29,6 +29,7 @@
 .a2-drobky a { color: var(--a-modra); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
 .a2-drobky b { color: var(--a-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .a2-ikbtn { min-width: 44px; min-height: 44px; display: inline-grid; place-items: center; border-radius: 12px; border: 1px solid var(--a-linka); background: var(--a-plocha); font: inherit; font-size: 13px; font-weight: 700; color: var(--a-text); cursor: pointer; padding: 0 10px; }
+.a2-ikbtn.a2-hotovo { background: var(--a-ok-slaby); color: var(--a-ok); border-color: #B7E0C7; padding: 0 12px; }
 .a2-ikbtn[aria-pressed="true"] { background: var(--a-ok-slaby); color: var(--a-ok); border-color: #B7E0C7; }
 .a2-ikbtn:focus-visible, .a2-btn:focus-visible, .a2-odkaz:focus-visible, .a2-cip:focus-visible { outline: 2px solid var(--a-akcent); outline-offset: 2px; }
 .a2-hledat-btn { display: inline-flex; align-items: center; gap: 8px; color: var(--a-tlum); }
