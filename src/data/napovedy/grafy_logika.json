@@ -2624,5 +2624,24 @@
    "ok": "Ano: 1 + 4 + 9 + 16 = 30.",
    "chyba": "Sečti první čtyři druhé mocniny."
   }
+ },
+ "TN2_24": {
+  "kam": "Zjisti, o kolik světlých čtverečků přibude s každým dalším obrazcem.",
+  "svit": [
+   "osmi světlými čtverečky",
+   "dvanácti světlými čtverečky",
+   "šestnácti světlými čtverečky"
+  ],
+  "zkus": {
+   "otazka": "Obrazce mají 5, 8, 11… čtverečků. Kolik jich má 10. obrazec?",
+   "moznosti": [
+    "30",
+    "32",
+    "35"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 5 + 9 · 3 = 32.",
+   "chyba": "Přibývají 3. Od prvního k desátému obrazci je 9 kroků: 5 + 9 · 3."
+  }
  }
 }

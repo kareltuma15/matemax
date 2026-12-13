@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 206" width="330" height="206" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Sloupcový graf, kolikrát jeli skauti pro vodu: sobota 5, neděle 4, pondělí 2, úterý 3, středa 4, čtvrtek 2, pátek a druhá sobota chybí</title>
+  <rect x="0" y="0" width="330" height="206" fill="#ffffff"/>
+  <text x="176" y="16" font-size="13" font-weight="700" fill="#0D1B3E" text-anchor="middle">Počet cest pro vodu</text>
+  <line x1="34" y1="178" x2="322" y2="178" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="27" y="182" font-size="11" font-weight="600" fill="#0D1B3E" text-anchor="end">0</text>
+  <line x1="34" y1="153" x2="322" y2="153" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="27" y="157" font-size="11" font-weight="600" fill="#0D1B3E" text-anchor="end">1</text>
+  <line x1="34" y1="128" x2="322" y2="128" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="27" y="132" font-size="11" font-weight="600" fill="#0D1B3E" text-anchor="end">2</text>
+  <line x1="34" y1="103" x2="322" y2="103" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="27" y="107" font-size="11" font-weight="600" fill="#0D1B3E" text-anchor="end">3</text>
+  <line x1="34" y1="78" x2="322" y2="78" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="27" y="82" font-size="11" font-weight="600" fill="#0D1B3E" text-anchor="end">4</text>
+  <line x1="34" y1="53" x2="322" y2="53" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="27" y="57" font-size="11" font-weight="600" fill="#0D1B3E" text-anchor="end">5</text>
+  <line x1="34" y1="28" x2="322" y2="28" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="27" y="32" font-size="11" font-weight="600" fill="#0D1B3E" text-anchor="end">6</text>
+  <rect x="43" y="53" width="22" height="125" fill="#2F6EA5" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="54" y="196" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">so</text>
+  <rect x="78" y="78" width="22" height="100" fill="#2F6EA5" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="89" y="196" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">ne</text>
+  <rect x="113" y="128" width="22" height="50" fill="#2F6EA5" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="124" y="196" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">po</text>
+  <rect x="148" y="103" width="22" height="75" fill="#2F6EA5" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="159" y="196" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">út</text>
+  <rect x="183" y="78" width="22" height="100" fill="#2F6EA5" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="194" y="196" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">st</text>
+  <rect x="218" y="128" width="22" height="50" fill="#2F6EA5" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="229" y="196" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">čt</text>
+  <text x="264" y="170" font-size="16" font-weight="700" fill="#0D1B3E" text-anchor="middle">?</text>
+  <text x="264" y="196" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">pá</text>
+  <text x="299" y="170" font-size="16" font-weight="700" fill="#0D1B3E" text-anchor="middle">?</text>
+  <text x="299" y="196" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">so</text>
+</svg>

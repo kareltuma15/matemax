@@ -3221,5 +3221,126 @@
    "ok": "Ano: x + (x + 2) + (x + 4) = 39, 3x + 6 = 39, x = 11.",
    "chyba": "Lichá čísla jdou po dvou: x, x + 2, x + 4."
   }
+ },
+ "TN2_01": {
+  "kam": "Označ číslo x a zapiš zvlášť levou a pravou stranu. Nakonec mezi ně dej rovnítko.",
+  "svit": [
+   "od dvojnásobku neznámého čísla odečteme číslo 4",
+   "třikrát větší než polovina"
+  ],
+  "zkus": {
+   "otazka": "Číslo je dvakrát větší než třetina čísla x. Jak ho zapíšeš?",
+   "moznosti": [
+    "2 + x : 3",
+    "2 · x : 3",
+    "x : 3 − 2"
+   ],
+   "spravna": 1,
+   "ok": "Ano: třetina je x : 3 a dvakrát větší znamená krát 2.",
+   "chyba": "„Dvakrát větší“ znamená krát 2, ne plus 2."
+  }
+ },
+ "TN2_07": {
+  "kam": "Nejdřív roznásob závorku. Pokud ti vadí desetinná čísla, vynásob obě strany deseti.",
+  "svit": [
+   "0{,}4 \\cdot (5 - 2x)"
+  ],
+  "zkus": {
+   "otazka": "Roznásob: $0{,}3 \\cdot (4 - 5x)$",
+   "moznosti": [
+    "$1{,}2 - 5x$",
+    "$1{,}2 - 1{,}5x$",
+    "$12 - 15x$"
+   ],
+   "spravna": 1,
+   "ok": "Ano: číslem před závorkou se násobí oba členy.",
+   "chyba": "Násob 0,3 · 4 i 0,3 · 5x."
+  }
+ },
+ "TN2_08": {
+  "kam": "Vynásob celou rovnici společným jmenovatelem. Sleduj, co se stane s neznámou.",
+  "svit": [
+   "\\dfrac{2x - 3}{2}"
+  ],
+  "zkus": {
+   "otazka": "Roznásob: $-4(3x - 2)$",
+   "moznosti": [
+    "$-12x - 8$",
+    "$-12x + 8$",
+    "$12x - 8$"
+   ],
+   "spravna": 1,
+   "ok": "Ano: minus krát minus je plus.",
+   "chyba": "Číslem −4 násob oba členy. Minus krát minus je plus."
+  }
+ },
+ "TN2_11": {
+  "kam": "Petr je základ, 100 %. Kolik procent z Petrových hodin má Jirka?",
+  "svit": [
+   "o 20 % více hodin než Petr"
+  ],
+  "zkus": {
+   "otazka": "Cena je c korun a zvýší se o 30 %. Nová cena je…",
+   "moznosti": [
+    "c + 30",
+    "0,3c",
+    "1,3c"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 130 % z c je 1,3c.",
+   "chyba": "O 30 % víc znamená 130 % z původní ceny."
+  }
+ },
+ "TN2_12": {
+  "kam": "Karla porovnáváme s Jirkou, ne s Petrem. Zapiš tedy nejdřív Jirku.",
+  "svit": [
+   "o 3 hodiny méně než Jirka"
+  ],
+  "zkus": {
+   "otazka": "Eva má e korun, Jana dvakrát víc a Ota o 5 korun méně než Jana. Ota má…",
+   "moznosti": [
+    "2e − 5",
+    "e − 5",
+    "2(e − 5)"
+   ],
+   "spravna": 0,
+   "ok": "Ano: Jana má 2e, Ota o 5 méně.",
+   "chyba": "Ota se porovnává s Janou: nejdřív zapiš Janu a od jejího výrazu odečti 5."
+  }
+ },
+ "TN2_13": {
+  "kam": "Označ Petrovy hodiny h a vyjádři jimi Jirku i Karla. Součet všech tří se rovná celku.",
+  "svit": [
+   "Všichni tři dohromady odpracovali 48 hodin"
+  ],
+  "zkus": {
+   "otazka": "Adam má x kuliček, Filip o 4 víc, dohromady 30. Která rovnice platí?",
+   "moznosti": [
+    "x + 4 = 30",
+    "x + x + 4 = 30",
+    "4x = 30"
+   ],
+   "spravna": 1,
+   "ok": "Ano: Adam x, Filip x + 4, součet 30.",
+   "chyba": "Sečti obě děti: x za Adama a x + 4 za Filipa."
+  }
+ },
+ "TN2_20": {
+  "kam": "Označ počet ovcí x. Kolik je potom slepic? Rovnici sestav podle počtu nohou.",
+  "svit": [
+   "dohromady 22 zvířat",
+   "dohromady 60 nohou"
+  ],
+  "zkus": {
+   "otazka": "Kol a aut je 10, z toho x aut. Kolik je kol?",
+   "moznosti": [
+    "x − 10",
+    "10 − x",
+    "10 + x"
+   ],
+   "spravna": 1,
+   "ok": "Ano: od celku odečteš auta.",
+   "chyba": "Dohromady je jich 10. Když odečteš x aut, zbydou kola."
+  }
  }
 }

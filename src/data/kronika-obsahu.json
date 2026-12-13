@@ -1,8 +1,8 @@
 {
   "_info": "Kronika novinek MateMaxu (viz src/lib/obsah.ts). Při každé změně obsahu přidej zápis a přepiš stav. datum = den nasazení naostro, null = hotové a čeká na nasazení. Test e2e/obsah.spec.ts hlídá, že stav sedí s kódem.",
   "stav": {
-    "priklady9": 1389,
-    "priklady5": 660,
+    "priklady9": 1413,
+    "priklady5": 681,
     "odmeny5": 89,
     "odmeny9": 90,
     "truhly": 9,
@@ -16,6 +16,16 @@
     "vyzvy": 30
   },
   "zapisy": [
+    {
+      "datum": "2026-12-13",
+      "oblast": "priklady9",
+      "popis": "24 testových úloh z 2. testu nanečisto: rovnice a slovní úlohy na rovnice, zlomky, výrazy, geometrie, úhly, rýsování, obrazce"
+    },
+    {
+      "datum": "2026-12-13",
+      "oblast": "priklady5",
+      "popis": "21 testových úloh z 2. testu nanečisto: počítání, slovní úlohy, graf, rýsování, pravda/nepravda, přiřazování"
+    },
     {
       "datum": "2026-12-10",
       "oblast": "videolekce",

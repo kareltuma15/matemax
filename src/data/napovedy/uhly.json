@@ -2700,5 +2700,23 @@
    "ok": "Ano: (180° − 40°) : 2 = 70°.",
    "chyba": "Odečti úhel proti základně od 180° a zbytek rozděl na dva stejné úhly."
   }
+ },
+ "TN2_17": {
+  "kam": "Osa dělí úhel na dvě stejné části. Najdi trojúhelník s vrcholy K, Y a průsečíkem os a všimni si jeho vnějšího úhlu.",
+  "svit": [
+   "o₁ je osou úhlu KYL",
+   "o₂ je osou úhlu LKY"
+  ],
+  "zkus": {
+   "otazka": "Vnější úhel trojúhelníku je 70° a jeden z protějších vnitřních úhlů 25°. Jak velký je druhý?",
+   "moznosti": [
+    "45°",
+    "85°",
+    "95°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 70° − 25° = 45°.",
+   "chyba": "Vnější úhel se rovná součtu dvou protějších vnitřních úhlů."
+  }
  }
 }

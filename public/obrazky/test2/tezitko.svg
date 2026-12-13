@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" width="300" height="150" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Dva pohledy na těžítko: shora čtverec a v něm šedý kruh, zprava stejný čtverec a v něm šedý obdélník</title>
+  <rect x="0" y="0" width="300" height="150" fill="#ffffff"/>
+  <rect x="24" y="14" width="104" height="104" fill="#ffffff" stroke="#0D1B3E" stroke-width="2"/>
+  <circle cx="76" cy="66" r="37" fill="#94A3B8" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="76" y="138" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">pohled shora</text>
+  <rect x="172" y="14" width="104" height="104" fill="#ffffff" stroke="#0D1B3E" stroke-width="2"/>
+  <rect x="187" y="24" width="74" height="84" fill="#94A3B8" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="224" y="138" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">pohled zprava</text>
+</svg>

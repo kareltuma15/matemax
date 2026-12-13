@@ -3128,5 +3128,57 @@
    "ok": "Ano, hlavní zlomková čára znamená dělení: horní část děleno dolní.",
    "chyba": "Hlavní zlomková čára znamená dělení: čitatel děleno jmenovatelem."
   }
+ },
+ "TN2_02": {
+  "kam": "Spočítej zvlášť celý čitatel a zvlášť celý jmenovatel. Smíšené číslo převeď na zlomek.",
+  "svit": [
+   "1\\dfrac{1}{6}"
+  ],
+  "zkus": {
+   "otazka": "Převeď na zlomek: $2\\dfrac{1}{5}$",
+   "moznosti": [
+    "$\\dfrac{3}{5}$",
+    "$\\dfrac{11}{5}$",
+    "$\\dfrac{21}{5}$"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2 · 5 + 1 = 11 pětin.",
+   "chyba": "Celá čísla převeď na pětiny: 2 · 5 = 10 pětin, a přičti jednu."
+  }
+ },
+ "TN2_03": {
+  "kam": "Nejdřív odmocni zlomek a ve jmenovateli začni dělením, teprve potom sčítej.",
+  "svit": [
+   "\\sqrt{\\dfrac{25}{9}}"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $\\sqrt{\\dfrac{49}{4}}$?",
+   "moznosti": [
+    "$\\dfrac{7}{2}$",
+    "$\\dfrac{49}{2}$",
+    "$\\dfrac{7}{4}$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: odmocní se čitatel i jmenovatel.",
+   "chyba": "Odmocni zvlášť čitatel a zvlášť jmenovatel."
+  }
+ },
+ "TN2_22": {
+  "kam": "Jdi odzadu: jakou částí zbytku je posledních 60 koláčů?",
+  "svit": [
+   "dvě třetiny zbývajících koláčů",
+   "posledních 60 koláčů"
+  ],
+  "zkus": {
+   "otazka": "Snědly se tři čtvrtiny bonbonů a zbylo jich 5. Kolik jich bylo?",
+   "moznosti": [
+    "15",
+    "20",
+    "25"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 5 bonbonů je čtvrtina, 4 · 5 = 20.",
+   "chyba": "Zbyla jedna čtvrtina. Celek jsou čtyři takové části."
+  }
  }
 }
