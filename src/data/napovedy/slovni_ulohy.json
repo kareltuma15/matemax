@@ -6123,5 +6123,146 @@
    "ok": "Ano: dílů je 6 a 12 : 6 = 2.",
    "chyba": "Nejdřív sečti díly: 1 + 5."
   }
+ },
+ "SIM_01": {
+  "kam": "Celek je 360 žáků, graf ukazuje procenta. Začni tím, kolik žáků je 1 %.",
+  "svit": [
+   "360 žáků"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 5 % z 200?",
+   "moznosti": [
+    "5",
+    "10",
+    "40"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 1 % je 2, takže 5 % je 10.",
+   "chyba": "Nejdřív spočítej 1 %: 200 : 100 = 2. Pak vynásob pěti."
+  }
+ },
+ "SIM_03": {
+  "kam": "Druhých 20 % se počítá z jiného základu než prvních 20 %.",
+  "svit": [
+   "zdražili o 20 %",
+   "novou cenu snížili o 20 %"
+  ],
+  "zkus": {
+   "otazka": "Z jaké ceny se počítá sleva po zdražení?",
+   "moznosti": [
+    "z původní",
+    "ze zdražené",
+    "z průměru obou"
+   ],
+   "spravna": 1,
+   "ok": "Ano, základem je cena těsně před slevou.",
+   "chyba": "V zadání je „novou cenu snížili“. Která cena je nová?"
+  }
+ },
+ "SIM_05": {
+  "kam": "Rozliš dobu celé cesty a dobu, kdy vlak opravdu jel.",
+  "svit": [
+   "v 9:20",
+   "v 11:10",
+   "stál ve stanicích celkem 20 minut"
+  ],
+  "zkus": {
+   "otazka": "Kolik minut uplyne od 8:45 do 10:05?",
+   "moznosti": [
+    "60 minut",
+    "80 minut",
+    "100 minut"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 15 minut do devíti, hodina do deseti a 5 minut.",
+   "chyba": "Počítej po částech: do 9:00, do 10:00 a zbytek."
+  }
+ },
+ "SIM_07": {
+  "kam": "Spočítej, kolik dní by školu maloval jeden malíř sám.",
+  "svit": [
+   "Čtyři stejně výkonní malíři",
+   "za 15 dní"
+  ],
+  "zkus": {
+   "otazka": "Tři dělníci postaví zeď za 4 dny. Za kolik dní ji postaví jeden?",
+   "moznosti": [
+    "za 7 dní",
+    "za 12 dní",
+    "za 1 den"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3 · 4 = 12.",
+   "chyba": "Méně dělníků znamená víc dní: 3krát méně lidí, 3krát déle."
+  }
+ },
+ "SIM_09": {
+  "kam": "Převeď 1 cm na mapě na kilometry ve skutečnosti.",
+  "svit": [
+   "1 : 50 000",
+   "7 cm"
+  ],
+  "zkus": {
+   "otazka": "Měřítko je 1 : 100 000. Kolik kilometrů je 1 cm na mapě?",
+   "moznosti": [
+    "0,1 km",
+    "1 km",
+    "10 km"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 100 000 cm = 1 000 m = 1 km.",
+   "chyba": "100 000 cm převeď nejdřív na metry, potom na kilometry."
+  }
+ },
+ "SIM_11": {
+  "kam": "U každé otázky najdi základ: číslo, ze kterého se procenta počítají.",
+  "svit": [
+   "každé otázce"
+  ],
+  "zkus": {
+   "otazka": "Cena stoupla z 50 Kč na 60 Kč. Co je základ?",
+   "moznosti": [
+    "10 Kč",
+    "50 Kč",
+    "60 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano, počítá se z původní ceny.",
+   "chyba": "Základ je hodnota před změnou."
+  }
+ },
+ "SIM_15": {
+  "kam": "Doba je dráha dělená rychlostí. Vyjde v hodinách, proto ji ještě převeď na minuty.",
+  "svit": [
+   "dobu, kterou trvá"
+  ],
+  "zkus": {
+   "otazka": "Kolik minut je 0,6 hodiny?",
+   "moznosti": [
+    "6 minut",
+    "36 minut",
+    "60 minut"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 0,6 · 60 = 36.",
+   "chyba": "Hodina má 60 minut, proto násob šedesáti."
+  }
+ },
+ "SIM_18": {
+  "kam": "U každého způsobu si řekni, na kolik stejných dílů se peníze dělí.",
+  "svit": [
+   "1 800 Kč"
+  ],
+  "zkus": {
+   "otazka": "Částku 500 Kč dělíme v poměru 2 : 3. Kolik je jeden díl?",
+   "moznosti": [
+    "50 Kč",
+    "100 Kč",
+    "250 Kč"
+   ],
+   "spravna": 1,
+   "ok": "Ano: dílů je 5 a 500 : 5 = 100.",
+   "chyba": "Sečti díly: 2 + 3."
+  }
  }
 }

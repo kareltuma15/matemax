@@ -1,7 +1,7 @@
 {
   "_info": "Kronika novinek MateMaxu (viz src/lib/obsah.ts). Při každé změně obsahu přidej zápis a přepiš stav. datum = den nasazení naostro, null = hotové a čeká na nasazení. Test e2e/obsah.spec.ts hlídá, že stav sedí s kódem.",
   "stav": {
-    "priklady9": 1413,
+    "priklady9": 1433,
     "priklady5": 681,
     "odmeny5": 89,
     "odmeny9": 90,
@@ -9,13 +9,23 @@
     "trofeje": 23,
     "sady": 21,
     "odznaky": 47,
-    "cvicne_testy": 3,
+    "cvicne_testy": 4,
     "diagnostika": 2,
     "videolekce": 2,
     "vysvetleni": 10,
     "vyzvy": 30
   },
   "zapisy": [
+    {
+      "datum": "2026-12-13",
+      "oblast": "testy",
+      "popis": "Simulace přijímaček pro 9. třídu: 16 úloh, 70 minut, 50 bodů, čísla úloh a přehled vzorců; první zdarma, další v Premium"
+    },
+    {
+      "datum": "2026-12-13",
+      "oblast": "priklady9",
+      "popis": "20 testových úloh pro simulaci přijímaček: 10× pravda, nebo nepravda a 10× přiřazování A–F"
+    },
     {
       "datum": "2026-12-13",
       "oblast": "priklady9",

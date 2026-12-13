@@ -3342,5 +3342,40 @@
    "ok": "Ano: od celku odečteš auta.",
    "chyba": "Dohromady je jich 10. Když odečteš x aut, zbydou kola."
   }
+ },
+ "SIM_10": {
+  "kam": "Označ prostřední číslo x. Jak zapíšeš liché číslo těsně před ním a za ním?",
+  "svit": [
+   "po sobě jdoucích lichých čísel",
+   "je 75"
+  ],
+  "zkus": {
+   "otazka": "Které číslo následuje po lichém čísle n jako nejbližší další liché?",
+   "moznosti": [
+    "n + 1",
+    "n + 2",
+    "2n"
+   ],
+   "spravna": 1,
+   "ok": "Ano, mezi dvěma lichými je vždycky jedno sudé.",
+   "chyba": "Zkus to na čísle 5: další liché je 7."
+  }
+ },
+ "SIM_12": {
+  "kam": "Nejdřív odstraň závorky a zlomky. Řešení pak ověř dosazením.",
+  "svit": [
+   "každé rovnici"
+  ],
+  "zkus": {
+   "otazka": "Jak bude vypadat $7 - (x - 2)$ bez závorky?",
+   "moznosti": [
+    "$7 - x - 2$",
+    "$7 - x + 2$",
+    "$7 + x - 2$"
+   ],
+   "spravna": 1,
+   "ok": "Ano, minus před závorkou obrátí obě znaménka.",
+   "chyba": "Minus před závorkou mění znaménko u obou členů."
+  }
  }
 }

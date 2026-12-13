@@ -3180,5 +3180,22 @@
    "ok": "Ano: 5 bonbonů je čtvrtina, 4 · 5 = 20.",
    "chyba": "Zbyla jedna čtvrtina. Celek jsou čtyři takové části."
   }
+ },
+ "SIM_19": {
+  "kam": "Část z čísla: vyděl jmenovatelem a vynásob čitatelem. Když znáš část a hledáš celek, jdi obráceně.",
+  "svit": [
+   "každé otázce"
+  ],
+  "zkus": {
+   "otazka": "Dvě třetiny čísla jsou 10. Jaké je to číslo?",
+   "moznosti": [
+    "5",
+    "15",
+    "20"
+   ],
+   "spravna": 1,
+   "ok": "Ano: třetina je 5 a tři třetiny jsou 15.",
+   "chyba": "Nejdřív zjisti jednu třetinu: 10 : 2."
+  }
  }
 }

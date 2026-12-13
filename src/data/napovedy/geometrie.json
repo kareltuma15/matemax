@@ -3722,5 +3722,57 @@
    "ok": "Ano: jedna stěna 54 : 6 = 9 cm², hrana 3 cm.",
    "chyba": "Povrch tvoří 6 stejných stěn. Vyděl šesti a výsledek odmocni."
   }
+ },
+ "SIM_04": {
+  "kam": "Spočítej si zvlášť objem a zvlášť povrch obou těles. U zdvojnásobení přepočítej všechny tři rozměry.",
+  "svit": [
+   "6 cm, 4 cm a 3 cm",
+   "hranu dlouhou 4 cm"
+  ],
+  "zkus": {
+   "otazka": "Krychle má hranu 1 cm. Zdvojnásobíme ji na 2 cm. Kolik malých krychlí se do nové vejde?",
+   "moznosti": [
+    "2",
+    "4",
+    "8"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 2 · 2 · 2 = 8.",
+   "chyba": "Zdvojnásobí se délka, šířka i výška."
+  }
+ },
+ "SIM_13": {
+  "kam": "U každého útvaru nejdřív dopočítej délku, která chybí. Teprve potom počítej obsah.",
+  "svit": [
+   "každému útvaru"
+  ],
+  "zkus": {
+   "otazka": "Čtverec má obvod 20 cm. Jaký má obsah?",
+   "moznosti": [
+    "20 cm²",
+    "25 cm²",
+    "80 cm²"
+   ],
+   "spravna": 1,
+   "ok": "Ano: strana je 5 cm a 5 · 5 = 25.",
+   "chyba": "Obvod vyděl čtyřmi, dostaneš stranu."
+  }
+ },
+ "SIM_17": {
+  "kam": "Objem hranolu je obsah podstavy krát výška. U krychle zjisti nejdřív délku hrany.",
+  "svit": [
+   "každému tělesu"
+  ],
+  "zkus": {
+   "otazka": "Krychle má povrch 24 cm². Jak dlouhou má hranu?",
+   "moznosti": [
+    "2 cm",
+    "4 cm",
+    "6 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: jedna stěna má 4 cm² a 2 · 2 = 4.",
+   "chyba": "Krychle má 6 stejných stěn. Vyděl povrch šesti."
+  }
  }
 }

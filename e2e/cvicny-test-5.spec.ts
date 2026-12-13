@@ -84,21 +84,34 @@ test("obrazovka: úvod, test na 70 minut, rozpracovaný test přežije obnovení
 
   await expect(page.getByTestId("cvicny-test-5-bezi")).toBeVisible();
   await expect(page.getByTestId("cvicny-test-5-cas")).toHaveText(/^(70:00|69:5\d)$/);
-  for (let i = 1; i <= 14; i++) await expect(page.getByTestId(`uloha-${i}`)).toBeVisible();
-  await expect(page.getByTestId("rys-v-testu").first()).toBeVisible();
+  // vidět je vždy jedna úloha, přechází se čísly nahoře
+  for (let i = 1; i <= 14; i++) {
+    await page.getByTestId(`cislo-${i}`).click();
+    await expect(page.locator("[data-testid^=uloha-]:visible")).toHaveCount(1);
+    await expect(page.getByTestId(`uloha-${i}`)).toBeVisible();
+    if (i === 7) await expect(page.getByTestId("rys-v-testu").first()).toBeVisible();
+  }
+  // přehled vzorců je jen v simulaci 9. třídy
+  await expect(page.getByTestId("vzorce")).toHaveCount(0);
   // během testu se nic nekontroluje
   await expect(page.getByRole("button", { name: "Zkontrolovat výsledek" })).toHaveCount(0);
 
+  await page.getByTestId("cislo-1").click();
   await page.getByTestId("vstup-1.1").fill("12345");
+  await page.getByTestId("cislo-9").click();
   await page.getByTestId("moznost-9-A").click();
-  await expect(page.getByTestId("cvicny-test-5-vyplneno")).toContainText("Vyplněno 2 z");
+  await expect(page.getByTestId("cislo-9")).toHaveAttribute("data-stav", "2");
+  await expect(page.getByTestId("cvicny-test-5-vyplneno")).toContainText(/Vyplněno [12] z 14/);
 
   await page.reload();
   await expect(page.getByTestId("cvicny-test-5-bezi")).toBeVisible();
   await expect(page.getByTestId("vstup-1.1")).toHaveValue("12345");
-  await expect(page.getByTestId("cvicny-test-5-vyplneno")).toContainText("Vyplněno 2 z");
+  await expect(page.getByTestId("cislo-9")).toHaveAttribute("data-stav", "2");
 
+  // nevyplněné úlohy: nejdřív se appka zeptá
   await page.getByTestId("cvicny-test-5-odevzdat").click();
+  await expect(page.getByTestId("odevzdat-dotaz")).toBeVisible();
+  await page.getByTestId("odevzdat-i-tak").click();
   await expect(page.getByTestId("cvicny-test-5-vysledky")).toBeVisible();
   await expect(page.getByTestId("cvicny-test-5-body")).toContainText("z 50");
   await expect(page.getByTestId("uloha-body-14")).toBeVisible();

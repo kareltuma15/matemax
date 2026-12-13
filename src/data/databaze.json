@@ -26909,6 +26909,828 @@
       ],
       "cas_sekund": 240,
       "sm2_interval": 1
+    },
+    {
+      "id": "SIM_01",
+      "tema": "slovni_ulohy",
+      "podtema": "procenta",
+      "obtiznost": 2,
+      "dovednost": "testove",
+      "image": {
+        "kind": "parametric",
+        "diagram": {
+          "typ": "kolac",
+          "nazev": "Doprava do školy",
+          "casti": [
+            {
+              "label": "pěšky",
+              "procenta": 40
+            },
+            {
+              "label": "autobusem",
+              "procenta": 35
+            },
+            {
+              "label": "autem",
+              "procenta": 15
+            },
+            {
+              "label": "na kole",
+              "procenta": 10
+            }
+          ]
+        }
+      },
+      "tvrzeni": [
+        {
+          "text": "Pěšky chodí o 18 žáků více, než kolik jich jezdí autobusem.",
+          "pravda": true
+        },
+        {
+          "text": "Autem jezdí do školy 54 žáků.",
+          "pravda": true
+        },
+        {
+          "text": "Na kole jezdí čtvrtina počtu žáků, kteří chodí pěšky.",
+          "pravda": true
+        }
+      ],
+      "zadani": "Ve škole je 360 žáků. Graf ukazuje, jak se dopravují do školy. Rozhodni o každém tvrzení, zda je pravdivé.",
+      "odpoved": "A ; A ; A",
+      "reseni_kroky": [
+        "Rozdíl je 40 − 35 = 5 %. Z 360 žáků je 5 % rovno 360 : 100 · 5 = 18. První tvrzení platí.",
+        "15 % z 360 je 3,6 · 15 = 54. Druhé tvrzení platí.",
+        "Na kole jezdí 10 %, pěšky chodí 40 %. Protože 40 : 4 = 10, třetí tvrzení platí."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "SIM_02",
+      "tema": "grafy_logika",
+      "podtema": "cteni_grafu",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "parametric",
+        "diagram": {
+          "typ": "sloupce",
+          "nazev": "Návštěvníci muzea",
+          "sloupce": [
+            {
+              "label": "Út",
+              "hodnota": 120
+            },
+            {
+              "label": "St",
+              "hodnota": 90
+            },
+            {
+              "label": "Čt",
+              "hodnota": 150
+            },
+            {
+              "label": "Pá",
+              "hodnota": 90
+            },
+            {
+              "label": "So",
+              "hodnota": 250
+            }
+          ]
+        }
+      },
+      "tvrzeni": [
+        {
+          "text": "Ve čtvrtek přišlo o 60 % více návštěvníků než ve středu.",
+          "pravda": false
+        },
+        {
+          "text": "V sobotu přišla více než třetina všech návštěvníků týdne.",
+          "pravda": true
+        },
+        {
+          "text": "Ve dnech, kdy bylo otevřeno, přišlo průměrně 140 návštěvníků denně.",
+          "pravda": true
+        }
+      ],
+      "zadani": "Graf ukazuje, kolik návštěvníků přišlo do muzea v jednotlivých dnech jednoho týdne. V neděli a v pondělí bylo zavřeno. Rozhodni o každém tvrzení, zda je pravdivé.",
+      "odpoved": "N ; A ; A",
+      "reseni_kroky": [
+        "Ve čtvrtek jich bylo o 150 − 90 = 60 více. To je 60 : 90 = dvě třetiny, asi 67 %, ne 60 %. První tvrzení neplatí.",
+        "Za týden přišlo 120 + 90 + 150 + 90 + 250 = 700 lidí. Třetina je asi 233 a v sobotu přišlo 250. Druhé tvrzení platí.",
+        "Průměr je 700 : 5 = 140. Třetí tvrzení platí."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "SIM_03",
+      "tema": "slovni_ulohy",
+      "podtema": "finance",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "tvrzeni": [
+        {
+          "text": "Po zdražení stála bunda 2 400 Kč.",
+          "pravda": true
+        },
+        {
+          "text": "Nakonec stála bunda stejně jako na začátku.",
+          "pravda": false
+        },
+        {
+          "text": "Konečná cena je o 4 % nižší než původní.",
+          "pravda": true
+        }
+      ],
+      "zadani": "Bunda stála 2 000 Kč. Nejdřív ji zdražili o 20 %, později novou cenu snížili o 20 %. Rozhodni o každém tvrzení, zda je pravdivé.",
+      "odpoved": "A ; N ; A",
+      "reseni_kroky": [
+        "20 % z 2 000 Kč je 400 Kč, po zdražení stála 2 400 Kč. První tvrzení platí.",
+        "Sleva se počítá z nové ceny: 20 % z 2 400 Kč je 480 Kč. Konečná cena je 2 400 − 480 = 1 920 Kč. Druhé tvrzení neplatí.",
+        "Cena klesla o 2 000 − 1 920 = 80 Kč a 80 : 2 000 = 0,04 = 4 %. Třetí tvrzení platí."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "SIM_04",
+      "tema": "geometrie",
+      "podtema": "prostorova",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "tvrzeni": [
+        {
+          "text": "Když všechny rozměry kvádru zdvojnásobíme, jeho objem se zvětší čtyřikrát.",
+          "pravda": false
+        },
+        {
+          "text": "Objem kvádru je o 8 cm³ větší než objem krychle.",
+          "pravda": true
+        },
+        {
+          "text": "Povrch kvádru je větší než povrch krychle.",
+          "pravda": true
+        }
+      ],
+      "zadani": "Kvádr má rozměry 6 cm, 4 cm a 3 cm. Krychle má hranu dlouhou 4 cm. Rozhodni o každém tvrzení, zda je pravdivé.",
+      "odpoved": "N ; A ; A",
+      "reseni_kroky": [
+        "Nový objem je 12 · 8 · 6 = 576 cm³, původní 6 · 4 · 3 = 72 cm³. Protože 576 : 72 = 8, objem se zvětší osmkrát. První tvrzení neplatí.",
+        "Objem krychle je 4 · 4 · 4 = 64 cm³ a 72 − 64 = 8. Druhé tvrzení platí.",
+        "Povrch kvádru je 2 · (24 + 18 + 12) = 108 cm², povrch krychle 6 · 16 = 96 cm². Třetí tvrzení platí."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "SIM_05",
+      "tema": "slovni_ulohy",
+      "podtema": "pohyb",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "tvrzeni": [
+        {
+          "text": "Bez zastávek by vlak při stejné rychlosti jízdy přijel do města B v 10:40.",
+          "pravda": false
+        },
+        {
+          "text": "Cesta trvala i se zastávkami 1 hodinu a 50 minut.",
+          "pravda": true
+        },
+        {
+          "text": "V době, kdy vlak jel, byla jeho průměrná rychlost 100 km/h.",
+          "pravda": true
+        }
+      ],
+      "zadani": "Vlak vyjel z města A v 9:20 a do města B vzdáleného 150 km přijel v 11:10. Během cesty stál ve stanicích celkem 20 minut. Rozhodni o každém tvrzení, zda je pravdivé.",
+      "odpoved": "N ; A ; A",
+      "reseni_kroky": [
+        "Od 9:20 do 11:10 uplyne 110 minut, bez 20 minut stání vlak jel 90 minut. Bez zastávek by přijel v 10:50, ne v 10:40. První tvrzení neplatí.",
+        "110 minut je 1 hodina a 50 minut. Druhé tvrzení platí.",
+        "Vlak jel 90 minut = 1,5 hodiny. Rychlost 150 : 1,5 = 100 km/h. Třetí tvrzení platí."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "SIM_06",
+      "tema": "uhly",
+      "podtema": "rovnoramenny_trojuhelnik",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "tvrzeni": [
+        {
+          "text": "Úhel při vrcholu B měří 70°.",
+          "pravda": true
+        },
+        {
+          "text": "Úhel ADB měří 105°.",
+          "pravda": false
+        },
+        {
+          "text": "Trojúhelník ADC je rovnoramenný.",
+          "pravda": false
+        }
+      ],
+      "zadani": "Rovnoramenný trojúhelník ABC má základnu AB. Úhel při vrcholu C měří 40°. Osa úhlu při vrcholu A protíná stranu BC v bodě D. Rozhodni o každém tvrzení, zda je pravdivé.",
+      "odpoved": "A ; N ; N",
+      "reseni_kroky": [
+        "Na úhly při základně zbývá 180° − 40° = 140°, každý měří 70°. První tvrzení platí.",
+        "Osa půlí úhel při vrcholu A na 35° a 35°. V trojúhelníku ABD je úhel ADB = 180° − 70° − 35° = 75°. Druhé tvrzení neplatí.",
+        "Trojúhelník ADC má úhly 35°, 40° a 180° − 75° = 105°. Žádné dva nejsou stejné, třetí tvrzení neplatí."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "SIM_07",
+      "tema": "slovni_ulohy",
+      "podtema": "spolecna_prace",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "tvrzeni": [
+        {
+          "text": "Šest takových malířů by školu vymalovalo za 10 dní.",
+          "pravda": true
+        },
+        {
+          "text": "Aby byla škola hotová za 5 dní, stačilo by 8 malířů.",
+          "pravda": false
+        },
+        {
+          "text": "Osm malířů vymaluje za 3 dny polovinu školy.",
+          "pravda": false
+        }
+      ],
+      "zadani": "Čtyři stejně výkonní malíři vymalují školu za 15 dní. Rozhodni o každém tvrzení, zda je pravdivé.",
+      "odpoved": "A ; N ; N",
+      "reseni_kroky": [
+        "Celá práce zabere 4 · 15 = 60 dní práce jednoho malíře. Šest malířů: 60 : 6 = 10 dní. První tvrzení platí.",
+        "Za 5 dní by muselo malovat 60 : 5 = 12 malířů. Osm nestačí, druhé tvrzení neplatí.",
+        "Osm malířů udělá za 3 dny 8 · 3 = 24 dílů ze 60, polovina je 30. Třetí tvrzení neplatí."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "SIM_08",
+      "tema": "grafy_logika",
+      "podtema": "tabulka",
+      "obtiznost": 2,
+      "dovednost": "testove",
+      "image": {
+        "kind": "tabulka",
+        "nazev": "Děti v kroužcích",
+        "hlavicka": [
+          "Kroužek",
+          "Chlapci",
+          "Dívky"
+        ],
+        "radky": [
+          [
+            "Šachový",
+            18,
+            6
+          ],
+          [
+            "Výtvarný",
+            5,
+            15
+          ],
+          [
+            "Florbalový",
+            22,
+            14
+          ]
+        ]
+      },
+      "tvrzeni": [
+        {
+          "text": "Do šachového kroužku chodí dvakrát více chlapců než dívek.",
+          "pravda": false
+        },
+        {
+          "text": "Dívky tvoří 45 % všech dětí v kroužcích.",
+          "pravda": false
+        },
+        {
+          "text": "Do výtvarného kroužku chodí čtvrtina všech dětí.",
+          "pravda": true
+        }
+      ],
+      "zadani": "Tabulka ukazuje počty dětí v kroužcích. Každé dítě chodí právě do jednoho kroužku. Rozhodni o každém tvrzení, zda je pravdivé.",
+      "odpoved": "N ; N ; A",
+      "reseni_kroky": [
+        "V šachovém kroužku je 18 chlapců a 6 dívek, 18 : 6 = 3. Chlapců je třikrát více, první tvrzení neplatí.",
+        "Všech dětí je 24 + 20 + 36 = 80, dívek 6 + 15 + 14 = 35. 45 % z 80 je 36, druhé tvrzení neplatí.",
+        "Do výtvarného kroužku chodí 5 + 15 = 20 dětí a 80 : 4 = 20. Třetí tvrzení platí."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "SIM_09",
+      "tema": "slovni_ulohy",
+      "podtema": "pomer_meritko",
+      "obtiznost": 2,
+      "dovednost": "testove",
+      "tvrzeni": [
+        {
+          "text": "Ve skutečnosti je cesta delší než 4 km.",
+          "pravda": false
+        },
+        {
+          "text": "Na mapě s měřítkem 1 : 25 000 by stejná cesta měřila 14 cm.",
+          "pravda": true
+        },
+        {
+          "text": "Kdo jde rychlostí 5 km/h, ujde cestu za 45 minut.",
+          "pravda": false
+        }
+      ],
+      "zadani": "Na turistické mapě s měřítkem 1 : 50 000 je cesta od hradu k rybníku dlouhá 7 cm. Rozhodni o každém tvrzení, zda je pravdivé.",
+      "odpoved": "N ; A ; N",
+      "reseni_kroky": [
+        "1 cm na mapě je 50 000 cm = 0,5 km. Cesta měří 7 · 0,5 = 3,5 km, první tvrzení neplatí.",
+        "V měřítku 1 : 25 000 je 1 cm jen 0,25 km, takže 3,5 : 0,25 = 14 cm. Druhé tvrzení platí.",
+        "Rychlostí 5 km/h trvá 3,5 km 3,5 : 5 = 0,7 hodiny = 42 minut. Třetí tvrzení neplatí."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "SIM_10",
+      "tema": "rovnice",
+      "podtema": "slovni",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "tvrzeni": [
+        {
+          "text": "Nejmenší z těchto čísel je 21.",
+          "pravda": false
+        },
+        {
+          "text": "Největší z těchto čísel je dělitelné devíti.",
+          "pravda": true
+        },
+        {
+          "text": "Součin nejmenšího a největšího čísla je o 4 menší než druhá mocnina prostředního čísla.",
+          "pravda": true
+        }
+      ],
+      "zadani": "Součet tří po sobě jdoucích lichých čísel je 75. Rozhodni o každém tvrzení, zda je pravdivé.",
+      "odpoved": "N ; A ; A",
+      "reseni_kroky": [
+        "Prostřední číslo označíme x, sousední lichá čísla jsou x − 2 a x + 2. Rovnice: (x − 2) + x + (x + 2) = 75, tedy 3x = 75 a x = 25. Čísla jsou 23, 25 a 27. První tvrzení neplatí.",
+        "Největší je 27 a 27 : 9 = 3. Druhé tvrzení platí.",
+        "23 · 27 = 621 a 25² = 625. Rozdíl je 4, třetí tvrzení platí."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "SIM_11",
+      "tema": "slovni_ulohy",
+      "podtema": "procenta",
+      "obtiznost": 2,
+      "dovednost": "testove",
+      "prirazeni": {
+        "nabidka": [
+          "12 %",
+          "15 %",
+          "20 %",
+          "24 %",
+          "30 %",
+          "80 %"
+        ],
+        "polozky": [
+          {
+            "text": "Cena knihy klesla z 800 Kč na 680 Kč. O kolik procent klesla?",
+            "spravna": 1
+          },
+          {
+            "text": "Ze 60 žáků jelo na výlet 48. Kolik procent žáků na výlet nejelo?",
+            "spravna": 2
+          },
+          {
+            "text": "Počet členů klubu vzrostl z 80 na 104. O kolik procent vzrostl?",
+            "spravna": 4
+          }
+        ]
+      },
+      "zadani": "Přiřaď ke každé otázce odpovídající výsledek (A–F).",
+      "odpoved": "1–B ; 2–C ; 3–E",
+      "reseni_kroky": [
+        "Cena klesla o 120 Kč a 120 : 800 = 0,15. Pokles je 15 % (B).",
+        "Nejelo 60 − 48 = 12 žáků a 12 : 60 = 0,2, tedy 20 % (C).",
+        "Přibylo 24 členů a 24 : 80 = 0,3, tedy 30 % (E)."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "SIM_12",
+      "tema": "rovnice",
+      "podtema": "linearni_se_zavorkou",
+      "obtiznost": 2,
+      "dovednost": "testove",
+      "prirazeni": {
+        "nabidka": [
+          "−3",
+          "3",
+          "5",
+          "6",
+          "10",
+          "12"
+        ],
+        "polozky": [
+          {
+            "text": "$3(x - 2) = x + 4$",
+            "spravna": 2
+          },
+          {
+            "text": "$\\dfrac{x}{2} + \\dfrac{x}{3} = 10$",
+            "spravna": 5
+          },
+          {
+            "text": "$2x - (5 - x) = 4$",
+            "spravna": 1
+          }
+        ]
+      },
+      "zadani": "Přiřaď ke každé rovnici její řešení (A–F).",
+      "odpoved": "1–C ; 2–F ; 3–B",
+      "reseni_kroky": [
+        "$3x - 6 = x + 4$, tedy $2x = 10$ a $x = 5$ (C).",
+        "Vynásobíme šesti: $3x + 2x = 60$, tedy $5x = 60$ a $x = 12$ (F).",
+        "Minus před závorkou změní znaménka: $2x - 5 + x = 4$, tedy $3x = 9$ a $x = 3$ (B)."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "SIM_13",
+      "tema": "geometrie",
+      "podtema": "rovinne",
+      "obtiznost": 2,
+      "dovednost": "testove",
+      "prirazeni": {
+        "nabidka": [
+          "24 cm²",
+          "30 cm²",
+          "36 cm²",
+          "40 cm²",
+          "48 cm²",
+          "60 cm²"
+        ],
+        "polozky": [
+          {
+            "text": "čtverec, který má obvod 24 cm",
+            "spravna": 2
+          },
+          {
+            "text": "pravoúhlý trojúhelník s přeponou 10 cm a jednou odvěsnou 6 cm",
+            "spravna": 0
+          },
+          {
+            "text": "obdélník, který má délku 10 cm a obvod 28 cm",
+            "spravna": 3
+          }
+        ]
+      },
+      "zadani": "Přiřaď ke každému útvaru jeho obsah (A–F).",
+      "odpoved": "1–C ; 2–A ; 3–D",
+      "reseni_kroky": [
+        "Strana čtverce je 24 : 4 = 6 cm, obsah 6 · 6 = 36 cm² (C).",
+        "Druhá odvěsna: √(100 − 36) = √64 = 8 cm. Obsah je 6 · 8 : 2 = 24 cm² (A).",
+        "Délka a šířka mají dohromady 28 : 2 = 14 cm, šířka je 4 cm. Obsah je 10 · 4 = 40 cm² (D)."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "SIM_14",
+      "tema": "uhly",
+      "podtema": "vnitrni_uhly",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "prirazeni": {
+        "nabidka": [
+          "40°",
+          "50°",
+          "60°",
+          "65°",
+          "108°",
+          "120°"
+        ],
+        "polozky": [
+          {
+            "text": "vnitřní úhel pravidelného šestiúhelníku",
+            "spravna": 5
+          },
+          {
+            "text": "nejmenší úhel trojúhelníku, jehož úhly jsou v poměru 2 : 3 : 4",
+            "spravna": 0
+          },
+          {
+            "text": "úhel při základně rovnoramenného trojúhelníku, který má při hlavním vrcholu vnější úhel 130°",
+            "spravna": 3
+          }
+        ]
+      },
+      "zadani": "Přiřaď ke každému popisu velikost úhlu (A–F).",
+      "odpoved": "1–F ; 2–A ; 3–D",
+      "reseni_kroky": [
+        "Součet úhlů v šestiúhelníku je (6 − 2) · 180° = 720°, jeden úhel je 720° : 6 = 120° (F).",
+        "Poměr má 2 + 3 + 4 = 9 dílů, jeden díl je 180° : 9 = 20°. Nejmenší úhel je 2 · 20° = 40° (A).",
+        "Vnitřní úhel při hlavním vrcholu je 180° − 130° = 50°. Na základnu zbývá 130°, každý úhel měří 65° (D)."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "SIM_15",
+      "tema": "slovni_ulohy",
+      "podtema": "pohyb",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "prirazeni": {
+        "nabidka": [
+          "45 minut",
+          "48 minut",
+          "70 minut",
+          "75 minut",
+          "80 minut",
+          "90 minut"
+        ],
+        "polozky": [
+          {
+            "text": "Auto ujede 120 km průměrnou rychlostí 80 km/h.",
+            "spravna": 5
+          },
+          {
+            "text": "Chodec ujde 4 km průměrnou rychlostí 5 km/h.",
+            "spravna": 1
+          },
+          {
+            "text": "Cyklista ujede 18 km: prvních 6 km rychlostí 12 km/h, zbytek rychlostí 18 km/h.",
+            "spravna": 2
+          }
+        ]
+      },
+      "zadani": "Přiřaď ke každé cestě dobu, kterou trvá (A–F).",
+      "odpoved": "1–F ; 2–B ; 3–C",
+      "reseni_kroky": [
+        "120 : 80 = 1,5 hodiny = 90 minut (F).",
+        "4 : 5 = 0,8 hodiny = 48 minut (B).",
+        "Prvních 6 km: 6 : 12 = 0,5 hodiny = 30 minut. Zbylých 12 km: 12 : 18 = dvě třetiny hodiny = 40 minut. Dohromady 70 minut (C)."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "SIM_16",
+      "tema": "grafy_logika",
+      "podtema": "figuralni",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "parametric",
+        "diagram": {
+          "typ": "figuralni",
+          "rady": [
+            1,
+            3,
+            5
+          ],
+          "popisek": "3. obrazec"
+        }
+      },
+      "prirazeni": {
+        "nabidka": [
+          "23",
+          "24",
+          "25",
+          "46",
+          "48",
+          "144"
+        ],
+        "polozky": [
+          {
+            "text": "Kolik čtverečků má 12. obrazec?",
+            "spravna": 5
+          },
+          {
+            "text": "Kolik čtverečků je ve spodní řadě 12. obrazce?",
+            "spravna": 0
+          },
+          {
+            "text": "O kolik čtverečků má 13. obrazec více než 11. obrazec?",
+            "spravna": 4
+          }
+        ]
+      },
+      "zadani": "Obrazce se skládají z řad čtverečků. První obrazec je jeden čtvereček. Každý další obrazec má dole o jednu řadu víc a ta je vždy o 2 čtverečky delší než řada nad ní. Na obrázku je 3. obrazec. Přiřaď ke každé otázce odpovídající výsledek (A–F).",
+      "odpoved": "1–F ; 2–A ; 3–E",
+      "reseni_kroky": [
+        "Obrazce mají 1, 4, 9… čtverečků, n-tý má n · n. Dvanáctý má 12 · 12 = 144 (F).",
+        "Spodní řady mají 1, 3, 5… čtverečků, v n-tém obrazci 2 · n − 1. Ve dvanáctém 2 · 12 − 1 = 23 (A).",
+        "13. obrazec má 169 a 11. obrazec 121 čtverečků. Rozdíl je 169 − 121 = 48 (E)."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "SIM_17",
+      "tema": "geometrie",
+      "podtema": "prostorova",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "prirazeni": {
+        "nabidka": [
+          "27 cm³",
+          "36 cm³",
+          "48 cm³",
+          "54 cm³",
+          "64 cm³",
+          "96 cm³"
+        ],
+        "polozky": [
+          {
+            "text": "krychle, která má povrch 54 cm²",
+            "spravna": 0
+          },
+          {
+            "text": "kvádr se čtvercovou podstavou o straně 3 cm a s výškou 4 cm",
+            "spravna": 1
+          },
+          {
+            "text": "hranol vysoký 8 cm, jehož podstavou je pravoúhlý trojúhelník s odvěsnami 3 cm a 4 cm",
+            "spravna": 2
+          }
+        ]
+      },
+      "zadani": "Přiřaď ke každému tělesu jeho objem (A–F).",
+      "odpoved": "1–A ; 2–B ; 3–C",
+      "reseni_kroky": [
+        "Jedna stěna krychle má 54 : 6 = 9 cm², hrana je 3 cm. Objem je 3 · 3 · 3 = 27 cm³ (A).",
+        "Podstava má 3 · 3 = 9 cm², objem je 9 · 4 = 36 cm³ (B).",
+        "Podstava má 3 · 4 : 2 = 6 cm², objem je 6 · 8 = 48 cm³ (C)."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "SIM_18",
+      "tema": "slovni_ulohy",
+      "podtema": "pomer_meritko",
+      "obtiznost": 2,
+      "dovednost": "testove",
+      "prirazeni": {
+        "nabidka": [
+          "300 Kč",
+          "400 Kč",
+          "600 Kč",
+          "800 Kč",
+          "900 Kč",
+          "1 000 Kč"
+        ],
+        "polozky": [
+          {
+            "text": "Dělí se v poměru 2 : 3 : 4 (Adam : Bára : Cyril). Kolik dostane Cyril?",
+            "spravna": 3
+          },
+          {
+            "text": "Adam dostane třetinu peněz a Bára polovinu zbytku. Kolik dostane Cyril?",
+            "spravna": 2
+          },
+          {
+            "text": "Bára dostane dvakrát víc než Adam a Cyril třikrát víc než Adam. Kolik dostane Adam?",
+            "spravna": 0
+          }
+        ]
+      },
+      "zadani": "Adam, Bára a Cyril si rozdělí 1 800 Kč. Přiřaď ke každému způsobu dělení hledanou částku (A–F).",
+      "odpoved": "1–D ; 2–C ; 3–A",
+      "reseni_kroky": [
+        "Poměr má 9 dílů, jeden díl je 1 800 : 9 = 200 Kč. Cyril dostane 4 · 200 = 800 Kč (D).",
+        "Adam dostane 600 Kč, zbývá 1 200 Kč. Polovina připadne Báře, na Cyrila zbude 600 Kč (C).",
+        "Adam má 1 díl, Bára 2, Cyril 3, dohromady 6 dílů. Jeden díl je 1 800 : 6 = 300 Kč (A)."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "SIM_19",
+      "tema": "zlomky",
+      "podtema": "slovni_uloha",
+      "obtiznost": 2,
+      "dovednost": "testove",
+      "prirazeni": {
+        "nabidka": [
+          "10",
+          "12",
+          "15",
+          "20",
+          "24",
+          "30"
+        ],
+        "polozky": [
+          {
+            "text": "Kolik jsou dvě třetiny z pěti osmin čísla 48?",
+            "spravna": 3
+          },
+          {
+            "text": "Od čísla 36 odečteme jeho čtvrtinu a potom jeho třetinu. Kolik zbude?",
+            "spravna": 2
+          },
+          {
+            "text": "Tři pětiny neznámého čísla jsou 18. Jaké je to číslo?",
+            "spravna": 5
+          }
+        ]
+      },
+      "zadani": "Přiřaď ke každé otázce odpovídající výsledek (A–F).",
+      "odpoved": "1–D ; 2–C ; 3–F",
+      "reseni_kroky": [
+        "Pět osmin ze 48 je 48 : 8 · 5 = 30. Dvě třetiny ze 30 jsou 30 : 3 · 2 = 20 (D).",
+        "Čtvrtina z 36 je 9, třetina 12. Zbude 36 − 9 − 12 = 15 (C).",
+        "Jedna pětina je 18 : 3 = 6, celé číslo je 5 · 6 = 30 (F)."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "SIM_20",
+      "tema": "grafy_logika",
+      "podtema": "cteni_grafu",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "parametric",
+        "diagram": {
+          "typ": "kolac",
+          "nazev": "Oblíbený sport",
+          "casti": [
+            {
+              "label": "fotbal",
+              "procenta": 35
+            },
+            {
+              "label": "plavání",
+              "procenta": 25
+            },
+            {
+              "label": "cyklistika",
+              "procenta": 10
+            },
+            {
+              "label": "tanec",
+              "procenta": 15,
+              "skryta": true
+            },
+            {
+              "label": "jiný sport",
+              "procenta": 15
+            }
+          ]
+        }
+      },
+      "prirazeni": {
+        "nabidka": [
+          "15 dětí",
+          "20 dětí",
+          "24 dětí",
+          "36 dětí",
+          "60 dětí",
+          "84 dětí"
+        ],
+        "polozky": [
+          {
+            "text": "Kolik dětí si vybralo tanec?",
+            "spravna": 3
+          },
+          {
+            "text": "O kolik více dětí si vybralo fotbal než cyklistiku?",
+            "spravna": 4
+          },
+          {
+            "text": "O kolik více dětí by si muselo vybrat plavání, aby ho měla třetina všech dětí?",
+            "spravna": 1
+          }
+        ]
+      },
+      "zadani": "Každé z 240 dětí si vybralo jeden oblíbený sport. U tance v grafu chybí údaj. Přiřaď ke každé otázce odpovídající výsledek (A–F).",
+      "odpoved": "1–D ; 2–E ; 3–B",
+      "reseni_kroky": [
+        "Na tanec zbývá 100 − 35 − 25 − 10 − 15 = 15 %. 15 % z 240 je 2,4 · 15 = 36 dětí (D).",
+        "Rozdíl je 35 − 10 = 25 %, tedy čtvrtina: 240 : 4 = 60 dětí (E).",
+        "Třetina z 240 je 80 dětí. Plavání si vybralo 25 % = 60 dětí, chybí 80 − 60 = 20 dětí (B)."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
     }
   ]
 }
