@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Simulace přijímaček</title>
+<meta name="claude:search" content="Návrh obrazovek celé simulace přijímaček z matematiky pro 9. třídu v aplikaci MateMax: 16 úloh, 70 minut, 50 bodů. Telefon s klikacím testem, úvod, výsledky, složení testu a co je potřeba rozhodnout.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1228);--ink:light-dark(#0d1b3e,#eef0fb);--tl:light-dark(#4d5875,#b3bbd6);--fi:light-dark(#ebeafe,#25234a);--dr:light-dark(#e3e7f1,#2a3456);--or:#f5a623;--f:light-dark(#5b55d6,#8f8af5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,4.5vw,60px) max(5vw,16px)}.in{max-width:1160px;margin:auto}.fi{background:var(--fi)}
+h1{font-size:clamp(32px,4.6vw,48px);line-height:1.06;font-weight:800;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+h2{font-size:clamp(23px,3vw,30px);line-height:1.15;font-weight:800;margin:0 0 12px;text-wrap:balance}p{margin:0 0 12px;max-width:66ch}
+li{margin:8px 0;max-width:62ch}ul{padding-left:20px;margin:0}
+.top{background:light-dark(#ebeafe,#1b1a3d)}.top .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(28px,5vw,64px);align-items:center}
+.tel{width:100%;max-width:375px;margin:auto;background:#0d1b3e;border-radius:38px;padding:11px;color-scheme:light}
+.ob{background:#eef1f8;color:#0d1b3e;border-radius:28px;overflow:hidden;height:660px;display:flex;flex-direction:column;font-size:15px;line-height:1.45}
+.ob button{font:inherit;cursor:pointer;border:0}.ob button:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.hl{background:#0d1b3e;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}.hl b{font-size:26px;font-variant-numeric:tabular-nums}.hl span{font-size:13px;color:#cfd5ee}
+.cisla{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;padding:10px 12px;background:#fff}
+.cisla button{height:36px;border-radius:9px;background:#e9ecf4;font-weight:800;font-size:14px;color:#0d1b3e;padding:0}.cisla .h{background:#d9d7fb;color:#3f39ad}.cisla .t{background:#0d1b3e;color:#fff}
+.telo{flex:1;overflow:auto;padding:14px 12px}.k{background:#fff;border-radius:18px;padding:16px;margin-bottom:12px}.k p{margin:0 0 10px}
+.mt{display:flex;justify-content:space-between;font-size:13px;color:#5f6982;font-weight:600;margin-bottom:8px}
+.k input{width:100%;font:16px "DM Sans",sans-serif;padding:12px;border:1.5px solid #cdd3e2;border-radius:12px;background:#fff;color:#0d1b3e}
+.v{display:block;width:100%;text-align:left;background:#f4f6fb;border-radius:12px!important;padding:11px 13px;margin:7px 0;color:#0d1b3e;min-height:44px}.v.a{background:#0d1b3e;color:#fff}
+.an{display:flex;gap:8px;margin:6px 0 14px}.an .v{margin:0;text-align:center;font-weight:700}
+.dol{display:flex;gap:8px;padding:10px 12px 14px;background:#fff}.dol button,.cta{flex:1;min-height:48px;border-radius:15px;font-weight:800;background:#eef1f6;color:#0d1b3e}.dol .o,.cta{background:#f5a623!important}.cta{display:grid;place-items:center;margin-top:8px}
+figure{margin:0}figcaption{max-width:375px;margin:14px auto 0;font-size:15px;color:var(--tl)}figcaption b{display:block;color:var(--ink);font-size:18px}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px 28px}
+.nav{background:#0d1b3e;color:#fff;border-radius:20px;padding:20px}.nav b{font-size:24px;display:block;line-height:1.15;margin-bottom:6px}
+.b{display:grid;grid-template-columns:7.4em 1fr 3.6em;gap:8px;align-items:center;font-size:13.5px;margin:7px 0}.b i{height:12px;background:#e9ecf4;border-radius:4px;overflow:hidden}.b u{display:block;height:100%;background:#5b55d6}.b b{text-align:right}
+.ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0 28px}.ul div{display:grid;grid-template-columns:2em 1fr auto;gap:6px;padding:10px 0;border-top:1px solid var(--dr);font-size:15px}.ul b{font-variant-numeric:tabular-nums}.ul span{color:var(--tl);white-space:nowrap}.ul .n{font-weight:800}.ul .n span{color:var(--ink);background:var(--or);color:#0d1b3e;padding:0 8px;border-radius:6px}
+.dva{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(28px,5vw,64px)}.m{font-size:14px;color:var(--tl)}
+</style></head><body>
+<section class="band top"><div class="in"><div>
+<h1>Celé přijímačky nanečisto doma, pro 9. třídu</h1>
+<p>Šestnáct úloh, 70 minut, 50 bodů. Stejné pořadí a stejné druhy úloh, jaké žáka čekají v dubnu. Pokaždé se složí nový test z úloh v MateMaxu.</p>
+<ul><li><b>Čísla úloh nahoře.</b> Žák může úlohu přeskočit a vrátit se k ní, jako na papíře. Vyplněné jsou fialové.</li><li><b>Vzorce po ruce.</b> Přehled vzorců je i u skutečných přijímaček, proto je v testu taky.</li><li><b>Žádná pomoc během testu.</b> Nápovědy ani kontrola nejsou, body a řešení až po odevzdání.</li><li><b>Přerušení.</b> Čas se zastaví a test počká 14 dní.</li></ul>
+<p class="m" style="margin-top:16px">Telefon je klikací, zkus čísla úloh, odpovědi i vzorce. Úlohy v něm jsou ukázkové.</p></div>
+<div class="tel"><div class="ob"><div class="hl"><div><span id="hot"></span></div><b id="cas">52:18</b></div><div class="cisla" id="cis"></div><div class="telo" id="telo"></div><div class="dol"><button id="vz">Vzorce</button><button id="dal" class="o">Další úloha</button></div></div></div>
+</div></section>
+
+<section class="band"><div class="in"><h2>Před testem a po něm</h2><div class="tri" style="margin-top:24px">
+<figure><div class="tel"><div class="ob"><div class="telo"><div class="nav"><b>Simulace přijímaček</b>16 úloh, 70 minut, 50 bodů. Přesně jako v dubnu.</div>
+<div class="k" style="margin-top:12px"><p><b>Připrav si</b></p><p>Papír, tužku a klid na 70 minut. Kalkulačku ne, u přijímaček povolená není.</p></div>
+<div class="k"><p><b>Jak to funguje</b></p><p>Počítáš na papír, do appky píšeš výsledky. Úlohy můžeš přeskakovat.</p><p>Za špatnou odpověď se nic neodečítá, proto vždycky něco zkus.</p><p>Dvě úlohy narýsuješ přímo tady.</p></div>
+<div class="cta">Začít, 70 minut</div></div></div></div><figcaption><b>Úvod</b>Krátce, co si připravit a jak se test chová.</figcaption></figure>
+<figure><div class="tel"><div class="ob"><div class="telo"><div class="nav"><span style="font-size:14px">Simulace, 20. prosince</span><b style="font-size:46px;margin:4px 0">31 z 50</b>Minule 26. O 5 bodů víc.</div>
+<div class="k" style="margin-top:12px"><p><b>Body podle témat</b></p><div id="vys"></div></div>
+<div class="k"><p><b>Kde jsou další body</b></p><p>Geometrie: 5 bodů. Dvě úlohy na kruh ti utekly o krok.</p><div class="cta">Trénovat geometrii</div></div></div></div></div><figcaption><b>Výsledek</b>Body po tématech, srovnání s minulou simulací a jeden jasný další krok.</figcaption></figure>
+<figure><div class="tel"><div class="ob"><div class="telo"><div class="k"><div class="mt"><span>Úloha 5.2, Geometrie</span><span>0 ze 2 bodů</span></div><p>Kruh má poloměr 10 cm. O kolik cm² je jeho obsah větší než obsah čtverce se stranou 10 cm? (π ≈ 3,14)</p><p style="color:#b42318">Tvoje odpověď: <b>314</b></p><p style="color:#1f7a45">Správně: <b>214 cm²</b></p></div>
+<div class="k"><p><b>Řešení krok za krokem</b></p><p>1. Obsah kruhu: 3,14 · 10² = 314 cm²</p><p>2. Obsah čtverce: 10² = 100 cm²</p><p>3. Rozdíl: 314 − 100 = 214 cm²</p></div>
+<div class="k"><p><b>Postup na papíře</b></p><p>U přijímaček by tady byl bod i za postup. Porovnej si ho s řešením výše.</p></div></div></div></div><figcaption><b>Rozbor každé úlohy</b>Řešení po krocích. U úloh s postupem žák porovná svůj papír, appka postup nehodnotí.</figcaption></figure>
+</div></div></section>
+
+<section class="band fi"><div class="in"><h2>Z čeho se test složí</h2><p>Kostra odpovídá 2. testu nanečisto a struktuře přijímaček. Oranžově jsou dva druhy úloh, kterých máme pro 9. třídu málo.</p><div class="ul" id="ul" style="margin-top:20px"></div></div></section>
+
+<section class="band"><div class="in dva"><div><h2>Co je potřeba dodělat</h2><ul>
+<li><b>Úlohy ANO/NE a přiřazování.</b> V testových úlohách 9. třídy je od každého druhu jen jedna a dohromady dávají 10 bodů z 50. Napíšu jich po deseti, jinak by každá simulace měla stejný konec.</li>
+<li><b>Skládání testu</b> podle kostry. Použiju to, co už funguje v celém testu 5. třídy.</li>
+<li><b>Čísla úloh a vzorce.</b> Čísla úloh přidám i páťákům, vzorce jen deváťákům.</li>
+<li><b>Kontrola</b> na telefonu i počítači a stovky zkušebně složených testů, aby vždy vyšlo přesně 50 bodů.</li></ul></div>
+<div><h2>Co rozhodnout</h2><p><b>Komu simulaci dát.</b> Navrhuji první simulaci zdarma a každou další v Premium. Žák si vyzkouší, jak to funguje, a opakování je důvod, proč si Premium pořídit. Placený test nanečisto to nenahradí: ten je na papíře a opravuje se i postup.</p><p>Celý test pro 5. třídu je dnes zdarma bez omezení, to bych neměnil.</p></div></div></section>
+<script>{
+const $=i=>document.getElementById(i);
+const U=[['Rovnice z textu','výsledek',1],['Zlomky, 2 části','výsledek',3],['Úpravy výrazů, 3 části','výsledek',4],['Rovnice, 2 části','výsledek',4],['Obvod a obsah, 2 části','výsledek',4],['Slovní úloha s proměnnou','výsledek',4],['Pohyb a společná práce','výsledek',3],['Konstrukce','rýsování',3],['Úhly','výsledek',3],['Konstrukce','rýsování',3],['Tělesa','výběr A–E',2],['Slovní úloha','výběr A–E',2],['Graf nebo úměra','výběr A–E',2],['Procenta','výběr A–E',2],['Pravda, nebo nepravda','ANO/NE',4],['Přiřazování','A–F',6]];
+$('ul').innerHTML=U.map((u,i)=>`<div class="${i>13?'n':''}"><b>${i+1}</b>${u[0]}<span>${u[2]} b.</span></div>`).join('');
+$('vys').innerHTML=[['Zlomky',3,3],['Výrazy',3,4],['Rovnice',4,5],['Geometrie',1,6],['Slovní úlohy',8,13],['Konstrukce',3,6],['Úhly',3,3],['Grafy a logika',6,10]].map(([n,a,b])=>`<div class="b"><span>${n}</span><i><u style="width:${a/b*100}%"></u></i><b>${a} z ${b}</b></div>`).join('');
+const T={2:['Zlomky',3,'Vypočti a zapiš zlomkem v základním tvaru:<br><b style="font-size:19px">3/4 − 1/6 · 3/2</b>',['1/2']],3:['Výrazy',4,'Rozlož na součin podle vzorce:<br><b style="font-size:19px">25x² − 9y²</b>',['']],12:['Slovní úlohy',2,'Tři stejné sešity stojí 54 Kč. Kolik stojí sedm takových sešitů?',null,['108 Kč','118 Kč','126 Kč','132 Kč','jiná cena']],15:['Grafy a logika',4,'Na výlet jelo 24 dětí, třetina z nich byli chlapci.',null,null,['Chlapců bylo 8.','Dívek bylo dvakrát víc než chlapců.','Kdyby přibyli 4 chlapci, tvořili by polovinu všech.']]};
+const H=new Set([1,2,4,5,7,11]),O={15:[0]};let t=3,vz=0;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function kresli(){
+ $('hot').textContent=`Vyplněno ${H.size} z 16`;
+ $('cis').innerHTML=U.map((_,i)=>`<button data-n="${i+1}" aria-label="Úloha ${i+1}" class="${t===i+1&&!vz?'t':H.has(i+1)?'h':''}">${i+1}</button>`).join('');
+ $('vz').textContent=vz?'Zpět k úloze':'Vzorce';
+ if(vz){$('telo').innerHTML='<div class="k"><p><b>Přehled vzorců</b></p><p>(a + b)² = a² + 2ab + b²</p><p>(a − b)² = a² − 2ab + b²</p><p>a² − b² = (a + b)(a − b)</p><p>Kruh: o = 2πr, S = πr²</p><p>π ≈ 3,14</p></div><div class="k"><p><b>Druhé mocniny</b></p>'+[11,12,13,14,15,16,17,18,19,20].map(n=>`<span style="display:inline-block;width:49%;padding:3px 0">${n}² = ${n*n}</span>`).join('')+'</div>';return}
+ const u=T[t];let h=`<div class="k"><div class="mt"><span>Úloha ${t}, ${u?u[0]:U[t-1][0]}</span><span>${U[t-1][2]===1?'1 bod':U[t-1][2]+(U[t-1][2]<5?' body':' bodů')}</span></div>`;
+ if(!u)h+=`<p>V ukázce je tu jen místo pro úlohu. Skutečný test sem dá úlohu typu ${esc(U[t-1][1])}. Vyzkoušej úlohy 2, 3, 12 a 15.</p>`;
+ else{h+=`<p>${u[2]}</p>`;
+  if(u[3])h+=`<input id="vst" aria-label="Tvůj výsledek" placeholder="Tvůj výsledek" value="${esc(O[t]??u[3][0])}">`;
+  if(u[4])h+=u[4].map((m,i)=>`<button class="v${O[t]===i?' a':''}" data-o="${i}">${'ABCDE'[i]}) ${m}</button>`).join('');
+  if(u[5])h+=u[5].map((m,i)=>`<p style="margin:0">${i+1}. ${m}</p><div class="an">${['ANO','NE'].map((x,j)=>`<button class="v${(O[t]||[])[i]===j?' a':''}" data-a="${i}" data-j="${j}">${x}</button>`).join('')}</div>`).join('')}
+ $('telo').innerHTML=h+'</div>';
+ if($('vst'))$('vst').oninput=e=>{O[t]=e.target.value;e.target.value.trim()?H.add(t):H.delete(t);$('hot').textContent=`Vyplněno ${H.size} z 16`};
+}
+$('cis').onclick=e=>{const b=e.target.closest('button');if(b){t=+b.dataset.n;vz=0;kresli()}};
+$('telo').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o){O[t]=+b.dataset.o;H.add(t)}else{const a=O[t]=[...(O[t]||[])];a[+b.dataset.a]=+b.dataset.j;if([0,1,2].every(i=>a[i]!==undefined))H.add(t)}kresli()};
+$('vz').onclick=()=>{vz=!vz;kresli()};$('dal').onclick=()=>{t=t%16+1;vz=0;kresli()};
+let s=52*60+18;setInterval(()=>{if(s>0)s--;$('cas').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`},1000);kresli();
+}</script></body></html>
