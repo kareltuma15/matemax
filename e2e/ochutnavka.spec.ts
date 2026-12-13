@@ -145,7 +145,9 @@ const DEN_ADVENT = Array.from({ length: 13 }, (_, i) => `2026-11-${String(18 + i
   .find((d) => novinky(d, 9).find((n) => n.stav === "brzy")?.vizual === "truhla-vanocni");
 test("Domov: rozložení na počítači a velký odpočet adventu", async ({ page, context }, info) => {
   test.slow(); // Domov s 3D Hexíkem se při souběhu celé sady načítá pomalu
-  expect(DEN_ADVENT, "v kronice musí být den před 1. 12., kdy je adventní kalendář první „Brzy“ novinka").toBeTruthy();
+  // Od 10. 12. je v kronice novinka Nápověda po krocích, která v listopadu vychází jako „Brzy“ před adventem, a advent už běží:
+  // žádný takový den není. Zkouška rozložení ožije, až bude v kronice další odpočet s truhlou.
+  test.skip(!DEN_ADVENT, "odpočet adventu skončil, advent běží");
   const dni = novinky(DEN_ADVENT!, 9).find((n) => n.stav === "brzy")!.dniDoStartu;
   await page.clock.setFixedTime(new Date(`${DEN_ADVENT}T10:00:00`));
   await falesnaRelace(context);

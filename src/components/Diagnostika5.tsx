@@ -18,6 +18,8 @@ import PracticeCard from "@/components/PracticeCard";
 import ConstructionMarkCard from "@/components/ConstructionMarkCard";
 import { nastavRezim, ukonciRezim } from "@/lib/odpovedi-log";
 import TadyZacnes from "@/components/diagnostika/TadyZacnes";
+import PokracovaniDiag from "@/components/diagnostika/PokracovaniDiag";
+import { hotovoUloh, nactiRozdelanou, smazRozdelanou, ulozRozdelanou } from "@/lib/diag-rozdelana";
 import { ulozUrovneZDiagnostiky, urovenZDiagnostiky } from "@/lib/adaptivni";
 
 type Vysledky = Record<string, { correct: number; total: number }>;
@@ -92,10 +94,13 @@ export default function Diagnostika5() {
   const router = useRouter();
   const { isPremium } = usePremium();
   const [alreadyDone, setAlreadyDone] = useState(() => hasDone5());
-  const [stepIdx, setStepIdx] = useState(0);
-  const [phase, setPhase] = useState<0 | 1>(0);
-  const [firstCorrect, setFirstCorrect] = useState(false);
-  const [results, setResults] = useState<Vysledky>({});
+  // Rozdělaná diagnostika z minula (komponenta běží jen v prohlížeči, až je známá třída)
+  const [rozdelana] = useState(() => (hasDone5() ? null : nactiRozdelanou(5, STEPS.length)));
+  const [pokracovani, setPokracovani] = useState(rozdelana ? hotovoUloh(rozdelana) : 0);
+  const [stepIdx, setStepIdx] = useState(rozdelana?.stepIdx ?? 0);
+  const [phase, setPhase] = useState<0 | 1>(rozdelana?.phase ?? 0);
+  const [firstCorrect, setFirstCorrect] = useState(rozdelana?.firstCorrect ?? false);
+  const [results, setResults] = useState<Vysledky>(rozdelana?.results ?? {});
   const [finished, setFinished] = useState(false);
 
   const reachable = new Set<string>(isPremium ? STEPS.map((s) => s.tema) : FREE_TOPICS_5);
@@ -112,7 +117,13 @@ export default function Diagnostika5() {
     router.push(t ? `/trenink?tema=${t}` : "/trenink");
   }
 
+  function zacitZnovu() {
+    smazRozdelanou();
+    setPokracovani(0); setStepIdx(0); setPhase(0); setFirstCorrect(false); setResults({});
+  }
+
   function finalize(final5: Vysledky) {
+    smazRozdelanou();
     const merged = { ...readResults(), ...final5 };
     localStorage.setItem(RESULTS_KEY, JSON.stringify(merged));
     localStorage.setItem("matemax-diag-done", "1");
@@ -136,6 +147,7 @@ export default function Diagnostika5() {
     if (phase === 0) {
       setFirstCorrect(correct);
       setPhase(1);
+      ulozRozdelanou({ trida: 5, stepIdx, phase: 1, firstCorrect: correct, results });
       return;
     }
     const score = firstCorrect ? (correct ? 3 : 2) : (correct ? 1 : 0);
@@ -144,6 +156,7 @@ export default function Diagnostika5() {
     if (stepIdx + 1 >= STEPS.length) {
       finalize(next);
     } else {
+      ulozRozdelanou({ trida: 5, stepIdx: stepIdx + 1, phase: 0, firstCorrect: false, results: next });
       setStepIdx((i) => i + 1);
       setPhase(0);
       setFirstCorrect(false);
@@ -176,8 +189,10 @@ export default function Diagnostika5() {
         <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text-primary)" }}>Vstupní diagnostický test</h2>
         <p className="text-sm text-slate-500">
           16 úloh, 2 z každého okruhu. Když odpovíš správně, dostaneš těžší úlohu ve stylu přijímaček, když ne, lehčí. Zjistíme, kde přesně stojíš.
+          Zabere asi 25 minut. Klidně skonči uprostřed, příště budeš pokračovat.
         </p>
       </div>
+      {pokracovani > 0 && <PokracovaniDiag hotovo={pokracovani} celkem={TOTAL_QUESTIONS} onZnovu={zacitZnovu} />}
       <div className="flex flex-col gap-3">
         <div className="flex items-center gap-1.5">
           {STEPS.map((_, i) => (

@@ -24,7 +24,9 @@ const SLOVNIK: Record<string, string> = {
   kamil: "Kamile", samuel: "Samueli", hugo: "Hugo", teodor: "Teodore",
   mikuláš: "Mikuláši", ivan: "Ivane", aleš: "Aleši", milan: "Milane",
   // ženská (končící na souhlásku nebo -e, kde pravidlo -a→-o neplatí)
-  karolína: "Karolíno", nikol: "Nikol", ester: "Ester", dagmar: "Dagmar",
+  karolína: "Karolíno",
+  // „Ahoj, Emo!“ je sice správně, ale čte se jako jiné slovo; necháváme 1. pád
+  ema: "Ema", nikol: "Nikol", ester: "Ester", dagmar: "Dagmar",
 };
 
 /**
@@ -47,4 +49,30 @@ export function vokativ(jmeno: string): string {
 
   // Neznámý tvar (hlavně mužská jména na souhlásku) — raději nominativ.
   return prvni;
+}
+
+/** Mužská a domácká jména, která na -o opravdu končí (nejsou to oslovení). */
+const JMENA_NA_O = new Set([
+  "hugo", "bruno", "oto", "otto", "ivo", "leo", "teo", "theo", "marko", "marco", "mario", "diego", "enzo", "matteo", "mateo", "pedro",
+  "antonio", "roberto", "alessandro", "leonardo", "lorenzo", "pablo", "niko", "nico", "milo", "kubo", "jaro", "samo", "miro", "fero",
+  "laco", "jano", "janko", "paľo", "palo", "jožo", "ďuro", "igo", "eliso", "romeo", "santiago", "vito", "dino", "gino", "arlo", "otakaro",
+]);
+/** 5. pád ze slovníku → jméno. Bez tvarů, které jsou samy jménem (Jane, Martine, Danieli…). */
+const Z_OSLOVENI: Record<string, string> = Object.fromEntries(
+  Object.entries(SLOVNIK)
+    .filter(([jmeno, v]) => v.toLowerCase() !== jmeno && !["Jane", "Martine", "Maxi", "Alexi", "Simone"].includes(v))
+    .map(([jmeno, v]) => [v.toLowerCase(), jmeno[0].toUpperCase() + jmeno.slice(1)]),
+);
+
+/**
+ * Vypadá jméno jako oslovení v 5. pádu („Emo“, „Adélko“, „Tomáši“)? Vrátí tvar v 1. pádu jako návrh, jinak null.
+ * Děti se takhle zapisovaly, když se registrace ptala „Jak ti říkat?“ (Karel 13. 12. 2026).
+ * Nikdy se nemění samo, jen se zeptáme.
+ */
+export function navrhJmena(jmeno: string): string | null {
+  const [prvni, ...zbytek] = (jmeno ?? "").trim().split(/\s+/);
+  const klic = (prvni ?? "").toLowerCase();
+  if (klic.length < 3) return null;
+  const navrh = Z_OSLOVENI[klic] ?? (klic.endsWith("o") && !JMENA_NA_O.has(klic) ? prvni[0].toUpperCase() + prvni.slice(1, -1) + "a" : null);
+  return navrh ? [navrh, ...zbytek].join(" ") : null;
 }

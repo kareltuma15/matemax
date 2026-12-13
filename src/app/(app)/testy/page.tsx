@@ -62,11 +62,11 @@ export default function TestyPage() {
   const diagnostika: Polozka = {
     krok: "Zjisti, kde jsi",
     ikona: "🧭",
-    nazev: "Krátká diagnostika",
+    nazev: "Vstupní diagnostika",
     popis: g5
       ? "Krátký test ze všech osmi okruhů. Ukáže, čím začít."
       : "Pár příkladů z každého tématu. Zjistí, kde máš mezery, a appka podle toho vybere trénink.",
-    fakta: g5 ? ["asi 15 minut", "všech 8 okruhů", "výsledek: čím začít"] : ["16 příkladů", "všech 8 témat", "výsledek: kde máš mezery"],
+    fakta: g5 ? ["asi 25 minut", "všech 8 okruhů", "výsledek: čím začít"] : ["16 příkladů", "všech 8 témat", "výsledek: kde máš mezery"],
     stitek: "Zdarma",
     barva: "#5B55D6",
     tint: "#EBEAFE",
