@@ -99,6 +99,7 @@ export default async function Dnes({ searchParams }: { searchParams: SP }) {
 
         <section className="a2-sekce" aria-labelledby="h-fronta">
           <h2 className="a2-h2" id="h-fronta"><span>Na co se podívat ({aktivni.length})</span>{aktivni.length > 7 && <span>nejdůležitějších 7</span>}</h2>
+          {fronta.length > 0 && <p className="a2-s" data-testid="a2-fronta-legenda" style={{ margin: 0 }}><b>✓ Hotovo</b> upozornění schová (vrátí se za 3 dny, když problém trvá). <b>👍 👎</b> jen hodnotí, jestli bylo užitečné. Pod <b>⋯</b> je odložení a skrytí natrvalo.</p>}
           {fronta.length === 0 && <Prazdne titulek="Nic nehoří.">Všechno vyřízené. Mrkni na <Link href={`/admin/novy/plan${q}`} style={{ color: "var(--a-modra)", fontWeight: 700 }}>plán týdne</Link>.</Prazdne>}
           {fronta.map((d) => (
             <KartaAkce key={d.klic} klic={d.klic} pravidlo={d.pravidlo} oblast={d.oblast} titulek={d.titulek} proc={d.proc}

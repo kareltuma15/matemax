@@ -53,14 +53,14 @@ export default function KartaAkce({ klic, pravidlo, oblast, titulek, proc, lide,
       <div className="a2-radek a2-mezi">
         {hlavni()}
         <span className="a2-radek" style={{ gap: 4 }}>
-          <button type="button" className="a2-ikbtn" aria-pressed={p === 1} aria-label="Užitečné" onClick={() => start(async () => { setP(1); await palecDoporuceni(klic, pravidlo, 1); })}>👍</button>
-          <button type="button" className="a2-ikbtn" aria-pressed={p === -1} aria-label="Neužitečné" onClick={() => start(async () => { setP(-1); await palecDoporuceni(klic, pravidlo, -1); })}>👎</button>
+          <button type="button" className="a2-ikbtn a2-hotovo" disabled={pending} onClick={() => zmena("hotovo")} data-testid="a2-akce-hotovo" title="Vyřízeno: schová se. Když problém trvá, vrátí se za 3 dny.">✓ Hotovo</button>
+          <button type="button" className="a2-ikbtn" aria-pressed={p === 1} aria-label="Užitečné upozornění (jen hodnocení, neschová ho)" title="Užitečné upozornění (jen hodnocení, neschová ho)" onClick={() => start(async () => { setP(1); await palecDoporuceni(klic, pravidlo, 1); })}>👍</button>
+          <button type="button" className="a2-ikbtn" aria-pressed={p === -1} aria-label="Zbytečné upozornění (jen hodnocení, neschová ho)" title="Zbytečné upozornění (jen hodnocení, neschová ho)" onClick={() => start(async () => { setP(-1); await palecDoporuceni(klic, pravidlo, -1); })}>👎</button>
           <button type="button" className="a2-ikbtn" aria-label="Další volby" aria-expanded={menu} onClick={() => setMenu((m) => !m)} data-testid="a2-akce-menu">⋯</button>
         </span>
       </div>
       {menu && (
         <div className="a2-menu" role="menu">
-          <button type="button" role="menuitem" onClick={() => zmena("hotovo")}>Hotovo</button>
           <button type="button" role="menuitem" onClick={() => zmena("zitra")}>Odložit na zítra</button>
           <button type="button" role="menuitem" onClick={() => zmena("tyden")}>Odložit o týden</button>
           <button type="button" role="menuitem" onClick={() => { setMenu(false); setSkryt(true); }}>Skrýt s důvodem…</button>
