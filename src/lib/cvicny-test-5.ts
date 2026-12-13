@@ -84,7 +84,8 @@ export function typCasti(e: DBExample): TypCasti | null {
   return "text";
 }
 
-export interface CastTestu { ex: DBExample; body: number; typ: TypCasti }
+/** `skala` = body podle počtu správných částí (9. třída jako u přijímaček), bez ní poměrně dolů. */
+export interface CastTestu { ex: DBExample; body: number; typ: TypCasti; skala?: number[] }
 export interface UlohaTestu { cislo: number; nazev: string; casti: CastTestu[] }
 
 /** Vylosuje test. `nahoda` jde podstrčit kvůli testům. */
@@ -147,6 +148,7 @@ export function spravneCasti(c: CastTestu, o: OdpovedCasti | undefined): { ok: n
 export function bodyCasti(c: CastTestu, o: OdpovedCasti | undefined): number {
   const { ok, z } = spravneCasti(c, o);
   if (z === 0) return 0;
+  if (c.skala && c.skala.length === z + 1) return c.skala[ok];
   return ok === z ? c.body : Math.floor((c.body * ok) / z);
 }
 

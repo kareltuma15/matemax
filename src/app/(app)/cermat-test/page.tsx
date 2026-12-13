@@ -9,7 +9,7 @@ import { nastavRezim, ukonciRezim } from "@/lib/odpovedi-log";
 /**
  * Testy na čas (src/components/CvicnyTest5.tsx):
  * - /cermat-test = krátký cvičný test pro obě třídy (3 témata, 6 úloh, 25 minut; Karel schválil 29. 11. 2026),
- * - /cermat-test?cely=1 = celý test 5. třídy jako u přijímaček (14 úloh, 70 minut).
+ * - /cermat-test?cely=1 = celý test jako u přijímaček (70 minut, 50 bodů): 5. třída 14 úloh, 9. třída simulace s 16 úlohami.
  * Dřívější test 9. třídy (15 úloh na 25 minut bez formátů přijímaček) krátký test nahradil.
  */
 function Rozcestnik() {
@@ -18,8 +18,8 @@ function Rozcestnik() {
   // Rýsování v testu zapisuje odpovědi do logu v režimu test
   useEffect(() => { nastavRezim("test"); return () => ukonciRezim(); }, []);
   if (!ready) return null;
-  const cely = trida === 5 && sp.get("cely") === "1";
-  return <CvicnyTest5 key={cely ? "cely" : `kratky-${trida}`} druh={cely ? "cely" : "kratky"} trida={trida} />;
+  const cely = sp.get("cely") === "1";
+  return <CvicnyTest5 key={`${cely ? "cely" : "kratky"}-${trida}`} druh={cely ? "cely" : "kratky"} trida={trida} />;
 }
 
 export default function CvicnyTestStranka() {

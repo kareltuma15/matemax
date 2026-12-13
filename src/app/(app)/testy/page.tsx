@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useTrida } from "@/lib/trida";
-import { nactiHistorii5, nactiHistoriiKratkeho, type VysledekCvicnehoTestu5 } from "@/components/CvicnyTest5";
+import { nactiHistorii5, nactiHistorii9, nactiHistoriiKratkeho, type VysledekCvicnehoTestu5 } from "@/components/CvicnyTest5";
 
-type Stitek = "Zdarma" | "Zvlášť";
+type Stitek = "Zdarma" | "První zdarma" | "Zvlášť";
 
 interface Polozka {
   krok: string;
@@ -51,7 +51,7 @@ export default function TestyPage() {
   useEffect(() => {
     try {
       setDiagHotova(localStorage.getItem("matemax-diag-done") === "1");
-      setCely5(nactiHistorii5()[0] ?? null);
+      setCely5((trida === 5 ? nactiHistorii5() : nactiHistorii9())[0] ?? null);
       setKratky(nactiHistoriiKratkeho(trida)[0] ?? null);
     } catch { /* soukromé okno */ }
   }, [trida]);
@@ -106,7 +106,7 @@ export default function TestyPage() {
       },
     ],
   };
-  // Krátký cvičný test (3 témata, 25 minut) pro obě třídy; celý test na 70 minut jen 5. třída (Karel schválil 29. 11. 2026)
+  // Krátký cvičný test (3 témata, 25 minut) pro obě třídy; celý test na 70 minut: 5. třída zdarma (29. 11. 2026), 9. třída simulace, první zdarma a další v Premium (13. 12. 2026)
   const cvicnyTest: Polozka = {
     krok: "Zkoušej na čas",
     ikona: "⏱️",
@@ -124,18 +124,20 @@ export default function TestyPage() {
   const celyTest: Polozka = {
     krok: "Generálka doma",
     ikona: "🏁",
-    nazev: "Celý test doma",
-    popis: "Celý test jako u přijímaček na víceleté gymnázium. Jde přerušit a dokončit později.",
-    fakta: ["14 úloh", "70 minut", "50 bodů"],
-    stitek: "Zdarma",
+    nazev: g5 ? "Celý test doma" : "Simulace přijímaček",
+    popis: g5
+      ? "Celý test jako u přijímaček na víceleté gymnázium. Jde přerušit a dokončit později."
+      : "Stejné druhy úloh, stejný čas i body jako u přijímaček. Pokaždé nový test. Jde přerušit a dokončit později.",
+    fakta: [g5 ? "14 úloh" : "16 úloh", "70 minut", "50 bodů"],
+    stitek: g5 ? "Zdarma" : "První zdarma",
     barva: "#0D1B3E",
     tint: "#E8EAF2",
     href: "/cermat-test?cely=1",
-    tlacitko: cely5 ? "Zkusit znovu" : "Spustit celý test",
+    tlacitko: g5 ? (cely5 ? "Zkusit znovu" : "Spustit celý test") : cely5 ? "Otevřít simulaci" : "Vyzkoušet simulaci",
     stav: cely5 ? `Naposledy ${cely5.body} z ${cely5.max} bodů` : undefined,
     testid: "testy-cely",
   };
-  const polozky: Polozka[] = g5 ? [diagnostika, cvicnyTest, celyTest, nanecisto] : [diagnostika, cvicnyTest, nanecisto];
+  const polozky: Polozka[] = [diagnostika, cvicnyTest, celyTest, nanecisto];
 
   // Co je teď na řadě: bez diagnostiky diagnostika, potom cvičný test
   const doporuceno = !diagHotova ? "testy-diagnostika" : "testy-cermat";
@@ -145,7 +147,7 @@ export default function TestyPage() {
       <div>
         <h1 className="text-[26px] lg:text-[32px] font-extrabold leading-tight" style={{ color: "#0D1B3E" }}>Testy</h1>
         <p className="text-sm lg:text-base mt-1" style={{ color: "#5F6982" }}>
-          {g5 ? "Zjisti, kde jsi, zkoušej na čas po tématech, napiš si celý test doma a nakonec test nanečisto." : "Tři kroky k přijímačkám: zjisti, kde jsi, zkoušej na čas a nakonec si napiš celý test nanečisto."}
+          {g5 ? "Zjisti, kde jsi, zkoušej na čas po tématech, napiš si celý test doma a nakonec test nanečisto." : "Čtyři kroky k přijímačkám: zjisti, kde jsi, zkoušej na čas po tématech, napiš si simulaci doma a nakonec test nanečisto."}
         </p>
       </div>
 
@@ -174,7 +176,7 @@ export default function TestyPage() {
                   <b className="text-lg leading-tight" style={{ color: "#0D1B3E" }}>{p.nazev}</b>
                   <span
                     className="shrink-0 text-[12px] font-extrabold px-2.5 py-1 rounded-lg"
-                    style={p.stitek === "Zdarma" ? { background: "#E2F4E9", color: "#14753A" } : { background: "#EEF0F6", color: "#5F6982" }}
+                    style={p.stitek !== "Zvlášť" ? { background: "#E2F4E9", color: "#14753A" } : { background: "#EEF0F6", color: "#5F6982" }}
                   >
                     {p.stitek}
                   </span>

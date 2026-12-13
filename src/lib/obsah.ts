@@ -42,6 +42,7 @@ export const OBLASTI: Oblast[] = [
 /** Cvičné testy v appce. Nejdou spočítat z dat, proto jsou vyjmenované tady (a hlídá je kronika). */
 export const CVICNE_TESTY: { nazev: string; trida: Trida }[] = [
   { nazev: "Celý test doma 5. třídy: 14 úloh, 70 minut, 50 bodů", trida: 5 },
+  { nazev: "Simulace přijímaček 9. třídy: 16 úloh, 70 minut, 50 bodů", trida: 9 },
   { nazev: "Krátký cvičný test 5. třídy: 3 témata, 6 úloh, 25 minut", trida: 5 },
   { nazev: "Krátký cvičný test 9. třídy: 3 témata, 6 úloh, 25 minut", trida: 9 },
 ];

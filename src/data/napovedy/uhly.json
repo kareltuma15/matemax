@@ -2718,5 +2718,41 @@
    "ok": "Ano: 70° − 25° = 45°.",
    "chyba": "Vnější úhel se rovná součtu dvou protějších vnitřních úhlů."
   }
+ },
+ "SIM_06": {
+  "kam": "Načrtni si trojúhelník a zapiš do něj všechny úhly, které znáš. Začni úhly při základně.",
+  "svit": [
+   "základnu AB",
+   "Úhel při vrcholu C měří 40°",
+   "Osa úhlu při vrcholu A"
+  ],
+  "zkus": {
+   "otazka": "Rovnoramenný trojúhelník má při hlavním vrcholu úhel 100°. Kolik měří každý úhel při základně?",
+   "moznosti": [
+    "40°",
+    "50°",
+    "80°"
+   ],
+   "spravna": 0,
+   "ok": "Ano: zbývá 80° a ty se rozdělí napůl.",
+   "chyba": "Odečti 100° od 180° a zbytek rozděl na dva stejné úhly."
+  }
+ },
+ "SIM_14": {
+  "kam": "Ve všech třech popisech využij součet vnitřních úhlů. V trojúhelníku je to 180°.",
+  "svit": [
+   "každému popisu"
+  ],
+  "zkus": {
+   "otazka": "Vnější úhel trojúhelníku je 110°. Kolik měří vnitřní úhel u téhož vrcholu?",
+   "moznosti": [
+    "70°",
+    "110°",
+    "250°"
+   ],
+   "spravna": 0,
+   "ok": "Ano, dohromady dávají přímý úhel 180°.",
+   "chyba": "Vnější a vnitřní úhel leží vedle sebe na přímce."
+  }
  }
 }

@@ -96,7 +96,7 @@ test.describe("obrazovka", () => {
 
     await page.goto("/testy");
     await expect(page.getByTestId("testy-cermat")).toContainText(/Naposledy \d+ z \d+ bodů/);
-    await expect(page.getByTestId("testy-cely")).toHaveCount(0);
+    await expect(page.getByTestId("testy-cely")).toContainText("Simulace přijímaček");
   });
 
   test("5. třída: z diagnostiky předvybraná 3 nejslabší témata, v Testech cvičný i celý test", async ({ page }) => {

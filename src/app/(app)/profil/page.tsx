@@ -475,7 +475,9 @@ export default function ProfilPage() {
     if (supabase) await supabase.auth.signOut();
     const keysToRemove = [
       "matemax-progress", "matemax-cards", "matemax-gamification",
-      "matemax-diag-done", "matemax-diag-results", "matemax-diag-rozdelana", "matemax-today",
+      "matemax-diag-done", "matemax-diag-results", "matemax-diag-rozdelana",
+      "simulace-9-historie", "simulace-9-historie-rozbor", "simulace-9-rozpracovany", "simulace-9-pouzite", // první simulace zdarma patří k účtu
+      "matemax-today",
       "matemax-streak-milestones", "matemax-freeze-used", "matemax-first-session-done",
       "matemax-session-history", "matemax-session-draft", "matemax-progress-milestones",
       "matemax-dny-server", // počty příkladů po dnech ze serveru (dnyTreninku)
