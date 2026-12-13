@@ -26138,6 +26138,777 @@
       ],
       "cas_sekund": 240,
       "sm2_interval": 1
+    },
+    {
+      "id": "TN2_01",
+      "tema": "rovnice",
+      "podtema": "slovni",
+      "obtiznost": 2,
+      "dovednost": "testove",
+      "zadani": "Když od dvojnásobku neznámého čísla odečteme číslo 4, dostaneme číslo, které je třikrát větší než polovina neznámého čísla. Urči neznámé číslo.",
+      "odpoved": "8",
+      "reseni_kroky": [
+        "Neznámé číslo označíme x. Dvojnásobek zmenšený o 4 je 2x − 4, trojnásobek poloviny je 3 · x/2.",
+        "Sestavíme rovnici: 2x − 4 = 3 · x/2. Vynásobíme dvěma: 4x − 8 = 3x.",
+        "Převedeme: x = 8. Zkouška: 2 · 8 − 4 = 12 a 3 · 4 = 12."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "TN2_02",
+      "tema": "zlomky",
+      "podtema": "slozeny_zlomek",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "latex": true,
+      "zadani": "Vypočítej a výsledek zapiš zlomkem v základním tvaru: $\\dfrac{\\left(\\dfrac{2}{3} - 1\\right) + \\dfrac{5}{18}}{1\\dfrac{1}{6} \\cdot \\left(\\dfrac{2}{7} - \\dfrac{1}{2}\\right)}$",
+      "odpoved": "2/9",
+      "reseni_kroky": [
+        "Čitatel: $\\dfrac{2}{3} - 1 = -\\dfrac{1}{3} = -\\dfrac{6}{18}$, takže $-\\dfrac{6}{18} + \\dfrac{5}{18} = -\\dfrac{1}{18}$.",
+        "Jmenovatel: $1\\dfrac{1}{6} = \\dfrac{7}{6}$ a $\\dfrac{2}{7} - \\dfrac{1}{2} = -\\dfrac{3}{14}$, takže $\\dfrac{7}{6} \\cdot \\left(-\\dfrac{3}{14}\\right) = -\\dfrac{1}{4}$.",
+        "Hlavní zlomková čára znamená dělení: $-\\dfrac{1}{18} : \\left(-\\dfrac{1}{4}\\right) = \\dfrac{1}{18} \\cdot 4 = \\dfrac{4}{18} = \\dfrac{2}{9}$."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "TN2_03",
+      "tema": "zlomky",
+      "podtema": "slozeny_zlomek",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "latex": true,
+      "zadani": "Vypočítej a výsledek zapiš zlomkem v základním tvaru: $\\dfrac{\\dfrac{3}{5} \\cdot \\sqrt{\\dfrac{25}{9}} + 1}{2 + \\dfrac{5}{6} \\mathbin{:} \\dfrac{5}{12}}$",
+      "odpoved": "1/2",
+      "reseni_kroky": [
+        "Čitatel: $\\sqrt{\\dfrac{25}{9}} = \\dfrac{5}{3}$, takže $\\dfrac{3}{5} \\cdot \\dfrac{5}{3} + 1 = 1 + 1 = 2$.",
+        "Jmenovatel: nejdřív dělení $\\dfrac{5}{6} : \\dfrac{5}{12} = \\dfrac{5}{6} \\cdot \\dfrac{12}{5} = 2$, potom $2 + 2 = 4$.",
+        "Celý zlomek: $2 : 4 = \\dfrac{2}{4} = \\dfrac{1}{2}$."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "TN2_04",
+      "tema": "vyrazy",
+      "podtema": "uprava_vyrazu",
+      "obtiznost": 2,
+      "dovednost": "testove",
+      "moznosti": [
+        "9n² + 24n + 16",
+        "9n² + 16",
+        "9n² − 24n + 16",
+        "−9n² − 24n + 16",
+        "9n² − 12n + 16"
+      ],
+      "spravna": 2,
+      "zadani": "Umocni: (−3n + 4)²",
+      "odpoved": "9n² − 24n + 16",
+      "reseni_kroky": [
+        "Použijeme vzorec (a + b)² = a² + 2ab + b², kde a = −3n a b = 4.",
+        "a² = (−3n)² = 9n², 2ab = 2 · (−3n) · 4 = −24n, b² = 16.",
+        "(−3n + 4)² = 9n² − 24n + 16. Správně je C)."
+      ],
+      "cas_sekund": 100,
+      "sm2_interval": 1
+    },
+    {
+      "id": "TN2_05",
+      "tema": "vyrazy",
+      "podtema": "uprava_vyrazu",
+      "obtiznost": 2,
+      "dovednost": "testove",
+      "moznosti": [
+        "(5x − 3y)²",
+        "(25x − 9y)(25x + 9y)",
+        "(5x − 9y)(5x + y)",
+        "(5x − 3y)(5x + 3y)",
+        "(5x + 3y)²"
+      ],
+      "spravna": 3,
+      "zadani": "Rozlož na součin podle vzorce: 25x² − 9y²",
+      "odpoved": "(5x − 3y)(5x + 3y)",
+      "reseni_kroky": [
+        "Je to rozdíl dvou druhých mocnin: 25x² = (5x)² a 9y² = (3y)².",
+        "Vzorec: a² − b² = (a − b)(a + b), kde a = 5x a b = 3y.",
+        "25x² − 9y² = (5x − 3y)(5x + 3y). Správně je D)."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1
+    },
+    {
+      "id": "TN2_06",
+      "tema": "vyrazy",
+      "podtema": "uprava_vyrazu",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "moznosti": [
+        "x² − 22x + 19",
+        "x² − 26x + 19",
+        "x² − 22x + 13",
+        "17x² − 26x + 13",
+        "x² − 2x + 19"
+      ],
+      "spravna": 0,
+      "zadani": "Zjednoduš (výsledek bez závorek): (3x − 4)² − (2x + 1) · (4x − 3)",
+      "odpoved": "x² − 22x + 19",
+      "reseni_kroky": [
+        "(3x − 4)² = 9x² − 24x + 16.",
+        "(2x + 1)(4x − 3) = 8x² − 6x + 4x − 3 = 8x² − 2x − 3.",
+        "Minus před závorkou změní všechna znaménka: 9x² − 24x + 16 − 8x² + 2x + 3 = x² − 22x + 19. Správně je A)."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "TN2_07",
+      "tema": "rovnice",
+      "podtema": "linearni_se_zavorkou",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "latex": true,
+      "zadani": "Řešte rovnici: $0{,}4 \\cdot (5 - 2x) + 1{,}2 = 0{,}2x - 1$",
+      "odpoved": "4,2",
+      "reseni_kroky": [
+        "Roznásobíme závorku: $2 - 0{,}8x + 1{,}2 = 0{,}2x - 1$, tedy $3{,}2 - 0{,}8x = 0{,}2x - 1$.",
+        "Členy s $x$ dáme doprava, čísla doleva: $3{,}2 + 1 = 0{,}2x + 0{,}8x$, tedy $4{,}2 = x$.",
+        "Řešení je $x = 4{,}2$. Zkouška: vlevo $0{,}4 \\cdot (-3{,}4) + 1{,}2 = -0{,}16$, vpravo $0{,}84 - 1 = -0{,}16$."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "TN2_08",
+      "tema": "rovnice",
+      "podtema": "linearni_se_zlomky",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "moznosti": [
+        "rovnice má řešení $x = 0$",
+        "rovnice má řešení $x = 1$",
+        "rovnice má nekonečně mnoho řešení",
+        "rovnice nemá řešení",
+        "rovnice má řešení $x = 7$"
+      ],
+      "spravna": 3,
+      "latex": true,
+      "zadani": "Řešte rovnici $\\dfrac{3x - 1}{3} - \\dfrac{2x - 3}{2} = \\dfrac{1}{6}$. Které tvrzení je pravdivé?",
+      "odpoved": "rovnice nemá řešení",
+      "reseni_kroky": [
+        "Vynásobíme šesti, čitatele dáme do závorek: $2(3x - 1) - 3(2x - 3) = 1$.",
+        "Roznásobíme, pozor na minus: $6x - 2 - 6x + 9 = 1$.",
+        "Neznámá vypadne a zbude $7 = 1$. To neplatí nikdy, rovnice nemá řešení. Správně je D)."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "TN2_09",
+      "tema": "geometrie",
+      "podtema": "rovinne",
+      "obtiznost": 2,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/test2/kruh-obdelnik.svg",
+        "width": 230,
+        "height": 224,
+        "alt": "Kruh o průměru 20 cm, v něm čárkovaně obdélník s vrcholy na hranici kruhu, kratší strana obdélníku měří 12 cm"
+      },
+      "zadani": "Z kruhu o průměru 20 cm vystřihneme obdélník, jehož kratší strana měří 12 cm. Vrcholy obdélníku leží na hranici kruhu (viz obrázek). Vypočti obvod kruhu v cm. Pro π použij hodnotu 3,14.",
+      "odpoved": "62,8 cm",
+      "reseni_kroky": [
+        "K obvodu kruhu stačí průměr: d = 20 cm. Strana obdélníku je tu navíc.",
+        "Vzorec: o = π · d.",
+        "o = 3,14 · 20 = 62,8 cm."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1
+    },
+    {
+      "id": "TN2_10",
+      "tema": "geometrie",
+      "podtema": "pythagorova_veta",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/test2/kruh-obdelnik.svg",
+        "width": 230,
+        "height": 224,
+        "alt": "Kruh o průměru 20 cm, v něm čárkovaně obdélník s vrcholy na hranici kruhu, kratší strana obdélníku měří 12 cm"
+      },
+      "zadani": "Z kruhu o průměru 20 cm vystřihneme obdélník, jehož kratší strana měří 12 cm. Vrcholy obdélníku leží na hranici kruhu (viz obrázek). O kolik je obsah kruhu větší než obsah obdélníku? Výsledek uveď v cm². Pro π použij hodnotu 3,14.",
+      "odpoved": "122 cm²",
+      "reseni_kroky": [
+        "Úhlopříčka obdélníku je průměr kruhu, 20 cm. Delší strana podle Pythagorovy věty: 20² − 12² = 400 − 144 = 256 a √256 = 16 cm.",
+        "Obsah obdélníku: 12 · 16 = 192 cm². Obsah kruhu: 3,14 · 10² = 314 cm².",
+        "Rozdíl: 314 − 192 = 122 cm²."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "TN2_11",
+      "tema": "rovnice",
+      "podtema": "slovni",
+      "obtiznost": 2,
+      "dovednost": "testove",
+      "moznosti": [
+        "h + 20",
+        "0,2h",
+        "1,2h",
+        "h + 0,2",
+        "20h"
+      ],
+      "spravna": 2,
+      "zadani": "Petr, Jirka a Karel brigádničili na stavbě. Jirka odpracoval o 20 % více hodin než Petr. Karel odpracoval o 3 hodiny méně než Jirka. Počet hodin, které odpracoval Petr, označíme h. Kterým výrazem vyjádříš počet hodin, které odpracoval Jirka?",
+      "odpoved": "1,2h",
+      "reseni_kroky": [
+        "Petr odpracoval h hodin, to je 100 %.",
+        "Jirka odpracoval o 20 % více, tedy 120 % z h.",
+        "120 % z h je 1,2 · h = 1,2h. Správně je C)."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1
+    },
+    {
+      "id": "TN2_12",
+      "tema": "rovnice",
+      "podtema": "slovni",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "moznosti": [
+        "h − 3",
+        "1,2h + 3",
+        "1,2 · (h − 3)",
+        "1,2h − 3",
+        "3 − 1,2h"
+      ],
+      "spravna": 3,
+      "zadani": "Petr, Jirka a Karel brigádničili na stavbě. Jirka odpracoval o 20 % více hodin než Petr. Karel odpracoval o 3 hodiny méně než Jirka. Počet hodin, které odpracoval Petr, označíme h. Kterým výrazem vyjádříš počet hodin, které odpracoval Karel?",
+      "odpoved": "1,2h − 3",
+      "reseni_kroky": [
+        "Petr odpracoval h hodin.",
+        "Jirka odpracoval o 20 % více, tedy 1,2h hodin.",
+        "Karel o 3 hodiny méně než Jirka: 1,2h − 3. Správně je D)."
+      ],
+      "cas_sekund": 100,
+      "sm2_interval": 1
+    },
+    {
+      "id": "TN2_13",
+      "tema": "rovnice",
+      "podtema": "slovni",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Petr, Jirka a Karel brigádničili na stavbě. Jirka odpracoval o 20 % více hodin než Petr. Karel odpracoval o 3 hodiny méně než Jirka. Všichni tři dohromady odpracovali 48 hodin. Kolik hodin odpracoval Petr?",
+      "odpoved": "15 hodin",
+      "reseni_kroky": [
+        "Petr h hodin, Jirka 1,2h a Karel 1,2h − 3.",
+        "Dohromady 48: h + 1,2h + 1,2h − 3 = 48, tedy 3,4h = 51.",
+        "h = 51 : 3,4 = 15 hodin. Zkouška: 15 + 18 + 15 = 48."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "TN2_14",
+      "tema": "slovni_ulohy",
+      "podtema": "pohyb",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Z města A vyjelo v 8:00 nákladní auto průměrnou rychlostí 75 km/h. O 20 minut později, v 8:20, vyjelo z města A stejným směrem osobní auto průměrnou rychlostí 100 km/h a po nějaké době nákladní auto dostihlo. Kolik minut jelo osobní auto, než dostihlo nákladní auto?",
+      "odpoved": "60 minut",
+      "reseni_kroky": [
+        "Za 20 minut (třetinu hodiny) ujelo nákladní auto náskok 75 : 3 = 25 km.",
+        "Osobní auto ho dojíždí rychlostí 100 − 75 = 25 km/h.",
+        "25 km náskoku smaže za 25 : 25 = 1 hodinu, tedy za 60 minut."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "TN2_15",
+      "tema": "slovni_ulohy",
+      "podtema": "pohyb",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Z města A vyjelo v 8:00 nákladní auto průměrnou rychlostí 75 km/h. O 20 minut později, v 8:20, vyjelo z města A stejným směrem osobní auto průměrnou rychlostí 100 km/h a po nějaké době nákladní auto dostihlo. V jaké vzdálenosti od města A osobní auto dostihlo nákladní auto? Výsledek uveď v km.",
+      "odpoved": "100 km",
+      "reseni_kroky": [
+        "Osobní auto jelo t hodin, nákladní o třetinu hodiny déle. V místě setkání ujela obě stejnou dráhu: 100 · t = 75 · (t + 1/3).",
+        "100t = 75t + 25, tedy 25t = 25 a t = 1 hodina.",
+        "Vzdálenost od města A: 100 · 1 = 100 km. Zkouška: nákladní auto jelo 80 minut, 75 + 25 = 100 km."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "TN2_16",
+      "tema": "konstrukce",
+      "podtema": "trojuhelnik_vyska",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "konstrukce_scena": {
+        "width": 330,
+        "height": 250,
+        "cm": 30,
+        "given": [
+          {
+            "t": "line",
+            "x1": 0,
+            "y1": 180,
+            "x2": 330,
+            "y2": 180
+          },
+          {
+            "t": "point",
+            "x": 60,
+            "y": 180,
+            "label": "A",
+            "dx": -6,
+            "dy": 20
+          },
+          {
+            "t": "point",
+            "x": 270,
+            "y": 180,
+            "label": "B",
+            "dx": 2,
+            "dy": 20
+          }
+        ],
+        "radii": [
+          {
+            "label": "4 cm",
+            "r": 120
+          },
+          {
+            "label": "5 cm",
+            "r": 150
+          }
+        ],
+        "targets": [
+          {
+            "x": 255,
+            "y": 60
+          },
+          {
+            "x": 75,
+            "y": 60
+          }
+        ],
+        "tolerance": 4,
+        "steps": [
+          {
+            "text": "Těžnice vede do středu strany. Najdi střed S úsečky AB: kružnice se středy A a B a poloměrem 4 cm protni a průsečíky spoj pravítkem.",
+            "draw": [
+              {
+                "t": "arc",
+                "cx": 60,
+                "cy": 180,
+                "r": 120,
+                "a1": -45,
+                "a2": 45
+              },
+              {
+                "t": "arc",
+                "cx": 270,
+                "cy": 180,
+                "r": 120,
+                "a1": 135,
+                "a2": 225
+              },
+              {
+                "t": "line",
+                "x1": 165,
+                "y1": 250,
+                "x2": 165,
+                "y2": 20
+              },
+              {
+                "t": "point",
+                "x": 165,
+                "y": 180,
+                "label": "S",
+                "dx": 8,
+                "dy": 18
+              }
+            ]
+          },
+          {
+            "text": "Výška 4 cm: bod C leží na rovnoběžce s AB. Na kolmici bodem S vyznač bod E, |SE| = 4 cm, a veď jím rovnoběžku s AB.",
+            "draw": [
+              {
+                "t": "arc",
+                "cx": 165,
+                "cy": 180,
+                "r": 120,
+                "a1": 250,
+                "a2": 290
+              },
+              {
+                "t": "point",
+                "x": 165,
+                "y": 60,
+                "label": "E",
+                "dx": 8,
+                "dy": -8
+              },
+              {
+                "t": "line",
+                "x1": 0,
+                "y1": 60,
+                "x2": 330,
+                "y2": 60
+              }
+            ]
+          },
+          {
+            "text": "Těžnice 5 cm: bod C je od S vzdálen 5 cm. Narýsuj kružnici k(S; 5 cm). Protne rovnoběžku ve dvou bodech, oba vyhovují.",
+            "draw": [
+              {
+                "t": "arc",
+                "cx": 165,
+                "cy": 180,
+                "r": 150,
+                "a1": 180,
+                "a2": 360
+              },
+              {
+                "t": "point",
+                "x": 255,
+                "y": 60,
+                "label": "C₁",
+                "dx": 8,
+                "dy": -8
+              },
+              {
+                "t": "point",
+                "x": 75,
+                "y": 60,
+                "label": "C₂",
+                "dx": -24,
+                "dy": -8
+              }
+            ]
+          }
+        ]
+      },
+      "zadani": "V rovině leží úsečka AB. Výška na stranu c trojúhelníku ABC měří 4 cm a těžnice na stranu c měří 5 cm. Označ všechny vrcholy C, které leží nad přímkou AB.",
+      "odpoved": "Dva body: průsečíky rovnoběžky s AB ve vzdálenosti 4 cm a kružnice k(S; 5 cm), kde S je střed AB.",
+      "reseni_kroky": [
+        "1. Těžnice vede do středu strany. Najdi střed S úsečky AB: kružnice se středy A a B a poloměrem 4 cm protni a průsečíky spoj pravítkem.",
+        "2. Výška 4 cm: bod C leží na rovnoběžce s AB. Na kolmici bodem S vyznač bod E, |SE| = 4 cm, a veď jím rovnoběžku s AB.",
+        "3. Těžnice 5 cm: bod C je od S vzdálen 5 cm. Narýsuj kružnici k(S; 5 cm). Protne rovnoběžku ve dvou bodech, oba vyhovují."
+      ],
+      "cas_sekund": 270,
+      "sm2_interval": 1
+    },
+    {
+      "id": "TN2_17",
+      "tema": "uhly",
+      "podtema": "osa_uhlu",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/test2/obdelnik-osy.svg",
+        "width": 340,
+        "height": 230,
+        "alt": "Obdélník KLMN, bod Y na straně MN, čárkovaně osa o1 úhlu KYL a osa o2 úhlu LKY. U vrcholu K je vyznačeno 20°, mezi osami 58°, u vrcholu L mezi LY a LM úhel α"
+      },
+      "zadani": "V obdélníku KLMN leží na straně MN bod Y. Přímka o₁ je osou úhlu KYL a přímka o₂ je osou úhlu LKY. Urči velikost úhlu α ve stupních (viz obrázek, je ilustrační).",
+      "odpoved": "26°",
+      "reseni_kroky": [
+        "Osa o₂ půlí úhel u vrcholu K: celý úhel LKY = 2 · 20° = 40°.",
+        "V trojúhelníku, který tvoří bod K, bod Y a průsečík os, je 58° vnější úhel: 58° = 20° + polovina úhlu KYL. Polovina je 38°, celý úhel KYL = 76°.",
+        "Úhel KLY = 180° − 40° − 76° = 64°. V rohu obdélníku je 90°, proto α = 90° − 64° = 26°."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
+    },
+    {
+      "id": "TN2_18",
+      "tema": "konstrukce",
+      "podtema": "kosoctverec",
+      "obtiznost": 2,
+      "dovednost": "testove",
+      "konstrukce_scena": {
+        "width": 330,
+        "height": 250,
+        "cm": 30,
+        "given": [
+          {
+            "t": "segment",
+            "x1": 158.73,
+            "y1": 65.33,
+            "x2": 171.27,
+            "y2": 184.67
+          },
+          {
+            "t": "point",
+            "x": 158.73,
+            "y": 65.33,
+            "label": "A",
+            "dx": -4,
+            "dy": -10
+          },
+          {
+            "t": "point",
+            "x": 171.27,
+            "y": 184.67,
+            "label": "C",
+            "dx": -4,
+            "dy": 22
+          }
+        ],
+        "radii": [
+          {
+            "label": "5 cm",
+            "r": 150
+          }
+        ],
+        "targets": [
+          {
+            "x": 301.72,
+            "y": 110.63
+          },
+          {
+            "x": 28.28,
+            "y": 139.37
+          }
+        ],
+        "tolerance": 4,
+        "steps": [
+          {
+            "text": "Všechny strany kosočtverce jsou stejně dlouhé. Vrchol B je tedy 5 cm od A i od C, a vrchol D také.",
+            "draw": []
+          },
+          {
+            "text": "Narýsuj kružnici k se středem A a poloměrem 5 cm.",
+            "draw": [
+              {
+                "t": "circle",
+                "cx": 158.73,
+                "cy": 65.33,
+                "r": 150
+              }
+            ]
+          },
+          {
+            "text": "Narýsuj kružnici l se středem C a poloměrem 5 cm. Protne kružnici k ve dvou bodech: to jsou vrcholy B a D.",
+            "draw": [
+              {
+                "t": "circle",
+                "cx": 171.27,
+                "cy": 184.67,
+                "r": 150
+              },
+              {
+                "t": "point",
+                "x": 301.72,
+                "y": 110.63,
+                "label": "B",
+                "dx": 8,
+                "dy": 5
+              },
+              {
+                "t": "point",
+                "x": 28.28,
+                "y": 139.37,
+                "label": "D",
+                "dx": -20,
+                "dy": 5
+              }
+            ]
+          }
+        ]
+      },
+      "zadani": "V rovině leží úsečka AC, která je úhlopříčkou kosočtverce ABCD. Strana kosočtverce měří 5 cm. Označ vrcholy B a D.",
+      "odpoved": "Průsečíky kružnic k(A; 5 cm) a l(C; 5 cm).",
+      "reseni_kroky": [
+        "1. Všechny strany kosočtverce jsou stejně dlouhé. Vrchol B je tedy 5 cm od A i od C, a vrchol D také.",
+        "2. Narýsuj kružnici k se středem A a poloměrem 5 cm.",
+        "3. Narýsuj kružnici l se středem C a poloměrem 5 cm. Protne kružnici k ve dvou bodech: to jsou vrcholy B a D."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "TN2_19",
+      "tema": "geometrie",
+      "podtema": "prostorova",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "moznosti": [
+        "o 61 cm³",
+        "o 91 cm³",
+        "o 116 cm³",
+        "o 125 cm³",
+        "o jiný objem"
+      ],
+      "spravna": 1,
+      "zadani": "Součet délek všech dvanácti hran menší krychle je 60 cm. Povrch větší krychle je o 66 cm² větší než povrch menší krychle. O kolik cm³ se liší objem větší a menší krychle?",
+      "odpoved": "o 91 cm³",
+      "reseni_kroky": [
+        "Hrana menší krychle: 60 : 12 = 5 cm. Její povrch: 6 · 5² = 150 cm², objem 5³ = 125 cm³.",
+        "Povrch větší krychle: 150 + 66 = 216 cm². Jedna stěna: 216 : 6 = 36 cm², hrana tedy 6 cm.",
+        "Objem větší krychle: 6³ = 216 cm³. Rozdíl: 216 − 125 = 91 cm³. Správně je B)."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "TN2_20",
+      "tema": "rovnice",
+      "podtema": "slovni",
+      "obtiznost": 2,
+      "dovednost": "testove",
+      "moznosti": [
+        "6",
+        "8",
+        "10",
+        "12",
+        "14"
+      ],
+      "spravna": 1,
+      "zadani": "Na dvoře pobíhají slepice a ovce, dohromady 22 zvířat. Všechna zvířata mají dohromady 60 nohou. Kolik je na dvoře ovcí?",
+      "odpoved": "8",
+      "reseni_kroky": [
+        "Počet ovcí označíme x. Slepic je 22 − x.",
+        "Ovce má 4 nohy, slepice 2: 4x + 2 · (22 − x) = 60.",
+        "4x + 44 − 2x = 60, tedy 2x = 16 a x = 8 ovcí. Zkouška: 8 · 4 + 14 · 2 = 60. Správně je B)."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "TN2_21",
+      "tema": "slovni_ulohy",
+      "podtema": "spolecna_prace",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "moznosti": [
+        "v 11:20",
+        "v 12:00",
+        "v 12:20",
+        "v 13:00",
+        "v jiný čas"
+      ],
+      "spravna": 2,
+      "zadani": "Bazén se naplní prvním přívodem za 6 hodin, druhým přívodem za 12 hodin. V 8:00 se otevřel první přívod. V 9:00 se otevřel i druhý přívod a od té doby tekly oba přívody současně až do naplnění bazénu. V kolik hodin byl bazén zcela naplněn?",
+      "odpoved": "v 12:20",
+      "reseni_kroky": [
+        "Od 8:00 do 9:00 naplní první přívod 1/6 bazénu. Zbývá 5/6.",
+        "Oba přívody naplní za hodinu 1/6 + 1/12 = 3/12 = 1/4 bazénu.",
+        "Zbytek: 5/6 : 1/4 = 20/6 hodiny = 3 hodiny 20 minut. Od 9:00 je to 12:20. Správně je C)."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "TN2_22",
+      "tema": "zlomky",
+      "podtema": "slovni_uloha",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "moznosti": [
+        "160",
+        "180",
+        "200",
+        "220",
+        "240"
+      ],
+      "spravna": 4,
+      "zadani": "Pekařství ráno napeklo koláče. Do 10:00 prodalo čtvrtinu všech koláčů. Mezi 10:00 a 12:00 prodalo dvě třetiny zbývajících koláčů. V poledne zůstalo posledních 60 koláčů. Kolik koláčů pekařství ráno napeklo?",
+      "odpoved": "240",
+      "reseni_kroky": [
+        "Počítáme odzadu. Po 10:00 se prodaly dvě třetiny zbytku, takže 60 koláčů je jedna třetina zbytku.",
+        "V 10:00 tedy zbývalo 3 · 60 = 180 koláčů.",
+        "Do 10:00 se prodala čtvrtina, 180 koláčů jsou tři čtvrtiny. Čtvrtina je 60 a všech koláčů bylo 4 · 60 = 240. Správně je E)."
+      ],
+      "cas_sekund": 180,
+      "sm2_interval": 1
+    },
+    {
+      "id": "TN2_23",
+      "tema": "slovni_ulohy",
+      "podtema": "pomer_meritko",
+      "obtiznost": 2,
+      "dovednost": "testove",
+      "tvrzeni": [
+        {
+          "text": "V nápoji je přesně o 2 litry více vody než koncentrátu.",
+          "pravda": true
+        },
+        {
+          "text": "Koncentrát tvoří přesně 30 % objemu nápoje.",
+          "pravda": false
+        },
+        {
+          "text": "Když do nápoje dolijeme další 2 litry koncentrátu, bude poměr koncentrátu a vody 1 : 1.",
+          "pravda": true
+        }
+      ],
+      "zadani": "V nádobě jsou připraveny 4 litry ovocného nápoje. Nápoj vznikl smícháním ovocného koncentrátu a vody v poměru 1 : 3 (koncentrát : voda). Rozhodni o každém tvrzení, zda je pravdivé.",
+      "odpoved": "A ; N ; A",
+      "reseni_kroky": [
+        "Poměr 1 : 3 znamená 4 díly, jeden díl je 4 : 4 = 1 litr. V nápoji je 1 litr koncentrátu a 3 litry vody. Vody je o 2 litry více, první tvrzení platí.",
+        "Koncentrát je 1 litr ze 4, to je čtvrtina = 25 %. Druhé tvrzení neplatí.",
+        "Po dolití budou 3 litry koncentrátu a 3 litry vody, poměr 3 : 3 = 1 : 1. Třetí tvrzení platí."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "TN2_24",
+      "tema": "grafy_logika",
+      "podtema": "figuralni",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/test2/rada-obrazcu.svg",
+        "width": 340,
+        "height": 96,
+        "alt": "Tři obrazce: 1, 2 a 3 tmavé čtverce, kolem nich 8, 12 a 16 světlých čtverečků"
+      },
+      "prirazeni": {
+        "nabidka": [
+          "22",
+          "35",
+          "54",
+          "64",
+          "104",
+          "115"
+        ],
+        "polozky": [
+          {
+            "text": "Kolik světlých čtverečků má 15. obrazec?",
+            "spravna": 3
+          },
+          {
+            "text": "Kolik tmavých čtverců má obrazec, který má 144 světlých čtverečků?",
+            "spravna": 1
+          },
+          {
+            "text": "Kolik čtverců a čtverečků (tmavých i světlých) má dohromady 20. obrazec?",
+            "spravna": 4
+          }
+        ]
+      },
+      "zadani": "První obrazec je tvořen jedním tmavým čtvercem a osmi světlými čtverečky, druhý obrazec dvěma tmavými čtverci a dvanácti světlými čtverečky, třetí obrazec třemi tmavými čtverci a šestnácti světlými čtverečky. Přiřaď ke každé otázce odpovídající výsledek (A–F).",
+      "odpoved": "1–D ; 2–B ; 3–E",
+      "reseni_kroky": [
+        "S každým dalším obrazcem přibude 1 tmavý čtverec a 4 světlé čtverečky. Obrazec číslo n má n tmavých a 4 · n + 4 světlých. 15. obrazec: 4 · 15 + 4 = 64 (D).",
+        "144 světlých: 4 · n + 4 = 144, tedy 4 · n = 140 a n = 35 tmavých (B).",
+        "20. obrazec: 20 tmavých a 4 · 20 + 4 = 84 světlých, dohromady 104 (E)."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1
     }
   ]
 }

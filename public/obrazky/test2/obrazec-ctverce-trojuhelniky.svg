@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 150" width="330" height="150" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Obrazec: čtverec, rovnostranný trojúhelník, obdélník, rovnostranný trojúhelník a čtverec, sousední útvary mají společnou stranu</title>
+  <rect x="0" y="0" width="330" height="150" fill="#ffffff"/>
+  <polygon points="90,80 60.32,117.72 22.6,88.04 52.28,50.32" fill="#EEF4FB" stroke="#0D1B3E" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="90,80 60.32,117.72 107.83,124.57" fill="#FFF4DC" stroke="#0D1B3E" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="90,80 223.7,26.52 241.53,71.09 107.83,124.57" fill="#EEF4FB" stroke="#0D1B3E" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="241.53,71.09 271.21,33.37 223.7,26.52" fill="#FFF4DC" stroke="#0D1B3E" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="241.53,71.09 271.21,33.37 308.93,63.05 279.25,100.77" fill="#EEF4FB" stroke="#0D1B3E" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>

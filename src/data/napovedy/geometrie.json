@@ -3669,5 +3669,58 @@
    "ok": "Ano: 9 · 5 : 3 = 15 cm³.",
    "chyba": "Jehlan má třetinu objemu hranolu: obsah podstavy · výška : 3."
   }
+ },
+ "TN2_09": {
+  "kam": "Ptáme se jen na obvod kruhu. Najdi v zadání údaj, který k němu stačí.",
+  "svit": [
+   "průměru 20 cm"
+  ],
+  "zkus": {
+   "otazka": "Jaký obvod má kruh o průměru 10 cm? (π = 3,14)",
+   "moznosti": [
+    "31,4 cm",
+    "62,8 cm",
+    "78,5 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 3,14 · 10 = 31,4 cm.",
+   "chyba": "Obvod je π krát průměr. Když máš poloměr, je to 2 · π · r."
+  }
+ },
+ "TN2_10": {
+  "kam": "Druhou stranu obdélníku neznáš. Všimni si, co je úhlopříčka obdélníku v kruhu.",
+  "svit": [
+   "průměru 20 cm",
+   "kratší strana měří 12 cm"
+  ],
+  "zkus": {
+   "otazka": "Obdélník má úhlopříčku 10 cm a jednu stranu 6 cm. Jak dlouhá je druhá?",
+   "moznosti": [
+    "4 cm",
+    "8 cm",
+    "16 cm"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 100 − 36 = 64 a √64 = 8.",
+   "chyba": "Úhlopříčka je přepona: odečti druhé mocniny a výsledek odmocni."
+  }
+ },
+ "TN2_19": {
+  "kam": "Začni menší krychlí: z hran zjisti její hranu, pak povrch. Teprve potom přejdi k větší.",
+  "svit": [
+   "dvanácti hran menší krychle je 60 cm",
+   "o 66 cm²"
+  ],
+  "zkus": {
+   "otazka": "Krychle má povrch 54 cm². Jak dlouhá je její hrana?",
+   "moznosti": [
+    "3 cm",
+    "9 cm",
+    "6 cm"
+   ],
+   "spravna": 0,
+   "ok": "Ano: jedna stěna 54 : 6 = 9 cm², hrana 3 cm.",
+   "chyba": "Povrch tvoří 6 stejných stěn. Vyděl šesti a výsledek odmocni."
+  }
  }
 }

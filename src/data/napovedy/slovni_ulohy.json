@@ -6049,5 +6049,79 @@
    "ok": "Ano: 200 · 1,1 · 0,9 = 198 Kč.",
    "chyba": "Snížení je z vyšší ceny, proto ubere víc."
   }
+ },
+ "TN2_14": {
+  "kam": "Spočítej, jaký náskok má nákladní auto v 8:20 a o kolik km se k němu osobní auto přiblíží za hodinu.",
+  "svit": [
+   "O 20 minut později",
+   "75 km/h",
+   "100 km/h"
+  ],
+  "zkus": {
+   "otazka": "Náskok je 10 km, rychlejší jede o 20 km/h víc. Za jak dlouho dojede pomalejšího?",
+   "moznosti": [
+    "za 2 hodiny",
+    "za 30 minut",
+    "za 20 minut"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 10 : 20 = půl hodiny.",
+   "chyba": "Vyděl náskok rozdílem rychlostí."
+  }
+ },
+ "TN2_15": {
+  "kam": "V místě setkání ujela obě auta od města A stejně daleko. Z toho sestav rovnici.",
+  "svit": [
+   "stejným směrem",
+   "dostihlo"
+  ],
+  "zkus": {
+   "otazka": "Auto jede t hodin, kolo vyjelo o 1 hodinu dřív. Jak dlouho jede kolo?",
+   "moznosti": [
+    "t − 1",
+    "t + 1",
+    "t"
+   ],
+   "spravna": 1,
+   "ok": "Ano: kdo vyjel dřív, jede déle.",
+   "chyba": "Kdo vyjel dřív, je na cestě déle: k času auta hodinu přičti."
+  }
+ },
+ "TN2_21": {
+  "kam": "Spočítej, jakou část bazénu naplní každý přívod za 1 hodinu. První hodinu teče jen jeden.",
+  "svit": [
+   "za 6 hodin",
+   "za 12 hodin",
+   "V 9:00 se otevřel i druhý přívod"
+  ],
+  "zkus": {
+   "otazka": "Dva stejné přívody naplní nádrž každý sám za 4 hodiny. Jakou část naplní oba za hodinu?",
+   "moznosti": [
+    "čtvrtinu",
+    "polovinu",
+    "osminu"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 1/4 + 1/4 = 1/2.",
+   "chyba": "Každý naplní za hodinu čtvrtinu. Obě části sečti."
+  }
+ },
+ "TN2_23": {
+  "kam": "Zjisti, na kolik dílů se nápoj dělí a kolik litrů je jeden díl. Pak ověř každé tvrzení zvlášť.",
+  "svit": [
+   "4 litry",
+   "v poměru 1 : 3"
+  ],
+  "zkus": {
+   "otazka": "12 litrů se dělí v poměru 1 : 5. Kolik je jeden díl?",
+   "moznosti": [
+    "2 litry",
+    "6 litrů",
+    "2,4 litru"
+   ],
+   "spravna": 0,
+   "ok": "Ano: dílů je 6 a 12 : 6 = 2.",
+   "chyba": "Nejdřív sečti díly: 1 + 5."
+  }
  }
 }

@@ -3931,5 +3931,57 @@
    "ok": "Ano: $x^{2} + x - 3x - 3$.",
    "chyba": "Každý člen první závorky násobí každý člen druhé."
   }
+ },
+ "TN2_04": {
+  "kam": "Je to druhá mocnina dvojčlenu. Nezapomeň na prostřední člen a na jeho znaménko.",
+  "svit": [
+   "−3n + 4"
+  ],
+  "zkus": {
+   "otazka": "Jaký je prostřední člen v (−2n + 5)²?",
+   "moznosti": [
+    "10n",
+    "−20n",
+    "20n"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2 · (−2n) · 5 = −20n.",
+   "chyba": "Prostřední člen je dvakrát první krát druhý, i se znaménkem."
+  }
+ },
+ "TN2_05": {
+  "kam": "Oba členy jsou druhé mocniny a je mezi nimi minus. Najdi vzorec, který tak vypadá.",
+  "svit": [
+   "25x² − 9y²"
+  ],
+  "zkus": {
+   "otazka": "Rozlož: 4x² − 49",
+   "moznosti": [
+    "(2x − 7)(2x + 7)",
+    "(2x − 7)²",
+    "(4x − 7)(4x + 7)"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 4x² = (2x)² a 49 = 7².",
+   "chyba": "Najdi, čeho je každý člen druhou mocninou, a použij a² − b² = (a − b)(a + b)."
+  }
+ },
+ "TN2_06": {
+  "kam": "Uprav zvlášť druhou mocninu a zvlášť součin. Součin nech v závorce, než před něj napíšeš minus.",
+  "svit": [
+   "(3x − 4)²",
+   "(2x + 1) · (4x − 3)"
+  ],
+  "zkus": {
+   "otazka": "Odstraň závorku: 10 − (3x − 2)",
+   "moznosti": [
+    "8 − 3x",
+    "12 − 3x",
+    "12 + 3x"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 10 − 3x + 2 = 12 − 3x.",
+   "chyba": "Minus před závorkou změní znaménko u obou členů."
+  }
  }
 }

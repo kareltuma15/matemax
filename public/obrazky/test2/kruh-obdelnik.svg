@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 224" width="230" height="224" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Kruh o průměru 20 cm, v něm čárkovaně obdélník s vrcholy na hranici kruhu, kratší strana obdélníku měří 12 cm</title>
+  <rect x="0" y="0" width="230" height="224" fill="#ffffff"/>
+  <circle cx="115" cy="112" r="100" fill="#E2E8F0" stroke="#0D1B3E" stroke-width="2"/>
+  <polygon points="195,172 35,172 35,52 195,52" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6 4"/>
+  <line x1="35" y1="172" x2="195" y2="52" stroke="#2F6EA5" stroke-width="1.6"/>
+  <circle cx="115" cy="112" r="2.6" fill="#0D1B3E"/>
+  <text x="123" y="130" font-size="13" font-weight="600" font-style="italic" fill="#0D1B3E" text-anchor="middle">S</text>
+  <text x="81" y="130" font-size="13" font-weight="600" fill="#2F6EA5" text-anchor="middle" transform="rotate(-36.87 81 130)">20 cm</text>
+  <text x="189" y="126" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="end">12 cm</text>
+</svg>
