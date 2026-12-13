@@ -10,7 +10,9 @@ import { HexIkona, HlavickaZnacky } from "@/components/HexIkona";
 import { supabase } from "@/lib/supabase";
 import { reportDbError } from "@/lib/db-error";
 import { usePremium } from "@/lib/premium";
-import { vokativ } from "@/lib/vokativ";
+import { navrhJmena, vokativ } from "@/lib/vokativ";
+import { OtazkaNaJmeno, UpravaJmena } from "@/components/JmenoZaka";
+import { hotovoUloh, nactiRozdelanou } from "@/lib/diag-rozdelana";
 import { getDaysUntilCermat } from "@/lib/cermat-date";
 import { urovenZXP, dalsiVelkaOdmena } from "@/lib/urovne";
 import { krystaly } from "@/lib/sbirka";
@@ -126,7 +128,10 @@ interface Props {
 export default function Domov({ session, trida, xp, streak, diagDone }: Props) {
   const { isPremium } = usePremium();
   const meta = (session.user.user_metadata ?? {}) as Record<string, string>;
-  const jmeno = meta.first_name || (meta.full_name ?? meta.name ?? "").split(" ")[0] || emailNaJmeno(session.user.email ?? "");
+  const [noveJmeno, setNoveJmeno] = useState<string | null>(null); // právě změněné (účet v session se obnoví až po chvíli)
+  const [upravaJmena, setUpravaJmena] = useState(false);
+  const [diagHotovo, setDiagHotovo] = useState(0); // kolik úloh rozdělané diagnostiky už je hotových
+  const jmeno = noveJmeno || meta.first_name || (meta.full_name ?? meta.name ?? "").split(" ")[0] || emailNaJmeno(session.user.email ?? "");
   const dni = trida === 5 ? dnyDo(TERMIN_5) : getDaysUntilCermat();
   const uroven = urovenZXP(xp);
   const dalsiOdmena = dalsiVelkaOdmena(trida, uroven.n);
@@ -164,6 +169,8 @@ export default function Domov({ session, trida, xp, streak, diagDone }: Props) {
   useEffect(() => {
     function nacti() {
       setDiagHotova((d) => d || localStorage.getItem("matemax-diag-done") === "1");
+      const rozdelana = nactiRozdelanou(trida);
+      setDiagHotovo(rozdelana ? hotovoUloh(rozdelana) : 0);
       setTrenink(dnesniTrenink(trida, isPremium));
       setVyvoj(nactiVyvoj(trida));
       setTyden(tentoTyden());
@@ -248,7 +255,10 @@ export default function Domov({ session, trida, xp, streak, diagDone }: Props) {
         <div className="contents lg:flex lg:flex-col lg:gap-6 lg:min-w-0">
           <HlavickaZnacky>
             <div className="flex items-center justify-between gap-4">
-              <p className="text-sm lg:text-base" style={{ color: "#D9D8FE" }}>{jmeno ? `Ahoj, ${vokativ(jmeno)}!` : "Ahoj!"}</p>
+              <p className="text-sm lg:text-base flex items-center gap-0.5 min-w-0" style={{ color: "#D9D8FE" }}>
+                <span className="truncate" data-testid="domov-pozdrav">{jmeno ? `Ahoj, ${vokativ(jmeno)}!` : "Ahoj!"}</span>
+                <button type="button" onClick={() => setUpravaJmena(true)} className="shrink-0 w-11 h-11 -my-3 flex items-center justify-center text-sm" aria-label="Změnit jméno" title="Změnit jméno" data-testid="domov-zmenit-jmeno">✏️</button>
+              </p>
               <div className="hidden lg:flex gap-2 shrink-0 mr-16">
                 <span className="px-3 py-1.5 rounded-xl text-sm font-bold" style={{ background: "rgba(255,255,255,.1)" }}>🔥 {streak} {streak === 1 ? "den" : streak >= 2 && streak <= 4 ? "dny" : "dní"} v řadě</span>
                 <Link href="/sbirka" className="px-3 py-1.5 rounded-xl text-sm font-bold flex items-center gap-1.5" style={{ background: "rgba(255,255,255,.1)" }} data-testid="domov-krystaly"><i className="hx-krystal" aria-hidden="true" /> {sbirkaNactena ? krystaly(sbirka) : "…"} krystalů</Link>
@@ -271,6 +281,11 @@ export default function Domov({ session, trida, xp, streak, diagDone }: Props) {
               </Link>
             </div>
           </HlavickaZnacky>
+
+          {upravaJmena && <UpravaJmena jmeno={noveJmeno ?? meta.first_name ?? ""} prijmeni={meta.last_name ?? ""} onZavrit={() => setUpravaJmena(false)} onUlozeno={(j) => { setNoveJmeno(j); setUpravaJmena(false); }} />}
+          {!noveJmeno && meta.first_name && !meta.jmeno_potvrzeno && navrhJmena(meta.first_name) && (
+            <OtazkaNaJmeno ted={meta.first_name} navrh={navrhJmena(meta.first_name) as string} prijmeni={meta.last_name ?? ""} onHotovo={setNoveJmeno} />
+          )}
 
           <SouhlasRodice g5={g5} />
 
@@ -352,15 +367,17 @@ export default function Domov({ session, trida, xp, streak, diagDone }: Props) {
               </div>
               <div className="p-4 lg:p-6 flex flex-col gap-3">
                 <span className="text-xs font-extrabold uppercase tracking-wider" style={{ color: "#5B55D6" }}>Začni tady</span>
-                <h2 className="text-[21px] lg:text-[26px] font-extrabold leading-tight" style={{ color: "#0D1B3E" }}>Krátká diagnostika</h2>
+                <h2 className="text-[21px] lg:text-[26px] font-extrabold leading-tight" style={{ color: "#0D1B3E" }}>{diagHotovo > 0 ? "Dokonči diagnostiku" : "Vstupní diagnostika"}</h2>
                 <p className="text-sm lg:text-base" style={{ color: "#5F6982" }}>
-                  {g5
-                    ? "Krátký test ze všech osmi okruhů, asi 15 minut. Podle něj ti ukážeme, čím začít."
-                    : "Pár příkladů z každého tématu. Zjistí, kde máš mezery, a podle toho ti appka vybere trénink."}
+                  {diagHotovo > 0
+                    ? `Hotovo máš ${diagHotovo} z 16. Pokračuješ další úlohou, nic se neztratilo.`
+                    : g5
+                    ? "Dvě úlohy z každého z osmi okruhů, asi 25 minut. Podle nich ti ukážeme, čím začít."
+                    : "Dva příklady z každého tématu, asi 25 minut. Zjistí, kde máš mezery, a podle toho ti appka vybere trénink."}
                 </p>
                 <div className="flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-5">
                   <Link href="/diagnostika" data-testid={g5 ? "diagnostika-5-odkaz" : "diagnostika-odkaz"} className={hlavniTlacitko} style={{ background: "#F5A623", color: "#0D1B3E" }}>
-                    Spustit diagnostiku
+                    {diagHotovo > 0 ? "Pokračovat" : "Spustit diagnostiku"}
                   </Link>
                   <Link href="/trenink" className="text-center text-sm font-semibold mm-odkaz" style={{ color: "#4741B8" }}>Raději hned trénovat</Link>
                 </div>

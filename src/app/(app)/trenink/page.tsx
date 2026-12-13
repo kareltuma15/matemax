@@ -427,12 +427,14 @@ function TreningPageInner() {
   const [vybraneTema, setVybraneTema] = useState<string | null>(urlVyber);
   const [rezimFilter, setRezimFilter]   = useState<"chyby" | "sm2" | null>(urlRezim);
   // Log odpovědí: každá nová sada úloh = nová sada v logu, režim podle toho, co žák trénuje
-  const sadaKlic = sessionIds.join(",");
+  // Klíč = první úloha: přizpůsobivý trénink při změně úrovně vymění zbývající úlohy, ale sada je pořád stejná
+  // (do 13. 12. 2026 se tím jedna sada v logu rozpadla na několik krátkých a admin ukazoval samé nedokončené).
+  const sadaKlic = sessionIds[0] ?? "";
   useEffect(() => {
-    if (!sadaKlic) return;
+    if (!sadaKlic || done) return;
     nastavRezim(urlBoss ? "boss" : rezimFilter === "chyby" ? "chyby" : rezimFilter === "sm2" ? "opakovani" : "trenink");
-    return () => ukonciRezim();
-  }, [sadaKlic, rezimFilter, urlBoss]);
+  }, [sadaKlic, rezimFilter, urlBoss, done]);
+  useEffect(() => () => ukonciRezim(), []);
   const [wrongAnswers, setWrongAnswers] = useState<WrongAnswer[]>([]);
   const [streakMilestone, setStreakMilestone] = useState<{ streak: number; xpBonus: number } | null>(null);
   const [progressMilestone, setProgressMilestone] = useState<{ count: number; xpBonus: number } | null>(null);

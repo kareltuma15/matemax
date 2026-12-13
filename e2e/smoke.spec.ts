@@ -15,10 +15,10 @@ for (const route of PUBLIC_ROUTES) {
   });
 }
 
-// Registrace: jedno nepovinné pole „Jak ti říkat?“ místo jména a příjmení; e-mail a heslo zůstávají povinné.
+// Registrace: jedno nepovinné pole „Tvoje křestní jméno“ místo jména a příjmení; e-mail a heslo zůstávají povinné.
 test("registrace má jedno nepovinné pole jména (ne jméno a příjmení)", async ({ page }) => {
   await page.goto("/registrace");
-  const name = page.getByLabel(/Jak ti říkat/);
+  const name = page.getByLabel(/Tvoje křestní jméno/);
   await expect(name).toBeVisible();
   await expect(name).not.toHaveAttribute("required", "");
   await expect(page.getByText("Příjmení")).toHaveCount(0);

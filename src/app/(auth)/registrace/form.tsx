@@ -1,4 +1,5 @@
 "use client";
+import { navrhJmena } from "@/lib/vokativ";
 import { MamKodZTestu } from "@/components/hexik/KodZTestu";
 
 import { useState, useEffect, useRef } from "react";
@@ -17,7 +18,7 @@ import { dokonciRegistraci, ulozCekajici } from "@/lib/registrace-dokonceni";
 export default function RegistraceForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [name, setName]             = useState(""); // „Jak ti říkat?“ (nepovinné)
+  const [name, setName]             = useState(""); // křestní jméno (nepovinné)
   // 5. nebo 9. třída (povinné). Z osobního QR testu nanečisto přijde předvyplněná (?trida=5|9).
   const [trida, setTrida]           = useState<Trida | null>(() => { const t = searchParams.get("trida"); return t === "5" ? 5 : t === "9" ? 9 : null; });
   const [email, setEmail]           = useState("");
@@ -95,7 +96,7 @@ export default function RegistraceForm() {
       email,
       password,
       options: {
-        // Jedno pole „Jak ti říkat?“ — ukládá se jako křestní jméno i celé jméno (zbytek aplikace čte oboje).
+        // Jedno pole na křestní jméno — ukládá se jako křestní jméno i celé jméno (zbytek aplikace čte oboje).
         data: {
           first_name: callName,
           full_name: callName || undefined,
@@ -223,7 +224,7 @@ export default function RegistraceForm() {
         </div>
 
         <div className="flex flex-col gap-1">
-          <label htmlFor="reg-name" className="text-xs font-medium text-slate-500">Jak ti říkat? <span className="font-normal text-slate-400">(nepovinné)</span></label>
+          <label htmlFor="reg-name" className="text-xs font-medium text-slate-500">Tvoje křestní jméno <span className="font-normal text-slate-400">(nepovinné)</span></label>
           <input
             id="reg-name"
             type="text"
@@ -231,9 +232,17 @@ export default function RegistraceForm() {
             onChange={(e) => setName(e.target.value)}
             maxLength={40}
             autoComplete="given-name"
-            placeholder="Tomáš"
+            placeholder="třeba Ema nebo Tomáš"
+            aria-describedby="reg-name-popis"
             className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-indigo-400 transition-colors"
           />
+          {navrhJmena(name) ? (
+            <button type="button" onClick={() => setName(navrhJmena(name) ?? name)} className="self-start min-h-11 px-3 rounded-xl text-sm font-semibold" style={{ background: "#EBEAFE", color: "#312E81" }} data-testid="reg-name-navrh">
+              Jmenuješ se {navrhJmena(name)}? Klepni a opravíme to.
+            </button>
+          ) : (
+            <span id="reg-name-popis" className="text-xs text-slate-500">Napiš ho tak, jak si ho píšeš na sešit. Můžeš ho kdykoli změnit.</span>
+          )}
         </div>
 
         <div className="flex flex-col gap-1">

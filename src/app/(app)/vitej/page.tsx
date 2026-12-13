@@ -191,7 +191,7 @@ export default function VitejPage() {
         {/* Info karty */}
         <div className="grid grid-cols-3 gap-2 w-full">
           {(trida === 5
-            ? [["⏱️", "15 minut", "diagnostika"], ["📚", "8 okruhů", "5. třída"], ["🎯", "Výsledek", "ihned"]]
+            ? [["⏱️", `${DIAGNOSTIC_MINUTES} minut`, "diagnostika"], ["📚", "8 okruhů", "5. třída"], ["🎯", "Výsledek", "ihned"]]
             : [["⏱️", `${DIAGNOSTIC_MINUTES} minut`, "diagnostika"], ["📚", "9 témat", "CERMAT"], ["🎯", "Výsledek", "ihned"]]
           ).map(([icon, title, sub]) => (
             <div

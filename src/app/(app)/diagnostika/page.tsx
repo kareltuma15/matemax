@@ -21,6 +21,8 @@ import Diagnostika5 from "@/components/Diagnostika5";
 import TadyZacnes from "@/components/diagnostika/TadyZacnes";
 import { ulozUrovneZDiagnostiky, urovenZDiagnostiky } from "@/lib/adaptivni";
 import { nastavRezim, ukonciRezim } from "@/lib/odpovedi-log";
+import PokracovaniDiag from "@/components/diagnostika/PokracovaniDiag";
+import { hotovoUloh, nactiRozdelanou, smazRozdelanou, ulozRozdelanou } from "@/lib/diag-rozdelana";
 
 const CARDS_KEY = "matemax-cards";
 const SEED_PER_WEAK_TOPIC = 10; // kolik nejlehčích karet přidáme pro každé slabé téma
@@ -116,10 +118,13 @@ function DiagnostikaPage() {
   useEffect(() => { nastavRezim("diagnostika"); return () => ukonciRezim(); }, []);
   const router = useRouter();
   const [alreadyDone, setAlreadyDone] = useState(false);
-  const [stepIdx, setStepIdx] = useState(0);
-  const [phase, setPhase] = useState<0 | 1>(0); // 0 = 1. otázka tématu (L2), 1 = adaptivní 2. otázka
-  const [firstCorrect, setFirstCorrect] = useState(false);
-  const [results, setResults] = useState<Record<string, { correct: number; total: number }>>({});
+  // Rozdělaná diagnostika z minula (komponenta běží jen v prohlížeči, až je známá třída)
+  const [rozdelana] = useState(() => (localStorage.getItem("matemax-diag-done") === "1" ? null : nactiRozdelanou(9, STEPS.length)));
+  const [pokracovani, setPokracovani] = useState(rozdelana ? hotovoUloh(rozdelana) : 0);
+  const [stepIdx, setStepIdx] = useState(rozdelana?.stepIdx ?? 0);
+  const [phase, setPhase] = useState<0 | 1>(rozdelana?.phase ?? 0); // 0 = 1. otázka tématu (L2), 1 = adaptivní 2. otázka
+  const [firstCorrect, setFirstCorrect] = useState(rozdelana?.firstCorrect ?? false);
+  const [results, setResults] = useState<Record<string, { correct: number; total: number }>>(rozdelana?.results ?? {});
   const [finished, setFinished] = useState(false);
   const [showPlanModal, setShowPlanModal] = useState(false);
 
@@ -151,7 +156,13 @@ function DiagnostikaPage() {
   const current = phase === 0 ? questionFor(tema, 2) : questionFor(tema, firstCorrect ? 3 : 1);
   const currentIdx = stepIdx * QUESTIONS_PER_STEP + phase;
 
+  function zacitZnovu() {
+    smazRozdelanou();
+    setPokracovani(0); setStepIdx(0); setPhase(0); setFirstCorrect(false); setResults({});
+  }
+
   function finalize(finalResults: Record<string, { correct: number; total: number }>) {
+    smazRozdelanou();
     localStorage.setItem("matemax-diag-results", JSON.stringify(finalResults));
     localStorage.setItem("matemax-diag-done", "1");
 
@@ -181,6 +192,7 @@ function DiagnostikaPage() {
     if (phase === 0) {
       setFirstCorrect(correct);
       setPhase(1);
+      ulozRozdelanou({ trida: 9, stepIdx, phase: 1, firstCorrect: correct, results });
       return;
     }
     // 2. otázka tématu → skóre 0–3 (viz komentář u QUESTIONS_PER_STEP)
@@ -191,6 +203,7 @@ function DiagnostikaPage() {
     if (stepIdx + 1 >= STEPS.length) {
       finalize(nextResults);
     } else {
+      ulozRozdelanou({ trida: 9, stepIdx: stepIdx + 1, phase: 0, firstCorrect: false, results: nextResults });
       setStepIdx((i) => i + 1);
       setPhase(0);
       setFirstCorrect(false);
@@ -252,8 +265,10 @@ function DiagnostikaPage() {
         </h2>
         <p className="text-sm text-slate-500">
           16 otázek, 2 z každého tématu. Test se přizpůsobuje: když odpovíš správně, dostaneš těžší úlohu ve stylu přijímaček, když ne, lehčí. Díky tomu zjistíme, kde přesně stojíš.
+          Zabere asi 25 minut. Klidně skonči uprostřed, příště budeš pokračovat.
         </p>
       </div>
+      {pokracovani > 0 && <PokracovaniDiag hotovo={pokracovani} celkem={TOTAL_QUESTIONS} onZnovu={zacitZnovu} />}
 
       {/* Step indicator — viditelný progress bar (8 kroků po 2 otázkách) */}
       <div className="flex flex-col gap-3">
