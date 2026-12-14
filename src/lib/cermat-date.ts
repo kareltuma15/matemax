@@ -1,5 +1,6 @@
-const MONTH = 3; // April (0-indexed)
-const DAY = 17;
+/** První řádný termín čtyřletých oborů: 12. 4. 2027 (fakt jpz_2027 v kokpitu). Každý rok zkontrolovat. */
+const MONTH = 3; // duben (od nuly)
+const DAY = 12;
 
 export function getDaysUntilCermat(): number {
   const now = new Date();

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Plán z testu na Domově</title>
+<meta name="claude:search" content="Návrh úprav aplikace MateMax po testu nanečisto: Domov v telefonu dnes a nově vedle sebe, karta v Testech, text e-mailu pro žáka a pravidla, kdy se pošle. Na konci otázky k rozhodnutí.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1228);--ink:light-dark(#0d1b3e,#eef0fb);--tl:light-dark(#4d5875,#b3bbd6);--fi:light-dark(#ebeafe,#1b1a3d);--dr:light-dark(#d9ddea,#2a3456);--f:light-dark(#4741b8,#a7a3fa)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(34px,5vw,64px) max(5vw,16px)}.in{max-width:1120px;margin:auto}.fi{background:var(--fi)}
+h1{font-size:clamp(32px,4.8vw,50px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;max-width:17em}
+h2{font-size:clamp(23px,3vw,30px);line-height:1.15;font-weight:800;margin:0 0 12px;text-wrap:balance}
+p{margin:0 0 12px;max-width:64ch}ul,ol{padding-left:22px;margin:0}li{margin:9px 0;max-width:62ch}
+.dva{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(28px,5vw,60px);align-items:start}
+.tel{width:100%;max-width:370px;margin:auto;background:#0d1b3e;border-radius:38px;padding:11px;color-scheme:light}
+.ob{background:#eef1f8;color:#0d1b3e;border-radius:28px;overflow:hidden;font-size:15px;line-height:1.45;padding:12px;display:grid;gap:12px}
+.hl{background:#0d1b3e;color:#fff;border-radius:18px;padding:14px 16px}.hl b{display:block;font-size:21px;line-height:1.2}.hl span{font-size:14px;color:#d9d8fe}
+.k{background:#fff;border-radius:18px;padding:16px;border:1px solid #e2e6f0}.k h3{margin:2px 0 6px;font-size:20px;line-height:1.2;font-weight:800}.k p{margin:0 0 10px;font-size:14.5px;color:#4d5875}
+.or{border:2px solid #f5a623}.ru{border:2px solid #c2255c}
+.mt{font-size:13px;font-weight:800;color:#8a5200}.ru .mt{color:#a61e4d}
+.cta{display:grid;place-items:center;min-height:48px;border-radius:15px;font-weight:800;background:#f5a623;color:#0d1b3e;text-align:center;padding:8px}
+.odk{display:block;text-align:center;font-weight:600;font-size:14.5px;color:#4741b8;padding:12px 0 0}
+.r{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:14.5px;margin:11px 0}.r i{grid-column:1/-1;height:8px;border-radius:5px;background:#e4e8f2;overflow:hidden}.r u{display:block;height:100%;background:#5b55d6}.r b{font-variant-numeric:tabular-nums}
+.da{background:#fff1dc;color:#7a4a00;border-radius:12px;padding:9px 12px;font-size:14px;font-weight:600;margin:0 0 12px}
+figure{margin:0}figcaption{max-width:370px;margin:16px auto 0;font-size:15.5px;color:var(--tl)}figcaption b{display:block;color:var(--ink);font-size:20px;margin-bottom:4px}
+.em{max-width:520px;margin:auto;background:#fff;color:#0d1b3e;color-scheme:light;border-radius:22px;overflow:hidden;border:1px solid #d9ddea}
+.em .z{padding:14px 20px;border-bottom:1px solid #e2e6f0;font-size:14.5px;color:#4d5875}.em .z b{display:block;font-size:17px;color:#0d1b3e}
+.em .o{background:#f1f0ff;display:grid;place-items:center;padding-top:14px}.em img{width:170px;height:170px;display:block}
+.em .t{padding:20px}.em h3{font-size:23px;line-height:1.15;margin:0 0 10px}.em ul{margin:0 0 12px}.em li{margin:4px 0}
+.em .pa{font-size:13.5px;color:#5f6982;margin:16px 0 0}
+.ot{display:grid;gap:22px}.ot div{border-top:2px solid var(--dr);padding-top:16px}.ot b{font-size:19px;display:block;margin-bottom:4px}.ot em{font-style:normal;font-weight:600;color:var(--f)}
+.m{font-size:14.5px;color:var(--tl)}
+</style></head><body>
+<section class="band fi"><div class="in">
+<h1>Po testu nanečisto má Domov začínat plánem</h1>
+<p>Žák, kterému dorazil výsledek testu, dnes na Domově vidí dvě stejně velká tlačítka. Druhé ho může poslat na téma, které mu v testu šlo.</p>
+<div class="dva" style="margin-top:30px">
+<figure><div class="tel"><div class="ob">
+<div class="hl"><span>Ahoj, Tomáši!</span><b>Do přijímaček zbývá 120 dní</b></div>
+<div class="k or"><span class="mt">Plán po 2. testu nanečisto (12. 12.)</span><h3>Geometrie, Slovní úlohy: Pohyb, Konstrukční úlohy</h3><p>Geometrie 0 / 10 správně<br>Slovní úlohy 0 / 10 správně<br>Konstrukční úlohy 0 / 10 správně</p><div class="cta">Trénovat podle plánu</div></div>
+<div class="k ru"><span class="mt">Dnešní trénink</span><h3>Zlomky: Sčítání a odčítání</h3><p>7 příkladů, asi 8 minut<br>Nové téma, začneme od základu.</p><div class="cta">Pokračovat</div></div>
+</div></div><figcaption><b>Dnes</b>Tomáš měl ze zlomků v testu 6 bodů ze 6. Appka mu přesto nabízí zlomky od základu, protože výběr tréninku výsledek testu nečte.</figcaption></figure>
+<figure><div class="tel"><div class="ob">
+<div class="hl"><span>Ahoj, Tomáši!</span><b>Do přijímaček zbývá 120 dní</b></div>
+<div class="k or"><span class="mt">Tvůj plán z testu 12. 12.</span><h3>Dnes: Geometrie</h3><p>V testu 2 z 9 bodů. Tady můžeš získat nejvíc.</p><div class="da">Prvních 10 příkladů máš po testu zdarma.</div><div class="cta">Začít, 10 příkladů</div>
+<div style="margin-top:18px"><div class="r"><b>Geometrie</b><b>0 z 10</b><i><u style="width:2%"></u></i></div><div class="r"><span>Slovní úlohy: Pohyb</span><b>0 z 10</b><i><u style="width:2%"></u></i></div><div class="r"><span>Konstrukční úlohy</span><b>0 z 10</b><i><u style="width:2%"></u></i></div></div>
+<p style="margin:12px 0 0">Plán splníš 10 správnými odpověďmi v každém tématu. Další test je 9. 1.</p><span class="odk">Vybrat jiné téma</span></div>
+</div></div><figcaption><b>Nově</b>Jedna karta a jedno tlačítko. Začíná se tématem, kde v testu uteklo nejvíc bodů. Po deseti správných odpovědích přijde na řadu další.</figcaption></figure>
+</div>
+<p class="m" style="margin-top:26px">Tomáš a jeho body jsou vymyšlený příklad. Dnešní stav jsem ověřil přímo v appce.</p>
+</div></section>
+
+<section class="band"><div class="in dva">
+<div><h2>Co se v appce změní</h2>
+<ul>
+<li><b>Dokud plán běží,</b> je na Domově jen on. Karta „Dnešní trénink“ se schová.</li>
+<li><b>Po splnění plánu</b> se „Dnešní trénink“ vrátí a bude vybírat i podle testu. Téma, které žák v testu zvládl, přeskočí.</li>
+<li><b>V Testech</b> se u diagnostiky objeví „Nahradil ji tvůj test“. Doporučený krok bude cvičný test. Diagnostiku si žák může udělat dál, když chce.</li>
+<li><b>Žák bez testu</b> uvidí všechno jako dnes, včetně diagnostiky.</li>
+<li>Platí pro 5. i 9. třídu, každá se svými tématy.</li>
+</ul></div>
+<figure><div class="tel"><div class="ob">
+<div class="k"><span class="mt" style="color:#14753a">Hotovo</span><h3>Zjisti, kde jsi</h3><p>Nahradil ji tvůj test nanečisto 12. 12.: 24 z 50 bodů.</p><span class="odk" style="text-align:left;padding:0">Přesto udělat diagnostiku</span></div>
+<div class="k" style="border:2px solid #2e6da4"><span class="mt" style="color:#1f5688">Doporučujeme teď</span><h3>Cvičný test</h3><p>Tři témata z tvého plánu máš předvybraná. 6 úloh, 25 minut.</p><div class="cta" style="background:#1f5688;color:#fff">Otevřít cvičný test</div></div>
+</div></div><figcaption><b>Testy po změně</b></figcaption></figure>
+</div></section>
+
+<section class="band fi"><div class="in dva">
+<div><h2>E-mail, že je plán připravený</h2>
+<p>Dnes se žák o příchodu výsledku z MateMaxu nedozví. Navrhuji jeden e-mail po každém testu.</p>
+<ul>
+<li>Odejde v 16:00 v den, kdy výsledek dorazí. Když dorazí později, odejde další den.</li>
+<li>Kdo už z plánu něco spočítal, e-mail nedostane.</li>
+<li>Počítá se do dnešního stropu dvou e-mailů týdně a má odkaz na odhlášení.</li>
+<li>Body v něm nejsou, jen názvy témat. Výsledek s body žák uvidí až po přihlášení.</li>
+<li>Žákům, kterým výsledky z 12. 12. už přišly, se nic zpětně nepošle.</li>
+</ul></div>
+<div class="em"><div class="z"><b>Z tvého testu je hotový plán</b>Tři témata, kde můžeš přidat nejvíc bodů.</div>
+<div class="o"><img src="{{HEXIK}}" alt="Hexík"></div>
+<div class="t"><h3>Tvůj plán po testu je připravený</h3>
+<p>Ahoj, Tomáši! Z testu nanečisto 12. 12. jsem vybral tři témata, kde můžeš přidat nejvíc bodů:</p>
+<ul><li>Geometrie</li><li>Slovní úlohy: Pohyb</li><li>Konstrukční úlohy</li></ul>
+<p>Diagnostiku dělat nemusíš. Začni prvním tématem, zabere to asi deset minut.</p>
+<div class="cta">Otevřít plán</div>
+<p class="pa">Tvůj Hexík z MateMaxu<br>Nechceš připomínky? Odhlásit</p></div></div>
+</div></section>
+
+<section class="band"><div class="in"><h2>Co potřebuju rozhodnout</h2>
+<div class="ot dva">
+<div><b>Domov a Testy podle náhledu?</b><p>Změní se jen pro žáky, kteří mají v appce výsledek testu.</p><p><em>Doporučuji ano.</em></p></div>
+<div><b>E-mail s tímhle textem?</b><p>Poprvé by odešel až po dalším testu 9. 1. Před zapnutím ti pošlu zkušební na tvoji adresu.</p><p><em>Doporučuji ano.</em></p></div>
+</div></div></section>
+</body></html>
