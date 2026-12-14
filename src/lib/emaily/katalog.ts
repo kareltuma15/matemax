@@ -1,3 +1,4 @@
+import { vokativ } from "@/lib/vokativ";
 import { esc, odkaz, type ObsahEmailu } from "./sablona";
 
 /**
@@ -7,17 +8,19 @@ import { esc, odkaz, type ObsahEmailu } from "./sablona";
  * - uvitani: hned po registraci (servisní, chodí vždy)
  * - nezacal: 3 dny po registraci bez diagnostiky i tréninku (nahrazuje Loops D+1/D+3)
  * - plan: den po diagnostice, když ještě nebyl trénink
+ * - plan_test: když z testu nanečisto dorazí plán (Karel 14. 12. 2026, docs/plan-z-testu-2026-12); jediný s oslovením
  * - styska: 3 dny bez tréninku (kdo dřív trénoval)
  * - spi: 7 dní bez tréninku, poslední připomínka, pak ticho (nahrazuje Loops D+7)
  * - advent: 1. 12. jednorázově všem, kdo trénovali v posledních 30 dnech (Karel 25. 11. 2026)
  */
-export type EmailZaka = "uvitani" | "nezacal" | "plan" | "styska" | "spi" | "advent";
-export const PRIPOMINKY: EmailZaka[] = ["nezacal", "plan", "styska", "spi", "advent"];
+export type EmailZaka = "uvitani" | "nezacal" | "plan" | "plan_test" | "styska" | "spi" | "advent";
+export const PRIPOMINKY: EmailZaka[] = ["nezacal", "plan", "plan_test", "styska", "spi", "advent"];
 
 export const NAZVY: Record<EmailZaka, string> = {
   uvitani: "Uvítání",
   nezacal: "Ještě jsi nezačal(a)",
   plan: "Plán po diagnostice",
+  plan_test: "Plán z testu nanečisto",
   styska: "Stýská se mi (3 dny)",
   spi: "Hexík usnul (7 dní)",
   advent: "Adventní kalendář (1. 12.)",
@@ -27,6 +30,7 @@ export const KDY: Record<EmailZaka, string> = {
   uvitani: "Hned po registraci",
   nezacal: "3 dny po registraci, když nemá diagnostiku ani trénink",
   plan: "Den po diagnostice, když ještě netrénoval(a)",
+  plan_test: "V 16:00 v den, kdy dorazí výsledek testu nanečisto; jednou za test, jen když z plánu ještě nic nespočítal(a)",
   styska: "3 dny bez tréninku (kdo už trénoval)",
   spi: "7 dní bez tréninku, poslední připomínka",
   advent: "1. 12. v 16:00, jednou, kdo trénoval v posledních 30 dnech",
@@ -43,6 +47,10 @@ export interface DataZaka {
   /** Kolik dní v řadě trénoval(a) před pauzou. */
   serie?: number;
   krystaly?: number;
+  /** Křestní jméno (jen pro „plan_test“). */
+  jmeno?: string;
+  /** Plán z testu nanečisto: den testu (YYYY-MM-DD) a názvy témat. */
+  planTest?: { datum: string; temata: string[] };
 }
 
 /** První den přijímaček 2027 podle ověřeného faktu jpz_2027 (čtyřleté obory 12. 4., víceletá gymnázia 14. 4.). */
@@ -108,6 +116,26 @@ export function obsahEmailu(id: EmailZaka, d: DataZaka): ObsahEmailu {
         img: "plan",
       };
     }
+    case "plan_test": {
+      const p = d.planTest;
+      const n = p?.temata.length ?? 0;
+      const osloveni = d.jmeno ? `Ahoj, ${esc(vokativ(d.jmeno))}!` : "Ahoj!";
+      const den = p ? ` ${Number(p.datum.slice(8, 10))}. ${Number(p.datum.slice(5, 7))}.` : "";
+      return {
+        predmet: "Z tvého testu je hotový plán",
+        pre: n === 3 ? "Tři témata, kde můžeš přidat nejvíc bodů." : "Podívej se, kde můžeš přidat nejvíc bodů.",
+        nadpis: "Tvůj plán po testu je připravený",
+        odstavce: [
+          n === 1
+            ? `${osloveni} Z testu nanečisto${den} jsem vybral téma, kde můžeš přidat nejvíc bodů:`
+            : `${osloveni} Z testu nanečisto${den} jsem vybral ${n === 3 ? "tři témata" : n === 2 ? "dvě témata" : "témata"}, kde můžeš přidat nejvíc bodů${n ? ":" : "."}`,
+          ...(n ? [p!.temata.map((t) => `• <b>${esc(t)}</b>`).join("<br>")] : []),
+          `Diagnostiku dělat nemusíš. Začni ${n === 1 ? "hned" : "prvním tématem"}, zabere to asi deset minut.`,
+        ],
+        tlacitko: { text: "Otevřít plán", href: o("/") },
+        img: "plan",
+      };
+    }
     case "styska": {
       const serie = d.serie ?? 0;
       const prvni = d.posledniTrenink
@@ -158,5 +186,7 @@ export function ukazkovaData(trida: 5 | 9, dnes: string): DataZaka {
     trida, dnes,
     odhad: { celkem: 24, max: 50, tema: trida === 9 ? { klic: "slovni_ulohy", label: "Slovní úlohy" } : { klic: "p5_slovni", label: "Slovní úlohy" } },
     posledniTrenink: "2026-11-20", serie: 6, krystaly: 340,
+    jmeno: "Tomáš",
+    planTest: { datum: "2027-01-09", temata: trida === 9 ? ["Geometrie", "Slovní úlohy: Pohyb", "Konstrukční úlohy"] : ["Slovní úlohy a úvaha", "Obvod a obsah", "Jednotky, čas a peníze"] },
   };
 }

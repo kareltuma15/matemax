@@ -61,6 +61,25 @@ test.describe("kdo dostane jaký e-mail", () => {
     expect(v({ ...den, treninky: ["2026-11-25"], stav: { historie: ["2026-12-01T09:00:00Z"] } })).toBeNull();
     expect(v({ dnes: "2026-12-02", ted: "2026-12-02T15:00:00Z", treninky: ["2026-12-01"] })).toBeNull();
   });
+  test("plán z testu nanečisto: v den výsledku, jednou za test, ne zpětně a ne tomu, kdo už začal", () => {
+    const den = { dnes: "2027-01-10", ted: "2027-01-10T15:00:00Z" };
+    const plan = { test: "2027-01-09", prislo: "2027-01-10", zacal: false };
+    expect(v({ ...den, planTest: plan })).toBe("plan_test");
+    expect(v({ ...den, planTest: plan, diagnostika: "2027-01-08" })).toBe("plan_test"); // přednost před plánem z diagnostiky
+    expect(v({ ...den, planTest: plan, treninky: ["2027-01-05"] })).toBe("plan_test"); // přednost před „Stýská se mi“
+    expect(v({ ...den, planTest: { ...plan, zacal: true }, treninky: ["2027-01-09"] })).toBeNull();
+    expect(v({ ...den, planTest: plan, treninky: ["2027-01-10"] })).toBeNull(); // dnes trénoval: až zítra
+    expect(v({ dnes: "2027-01-13", ted: "2027-01-13T15:00:00Z", planTest: plan })).toBe("plan_test");
+    expect(v({ dnes: "2027-01-14", ted: "2027-01-14T15:00:00Z", planTest: plan })).not.toBe("plan_test");
+    // výsledek téhož testu poslaný znovu další e-mail nespustí, nový test ano
+    expect(v({ ...den, planTest: { ...plan, prislo: "2027-01-12" }, dnes: "2027-01-12", ted: "2027-01-12T15:00:00Z", stav: { odeslano: { plan_test: "2027-01-10T15:00:00Z" } } })).not.toBe("plan_test");
+    expect(v({ dnes: "2027-01-24", ted: "2027-01-24T15:00:00Z", planTest: { test: "2027-01-23", prislo: "2027-01-24", zacal: false }, stav: { odeslano: { plan_test: "2027-01-10T15:00:00Z" } } })).toBe("plan_test");
+    // test 12. 12. 2026: zpětně nic; strop, odhlášení a testovací účet platí i tady
+    expect(v({ dnes: "2026-12-14", ted: "2026-12-14T15:00:00Z", registrace: "2026-11-20", planTest: { test: "2026-12-12", prislo: "2026-12-13", zacal: false } })).toBeNull();
+    expect(v({ ...den, planTest: plan, stav: { historie: ["2027-01-05T15:00:00Z", "2027-01-07T15:00:00Z"] } })).toBeNull();
+    expect(v({ ...den, planTest: plan, stav: { odhlaseno: true } })).toBeNull();
+    expect(v({ ...den, planTest: plan, testovaci: true })).toBeNull();
+  });
   test("série a dny do přijímaček", () => {
     expect(serie(["2026-11-18", "2026-11-19", "2026-11-20", "2026-11-15"])).toBe(3);
     expect(serie([])).toBe(0);
@@ -71,7 +90,7 @@ test.describe("kdo dostane jaký e-mail", () => {
 
 test.describe("obsah e-mailů", () => {
   const ODKAZY = { nastaveni: "https://matemax.matematika-snadno.cz/emaily?u=x&t=y", odhlasit: "https://matemax.matematika-snadno.cz/emaily?u=x&t=y&odhlasit=1" };
-  for (const id of ["uvitani", "nezacal", "plan", "styska", "spi", "advent"] as EmailZaka[]) {
+  for (const id of ["uvitani", "nezacal", "plan", "plan_test", "styska", "spi", "advent"] as EmailZaka[]) {
     for (const trida of [5, 9] as const) {
       test(`${id} · ${trida}. třída`, () => {
         const obsah = obsahEmailu(id, ukazkovaData(trida, "2026-11-24"));
@@ -79,7 +98,7 @@ test.describe("obsah e-mailů", () => {
         const text = sestavText(obsah, ODKAZY);
         for (const s of [html, text, obsah.predmet]) {
           expect(s).not.toMatch(/\{\{|\{[a-z_.]+\}|undefined|NaN|null|vercel\.app/);
-          expect(s).not.toMatch(/Kč|Premium|sešit|kup/i);
+          expect(s).not.toMatch(/\bKč|Premium|sešit|kup/i); // \b: „Konstrukční úlohy“ nejsou cena
         }
         expect(html).toContain("Odhlásit jedním klikem");
         expect(html).toContain(ODKAZY.odhlasit.replace(/&/g, "&amp;"));
@@ -89,6 +108,15 @@ test.describe("obsah e-mailů", () => {
       });
     }
   }
+  test("plán z testu: oslovení, témata, bez bodů a bez jména i dat drží větu", () => {
+    const d = ukazkovaData(9, "2027-01-10");
+    const text = sestavText(obsahEmailu("plan_test", d), ODKAZY);
+    expect(text).toContain("Ahoj, Tomáši! Z testu nanečisto 9. 1. jsem vybral tři témata");
+    for (const t of d.planTest!.temata) expect(text).toContain(`• ${t}`);
+    expect(text).not.toMatch(/\d+ z \d+/);
+    expect(sestavText(obsahEmailu("plan_test", { trida: 9, dnes: "2027-01-10" }), ODKAZY)).toContain("Ahoj! Z testu nanečisto jsem vybral témata, kde můžeš přidat nejvíc bodů.");
+    expect(sestavHtml(obsahEmailu("plan_test", { ...d, jmeno: "<b>x" }), ODKAZY)).not.toContain("Ahoj, <b>x");
+  });
   test("dynamické hodnoty se escapují", () => {
     const d = ukazkovaData(9, "2026-11-24");
     d.odhad!.tema = { klic: "x", label: "<script>alert(1)</script>" };

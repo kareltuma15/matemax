@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { HexIkona } from "@/components/HexIkona";
 import { temaStyl } from "@/lib/barvy-temat";
@@ -25,8 +25,23 @@ interface Props {
   isPremium: boolean;
   /** Třída žáka: doporučení pro jinou třídu se nespouští (třídy jsou oddělené). */
   tridaZaka: Trida;
+  /** Téma, které se má spustit hned bez této obrazovky (tlačítko „Začít“ na Domově). */
+  start?: string | null;
+  /** Předplatné se ještě načítá: se spuštěním počkat, ať se Premium žákovi nepočítá dárek. */
+  cekat?: boolean;
   onStart: (ids: string[], darek?: DarekSezeni) => void;
   onNeplatne: () => void;
+}
+
+/** Kostra, která jednou spustí trénink, jakmile jsou data pohromadě. */
+function SpustitRovnou({ pripraveno, spustit }: { pripraveno: boolean; spustit: () => void }) {
+  const hotovo = useRef(false);
+  useEffect(() => {
+    if (!pripraveno || hotovo.current) return;
+    hotovo.current = true;
+    spustit();
+  }, [pripraveno, spustit]);
+  return <div className="skeleton rounded-[22px] max-w-xl mx-auto w-full" style={{ height: 360 }} data-testid="doporuceni-nacitani" />;
 }
 
 /**
@@ -36,13 +51,15 @@ interface Props {
  * Bez Premium: z každého doporučeného Premium tématu dárek 10 příkladů zdarma (lib/ochutnavka.ts). Dokud dárek
  * trvá, stránka neukazuje zámky, jen 🎁. Cena jen v rámečku Pro rodiče.
  */
-export default function DoporuceniPoTestu({ token, plan, isGuest, isPremium, tridaZaka, onStart, onNeplatne }: Props) {
+export default function DoporuceniPoTestu({ token, plan, isGuest, isPremium, tridaZaka, start, cekat, onStart, onNeplatne }: Props) {
   const [d, setD] = useState<Doporuceni | null>(plan?.doporuceni ?? null);
   const [ulozeno, setUlozeno] = useState(!!plan);
   const [ukladam, setUkladam] = useState(false);
   const darek = d ? darekZDoporuceni(d, isPremium, isGuest) : null;
   const darekKlic = darek?.klic ?? null;
   const [pouzito, setPouzito] = useState<Pouzito | null>(null);
+  const [darekNacten, setDarekNacten] = useState<string | null>(null); // klíč dárku, jehož čerpání už je i ze serveru
+  const [rovnou, setRovnou] = useState(!!start && !!plan);
 
   useEffect(() => {
     if (!d || !darekKlic) return;
@@ -50,7 +67,7 @@ export default function DoporuceniPoTestu({ token, plan, isGuest, isPremium, tri
     if (!dk) return;
     let zruseno = false;
     setPouzito(pouzitoLokalne(dk.klic)); // eslint-disable-line react-hooks/set-state-in-effect
-    void nactiPouzito(dk).then((p) => { if (!zruseno) setPouzito(p); });
+    void nactiPouzito(dk).then((p) => { if (!zruseno) { setPouzito(p); setDarekNacten(dk.klic); } });
     return () => { zruseno = true; };
   }, [d, darekKlic, isPremium, isGuest]);
 
@@ -108,11 +125,19 @@ export default function DoporuceniPoTestu({ token, plan, isGuest, isPremium, tri
     if (ids.length) sezeni(ids);
   }
 
-  /** Dárkový trénink jen jednoho tématu (tlačítko u karty): kolik zbývá, nejvýš 10. */
-  function zacitTema(t: Doporuceni["top"][number]) {
-    const ids = sestavDoporucenouSadu([t], ulohyTridy(), () => false, (u) => dovednostUlohy(u as unknown as DBExample), Math.random, () => Math.min(DAREK_NA_TEMA, zbyva(p, t.k)));
+  /** Trénink jen jednoho tématu (v testu může mít víc částí): 10 příkladů, z dárku nejvýš kolik zbývá. */
+  function zacitTema(casti: Doporuceni["top"]) {
+    const ids = sestavDoporucenouSadu(casti, ulohyTridy(), zamceno, (u) => dovednostUlohy(u as unknown as DBExample), Math.random, strop);
     if (ids.length) sezeni(ids);
   }
+
+  // Tlačítko „Začít“ na Domově: rovnou příklady z tématu, které je na řadě (až víme, kolik z dárku zbývá)
+  if (rovnou) return (
+    <SpustitRovnou
+      pripraveno={!cekat && (!darekKlic || darekNacten === darekKlic)}
+      spustit={() => { const casti = d.top.filter((t) => t.k === start); if (casti.length && !isGuest) zacitTema(casti); setRovnou(false); }}
+    />
+  );
 
   async function ulozit() {
     setUkladam(true);
@@ -174,7 +199,7 @@ export default function DoporuceniPoTestu({ token, plan, isGuest, isPremium, tri
                 </span>
               </span>
               {!isGuest && (dar ? (
-                <button type="button" onClick={() => zacitTema(t)} className="col-span-2 sm:col-span-1 py-2.5 px-4 rounded-xl text-center text-sm font-extrabold mm-obrys" style={{ color: "#5A3500", background: "#FFF6E5", border: "1.5px solid #F8D9A0" }} data-testid="darek-trenovat">
+                <button type="button" onClick={() => zacitTema([t])} className="col-span-2 sm:col-span-1 py-2.5 px-4 rounded-xl text-center text-sm font-extrabold mm-obrys" style={{ color: "#5A3500", background: "#FFF6E5", border: "1.5px solid #F8D9A0" }} data-testid="darek-trenovat">
                   🎁 Trénovat
                 </button>
               ) : z ? (

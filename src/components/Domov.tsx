@@ -24,7 +24,7 @@ import { isTopicLocked } from "@/lib/subscription";
 import { maDovednosti } from "@/lib/dovednosti";
 import { computeDovednostProgress } from "@/lib/levels";
 import { dnesniTrenink, type DnesniTrenink } from "@/lib/dnesni-trenink";
-import { nactiOdkaz, nactiPlan, jeSplneny, oznacSplneny, postupPlanu, type PlanPoTestu } from "@/lib/plan-po-testu";
+import { nactiOdkaz, nactiPlan, jeSplneny, oznacSplneny, polozkyPlanu, type PlanPoTestu } from "@/lib/plan-po-testu";
 import { odmenaZaDoporuceni, zkontrolujUroven } from "@/lib/sbirka-trenink";
 import BossKarta from "@/components/hexik/BossKarta";
 import HexikUvod from "@/components/hexik/HexikUvod";
@@ -35,8 +35,9 @@ import NovinkyDomov from "@/components/hexik/NovinkyDomov";
 import PropojenoKarta from "@/components/hexik/PropojenoKarta";
 import { KodNeplatnyHlaska, MamKodZTestu } from "@/components/hexik/KodZTestu";
 import DenniMise from "@/components/hexik/DenniMise";
-import { nazevTematu, kratkeDatum, dniDo } from "@/lib/doporuceni";
-import { darekZDoporuceni, pouzitoLokalne, zbyva, DAREK_NA_TEMA } from "@/lib/ochutnavka";
+import PlanKarta from "@/components/PlanKarta";
+import { tridaDoporuceni } from "@/lib/doporuceni";
+import { darekZDoporuceni, nactiPouzito, pouzitoLokalne, type Pouzito } from "@/lib/ochutnavka";
 import { nactiVyvoj, popisTestu, type Vyvoj } from "@/lib/odhad-bodu";
 import { obnovZTestu } from "@/lib/odhad-test";
 import ProRodice from "@/components/ProRodice";
@@ -150,20 +151,36 @@ export default function Domov({ session, trida, xp, streak, diagDone }: Props) {
   const [vzkaz, setVzkaz] = useState<{ id: string; text: string } | null>(null);
   const [nacteno, setNacteno] = useState(false);
   const [plan, setPlan] = useState<PlanPoTestu | null>(null);
+  const [planNacten, setPlanNacten] = useState(false); // dokud nevíme, jestli má plán, místo hlavní akce je kostra
+  const [pouzito, setPouzito] = useState<Pouzito>({}); // kolik příkladů z dárku po testu už žák vyčerpal
   const [cekajiciOdkaz, setCekajiciOdkaz] = useState<string | null>(null);
 
   // Plán po testu nanečisto (uložené doporučení) a odkaz na doporučení, který čeká z doby před přihlášením
   useEffect(() => {
     let zruseno = false;
     setCekajiciOdkaz(nactiOdkaz());
-    nactiPlan(session.user.id).then((p) => {
-      if (zruseno || !p) return;
+    // Pomalá síť: po dvou sekundách ukážeme hlavní akci i bez plánu
+    const pojistka = setTimeout(() => setPlanNacten(true), 2000);
+    nactiPlan(session.user.id).catch(() => null).then((p) => {
+      if (zruseno) return;
+      setPlanNacten(true);
+      if (!p) return;
       // Splněný plán po testu = Truhla doporučení (za každý plán jednou)
       if (jeSplneny(p)) { odmenaZaDoporuceni(`plan:${p.ulozeno}`); if (!p.splneno) oznacSplneny(p, session.user.id); return; }
       setPlan(p);
     });
-    return () => { zruseno = true; };
+    return () => { zruseno = true; clearTimeout(pojistka); };
   }, [session.user.id]);
+
+  // Dárek po testu: kolik z něj zbývá (hned z prohlížeče, potom i ze záznamů u účtu)
+  useEffect(() => {
+    const dk = plan ? darekZDoporuceni(plan.doporuceni, isPremium, false) : null;
+    if (!dk) return;
+    let zruseno = false;
+    setPouzito(pouzitoLokalne(dk.klic)); // eslint-disable-line react-hooks/set-state-in-effect
+    void nactiPouzito(dk).then((p) => { if (!zruseno) setPouzito(p); });
+    return () => { zruseno = true; };
+  }, [plan, isPremium]);
 
   // Data z prohlížeče (a po obnově ze serveru znovu: ProgressSync pošle matemax-progress-update)
   useEffect(() => {
@@ -189,9 +206,9 @@ export default function Domov({ session, trida, xp, streak, diagDone }: Props) {
   useEffect(() => {
     let zruseno = false;
     // přepočítat vždy (i bez změny): zrušený předchozí běh mohl test uložit, ale odhad už nepřepočítal
-    void obnovZTestu(session.user.id, trida).then(() => { if (!zruseno) setVyvoj(nactiVyvoj(trida)); });
+    void obnovZTestu(session.user.id, trida).then(() => { if (!zruseno) { setVyvoj(nactiVyvoj(trida)); setTrenink(dnesniTrenink(trida, isPremium)); } });
     return () => { zruseno = true; };
-  }, [session.user.id, trida]);
+  }, [session.user.id, trida, isPremium]);
 
   // Diagnostika ze serveru (po přihlášení na novém zařízení ji místní úložiště ještě nemá)
   useEffect(() => {
@@ -238,6 +255,10 @@ export default function Domov({ session, trida, xp, streak, diagDone }: Props) {
 
   // Nováček: žádná diagnostika a žádný trénink → hlavní akcí je diagnostika
   const novacek = nacteno && !diagHotova && (vyvoj?.odhad.bezDat ?? true);
+  // Plán z testu: dokud je v něm co trénovat, je to jediná hlavní akce. Plán druhé třídy se neukazuje (třídy jsou oddělené).
+  const planPatri = !!plan && tridaDoporuceni(plan.doporuceni) === trida;
+  const polozky = plan && planPatri ? polozkyPlanu(plan, isPremium, pouzito) : [];
+  const planBezi = polozky.some((p) => !p.hotovo && !p.vycerpano);
   const odhad = vyvoj?.odhad;
   const maxDen = Math.max(1, ...tyden.dny.map((d) => d.pocet));
   const hlavniTlacitko = "w-full lg:w-auto lg:px-10 py-3.5 rounded-2xl text-center text-base font-extrabold mm-tlacitko";
@@ -311,54 +332,10 @@ export default function Domov({ session, trida, xp, streak, diagDone }: Props) {
             </Link>
           )}
 
-          {plan && (
-            <div className="mm-karta p-4 lg:p-5 flex flex-col gap-3" style={{ border: "2px solid #F5A623" }} data-testid="domov-plan">
-              <span className="text-xs font-extrabold uppercase tracking-wider" style={{ color: "#A66300" }}>
-                Plán po {plan.doporuceni.test.n}. testu nanečisto ({kratkeDatum(plan.doporuceni.test.d)})
-              </span>
-              <b className="text-[17px] lg:text-[19px] leading-snug" style={{ color: "#0D1B3E" }}>
-                {plan.doporuceni.top.map((t) => nazevTematu(t)).join(", ")}
-              </b>
-              <div className="flex flex-wrap gap-2">
-                {postupPlanu(plan).map((p) => (
-                  <span key={p.k} className="text-xs font-bold px-2.5 py-1 rounded-full" style={{ ...temaStyl(p.k), background: "var(--tema-tint)", color: "var(--tema-barva)" }}>
-                    {TEMA_LABELS[p.k] ?? p.k}: {Math.min(p.pribylo, p.cil)} / {p.cil} správně
-                  </span>
-                ))}
-              </div>
-              {(() => {
-                // Dárek po testu: Premium témata z doporučení, 10 příkladů zdarma na každé (lib/ochutnavka.ts)
-                const dk = darekZDoporuceni(plan.doporuceni, isPremium, false);
-                if (!dk) return null;
-                const pz = pouzitoLokalne(dk.klic);
-                const zb = dk.temata.filter((k) => zbyva(pz, k) > 0);
-                if (zb.length === 0) return null;
-                return (
-                  <span className="text-sm font-bold px-3 py-2 rounded-xl" style={{ background: "#FFF1DC", color: "#7A4A00" }} data-testid="domov-plan-darek">
-                    🎁 Dárek po testu: {zb.map((k) => `${TEMA_LABELS[k] ?? k} ${zbyva(pz, k)} z ${DAREK_NA_TEMA}`).join(", ")} příkladů zdarma
-                  </span>
-                );
-              })()}
-              {plan.doporuceni.dalsi && (() => {
-                const zbyva = dniDo(plan.doporuceni.dalsi);
-                const nejslabsi = [...plan.doporuceni.top].sort((a, b) => a.pts / a.max - b.pts / b.max)[0];
-                // Pár dní před dalším testem připomeneme opakování nejslabšího tématu (jen v appce).
-                return zbyva >= 0 && zbyva <= 3 ? (
-                  <span className="text-sm font-bold px-3 py-2 rounded-xl" style={{ background: "#FFF6E5", color: "#7A4A00" }} data-testid="domov-plan-pripominka">
-                    {zbyva === 0 ? "Dnes je další test nanečisto." : zbyva === 1 ? "Zítra je další test nanečisto." : `Za ${zbyva} dny je další test nanečisto.`} Zopakuj si hlavně {nazevTematu(nejslabsi).toLowerCase()}.
-                  </span>
-                ) : (
-                  <span className="text-sm" style={{ color: "#5F6982" }}>Další test {kratkeDatum(plan.doporuceni.dalsi)}</span>
-                );
-              })()}
-              <Link href="/trenink?plan=1" className="w-full lg:w-auto lg:self-start lg:px-8 py-3 rounded-2xl text-center font-extrabold mm-tlacitko" style={{ background: "#F5A623", color: "#0D1B3E" }}>
-                Trénovat podle plánu →
-              </Link>
-            </div>
-          )}
+          {plan && planPatri && <PlanKarta plan={plan} polozky={polozky} />}
 
-          {/* Jedna hlavní akce */}
-          {!nacteno ? (
+          {/* Jedna hlavní akce: plán z testu (karta výš), jinak diagnostika nebo Dnešní trénink */}
+          {planBezi ? null : !nacteno || !planNacten ? (
             <div className="skeleton rounded-[22px]" style={{ height: 210 }} />
           ) : novacek ? (
             <div className="mm-karta overflow-hidden lg:grid lg:grid-cols-[200px_minmax(0,1fr)]" style={{ border: "2px solid #5B55D6" }} data-testid="domov-diagnostika">

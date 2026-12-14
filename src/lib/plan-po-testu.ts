@@ -12,7 +12,9 @@
 import { supabase } from "./supabase";
 import { reportDbError } from "./db-error";
 import { loadGamification } from "./gamification";
-import { normalizujDoporuceni, type Doporuceni } from "./doporuceni";
+import { normalizujDoporuceni, nazevTematu, type Doporuceni } from "./doporuceni";
+import { DAREK_NA_TEMA, zbyva, type Pouzito } from "./ochutnavka";
+import { isTopicLocked } from "./subscription";
 
 const KLIC_ODKAZ = "matemax-doporuceni-odkaz";
 const KLIC_PLAN = "matemax-plan-po-testu";
@@ -114,6 +116,52 @@ export function postupPlanu(plan: PlanPoTestu): { k: string; pribylo: number; ci
 
 export function jeSplneny(plan: PlanPoTestu): boolean {
   return !!plan.splneno || postupPlanu(plan).every((p) => p.pribylo >= p.cil);
+}
+
+export interface PolozkaPlanu {
+  k: string;
+  nazev: string;
+  /** Body z testu (části téhož tématu sečtené). */
+  pts: number;
+  max: number;
+  pribylo: number;
+  cil: number;
+  hotovo: boolean;
+  /** Kolik příkladů z dárku zbývá (null = téma je pro žáka volné). */
+  darek: number | null;
+  /** Dárek z Premium tématu je vyčerpaný: bez Premium v něm plán dál nepokračuje. */
+  vycerpano: boolean;
+}
+
+/**
+ * Témata plánu seřazená podle bodů, které v testu utekly. Dnes je na řadě první, které není splněné ani
+ * vyčerpané. Bez Premium má žák z tématu jen `DAREK_NA_TEMA` příkladů, takže deset správných nemusí stihnout:
+ * vyčerpané téma se proto přeskočí, aby plán nezůstal navždy viset na zamčeném tématu.
+ */
+export function polozkyPlanu(plan: PlanPoTestu, isPremium: boolean, pouzito: Pouzito): PolozkaPlanu[] {
+  return postupPlanu(plan)
+    .map((p) => {
+      const casti = plan.doporuceni.top.filter((t) => t.k === p.k);
+      const hotovo = p.pribylo >= p.cil;
+      const darek = isTopicLocked(p.k, isPremium) ? zbyva(pouzito, p.k) : null;
+      return {
+        ...p,
+        nazev: nazevTematu(casti.length === 1 ? casti[0] : { k: p.k }),
+        pts: casti.reduce((a, t) => a + t.pts, 0),
+        max: casti.reduce((a, t) => a + t.max, 0),
+        hotovo, darek, vycerpano: !hotovo && darek === 0,
+      };
+    })
+    .sort((a, b) => (b.max - b.pts) - (a.max - a.pts));
+}
+
+export const prikladuNaDnes = (p: Pick<PolozkaPlanu, "darek">) => Math.min(DAREK_NA_TEMA, p.darek ?? DAREK_NA_TEMA);
+
+/** Témata rozpracovaného plánu z tohoto zařízení (předvýběr cvičného testu). Splněný nebo cizí třídy = nic. */
+export function temataPlanuLokalne(trida: 5 | 9): string[] {
+  const p = lokalniPlan();
+  if (!p || p.splneno || p.doporuceni.g !== (trida === 5 ? "m5" : "m9")) return [];
+  return postupPlanu(p).map((x) => x.k);
 }
 
 /** Zapíše splnění plánu (jednou). */

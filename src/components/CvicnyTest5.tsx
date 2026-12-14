@@ -9,7 +9,7 @@ import {
   type UlohaTestu, type CastTestu, type OdpovedCasti, type TypCasti,
 } from "@/lib/cvicny-test-5";
 import {
-  sestavKratkyTest, predvybranaTemata, nactiDiagnostiku, temataKratkehoTestu,
+  sestavKratkyTest, predvybranaTemata, predvybranaZTestu, nactiDiagnostiku, temataKratkehoTestu,
   KRATKY_SEKUND, KRATKY_TEMAT, KRATKY_HISTORIE,
 } from "@/lib/kratky-test";
 import { jePostup, sestavSimulaci9, SIMULACE_HISTORIE, SIMULACE_POUZITE, SIMULACE_SEKUND, SIMULACE_ZDARMA } from "@/lib/simulace-9";
@@ -21,6 +21,8 @@ import { localDateStr } from "@/lib/date";
 import { usePremium } from "@/lib/premium";
 import { isTopicLocked } from "@/lib/subscription";
 import { vzhledTematu } from "@/lib/barvy-temat";
+import { nactiZTestu } from "@/lib/odhad-test";
+import { temataPlanuLokalne } from "@/lib/plan-po-testu";
 import { TEMA_LABELS, type DBExample, type Trida } from "@/types";
 import MathText from "@/components/MathText";
 import MathDisplay from "@/components/MathDisplay";
@@ -311,6 +313,7 @@ export default function CvicnyTest5({ druh = "cely", trida = 5 }: { druh?: DruhT
   const [odpovedi, setOdpovedi] = useState<Record<string, OdpovedCasti>>({});
   const [temata, setTemata] = useState<string[]>([]);
   const [slabsi, setSlabsi] = useState<string[]>([]);
+  const [slabsiZTestu, setSlabsiZTestu] = useState(false);
   /** Uběhlý čas před tímto otevřením testu a kdy se test naposledy otevřel (čas běží jen při otevřeném testu). */
   const [ubehloPred, setUbehloPred] = useState(0);
   const [od, setOd] = useState(0);
@@ -336,8 +339,9 @@ export default function CvicnyTest5({ druh = "cely", trida = 5 }: { druh?: DruhT
       });
     }
     if (kratky) {
-      const p = predvybranaTemata(trida, nactiDiagnostiku());
-      setSlabsi(p);
+      const zTestu = predvybranaZTestu(trida, temataPlanuLokalne(trida), nactiZTestu(trida)?.test.temata ?? {});
+      const p = zTestu.length ? zTestu : predvybranaTemata(trida, nactiDiagnostiku());
+      setSlabsi(p); setSlabsiZTestu(zTestu.length > 0);
       if (!r) setTemata(p);
     }
     /* eslint-enable react-hooks/set-state-in-effect */
@@ -434,7 +438,7 @@ export default function CvicnyTest5({ druh = "cely", trida = 5 }: { druh?: DruhT
         <div className="flex flex-col gap-1">
           <h2 className="text-lg font-black" style={{ color: "var(--text-primary)" }}>Která 3 témata?</h2>
           <p className="text-sm" style={{ color: "var(--text-secondary)" }} data-testid="kratky-napoveda">
-            {slabsi.length ? "Předvybral jsem ta, kde ti diagnostika šla nejmíň. Klidně je změň." : "Vyber přesně tři. Nejvíc ti test dá u témat, která ti zatím jdou nejmíň."}
+            {slabsiZTestu ? "Předvybral jsem ta, kde ti v testu nanečisto utekly body. Klidně je změň." : slabsi.length ? "Předvybral jsem ta, kde ti diagnostika šla nejmíň. Klidně je změň." : "Vyber přesně tři. Nejvíc ti test dá u témat, která ti zatím jdou nejmíň."}
           </p>
         </div>
         <VyberTemat trida={trida} vybrana={temata} slabsi={slabsi} zmena={setTemata} />

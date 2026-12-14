@@ -12,6 +12,21 @@ export const MAX_ZA_TYDEN = 2;
 /** Adventní e-mail jde jednou, 1. 12., těm, kdo trénovali v posledních 30 dnech (Karel 25. 11. 2026). */
 export const ADVENT_DEN = "2026-12-01";
 
+/**
+ * E-mail o plánu z testu nanečisto: poprvé po testu 9. 1. 2027. Žákům, kterým výsledky dorazily dřív,
+ * se nic zpětně neposílá (Karel 14. 12. 2026).
+ */
+export const PLAN_TEST_OD = "2027-01-09";
+
+export interface PlanTestu {
+  /** Den testu (YYYY-MM-DD). */
+  test: string;
+  /** Den, kdy výsledek dorazil a vznikl z něj plán (YYYY-MM-DD, Praha). */
+  prislo: string;
+  /** Žák už od té doby řešil některé téma plánu. */
+  zacal: boolean;
+}
+
 export interface EmailovyStav {
   odhlaseno?: boolean;
   /** Kdy naposledy odešel který e-mail (ISO). */
@@ -29,6 +44,8 @@ export interface VstupRozhodnuti {
   diagnostika: string | null;
   /** Dny s tréninkem (YYYY-MM-DD), libovolné pořadí. */
   treninky: string[];
+  /** Plán z posledního testu nanečisto (jen od propojení s Vyhodnocením testů), nebo nic. */
+  planTest?: PlanTestu | null;
   stav: EmailovyStav;
   /** Dnes v Praze (YYYY-MM-DD). */
   dnes: string;
@@ -67,6 +84,15 @@ export function coPoslat(v: VstupRozhodnuti): EmailZaka | null {
   if (dnes === ADVENT_DEN && !odeslanoDen("advent") && posledni && rozdilDni(posledni, dnes) <= 30) return "advent";
 
   if (nedavne.length >= MAX_ZA_TYDEN) return null;
+
+  // Plán z testu nanečisto: v den, kdy výsledek dorazí (nebo do tří dnů, když ten den něco jiného odešlo či žák trénoval).
+  // Jednou za test: opakovaně poslaný výsledek téhož testu další e-mail nespustí.
+  const pt = v.planTest;
+  if (pt && pt.test >= PLAN_TEST_OD && !pt.zacal && posledni !== dnes) {
+    const odPrichodu = rozdilDni(pt.prislo, dnes);
+    const uzOdeslano = odeslanoDen("plan_test");
+    if (odPrichodu >= 0 && odPrichodu <= 3 && rozdilDni(pt.test, dnes) <= 21 && (!uzOdeslano || uzOdeslano < pt.test)) return "plan_test";
+  }
 
   if (!posledni) {
     if (v.diagnostika) {

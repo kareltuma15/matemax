@@ -77,6 +77,17 @@ export function predvybranaTemata(trida: Trida, diag: Record<string, number>): s
     .map((x) => x.t);
 }
 
+/**
+ * Předvýběr podle testu nanečisto: nejdřív témata rozpracovaného plánu, zbytek doplní témata s nejnižším podílem
+ * bodů v testu (plný počet bodů se nepředvybírá). Může vyjít míň než 3, zbytek si žák vybere.
+ */
+export function predvybranaZTestu(trida: Trida, plan: string[], test: Record<string, { pts: number; max: number }>): string[] {
+  const mozna = temataKratkehoTestu(trida);
+  const podil = (t: string) => test[t].pts / test[t].max;
+  const zTestu = mozna.filter((t) => test[t]?.max > 0 && podil(t) < 1).sort((a, b) => podil(a) - podil(b));
+  return [...new Set([...plan.filter((t) => mozna.includes(t)), ...zTestu])].slice(0, KRATKY_TEMAT);
+}
+
 /** Podíl správných odpovědí z diagnostiky po tématech (matemax-diag-results). */
 export function nactiDiagnostiku(): Record<string, number> {
   try {

@@ -17,7 +17,7 @@ import { jeVyloucenyUcet } from "../admin-data";
 export type DruhEmailu = "zak" | "servis" | "rodic";
 export const EMAILY_ANALYTIKY: { id: string; nazev: string; druh: DruhEmailu; cil: string }[] = [
   { id: "uvitani", nazev: NAZVY.uvitani, druh: "servis", cil: "trenink" },
-  ...(["nezacal", "plan", "styska", "spi", "advent"] as EmailZaka[]).map((id) => ({ id, nazev: NAZVY[id], druh: "zak" as const, cil: "trenink" })),
+  ...(["nezacal", "plan", "plan_test", "styska", "spi", "advent"] as EmailZaka[]).map((id) => ({ id, nazev: NAZVY[id], druh: "zak" as const, cil: "trenink" })),
   { id: "report", nazev: "Týdenní report", druh: "rodic", cil: "dite_trenovalo" },
   { id: "pozvanka", nazev: "Pozvánka rodiči", druh: "rodic", cil: "potvrzeno" },
   { id: "premium", nazev: "Vítejte v Premium", druh: "rodic", cil: "propojil_rodice" },

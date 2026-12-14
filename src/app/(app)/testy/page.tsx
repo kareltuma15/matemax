@@ -3,6 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useTrida } from "@/lib/trida";
+import { supabase } from "@/lib/supabase";
+import { nactiZTestu, obnovZTestu } from "@/lib/odhad-test";
+import type { TestOdhadu } from "@/lib/odhad-vypocet";
+import { temataPlanuLokalne } from "@/lib/plan-po-testu";
+import { kratkeDatum } from "@/lib/doporuceni";
 import { nactiHistorii5, nactiHistorii9, nactiHistoriiKratkeho, type VysledekCvicnehoTestu5 } from "@/components/CvicnyTest5";
 
 type Stitek = "Zdarma" | "První zdarma" | "Zvlášť";
@@ -40,6 +45,7 @@ const TESTY_NANECISTO_WEB = "https://www.matematika-snadno.cz/prijimacky-nanecis
 /**
  * Testy = ověř se. Tři kroky (u 5. třídy dva), každý jinou barvou a s tím, co obnáší:
  * 1. diagnostika (kde jsem), 2. cvičný test na čas, 3. test nanečisto jako generálka.
+ * Kdo má v appce výsledek testu nanečisto, diagnostiku nepotřebuje (Karel 14. 12. 2026): nahradil ji test.
  * Krok, který je pro žáka teď na řadě, má štítek „Doporučujeme teď“ a plné tlačítko.
  * U každé možnosti je napsané, jestli je zdarma, nebo se platí zvlášť (cena testu nanečisto jen na jeho stránce).
  */
@@ -48,6 +54,19 @@ export default function TestyPage() {
   const [diagHotova, setDiagHotova] = useState(false);
   const [kratky, setKratky] = useState<VysledekCvicnehoTestu5 | null>(null);
   const [cely5, setCely5] = useState<VysledekCvicnehoTestu5 | null>(null);
+  const [test, setTest] = useState<TestOdhadu | null>(null);
+  const [zPlanu, setZPlanu] = useState(false);
+  useEffect(() => {
+    if (!ready) return;
+    let zruseno = false;
+    const nacti = () => { setTest(nactiZTestu(trida)?.test ?? null); setZPlanu(temataPlanuLokalne(trida).length > 0); };
+    nacti();
+    void (async () => {
+      const uid = supabase ? (await supabase.auth.getSession()).data.session?.user.id : null;
+      if (uid && await obnovZTestu(uid, trida) && !zruseno) nacti();
+    })();
+    return () => { zruseno = true; };
+  }, [trida, ready]);
   useEffect(() => {
     try {
       setDiagHotova(localStorage.getItem("matemax-diag-done") === "1");
@@ -59,6 +78,7 @@ export default function TestyPage() {
   if (!ready) return null;
   const g5 = trida === 5;
 
+  const nahrazena = !diagHotova && !!test;
   const diagnostika: Polozka = {
     krok: "Zjisti, kde jsi",
     ikona: "🧭",
@@ -71,8 +91,10 @@ export default function TestyPage() {
     barva: "#5B55D6",
     tint: "#EBEAFE",
     href: "/diagnostika",
-    tlacitko: diagHotova ? "Udělat znovu" : "Spustit diagnostiku",
-    stav: diagHotova ? "✓ Hotovo" : undefined,
+    tlacitko: diagHotova ? "Udělat znovu" : nahrazena ? "Přesto udělat diagnostiku" : "Spustit diagnostiku",
+    stav: diagHotova ? "✓ Hotovo" : nahrazena
+      ? `✓ Nahradil ji tvůj test nanečisto ${kratkeDatum(test!.d)}${test!.celkem ? `: ${test!.celkem.pts} z ${test!.celkem.max} bodů` : ""}`
+      : undefined,
     testid: "testy-diagnostika",
   };
   const nanecisto: Polozka = {
@@ -111,7 +133,9 @@ export default function TestyPage() {
     krok: "Zkoušej na čas",
     ikona: "⏱️",
     nazev: "Cvičný test",
-    popis: "Vybereš si 3 témata a dostaneš úlohy na úrovni přijímaček. Body a řešení uvidíš hned po odevzdání.",
+    popis: zPlanu
+      ? "Témata z tvého plánu máš předvybraná. Dostaneš úlohy na úrovni přijímaček, body a řešení uvidíš hned po odevzdání."
+      : "Vybereš si 3 témata a dostaneš úlohy na úrovni přijímaček. Body a řešení uvidíš hned po odevzdání.",
     fakta: ["3 témata", "6 úloh", "25 minut"],
     stitek: "Zdarma",
     barva: "#2E6DA4",
@@ -139,8 +163,8 @@ export default function TestyPage() {
   };
   const polozky: Polozka[] = [diagnostika, cvicnyTest, celyTest, nanecisto];
 
-  // Co je teď na řadě: bez diagnostiky diagnostika, potom cvičný test
-  const doporuceno = !diagHotova ? "testy-diagnostika" : "testy-cermat";
+  // Co je teď na řadě: bez diagnostiky i testu nanečisto diagnostika, potom cvičný test
+  const doporuceno = !diagHotova && !nahrazena ? "testy-diagnostika" : "testy-cermat";
 
   return (
     <div className="flex flex-col gap-5 max-w-xl lg:max-w-5xl mx-auto w-full" data-testid="testy">
