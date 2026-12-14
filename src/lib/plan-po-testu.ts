@@ -56,6 +56,21 @@ function spravneTed(): Record<string, number> {
   return Object.fromEntries(Object.entries(stats).map(([k, v]) => [k, v.correct]));
 }
 
+/**
+ * Výchozí stav plánu: správné odpovědi z prohlížeče i z účtu, u každého tématu to vyšší. Na novém zařízení je
+ * prohlížeč prázdný a obnova (ProgressSync) může doběhnout až po plánu, starší odpovědi by se pak započítaly
+ * do plánu a ten by se hned označil za splněný. Null = stav účtu se nepodařilo zjistit.
+ */
+async function spravneSUctem(userId: string): Promise<Record<string, number> | null> {
+  if (!supabase) return spravneTed();
+  const { data, error } = await supabase.from("user_gamification").select("state").eq("user_id", userId).maybeSingle();
+  if (error) { reportDbError("plan_po_testu.postup", error); return null; }
+  const out = spravneTed();
+  const stats = (data?.state as { topicStats?: Record<string, { correct?: number }> } | undefined)?.topicStats ?? {};
+  for (const [k, v] of Object.entries(stats)) out[k] = Math.max(out[k] ?? 0, v.correct ?? 0);
+  return out;
+}
+
 function lokalniPlan(): PlanPoTestu | null {
   try {
     const p = JSON.parse(localStorage.getItem(KLIC_PLAN) ?? "null") as PlanPoTestu | null;
@@ -68,7 +83,8 @@ function lokalniPlan(): PlanPoTestu | null {
 /** Uloží doporučení jako plán k účtu (přepíše starší). Vrací false, když žák není přihlášený. */
 export async function ulozPlan(doporuceni: Doporuceni): Promise<boolean> {
   const uid = supabase ? (await supabase.auth.getSession()).data.session?.user.id ?? null : null;
-  const plan: PlanPoTestu = { doporuceni, zaklad: spravneTed(), ulozeno: new Date().toISOString(), splneno: null, uid };
+  const zaklad = (uid ? await spravneSUctem(uid) : null) ?? spravneTed();
+  const plan: PlanPoTestu = { doporuceni, zaklad, ulozeno: new Date().toISOString(), splneno: null, uid };
   try { localStorage.setItem(KLIC_PLAN, JSON.stringify(plan)); } catch { /* nic */ }
   zapomenOdkaz();
   if (!supabase) return true;
@@ -95,11 +111,15 @@ export async function nactiPlan(userId: string | null): Promise<PlanPoTestu | nu
   if (!d) return lokal;
   let zaklad = (data.zaklad ?? {}) as Record<string, number>;
   // Plán, který sestavil server z výsledku testu (propojení s Vyhodnocením testů): postup se počítá
-  // od chvíle, kdy ho žák poprvé uvidí, protože správné odpovědi po tématech zná jen jeho prohlížeč.
+  // od chvíle, kdy ho žák poprvé uvidí, protože server je v tu chvíli nezná spolehlivě.
   if (zaklad._novy) {
-    zaklad = spravneTed();
-    const { error: e } = await supabase.from("plan_po_testu").update({ zaklad }).eq("user_id", userId);
-    reportDbError("plan_po_testu.zaklad", e);
+    const uctu = await spravneSUctem(userId);
+    zaklad = uctu ?? spravneTed();
+    // Bez stavu z účtu výchozí stav neukládáme, zkusí se to při příštím otevření
+    if (uctu) {
+      const { error: e } = await supabase.from("plan_po_testu").update({ zaklad }).eq("user_id", userId);
+      reportDbError("plan_po_testu.zaklad", e);
+    }
   }
   const server: PlanPoTestu = { doporuceni: d, zaklad, ulozeno: data.ulozeno_at as string, splneno: data.splneno_at as string | null, uid: userId };
   const vysledek = lokal && lokal.ulozeno > server.ulozeno ? lokal : server;

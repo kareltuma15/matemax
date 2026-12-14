@@ -135,3 +135,24 @@ test("5. třída: plán má svá témata, plán druhé třídy se neukáže a be
   await expect(page.getByTestId("domov-diagnostika")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByTestId("domov-plan")).toHaveCount(0);
 });
+
+test("nové zařízení: starší postup z účtu se do plánu nepočítá, ani když dorazí až po plánu", async ({ page, context }) => {
+  await zak(context, 9, { testy: [TEST_9], plan: plan("m9", TOP_9, { _novy: 1 }) });
+  const stare = { totalSolved: 150, perfectSessions: 0, dailyGoalsCompleted: 0, earnedBadges: [], weekendDaysSeen: [], lastSessionDate: null, lastDailyGoalDate: null, lastLevelKey: "", consecutiveCorrect: 0,
+    topicStats: { geometrie: { correct: 40, total: 50 }, konstrukce: { correct: 40, total: 50 }, slovni_ulohy: { correct: 40, total: 50 } } };
+  await context.route("**/rest/v1/user_gamification**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ state: stare }) }));
+  // Obnova postupu počká, až bude plán na obrazovce (pomalá síť)
+  let pustit = () => {};
+  const planVidet = new Promise<void>((ok) => { pustit = ok; });
+  await context.route("**/rest/v1/sm2_cards**", async (r) => { await planVidet; await r.fulfill({ status: 200, contentType: "application/json", body: "[]" }); });
+  const zapsano: Record<string, unknown>[] = [];
+  page.on("request", (r) => { if (r.method() === "PATCH" && r.url().includes("plan_po_testu")) zapsano.push(r.postDataJSON()); });
+  await page.goto("/");
+  await expect(page.getByTestId("domov-plan")).toBeVisible({ timeout: 45000 });
+  pustit();
+  await expect.poll(() => page.evaluate(() => (JSON.parse(localStorage.getItem("matemax-gamification") ?? "{}").topicStats?.geometrie?.correct) ?? 0), { timeout: 20000 }).toBe(40);
+  await page.reload();
+  await expect(page.getByTestId("domov-plan")).toBeVisible({ timeout: 45000 });
+  expect(zapsano[0]).toMatchObject({ zaklad: { geometrie: 40, konstrukce: 40, slovni_ulohy: 40 } });
+  expect(zapsano.some((z) => "splneno_at" in z), "plán se nesmí sám označit za splněný").toBe(false);
+});
