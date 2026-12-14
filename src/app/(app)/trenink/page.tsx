@@ -404,6 +404,8 @@ function TreningPageInner() {
   // ?doporuceni=<data>.<podpis> = doporučení po testu nanečisto z appky Vyhodnocení testů, ?plan=1 = uložený plán
   const urlDoporuceni = searchParams.get("doporuceni");
   const urlPlan       = searchParams.get("plan") === "1";
+  // ?plan=1&start=geometrie = rovnou příklady z tématu plánu, které je na řadě (Domov)
+  const urlStart      = searchParams.get("start");
   // ?boss=1 = Boss týdne ze Sbírky: jedna těžká úloha, jeden pokus za týden
   const urlBoss       = searchParams.get("boss") === "1";
   useEffect(() => { if (urlBoss) merFunkci("boss"); }, [urlBoss]);
@@ -1139,6 +1141,8 @@ function TreningPageInner() {
         isGuest={!!isGuest}
         isPremium={isPremium}
         tridaZaka={trida}
+        start={urlPlan ? urlStart : null}
+        cekat={premiumNacita}
         onStart={(ids, d) => { setDarek(d ?? null); setSessionIds(ids); window.scrollTo({ top: 0 }); }}
         onNeplatne={oznacNeplatne}
       />

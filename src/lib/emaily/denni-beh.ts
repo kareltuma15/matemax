@@ -3,6 +3,7 @@ import { supabaseAdmin } from "@/lib/supabase-admin";
 import { pragueDateStr } from "@/lib/date";
 import { odhadDitete, tridaUzivatele } from "@/lib/odhad-server";
 import { krystaly, type SbirkaStav } from "@/lib/sbirka";
+import { normalizujDoporuceni, nazevTematu, tridaDoporuceni, type Doporuceni } from "@/lib/doporuceni";
 import { coPoslat, serie, ZACATEK_SEZONY } from "./rozhodnuti";
 import { emailovyStav, posliEmailZakovi } from "./odeslat";
 import type { DataZaka, EmailZaka } from "./katalog";
@@ -59,21 +60,44 @@ export async function denniBeh(nanecisto: boolean): Promise<{ dnes: string; polo
   const diagUctu = new Map<string, string>();
   for (const d of diagnostiky) if (ids.has(d.user_id) && !diagUctu.has(d.user_id)) diagUctu.set(d.user_id, pragueDateStr(new Date(d.updated_at)));
 
+  // Plány z testů nanečisto, které dorazily v posledních dnech, a jestli z nich žák už něco řešil
+  const odPlanu = new Date(Date.now() - 5 * 86400000).toISOString();
+  const { data: plany, error: chybaPlanu } = await supabaseAdmin.from("plan_po_testu")
+    .select("user_id, doporuceni, ulozeno_at").eq("zdroj", "propojeni").is("splneno_at", null).gte("ulozeno_at", odPlanu).limit(1000);
+  if (chybaPlanu) throw new Error(chybaPlanu.message);
+  const planUctu = new Map<string, { d: Doporuceni; prislo: string; zacal: boolean }>();
+  for (const r of plany ?? []) {
+    const d = normalizujDoporuceni(r.doporuceni);
+    if (d && ids.has(r.user_id as string)) planUctu.set(r.user_id as string, { d, prislo: pragueDateStr(new Date(r.ulozeno_at as string)), zacal: false });
+  }
+  if (planUctu.size) {
+    const reseno = await vsechnyRadky<{ user_id: string; datum: string; temata: unknown }>((a, b) =>
+      supabaseAdmin!.from("procvicovani").select("user_id, datum, temata").in("user_id", [...planUctu.keys()]).gte("datum", odPlanu.slice(0, 10)).order("datum").range(a, b));
+    for (const r of reseno) {
+      const p = planUctu.get(r.user_id);
+      if (!p || r.datum < p.prislo || !Array.isArray(r.temata)) continue;
+      if ((r.temata as { k?: string }[]).some((t) => p.d.top.some((x) => x.k === t?.k))) p.zacal = true;
+    }
+  }
+
   const polozky: PolozkaBehu[] = [];
   for (const u of uzivatele) {
     if (!u.email) continue;
     const dny = treninkyUctu.get(u.id) ?? [];
+    const trida = tridaUzivatele(u);
+    const planT = planUctu.get(u.id);
+    const planTest = planT && tridaDoporuceni(planT.d) === trida ? planT : null;
     const posle = coPoslat({
       registrace: pragueDateStr(new Date(u.created_at)),
       emailPotvrzen: !!u.email_confirmed_at,
       testovaci: !!u.app_metadata?.testovaci,
       diagnostika: diagUctu.get(u.id) ?? null,
       treninky: dny,
+      planTest: planTest ? { test: planTest.d.test.d, prislo: planTest.prislo, zacal: planTest.zacal } : null,
       stav: emailovyStav(u),
       dnes, ted,
     });
     if (!posle) continue;
-    const trida = tridaUzivatele(u);
     const polozka: PolozkaBehu = { uid: u.id, email: u.email, trida, posle };
     polozky.push(polozka);
     if (nanecisto) continue;
@@ -83,6 +107,15 @@ export async function denniBeh(nanecisto: boolean): Promise<{ dnes: string; polo
       const o = await odhadDitete(supabaseAdmin, u, dnes);
       const nej = [...o.temata].sort((a, b) => (b.max - b.body) - (a.max - a.body))[0];
       data.odhad = o.bezDat ? undefined : { celkem: o.celkem, max: o.max, tema: nej && nej.max - nej.body >= 1 ? { klic: nej.tema, label: nej.label } : null };
+    }
+    if (posle === "plan_test" && planTest) {
+      const jmeno = u.user_metadata?.first_name;
+      if (typeof jmeno === "string" && jmeno.trim()) data.jmeno = jmeno.trim().slice(0, 30);
+      const ztraty = (k: string) => planTest.d.top.filter((t) => t.k === k).reduce((a, t) => a + t.max - t.pts, 0);
+      data.planTest = {
+        datum: planTest.d.test.d,
+        temata: [...planTest.d.top].sort((a, b) => ztraty(b.k) - ztraty(a.k)).map((t) => nazevTematu(t)),
+      };
     }
     if (posle === "styska") {
       const serazene = [...new Set(dny)].sort();
