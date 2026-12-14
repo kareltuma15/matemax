@@ -130,8 +130,9 @@ test("profil: blok E-maily a upozornění má tři přepínače; vypnutí upozor
   await expect(z).toHaveAttribute("aria-checked", "true", { timeout: 15_000 });
   await z.click();
   await expect(z).toHaveAttribute("aria-checked", "false");
-  expect(akce).toEqual([{ akce: "push_vypnout", endpoint: "https://push.example/tohle-zarizeni" }]);
-  expect(await page.evaluate(() => (window as unknown as { __odhlaseno: boolean }).__odhlaseno)).toBe(true);
+  // Přepínač se přepne hned, požadavek a odhlášení doběhnou až potom
+  await expect.poll(() => akce).toEqual([{ akce: "push_vypnout", endpoint: "https://push.example/tohle-zarizeni" }]);
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __odhlaseno: boolean }).__odhlaseno)).toBe(true);
 });
 
 test("profil: smazání účtu až po napsání SMAZAT, pak odhlášení", async ({ page, context }) => {
