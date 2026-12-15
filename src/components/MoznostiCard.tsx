@@ -103,7 +103,7 @@ export default function MoznostiCard({ example, cardNumber, total, onResult: onR
       {promptSplit ? (
         <div className="flex flex-col gap-1">
           <p className="text-base font-semibold leading-snug text-center" style={{ color: "var(--text-primary)" }}>
-            {promptSplit.instruction}
+            <MathDisplay tex={promptSplit.instruction} />
           </p>
           <FitMath tex={promptSplit.expression} base={22} />
         </div>

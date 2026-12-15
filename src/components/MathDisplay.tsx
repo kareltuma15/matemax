@@ -13,6 +13,7 @@
 import { useEffect, useRef } from "react";
 import katex from "katex";
 import { obalMatiku, jeCelaMatematika } from "@/lib/mathSegment";
+import { SVIT_OD, SVIT_DO } from "@/lib/napovedy";
 
 interface Props {
   /** LaTeX výraz — buď celé zadání, nebo s $...$ inline bloky */
@@ -91,5 +92,8 @@ function escapeHtml(s: string): string {
   return s
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+    .replace(/>/g, "&gt;")
+    // rozsvícená část prózy (1. stupeň nápovědy)
+    .split(SVIT_OD).join('<mark class="napoveda-svit">')
+    .split(SVIT_DO).join("</mark>");
 }

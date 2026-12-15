@@ -328,7 +328,7 @@ export default function PracticeCard({ example, cardNumber, total, consecutiveCo
           {promptSplit ? (
             <>
               <p className="text-base font-semibold leading-snug mb-1" style={{ color: "var(--text-primary)" }}>
-                {promptSplit.instruction}
+                <MathDisplay tex={promptSplit.instruction} />
               </p>
               <FitMath tex={promptSplit.expression} />
             </>
