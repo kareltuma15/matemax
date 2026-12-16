@@ -31,8 +31,14 @@ for (const trida of [9, 5]) {
         for (const [i, p] of e.prirazeni.polozky.entries()) await page.getByRole("button", { name: `Položka ${i + 1}: ${"ABCDEF"[p.spravna]}` }).click();
         await page.getByRole("button", { name: "Zkontrolovat" }).click();
       } else {
-        await page.getByPlaceholder("Tvoje odpověď").fill(e.odpoved.split(" ")[0].replace("°", ""));
-        await page.getByRole("button", { name: "Zkontrolovat" }).click();
+        const pole = page.getByPlaceholder("Tvoje odpověď"), zkontrolovat = page.getByRole("button", { name: "Zkontrolovat" });
+        // co se napíše dřív, než se stránka oživí, karta nezná a tlačítko zůstane vypnuté → vyplnit znovu
+        await expect(async () => {
+          await pole.fill("");
+          await pole.fill(e.odpoved.split(" ")[0].replace("°", ""));
+          await expect(zkontrolovat).toBeEnabled({ timeout: 1_000 });
+        }).toPass({ timeout: 20_000 });
+        await zkontrolovat.click();
       }
       await expect(page.getByText(/Správně!|Správně ✓|✅ Správně|Výborně|Přesně|Skvěle|Super|Paráda/).first(), e.id).toBeVisible();
       await expect(page.locator(".katex-error"), e.id).toHaveCount(0);
