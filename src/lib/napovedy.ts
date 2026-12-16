@@ -17,7 +17,7 @@ import { kamAutomaticky } from "./napovedy-auto";
  *   - úroveň (lib/adaptivni.ts): 1. stupeň se do „3 správně za sebou“ počítá, od 2. stupně úroveň neposouvá ani nesráží.
  *
  * Text „kam se dívat“, co rozsvítit a „Zkus sám“ jsou v src/data/napovedy/<tema>.json (doplňují se po dávkách,
- * první zlomky, druhá geometrie, třetí úhly, čtvrtá rovnice, pátá výrazy, šestá slovní úlohy, sedmá grafy a logika). Úloha bez zápisu bere 1. stupeň z tipů k tématu a další stupně z dnešního postupu.
+ * první zlomky, druhá geometrie, třetí úhly, čtvrtá rovnice, pátá výrazy, šestá slovní úlohy, sedmá grafy a logika, osmá a devátá Počítání a Jednotky 5. třídy). Úloha bez zápisu bere 1. stupeň z tipů k tématu a další stupně z dnešního postupu.
  */
 
 export type DruhStupne = "kam" | "krok" | "postup" | "reseni";
@@ -109,15 +109,20 @@ export function kartaPoNapovede(karta: SM2Card, spravne: boolean, stupen: number
   return reviewCard(karta, stupen === 2 ? 3 : 4);
 }
 
-/** LaTeXové zadání s rozsvícenými částmi (podbarvení přes \colorbox, uvnitř \( \) místo $, ať se nerozbije dělení na $…$ bloky). */
+/** Neviditelné značky začátku a konce rozsvícené prózy; na podbarvení je mění MathDisplay. */
+export const SVIT_OD = "\uE000", SVIT_DO = "\uE001";
+
+/** LaTeXové zadání s rozsvícenými částmi (ve vzorci podbarvení přes \colorbox, uvnitř \( \) místo $, ať se nerozbije dělení
+ *  na $…$ bloky; v próze značky SVIT_OD/SVIT_DO – \colorbox mimo vzorec by se žákovi vypsal jako červený kód, 14. 12.). */
 export function svitTex(tex: string, svit: string[]): string {
   const hledat = svit.filter((s) => s.trim().length > 0);
   if (!hledat.length) return tex;
   const obal = (s: string) => hledat.reduce((acc, k) => (acc.includes(k) ? acc.split(k).join("\\colorbox{#FFE7B8}{\\(\\displaystyle " + k + "\\)}") : acc), s);
-  if (!tex.includes("$")) return obal(tex);
+  const proza = (s: string) => rozdelProSvit(s, svit).map(([t, sviti]) => (sviti ? SVIT_OD + t + SVIT_DO : t)).join("");
+  if (!tex.includes("$")) return /[\\^_{}]/.test(tex) ? obal(tex) : proza(tex);
   return tex
     .split(/(\$[^$]+\$)/g)
-    .map((p) => (p.length > 1 && p.startsWith("$") && p.endsWith("$") ? "$" + obal(p.slice(1, -1)) + "$" : p))
+    .map((p) => (p.length > 1 && p.startsWith("$") && p.endsWith("$") ? "$" + obal(p.slice(1, -1)) + "$" : proza(p)))
     .join("");
 }
 
@@ -160,6 +165,8 @@ const SOUBORY: Record<string, () => Promise<{ default: unknown }>> = {
   vyrazy: () => import("@/data/napovedy/vyrazy.json"),
   slovni_ulohy: () => import("@/data/napovedy/slovni_ulohy.json"),
   grafy_logika: () => import("@/data/napovedy/grafy_logika.json"),
+  p5_pocitani: () => import("@/data/napovedy/p5_pocitani.json"),
+  p5_jednotky: () => import("@/data/napovedy/p5_jednotky.json"),
 };
 const cache = new Map<string, Promise<NapovedyTematu>>();
 /** Načte zápisy nápověd tématu (prázdné, když téma ještě žádné nemá). */

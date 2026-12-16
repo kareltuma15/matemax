@@ -10,6 +10,10 @@ import rovnice from "../src/data/napovedy/rovnice.json";
 import vyrazy from "../src/data/napovedy/vyrazy.json";
 import slovni from "../src/data/napovedy/slovni_ulohy.json";
 import grafy from "../src/data/napovedy/grafy_logika.json";
+import pocitani5 from "../src/data/napovedy/p5_pocitani.json";
+import jednotky5 from "../src/data/napovedy/p5_jednotky.json";
+import databaze5 from "../src/data/databaze-5.json";
+import { spatneRovnosti } from "../scripts/lib/pocty-5.mjs";
 
 /**
  * Nápověda po krocích (Karel schválil mockup i pravidla 1. 12. 2026): 4 stupně od „kam se dívat“ po řešení,
@@ -64,6 +68,9 @@ test.describe("pravidla nápovědy (bez prohlížeče)", () => {
   test("rozsvícení: ve vzorci podbarvení, v textu jen mimo $…$", () => {
     expect(svitTex("Vypočítej: $\\frac{1}{3} + \\frac{1}{4}$", ["\\frac{1}{3}"])).toBe("Vypočítej: $\\colorbox{#FFE7B8}{\\(\\displaystyle \\frac{1}{3}\\)} + \\frac{1}{4}$");
     expect(svitTex("\\frac{1}{2}", [])).toBe("\\frac{1}{2}");
+    // próza se podbarví značkami, ne LaTeXem (jinak žák uvidí červený kód)
+    expect(svitTex("Který z výrazů má hodnotu 36?", ["hodnotu 36"])).toBe("Který z výrazů má \uE000hodnotu 36\uE001?");
+    expect(svitTex("Zbylo $\\frac{1}{3}$ ze zbytku.", ["ze zbytku"])).toBe("Zbylo $\\frac{1}{3}$ \uE000ze zbytku\uE001.");
     expect(rozdelProSvit("Ve třídě je 20 dětí a 5 z nich", ["20 dětí"])).toEqual([["Ve třídě je ", false], ["20 dětí", true], [" a 5 z nich", false]]);
     expect(rozdelProSvit("Kolik je $20 dětí$?", ["20 dětí"])).toEqual([["Kolik je $20 dětí$?", false]]);
   });
@@ -177,6 +184,31 @@ test.describe("pravidla nápovědy (bez prohlížeče)", () => {
       expect(stupneNapovedy(e, n as never).map((s) => s.druh), e.id).toEqual(["kam", "krok", "postup", "reseni"]);
     }
   });
+
+  // Okruhy 5. třídy s ručními nápovědami (další okruh = další řádek)
+  for (const [tema, data, aspon] of [["p5_pocitani", pocitani5, 140], ["p5_jednotky", jednotky5, 70]] as const) {
+    test(`5. třída ${tema}: nápověda u všech úloh, všechny 4 stupně, každá rovnost platí (14. 12.)`, () => {
+      const z = data as Record<string, { kam: string; svit?: string[]; kroky?: string[]; zkus?: { otazka: string; moznosti: string[]; spravna: number; ok: string; chyba: string } }>;
+      const ulohy = (databaze5 as { examples: { id: string; tema: string; zadani: string; odpoved: string; reseni_kroky: string[] }[] }).examples.filter((e) => e.tema === tema);
+      expect(ulohy.length).toBeGreaterThan(aspon);
+      expect(ulohy.filter((e) => !z[e.id]).map((e) => e.id)).toEqual([]);
+      for (const e of ulohy) {
+        const n = z[e.id];
+        expect(n.kam.length, e.id).toBeGreaterThan(15);
+        for (const s of n.svit ?? []) {
+          expect(e.zadani, e.id).toContain(s);
+          const i = e.zadani.indexOf(s);
+          if (/^\d/.test(s)) expect(e.zadani[i - 1] ?? "", `${e.id}: ${s}`).not.toMatch(/\d/);
+          if (/\d$/.test(s)) expect(e.zadani[i + s.length] ?? "", `${e.id}: ${s}`).not.toMatch(/\d/);
+        }
+        expect(n.zkus, e.id).toBeTruthy();
+        expect(n.zkus!.spravna, e.id).toBeGreaterThanOrEqual(0);
+        expect(n.zkus!.moznosti[n.zkus!.spravna].replace(/\s+/g, ""), e.id).not.toBe(String(e.odpoved).replace(/\s+/g, ""));
+        expect(stupneNapovedy(e as never, n as never).map((s) => s.druh), e.id).toEqual(["kam", "krok", "postup", "reseni"]);
+        for (const t of [n.kam, n.zkus!.ok, n.zkus!.chyba, ...(n.kroky ?? e.reseni_kroky)]) expect(spatneRovnosti(t).vadne, `${e.id}: ${t}`).toEqual([]);
+      }
+    });
+  }
 
   test("zlomky: nápověda u všech úloh tématu, Zkus sám má správnou možnost", () => {
     const z = zlomky as Record<string, { kam: string; zkus?: { moznosti: string[]; spravna: number } }>;
@@ -325,6 +357,53 @@ test("grafy a logika: posloupnost radí sledovat rozdíly, rozsvítí řadu, Zku
   await tl.click();
   await expect(page.getByTestId("napoveda-vysledek")).toBeVisible();
   await bezPreteceni(page);
+});
+
+test("textové zadání se zvýrazní, místo aby ukázalo kód vzorce (5. i 9. třída, 14. 12.)", async ({ page }) => {
+  for (const id of ["P5_POC_27", "ZLO_L1_S1", "t04_09", "SES_ZLO_18"]) {
+    await page.goto(`/nahled?ids=${id}`);
+    const tl = page.getByTestId("napoveda-tlacitko");
+    await expect(tl).toBeVisible({ timeout: 30_000 });
+    await tl.click();
+    await expect(page.locator("mark.napoveda-svit").first(), id).toBeVisible();
+    await expect(page.locator(".katex-error"), id).toHaveCount(0);
+    expect(await page.locator("main, body").first().innerText(), id).not.toContain("colorbox");
+  }
+});
+
+// pořadí operací má od 16. 12. nápovědu s plátnem (e2e/platno.spec.ts), textová zůstává u ostatních úloh tématu
+test("5. třída Počítání: doplnění čísla po krocích, číselná osa; mobil bez přetékání", async ({ page }) => {
+  await page.goto("/nahled?ids=P5_POC_25");
+  const tl = page.getByTestId("napoveda-tlacitko");
+  await expect(tl).toBeVisible({ timeout: 30_000 });
+  await tl.click();
+  await expect(page.getByTestId("napoveda-stupen-1")).toContainText("Nejdřív spočítej pravou stranu");
+  await expect(page.locator(".katex .colorbox").first()).toBeVisible();
+  await tl.click();
+  await expect(page.getByTestId("napoveda-zkus")).toBeVisible();
+  await tl.click();
+  await expect(page.getByTestId("napoveda-stupen-3")).toContainText("dopočítej sám");
+  await bezPreteceni(page);
+  await page.goto("/nahled?ids=P5_POC_59");
+  await expect(tl).toBeVisible({ timeout: 30_000 });
+  await tl.click();
+  await expect(page.getByTestId("napoveda-stupen-1")).toContainText("jeden dílek");
+  await bezPreteceni(page);
+});
+
+test("5. třída Jednotky: Zkus sám a postup bez posledního kroku; nejmenší telefon bez přetékání", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  for (const id of ["P5_JED_14", "P5_JED_01"]) {
+    await page.goto(`/nahled?ids=${id}`);
+    const tl = page.getByTestId("napoveda-tlacitko");
+    await expect(tl).toBeVisible({ timeout: 30_000 });
+    await tl.click();
+    await tl.click();
+    await expect(page.getByTestId("napoveda-zkus")).toBeVisible();
+    await tl.click();
+    await expect(page.getByTestId("napoveda-stupen-3")).toContainText("dopočítej sám");
+    await bezPreteceni(page);
+  }
 });
 
 test("po 1. chybě tlačítko zabliká, po 2. chybě se otevře jen další stupeň a jde to zkusit znovu", async ({ page }) => {

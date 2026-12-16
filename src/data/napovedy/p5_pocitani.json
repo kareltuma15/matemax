@@ -1,0 +1,3144 @@
+{
+ "P5_POC_01": {
+  "kam": "Nepočítej hned zleva. Co má přednost: sčítání, nebo násobení?",
+  "svit": [
+   "6 \\cdot 4"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $2 + 3 \\cdot 5$?",
+   "moznosti": [
+    "17",
+    "25",
+    "32"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $3 \\cdot 5 = 15$, pak $2 + 15 = 17$.",
+   "chyba": "Násobení má přednost před sčítáním. Nejdřív vynásob, pak přičti."
+  },
+  "kroky": [
+   "Násobení má přednost: $6 \\cdot 4 = 24$.",
+   "Místo $6 \\cdot 4$ napiš 24. Zbývá $18 + 24$.",
+   "Nakonec sečti: $18 + 24 = 42$."
+  ]
+ },
+ "P5_POC_02": {
+  "kam": "Závorka tu není. Najdi ve výrazu násobení i dělení a spočítej je zvlášť. Sčítání přijde na řadu až potom.",
+  "svit": [
+   "56 : 7",
+   "3 \\cdot 5"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $12 : 3 + 2 \\cdot 5$?",
+   "moznosti": [
+    "14",
+    "18",
+    "30"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $12 : 3 = 4$, pak $2 \\cdot 5 = 10$, pak $4 + 10 = 14$.",
+   "chyba": "Nejdřív spočítej zvlášť dělení a násobení, teprve pak výsledky sečti."
+  },
+  "kroky": [
+   "Dělení má přednost: $56 : 7 = 8$. Zbývá $8 + 3 \\cdot 5$.",
+   "Potom vynásob: $3 \\cdot 5 = 15$. Zbývá $8 + 15$.",
+   "Nakonec sečti: $8 + 15 = 23$."
+  ]
+ },
+ "P5_POC_03": {
+  "kam": "Začni v závorce. Dokud ji nespočítáš, zbytek počká. Co má potom přednost?",
+  "svit": [
+   "30 - 12"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(8 + 12) : 4$?",
+   "moznosti": [
+    "5",
+    "11",
+    "25"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $8 + 12 = 20$, pak $20 : 4 = 5$.",
+   "chyba": "Závorka má přednost přede vším. Nejdřív spočítej ji."
+  },
+  "kroky": [
+   "Začni v závorce: $30 - 12 = 18$. Zbývá $18 : 6 + 9$.",
+   "Dělení má přednost: $18 : 6 = 3$. Zbývá $3 + 9$.",
+   "Nakonec sečti: $3 + 9 = 12$."
+  ]
+ },
+ "P5_POC_04": {
+  "kam": "Svádí to počítat hned od začátku, ale první je závorka. Co přijde na řadu po ní a co až úplně nakonec?",
+  "svit": [
+   "8 + 7"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $20 - 2 \\cdot (3 + 4)$?",
+   "moznosti": [
+    "6",
+    "18",
+    "126"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $3 + 4 = 7$, pak $2 \\cdot 7 = 14$, pak $20 - 14 = 6$.",
+   "chyba": "Nejdřív závorka, pak násobení a odčítání až nakonec."
+  },
+  "kroky": [
+   "Začni v závorce: $8 + 7 = 15$. Zbývá $100 - 4 \\cdot 15$.",
+   "Násobení má přednost: $4 \\cdot 15 = 60$. Zbývá $100 - 60$.",
+   "Nakonec odečti: $100 - 60 = 40$."
+  ]
+ },
+ "P5_POC_05": {
+  "kam": "Začni v závorce. Dokud ji nespočítáš, zbytek počká. Co má potom přednost?",
+  "svit": [
+   "2 \\cdot 4"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(15 - 6) \\cdot 2$?",
+   "moznosti": [
+    "3",
+    "18",
+    "27"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $15 - 6 = 9$, pak $9 \\cdot 2 = 18$.",
+   "chyba": "Závorka má přednost přede vším. Nejdřív spočítej ji."
+  },
+  "kroky": [
+   "Začni v závorce: $2 \\cdot 4 = 8$. Zbývá $72 : 8 + 15 \\cdot 3 - 20$.",
+   "Dělení má přednost: $72 : 8 = 9$. Zbývá $9 + 15 \\cdot 3 - 20$.",
+   "Potom vynásob: $15 \\cdot 3 = 45$. Zbývá $9 + 45 - 20$.",
+   "Zbývá jen sčítání a odčítání, počítej zleva: $9 + 45 = 54$. Zbývá $54 - 20$.",
+   "Nakonec odečti: $54 - 20 = 34$."
+  ]
+ },
+ "P5_POC_06": {
+  "kam": "Závorka tu není. Najdi ve výrazu násobení i dělení a spočítej je zvlášť. Sčítání přijde na řadu až potom.",
+  "svit": [
+   "1200 : 40",
+   "25 \\cdot 12"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $20 : 4 + 3 \\cdot 6$?",
+   "moznosti": [
+    "23",
+    "28",
+    "48"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $20 : 4 = 5$, pak $3 \\cdot 6 = 18$, pak $5 + 18 = 23$.",
+   "chyba": "Nejdřív spočítej zvlášť dělení a násobení, teprve pak výsledky sečti."
+  },
+  "kroky": [
+   "Dělení má přednost: $1\\,200 : 40 = 30$. Zbývá $30 + 25 \\cdot 12$.",
+   "Potom vynásob: $25 \\cdot 12 = 300$. Zbývá $30 + 300$.",
+   "Nakonec sečti: $30 + 300 = 330$."
+  ]
+ },
+ "P5_POC_07": {
+  "kam": "Začni v závorce. Pozor, i v ní má násobení přednost před sčítáním.",
+  "svit": [
+   "6 + 2 \\cdot 7"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(4 + 2 \\cdot 3) \\cdot 2$?",
+   "moznosti": [
+    "16",
+    "20",
+    "36"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $2 \\cdot 3 = 6$, pak $4 + 6 = 10$, pak $10 \\cdot 2 = 20$.",
+   "chyba": "I v závorce má násobení přednost před sčítáním a odčítáním."
+  },
+  "kroky": [
+   "V závorce má přednost násobení: $2 \\cdot 7 = 14$. Zbývá $450 : 9 - (6 + 14)$.",
+   "Dokonči závorku: $6 + 14 = 20$. Zbývá $450 : 9 - 20$.",
+   "Dělení má přednost: $450 : 9 = 50$. Zbývá $50 - 20$.",
+   "Nakonec odečti: $50 - 20 = 30$."
+  ]
+ },
+ "P5_POC_08": {
+  "kam": "Závorka tu není. Najdi ve výrazu násobení i dělení a spočítej je zvlášť. Sčítání a odčítání přijdou na řadu až potom.",
+  "svit": [
+   "24 \\cdot 5",
+   "36 : 4"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $18 : 6 + 4 \\cdot 7$?",
+   "moznosti": [
+    "31",
+    "34",
+    "49"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $18 : 6 = 3$, pak $4 \\cdot 7 = 28$, pak $3 + 28 = 31$.",
+   "chyba": "Nejdřív spočítej zvlášť dělení a násobení, teprve pak výsledky sečti."
+  },
+  "kroky": [
+   "Násobení má přednost: $24 \\cdot 5 = 120$. Zbývá $300 - 120 + 36 : 4$.",
+   "Potom vyděl: $36 : 4 = 9$. Zbývá $300 - 120 + 9$.",
+   "Zbývá jen sčítání a odčítání, počítej zleva: $300 - 120 = 180$. Zbývá $180 + 9$.",
+   "Nakonec sečti: $180 + 9 = 189$."
+  ]
+ },
+ "P5_POC_28": {
+  "kam": "Začni v závorce. Dokud ji nespočítáš, zbytek počká. Co má potom přednost?",
+  "svit": [
+   "14 + 6"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(4 + 6) \\cdot 3$?",
+   "moznosti": [
+    "22",
+    "30",
+    "40"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $4 + 6 = 10$, pak $10 \\cdot 3 = 30$.",
+   "chyba": "Závorka má přednost přede vším. Nejdřív spočítej ji."
+  },
+  "kroky": [
+   "Začni v závorce: $14 + 6 = 20$. Zbývá $20 \\cdot 5 - 30$.",
+   "Násobení má přednost: $20 \\cdot 5 = 100$. Zbývá $100 - 30$.",
+   "Nakonec odečti: $100 - 30 = 70$."
+  ]
+ },
+ "P5_POC_29": {
+  "kam": "Závorka tu není. Najdi ve výrazu násobení i dělení a spočítej je zvlášť. Sčítání přijde na řadu až potom.",
+  "svit": [
+   "45 : 9",
+   "8 \\cdot 7"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $30 : 5 + 2 \\cdot 8$?",
+   "moznosti": [
+    "22",
+    "28",
+    "64"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $30 : 5 = 6$, pak $2 \\cdot 8 = 16$, pak $6 + 16 = 22$.",
+   "chyba": "Nejdřív spočítej zvlášť dělení a násobení, teprve pak výsledky sečti."
+  },
+  "kroky": [
+   "Dělení má přednost: $45 : 9 = 5$. Zbývá $5 + 8 \\cdot 7$.",
+   "Potom vynásob: $8 \\cdot 7 = 56$. Zbývá $5 + 56$.",
+   "Nakonec sečti: $5 + 56 = 61$."
+  ]
+ },
+ "P5_POC_31": {
+  "kam": "Závorka tu není, takže první je na řadě násobení. Co uděláš až potom?",
+  "svit": [
+   "6 \\cdot 500"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $30 - 5 \\cdot 4$?",
+   "moznosti": [
+    "10",
+    "30",
+    "100"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $5 \\cdot 4 = 20$, pak $30 - 20 = 10$.",
+   "chyba": "Násobení má přednost před odčítáním. Nejdřív vynásob, pak odečti."
+  },
+  "kroky": [
+   "Násobení má přednost: $6 \\cdot 500 = 3\\,000$.",
+   "Místo $6 \\cdot 500$ napiš 3 000. Zbývá $3\\,000 - 450$.",
+   "Nakonec odečti: $3\\,000 - 450 = 2\\,550$."
+  ]
+ },
+ "P5_POC_32": {
+  "kam": "Začni v závorce. Pozor, i v ní má násobení přednost před sčítáním.",
+  "svit": [
+   "2 \\cdot 150 + 60"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(20 - 4 \\cdot 3) : 2$?",
+   "moznosti": [
+    "4",
+    "14",
+    "24"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $4 \\cdot 3 = 12$, pak $20 - 12 = 8$, pak $8 : 2 = 4$.",
+   "chyba": "I v závorce má násobení přednost před sčítáním a odčítáním."
+  },
+  "kroky": [
+   "V závorce má přednost násobení: $2 \\cdot 150 = 300$. Zbývá $(300 + 60) : 12$.",
+   "Dokonči závorku: $300 + 60 = 360$. Zbývá $360 : 12$.",
+   "Nakonec vyděl: $360 : 12 = 30$."
+  ]
+ },
+ "P5_POC_33": {
+  "kam": "Začni v závorce. Dokud ji nespočítáš, zbytek počká. Co má potom přednost?",
+  "svit": [
+   "480 - 300"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(30 - 12) : 6$?",
+   "moznosti": [
+    "3",
+    "21",
+    "28"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $30 - 12 = 18$, pak $18 : 6 = 3$.",
+   "chyba": "Závorka má přednost přede vším. Nejdřív spočítej ji."
+  },
+  "kroky": [
+   "Začni v závorce: $480 - 300 = 180$. Zbývá $5 \\cdot 180 - 6 \\cdot 120$.",
+   "Násobení má přednost: $5 \\cdot 180 = 900$. Zbývá $900 - 6 \\cdot 120$.",
+   "Potom vynásob: $6 \\cdot 120 = 720$. Zbývá $900 - 720$.",
+   "Nakonec odečti: $900 - 720 = 180$."
+  ]
+ },
+ "P5_POC_35": {
+  "kam": "Začni v závorce. Pozor, i v ní má násobení přednost před sčítáním.",
+  "svit": [
+   "6 + 3 \\cdot 4"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(6 + 3 \\cdot 4) : 9$?",
+   "moznosti": [
+    "2",
+    "4",
+    "14"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $3 \\cdot 4 = 12$, pak $6 + 12 = 18$, pak $18 : 9 = 2$.",
+   "chyba": "I v závorce má násobení přednost před sčítáním a odčítáním."
+  },
+  "kroky": [
+   "V závorce má přednost násobení: $3 \\cdot 4 = 12$. Zbývá $2\\,000 : 25 - (6 + 12)$.",
+   "Dokonči závorku: $6 + 12 = 18$. Zbývá $2\\,000 : 25 - 18$.",
+   "Dělení má přednost: $2\\,000 : 25 = 80$. Zbývá $80 - 18$.",
+   "Nakonec odečti: $80 - 18 = 62$."
+  ]
+ },
+ "P5_POR_01": {
+  "kam": "Začni v závorce. Dokud ji nespočítáš, zbytek počká. Co má potom přednost?",
+  "svit": [
+   "21 - 9"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(8 + 12) : 4$?",
+   "moznosti": [
+    "5",
+    "11",
+    "25"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $8 + 12 = 20$, pak $20 : 4 = 5$.",
+   "chyba": "Závorka má přednost přede vším. Nejdřív spočítej ji."
+  },
+  "kroky": [
+   "Začni v závorce: $21 - 9 = 12$. Zbývá $84 : 12 + 15$.",
+   "Dělení má přednost: $84 : 12 = 7$. Zbývá $7 + 15$.",
+   "Nakonec sečti: $7 + 15 = 22$."
+  ]
+ },
+ "P5_POR_02": {
+  "kam": "Nepočítej hned zleva. Co má přednost: odčítání, nebo násobení?",
+  "svit": [
+   "15 \\cdot 6"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $20 - 3 \\cdot 5$?",
+   "moznosti": [
+    "5",
+    "20",
+    "85"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $3 \\cdot 5 = 15$, pak $20 - 15 = 5$.",
+   "chyba": "Násobení má přednost před odčítáním. Nejdřív vynásob, pak odečti."
+  },
+  "kroky": [
+   "Násobení má přednost: $15 \\cdot 6 = 90$. Zbývá $120 - 90 + 18$.",
+   "Zbývá jen sčítání a odčítání, počítej zleva: $120 - 90 = 30$. Zbývá $30 + 18$.",
+   "Nakonec sečti: $30 + 18 = 48$."
+  ]
+ },
+ "P5_POR_03": {
+  "kam": "Začni v závorce. Dokud ji nespočítáš, zbytek počká. Co má potom přednost?",
+  "svit": [
+   "45 + 39"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(15 - 6) \\cdot 2$?",
+   "moznosti": [
+    "3",
+    "18",
+    "27"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $15 - 6 = 9$, pak $9 \\cdot 2 = 18$.",
+   "chyba": "Závorka má přednost přede vším. Nejdřív spočítej ji."
+  },
+  "kroky": [
+   "Začni v závorce: $45 + 39 = 84$. Zbývá $84 : 7 - 4$.",
+   "Dělení má přednost: $84 : 7 = 12$. Zbývá $12 - 4$.",
+   "Nakonec odečti: $12 - 4 = 8$."
+  ]
+ },
+ "P5_POR_04": {
+  "kam": "Začni v závorce. Dokud ji nespočítáš, zbytek počká. Co má potom přednost?",
+  "svit": [
+   "32 - 19"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(4 + 6) \\cdot 3$?",
+   "moznosti": [
+    "22",
+    "30",
+    "40"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $4 + 6 = 10$, pak $10 \\cdot 3 = 30$.",
+   "chyba": "Závorka má přednost přede vším. Nejdřív spočítej ji."
+  },
+  "kroky": [
+   "Začni v závorce: $32 - 19 = 13$. Zbývá $9 \\cdot 13 - 27$.",
+   "Násobení má přednost: $9 \\cdot 13 = 117$. Zbývá $117 - 27$.",
+   "Nakonec odečti: $117 - 27 = 90$."
+  ]
+ },
+ "P5_POR_05": {
+  "kam": "Začni v závorce. Dokud ji nespočítáš, zbytek počká.",
+  "svit": [
+   "42 - 17"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(30 - 12) : 6$?",
+   "moznosti": [
+    "3",
+    "21",
+    "28"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $30 - 12 = 18$, pak $18 : 6 = 3$.",
+   "chyba": "Závorka má přednost přede vším. Nejdřív spočítej ji."
+  },
+  "kroky": [
+   "Začni v závorce: $42 - 17 = 25$. Zbývá $150 : 25 \\cdot 8$.",
+   "Počítej zleva: $150 : 25 = 6$. Zbývá $6 \\cdot 8$.",
+   "Nakonec vynásob: $6 \\cdot 8 = 48$."
+  ]
+ },
+ "P5_POR_06": {
+  "kam": "Závorka tu není. Přednost má násobení a dělení, a když jsou hned za sebou, počítají se zleva.",
+  "svit": [
+   "108 : 9 \\cdot 3"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $24 : 6 \\cdot 2$?",
+   "moznosti": [
+    "8",
+    "12",
+    "18"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $24 : 6 = 4$, pak $4 \\cdot 2 = 8$.",
+   "chyba": "Násobení a dělení jsou stejně silné, počítej je zleva doprava."
+  },
+  "kroky": [
+   "Dělení má přednost: $108 : 9 = 12$. Zbývá $72 + 12 \\cdot 3$.",
+   "Potom vynásob: $12 \\cdot 3 = 36$. Zbývá $72 + 36$.",
+   "Nakonec sečti: $72 + 36 = 108$."
+  ]
+ },
+ "P5_POR_07": {
+  "kam": "Svádí to počítat hned od začátku, ale první je závorka. Co přijde na řadu po ní a co až úplně nakonec?",
+  "svit": [
+   "64 + 48"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $50 - 4 \\cdot (2 + 8)$?",
+   "moznosti": [
+    "10",
+    "50",
+    "460"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $2 + 8 = 10$, pak $4 \\cdot 10 = 40$, pak $50 - 40 = 10$.",
+   "chyba": "Nejdřív závorka, pak násobení a odčítání až nakonec."
+  },
+  "kroky": [
+   "Začni v závorce: $64 + 48 = 112$. Zbývá $200 - 112 : 4$.",
+   "Dělení má přednost: $112 : 4 = 28$. Zbývá $200 - 28$.",
+   "Nakonec odečti: $200 - 28 = 172$."
+  ]
+ },
+ "P5_POR_08": {
+  "kam": "Začni v závorce. Dokud ji nespočítáš, zbytek počká. Co má potom přednost?",
+  "svit": [
+   "135 - 79"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(8 + 12) : 4$?",
+   "moznosti": [
+    "5",
+    "11",
+    "25"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $8 + 12 = 20$, pak $20 : 4 = 5$.",
+   "chyba": "Závorka má přednost přede vším. Nejdřív spočítej ji."
+  },
+  "kroky": [
+   "Začni v závorce: $135 - 79 = 56$. Zbývá $56 : 8 + 23$.",
+   "Dělení má přednost: $56 : 8 = 7$. Zbývá $7 + 23$.",
+   "Nakonec sečti: $7 + 23 = 30$."
+  ]
+ },
+ "P5_POR_09": {
+  "kam": "Závorka tu není. Najdi ve výrazu násobení i dělení a spočítej je zvlášť. Odčítání přijde na řadu až potom.",
+  "svit": [
+   "14 \\cdot 6",
+   "96 : 12"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $12 : 3 + 2 \\cdot 5$?",
+   "moznosti": [
+    "14",
+    "18",
+    "30"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $12 : 3 = 4$, pak $2 \\cdot 5 = 10$, pak $4 + 10 = 14$.",
+   "chyba": "Nejdřív spočítej zvlášť dělení a násobení, teprve pak výsledky sečti."
+  },
+  "kroky": [
+   "Násobení má přednost: $14 \\cdot 6 = 84$. Zbývá $84 - 96 : 12$.",
+   "Potom vyděl: $96 : 12 = 8$. Zbývá $84 - 8$.",
+   "Nakonec odečti: $84 - 8 = 76$."
+  ]
+ },
+ "P5_POR_10": {
+  "kam": "Závorka tu není. Najdi ve výrazu násobení i dělení a spočítej je zvlášť. Sčítání přijde na řadu až potom.",
+  "svit": [
+   "180 : 15",
+   "12 \\cdot 7"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $20 : 4 + 3 \\cdot 6$?",
+   "moznosti": [
+    "23",
+    "28",
+    "48"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $20 : 4 = 5$, pak $3 \\cdot 6 = 18$, pak $5 + 18 = 23$.",
+   "chyba": "Nejdřív spočítej zvlášť dělení a násobení, teprve pak výsledky sečti."
+  },
+  "kroky": [
+   "Dělení má přednost: $180 : 15 = 12$. Zbývá $12 + 12 \\cdot 7$.",
+   "Potom vynásob: $12 \\cdot 7 = 84$. Zbývá $12 + 84$.",
+   "Nakonec sečti: $12 + 84 = 96$."
+  ]
+ },
+ "P5_POR_11": {
+  "kam": "Začni v závorce. Dokud ji nespočítáš, zbytek počká. Co má potom přednost?",
+  "svit": [
+   "84 : 14"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(15 - 6) \\cdot 2$?",
+   "moznosti": [
+    "3",
+    "18",
+    "27"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $15 - 6 = 9$, pak $9 \\cdot 2 = 18$.",
+   "chyba": "Závorka má přednost přede vším. Nejdřív spočítej ji."
+  },
+  "kroky": [
+   "Začni v závorce: $84 : 14 = 6$. Zbývá $25 \\cdot 6 - 45$.",
+   "Násobení má přednost: $25 \\cdot 6 = 150$. Zbývá $150 - 45$.",
+   "Nakonec odečti: $150 - 45 = 105$."
+  ]
+ },
+ "P5_POR_12": {
+  "kam": "Svádí to počítat hned od začátku, ale první je závorka. Co přijde na řadu po ní a co až úplně nakonec?",
+  "svit": [
+   "25 - 16"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $30 - 3 \\cdot (9 - 4)$?",
+   "moznosti": [
+    "15",
+    "135",
+    "239"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $9 - 4 = 5$, pak $3 \\cdot 5 = 15$, pak $30 - 15 = 15$.",
+   "chyba": "Nejdřív závorka, pak násobení a odčítání až nakonec."
+  },
+  "kroky": [
+   "Začni v závorce: $25 - 16 = 9$. Zbývá $310 - 18 \\cdot 9$.",
+   "Násobení má přednost: $18 \\cdot 9 = 162$. Zbývá $310 - 162$.",
+   "Nakonec odečti: $310 - 162 = 148$."
+  ]
+ },
+ "P5_POR_13": {
+  "kam": "Začni v závorce. Dokud ji nespočítáš, zbytek počká.",
+  "svit": [
+   "128 - 44"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(4 + 6) \\cdot 3$?",
+   "moznosti": [
+    "22",
+    "30",
+    "40"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $4 + 6 = 10$, pak $10 \\cdot 3 = 30$.",
+   "chyba": "Závorka má přednost přede vším. Nejdřív spočítej ji."
+  },
+  "kroky": [
+   "Začni v závorce: $128 - 44 = 84$. Zbývá $84 : 12 \\cdot 9$.",
+   "Počítej zleva: $84 : 12 = 7$. Zbývá $7 \\cdot 9$.",
+   "Nakonec vynásob: $7 \\cdot 9 = 63$."
+  ]
+ },
+ "P5_POR_14": {
+  "kam": "Začni v závorce. Dokud ji nespočítáš, zbytek počká. Co má potom přednost?",
+  "svit": [
+   "37 + 59"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(30 - 12) : 6$?",
+   "moznosti": [
+    "3",
+    "21",
+    "28"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $30 - 12 = 18$, pak $18 : 6 = 3$.",
+   "chyba": "Závorka má přednost přede vším. Nejdřív spočítej ji."
+  },
+  "kroky": [
+   "Začni v závorce: $37 + 59 = 96$. Zbývá $16 \\cdot 8 - 96$.",
+   "Násobení má přednost: $16 \\cdot 8 = 128$. Zbývá $128 - 96$.",
+   "Nakonec odečti: $128 - 96 = 32$."
+  ]
+ },
+ "P5_POR_15": {
+  "kam": "Začni v závorce. Dokud ji nespočítáš, zbytek počká. Co má potom přednost?",
+  "svit": [
+   "36 : 3"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(8 + 12) : 4$?",
+   "moznosti": [
+    "5",
+    "11",
+    "25"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $8 + 12 = 20$, pak $20 : 4 = 5$.",
+   "chyba": "Závorka má přednost přede vším. Nejdřív spočítej ji."
+  },
+  "kroky": [
+   "Začni v závorce: $36 : 3 = 12$. Zbývá $144 : 12 + 38$.",
+   "Dělení má přednost: $144 : 12 = 12$. Zbývá $12 + 38$.",
+   "Nakonec sečti: $12 + 38 = 50$."
+  ]
+ },
+ "P5_POR_16": {
+  "kam": "Začni v závorce. Pozor, i v ní má násobení přednost před sčítáním.",
+  "svit": [
+   "18 + 6 \\cdot 7"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(2 + 4 \\cdot 2) \\cdot 5$?",
+   "moznosti": [
+    "42",
+    "50",
+    "60"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $4 \\cdot 2 = 8$, pak $2 + 8 = 10$, pak $10 \\cdot 5 = 50$.",
+   "chyba": "I v závorce má násobení přednost před sčítáním a odčítáním."
+  },
+  "kroky": [
+   "V závorce má přednost násobení: $6 \\cdot 7 = 42$. Zbývá $(18 + 42) : 15 + 19$.",
+   "Dokonči závorku: $18 + 42 = 60$. Zbývá $60 : 15 + 19$.",
+   "Dělení má přednost: $60 : 15 = 4$. Zbývá $4 + 19$.",
+   "Nakonec sečti: $4 + 19 = 23$."
+  ]
+ },
+ "P5_POR_17": {
+  "kam": "Začni v závorce. Pozor, i v ní má násobení přednost před sčítáním.",
+  "svit": [
+   "12 + 4 \\cdot 3"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(4 + 2 \\cdot 3) \\cdot 2$?",
+   "moznosti": [
+    "16",
+    "20",
+    "36"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $2 \\cdot 3 = 6$, pak $4 + 6 = 10$, pak $10 \\cdot 2 = 20$.",
+   "chyba": "I v závorce má násobení přednost před sčítáním a odčítáním."
+  },
+  "kroky": [
+   "V závorce má přednost násobení: $4 \\cdot 3 = 12$. Zbývá $240 : (12 + 12) - 6$.",
+   "Dokonči závorku: $12 + 12 = 24$. Zbývá $240 : 24 - 6$.",
+   "Dělení má přednost: $240 : 24 = 10$. Zbývá $10 - 6$.",
+   "Nakonec odečti: $10 - 6 = 4$."
+  ]
+ },
+ "P5_POR_18": {
+  "kam": "Vidíš dvě závorky. Spočítej každou zvlášť (i v závorce má násobení a dělení přednost) a teprve pak pokračuj.",
+  "svit": [
+   "95 - 5 \\cdot 13",
+   "48 : 12"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(3 + 5) \\cdot (9 - 6)$?",
+   "moznosti": [
+    "24",
+    "42",
+    "66"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $3 + 5 = 8$, pak $9 - 6 = 3$, pak $8 \\cdot 3 = 24$.",
+   "chyba": "Spočítej každou závorku zvlášť a teprve pak s výsledky pokračuj."
+  },
+  "kroky": [
+   "V závorce má přednost násobení: $5 \\cdot 13 = 65$. Zbývá $(95 - 65) \\cdot (48 : 12)$.",
+   "Dokonči závorku: $95 - 65 = 30$. Zbývá $30 \\cdot (48 : 12)$.",
+   "Teď spočítej, co je v závorce: $48 : 12 = 4$. Zbývá $30 \\cdot 4$.",
+   "Nakonec vynásob: $30 \\cdot 4 = 120$."
+  ]
+ },
+ "P5_POR_19": {
+  "kam": "Začni v závorce. Pozor, i v ní má násobení přednost před odčítáním.",
+  "svit": [
+   "14 \\cdot 6 - 36"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(20 - 4 \\cdot 3) : 2$?",
+   "moznosti": [
+    "4",
+    "14",
+    "24"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $4 \\cdot 3 = 12$, pak $20 - 12 = 8$, pak $8 : 2 = 4$.",
+   "chyba": "I v závorce má násobení přednost před sčítáním a odčítáním."
+  },
+  "kroky": [
+   "V závorce má přednost násobení: $14 \\cdot 6 = 84$. Zbývá $150 - (84 - 36) : 8$.",
+   "Dokonči závorku: $84 - 36 = 48$. Zbývá $150 - 48 : 8$.",
+   "Dělení má přednost: $48 : 8 = 6$. Zbývá $150 - 6$.",
+   "Nakonec odečti: $150 - 6 = 144$."
+  ]
+ },
+ "P5_POR_20": {
+  "kam": "Začni v závorce. Pozor, i v ní má dělení přednost před sčítáním.",
+  "svit": [
+   "108 : 9 + 18"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(12 : 4 + 2) \\cdot 3$?",
+   "moznosti": [
+    "9",
+    "15",
+    "18"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $12 : 4 = 3$, pak $3 + 2 = 5$, pak $5 \\cdot 3 = 15$.",
+   "chyba": "I v závorce má dělení přednost před sčítáním a odčítáním."
+  },
+  "kroky": [
+   "V závorce má přednost dělení: $108 : 9 = 12$. Zbývá $(12 + 18) \\cdot 5 - 75$.",
+   "Dokonči závorku: $12 + 18 = 30$. Zbývá $30 \\cdot 5 - 75$.",
+   "Násobení má přednost: $30 \\cdot 5 = 150$. Zbývá $150 - 75$.",
+   "Nakonec odečti: $150 - 75 = 75$."
+  ]
+ },
+ "P5_POR_21": {
+  "kam": "Vidíš dvě závorky. Spočítej každou zvlášť a teprve pak pokračuj.",
+  "svit": [
+   "24 + 16",
+   "15 - 8"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(10 + 8) : (7 - 4)$?",
+   "moznosti": [
+    "6",
+    "16",
+    "24"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $10 + 8 = 18$, pak $7 - 4 = 3$, pak $18 : 3 = 6$.",
+   "chyba": "Spočítej každou závorku zvlášť a teprve pak s výsledky pokračuj."
+  },
+  "kroky": [
+   "Začni v závorce: $24 + 16 = 40$. Zbývá $320 - 40 \\cdot (15 - 8)$.",
+   "Teď spočítej, co je v závorce: $15 - 8 = 7$. Zbývá $320 - 40 \\cdot 7$.",
+   "Násobení má přednost: $40 \\cdot 7 = 280$. Zbývá $320 - 280$.",
+   "Nakonec odečti: $320 - 280 = 40$."
+  ]
+ },
+ "P5_POR_22": {
+  "kam": "Začni v závorce. Pozor, i v ní má dělení přednost před sčítáním.",
+  "svit": [
+   "72 : 4 + 27"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(20 - 12 : 4) \\cdot 2$?",
+   "moznosti": [
+    "4",
+    "14",
+    "34"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $12 : 4 = 3$, pak $20 - 3 = 17$, pak $17 \\cdot 2 = 34$.",
+   "chyba": "I v závorce má dělení přednost před sčítáním a odčítáním."
+  },
+  "kroky": [
+   "V závorce má přednost dělení: $72 : 4 = 18$. Zbývá $(18 + 27) : 9 + 14 \\cdot 3$.",
+   "Dokonči závorku: $18 + 27 = 45$. Zbývá $45 : 9 + 14 \\cdot 3$.",
+   "Dělení má přednost: $45 : 9 = 5$. Zbývá $5 + 14 \\cdot 3$.",
+   "Potom vynásob: $14 \\cdot 3 = 42$. Zbývá $5 + 42$.",
+   "Nakonec sečti: $5 + 42 = 47$."
+  ]
+ },
+ "P5_POR_23": {
+  "kam": "Začni v závorce. Pozor, i v ní má násobení přednost před odčítáním.",
+  "svit": [
+   "100 - 11 \\cdot 5"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(6 + 3 \\cdot 4) : 9$?",
+   "moznosti": [
+    "2",
+    "4",
+    "14"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $3 \\cdot 4 = 12$, pak $6 + 12 = 18$, pak $18 : 9 = 2$.",
+   "chyba": "I v závorce má násobení přednost před sčítáním a odčítáním."
+  },
+  "kroky": [
+   "V závorce má přednost násobení: $11 \\cdot 5 = 55$. Zbývá $450 : (100 - 55) + 28$.",
+   "Dokonči závorku: $100 - 55 = 45$. Zbývá $450 : 45 + 28$.",
+   "Dělení má přednost: $450 : 45 = 10$. Zbývá $10 + 28$.",
+   "Nakonec sečti: $10 + 28 = 38$."
+  ]
+ },
+ "P5_POR_24": {
+  "kam": "Vidíš dvě závorky. Spočítej každou zvlášť (i v závorce má násobení a dělení přednost) a teprve pak pokračuj.",
+  "svit": [
+   "16 \\cdot 5 - 32",
+   "24 - 18"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(12 - 4) \\cdot (2 + 3)$?",
+   "moznosti": [
+    "7",
+    "19",
+    "40"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $12 - 4 = 8$, pak $2 + 3 = 5$, pak $8 \\cdot 5 = 40$.",
+   "chyba": "Spočítej každou závorku zvlášť a teprve pak s výsledky pokračuj."
+  },
+  "kroky": [
+   "V závorce má přednost násobení: $16 \\cdot 5 = 80$. Zbývá $(80 - 32) : (24 - 18)$.",
+   "Dokonči závorku: $80 - 32 = 48$. Zbývá $48 : (24 - 18)$.",
+   "Teď spočítej, co je v závorce: $24 - 18 = 6$. Zbývá $48 : 6$.",
+   "Nakonec vyděl: $48 : 6 = 8$."
+  ]
+ },
+ "P5_POR_25": {
+  "kam": "Začni v závorce. Pozor, i v ní má dělení přednost před odčítáním.",
+  "svit": [
+   "84 : 7 - 5"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(18 : 3 + 4) \\cdot 5$?",
+   "moznosti": [
+    "26",
+    "50",
+    "56"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $18 : 3 = 6$, pak $6 + 4 = 10$, pak $10 \\cdot 5 = 50$.",
+   "chyba": "I v závorce má dělení přednost před sčítáním a odčítáním."
+  },
+  "kroky": [
+   "V závorce má přednost dělení: $84 : 7 = 12$. Zbývá $12 \\cdot (12 - 5) + 16$.",
+   "Dokonči závorku: $12 - 5 = 7$. Zbývá $12 \\cdot 7 + 16$.",
+   "Násobení má přednost: $12 \\cdot 7 = 84$. Zbývá $84 + 16$.",
+   "Nakonec sečti: $84 + 16 = 100$."
+  ]
+ },
+ "P5_POR_26": {
+  "kam": "Začni v závorce. Pozor, i v ní má násobení přednost před odčítáním.",
+  "svit": [
+   "100 - 15 \\cdot 5"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(2 + 4 \\cdot 2) \\cdot 5$?",
+   "moznosti": [
+    "42",
+    "50",
+    "60"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $4 \\cdot 2 = 8$, pak $2 + 8 = 10$, pak $10 \\cdot 5 = 50$.",
+   "chyba": "I v závorce má násobení přednost před sčítáním a odčítáním."
+  },
+  "kroky": [
+   "V závorce má přednost násobení: $15 \\cdot 5 = 75$. Zbývá $500 - 125 : (100 - 75)$.",
+   "Dokonči závorku: $100 - 75 = 25$. Zbývá $500 - 125 : 25$.",
+   "Dělení má přednost: $125 : 25 = 5$. Zbývá $500 - 5$.",
+   "Nakonec odečti: $500 - 5 = 495$."
+  ]
+ },
+ "P5_POR_27": {
+  "kam": "Začni v závorce. Pozor, i v ní má násobení přednost před sčítáním.",
+  "svit": [
+   "63 + 27 \\cdot 3"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(4 + 2 \\cdot 3) \\cdot 2$?",
+   "moznosti": [
+    "16",
+    "20",
+    "36"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $2 \\cdot 3 = 6$, pak $4 + 6 = 10$, pak $10 \\cdot 2 = 20$.",
+   "chyba": "I v závorce má násobení přednost před sčítáním a odčítáním."
+  },
+  "kroky": [
+   "V závorce má přednost násobení: $27 \\cdot 3 = 81$. Zbývá $(63 + 81) : 12 - 9$.",
+   "Dokonči závorku: $63 + 81 = 144$. Zbývá $144 : 12 - 9$.",
+   "Dělení má přednost: $144 : 12 = 12$. Zbývá $12 - 9$.",
+   "Nakonec odečti: $12 - 9 = 3$."
+  ]
+ },
+ "P5_POR_28": {
+  "kam": "Začni v závorce. Pozor, i v ní má dělení přednost před odčítáním.",
+  "svit": [
+   "42 - 96 : 4"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(30 - 20 : 2) : 4$?",
+   "moznosti": [
+    "5",
+    "11",
+    "15"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $20 : 2 = 10$, pak $30 - 10 = 20$, pak $20 : 4 = 5$.",
+   "chyba": "I v závorce má dělení přednost před sčítáním a odčítáním."
+  },
+  "kroky": [
+   "V závorce má přednost dělení: $96 : 4 = 24$. Zbývá $18 \\cdot (42 - 24) - 24$.",
+   "Dokonči závorku: $42 - 24 = 18$. Zbývá $18 \\cdot 18 - 24$.",
+   "Násobení má přednost: $18 \\cdot 18 = 324$. Zbývá $324 - 24$.",
+   "Nakonec odečti: $324 - 24 = 300$."
+  ]
+ },
+ "P5_POR_29": {
+  "kam": "Začni v závorce. Pozor, i v ní má dělení přednost před odčítáním.",
+  "svit": [
+   "140 - 80 : 4"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(12 : 4 + 2) \\cdot 3$?",
+   "moznosti": [
+    "9",
+    "15",
+    "18"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $12 : 4 = 3$, pak $3 + 2 = 5$, pak $5 \\cdot 3 = 15$.",
+   "chyba": "I v závorce má dělení přednost před sčítáním a odčítáním."
+  },
+  "kroky": [
+   "V závorce má přednost dělení: $80 : 4 = 20$. Zbývá $(140 - 20) : 15 + 42$.",
+   "Dokonči závorku: $140 - 20 = 120$. Zbývá $120 : 15 + 42$.",
+   "Dělení má přednost: $120 : 15 = 8$. Zbývá $8 + 42$.",
+   "Nakonec sečti: $8 + 42 = 50$."
+  ]
+ },
+ "P5_POR_30": {
+  "kam": "Začni v závorce. Pozor, i v ní má násobení přednost před odčítáním.",
+  "svit": [
+   "32 - 4 \\cdot 5"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(20 - 4 \\cdot 3) : 2$?",
+   "moznosti": [
+    "4",
+    "14",
+    "24"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $4 \\cdot 3 = 12$, pak $20 - 12 = 8$, pak $8 : 2 = 4$.",
+   "chyba": "I v závorce má násobení přednost před sčítáním a odčítáním."
+  },
+  "kroky": [
+   "V závorce má přednost násobení: $4 \\cdot 5 = 20$. Zbývá $96 : (32 - 20) \\cdot 11$.",
+   "Dokonči závorku: $32 - 20 = 12$. Zbývá $96 : 12 \\cdot 11$.",
+   "Počítej zleva: $96 : 12 = 8$. Zbývá $8 \\cdot 11$.",
+   "Nakonec vynásob: $8 \\cdot 11 = 88$."
+  ]
+ },
+ "P5_POR_31": {
+  "kam": "Začni v závorce. Pozor, i v ní má násobení přednost před odčítáním.",
+  "svit": [
+   "25 \\cdot 4 - 16"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(6 + 3 \\cdot 4) : 9$?",
+   "moznosti": [
+    "2",
+    "4",
+    "14"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $3 \\cdot 4 = 12$, pak $6 + 12 = 18$, pak $18 : 9 = 2$.",
+   "chyba": "I v závorce má násobení přednost před sčítáním a odčítáním."
+  },
+  "kroky": [
+   "V závorce má přednost násobení: $25 \\cdot 4 = 100$. Zbývá $(100 - 16) : 7 + 8 \\cdot 9$.",
+   "Dokonči závorku: $100 - 16 = 84$. Zbývá $84 : 7 + 8 \\cdot 9$.",
+   "Dělení má přednost: $84 : 7 = 12$. Zbývá $12 + 8 \\cdot 9$.",
+   "Potom vynásob: $8 \\cdot 9 = 72$. Zbývá $12 + 72$.",
+   "Nakonec sečti: $12 + 72 = 84$."
+  ]
+ },
+ "P5_POR_32": {
+  "kam": "Začni v závorce. Dokud ji nespočítáš, zbytek počká. Co má potom přednost?",
+  "svit": [
+   "54 : 3"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(15 - 6) \\cdot 2$?",
+   "moznosti": [
+    "3",
+    "18",
+    "27"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $15 - 6 = 9$, pak $9 \\cdot 2 = 18$.",
+   "chyba": "Závorka má přednost přede vším. Nejdřív spočítej ji."
+  },
+  "kroky": [
+   "Začni v závorce: $54 : 3 = 18$. Zbývá $216 : 18 + 17 \\cdot 4$.",
+   "Dělení má přednost: $216 : 18 = 12$. Zbývá $12 + 17 \\cdot 4$.",
+   "Potom vynásob: $17 \\cdot 4 = 68$. Zbývá $12 + 68$.",
+   "Nakonec sečti: $12 + 68 = 80$."
+  ]
+ },
+ "P5_POR_33": {
+  "kam": "Vidíš dvě závorky. Spočítej každou zvlášť (i v závorce má násobení a dělení přednost) a teprve pak pokračuj.",
+  "svit": [
+   "132 : 11 + 24",
+   "30 - 25"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(20 + 4) : (9 - 3)$?",
+   "moznosti": [
+    "4",
+    "14",
+    "28"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $20 + 4 = 24$, pak $9 - 3 = 6$, pak $24 : 6 = 4$.",
+   "chyba": "Spočítej každou závorku zvlášť a teprve pak s výsledky pokračuj."
+  },
+  "kroky": [
+   "V závorce má přednost dělení: $132 : 11 = 12$. Zbývá $(12 + 24) \\cdot (30 - 25)$.",
+   "Dokonči závorku: $12 + 24 = 36$. Zbývá $36 \\cdot (30 - 25)$.",
+   "Teď spočítej, co je v závorce: $30 - 25 = 5$. Zbývá $36 \\cdot 5$.",
+   "Nakonec vynásob: $36 \\cdot 5 = 180$."
+  ]
+ },
+ "P5_POR_34": {
+  "kam": "Začni v závorce. Pozor, i v ní má násobení přednost před sčítáním.",
+  "svit": [
+   "19 \\cdot 6 + 36"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(2 + 4 \\cdot 2) \\cdot 5$?",
+   "moznosti": [
+    "42",
+    "50",
+    "60"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $4 \\cdot 2 = 8$, pak $2 + 8 = 10$, pak $10 \\cdot 5 = 50$.",
+   "chyba": "I v závorce má násobení přednost před sčítáním a odčítáním."
+  },
+  "kroky": [
+   "V závorce má přednost násobení: $19 \\cdot 6 = 114$. Zbývá $400 - (114 + 36) : 5$.",
+   "Dokonči závorku: $114 + 36 = 150$. Zbývá $400 - 150 : 5$.",
+   "Dělení má přednost: $150 : 5 = 30$. Zbývá $400 - 30$.",
+   "Nakonec odečti: $400 - 30 = 370$."
+  ]
+ },
+ "P5_POR_35": {
+  "kam": "Začni v závorce. Pozor, i v ní má násobení přednost před odčítáním.",
+  "svit": [
+   "85 - 5 \\cdot 9"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(4 + 2 \\cdot 3) \\cdot 2$?",
+   "moznosti": [
+    "16",
+    "20",
+    "36"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $2 \\cdot 3 = 6$, pak $4 + 6 = 10$, pak $10 \\cdot 2 = 20$.",
+   "chyba": "I v závorce má násobení přednost před sčítáním a odčítáním."
+  },
+  "kroky": [
+   "V závorce má přednost násobení: $5 \\cdot 9 = 45$. Zbývá $(85 - 45) : 8 + 13 \\cdot 6$.",
+   "Dokonči závorku: $85 - 45 = 40$. Zbývá $40 : 8 + 13 \\cdot 6$.",
+   "Dělení má přednost: $40 : 8 = 5$. Zbývá $5 + 13 \\cdot 6$.",
+   "Potom vynásob: $13 \\cdot 6 = 78$. Zbývá $5 + 78$.",
+   "Nakonec sečti: $5 + 78 = 83$."
+  ]
+ },
+ "P5_POR_36": {
+  "kam": "Jsou tu závorky v závorce. Najdi tu nejvíc uvnitř (kulatou) a začni v ní. Hranatá přijde na řadu potom.",
+  "svit": [
+   "15 - 8"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $20 - [2 + 3 \\cdot (5 - 1)]$?",
+   "moznosti": [
+    "6",
+    "32",
+    "104"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $5 - 1 = 4$, pak $3 \\cdot 4 = 12$, pak $2 + 12 = 14$, pak $20 - 14 = 6$.",
+   "chyba": "Začni kulatou závorkou uvnitř, pak dokonči hranatou."
+  },
+  "kroky": [
+   "Začni v závorce: $15 - 8 = 7$. Zbývá $180 - [24 + 6 \\cdot 7]$.",
+   "V hranaté závorce má přednost násobení: $6 \\cdot 7 = 42$. Zbývá $180 - [24 + 42]$.",
+   "Dokonči hranatou závorku: $24 + 42 = 66$. Zbývá $180 - 66$.",
+   "Nakonec odečti: $180 - 66 = 114$."
+  ]
+ },
+ "P5_POR_37": {
+  "kam": "Jsou tu závorky v závorce. Najdi tu nejvíc uvnitř (kulatou) a začni v ní. Hranatá přijde na řadu potom.",
+  "svit": [
+   "14 + 26"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $[10 - (1 + 2) \\cdot 2] \\cdot 4$?",
+   "moznosti": [
+    "16",
+    "25",
+    "56"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $1 + 2 = 3$, pak $3 \\cdot 2 = 6$, pak $10 - 6 = 4$, pak $4 \\cdot 4 = 16$.",
+   "chyba": "Začni kulatou závorkou uvnitř, pak dokonči hranatou."
+  },
+  "kroky": [
+   "Začni v závorce: $14 + 26 = 40$. Zbývá $[120 - 40 \\cdot 2] : 8 + 15$.",
+   "V hranaté závorce má přednost násobení: $40 \\cdot 2 = 80$. Zbývá $[120 - 80] : 8 + 15$.",
+   "Dokonči hranatou závorku: $120 - 80 = 40$. Zbývá $40 : 8 + 15$.",
+   "Dělení má přednost: $40 : 8 = 5$. Zbývá $5 + 15$.",
+   "Nakonec sečti: $5 + 15 = 20$."
+  ]
+ },
+ "P5_POR_38": {
+  "kam": "Jsou tu závorky v závorce. Najdi tu nejvíc uvnitř (kulatou) a začni v ní. Hranatá přijde na řadu potom.",
+  "svit": [
+   "28 - 17"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $30 - [4 + 2 \\cdot (7 - 2)]$?",
+   "moznosti": [
+    "16",
+    "38",
+    "194"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $7 - 2 = 5$, pak $2 \\cdot 5 = 10$, pak $4 + 10 = 14$, pak $30 - 14 = 16$.",
+   "chyba": "Začni kulatou závorkou uvnitř, pak dokonči hranatou."
+  },
+  "kroky": [
+   "Začni v závorce: $28 - 17 = 11$. Zbývá $360 : [45 - 3 \\cdot 11]$.",
+   "V hranaté závorce má přednost násobení: $3 \\cdot 11 = 33$. Zbývá $360 : [45 - 33]$.",
+   "Dokonči hranatou závorku: $45 - 33 = 12$. Zbývá $360 : 12$.",
+   "Nakonec vyděl: $360 : 12 = 30$."
+  ]
+ },
+ "P5_POR_39": {
+  "kam": "Jsou tu závorky v závorce. Najdi tu nejvíc uvnitř (kulatou) a začni v ní. Hranatá přijde na řadu potom.",
+  "svit": [
+   "18 - 9"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $[4 + (8 - 2) \\cdot 2] : 8$?",
+   "moznosti": [
+    "2",
+    "8",
+    "12"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $8 - 2 = 6$, pak $6 \\cdot 2 = 12$, pak $4 + 12 = 16$, pak $16 : 8 = 2$.",
+   "chyba": "Začni kulatou závorkou uvnitř, pak dokonči hranatou."
+  },
+  "kroky": [
+   "Začni v závorce: $18 - 9 = 9$. Zbývá $5 \\cdot [72 : 9 + 12] - 40$.",
+   "V hranaté závorce má přednost dělení: $72 : 9 = 8$. Zbývá $5 \\cdot [8 + 12] - 40$.",
+   "Dokonči hranatou závorku: $8 + 12 = 20$. Zbývá $5 \\cdot 20 - 40$.",
+   "Násobení má přednost: $5 \\cdot 20 = 100$. Zbývá $100 - 40$.",
+   "Nakonec odečti: $100 - 40 = 60$."
+  ]
+ },
+ "P5_POR_40": {
+  "kam": "Jsou tu závorky v závorce. Najdi tu nejvíc uvnitř (kulatou) a začni v ní, i tam má dělení přednost. Hranatá přijde na řadu potom.",
+  "svit": [
+   "96 : 8 - 4"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $20 - [2 + 3 \\cdot (5 - 1)]$?",
+   "moznosti": [
+    "6",
+    "32",
+    "104"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $5 - 1 = 4$, pak $3 \\cdot 4 = 12$, pak $2 + 12 = 14$, pak $20 - 14 = 6$.",
+   "chyba": "Začni kulatou závorkou uvnitř, pak dokonči hranatou."
+  },
+  "kroky": [
+   "V závorce má přednost dělení: $96 : 8 = 12$. Zbývá $[84 + (12 - 4) \\cdot 7] : 10$.",
+   "Dokonči závorku: $12 - 4 = 8$. Zbývá $[84 + 8 \\cdot 7] : 10$.",
+   "V hranaté závorce má přednost násobení: $8 \\cdot 7 = 56$. Zbývá $[84 + 56] : 10$.",
+   "Dokonči hranatou závorku: $84 + 56 = 140$. Zbývá $140 : 10$.",
+   "Nakonec vyděl: $140 : 10 = 14$."
+  ]
+ },
+ "P5_POR_41": {
+  "kam": "Jsou tu závorky v závorce. Najdi tu nejvíc uvnitř (kulatou) a začni v ní. Hranatá přijde na řadu potom.",
+  "svit": [
+   "12 + 3"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $[10 - (1 + 2) \\cdot 2] \\cdot 4$?",
+   "moznosti": [
+    "16",
+    "25",
+    "56"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $1 + 2 = 3$, pak $3 \\cdot 2 = 6$, pak $10 - 6 = 4$, pak $4 \\cdot 4 = 16$.",
+   "chyba": "Začni kulatou závorkou uvnitř, pak dokonči hranatou."
+  },
+  "kroky": [
+   "Začni v závorce: $12 + 3 = 15$. Zbývá $420 - 15 \\cdot [60 : 15 + 16]$.",
+   "V hranaté závorce má přednost dělení: $60 : 15 = 4$. Zbývá $420 - 15 \\cdot [4 + 16]$.",
+   "Dokonči hranatou závorku: $4 + 16 = 20$. Zbývá $420 - 15 \\cdot 20$.",
+   "Násobení má přednost: $15 \\cdot 20 = 300$. Zbývá $420 - 300$.",
+   "Nakonec odečti: $420 - 300 = 120$."
+  ]
+ },
+ "P5_POR_42": {
+  "kam": "Jsou tu závorky v závorce. Najdi tu nejvíc uvnitř (kulatou) a začni v ní, i tam má násobení přednost. Hranatá přijde na řadu potom.",
+  "svit": [
+   "150 - 30 \\cdot 4"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $30 - [4 + 2 \\cdot (7 - 2)]$?",
+   "moznosti": [
+    "16",
+    "38",
+    "194"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $7 - 2 = 5$, pak $2 \\cdot 5 = 10$, pak $4 + 10 = 14$, pak $30 - 14 = 16$.",
+   "chyba": "Začni kulatou závorkou uvnitř, pak dokonči hranatou."
+  },
+  "kroky": [
+   "V závorce má přednost násobení: $30 \\cdot 4 = 120$. Zbývá $[(150 - 120) \\cdot 6 + 20] : 25$.",
+   "Dokonči závorku: $150 - 120 = 30$. Zbývá $[30 \\cdot 6 + 20] : 25$.",
+   "V hranaté závorce má přednost násobení: $30 \\cdot 6 = 180$. Zbývá $[180 + 20] : 25$.",
+   "Dokonči hranatou závorku: $180 + 20 = 200$. Zbývá $200 : 25$.",
+   "Nakonec vyděl: $200 : 25 = 8$."
+  ]
+ },
+ "P5_POR_43": {
+  "kam": "Jsou tu závorky v závorce. Najdi tu nejvíc uvnitř (kulatou) a začni v ní. Hranatá přijde na řadu potom.",
+  "svit": [
+   "25 - 19"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $[4 + (8 - 2) \\cdot 2] : 8$?",
+   "moznosti": [
+    "2",
+    "8",
+    "12"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $8 - 2 = 6$, pak $6 \\cdot 2 = 12$, pak $4 + 12 = 16$, pak $16 : 8 = 2$.",
+   "chyba": "Začni kulatou závorkou uvnitř, pak dokonči hranatou."
+  },
+  "kroky": [
+   "Začni v závorce: $25 - 19 = 6$. Zbývá $250 - [18 \\cdot 6 + 42] : 15$.",
+   "V hranaté závorce má přednost násobení: $18 \\cdot 6 = 108$. Zbývá $250 - [108 + 42] : 15$.",
+   "Dokonči hranatou závorku: $108 + 42 = 150$. Zbývá $250 - 150 : 15$.",
+   "Dělení má přednost: $150 : 15 = 10$. Zbývá $250 - 10$.",
+   "Nakonec odečti: $250 - 10 = 240$."
+  ]
+ },
+ "P5_POR_44": {
+  "kam": "Jsou tu závorky v závorce. Najdi tu nejvíc uvnitř (kulatou) a začni v ní. Hranatá přijde na řadu potom.",
+  "svit": [
+   "15 - 9"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $20 - [2 + 3 \\cdot (5 - 1)]$?",
+   "moznosti": [
+    "6",
+    "32",
+    "104"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $5 - 1 = 4$, pak $3 \\cdot 4 = 12$, pak $2 + 12 = 14$, pak $20 - 14 = 6$.",
+   "chyba": "Začni kulatou závorkou uvnitř, pak dokonči hranatou."
+  },
+  "kroky": [
+   "Začni v závorce: $15 - 9 = 6$. Zbývá $144 : [36 : 6 \\cdot 2] + 38$.",
+   "Teď spočítej, co je v hranaté závorce: $36 : 6 = 6$. Zbývá $144 : [6 \\cdot 2] + 38$.",
+   "Dokonči hranatou závorku: $6 \\cdot 2 = 12$. Zbývá $144 : 12 + 38$.",
+   "Dělení má přednost: $144 : 12 = 12$. Zbývá $12 + 38$.",
+   "Nakonec sečti: $12 + 38 = 50$."
+  ]
+ },
+ "P5_POR_45": {
+  "kam": "Jsou tu závorky v závorce. Najdi tu nejvíc uvnitř (kulatou) a začni v ní, i tam má dělení přednost. Hranatá přijde na řadu potom.",
+  "svit": [
+   "18 + 72 : 6"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $[10 - (1 + 2) \\cdot 2] \\cdot 4$?",
+   "moznosti": [
+    "16",
+    "25",
+    "56"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $1 + 2 = 3$, pak $3 \\cdot 2 = 6$, pak $10 - 6 = 4$, pak $4 \\cdot 4 = 16$.",
+   "chyba": "Začni kulatou závorkou uvnitř, pak dokonči hranatou."
+  },
+  "kroky": [
+   "V závorce má přednost dělení: $72 : 6 = 12$. Zbývá $[200 - 4 \\cdot (18 + 12)] : 10$.",
+   "Dokonči závorku: $18 + 12 = 30$. Zbývá $[200 - 4 \\cdot 30] : 10$.",
+   "V hranaté závorce má přednost násobení: $4 \\cdot 30 = 120$. Zbývá $[200 - 120] : 10$.",
+   "Dokonči hranatou závorku: $200 - 120 = 80$. Zbývá $80 : 10$.",
+   "Nakonec vyděl: $80 : 10 = 8$."
+  ]
+ },
+ "P5_POR_46": {
+  "kam": "Jsou tu závorky v závorce. Najdi tu nejvíc uvnitř (kulatou) a začni v ní, i tam má násobení přednost. Hranatá přijde na řadu potom.",
+  "svit": [
+   "14 \\cdot 5 + 12"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $30 - [4 + 2 \\cdot (7 - 2)]$?",
+   "moznosti": [
+    "16",
+    "38",
+    "194"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $7 - 2 = 5$, pak $2 \\cdot 5 = 10$, pak $4 + 10 = 14$, pak $30 - 14 = 16$.",
+   "chyba": "Začni kulatou závorkou uvnitř, pak dokonči hranatou."
+  },
+  "kroky": [
+   "V závorce má přednost násobení: $14 \\cdot 5 = 70$. Zbývá $7 \\cdot [100 - (70 + 12)] - 26$.",
+   "Dokonči závorku: $70 + 12 = 82$. Zbývá $7 \\cdot [100 - 82] - 26$.",
+   "Teď spočítej, co je v hranaté závorce: $100 - 82 = 18$. Zbývá $7 \\cdot 18 - 26$.",
+   "Násobení má přednost: $7 \\cdot 18 = 126$. Zbývá $126 - 26$.",
+   "Nakonec odečti: $126 - 26 = 100$."
+  ]
+ },
+ "P5_POR_47": {
+  "kam": "Jsou tu závorky v závorce. Najdi tu nejvíc uvnitř (kulatou) a začni v ní, i tam má dělení přednost. Hranatá přijde na řadu potom.",
+  "svit": [
+   "42 : 7 + 4"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $[4 + (8 - 2) \\cdot 2] : 8$?",
+   "moznosti": [
+    "2",
+    "8",
+    "12"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $8 - 2 = 6$, pak $6 \\cdot 2 = 12$, pak $4 + 12 = 16$, pak $16 : 8 = 2$.",
+   "chyba": "Začni kulatou závorkou uvnitř, pak dokonči hranatou."
+  },
+  "kroky": [
+   "V závorce má přednost dělení: $42 : 7 = 6$. Zbývá $540 : [90 - 6 \\cdot (6 + 4)]$.",
+   "Dokonči závorku: $6 + 4 = 10$. Zbývá $540 : [90 - 6 \\cdot 10]$.",
+   "V hranaté závorce má přednost násobení: $6 \\cdot 10 = 60$. Zbývá $540 : [90 - 60]$.",
+   "Dokonči hranatou závorku: $90 - 60 = 30$. Zbývá $540 : 30$.",
+   "Nakonec vyděl: $540 : 30 = 18$."
+  ]
+ },
+ "P5_POR_48": {
+  "kam": "Jsou tu závorky v závorce. Najdi tu nejvíc uvnitř (kulatou) a začni v ní. Hranatá přijde na řadu potom.",
+  "svit": [
+   "35 - 28"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $20 - [2 + 3 \\cdot (5 - 1)]$?",
+   "moznosti": [
+    "6",
+    "32",
+    "104"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $5 - 1 = 4$, pak $3 \\cdot 4 = 12$, pak $2 + 12 = 14$, pak $20 - 14 = 6$.",
+   "chyba": "Začni kulatou závorkou uvnitř, pak dokonči hranatou."
+  },
+  "kroky": [
+   "Začni v závorce: $35 - 28 = 7$. Zbývá $[16 \\cdot 7 - 52] \\cdot (100 - 93)$.",
+   "V hranaté závorce má přednost násobení: $16 \\cdot 7 = 112$. Zbývá $[112 - 52] \\cdot (100 - 93)$.",
+   "Dokonči hranatou závorku: $112 - 52 = 60$. Zbývá $60 \\cdot (100 - 93)$.",
+   "Teď spočítej, co je v závorce: $100 - 93 = 7$. Zbývá $60 \\cdot 7$.",
+   "Nakonec vynásob: $60 \\cdot 7 = 420$."
+  ]
+ },
+ "P5_POR_49": {
+  "kam": "Jsou tu závorky v závorce. Najdi tu nejvíc uvnitř (kulatou) a začni v ní, i tam má násobení přednost. Hranatá přijde na řadu potom.",
+  "svit": [
+   "24 - 4 \\cdot 4"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $[10 - (1 + 2) \\cdot 2] \\cdot 4$?",
+   "moznosti": [
+    "16",
+    "25",
+    "56"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $1 + 2 = 3$, pak $3 \\cdot 2 = 6$, pak $10 - 6 = 4$, pak $4 \\cdot 4 = 16$.",
+   "chyba": "Začni kulatou závorkou uvnitř, pak dokonči hranatou."
+  },
+  "kroky": [
+   "V závorce má přednost násobení: $4 \\cdot 4 = 16$. Zbývá $300 - [120 : (24 - 16) + 15] \\cdot 8$.",
+   "Dokonči závorku: $24 - 16 = 8$. Zbývá $300 - [120 : 8 + 15] \\cdot 8$.",
+   "V hranaté závorce má přednost dělení: $120 : 8 = 15$. Zbývá $300 - [15 + 15] \\cdot 8$.",
+   "Dokonči hranatou závorku: $15 + 15 = 30$. Zbývá $300 - 30 \\cdot 8$.",
+   "Násobení má přednost: $30 \\cdot 8 = 240$. Zbývá $300 - 240$.",
+   "Nakonec odečti: $300 - 240 = 60$."
+  ]
+ },
+ "P5_POR_50": {
+  "kam": "Jsou tu závorky v závorce. Najdi tu nejvíc uvnitř (kulatou) a začni v ní, i tam má dělení přednost. Hranatá přijde na řadu potom.",
+  "svit": [
+   "108 : 9 + 18"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $30 - [4 + 2 \\cdot (7 - 2)]$?",
+   "moznosti": [
+    "16",
+    "38",
+    "194"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $7 - 2 = 5$, pak $2 \\cdot 5 = 10$, pak $4 + 10 = 14$, pak $30 - 14 = 16$.",
+   "chyba": "Začni kulatou závorkou uvnitř, pak dokonči hranatou."
+  },
+  "kroky": [
+   "V závorce má přednost dělení: $108 : 9 = 12$. Zbývá $[(12 + 18) : 5 + 14] \\cdot (72 : 12 - 6)$.",
+   "Dokonči závorku: $12 + 18 = 30$. Zbývá $[30 : 5 + 14] \\cdot (72 : 12 - 6)$.",
+   "V hranaté závorce má přednost dělení: $30 : 5 = 6$. Zbývá $[6 + 14] \\cdot (72 : 12 - 6)$.",
+   "Dokonči hranatou závorku: $6 + 14 = 20$. Zbývá $20 \\cdot (72 : 12 - 6)$.",
+   "V závorce má přednost dělení: $72 : 12 = 6$. Zbývá $20 \\cdot (6 - 6)$.",
+   "Dokonči závorku: $6 - 6 = 0$. Zbývá $20 \\cdot 0$.",
+   "Nakonec vynásob: $20 \\cdot 0 = 0$."
+  ]
+ },
+ "P5_G03_01": {
+  "kam": "Nepočítej hned zleva. Co má přednost: sčítání, nebo násobení?",
+  "svit": [
+   "3 \\cdot 4"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $4 + 2 \\cdot 6$?",
+   "moznosti": [
+    "16",
+    "28",
+    "36"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $2 \\cdot 6 = 12$, pak $4 + 12 = 16$.",
+   "chyba": "Násobení má přednost před sčítáním. Nejdřív vynásob, pak přičti."
+  },
+  "kroky": [
+   "Násobení má přednost: $3 \\cdot 4 = 12$.",
+   "Místo $3 \\cdot 4$ napiš 12. Zbývá $5 + 12$.",
+   "Nakonec sečti: $5 + 12 = 17$."
+  ]
+ },
+ "P5_G03_02": {
+  "kam": "Začni v závorce. Dokud ji nespočítáš, zbytek počká.",
+  "svit": [
+   "12 - 4"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $(4 + 6) \\cdot 3$?",
+   "moznosti": [
+    "22",
+    "30",
+    "40"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $4 + 6 = 10$, pak $10 \\cdot 3 = 30$.",
+   "chyba": "Závorka má přednost přede vším. Nejdřív spočítej ji."
+  },
+  "kroky": [
+   "Nejdřív závorka: $12 - 4 = 8$.",
+   "Místo závorky napiš 8. Zbývá $8 \\cdot 3$.",
+   "Nakonec vynásob: $8 \\cdot 3 = 24$."
+  ]
+ },
+ "P5_G03_03": {
+  "kam": "Nepočítej hned zleva. Co má přednost: odčítání, nebo dělení?",
+  "svit": [
+   "16 : 4"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $30 - 12 : 3$?",
+   "moznosti": [
+    "6",
+    "26",
+    "30"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $12 : 3 = 4$, pak $30 - 4 = 26$.",
+   "chyba": "Dělení má přednost před odčítáním. Nejdřív vyděl, pak odečti."
+  },
+  "kroky": [
+   "Dělení má přednost: $16 : 4 = 4$.",
+   "Místo $16 : 4$ napiš 4. Zbývá $20 - 4$.",
+   "Nakonec odečti: $20 - 4 = 16$."
+  ]
+ },
+ "P5_TN2_01": {
+  "kam": "Vidíš dvě závorky, spočítej každou zvlášť. V té druhé si všimni nuly: co udělá v součinu?",
+  "svit": [
+   "12 + 21 · 4",
+   "2 · 3 − 15 · 120 · 0"
+  ],
+  "zkus": {
+   "otazka": "Kolik je (3 + 5) · (9 − 6)?",
+   "moznosti": [
+    "24",
+    "42",
+    "66"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 3 + 5 = 8, pak 9 − 6 = 3, pak 8 · 3 = 24.",
+   "chyba": "Spočítej každou závorku zvlášť a teprve pak s výsledky pokračuj."
+  },
+  "kroky": [
+   "První závorka, nejdřív násobení: 21 · 4 = 84, potom 12 + 84 = 96.",
+   "Druhá závorka: 2 · 3 = 6. Součin s nulou je nula: 15 · 120 · 0 = 0. Závorka je 6 − 0 = 6.",
+   "Dělení má přednost před sčítáním: 96 : 6 = 16.",
+   "Nakonec sečti: 16 + 2 = 18."
+  ]
+ },
+ "P5_TN2_02": {
+  "kam": "Vidíš dvě závorky. Spočítej každou zvlášť (i v závorce má násobení a dělení přednost) a teprve pak pokračuj.",
+  "svit": [
+   "770 − 220 · 3",
+   "2 · 160 − 150 : 3"
+  ],
+  "zkus": {
+   "otazka": "Kolik je (10 + 8) : (7 − 4)?",
+   "moznosti": [
+    "6",
+    "16",
+    "24"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 10 + 8 = 18, pak 7 − 4 = 3, pak 18 : 3 = 6.",
+   "chyba": "Spočítej každou závorku zvlášť a teprve pak s výsledky pokračuj."
+  },
+  "kroky": [
+   "V závorce má přednost násobení: 220 · 3 = 660. Zbývá 5 · (770 − 660) − (2 · 160 − 150 : 3).",
+   "Dokonči závorku: 770 − 660 = 110. Zbývá 5 · 110 − (2 · 160 − 150 : 3).",
+   "V závorce má přednost násobení: 2 · 160 = 320. Zbývá 5 · 110 − (320 − 150 : 3).",
+   "V závorce pokračuj: 150 : 3 = 50. Zbývá 5 · 110 − (320 − 50).",
+   "Dokonči závorku: 320 − 50 = 270. Zbývá 5 · 110 − 270.",
+   "Násobení má přednost: 5 · 110 = 550. Zbývá 550 − 270.",
+   "Nakonec odečti: 550 − 270 = 280."
+  ]
+ },
+ "P5_POC_12": {
+  "kam": "Oba výrazy mají stejná čísla, liší se jen závorkou. Spočítej každý zvlášť a výsledky nakonec odečti.",
+  "svit": [
+   "(6 + 4 \\cdot 5) : 2"
+  ],
+  "zkus": {
+   "otazka": "O kolik se liší $(2 + 4) \\cdot 3$ od $2 + 4 \\cdot 3$?",
+   "moznosti": [
+    "0",
+    "4",
+    "6"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $(2 + 4) \\cdot 3 = 18$ a $2 + 4 \\cdot 3 = 14$, rozdíl je 4.",
+   "chyba": "Spočítej oba výrazy zvlášť: v prvním je na řadě závorka, ve druhém násobení."
+  }
+ },
+ "P5_VIC_02": {
+  "kam": "U každého výpočtu se nejdřív podívej, jestli je v něm závorka. Když není, má přednost násobení.",
+  "svit": [
+   "pořadí početních operací"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 2 + 4 · 5?",
+   "moznosti": [
+    "11",
+    "22",
+    "30"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 4 · 5 = 20 a 2 + 20 = 22.",
+   "chyba": "Násobení má přednost před sčítáním."
+  }
+ },
+ "P5_VIC_11": {
+  "kam": "Nejdřív spočítej hodnotu každého výrazu a až potom ji hledej v nabídce. Pozor na závorku.",
+  "svit": [
+   "přiřaď jeho hodnotu"
+  ],
+  "zkus": {
+   "otazka": "Kolik je (1 + 4) · 6?",
+   "moznosti": [
+    "11",
+    "25",
+    "30"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1 + 4 = 5 a 5 · 6 = 30.",
+   "chyba": "Nejdřív spočítej závorku."
+  }
+ },
+ "P5_VIC_17": {
+  "kam": "Každý příklad si spočítej sám a až pak porovnej s tím, co je napsané.",
+  "svit": [
+   "jsou jednotlivé výpočty správně"
+  ],
+  "zkus": {
+   "otazka": "Platí 6 · 9 = 56?",
+   "moznosti": [
+    "ne, je to 54",
+    "ano",
+    "ne, je to 63"
+   ],
+   "spravna": 0,
+   "ok": "Ano, neplatí: 6 · 9 = 54.",
+   "chyba": "Spočítej si to: 6 · 10 je 60, o jednu šestku míň."
+  }
+ },
+ "P5_POC_09": {
+  "kam": "Vpravo znáš všechna čísla, začni tam. Až budeš vědět, kolik vyjde vpravo, zjistíš □ opačnou operací k dělení.",
+  "svit": [
+   "(12 + 3 \\cdot 4) - 18"
+  ],
+  "zkus": {
+   "otazka": "Které číslo patří do $\\square : 5 = 4$?",
+   "moznosti": [
+    "1",
+    "9",
+    "20"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $4 \\cdot 5 = 20$ a $20 : 5 = 4$.",
+   "chyba": "Opačná operace k dělení je násobení."
+  }
+ },
+ "P5_POC_10": {
+  "kam": "Zakryj si celé $54 : (2 + \\square)$ prstem. Kolik musíš odečíst od 100, aby vyšlo 91?",
+  "svit": [
+   "54 : (2 + \\square)"
+  ],
+  "zkus": {
+   "otazka": "Které číslo patří do $30 : \\square = 6$?",
+   "moznosti": [
+    "5",
+    "24",
+    "180"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $30 : 5 = 6$.",
+   "chyba": "Dělitele zjistíš taky dělením: $30 : 6$."
+  }
+ },
+ "P5_POC_23": {
+  "kam": "Pravou stranu umíš spočítat celou. Pak hledáš číslo, které krát 8 dá tenhle výsledek.",
+  "svit": [
+   "480 : 2"
+  ],
+  "zkus": {
+   "otazka": "Které číslo patří do $\\square \\cdot 6 = 120 : 2$?",
+   "moznosti": [
+    "10",
+    "20",
+    "60"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $120 : 2 = 60$ a $60 : 6 = 10$.",
+   "chyba": "Nejdřív spočítej pravou stranu, pak ji vyděl šesti."
+  }
+ },
+ "P5_POC_25": {
+  "kam": "Nejdřív spočítej pravou stranu. Pak zjisti, kolik musí vyjít celá závorka, a teprve potom □.",
+  "svit": [
+   "3 \\cdot 5 - 7"
+  ],
+  "zkus": {
+   "otazka": "$(\\square + 2) : 3 = 4$. Kolik musí vyjít závorka?",
+   "moznosti": [
+    "7",
+    "10",
+    "12"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $12 : 3 = 4$, závorka je $4 \\cdot 3 = 12$.",
+   "chyba": "Něco děleno třemi je 4, takže to něco je $4 \\cdot 3 = 12$."
+  }
+ },
+ "P5_POC_26": {
+  "kam": "Závorku ber jako jedno neznámé číslo. Které číslo krát 6 dá 108?",
+  "svit": [
+   "(\\square - 14)"
+  ],
+  "zkus": {
+   "otazka": "$(\\square - 5) \\cdot 4 = 40$. Kolik je závorka?",
+   "moznosti": [
+    "10",
+    "36",
+    "160"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $40 : 4 = 10$ a □ je potom 15.",
+   "chyba": "Opačná operace k násobení je dělení: $40 : 4 = 10$."
+  }
+ },
+ "P5_POC_34": {
+  "kam": "Jdi od konce: naposledy se přičítala šestka. Kolik bylo před ní?",
+  "svit": [
+   "+ 6 = 14"
+  ],
+  "zkus": {
+   "otazka": "$\\square : 3 + 2 = 7$. Kolik je $\\square : 3$?",
+   "moznosti": [
+    "5",
+    "9",
+    "15"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $7 - 2 = 5$ a □ je potom 15.",
+   "chyba": "Před přičtením dvojky bylo o 2 méně: $7 - 2 = 5$."
+  },
+  "kroky": [
+   "Naposledy se přičítala šestka a vyšlo 14. Předtím tedy bylo $14 - 6 = 8$.",
+   "Platí $\\square : 15 = 8$. Opačná operace k dělení je násobení.",
+   "□ je $8 \\cdot 15 = 120$. Zkouška: $120 : 15 + 6 = 14$."
+  ]
+ },
+ "P5_POC_36": {
+  "kam": "Pravou stranu umíš spočítat celou. Pak zjisti, kolikrát se 25 vejde do výsledku.",
+  "svit": [
+   "3000 : 4"
+  ],
+  "zkus": {
+   "otazka": "Které číslo patří do $\\square \\cdot 25 = 200$?",
+   "moznosti": [
+    "4",
+    "8",
+    "175"
+   ],
+   "spravna": 1,
+   "ok": "Ano: do sta se 25 vejde čtyřikrát, do dvou set osmkrát.",
+   "chyba": "Kolikrát se 25 vejde do 100? A do 200 dvakrát tolik."
+  }
+ },
+ "P5_POC_37": {
+  "kam": "Zakryj si celé $4 \\cdot (\\square + 3)$. Kolik musíš odečíst od 60, aby zbylo 28?",
+  "svit": [
+   "4 \\cdot (\\square + 3)"
+  ],
+  "zkus": {
+   "otazka": "$50 - 2 \\cdot (\\square + 1) = 30$. Kolik je $2 \\cdot (\\square + 1)$?",
+   "moznosti": [
+    "10",
+    "20",
+    "80"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $50 - 20 = 30$.",
+   "chyba": "Odečítá se $50 - 30 = 20$."
+  }
+ },
+ "P5_G03_04": {
+  "kam": "K nějakému číslu se přičetlo 18 a vyšlo 45. Jak se vrátíš zpátky?",
+  "svit": [
+   "\\square + 18 = 45"
+  ],
+  "zkus": {
+   "otazka": "Které číslo patří do $\\square + 12 = 30$?",
+   "moznosti": [
+    "18",
+    "22",
+    "42"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $30 - 12 = 18$.",
+   "chyba": "Opačná operace ke sčítání je odčítání."
+  },
+  "kroky": [
+   "Opačná operace ke sčítání je odčítání.",
+   "Od výsledku odečti 18: $45 - 18 = 27$.",
+   "Zkouška: $27 + 18 = 45$."
+  ]
+ },
+ "P5_G03_05": {
+  "kam": "Které číslo krát 6 je 42? Vzpomeň si na násobilku šesti, nebo použij opačnou operaci.",
+  "svit": [
+   "\\square \\cdot 6 = 42"
+  ],
+  "zkus": {
+   "otazka": "Které číslo patří do $\\square \\cdot 4 = 36$?",
+   "moznosti": [
+    "8",
+    "9",
+    "32"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $36 : 4 = 9$.",
+   "chyba": "Opačná operace k násobení je dělení: $36 : 4$."
+  },
+  "kroky": [
+   "Opačná operace k násobení je dělení.",
+   "Výsledek vyděl šesti: $42 : 6 = 7$.",
+   "Zkouška: $7 \\cdot 6 = 42$."
+  ]
+ },
+ "P5_TN2_04": {
+  "kam": "Podívej se na hotový příklad nahoře: číslo pod dvěma políčky je jejich součet. Stejně zapiš prázdná políčka pod šedými.",
+  "svit": [
+   "součet dvou sousedních čísel",
+   "stejné číslo"
+  ],
+  "zkus": {
+   "otazka": "Vedle sebe jsou 5 a dvakrát stejné číslo: 5, 2, 2. Co bude úplně dole?",
+   "moznosti": [
+    "9",
+    "11",
+    "14"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 5 + 2 = 7 a 2 + 2 = 4, dole je 7 + 4 = 11.",
+   "chyba": "Nejdřív sečti sousedy (7 a 4), pak sečti tyhle dva součty."
+  }
+ },
+ "P5_POC_11": {
+  "kam": "Čísla jsou všude stejná, rozhoduje pořadí operací. Spočítej výrazy jeden po druhém, dokud nevyjde 20.",
+  "svit": [
+   "hodnotu 20"
+  ],
+  "zkus": {
+   "otazka": "Který výraz má hodnotu 12?",
+   "moznosti": [
+    "$(2 + 2) \\cdot 3$",
+    "$2 + 2 \\cdot 3$",
+    "$2 \\cdot 2 + 3$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $2 + 2 = 4$ a $4 \\cdot 3 = 12$.",
+   "chyba": "Spočítej každý zvlášť: první je závorka, pak násobení a sčítání nakonec."
+  },
+  "kroky": [
+   "Výraz A: nejdřív násobení $4 \\cdot 4 = 16$, pak $4 + 16 = 20$. To je ono.",
+   "Ostatní pro kontrolu: B) $(4 + 4) \\cdot 4 = 32$, C) $4 \\cdot 4 - 4 = 12$, D) $4 + 4 : 4 = 5$, E) $4 \\cdot (4 + 4) - 4 = 28$.",
+   "Hodnotu 20 má jen výraz A)."
+  ]
+ },
+ "P5_POC_22": {
+  "kam": "Výrazy nepočítej od oka. U každého si řekni, co má přednost, a výsledky si napiš pod sebe.",
+  "svit": [
+   "největší hodnotu"
+  ],
+  "zkus": {
+   "otazka": "Který výraz má největší hodnotu?",
+   "moznosti": [
+    "$(3 + 4) \\cdot 5$",
+    "$3 + 4 \\cdot 5$",
+    "$3 \\cdot 4 + 5$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $(3 + 4) \\cdot 5 = 35$, zbylé dva mají 23 a 17.",
+   "chyba": "Spočítej všechny tři: závorka má přednost, jinak násobení."
+  },
+  "kroky": [
+   "Výrazy bez závorky, násobení má přednost: A) $8 \\cdot 7 - 5 = 51$, B) $8 + 7 \\cdot 5 = 43$, E) $8 \\cdot 7 + 5 = 61$.",
+   "Výrazy se závorkou: C) $(8 + 7) \\cdot 5 = 75$, D) $8 \\cdot (7 - 5) = 16$.",
+   "Největší je 75, správně je C)."
+  ]
+ },
+ "P5_POC_27": {
+  "kam": "Ve všech výrazech jsou stejná čísla. Spočítej je jeden po druhém a hlídej, co má přednost.",
+  "svit": [
+   "hodnotu 36"
+  ],
+  "zkus": {
+   "otazka": "Který výraz má hodnotu 22?",
+   "moznosti": [
+    "$2 \\cdot 6 + 10$",
+    "$2 \\cdot (6 + 10)$",
+    "$2 + 6 \\cdot 10$"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $2 \\cdot 6 = 12$ a $12 + 10 = 22$.",
+   "chyba": "Nejdřív závorka, pak násobení a nakonec sčítání."
+  },
+  "kroky": [
+   "Výrazy bez závorky: A) $4 + 6 \\cdot 12 = 76$, D) $4 \\cdot 6 + 12 = 36$, E) $4 \\cdot 6 \\cdot 12 = 288$.",
+   "Výrazy se závorkou: B) $4 \\cdot (6 + 12) = 72$, C) $(4 + 6) \\cdot 12 = 120$.",
+   "Hodnotu 36 má jen výraz D)."
+  ]
+ },
+ "P5_POC_13": {
+  "kam": "Přičítej po částech: nejdřív tisíce, pak stovky, pak desítky.",
+  "svit": [
+   "2780"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $3\\,600 + 1\\,700$?",
+   "moznosti": [
+    "4 300",
+    "5 200",
+    "5 300"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $3\\,600 + 1\\,000 = 4\\,600$ a $4\\,600 + 700 = 5\\,300$.",
+   "chyba": "Přičti nejdřív tisíc, pak 700. Pozor na přechod přes tisícovku."
+  },
+  "kroky": [
+   "Číslo 2 780 je $2\\,000 + 700 + 80$. Nejdřív tisíce: $4\\,350 + 2\\,000 = 6\\,350$.",
+   "Stovky: $6\\,350 + 700 = 7\\,050$.",
+   "Desítky: $7\\,050 + 80 = 7\\,130$."
+  ]
+ },
+ "P5_POC_14": {
+  "kam": "Odečítej po částech: nejdřív tisíce, pak stovky a nakonec zbytek.",
+  "svit": [
+   "3475"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $5\\,000 - 1\\,250$?",
+   "moznosti": [
+    "3 750",
+    "3 850",
+    "4 750"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $5\\,000 - 1\\,000 = 4\\,000$ a $4\\,000 - 250 = 3\\,750$.",
+   "chyba": "Odečti nejdřív 1 000 a od výsledku ještě 250."
+  },
+  "kroky": [
+   "Číslo 3 475 je $3\\,000 + 400 + 75$. Nejdřív tisíce: $9\\,000 - 3\\,000 = 6\\,000$.",
+   "Stovky: $6\\,000 - 400 = 5\\,600$.",
+   "Zbytek: $5\\,600 - 75 = 5\\,525$. Zkouška: $5\\,525 + 3\\,475 = 9\\,000$."
+  ]
+ },
+ "P5_POC_15": {
+  "kam": "Číslo 35 si rozděl na 30 a 5. S každou částí násob zvlášť.",
+  "svit": [
+   "35"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $12 \\cdot 15$?",
+   "moznosti": [
+    "125",
+    "150",
+    "180"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $12 \\cdot 10 = 120$, $12 \\cdot 5 = 60$ a $120 + 60 = 180$.",
+   "chyba": "Rozděl 15 na 10 a 5, vynásob obě části dvanácti a sečti."
+  },
+  "kroky": [
+   "Rozděl 35 na 30 a 5. Nejdřív $24 \\cdot 30 = 720$.",
+   "Pak $24 \\cdot 5 = 120$.",
+   "Sečti obě části: $720 + 120 = 840$."
+  ]
+ },
+ "P5_POC_16": {
+  "kam": "Rozděl 432 na dvě čísla, která se šesti dělí snadno. Kolik desítek se dá rozdělit šesti?",
+  "svit": [
+   "432"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $265 : 5$?",
+   "moznosti": [
+    "50",
+    "53",
+    "503"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $250 : 5 = 50$, $15 : 5 = 3$ a $50 + 3 = 53$.",
+   "chyba": "Rozděl 265 na 250 a 15 a vyděl každou část."
+  },
+  "kroky": [
+   "Rozděl 432 na 420 a 12. Nejdřív $420 : 6 = 70$.",
+   "Pak $12 : 6 = 2$.",
+   "Sečti: $70 + 2 = 72$. Zkouška: $72 \\cdot 6 = 432$."
+  ]
+ },
+ "P5_POC_18": {
+  "kam": "Rozděl 18 na 10 a 8. U osmičky pomůže, že $8 \\cdot 125$ je hezké kulaté číslo.",
+  "svit": [
+   "18",
+   "125"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $12 \\cdot 25$?",
+   "moznosti": [
+    "250",
+    "270",
+    "300"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $10 \\cdot 25 = 250$, $2 \\cdot 25 = 50$ a $250 + 50 = 300$.",
+   "chyba": "Rozděl 12 na 10 a 2, vynásob obě části a sečti."
+  },
+  "kroky": [
+   "Rozděl 18 na 10 a 8. Nejdřív $10 \\cdot 125 = 1\\,250$.",
+   "Pak $8 \\cdot 125 = 1\\,000$.",
+   "Sečti: $1\\,250 + 1\\,000 = 2\\,250$."
+  ]
+ },
+ "P5_POC_19": {
+  "kam": "Nuly si na chvíli odmysli: 5600 je 56 stovek. Kolik je 56 děleno 7?",
+  "svit": [
+   "5600"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $3\\,600 : 9$?",
+   "moznosti": [
+    "40",
+    "400",
+    "4 000"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $36 : 9 = 4$, takže 36 stovek děleno devíti jsou 4 stovky.",
+   "chyba": "3 600 je 36 stovek. $36 : 9 = 4$, jsou to stovky."
+  },
+  "kroky": [
+   "Číslo 5 600 je 56 stovek.",
+   "Vyděl stovky: $56 : 7 = 8$, vyjde 8 stovek.",
+   "$5\\,600 : 7 = 800$. Zkouška: $800 \\cdot 7 = 5\\,600$."
+  ]
+ },
+ "P5_POC_21": {
+  "kam": "Rozděl 306 na 300 a 6. Pozor na nulu uprostřed, žádné desítky tam nejsou.",
+  "svit": [
+   "306"
+  ],
+  "zkus": {
+   "otazka": "Kolik je $204 \\cdot 3$?",
+   "moznosti": [
+    "72",
+    "612",
+    "642"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $200 \\cdot 3 = 600$, $4 \\cdot 3 = 12$ a $600 + 12 = 612$.",
+   "chyba": "Rozděl 204 na 200 a 4 a vynásob každou část."
+  },
+  "kroky": [
+   "Rozděl 306 na 300 a 6. Nejdřív $300 \\cdot 5 = 1\\,500$.",
+   "Pak $6 \\cdot 5 = 30$.",
+   "Sečti: $1\\,500 + 30 = 1\\,530$."
+  ]
+ },
+ "P5_G03_16": {
+  "kam": "Rozděl si název na dvě části: kolik slyšíš desítek a kolik jednotek?",
+  "svit": [
+   "osmdesát šest"
+  ],
+  "zkus": {
+   "otazka": "Jak se číslicemi píše sedmdesát dva?",
+   "moznosti": [
+    "27",
+    "72",
+    "702"
+   ],
+   "spravna": 1,
+   "ok": "Ano: sedm desítek a dvě jednotky.",
+   "chyba": "Desítky se píšou první, jednotky za ně. Nulu nepřidávej."
+  },
+  "kroky": [
+   "Osmdesát je 8 desítek, na první místo napiš 8.",
+   "Šest je 6 jednotek, na druhé místo napiš 6.",
+   "Číslo je 86."
+  ]
+ },
+ "P5_G03_18": {
+  "kam": "Porovnávej nejdřív číslice na místě desítek. Jednotky rozhodují, jen když jsou desítky stejné.",
+  "svit": [
+   "79, 97, 89, 78"
+  ],
+  "zkus": {
+   "otazka": "Které z čísel 58, 85, 69 je největší?",
+   "moznosti": [
+    "58",
+    "69",
+    "85"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 85 má 8 desítek, ostatní méně.",
+   "chyba": "Podívej se na první číslici: 5, 8 a 6."
+  },
+  "kroky": [
+   "Napiš si, kolik má každé číslo desítek: 79 má 7, 97 má 9, 89 má 8 a 78 má 7.",
+   "Nejvíc desítek je 9.",
+   "Největší číslo je 97."
+  ]
+ },
+ "P5_G07_33": {
+  "kam": "Číslo si nejdřív napiš. Za tisíci musí být přesně tři číslice, prázdná místa doplň nulami.",
+  "svit": [
+   "tři sta pět tisíc sedmdesát"
+  ],
+  "zkus": {
+   "otazka": "Jak se číslicemi píše dva tisíce čtyřicet?",
+   "moznosti": [
+    "240",
+    "2 040",
+    "2 400"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2 tisíce a 040, stovky chybí, proto nula.",
+   "chyba": "Za tisíci musí být tři číslice: stovky, desítky, jednotky."
+  },
+  "kroky": [
+   "Tisíce: tři sta pět tisíc je 305 a za ním tři místa.",
+   "Sedmdesát na třech místech je 070. Celé číslo je 305 070.",
+   "Spočítej nuly v zápisu 305 070: jsou 3."
+  ]
+ },
+ "P5_POC_17": {
+  "kam": "Najdi číslici na místě stovek. O tom, jestli půjdeš nahoru, nebo dolů, rozhodne číslice hned za ní.",
+  "svit": [
+   "4678"
+  ],
+  "zkus": {
+   "otazka": "Zaokrouhli 3 240 na stovky.",
+   "moznosti": [
+    "3 000",
+    "3 200",
+    "3 300"
+   ],
+   "spravna": 1,
+   "ok": "Ano: za stovkami je 4, zaokrouhluje se dolů.",
+   "chyba": "Za stovkami je číslice 4. U 0 až 4 se jde dolů, u 5 až 9 nahoru."
+  },
+  "kroky": [
+   "Na místě stovek je 6, hned za ní je na místě desítek 7.",
+   "Sedmička je 5 nebo víc, proto se zaokrouhluje nahoru: ze 6 stovek bude 7.",
+   "Desítky a jednotky nahraď nulami: 4 700."
+  ]
+ },
+ "P5_POC_20": {
+  "kam": "Každé číslo zaokrouhli zvlášť a až potom sčítej. Rozhodne vždy číslice na místě stovek.",
+  "svit": [
+   "4560",
+   "2480"
+  ],
+  "zkus": {
+   "otazka": "Zaokrouhli 3 490 na tisíce.",
+   "moznosti": [
+    "3 000",
+    "3 500",
+    "4 000"
+   ],
+   "spravna": 0,
+   "ok": "Ano: na místě stovek je 4, jde se dolů.",
+   "chyba": "Rozhoduje jen číslice hned za tisíci, tedy stovky: 4."
+  }
+ },
+ "P5_POC_30": {
+  "kam": "Najdi číslici na místě tisíců a podívej se na tu hned za ní.",
+  "svit": [
+   "5892"
+  ],
+  "zkus": {
+   "otazka": "Zaokrouhli 7 310 na tisíce.",
+   "moznosti": [
+    "7 000",
+    "7 300",
+    "8 000"
+   ],
+   "spravna": 0,
+   "ok": "Ano: na místě stovek je 3, jde se dolů.",
+   "chyba": "Za tisíci je číslice 3. U 0 až 4 se jde dolů."
+  },
+  "kroky": [
+   "Na místě tisíců je 5, hned za ní je na místě stovek 8.",
+   "Osmička je 5 nebo víc, proto se zaokrouhluje nahoru: z 5 tisíc bude 6 tisíc.",
+   "Ostatní místa nahraď nulami: 6 000."
+  ]
+ },
+ "P5_VIC_08": {
+  "kam": "U každé otázky najdi místo, na které se zaokrouhluje, a podívej se na číslici hned za ním.",
+  "svit": [
+   "48 725"
+  ],
+  "zkus": {
+   "otazka": "Zaokrouhli 36 480 na tisíce.",
+   "moznosti": [
+    "36 000",
+    "36 500",
+    "37 000"
+   ],
+   "spravna": 0,
+   "ok": "Ano: na místě stovek je 4, jde se dolů.",
+   "chyba": "Rozhoduje číslice na místě stovek: 4."
+  }
+ },
+ "P5_VIC_22": {
+  "kam": "Každé tvrzení ověř zvlášť. Při zaokrouhlování rozhoduje číslice hned za místem, na které zaokrouhluješ.",
+  "svit": [
+   "63 482"
+  ],
+  "zkus": {
+   "otazka": "Zaokrouhli 5 271 na desítky.",
+   "moznosti": [
+    "5 270",
+    "5 280",
+    "5 300"
+   ],
+   "spravna": 0,
+   "ok": "Ano: na místě jednotek je 1, jde se dolů.",
+   "chyba": "Rozhoduje číslice na místě jednotek: 1."
+  }
+ },
+ "P5_G03_17": {
+  "kam": "Mezi kterými dvěma desítkami číslo leží? Ke které má blíž?",
+  "svit": [
+   "67"
+  ],
+  "zkus": {
+   "otazka": "Zaokrouhli 43 na desítky.",
+   "moznosti": [
+    "40",
+    "45",
+    "50"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 43 je blíž ke 40 než k 50.",
+   "chyba": "Na místě jednotek je 3, zaokrouhluje se dolů."
+  },
+  "kroky": [
+   "Číslo 67 leží mezi 60 a 70.",
+   "Na místě jednotek je 7, to je 5 nebo víc, proto se jde nahoru.",
+   "Zaokrouhlené číslo je 70."
+  ]
+ },
+ "P5_G03_19": {
+  "kam": "Hledej největší číslo, které se ještě zaokrouhlí na 4 500. Jaké desítky smí mít, aby nešlo nahoru?",
+  "svit": [
+   "4 500",
+   "největší celé číslo"
+  ],
+  "zkus": {
+   "otazka": "Jaké největší celé číslo se na desítky zaokrouhlí na 60?",
+   "moznosti": [
+    "59",
+    "64",
+    "65"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 64 jde dolů na 60, ale 65 už jde na 70.",
+   "chyba": "Číslo 65 už se zaokrouhlí na 70, zkus o jedna menší."
+  }
+ },
+ "P5_G03_20": {
+  "kam": "Nejmenší číslo začíná nejmenší číslicí, ale nula na začátku být nesmí. Kam ji dáš?",
+  "svit": [
+   "3, 0, 8, 5, 1",
+   "nejmenší pěticiferné číslo"
+  ],
+  "zkus": {
+   "otazka": "Jaké nejmenší trojciferné číslo složíš z číslic 4, 0, 2?",
+   "moznosti": [
+    "24",
+    "204",
+    "240"
+   ],
+   "spravna": 1,
+   "ok": "Ano: první je 2, pak 0 a nakonec 4.",
+   "chyba": "Nulou začít nejde. Dej první nejmenší jinou číslici a nulu hned za ni."
+  },
+  "kroky": [
+   "Seřaď číslice od nejmenší: 0, 1, 3, 5, 8. Nula na začátku být nemůže, první bude 1 a nula hned za ní.",
+   "Nejmenší číslo je 10 358.",
+   "Na místě stovek je 3, zaokrouhluje se dolů na 10 000."
+  ]
+ },
+ "P5_G03_21": {
+  "kam": "Jsou to dva kroky: nejdřív zjisti, kolik diváků přišlo, a až výsledek zaokrouhli.",
+  "svit": [
+   "o 2 890 diváků méně",
+   "na stovky"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 5 400 − 1 250, zaokrouhleno na stovky?",
+   "moznosti": [
+    "4 000",
+    "4 100",
+    "4 200"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 5 400 − 1 250 = 4 150 a pětka na místě desítek jde nahoru.",
+   "chyba": "Vyjde 4 150. Na místě desítek je 5, jde se nahoru."
+  },
+  "kroky": [
+   "Diváků bylo o 2 890 méně než míst: 18 640 − 2 890 = 15 750.",
+   "Na místě desítek je 5, zaokrouhluje se nahoru.",
+   "Výsledek je 15 800."
+  ]
+ },
+ "P5_G03_22": {
+  "kam": "Najdi obě krajní čísla: nejmenší, které jde ještě nahoru na 7 000, a největší, které jde ještě dolů.",
+  "svit": [
+   "nejmenším",
+   "7 000"
+  ],
+  "zkus": {
+   "otazka": "Jaké nejmenší celé číslo se na stovky zaokrouhlí na 300?",
+   "moznosti": [
+    "250",
+    "251",
+    "299"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 250 jde nahoru na 300, 249 už dolů na 200.",
+   "chyba": "Nahoru jdou čísla s pětkou na místě desítek. Nejmenší takové je 250."
+  },
+  "kroky": [
+   "Nejmenší číslo: na 7 000 jde nahoru už 6 950 (na místě desítek je 5).",
+   "Největší číslo: dolů na 7 000 jde ještě 7 049, ale 7 050 už ne.",
+   "Rozdíl: 7 049 − 6 950 = 99."
+  ]
+ },
+ "P5_G07_32": {
+  "kam": "Obě podmínky zkoušej postupně: nejdřív škrtni čísla, která nedají 49 000, a ze zbylých vyber podle stovek.",
+  "svit": [
+   "na tisíce 49 000",
+   "na stovky 48 700"
+  ],
+  "zkus": {
+   "otazka": "Které číslo dá na stovky 600 a na desítky 560?",
+   "moznosti": [
+    "548",
+    "562",
+    "620"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 562 dá na stovky 600 a na desítky 560.",
+   "chyba": "Ověř obě podmínky: 548 dá na desítky 550, 620 dá 620."
+  }
+ },
+ "P5_G07_34": {
+  "kam": "Hledej nejmenší číslo, které se ještě zaokrouhlí nahoru. Jakou číslici musí mít na místě desítek?",
+  "svit": [
+   "3 500",
+   "nejmenší číslo"
+  ],
+  "zkus": {
+   "otazka": "Jaké nejmenší celé číslo se na desítky zaokrouhlí na 80?",
+   "moznosti": [
+    "71",
+    "75",
+    "76"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 75 jde nahoru na 80, 74 už dolů na 70.",
+   "chyba": "Nahoru jde i číslo s pětkou na konci."
+  }
+ },
+ "P5_POC_24": {
+  "kam": "Po sobě jdoucí čísla se liší o 1. Když od největšího ubereš jedna a dáš ji nejmenšímu, kolikrát budeš mít prostřední číslo?",
+  "svit": [
+   "87"
+  ],
+  "zkus": {
+   "otazka": "Součet tří po sobě jdoucích čísel je 30. Které je prostřední?",
+   "moznosti": [
+    "9",
+    "10",
+    "15"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $30 : 3 = 10$, jsou to 9, 10 a 11.",
+   "chyba": "Součet je třikrát prostřední číslo: $30 : 3$."
+  }
+ },
+ "P5_POC_38": {
+  "kam": "Jdi od konce: naposledy se přičítala čtyřka. Co bylo před ní?",
+  "svit": [
+   "40"
+  ],
+  "zkus": {
+   "otazka": "Číslo vynásobíš samo sebou, přičteš 1 a vyjde 26. Které to je?",
+   "moznosti": [
+    "5",
+    "13",
+    "25"
+   ],
+   "spravna": 0,
+   "ok": "Ano: $26 - 1 = 25$ a $5 \\cdot 5 = 25$.",
+   "chyba": "Nejdřív odečti 1, pak hledej číslo, které krát samo sebe dá 25."
+  }
+ },
+ "P5_POC_39": {
+  "kam": "Nakresli si dospělé jako jeden dílek. Kolik dílků jsou děti a kolik dílků je rozdíl 40?",
+  "svit": [
+   "40"
+  ],
+  "zkus": {
+   "otazka": "Jablek je třikrát víc než hrušek a je jich o 10 víc. Kolik je hrušek?",
+   "moznosti": [
+    "5",
+    "10",
+    "15"
+   ],
+   "spravna": 0,
+   "ok": "Ano: rozdíl jsou 2 dílky, $10 : 2 = 5$.",
+   "chyba": "Jablka jsou 3 dílky, hrušky 1. Rozdíl jsou 2 dílky a to je 10."
+  }
+ },
+ "P5_POC_40": {
+  "kam": "Číslo začíná trojkou. Jak musí končit, aby se četlo stejně z obou stran? A které číslice si ještě můžeš zvolit?",
+  "svit": [
+   "73937"
+  ],
+  "zkus": {
+   "otazka": "Kolik trojciferných čísel tvaru 2 □ 2 se čte zleva i zprava stejně?",
+   "moznosti": [
+    "9",
+    "10",
+    "100"
+   ],
+   "spravna": 1,
+   "ok": "Ano: prostřední číslice může být 0 až 9, to je 10 možností.",
+   "chyba": "Prostřední číslice může být kterákoli od 0 do 9, i nula."
+  }
+ },
+ "P5_POC_41": {
+  "kam": "Co se stane se součinem, když jedno číslo zvětšíš třikrát? A když potom druhé zmenšíš šestkrát?",
+  "svit": [
+   "240"
+  ],
+  "zkus": {
+   "otazka": "Součin je 100. Jedno číslo zvětšíš dvakrát a druhé zmenšíš čtyřikrát. Kolik bude součin?",
+   "moznosti": [
+    "25",
+    "50",
+    "200"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $100 \\cdot 2 = 200$ a $200 : 4 = 50$.",
+   "chyba": "Součin vynásob dvěma a pak vyděl čtyřmi."
+  }
+ },
+ "P5_POC_42": {
+  "kam": "Jdi od konce k začátku a každou operaci obrať: místo dělení násob, místo odčítání přičítej.",
+  "svit": [
+   "12"
+  ],
+  "zkus": {
+   "otazka": "Číslo vynásobím dvěma, odečtu 3 a vyjde 7. Které to je?",
+   "moznosti": [
+    "2",
+    "5",
+    "11"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $7 + 3 = 10$ a $10 : 2 = 5$.",
+   "chyba": "Pozpátku: nejdřív přičti 3, pak vyděl dvěma."
+  }
+ },
+ "P5_G03_07": {
+  "kam": "Jdi od konce: poslední bylo dělení třemi. Každou operaci obrať.",
+  "svit": [
+   "vynásobí čtyřmi",
+   "přičte 15",
+   "vydělí třemi",
+   "dostane 17"
+  ],
+  "zkus": {
+   "otazka": "Číslo vynásobíš dvěma, přičteš 4 a dostaneš 20. Které to je?",
+   "moznosti": [
+    "8",
+    "12",
+    "44"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 20 − 4 = 16 a 16 : 2 = 8.",
+   "chyba": "Pozpátku: nejdřív odečti 4, pak vyděl dvěma."
+  }
+ },
+ "P5_POC_43": {
+  "kam": "Nejdřív se podívej na sloupec jednotek, jestli se nepřenáší do desítek. Pak najdi sloupec, kde je hvězdička. Hvězdičky jsou tam dvě a obě stejné.",
+  "svit": [
+   "za všechny hvězdičky"
+  ],
+  "zkus": {
+   "otazka": "Ve sloupci je ★ + ★ a má vyjít 6. Nic se nepřenáší. Které číslo je ★?",
+   "moznosti": [
+    "2",
+    "3",
+    "6"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3 + 3 = 6.",
+   "chyba": "Dvě stejná čísla dají 6, jedno je polovina."
+  }
+ },
+ "P5_POC_44": {
+  "kam": "Začni sloupcem jednotek, jestli se nepůjčuje. Pak se podívej na desítky: tam má po odečtení vyjít nula. Kdy při odčítání vyjde nula?",
+  "svit": [
+   "za všechny hvězdičky"
+  ],
+  "zkus": {
+   "otazka": "Ve sloupci je 7 − ★ a má vyjít 2. Nic se nepůjčuje. Které číslo je ★?",
+   "moznosti": [
+    "2",
+    "5",
+    "9"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 7 − 5 = 2.",
+   "chyba": "Hledej číslo, které od 7 odečteš, aby zbyly 2."
+  }
+ },
+ "P5_POC_45": {
+  "kam": "Začni jednotkami: 5 + hvězdička má na konci 1. Samotná 1 vyjít nemůže, tak které číslo to musí být?",
+  "svit": [
+   "za všechny hvězdičky"
+  ],
+  "zkus": {
+   "otazka": "Jednotky: 7 + ★ končí číslicí 2. Které číslo je ★?",
+   "moznosti": [
+    "4",
+    "5",
+    "9"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 7 + 5 = 12, napíše se 2 a jedna se přenáší.",
+   "chyba": "Má vyjít 12, protože 2 je méně než 7."
+  },
+  "kroky": [
+   "Jednotky: 5 + hvězdička musí končit číslicí 1. Samotná 1 to být nemůže, musí to být 11.",
+   "Platí 5 + 6 = 11, hvězdička je 6.",
+   "Zkouška: 6365 + 2646 = 9011 ✓"
+  ]
+ },
+ "P5_POC_46": {
+  "kam": "Začni tisíci: 7 − hvězdička má dát 4. Nezapomeň, že se mohlo půjčovat, takže jsou dvě možnosti.",
+  "svit": [
+   "za všechny hvězdičky"
+  ],
+  "zkus": {
+   "otazka": "Tisíce: 9 − ★ = 5, ale jedna se z devítky půjčila. Které číslo je ★?",
+   "moznosti": [
+    "3",
+    "4",
+    "5"
+   ],
+   "spravna": 0,
+   "ok": "Ano: po půjčení zbylo 8 a 8 − 3 = 5.",
+   "chyba": "Po půjčení zbyde z devítky jen 8."
+  }
+ },
+ "P5_POC_47": {
+  "kam": "Začni tisíci: hvězdička − 2 má dát 4. Nezapomeň, že se mohlo půjčovat, takže jsou dvě možnosti.",
+  "svit": [
+   "za všechny hvězdičky"
+  ],
+  "zkus": {
+   "otazka": "Tisíce: ★ − 3 = 4 a jedna se půjčila. Které číslo je ★?",
+   "moznosti": [
+    "1",
+    "7",
+    "8"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 8 bez půjčené jedničky je 7 a 7 − 3 = 4.",
+   "chyba": "Bez půjčení by to bylo 7. Půjčená jednička znamená o 1 víc."
+  }
+ },
+ "P5_POC_48": {
+  "kam": "Začni tisíci: hvězdička − 1 má dát 6. Nezapomeň, že se mohlo půjčovat, takže jsou dvě možnosti.",
+  "svit": [
+   "za všechny hvězdičky"
+  ],
+  "zkus": {
+   "otazka": "Tisíce: ★ − 2 = 3 a jedna se půjčila. Které číslo je ★?",
+   "moznosti": [
+    "1",
+    "5",
+    "6"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 6 bez půjčené jedničky je 5 a 5 − 2 = 3.",
+   "chyba": "Bez půjčení by to bylo 5. Půjčená jednička znamená o 1 víc."
+  }
+ },
+ "P5_G03_08": {
+  "kam": "Začni jednotkami: 4 + 8 je víc než 10, takže se něco přenáší do desítek. Pak řeš sloupec s hvězdičkami.",
+  "svit": [
+   "3★4 + 2★8"
+  ],
+  "zkus": {
+   "otazka": "Ve sloupci je ★ + ★ + 1 a končí číslicí 5. Může být ★ číslo 7?",
+   "moznosti": [
+    "ano, vyjde 15",
+    "ne, vyjde 14",
+    "ne, vyjde 8"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 7 + 7 + 1 = 15 a 15 končí pětkou.",
+   "chyba": "Sečti to: 7 + 7 + 1 = 15."
+  }
+ },
+ "P5_POC_49": {
+  "kam": "Začni na konci řetězce a jdi proti šipkám. U každé šipky udělej opačnou operaci.",
+  "svit": [
+   "číslo 30"
+  ],
+  "zkus": {
+   "otazka": "Číslo · 2 + 4 = 14. Co uděláš jako první, když jdeš pozpátku?",
+   "moznosti": [
+    "odečteš 4",
+    "vydělíš dvěma",
+    "přičteš 4"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 14 − 4 = 10 a teprve potom 10 : 2 = 5.",
+   "chyba": "Pozpátku se začíná poslední operací a obrátí se: místo + 4 odečti 4."
+  }
+ },
+ "P5_POC_50": {
+  "kam": "Začni na konci řetězce a jdi proti šipkám. U každé šipky udělej opačnou operaci.",
+  "svit": [
+   "číslo 9"
+  ],
+  "zkus": {
+   "otazka": "Číslo − 5 a pak : 2 dá 6. Které číslo to bylo?",
+   "moznosti": [
+    "7",
+    "8",
+    "17"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 6 · 2 = 12 a 12 + 5 = 17.",
+   "chyba": "Pozpátku: místo : 2 násob dvěma, místo − 5 přičti 5."
+  }
+ },
+ "P5_POC_51": {
+  "kam": "Začni na konci řetězce a jdi proti šipkám. U každé šipky udělej opačnou operaci.",
+  "svit": [
+   "číslo 10"
+  ],
+  "zkus": {
+   "otazka": "Číslo · 3 a pak + 6 dá 21. Které číslo to bylo?",
+   "moznosti": [
+    "5",
+    "9",
+    "69"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 21 − 6 = 15 a 15 : 3 = 5.",
+   "chyba": "Pozpátku: nejdřív odečti 6, pak vyděl třemi."
+  }
+ },
+ "P5_POC_52": {
+  "kam": "Začni na konci řetězce a jdi proti šipkám. U každé šipky udělej opačnou operaci.",
+  "svit": [
+   "číslo 80"
+  ],
+  "zkus": {
+   "otazka": "Číslo − 5 a pak : 2 dá 6. Které číslo to bylo?",
+   "moznosti": [
+    "7",
+    "8",
+    "17"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 6 · 2 = 12 a 12 + 5 = 17.",
+   "chyba": "Pozpátku: místo : 2 násob dvěma, místo − 5 přičti 5."
+  }
+ },
+ "P5_POC_53": {
+  "kam": "Začni na konci řetězce a jdi proti šipkám. U každé šipky udělej opačnou operaci. Šipky jsou čtyři, výsledky si piš do rámečků.",
+  "svit": [
+   "číslo 15"
+  ],
+  "zkus": {
+   "otazka": "Číslo · 3 a pak + 6 dá 21. Které číslo to bylo?",
+   "moznosti": [
+    "5",
+    "9",
+    "69"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 21 − 6 = 15 a 15 : 3 = 5.",
+   "chyba": "Pozpátku: nejdřív odečti 6, pak vyděl třemi."
+  }
+ },
+ "P5_POC_54": {
+  "kam": "Na začátku i na konci má být stejné číslo. Zkus nějaké kulaté číslo dosadit a podívej se, jestli na konci vyjde moc, nebo málo.",
+  "svit": [
+   "stejné číslo x"
+  ],
+  "zkus": {
+   "otazka": "Číslo x · 2 − 5 má dát zase x. Vyhovuje 5?",
+   "moznosti": [
+    "ano, vyjde 5",
+    "ne, vyjde 10",
+    "ne, vyjde 0"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 5 · 2 = 10 a 10 − 5 = 5.",
+   "chyba": "Dosaď pětku: 5 · 2 = 10 a 10 − 5 = 5."
+  }
+ },
+ "P5_G03_06": {
+  "kam": "Jdi po šipkách zleva. Výsledek první šipky je číslo, se kterým pokračuješ ve druhé.",
+  "svit": [
+   "na konci řetězce šipek"
+  ],
+  "zkus": {
+   "otazka": "Řetězec: 10, pak + 8, pak : 2. Co je na konci?",
+   "moznosti": [
+    "9",
+    "14",
+    "18"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 10 + 8 = 18 a 18 : 2 = 9.",
+   "chyba": "Počítej postupně: nejdřív 10 + 8, výsledek vyděl dvěma."
+  },
+  "kroky": [
+   "První šipka: 15 + 9 = 24. Číslo patří do prázdného kroužku.",
+   "S číslem 24 pokračuj druhou šipkou, ta dělí třemi.",
+   "Druhá šipka: 24 : 3 = 8."
+  ]
+ },
+ "P5_POC_55": {
+  "kam": "Nejdřív zjisti, kolik je jeden dílek. Vezmi dvě čísla, která na ose znáš, a spočítej dílky mezi nimi.",
+  "svit": [
+   "čísla 0 a 50"
+  ],
+  "zkus": {
+   "otazka": "Mezi čísly 20 a 50 je 6 dílků. Kolik je jeden dílek?",
+   "moznosti": [
+    "5",
+    "6",
+    "30"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 50 − 20 = 30 a 30 : 6 = 5.",
+   "chyba": "Nejdřív rozdíl 50 − 20 = 30, pak ho vyděl šesti."
+  },
+  "kroky": [
+   "Mezi 0 a 50 je 5 dílků, jeden dílek je 50 : 5 = 10.",
+   "A je 8 dílků od nuly.",
+   "8 · 10 = 80, v místě A je 80."
+  ]
+ },
+ "P5_POC_56": {
+  "kam": "Nejdřív zjisti, kolik je jeden dílek. Vezmi dvě čísla, která na ose znáš, a spočítej dílky mezi nimi.",
+  "svit": [
+   "čísla 100 a 200"
+  ],
+  "zkus": {
+   "otazka": "Mezi čísly 20 a 50 je 6 dílků. Kolik je jeden dílek?",
+   "moznosti": [
+    "5",
+    "6",
+    "30"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 50 − 20 = 30 a 30 : 6 = 5.",
+   "chyba": "Nejdřív rozdíl 50 − 20 = 30, pak ho vyděl šesti."
+  },
+  "kroky": [
+   "Mezi 100 a 200 je 10 dílků, jeden dílek je 100 : 10 = 10.",
+   "A je 3 dílky za číslem 100, to je 3 · 10 = 30.",
+   "100 + 30 = 130, v místě A je 130."
+  ]
+ },
+ "P5_POC_57": {
+  "kam": "Nejdřív zjisti, kolik je jeden dílek. Vezmi dvě čísla, která na ose znáš, a spočítej dílky mezi nimi.",
+  "svit": [
+   "čísla 40 a 70"
+  ],
+  "zkus": {
+   "otazka": "Mezi čísly 100 a 220 jsou 4 dílky. Kolik je jeden dílek?",
+   "moznosti": [
+    "30",
+    "55",
+    "120"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 220 − 100 = 120 a 120 : 4 = 30.",
+   "chyba": "Nejdřív rozdíl 220 − 100 = 120, pak ho vyděl čtyřmi."
+  },
+  "kroky": [
+   "Mezi 40 a 70 je rozdíl 30 a 5 dílků, jeden dílek je 30 : 5 = 6.",
+   "A je 3 dílky za číslem 70, to je 3 · 6 = 18.",
+   "70 + 18 = 88, v místě A je 88."
+  ]
+ },
+ "P5_POC_58": {
+  "kam": "Nejdřív zjisti, kolik je jeden dílek. Vezmi dvě čísla, která na ose znáš, a spočítej dílky mezi nimi.",
+  "svit": [
+   "čísla 300 a 500"
+  ],
+  "zkus": {
+   "otazka": "Mezi čísly 100 a 220 jsou 4 dílky. Kolik je jeden dílek?",
+   "moznosti": [
+    "30",
+    "55",
+    "120"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 220 − 100 = 120 a 120 : 4 = 30.",
+   "chyba": "Nejdřív rozdíl 220 − 100 = 120, pak ho vyděl čtyřmi."
+  },
+  "kroky": [
+   "Mezi 300 a 500 je rozdíl 200 a 4 dílky, jeden dílek je 200 : 4 = 50.",
+   "A je 4 dílky za číslem 500, to je 4 · 50 = 200.",
+   "500 + 200 = 700, v místě A je 700."
+  ]
+ },
+ "P5_POC_59": {
+  "kam": "Nejdřív zjisti, kolik je jeden dílek. Vezmi dvě čísla, která na ose znáš, a spočítej dílky mezi nimi. Pak dojdi k A i k B.",
+  "svit": [
+   "čísla 26 a 62",
+   "součet čísel A a B"
+  ],
+  "zkus": {
+   "otazka": "Mezi čísly 100 a 220 jsou 4 dílky. Kolik je jeden dílek?",
+   "moznosti": [
+    "30",
+    "55",
+    "120"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 220 − 100 = 120 a 120 : 4 = 30.",
+   "chyba": "Nejdřív rozdíl 220 − 100 = 120, pak ho vyděl čtyřmi."
+  }
+ },
+ "P5_POC_60": {
+  "kam": "Nejdřív zjisti, kolik je jeden dílek. Vezmi dvě čísla, která na ose znáš, a spočítej dílky mezi nimi. Samotná čísla A a B ani znát nemusíš, stačí dílky mezi nimi.",
+  "svit": [
+   "čísla 1200 a 1500",
+   "O kolik je číslo B větší"
+  ],
+  "zkus": {
+   "otazka": "Jeden dílek je 20. Mezi body A a B je 6 dílků. O kolik je B větší než A?",
+   "moznosti": [
+    "20",
+    "26",
+    "120"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 6 · 20 = 120.",
+   "chyba": "Počet dílků mezi A a B vynásob velikostí dílku."
+  }
+ },
+ "P5_G03_09": {
+  "kam": "Nejdřív zjisti, kolik je jeden dílek. Vezmi dvě čísla, která na ose znáš, a spočítej dílky mezi nimi.",
+  "svit": [
+   "u otazníku"
+  ],
+  "zkus": {
+   "otazka": "Mezi čísly 20 a 50 je 6 dílků. Kolik je jeden dílek?",
+   "moznosti": [
+    "5",
+    "6",
+    "30"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 50 − 20 = 30 a 30 : 6 = 5.",
+   "chyba": "Nejdřív rozdíl 50 − 20 = 30, pak ho vyděl šesti."
+  },
+  "kroky": [
+   "Mezi 0 a 10 je 5 dílků, jeden dílek je 10 : 5 = 2.",
+   "Otazník je 3 dílky za číslem 10, to je 3 · 2 = 6.",
+   "10 + 6 = 16, u otazníku je 16."
+  ]
+ },
+ "P5_G03_10": {
+  "kam": "Jak daleko je od 20 ke 40? Přesně uprostřed je polovina téhle vzdálenosti.",
+  "svit": [
+   "přesně uprostřed",
+   "20 a 40"
+  ],
+  "zkus": {
+   "otazka": "Které číslo leží přesně uprostřed mezi 60 a 100?",
+   "moznosti": [
+    "40",
+    "70",
+    "80"
+   ],
+   "spravna": 2,
+   "ok": "Ano: vzdálenost je 40, polovina 20 a 60 + 20 = 80.",
+   "chyba": "Polovinu vzdálenosti (20) přičti k menšímu číslu."
+  },
+  "kroky": [
+   "Vzdálenost je 40 − 20 = 20.",
+   "Polovina vzdálenosti je 20 : 2 = 10.",
+   "Od menšího čísla jdi o polovinu dál: 20 + 10 = 30."
+  ]
+ },
+ "P5_G03_11": {
+  "kam": "Zjisti, kolik je jeden dílek. Pomůžou ti popsaná čísla 0 a 15. Pak spočítej, jak daleko je od 15 ke 35.",
+  "svit": [
+   "15 a 35"
+  ],
+  "zkus": {
+   "otazka": "Jeden dílek je 10. Kolik dílků je mezi 20 a 80?",
+   "moznosti": [
+    "6",
+    "8",
+    "60"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 80 − 20 = 60 a 60 : 10 = 6.",
+   "chyba": "Rozdíl čísel vyděl velikostí jednoho dílku."
+  },
+  "kroky": [
+   "Od 0 do 15 jsou 3 dílky, jeden dílek je 15 : 3 = 5.",
+   "Od 15 do 35 je 35 − 15 = 20.",
+   "Dílků je 20 : 5 = 4."
+  ]
+ },
+ "P5_G03_12": {
+  "kam": "Vzdálenost od C k B je dvakrát větší než od C k A. Na kolik stejných dílů si celou úsečku rozdělíš?",
+  "svit": [
+   "dvakrát blíž než od bodu B"
+  ],
+  "zkus": {
+   "otazka": "Bod A je na 0, B na 90. C je k A dvakrát blíž než k B. Kde je C?",
+   "moznosti": [
+    "30",
+    "45",
+    "60"
+   ],
+   "spravna": 0,
+   "ok": "Ano: díly jsou tři, 90 : 3 = 30.",
+   "chyba": "Jeden díl k A a dva k B, dohromady tři díly: 90 : 3."
+  }
+ },
+ "P5_G03_13": {
+  "kam": "Nejdřív zjisti, kolik je od 48 do 132, a rozděl to na 7 dílků. Pak spočítej, na kolikáté značce je otazník.",
+  "svit": [
+   "48 a 132",
+   "7 stejných dílků"
+  ],
+  "zkus": {
+   "otazka": "Mezi čísly 100 a 220 jsou 4 dílky. Kolik je jeden dílek?",
+   "moznosti": [
+    "30",
+    "55",
+    "120"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 220 − 100 = 120 a 120 : 4 = 30.",
+   "chyba": "Nejdřív rozdíl 220 − 100 = 120, pak ho vyděl čtyřmi."
+  },
+  "kroky": [
+   "Od 48 do 132 je 132 − 48 = 84.",
+   "Dílků je 7, jeden je 84 : 7 = 12.",
+   "Otazník je na 4. značce: 48 + 4 · 12 = 96."
+  ]
+ },
+ "P5_G03_14": {
+  "kam": "Nakresli si osu. Nejdřív najdi X uprostřed, až pak Y uprostřed mezi X a druhým číslem.",
+  "svit": [
+   "250 a 410",
+   "uprostřed mezi nimi",
+   "číslem 410"
+  ],
+  "zkus": {
+   "otazka": "Které číslo je přesně uprostřed mezi 100 a 180?",
+   "moznosti": [
+    "80",
+    "130",
+    "140"
+   ],
+   "spravna": 2,
+   "ok": "Ano: (100 + 180) : 2 = 140.",
+   "chyba": "Čísla sečti a vyděl dvěma: 280 : 2."
+  },
+  "kroky": [
+   "Bod X je uprostřed mezi 250 a 410: (250 + 410) : 2 = 330.",
+   "Bod Y je uprostřed mezi 330 a 410, sečti je: 330 + 410 = 740.",
+   "Y je polovina: 740 : 2 = 370."
+  ]
+ },
+ "P5_G03_15": {
+  "kam": "Znáš čísla na obou koncích. Spočítej všechny dílky mezi nimi, i ty za bodem M.",
+  "svit": [
+   "Všechny dílky na ose jsou stejně dlouhé"
+  ],
+  "zkus": {
+   "otazka": "Mezi čísly 20 a 50 je 6 dílků. Kolik je jeden dílek?",
+   "moznosti": [
+    "5",
+    "6",
+    "30"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 50 − 20 = 30 a 30 : 6 = 5.",
+   "chyba": "Nejdřív rozdíl 50 − 20 = 30, pak ho vyděl šesti."
+  }
+ },
+ "P5_G07_35": {
+  "kam": "Nejdřív zjisti, kolik je jeden dílek. Vezmi dvě čísla, která na ose znáš, a spočítej dílky mezi nimi.",
+  "svit": [
+   "k otazníku"
+  ],
+  "zkus": {
+   "otazka": "Mezi čísly 20 a 50 je 6 dílků. Kolik je jeden dílek?",
+   "moznosti": [
+    "5",
+    "6",
+    "30"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 50 − 20 = 30 a 30 : 6 = 5.",
+   "chyba": "Nejdřív rozdíl 50 − 20 = 30, pak ho vyděl šesti."
+  },
+  "kroky": [
+   "Od 0 do 100 je 10 dílků, jeden dílek je 100 : 10 = 10.",
+   "Otazník je 4 dílky za nulou.",
+   "4 · 10 = 40, u otazníku je 40."
+  ]
+ },
+ "P5_G07_36": {
+  "kam": "Zjisti, kolik je jeden dílek. Pomůžou ti popsaná čísla 0 a 20. Pak spočítej, jak daleko je od 20 k 60.",
+  "svit": [
+   "20 a 60"
+  ],
+  "zkus": {
+   "otazka": "Jeden dílek je 5. Kolik dílků je mezi 10 a 40?",
+   "moznosti": [
+    "6",
+    "8",
+    "30"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 40 − 10 = 30 a 30 : 5 = 6.",
+   "chyba": "Rozdíl čísel vyděl velikostí jednoho dílku."
+  },
+  "kroky": [
+   "Od 0 do 20 jsou 2 dílky, jeden dílek je 20 : 2 = 10.",
+   "Od 20 do 60 je 60 − 20 = 40.",
+   "Dílků je 40 : 10 = 4."
+  ]
+ },
+ "P5_G07_37": {
+  "kam": "Nejdřív zjisti, kolik je jeden dílek. Vezmi dvě čísla, která na ose znáš, a spočítej dílky mezi nimi.",
+  "svit": [
+   "bod A"
+  ],
+  "zkus": {
+   "otazka": "Mezi čísly 100 a 220 jsou 4 dílky. Kolik je jeden dílek?",
+   "moznosti": [
+    "30",
+    "55",
+    "120"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 220 − 100 = 120 a 120 : 4 = 30.",
+   "chyba": "Nejdřív rozdíl 220 − 100 = 120, pak ho vyděl čtyřmi."
+  },
+  "kroky": [
+   "Od 200 do 300 je 100 a 5 dílků, jeden dílek je 100 : 5 = 20.",
+   "Bod A je 2 dílky za číslem 200, to je 2 · 20 = 40.",
+   "200 + 40 = 240, bod A je 240."
+  ]
+ },
+ "P5_G07_38": {
+  "kam": "Zjisti, kolik je jeden dílek, a najdi značky vlevo a vpravo od otazníku. Přesně uprostřed je půl dílku.",
+  "svit": [
+   "přesně uprostřed mezi dvěma značkami"
+  ],
+  "zkus": {
+   "otazka": "Které číslo je přesně uprostřed mezi 300 a 400?",
+   "moznosti": [
+    "305",
+    "340",
+    "350"
+   ],
+   "spravna": 2,
+   "ok": "Ano: polovina ze 100 je 50 a 300 + 50 = 350.",
+   "chyba": "Uprostřed je o polovinu dílku dál: 300 + 50."
+  }
+ },
+ "P5_G07_39": {
+  "kam": "Nejdřív zjisti, kolik je jeden dílek. Vezmi dvě čísla, která na ose znáš, a spočítej dílky mezi nimi.",
+  "svit": [
+   "od 500 do 800",
+   "6 stejných dílků"
+  ],
+  "zkus": {
+   "otazka": "Mezi čísly 20 a 50 je 6 dílků. Kolik je jeden dílek?",
+   "moznosti": [
+    "5",
+    "6",
+    "30"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 50 − 20 = 30 a 30 : 6 = 5.",
+   "chyba": "Nejdřív rozdíl 50 − 20 = 30, pak ho vyděl šesti."
+  },
+  "kroky": [
+   "Od 500 do 800 je 300, jeden dílek je 300 : 6 = 50.",
+   "Otazník je 4 dílky za číslem 500, to je 4 · 50 = 200.",
+   "500 + 200 = 700, u otazníku je 700."
+  ]
+ }
+}

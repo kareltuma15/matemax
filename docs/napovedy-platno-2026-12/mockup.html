@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nápověda s plátnem</title>
+<meta name="claude:search" content="Mockup krokové nápovědy v aplikaci na procvičování matematiky. Tři příklady: pořadí operací, slovní úloha s dílky a rovnice. Maskot Hexík vede dítě po krocích, obrázek se kreslí a výsledek se ukáže až na vyžádání. Na telefonu jeden sloupec.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Sans:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ECEBFC,#0C1124);--card:light-dark(#fff,#161D36);--ink:light-dark(#0D1B3E,#EEF0FF);--mute:light-dark(#5A6482,#A6AECB);
+--line:light-dark(#D6DAEA,#313A5C);--soft:light-dark(#F3F5FB,#1E2644);--fial:light-dark(#5B55D6,#A7A3FF);--fialbg:light-dark(#ECEBFC,#2A2C5C);--nafial:light-dark(#fff,#0C1124);
+--calc:light-dark(#1A5CCB,#86B6FF);--calcbg:light-dark(#DCE9FF,#1D3566);--red:light-dark(#C5281F,#FF928A);--green:light-dark(#14753A,#6FDC9A);--greenbg:light-dark(#E2F4E9,#153D29);--redbg:light-dark(#FDE9E7,#4A2025);
+--zad:light-dark(#FFF1CF,#3A3118);--zadl:light-dark(#EFC35A,#8A6D22);--dil:light-dark(#FFD98A,#8A6519)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:460px;margin:auto;padding:18px 16px 40px;display:grid;gap:12px}
+h1{font-size:26px;line-height:1.1;font-weight:800;margin:0;letter-spacing:-.01em}
+p{margin:0}button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:44px;border-radius:12px;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--fial);outline-offset:2px}
+button:disabled{opacity:.42;cursor:default}
+.uvod{font-size:14px;color:var(--mute)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tabs button{background:var(--card);padding:7px 4px;font-size:13.5px;font-weight:700;line-height:1.2}
+.tabs small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
+.tabs [aria-selected=true]{background:var(--fial);color:var(--nafial)}.tabs [aria-selected=true] small{color:inherit}
+.karta{background:var(--card);border-radius:20px;padding:14px;display:grid;gap:12px}
+.zad{background:var(--zad);border:2px solid var(--zadl);border-radius:14px;padding:11px 13px;font-weight:700;font-size:17px;line-height:1.35}
+.zad b{display:block;font-size:23px;font-weight:800;white-space:nowrap}
+.hlava{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:700}
+.odm{display:flex;gap:6px;align-items:center;color:var(--fial)}
+.platno{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.platno svg{display:block;width:100%;height:auto}
+.radky{margin:0;padding:0;list-style:none}
+.radky li{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:4px 6px;border-top:1.5px dashed var(--line);white-space:nowrap;font-weight:700;color:var(--mute)}
+.radky li:first-child{border-top:0}
+.radky .nov{color:var(--calc)}.radky .res{color:var(--green);outline:2px solid;border-radius:9px;border-top-color:transparent;margin-top:3px}
+.radky i{font:700 20px/1 Caveat,cursive;color:var(--red)}
+.hex{display:flex;gap:9px;align-items:flex-start}.hex svg{flex:none;width:52px;height:52px}
+.bub{background:var(--fialbg);border-radius:4px 16px 16px 16px;padding:9px 12px;flex:1;min-height:52px}
+.bub.yes{background:var(--greenbg)}.bub.explain{background:var(--redbg)}
+.bub strong{font-weight:800}
+.quiz{display:grid;gap:7px;grid-template-columns:repeat(3,minmax(0,1fr))}.quiz.dl{grid-template-columns:1fr}
+.quiz button{border:2px solid var(--line);background:var(--card);font-weight:700;padding:6px}
+.quiz .ok{border-color:var(--green);background:var(--greenbg);opacity:1}.quiz .ne{border-color:var(--red);background:var(--redbg);opacity:1}
+.ovl{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px}
+.ovl button{padding:0 14px;font-weight:800;background:var(--soft)}.ovl .dal{background:var(--fial);color:var(--nafial)}
+.tec{display:flex;gap:5px;justify-content:center}.tec i{width:8px;height:8px;border-radius:9px;background:var(--line)}.tec .byl{background:var(--fial);opacity:.5}.tec .ted{background:var(--fial);width:18px}
+.pod{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--mute);margin-top:-8px}
+.pod button{font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:0 4px}
+.cele{border:2px dashed var(--fial);color:var(--fial);font-weight:800;width:100%}
+.nap{background:var(--fialbg);color:var(--fial);font-weight:800;font-size:16px;width:100%;min-height:50px}
+form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+label{grid-column:1/-1;font-weight:700;font-size:14px;margin-bottom:-4px}
+input{width:100%;height:50px;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px;font-size:20px;font-weight:700}
+form button{background:var(--ink);color:var(--card);font-weight:800;padding:0 16px}
+form.vyzva input{border-color:var(--fial);box-shadow:0 0 0 4px var(--fialbg)}
+.zpr{border-radius:12px;padding:10px 13px;font-weight:700}.zpr.ok{background:var(--greenbg)}.zpr.ne{background:var(--redbg)}
+.pozor{border-top:2px solid var(--line);padding-top:10px;font-size:15px}.pozor b{color:var(--red)}
+.jina{border:2px dashed var(--mute);color:var(--ink);font-weight:700;padding:6px 12px;font-size:15px;background:transparent}
+svg text{font-family:"DM Sans",system-ui,sans-serif;font-weight:700}
+svg .ruc{font-family:Caveat,cursive}
+.fx{animation:fx .45s both;animation-delay:var(--d,0s)}
+.pop{animation-name:pop;transform-box:fill-box;transform-origin:center}
+.draw{stroke-dasharray:1;animation:draw .8s both;animation-delay:var(--d,0s)}
+.move{animation:move .8s cubic-bezier(.3,.8,.3,1) both;animation-delay:var(--d,0s)}
+@keyframes fx{from{opacity:0}}@keyframes pop{from{opacity:0;transform:scale(.3)}70%{transform:scale(1.12)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes move{from{transform:translate(var(--fx,0),var(--fy,0))}}
+@media(prefers-reduced-motion:reduce){.fx,.draw,.move{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Nápověda s plátnem</h1>
+<p class="uvod">Mockup ke schválení, úlohy jsou vymyšlené. Klepni na Nápovědu a projdi kroky. Odpověď můžeš napsat kdykoli.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<section class="karta" id="karta"></section>
+<button class="jina" id="jina">Stejný scénář, jiná úloha</button>
+<p class="uvod">Tohle tlačítko v appce nebude. Ukazuje, že si scénář kroky, obrázek i otázky složí sám z čísel dané úlohy.</p>
+</main>
+<script>
+{
+const $ = (s) => document.querySelector(s);
+// ───── kreslení ─────
+const ctx = document.createElement("canvas").getContext("2d");
+const sir = (t, s) => { ctx.font = `700 ${s}px "DM Sans", system-ui, sans-serif`; return ctx.measureText(t).width; };
+const OP = "·:+−=";
+const tok = (t, id) => ({ t, id: id ?? "n" + Math.random() });
+/** Rozloží výraz do jednoho řádku (šířka plátna 360), písmo zmenší tak, aby se nezalomil. */
+function lay(ts, y, s = 31) {
+  let w, x;
+  do { x = []; w = 0; ts.forEach((k) => { const g = OP.includes(k.t) ? s * 0.26 : 0; w += g; x.push(w); w += sir(k.t, s) + g; }); s--; } while (w > 334 && s > 15);
+  s++; const o = (360 - w) / 2;
+  return { ts, y, s, x: x.map((v) => v + o), w: ts.map((k) => sir(k.t, s)) };
+}
+const T = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-size="${o.s ?? 17}" fill="var(--${o.f ?? "ink"})" text-anchor="${o.a ?? "middle"}" class="${o.c ?? ""}" style="${o.st ?? ""}">${t}</text>`;
+/** Řádek výrazu. z = předchozí rozložení (stejné členy přijedou ze starého místa), nov = co vyskočí, bar = obarvené členy. */
+const rada = (L, o = {}) => L.ts.map((k, i) => {
+  const j = o.z ? o.z.ts.findIndex((q) => q.id === k.id) : -1;
+  const c = j >= 0 ? "move" : o.z ? "fx pop" : "";
+  const st = j >= 0 ? `--fx:${(o.z.x[j] - L.x[i]).toFixed(1)}px` : "--d:.5s";
+  const f = o.bar?.[k.id] ?? (o.z && j < 0 ? "calc" : "ink");
+  return T(L.x[i], L.y, k.t, { s: L.s, a: "start", c, st: c ? st : "", f });
+}).join("");
+const usek = (L, a, b) => [L.x[a] - 5, L.x[b] + L.w[b] + 5];
+const podklad = (L, a, b) => { const [p, q] = usek(L, a, b); return `<rect x="${p}" y="${L.y - L.s}" width="${q - p}" height="${L.s * 1.34}" rx="8" fill="var(--calcbg)" class="fx"/>`; };
+/** Svorka pod částí výrazu s mezivýpočtem. */
+const svorka = (p, q, y, t, f = "calc", d = 0.4) => { const m = (p + q) / 2, sx = Math.max(sir(t, 20) / 2 + 8, Math.min(352 - sir(t, 20) / 2, m));
+  return `<path pathLength="1" d="M${p} ${y} v7 H${q} v-7" fill="none" stroke="var(--${f})" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="draw" style="--d:${d}s"/>` + T(sx, y + 31, t, { s: 20, f, c: "fx pop", st: `--d:${d + 0.7}s` }); };
+/** Oblouková šipka nad výrazem. */
+const oblouk = (a, b, y, h, f, d = 0.2) => `<path pathLength="1" d="M${a} ${y} Q${(a + b) / 2} ${y - h * 2} ${b} ${y - 4}" fill="none" stroke="var(--${f})" stroke-width="3" stroke-linecap="round" class="draw" style="--d:${d}s"/><path d="M${b - 6} ${y - 11} L${b} ${y - 1} L${b + 6} ${y - 11}" fill="none" stroke="var(--${f})" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="fx" style="--d:${d + 0.6}s"/>`;
+const ruc = (x, y, t, d = 1) => T(x, y, t, { s: 25, f: "red", c: "ruc fx", st: `--d:${d}s` });
+const svg = (h, o) => `<svg viewBox="0 0 360 ${h}" role="img" aria-label="Obrázek ke kroku nápovědy">${o}</svg>`;
+
+// ───── scénář 1: pořadí operací (z výrazu úlohy) ─────
+function scenarVyraz(v) {
+  let ts = v.match(/\d+|[()·:+−]/g).map((t, i) => tok(t, "t" + i));
+  const CO = { "·": "násobení", ":": "dělení", "+": "sčítání", "−": "odčítání" }, UDEL = { "·": "Vynásob", ":": "Vyděl", "+": "Sečti", "−": "Odečti" };
+  const pocti = (a, o, b) => (o === "·" ? a * b : o === ":" ? a / b : o === "+" ? a + b : a - b);
+  const dalsi = (q) => {
+    const k = q.findIndex((x) => x.t === ")"); let od = 0, doo = q.length;
+    if (k >= 0) { od = k; while (q[od].t !== "(") od--; od++; doo = k; }
+    const c = q.slice(od, doo).map((x) => x.t), n = c.findIndex((x) => "·:".includes(x)), p = n >= 0 ? n : c.findIndex((x) => "+−".includes(x));
+    return { i: od + p, zav: k >= 0, smis: n >= 0 && c.some((x) => "+−".includes(x)), o: c[p], a: +c[p - 1], b: +c[p + 1], v: pocti(+c[p - 1], c[p], +c[p + 1]), posl: c.length === 3 };
+  };
+  const proved = (q, d) => { const n = [...q]; n.splice(d.i - 1, 3, tok(String(d.v))); if (d.zav && d.posl) { n.splice(d.i, 1); n.splice(d.i - 2, 1); } return n; };
+  const pop = (d) => `${d.a} ${d.o} ${d.b}`;
+  const nabidka = (q, d) => { const c = []; q.forEach((x, i) => { if (!"·:+−".includes(x.t) || i === d.i) return; const l = q.slice(0, i).filter((k) => /\d/.test(k.t)).pop(), r = q.slice(i + 1).find((k) => /\d/.test(k.t)); c.push(`${l.t} ${x.t} ${r.t}`); }); return [pop(d), ...c, "je to jedno"].slice(0, 3); };
+  const proc = (d) => (d.zav && d.smis ? `Začíná se v závorce a v ní má ${CO[d.o]} přednost.` : d.zav ? "Nejdřív musí být hotová závorka." : d.smis ? `${CO[d.o][0].toUpperCase() + CO[d.o].slice(1)} má přednost.` : "Počítá se zleva.");
+  const pozn = (d) => (d.smis ? `${CO[d.o]} má přednost` : d.zav ? "dokonči závorku" : "zleva");
+  const H = 132, Y = 58, kroky = []; let d = dalsi(ts), n = 0;
+  kroky.push({ say: "Nepočítej hned zleva. Podívej se, co má přednost.", pred: svg(H, rada(lay(ts, Y))),
+    quiz: { q: "Co spočítáš jako první?", opts: nabidka(ts, d), ok: proc(d), no: `${proc(d)} Na řadě je ${pop(d)}.` },
+    po: [svg(H, podklad(lay(ts, Y), d.i - 1, d.i + 1) + rada(lay(ts, Y)))] });
+  while (ts.length > 3) {
+    const L = lay(ts, Y), nove = proved(ts, d), [p, q] = usek(L, d.i - 1, d.i + 1), vyber = n > 0 && d.smis && !d.zav;
+    const a = svg(H, podklad(L, d.i - 1, d.i + 1) + rada(L) + svorka(p, q, Y + 14, `${pop(d)} = ${d.v}`));
+    kroky.push({ say: vyber ? "Závorka je pryč." : `${UDEL[d.o]} ${pop(d)} a výsledek napiš místo toho kousku.`,
+      ...(vyber ? { pred: svg(H, rada(L)), quiz: { q: "Co je na řadě?", opts: nabidka(ts, d), ok: proc(d), no: `${proc(d)} Na řadě je ${pop(d)}.` } } : {}),
+      po: [a, svg(H, rada(lay(nove, Y), { z: L }))], line: { m: `${pop(d)} = ${d.v}`, op: pozn(d) } });
+    ts = nove; n++; d = dalsi(ts);
+  }
+  const L = lay(ts, Y), [p, q] = usek(L, 0, 2);
+  kroky.push({ drz: true, say: "Zbývá jediný výpočet a ten je tvůj. Spočítej ho a napiš výsledek dolů.", po: [svg(H, podklad(L, 0, 2) + rada(L) + svorka(p, q, Y + 14, "?", "red"))] });
+  kroky.push({ res: true, say: `${UDEL[d.o]}: ${pop(d)} = ${d.v}.`, po: [svg(H, podklad(L, 0, 2) + rada(L) + svorka(p, q, Y + 14, `${pop(d)} = ${d.v}`)), svg(H, T(180, 78, String(d.v), { s: 46, f: "green", c: "fx pop" }))], line: { m: `${v} = ${d.v}`, res: 1 } });
+  return { zad: `Vypočítej:<b>${v}</b>`, popis: "Výsledek", odp: d.v, kroky, pozor: "Nejdřív závorka, pak násobení a dělení, až nakonec sčítání a odčítání.", spatne: () => "Ještě ne. Zkontroluj, jestli je první to, co má přednost." };
+}
+
+// ───── scénář 2: celek rozdělený na dílky ─────
+function scenarDilky(u) {
+  const { k, c, V, M, jed } = u, n = k + 1, d = c / n, H = 214, B = 56, X = 100;
+  const kra = { 2: "dvakrát", 3: "třikrát", 4: "čtyřikrát" }[k];
+  const dil = (x, y, t, o = {}) => `<g class="${o.c ?? ""}" style="${o.st ?? ""}"><rect x="${x}" y="${y}" width="${B - 5}" height="42" rx="7" fill="var(--dil)" stroke="var(--ink)" stroke-width="2"/>${t ? T(x + (B - 5) / 2, y + 28, t, { s: 19, c: o.tc ?? "", st: o.ts ?? "" }) : ""}</g>`;
+  const pol = [[X, 22], ...Array.from({ length: k }, (_, i) => [X + i * B, 88])];
+  const popisy = T(10, 49, M, { a: "start" }) + T(10, 115, V, { a: "start" });
+  const vsechny = (f, o = () => ({})) => pol.map(([x, y], i) => dil(x, y, f(i), o(i))).join("");
+  const sirka = [X, X + k * B - 5], cel = (t, dd = 0.2) => `<rect x="${X - 7}" y="14" width="${k * B + 9}" height="124" rx="12" fill="none" stroke="var(--calc)" stroke-width="3" pathLength="1" class="draw" style="--d:${dd}s"/>` + T((sirka[0] + sirka[1]) / 2, 166, t, { s: 20, f: "calc", c: "fx pop", st: `--d:${dd + 0.7}s` });
+  const ram = `<rect x="${X - 6}" y="81" width="${k * B + 7}" height="56" rx="11" fill="none" stroke="var(--red)" stroke-width="3.5" pathLength="1" class="draw"/>`;
+  const kroky = [
+    { say: `Čteme: ${u.v} je ${kra} víc. Vyplatí se začít tím, čeho je méně.`, pred: svg(H, popisy), quiz: { q: "Čeho je méně?", opts: [M, V, "je to stejně"], ok: `Nakreslím jeden dílek. To jsou ${u.m}.`, no: `${kra[0].toUpperCase() + kra.slice(1)} víc je ${u.v}. Méně je ${u.mg}, to bude jeden dílek.` },
+      po: [svg(H, popisy + dil(X, 22, "", { c: "fx pop" }) + T(X + 62, 49, "1 dílek", { a: "start", f: "calc", c: "fx", st: "--d:.5s" }))] },
+    { say: `Zkus malé číslo: kdyby ${u.mg} bylo 2, ${u.v} by bylo ${2 * k}. S dílky je to stejné.`, pred: svg(H, popisy + dil(X, 22, "")), quiz: { q: `Kolik dílků budou ${u.m2}?`, opts: [`${k}`, `${k + 1}`, "1"], ok: `${kra[0].toUpperCase() + kra.slice(1)} víc jsou ${k} stejné dílky.`, no: `Není to o ${k} víc, ale ${kra} víc. To jsou ${k} stejné dílky.` },
+      po: [svg(H, popisy + dil(X, 22, "") + pol.slice(1).map(([x, y], i) => dil(x, y, "", { c: "fx move", st: `--fx:${X - x}px;--fy:-66px;--d:${i * 0.45}s` })).join(""))], line: { m: `${V} = ${k} · dílek`, op: `${kra} víc` } },
+    { say: `Všechno dohromady je ${c} ${jed}. Spočítáme dílky.`, pred: svg(H, popisy + vsechny(() => "")), quiz: { q: "Kolik dílků je celkem?", opts: [`${n}`, `${k}`, `${c}`], ok: `1 + ${k} = ${n}. Počítají se oba řádky.`, no: `Patří sem i dílek nahoře: 1 + ${k} = ${n}.` },
+      po: [svg(H, popisy + vsechny((i) => `${i + 1}`, (i) => ({ tc: "fx pop", ts: `--d:${i * 0.4}s` })) + cel(`všechny dílky = ${c}`, n * 0.4))], line: { m: `1 + ${k} = ${n} dílky`.replace("5 dílky", "5 dílků"), op: "i ten nahoře" } },
+    { say: "Dílky jsou stejné. Jeden dílek = celek děleno počtem dílků.", po: [svg(H, popisy + vsechny((i) => `${i + 1}`) + cel(`${c} : ${n} = ${d}`)), svg(H, popisy + vsechny(() => `${d}`, (i) => ({ tc: "fx pop", ts: `--d:${i * 0.2}s` })))], line: { m: `1 dílek = ${c} : ${n} = ${d}` } },
+    { drz: true, say: `Úloha se ptá jen na spodní řádek. Kolik je to ${jed}? Spočítej a napiš výsledek dolů.`, po: [svg(H, popisy + vsechny(() => `${d}`) + ram + svorka(...sirka, 146, "?", "red", 0.8))] },
+    { res: true, say: `${k} · ${d} = ${k * d}. Zkontrolujeme obě věty ze zadání.`, po: [svg(H, popisy + vsechny(() => `${d}`) + ram + svorka(...sirka, 146, `${k} · ${d} = ${k * d}`, "green", 0.4))], line: [{ m: `${V}: ${k} · ${d} = ${k * d}`, res: 1 }, { m: `${k * d} : ${d} = ${k}`, op: `${kra} víc, sedí` }, { m: `${k * d} + ${d} = ${c}`, op: "dohromady, sedí" }] },
+  ];
+  return { zad: u.zad, popis: `Kolik ${jed}?`, odp: k * d, kroky, pozor: `Jeden dílek (${d}) ještě není výsledek. Podívej se, na co se úloha ptá.`,
+    spatne: (x) => (x === d ? `${d} je jeden dílek, tedy ${u.m}. Na co se úloha ptá?` : x === c / k ? `Nedělíš počtem všech dílků. Nezapomeň na ten nahoře.` : "Ještě ne. Zkontroluj, kolik je všech dílků dohromady.") };
+}
+
+// ───── scénář 3: rovnice se závorkou a(x + b) = cx + d ─────
+function scenarRovnice({ a, b, c, d }) {
+  const zn = (x) => (x < 0 ? "−" : "+"), A = Math.abs, xk = (n) => (n === 1 ? "x" : `${n}x`), opak = (z) => (z === "+" ? "−" : "+");
+  const ab = a * b, e = a - c, g = d - ab, x = g / e, H = 146, Y = 76, cx = xk(c), z = zn(b);
+  const R0 = [tok(`${a}`, "a"), tok("(", "z1"), tok("x", "x1"), tok(z, "o1"), tok(`${A(b)}`, "b"), tok(")", "z2"), tok("=", "r"), tok(cx, "cx"), tok(zn(d), "o2"), tok(`${A(d)}`, "d")];
+  const R1 = [tok(xk(a), "ax"), tok(z, "o1"), tok(`${A(ab)}`, "ab"), tok("=", "r"), tok(cx, "cx"), tok("+", "o2"), tok(`${d}`, "d")];
+  const R2 = [tok(xk(a), "ax"), tok("−", "m1"), tok(cx, "cx"), tok(z, "o1"), tok(`${A(ab)}`, "ab"), tok("=", "r"), tok(`${d}`, "d")];
+  const R3 = [tok(xk(a), "ax"), tok("−", "m1"), tok(cx, "cx"), tok("=", "r"), tok(`${d}`, "d"), tok(opak(z), "m2"), tok(`${A(ab)}`, "ab")];
+  const R4 = [tok(xk(e), "ex"), tok("=", "r"), tok(`${g}`, "g")];
+  const txt = (R) => R.map((k) => (OP.includes(k.t) ? ` ${k.t} ` : k.t)).join("");
+  const L0 = lay(R0, Y), L1 = lay(R1, Y), L2 = lay(R2, Y), L3 = lay(R3, Y), L4 = lay(R4, Y), st = (L, i) => L.x[i] + L.w[i] / 2, v = (L) => Y - L.s + 3;
+  const [p, q] = usek(L0, 0, 5), [l1, l2] = usek(L3, 0, 2), [r1, r2] = usek(L3, 4, 6);
+  const kroky = [
+    { say: "Vlevo je závorka a před ní číslo. Dokud tam závorka je, nic na druhou stranu nepřeváděj.", po: [svg(H, podklad(L0, 0, 5) + rada(L0))] },
+    { say: `Číslo ${a} násobí celou závorku.`, pred: svg(H, rada(L0)), quiz: { q: `Kolik je ${txt(R0.slice(0, 6))}?`, opts: [txt(R1.slice(0, 3)), `${xk(a)} ${z} ${A(b)}`, `x ${z} ${A(ab)}`], ok: `${a} · x = ${xk(a)} a ${a} · ${A(b)} = ${A(ab)}.`, no: `Násobí se oba členy: ${a} · x = ${xk(a)} a taky ${a} · ${A(b)} = ${A(ab)}.` },
+      po: [svg(H, podklad(L0, 0, 5) + rada(L0) + oblouk(st(L0, 0), st(L0, 2), v(L0), 12, "calc") + oblouk(st(L0, 0), st(L0, 4), v(L0), 22, "calc", 0.9) + svorka(p, q, Y + 14, txt(R1.slice(0, 3)), "calc", 1.6)), svg(H, rada(L1, { z: L0 }))], line: { m: txt(R1), op: "oba členy" }, br: 4200 },
+    { say: `Všechna xka chceme vlevo. Vpravo je ještě ${cx}.`, pred: svg(H, rada(L1, { bar: { cx: "red" } })), quiz: { q: `Co se stane s ${cx} po převedení?`, opts: [`bude − ${cx}`, `zůstane + ${cx}`, "zmizí"], ok: "Přes rovná se přechází s opačným znaménkem.", no: `Na druhé straně má opačné znaménko: − ${cx}.` },
+      po: [svg(H, rada(L1, { bar: { cx: "red" } }) + oblouk(st(L1, 4), st(L1, 0) + L1.w[0] / 2 + 8, v(L1), 18, "red") + ruc(180, 132, "opačné znaménko")), svg(H, rada(L2, { z: L1, bar: { cx: "red", m1: "red" } }))], line: { m: txt(R2), op: "xka doleva" } },
+    { say: `Čísla chceme vpravo. Z ${z} ${A(ab)} bude ${opak(z)} ${A(ab)}.`, po: [svg(H, rada(L2, { bar: { o1: "red", ab: "red" } }) + oblouk(st(L2, 4), L2.x[6] + L2.w[6] + 9, v(L2), 18, "red") + ruc(180, 132, "opačné znaménko")), svg(H, rada(L3, { z: L2, bar: { m2: "red", ab: "red" } }))], line: { m: txt(R3), op: "čísla doprava" } },
+    { say: "Teď spočítej každou stranu zvlášť.", po: [svg(H, podklad(L3, 0, 2) + podklad(L3, 4, 6) + rada(L3) + svorka(l1, l2, Y + 14, xk(e)) + svorka(r1, r2, Y + 14, `${g}`, "calc", 1.2)), svg(H, rada(L4, { z: L3 }))], line: { m: txt(R4) } },
+    { drz: true, say: `${e} xka jsou dohromady ${g}. Kolik je jedno? Spočítej a napiš výsledek dolů.`, po: [svg(H, rada(L4) + svorka(L4.x[0], L4.x[0] + L4.w[0], Y + 14, `: ${e}`) + svorka(L4.x[2] - 4, L4.x[2] + L4.w[2] + 4, Y + 14, `: ${e}`, "calc", 0.8))] },
+    { res: true, say: `x = ${g} : ${e} = ${x}. Zkouška: levá i pravá strana vyjde ${c * x + d}.`, po: [svg(H, T(180, 88, `x = ${x}`, { s: 44, f: "green", c: "fx pop" }))], line: [{ m: `x = ${g} : ${e} = ${x}`, res: 1 }, { m: `L = ${a} · (${x} ${z} ${A(b)}) = ${a * (x + b)}` }, { m: `P = ${c === 1 ? "" : c + " · "}${x} + ${d} = ${c * x + d}`, op: "sedí" }] },
+  ];
+  return { zad: `Vyřeš rovnici:<b>${txt(R0)}</b>`, popis: "x =", odp: x, kroky, pozor: "Číslo před závorkou násobí všechno uvnitř. Přes rovná se přechází člen s opačným znaménkem.",
+    spatne: (y) => (y === (d - b) / e ? `Číslo před závorkou násobí i ${A(b)}. Zkus to opravit.` : `Ještě ne. Dosaď ${y} za x: vlevo vyjde ${a * (y + b)}, vpravo ${c * y + d}.`) };
+}
+
+const TYPY = [
+  { trida: "5. třída", nazev: "Pořadí operací", f: scenarVyraz, data: ["5 · (30 − 4 · 3) − 40", "60 − 2 · (8 + 3 · 4)", "6 · (2 + 36 : 4) + 14"] },
+  { trida: "5. třída", nazev: "Dílky", f: scenarDilky, data: [
+    { k: 3, c: 48, V: "Pohádky", M: "Komiksy", v: "pohádek", m: "komiksy", mg: "komiksů", m2: "pohádky", jed: "knih", zad: "V knihovničce je pohádek třikrát víc než komiksů. Dohromady je to 48 knih. Kolik je tam pohádek?" },
+    { k: 4, c: 60, V: "Dívky", M: "Chlapci", v: "dívek", m: "chlapci", mg: "chlapců", m2: "dívky", jed: "dětí", zad: "Na kroužek chodí čtyřikrát víc dívek než chlapců. Dohromady je to 60 dětí. Kolik je tam dívek?" },
+    { k: 2, c: 45, V: "Jablka", M: "Hrušky", v: "jablek", m: "hrušky", mg: "hrušek", m2: "jablka", jed: "kusů", zad: "V bedně je dvakrát víc jablek než hrušek. Dohromady je to 45 kusů ovoce. Kolik je tam jablek?" }] },
+  { trida: "9. třída", nazev: "Rovnice", f: scenarRovnice, data: [{ a: 3, b: 2, c: 1, d: 14 }, { a: 5, b: -1, c: 2, d: 10 }, { a: 4, b: 1, c: 2, d: 18 }] },
+];
+
+// ───── Hexík ─────
+const oko = (x, y, dx = 0.8, dy = 0.8) => `<circle cx="${x}" cy="${y}" r="3.8" fill="#fff"/><circle cx="${x + dx}" cy="${y + dy}" r="1.9" fill="#0D1B3E"/>`;
+const cara = (d) => `<path d="${d}" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+const TVAR = { normal: oko(18, 21) + oko(30, 21) + cara("M17 30q7 5 14 0"), think: oko(18, 21, 1, -1.6) + oko(30, 21, 1, -1.6) + cara("M20 32h8") + cara("M27 14.5q4-2 7 1"), yes: oko(18, 20) + oko(30, 20) + `<path d="M16 28h16q-2 8-8 8t-8-8z" fill="#fff"/>`, explain: oko(18, 22) + oko(30, 22) + cara("M14 16l7-1.5M34 16l-7-1.5") + cara("M19 32q5-2 10 0"), party: cara("M14 22q4-5 8 0M26 22q4-5 8 0") + `<path d="M16 28h16q-2 8-8 8t-8-8z" fill="#fff"/>` };
+const hexik = (n) => `<svg viewBox="-3 -3 54 54" aria-hidden="true"><polygon points="24,2 43,13 43,35 24,46 5,35 5,13" fill="#5B55D6" stroke="#5B55D6" stroke-width="4" stroke-linejoin="round"/>${TVAR[n]}${n === "party" ? `<circle cx="3" cy="6" r="2.6" fill="#E9A100"/><circle cx="46" cy="4" r="2.6" fill="#D9463C"/><circle cx="49" cy="42" r="2.2" fill="#2E9C5B"/><circle cx="1" cy="41" r="2.2" fill="#3B7DDB"/>` : ""}</svg>`;
+const gem = `<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10l4 5-9 10L1 8z" fill="currentColor"/></svg>`;
+
+// ───── ovládání ─────
+let typ = 0, cislo = [0, 0, 0], S, U, casy = [];
+const cekej = (f, ms) => casy.push(setTimeout(f, ms));
+const stav = () => ({ otevr: false, krok: 0, max: -1, odp: {}, snim: -1, hotovo: false, zprava: null, txt: "" });
+const hash = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+/** Kolik krystalů zbývá podle nejdál odkrytého kroku. */
+const odmena = (m) => (m < 2 ? "plná odměna" : U.kroky[m]?.res ? "bez odměny" : "poloviční odměna");
+function nacti() { casy.forEach(clearTimeout); casy = []; U = TYPY[typ].f(TYPY[typ].data[cislo[typ]]); S = stav(); kresli(); }
+function jdi(i) { S.krok = i; S.max = Math.max(S.max, i); prehraj(); }
+function prehraj() {
+  casy.forEach(clearTimeout); casy = [];
+  const k = U.kroky[S.krok];
+  if (k.quiz && S.odp[S.krok] === undefined) { S.snim = -1; kresli(); return; }
+  snimky(0);
+}
+function snimky(i) { const k = U.kroky[S.krok]; S.snim = i; kresli(); if (i + 1 < k.po.length) cekej(() => snimky(i + 1), k.br ?? 3400); }
+function odpovez(t) { S.odp[S.krok] = t; S.snim = -1; kresli(); cekej(() => snimky(0), 700); }
+function radky() {
+  const out = [];
+  for (let i = 0; i <= S.krok; i++) { const k = U.kroky[i]; if (!k.line || (i === S.krok && S.snim < k.po.length - 1)) continue; for (const l of [k.line].flat()) out.push(`<li class="${l.res ? "res" : i === S.krok ? "nov" : ""} ${i === S.krok ? "fx" : ""}"><span>${l.m}</span>${l.op ? `<i>${l.op}</i>` : ""}</li>`); }
+  return out.length ? `<ul class="radky">${out.join("")}</ul>` : "";
+}
+function panel() {
+  const i = S.krok, k = U.kroky[i], o = S.odp[i], ceka = k.quiz && o === undefined, dobre = k.quiz && o === k.quiz.opts[0];
+  const nal = S.hotovo ? "party" : k.res ? "yes" : ceka ? "think" : k.quiz ? (dobre ? "yes" : "explain") : k.drz ? "think" : "normal";
+  let q = "";
+  if (k.quiz) {
+    const r = [...k.quiz.opts], sp = r.shift(), m = hash(U.zad + i) % 3; r.splice(m, 0, sp);
+    q = `<div class="quiz ${r.some((x) => x.length > 10) ? "dl" : ""}">${r.map((x) => `<button data-o="${x}" ${ceka ? "" : "disabled"} class="${ceka ? "" : x === sp ? "ok" : x === o ? "ne" : ""}">${x}</button>`).join("")}</div>`;
+  }
+  const dal = U.kroky[i + 1], pocet = U.kroky.length - 1, pul = i === 1 && S.max < 2;
+  return `<div class="hlava"><span>Nápověda</span><span class="odm" id="odmena">${gem}${odmena(S.max)}</span></div>
+  <div class="platno">${S.snim < 0 ? k.pred : k.po[S.snim]}</div>${radky()}
+  <div class="hex">${hexik(nal)}<p class="bub ${nal}" aria-live="polite">${k.quiz ? (ceka ? `${k.say} <strong>${k.quiz.q}</strong>` : `<strong>${dobre ? "Ano." : "Pozor."}</strong> ${dobre ? k.quiz.ok : k.quiz.no}`) : k.say}</p></div>${q}
+  ${k.drz && !S.hotovo ? `<button class="cele" id="cele">Ukaž mi celé řešení (bez odměny)</button>` : ""}
+  <div class="ovl"><button id="zpet" ${i ? "" : "disabled"}>Zpět</button><span class="tec" aria-hidden="true">${U.kroky.slice(0, pocet).map((_, j) => `<i class="${j === i ? "ted" : j <= S.max ? "byl" : ""}"></i>`).join("")}</span><button class="dal" id="dal" ${ceka || !dal || (dal.res && S.max < i + 1) ? "disabled" : ""}>Další krok</button></div>
+  <div class="pod"><span>${k.res ? "Celé řešení" : `Krok ${i + 1} z ${pocet}`}</span><button id="znovu">Přehrát krok znovu</button></div>${pul ? `<p class="uvod">Od dalšího kroku je odměna poloviční. Zkus to nejdřív bez něj.</p>` : ""}`;
+}
+function kresli() {
+  const foc = document.activeElement?.id, k = U.kroky[S.krok];
+  $("#tabs").innerHTML = TYPY.map((t, i) => `<button role="tab" id="t${i}" aria-selected="${i === typ}" data-t="${i}"><small>${t.trida}</small>${t.nazev}</button>`).join("");
+  $("#karta").innerHTML = `<p class="zad">${U.zad}</p>${S.otevr ? panel() : S.hotovo ? "" : `<button class="nap" id="nap">Nápověda po krocích</button>`}
+  ${S.hotovo ? `<p class="zpr ok" role="status">Správně, ${U.popis === "x =" ? "x = " : ""}${U.odp}. ${S.max < 0 ? "Bez nápovědy, plná odměna." : `Zůstává ti ${odmena(S.max)}.`.replace("Zůstává ti bez odměny", "Tahle úloha se ti zítra vrátí")}</p><p class="pozor"><b>Na co si dát pozor:</b> ${U.pozor}</p>`
+    : `<form id="f" class="${S.otevr && k.drz ? "vyzva" : ""}"><label for="inp">${U.popis}</label><input id="inp" inputmode="numeric" autocomplete="off" value="${S.txt}"><button>Zkontrolovat</button></form>${S.zprava ? `<p class="zpr ne" role="status">${S.zprava}</p>` : ""}${S.otevr ? `<button class="pod" id="schovat" style="justify-content:center;margin:-6px 0 0">Schovat nápovědu</button>` : ""}`}`;
+  if (foc && foc !== "inp") document.getElementById(foc)?.focus({ preventScroll: true });
+  if (foc === "inp") { const n = $("#inp"); n?.focus({ preventScroll: true }); }
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.t) { typ = +b.dataset.t; nacti(); }
+  else if (b.dataset.o) odpovez(b.dataset.o);
+  else if (b.id === "nap") { S.otevr = true; jdi(S.max < 0 ? 0 : S.krok); }
+  else if (b.id === "schovat") { S.otevr = false; casy.forEach(clearTimeout); kresli(); }
+  else if (b.id === "zpet") jdi(S.krok - 1);
+  else if (b.id === "dal" || b.id === "cele") jdi(S.krok + 1);
+  else if (b.id === "znovu") prehraj();
+  else if (b.id === "jina") { cislo[typ] = (cislo[typ] + 1) % 3; nacti(); }
+});
+document.addEventListener("input", (e) => { if (e.target.id === "inp") S.txt = e.target.value.replace(/[^\d,.\- ]/g, ""); });
+document.addEventListener("submit", (e) => {
+  e.preventDefault(); const t = S.txt.replace(/\s/g, ""); if (!t) return;
+  const x = Number(t.replace(",", ".")); S.hotovo = x === U.odp; S.zprava = S.hotovo ? null : U.spatne(x); kresli();
+});
+nacti(); document.fonts?.ready.then(() => { if (!S.otevr) nacti(); });
+}
+</script>
+</body>
+</html>
