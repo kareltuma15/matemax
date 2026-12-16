@@ -3,7 +3,7 @@
 
 /** Text z LaTeXu i z obyčejného zápisu na jednotnou podobu: „·“, „:“, „−“, mezery po tisících se spojí. */
 export const prosty = (t) => String(t)
-  .replace(/\$/g, "").replace(/\\cdot\s?/g, "· ").replace(/\\square/g, "□").replace(/×/g, "·").replace(/\\,/g, " ").replace(/(\d)\s*-\s*(?=[\d([□])/g, "$1 − ")
+  .replace(/\$/g, "").replace(/\{,\}/g, ",").replace(/\\cdot\s?/g, "· ").replace(/\\square/g, "□").replace(/×/g, "·").replace(/\\,/g, " ").replace(/(\d)\s*-\s*(?=[\d([□])/g, "$1 − ")
   .replace(/([)\]□])\s*-\s*/g, "$1 − ").replace(/ {2,}/g, " ");
 const CISLO = /\d{1,3}(?: \d{3})+(?!\d)|\d+(?:,\d+)?/y;
 export const cislo = (s) => Number(s.replace(/ /g, "").replace(",", "."));

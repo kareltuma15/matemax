@@ -1,0 +1,1639 @@
+{
+ "P5_JED_01": {
+  "kam": "Převeď jen kilometry, metry už máš. Kolik metrů má jeden kilometr?",
+  "svit": [
+   "2 km 350 m"
+  ],
+  "zkus": {
+   "otazka": "Kolik metrů je 3 km 200 m?",
+   "moznosti": [
+    "320",
+    "500",
+    "3 200"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 3 km je 3 000 m a 3 000 + 200 = 3 200.",
+   "chyba": "Kilometr má 1 000 metrů, 3 km je 3 000 m. Pak přičti 200."
+  },
+  "kroky": [
+   "Jeden kilometr má 1 000 metrů.",
+   "Dva kilometry jsou 2 · 1 000 = 2 000 metrů.",
+   "K tomu přičti 350 metrů: 2 000 + 350 = 2 350 metrů."
+  ]
+ },
+ "P5_JED_02": {
+  "kam": "Převeď jen kilogramy, gramy už máš. Pozor, 40 g jsou jen desítky, ne stovky.",
+  "svit": [
+   "3 kg 40 g"
+  ],
+  "zkus": {
+   "otazka": "Kolik gramů je 2 kg 50 g?",
+   "moznosti": [
+    "250",
+    "2 050",
+    "2 500"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2 kg je 2 000 g a 2 000 + 50 = 2 050.",
+   "chyba": "Dva kilogramy jsou 2 000 g. Přičti 50, ne 500."
+  },
+  "kroky": [
+   "Jeden kilogram má 1 000 gramů.",
+   "Tři kilogramy jsou 3 · 1 000 = 3 000 gramů.",
+   "K tomu přičti 40 gramů: 3 000 + 40 = 3 040 gramů."
+  ]
+ },
+ "P5_JED_16": {
+  "kam": "Převeď jen decimetry, centimetry už máš. Kolik centimetrů má jeden decimetr?",
+  "svit": [
+   "8 dm 5 cm"
+  ],
+  "zkus": {
+   "otazka": "Kolik centimetrů je 3 dm 4 cm?",
+   "moznosti": [
+    "7",
+    "34",
+    "304"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3 dm je 30 cm a 30 + 4 = 34.",
+   "chyba": "Decimetr má 10 centimetrů, 3 dm je 30 cm. Pak přičti 4."
+  },
+  "kroky": [
+   "Jeden decimetr má 10 centimetrů.",
+   "Osm decimetrů je 8 · 10 = 80 centimetrů.",
+   "K tomu přičti 5 centimetrů: 80 + 5 = 85 centimetrů."
+  ]
+ },
+ "P5_JED_17": {
+  "kam": "Podívej se na pravítko: kolik malých dílků (milimetrů) je v jednom centimetru?",
+  "svit": [
+   "milimetrů",
+   "7 cm"
+  ],
+  "zkus": {
+   "otazka": "Kolik milimetrů je 4 cm?",
+   "moznosti": [
+    "14",
+    "40",
+    "400"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 4 · 10 = 40.",
+   "chyba": "Centimetr má 10 milimetrů, vynásob 4 · 10."
+  },
+  "kroky": [
+   "Jeden centimetr má 10 milimetrů.",
+   "Milimetr je menší, bude jich víc. Proto se násobí.",
+   "Sedm centimetrů je 7 · 10 = 70 milimetrů."
+  ]
+ },
+ "P5_JED_31": {
+  "kam": "Převeď jen metry, decimetry už máš. Kolik decimetrů má jeden metr?",
+  "svit": [
+   "4 m 7 dm"
+  ],
+  "zkus": {
+   "otazka": "Kolik decimetrů je 2 m 5 dm?",
+   "moznosti": [
+    "7",
+    "25",
+    "205"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2 m je 20 dm a 20 + 5 = 25.",
+   "chyba": "Metr má 10 decimetrů, 2 m je 20 dm. Pak přičti 5."
+  },
+  "kroky": [
+   "Jeden metr má 10 decimetrů.",
+   "Čtyři metry jsou 4 · 10 = 40 decimetrů.",
+   "K tomu přičti 7 decimetrů: 40 + 7 = 47 decimetrů."
+  ]
+ },
+ "P5_G02_15": {
+  "kam": "Kolik centimetrů má jeden metr? Metry jsou čtyři.",
+  "svit": [
+   "centimetrů",
+   "4 metry"
+  ],
+  "zkus": {
+   "otazka": "Kolik centimetrů mají 2 metry?",
+   "moznosti": [
+    "20",
+    "200",
+    "2 000"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2 · 100 = 200.",
+   "chyba": "Metr má 100 centimetrů, vynásob 2 · 100."
+  },
+  "kroky": [
+   "Jeden metr má 100 centimetrů.",
+   "Centimetr je menší než metr, bude jich víc. Proto se násobí.",
+   "Čtyři metry jsou 4 · 100 = 400 centimetrů."
+  ]
+ },
+ "P5_G02_16": {
+  "kam": "Předpona kilo znamená tisíc. Kolik gramů má jeden kilogram?",
+  "svit": [
+   "gramů mají",
+   "2 kilogramy"
+  ],
+  "zkus": {
+   "otazka": "Kolik gramů má 5 kilogramů?",
+   "moznosti": [
+    "50",
+    "500",
+    "5 000"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 5 · 1 000 = 5 000.",
+   "chyba": "Kilogram má 1 000 gramů, vynásob 5 · 1 000."
+  },
+  "kroky": [
+   "Jeden kilogram má 1 000 gramů.",
+   "Gram je menší než kilogram, bude jich víc. Proto se násobí.",
+   "Dva kilogramy jsou 2 · 1 000 = 2 000 gramů."
+  ]
+ },
+ "P5_G02_17": {
+  "kam": "Mililitr je malinká část litru. Kolik mililitrů má jeden litr?",
+  "svit": [
+   "mililitrů",
+   "3 litry"
+  ],
+  "zkus": {
+   "otazka": "Kolik mililitrů mají 2 litry?",
+   "moznosti": [
+    "20",
+    "200",
+    "2 000"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 2 · 1 000 = 2 000.",
+   "chyba": "Litr má 1 000 mililitrů, vynásob 2 · 1 000."
+  },
+  "kroky": [
+   "Jeden litr má 1 000 mililitrů.",
+   "Mililitr je menší než litr, bude jich víc. Proto se násobí.",
+   "Tři litry jsou 3 · 1 000 = 3 000 mililitrů."
+  ]
+ },
+ "P5_JED_21": {
+  "kam": "Kilometr napiš v metrech, ať máš obě délky ve stejných jednotkách.",
+  "svit": [
+   "kilometr.",
+   "650 metrů"
+  ],
+  "zkus": {
+   "otazka": "Z kilometru chybí do cíle ještě 600 metrů. Kolik metrů už je za tebou?",
+   "moznosti": [
+    "40",
+    "400",
+    "1 600"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 1 000 − 600 = 400.",
+   "chyba": "Kilometr je 1 000 metrů. Odečti část, která chybí."
+  },
+  "kroky": [
+   "Jeden kilometr má 1 000 metrů.",
+   "Ušlou část odečti od celé cesty: 1 000 − 650.",
+   "Zbývá 1 000 − 650 = 350 metrů. Zkouška: 350 + 650 = 1 000."
+  ]
+ },
+ "P5_JED_05": {
+  "kam": "Nejdřív zjisti, kolik metrů je jedna dvacetina kilometru. Pak porovnej s jedním metrem.",
+  "svit": [
+   "jeden metr",
+   "jedna dvacetina kilometru"
+  ],
+  "zkus": {
+   "otazka": "Kolik metrů je jedna desetina kilometru?",
+   "moznosti": [
+    "10",
+    "100",
+    "990"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 1 000 : 10 = 100.",
+   "chyba": "Kilometr má 1 000 metrů, vyděl ho deseti."
+  },
+  "kroky": [
+   "Jeden kilometr má 1 000 metrů.",
+   "Jedna dvacetina kilometru je 1 000 : 20 = 50 metrů.",
+   "Metr se do 50 metrů vejde 50krát. Jeden metr je tedy 50krát kratší."
+  ]
+ },
+ "P5_JED_06": {
+  "kam": "Převeď čtvrt kilogramu na gramy. Pak obě závaží porovnej.",
+  "svit": [
+   "čtvrtkilogramové",
+   "300 g"
+  ],
+  "zkus": {
+   "otazka": "Kolik gramů je půl kilogramu?",
+   "moznosti": [
+    "50",
+    "200",
+    "500"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1 000 : 2 = 500.",
+   "chyba": "Kilogram má 1 000 gramů, půlka je 1 000 : 2."
+  },
+  "kroky": [
+   "Jeden kilogram má 1 000 gramů.",
+   "Čtvrt kilogramu je 1 000 : 4 = 250 gramů.",
+   "Rozdíl hmotností je 300 − 250 = 50 gramů."
+  ]
+ },
+ "P5_JED_14": {
+  "kam": "Hmotnosti v různých jednotkách se porovnávají těžko. Převeď všechny na gramy.",
+  "svit": [
+   "největší"
+  ],
+  "zkus": {
+   "otazka": "Kolik gramů je 0,3 kg?",
+   "moznosti": [
+    "3",
+    "30",
+    "300"
+   ],
+   "spravna": 2,
+   "ok": "Ano: $0{,}3 \\cdot 1\\,000 = 300$.",
+   "chyba": "Desetina kilogramu je 100 gramů. Tady jsou tři desetiny."
+  },
+  "kroky": [
+   "Kilogramy převeď na gramy, násob tisícem: $0{,}45 \\cdot 1\\,000 = 450$ a $0{,}6 \\cdot 1\\,000 = 600$.",
+   "Čtvrtina kilogramu je $1\\,000 : 4 = 250$ gramů, tři čtvrtiny jsou $3 \\cdot 250 = 750$ gramů.",
+   "Porovnej 500 g, 450 g, 750 g, 700 g a 600 g. Nejvíc je 750 g, správně je C)."
+  ]
+ },
+ "P5_JED_25": {
+  "kam": "Zjisti, kolik pytlíků dá dohromady jeden kilogram. Kilogramů pak potřebuješ tři.",
+  "svit": [
+   "250 gramů",
+   "3 kilogramy"
+  ],
+  "zkus": {
+   "otazka": "Kolik sáčků po 500 g je potřeba na 2 kg?",
+   "moznosti": [
+    "2",
+    "4",
+    "10"
+   ],
+   "spravna": 1,
+   "ok": "Ano: na 1 kg jsou 2 sáčky, na 2 kg 2 · 2 = 4.",
+   "chyba": "Dva sáčky po 500 g dají 1 kg. Kilogramy jsou dva."
+  },
+  "kroky": [
+   "Jeden kilogram má 1 000 gramů.",
+   "Na jeden kilogram je potřeba 1 000 : 250 = 4 pytlíky.",
+   "Na tři kilogramy je potřeba 3 · 4 = 12 pytlíků."
+  ]
+ },
+ "P5_JED_35": {
+  "kam": "Výsledek má být v centimetrech, tak na ně nejdřív převeď obě délky.",
+  "svit": [
+   "v centimetrech",
+   "2 m 40 cm",
+   "150 mm"
+  ],
+  "zkus": {
+   "otazka": "Kolik centimetrů je 1 m 20 cm − 100 mm?",
+   "moznosti": [
+    "20",
+    "110",
+    "119"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 1 m 20 cm je 120 cm, 100 mm je 10 cm a 120 − 10 = 110.",
+   "chyba": "Obě délky převeď na centimetry: 120 cm a 10 cm. Pak odečti."
+  }
+ },
+ "P5_JED_36": {
+  "kam": "Bednu dostaneš, když od celku odečteš jablka. Obě hmotnosti si nejdřív převeď na gramy.",
+  "svit": [
+   "12 kg",
+   "9 kg 600 g",
+   "prázdná bedna"
+  ],
+  "zkus": {
+   "otazka": "Plný košík váží 5 kg, jablka v něm 4 kg 200 g. Kolik gramů váží košík?",
+   "moznosti": [
+    "800",
+    "1 200",
+    "1 800"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 5 000 − 4 200 = 800.",
+   "chyba": "Převeď na gramy: 5 000 g a 4 200 g. Pak odečti."
+  },
+  "kroky": [
+   "Bedna je celek bez jablek, tedy 12 kg − 9 kg 600 g.",
+   "Převeď na gramy: 12 kg = 12 000 g. Druhá hmotnost: 9 kg 600 g = 9 600 g.",
+   "Odečti: 12 000 − 9 600 = 2 400 gramů."
+  ]
+ },
+ "P5_JED_42": {
+  "kam": "Převeď všechny délky na decimetry. Pak zjisti, kolik chybí do výsledku.",
+  "svit": [
+   "12 m",
+   "35 dm",
+   "10 m"
+  ],
+  "zkus": {
+   "otazka": "5 m − 20 dm + □ dm = 4 m. Které číslo patří do □?",
+   "moznosti": [
+    "1",
+    "10",
+    "30"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 50 − 20 = 30 a do 40 dm chybí 10.",
+   "chyba": "Převeď na decimetry: 50 − 20 = 30. Kolik chybí do 40?"
+  }
+ },
+ "P5_G02_18": {
+  "kam": "Nejdřív zjisti v kilogramech, kolik nákladu zbylo. Na gramy převáděj až nakonec.",
+  "svit": [
+   "2 tuny a 350 kilogramů",
+   "800 kilogramů",
+   "Kolik gramů"
+  ],
+  "zkus": {
+   "otazka": "Kolik kilogramů je 1 tuna a 200 kilogramů?",
+   "moznosti": [
+    "300",
+    "1 020",
+    "1 200"
+   ],
+   "spravna": 2,
+   "ok": "Ano: tuna je 1 000 kg a 1 000 + 200 = 1 200.",
+   "chyba": "Tuna má 1 000 kilogramů. K nim přičti 200."
+  }
+ },
+ "P5_G02_19": {
+  "kam": "Voda teče každou minutu, proto převeď hodiny na minuty. Na litry převeď až hotový výsledek.",
+  "svit": [
+   "2 hodiny",
+   "každou minutu 500 mililitrů",
+   "Kolik litrů"
+  ],
+  "zkus": {
+   "otazka": "Za minutu nateče 200 ml. Kolik litrů nateče za 10 minut?",
+   "moznosti": [
+    "2",
+    "20",
+    "2 000"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 10 · 200 = 2 000 ml a to jsou 2 litry.",
+   "chyba": "Vyjde 2 000 ml. Litr má 1 000 ml, kolik je to litrů?"
+  },
+  "kroky": [
+   "Převeď hodiny na minuty: 2 · 60 = 120 minut.",
+   "Každou minutu přiteče 500 ml, celkem 120 · 500 = 60 000 ml.",
+   "Litr má 1 000 ml, proto vyděl: 60 000 : 1 000 = 60 litrů."
+  ]
+ },
+ "P5_G02_20": {
+  "kam": "Které číslo k porovnání dvou ušlých cest vůbec nepotřebuješ? Porovnávej jen, co kdo ušel.",
+  "svit": [
+   "1450 metrů",
+   "1650 metrů",
+   "Kdo ušel dál"
+  ],
+  "zkus": {
+   "otazka": "Trasa má 2 km. Eva ušla 900 m, Jan 1 200 m. O kolik metrů se liší?",
+   "moznosti": [
+    "300",
+    "800",
+    "1 100"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 1 200 − 900 = 300, délka trasy potřeba není.",
+   "chyba": "Porovnej jen ušlé metry: 1 200 − 900."
+  }
+ },
+ "P5_G02_21": {
+  "kam": "Převeď obojí na mililitry: to, co v kbelíku je, i to, co v něm má být.",
+  "svit": [
+   "1 litr a 250 mililitrů",
+   "přesně 2 litry"
+  ],
+  "zkus": {
+   "otazka": "V láhvi je 600 ml. Kolik mililitrů chybí do 1 litru?",
+   "moznosti": [
+    "40",
+    "400",
+    "1 600"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 1 000 − 600 = 400.",
+   "chyba": "Litr má 1 000 ml. Odečti, co už v láhvi je."
+  },
+  "kroky": [
+   "V kbelíku je 1 000 + 250 = 1 250 ml.",
+   "Mají tam být 2 litry, to je 2 · 1 000 = 2 000 ml.",
+   "Dolít je potřeba 2 000 − 1 250 = 750 ml."
+  ]
+ },
+ "P5_G07_29": {
+  "kam": "Jdi po krocích: nejdřív všechno na metry, potom metry na centimetry.",
+  "svit": [
+   "centimetrů",
+   "2 km a 35 m"
+  ],
+  "zkus": {
+   "otazka": "Kolik metrů je 3 km a 20 m?",
+   "moznosti": [
+    "320",
+    "3 020",
+    "3 200"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3 km je 3 000 m a 3 000 + 20 = 3 020.",
+   "chyba": "Tři kilometry jsou 3 000 m. Přičti 20, ne 200."
+  }
+ },
+ "P5_G07_30": {
+  "kam": "Spočítej, kolik mililitrů je ve všech hrncích dohromady, a litr převeď na stejnou jednotku.",
+  "svit": [
+   "1 l vody",
+   "3 hrnky po 250 ml"
+  ],
+  "zkus": {
+   "otazka": "Ze 2 litrů odliješ 4 sklenice po 200 ml. Kolik ml zbude?",
+   "moznosti": [
+    "800 ml",
+    "1 200 ml",
+    "1 800 ml"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 4 · 200 = 800 a 2 000 − 800 = 1 200.",
+   "chyba": "Sklenice mají 4 · 200 = 800 ml. Kolik zbude z 2 000 ml?"
+  },
+  "kroky": [
+   "Převeď litr: 1 l = 1 000 ml.",
+   "Tři hrnky jsou 3 · 250 = 750 ml.",
+   "Zbude 1 000 − 750 = 250 ml."
+  ]
+ },
+ "P5_TN2_08": {
+  "kam": "V každé rovnosti převeď všechno na stejnou jednotku. Spočítej stranu, kterou znáš celou, a pak hledej □.",
+  "zkus": {
+   "otazka": "Půl hodiny = 20 minut + □ minut. Které číslo patří do □?",
+   "moznosti": [
+    "10",
+    "30",
+    "50"
+   ],
+   "spravna": 0,
+   "ok": "Ano: půl hodiny je 30 minut a 30 − 20 = 10.",
+   "chyba": "Půl hodiny je 30 minut. Kolik chybí k dvaceti?"
+  }
+ },
+ "P5_VIC_01": {
+  "kam": "Když převádíš na menší jednotku, číslo bude větší. Převeď první část a druhou přičti.",
+  "svit": [
+   "zadanou jednotku"
+  ],
+  "zkus": {
+   "otazka": "Kolik centimetrů je 1 m 30 cm?",
+   "moznosti": [
+    "31",
+    "103",
+    "130"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 1 m je 100 cm a 100 + 30 = 130.",
+   "chyba": "Metr má 100 centimetrů. K nim přičti 30."
+  }
+ },
+ "P5_VIC_09": {
+  "kam": "Převeď všechny délky na centimetry a teprve pak hledej stejné.",
+  "svit": [
+   "stejnou délku"
+  ],
+  "zkus": {
+   "otazka": "Kolik centimetrů je 3 m 4 cm?",
+   "moznosti": [
+    "34",
+    "304",
+    "340"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3 m je 300 cm a 300 + 4 = 304.",
+   "chyba": "Tři metry jsou 300 cm. Přičti 4, ne 40."
+  }
+ },
+ "P5_VIC_16": {
+  "kam": "Každé tvrzení ověř zvlášť: obě strany převeď na stejnou jednotku a porovnej.",
+  "svit": [
+   "zda jednotlivá tvrzení platí"
+  ],
+  "zkus": {
+   "otazka": "Platí, že 2 kg mají 200 gramů?",
+   "moznosti": [
+    "ne, mají 2 000",
+    "ano",
+    "ne, mají 20"
+   ],
+   "spravna": 0,
+   "ok": "Správně, neplatí: 2 · 1 000 = 2 000.",
+   "chyba": "Kilogram má 1 000 gramů, dva mají 2 000."
+  }
+ },
+ "P5_JED_03": {
+  "kam": "Převeď jen hodiny, minuty už máš. Pozor, hodina nemá 100 minut.",
+  "svit": [
+   "2 hodiny 15 minut"
+  ],
+  "zkus": {
+   "otazka": "Kolik minut je 1 hodina 20 minut?",
+   "moznosti": [
+    "21",
+    "80",
+    "120"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 60 + 20 = 80.",
+   "chyba": "Hodina má 60 minut. K nim přičti 20."
+  },
+  "kroky": [
+   "Jedna hodina má 60 minut.",
+   "Dvě hodiny jsou 2 · 60 = 120 minut.",
+   "K tomu přičti 15 minut: 120 + 15 = 135 minut."
+  ]
+ },
+ "P5_JED_18": {
+  "kam": "Kolik minut má jedna hodina? A kolikrát se to vejde do 180?",
+  "svit": [
+   "hodin",
+   "180 minut"
+  ],
+  "zkus": {
+   "otazka": "Kolik hodin je 120 minut?",
+   "moznosti": [
+    "2",
+    "12",
+    "60"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 120 : 60 = 2.",
+   "chyba": "Hodina má 60 minut. Kolikrát se vejde do 120?"
+  },
+  "kroky": [
+   "Jedna hodina má 60 minut.",
+   "Zjisti, kolikrát se 60 vejde do 180. Pomůže 18 : 6 = 3.",
+   "180 : 60 = 3, jsou to 3 hodiny. Zkouška: 3 · 60 = 180."
+  ]
+ },
+ "P5_JED_20": {
+  "kam": "Kolik sekund má jedna minuta? Minuty jsou čtyři.",
+  "svit": [
+   "sekund",
+   "4 minuty"
+  ],
+  "zkus": {
+   "otazka": "Kolik sekund jsou 2 minuty?",
+   "moznosti": [
+    "62",
+    "120",
+    "200"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2 · 60 = 120.",
+   "chyba": "Minuta má 60 sekund, ne 100. Vynásob 2 · 60."
+  },
+  "kroky": [
+   "Jedna minuta má 60 sekund.",
+   "Sekund bude víc než minut, proto se násobí: 4 · 60.",
+   "Pomůže 4 · 6 = 24, a tak 4 · 60 = 240 sekund."
+  ]
+ },
+ "P5_G02_01": {
+  "kam": "Kolik minut má celá hodina? Půl znamená polovinu.",
+  "svit": [
+   "půl hodiny"
+  ],
+  "zkus": {
+   "otazka": "Kolik minut má čtvrt hodiny?",
+   "moznosti": [
+    "15",
+    "20",
+    "25"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 60 : 4 = 15.",
+   "chyba": "Hodina má 60 minut, čtvrtina je 60 : 4."
+  },
+  "kroky": [
+   "Celá hodina má 60 minut.",
+   "Půl hodiny je polovina, proto vyděl dvěma.",
+   "60 : 2 = 30 minut."
+  ]
+ },
+ "P5_JED_15": {
+  "kam": "Nejdřív zjisti, kolik minut je jedna dvanáctina hodiny. Číslo nahoře ve zlomku ti řekne, kolik jich vzít.",
+  "svit": [
+   "\\frac{5}{12}"
+  ],
+  "zkus": {
+   "otazka": "Kolik minut jsou tři desetiny hodiny?",
+   "moznosti": [
+    "6",
+    "18",
+    "30"
+   ],
+   "spravna": 1,
+   "ok": "Ano: $60 : 10 = 6$ a $3 \\cdot 6 = 18$.",
+   "chyba": "Jedna desetina hodiny je $60 : 10 = 6$ minut. Desetiny jsou tři."
+  },
+  "kroky": [
+   "Hodina má 60 minut.",
+   "Jedna dvanáctina hodiny je $60 : 12 = 5$ minut.",
+   "Pět dvanáctin je $5 \\cdot 5 = 25$ minut. Správně je B)."
+  ]
+ },
+ "P5_JED_38": {
+  "kam": "Převeď hodinu na minuty a zjisti, kolik minut ještě chybí. Teprve ty převeď na sekundy.",
+  "svit": [
+   "1 hodina",
+   "20 minut",
+   "sekund"
+  ],
+  "zkus": {
+   "otazka": "1 minuta = 40 sekund + □ sekund. Které číslo patří do □?",
+   "moznosti": [
+    "20",
+    "60",
+    "100"
+   ],
+   "spravna": 0,
+   "ok": "Ano: minuta má 60 sekund a 60 − 40 = 20.",
+   "chyba": "Minuta má 60 sekund. Kolik chybí ke čtyřiceti?"
+  },
+  "kroky": [
+   "Hodina má 60 minut.",
+   "Po odečtení 20 minut zbývá 60 − 20 = 40 minut.",
+   "Jedna minuta má 60 sekund: 40 · 60 = 2 400 sekund."
+  ]
+ },
+ "P5_JED_32": {
+  "kam": "Podívej se na oba časy: která část se změnila a která zůstala stejná?",
+  "svit": [
+   "od 9:15 do 9:50"
+  ],
+  "zkus": {
+   "otazka": "Kolik minut uplyne od 7:10 do 7:40?",
+   "moznosti": [
+    "30",
+    "50",
+    "70"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 40 − 10 = 30.",
+   "chyba": "Hodina je stejná, odečti jen minuty: 40 − 10."
+  },
+  "kroky": [
+   "Hodina je v obou časech stejná.",
+   "Stačí odečíst minuty: 50 − 15.",
+   "50 − 15 = 35 minut."
+  ]
+ },
+ "P5_G02_02": {
+  "kam": "Přičti jízdu k minutám. Přesáhnou přes 60, nebo zůstaneš ve stejné hodině?",
+  "svit": [
+   "8:15",
+   "40 minut"
+  ],
+  "zkus": {
+   "otazka": "Vlak vyjel v 6:20 a jel 30 minut. Kdy přijel?",
+   "moznosti": [
+    "6:30",
+    "6:50",
+    "7:00"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 20 + 30 = 50, hodina zůstává.",
+   "chyba": "Přičti 30 k minutám: 20 + 30."
+  },
+  "kroky": [
+   "K minutám přičti dobu jízdy: 15 + 40 = 55.",
+   "Je to méně než 60, hodina se nemění.",
+   "Vlak přijel v 8:55."
+  ]
+ },
+ "P5_G02_03": {
+  "kam": "Rozděl si dobu na dvě části: celá hodina a pak zbytek.",
+  "svit": [
+   "v 16:00",
+   "v 17:30"
+  ],
+  "zkus": {
+   "otazka": "Kolik minut uplyne od 14:00 do 15:15?",
+   "moznosti": [
+    "15",
+    "75",
+    "115"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 60 + 15 = 75.",
+   "chyba": "Do 15:00 je to 60 minut a pak ještě 15."
+  },
+  "kroky": [
+   "Od 16:00 do 17:00 je to hodina, tedy 60 minut.",
+   "Od 17:00 do 17:30 zbývá 30 minut.",
+   "Celkem 60 + 30 = 90 minut."
+  ]
+ },
+ "P5_JED_08": {
+  "kam": "Přičti nejdřív celou hodinu. Minuty pak rozděl: nejdřív do celé hodiny, potom zbytek.",
+  "svit": [
+   "18:45",
+   "1 hodinu a 50 minut"
+  ],
+  "zkus": {
+   "otazka": "Je 16:50. Kolik bude za 1 hodinu a 20 minut?",
+   "moznosti": [
+    "17:30",
+    "18:00",
+    "18:10"
+   ],
+   "spravna": 2,
+   "ok": "Ano: za hodinu 17:50, za 10 minut 18:00 a ještě 10 minut.",
+   "chyba": "Nejdřív hodina: 17:50. Pak 10 minut do celé a zbylých 10."
+  },
+  "kroky": [
+   "Přičti hodinu: 18:45 + 1 hodina = 19:45.",
+   "Do celé hodiny zbývá 15 minut: 19:45 + 15 minut = 20:00.",
+   "Z 50 minut zbývá 50 − 15 = 35 minut: 20:00 + 35 minut = 20:35."
+  ]
+ },
+ "P5_JED_22": {
+  "kam": "Přes celou hodinu počítej po částech: nejdřív do celé, pak zbytek. Kolik minut je od 7:50 do celé?",
+  "svit": [
+   "7:50",
+   "45 minut"
+  ],
+  "zkus": {
+   "otazka": "Je 9:40. Kolik bude za 30 minut?",
+   "moznosti": [
+    "9:10",
+    "10:10",
+    "10:30"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 20 minut do 10:00 a zbylých 10 minut.",
+   "chyba": "Do 10:00 zbývá 20 minut. Kolik ještě zbude ze třiceti?"
+  }
+ },
+ "P5_JED_23": {
+  "kam": "Skoč nejdřív o celou hodinu a pak dopočítej zbytek do konce.",
+  "svit": [
+   "ve 13:20",
+   "v 15:05"
+  ],
+  "zkus": {
+   "otazka": "Kolik minut uplyne od 10:30 do 12:10?",
+   "moznosti": [
+    "80",
+    "100",
+    "140"
+   ],
+   "spravna": 1,
+   "ok": "Ano: do 11:30 je 60 minut, do 12:10 dalších 40.",
+   "chyba": "Od 10:30 do 11:30 je 60 minut. Kolik zbývá do 12:10?"
+  },
+  "kroky": [
+   "Od 13:20 do 14:20 je to hodina, tedy 60 minut.",
+   "Od 14:20 do 15:00 je 40 minut a do 15:05 ještě 5: 40 + 5 = 45 minut.",
+   "Dohromady 60 + 45 = 105 minut."
+  ]
+ },
+ "P5_G07_31": {
+  "kam": "Přičítej celé hodiny, dokud se vejdou. Zbytek do příjezdu dopočítej v minutách.",
+  "svit": [
+   "v 8:45",
+   "v 11:10"
+  ],
+  "zkus": {
+   "otazka": "Kolik minut uplyne od 9:40 do 11:00?",
+   "moznosti": [
+    "80",
+    "120",
+    "140"
+   ],
+   "spravna": 0,
+   "ok": "Ano: do 10:40 je 60 minut a do 11:00 dalších 20.",
+   "chyba": "Od 9:40 do 10:40 je 60 minut. Kolik zbývá do 11:00?"
+  }
+ },
+ "P5_TN2_03": {
+  "kam": "Rozděl si pobyt na tři části: do nejbližší celé hodiny, celé hodiny a zbytek.",
+  "svit": [
+   "v 9:46",
+   "v 18:07"
+  ],
+  "zkus": {
+   "otazka": "Kolik minut uplyne od 8:50 do 12:05?",
+   "moznosti": [
+    "135 minut",
+    "195 minut",
+    "255 minut"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 10 minut, 3 hodiny (180 minut) a 5 minut.",
+   "chyba": "Do 9:00 je 10 minut, do 12:00 tři hodiny a ještě 5 minut."
+  }
+ },
+ "P5_JED_37": {
+  "kam": "Nepočítej lekce a přestávky zvlášť. Jak dlouho trvá jedna lekce i s přestávkou?",
+  "svit": [
+   "45 minut",
+   "15 minut",
+   "čtvrtá lekce"
+  ],
+  "zkus": {
+   "otazka": "Lekce 50 minut a přestávka 10 minut začínají v 9:00. Kdy skončí druhá lekce?",
+   "moznosti": [
+    "10:40",
+    "10:50",
+    "11:00"
+   ],
+   "spravna": 1,
+   "ok": "Ano: druhá začíná v 10:00 a trvá 50 minut.",
+   "chyba": "Lekce s přestávkou je hodina. Druhá začne v 10:00 a po ní už přestávku nepočítej."
+  }
+ },
+ "P5_JED_07": {
+  "kam": "Nakresli si to za sebe: díl, přestávka, díl, přestávka… Po posledním dílu už přestávka není.",
+  "svit": [
+   "50 minut",
+   "10 minut",
+   "za 4 hodiny"
+  ],
+  "zkus": {
+   "otazka": "Díl trvá 30 minut, přestávka 10 minut. Jak dlouho trvají 3 díly?",
+   "moznosti": [
+    "90 minut",
+    "110 minut",
+    "120 minut"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 3 · 30 + 2 · 10 = 110.",
+   "chyba": "Mezi třemi díly jsou jen 2 přestávky: 90 + 20."
+  }
+ },
+ "P5_JED_13": {
+  "kam": "Nakresli si cestu: kousek tam, zpátky, zdržení doma a pak celá cesta znovu.",
+  "svit": [
+   "v 7:42",
+   "18 minut",
+   "Po 5 minutách",
+   "4 minuty"
+  ],
+  "zkus": {
+   "otazka": "V 8:10 vyjdeš a po 3 minutách se stejnou cestou vrátíš. Kdy jsi doma?",
+   "moznosti": [
+    "8:07",
+    "8:13",
+    "8:16"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 3 minuty tam a 3 zpátky, to je 6 minut.",
+   "chyba": "Nezapomeň na cestu zpátky: 3 + 3 minuty."
+  },
+  "kroky": [
+   "Cesta tam a zpátky trvala 5 + 5 = 10 minut: 7:42 + 10 minut = 7:52.",
+   "Doma se zdržel 4 minuty: 7:52 + 4 minuty = 7:56.",
+   "Celá cesta do školy trvá 18 minut: 7:56 + 18 minut = 8:14."
+  ]
+ },
+ "P5_JED_28": {
+  "kam": "Spočítej, kolik hodin uplyne. O kolik se hodiny předběhnou za celou tu dobu?",
+  "svit": [
+   "každou hodinu o 4 minuty",
+   "6:00",
+   "10:00"
+  ],
+  "zkus": {
+   "otazka": "Hodinky se předbíhají každou hodinu o 2 minuty. O kolik minut za 5 hodin?",
+   "moznosti": [
+    "2",
+    "7",
+    "10"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 5 · 2 = 10.",
+   "chyba": "Každou hodinu přibudou 2 minuty, hodin je 5."
+  }
+ },
+ "P5_JED_30": {
+  "kam": "Nejdřív zjisti, jak dlouho byla maminka pryč. Potom odečti čas, kdy nešla.",
+  "svit": [
+   "v 7:45",
+   "v 9:10",
+   "25 minut"
+  ],
+  "zkus": {
+   "otazka": "Pryč 50 minut, z toho 20 minut v obchodě. Kolik minut trvala cesta?",
+   "moznosti": [
+    "20",
+    "30",
+    "70"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 50 − 20 = 30.",
+   "chyba": "Od celé doby odečti čas v obchodě."
+  },
+  "kroky": [
+   "Od 7:45 do 8:45 je 60 minut a do 9:10 dalších 25 minut.",
+   "Maminka byla pryč 60 + 25 = 85 minut.",
+   "Odečti nákup: 85 − 25 = 60 minut na cestě."
+  ]
+ },
+ "P5_JED_41": {
+  "kam": "Zjisti, kolik stran ještě zbývá. Kolikrát je v nich 8 stran, které zaberou 20 minut?",
+  "svit": [
+   "8 stran",
+   "za 20 minut",
+   "96 stran",
+   "40 stran"
+  ],
+  "zkus": {
+   "otazka": "5 stran zabere 10 minut. Kolik minut zabere 20 stran?",
+   "moznosti": [
+    "25",
+    "40",
+    "200"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 20 : 5 = 4 a 4 · 10 = 40.",
+   "chyba": "Kolikrát je 5 stran ve dvaceti? Tolikrát vezmi 10 minut."
+  },
+  "kroky": [
+   "Zbývá přečíst 96 − 40 = 56 stran.",
+   "Osm stran se do 56 vejde 56 : 8 = 7krát.",
+   "Každých 8 stran trvá 20 minut: 7 · 20 = 140 minut."
+  ]
+ },
+ "P5_JED_45": {
+  "kam": "Nejdřív zjisti délku druhého pořadu. Obě délky sečti a přičti je k začátku.",
+  "svit": [
+   "48 minut",
+   "o čtvrtinu kratší",
+   "v 18:40"
+  ],
+  "zkus": {
+   "otazka": "První úsek trvá 40 minut, druhý je o čtvrtinu kratší. Jak dlouho trvá druhý?",
+   "moznosti": [
+    "10 minut",
+    "30 minut",
+    "36 minut"
+   ],
+   "spravna": 1,
+   "ok": "Ano: čtvrtina je 40 : 4 = 10 a 40 − 10 = 30.",
+   "chyba": "Čtvrtina ze 40 je 10. O tolik je druhý kratší."
+  },
+  "kroky": [
+   "Čtvrtina ze 48 minut je 48 : 4 = 12, druhý pořad trvá 48 − 12 = 36 minut.",
+   "Oba pořady trvají 48 + 36 = 84 minut, to je hodina a 24 minut.",
+   "Přičti hodinu: 18:40 + 1 hodina = 19:40.",
+   "Přičti 24 minut, nejdřív 20 do celé a pak 4: 19:40 + 24 minut = 20:04."
+  ]
+ },
+ "P5_G02_04": {
+  "kam": "Nakresli si pět autobusů za sebou. Kolik mezer je mezi prvním a pátým?",
+  "svit": [
+   "každých 25 minut",
+   "v 6:10",
+   "pátý autobus"
+  ],
+  "zkus": {
+   "otazka": "Tramvaj jede každých 10 minut, první v 7:00. Kdy jede čtvrtá?",
+   "moznosti": [
+    "7:20",
+    "7:30",
+    "7:40"
+   ],
+   "spravna": 1,
+   "ok": "Ano: mezi první a čtvrtou jsou 3 mezery, 3 · 10 = 30 minut.",
+   "chyba": "První jede hned v 7:00. Mezi čtyřmi tramvajemi jsou jen 3 mezery."
+  },
+  "kroky": [
+   "Mezi prvním a pátým autobusem jsou 4 mezery: 4 · 25 = 100 minut.",
+   "Sto minut je hodina a ještě 100 − 60 = 40 minut.",
+   "Přičti je: 6:10 + 1 hodina = 7:10 a 7:10 + 40 minut = 7:50."
+  ]
+ },
+ "P5_G02_05": {
+  "kam": "Jdi po čase pozpátku. Před koncem běžel film a před ním ještě reklamy.",
+  "svit": [
+   "ve 20:15",
+   "1 hodinu a 50 minut",
+   "15 minut reklam"
+  ],
+  "zkus": {
+   "otazka": "Film skončil v 17:30 a trval 1 hodinu a 10 minut. Kdy začal?",
+   "moznosti": [
+    "16:20",
+    "16:40",
+    "18:40"
+   ],
+   "spravna": 0,
+   "ok": "Ano: o hodinu dřív 16:30 a ještě o 10 minut dřív.",
+   "chyba": "Jdi pozpátku: nejdřív hodinu, pak 10 minut."
+  },
+  "kroky": [
+   "Film a reklamy dohromady: 1 h 50 min + 15 min = 2 h 5 min.",
+   "Jdi zpátky o 2 hodiny: 20:15 − 2 hodiny = 18:15.",
+   "A ještě o 5 minut: 18:15 − 5 minut = 18:10."
+  ]
+ },
+ "P5_G02_06": {
+  "kam": "Sečti všechno, co se dělo od startu do cíle, i odpočinek. Pak jdi v čase zpátky.",
+  "svit": [
+   "v 11:20",
+   "45 minut",
+   "10 minut",
+   "35 minut"
+  ],
+  "zkus": {
+   "otazka": "V cíli je 10:15. Cesta i s pauzou trvala 45 minut. Kdy byl start?",
+   "moznosti": [
+    "9:30",
+    "9:45",
+    "11:00"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 15 minut zpátky je 10:00 a ještě 30 minut je 9:30.",
+   "chyba": "Jdi zpátky: 15 minut do 10:00 a zbylých 30."
+  }
+ },
+ "P5_G02_07": {
+  "kam": "Nejdřív zjisti, kdy rychlík opravdu přijel. Odtud jdi zpátky o dobu jízdy.",
+  "svit": [
+   "ve 14:12",
+   "o 18 minut později",
+   "55 minut"
+  ],
+  "zkus": {
+   "otazka": "Vlak měl přijet v 10:20, měl 15 minut zpoždění. Kdy přijel?",
+   "moznosti": [
+    "10:05",
+    "10:15",
+    "10:35"
+   ],
+   "spravna": 2,
+   "ok": "Ano: zpoždění se přičítá, 20 + 15 = 35.",
+   "chyba": "Zpoždění znamená později, proto ho přičti."
+  },
+  "kroky": [
+   "Skutečný příjezd: 14:12 + 18 minut = 14:30.",
+   "Jízdu 55 minut odečti po částech, nejdřív do celé: 14:30 − 30 minut = 14:00.",
+   "Zbývá 55 − 30 = 25 minut: 14:00 − 25 minut = 13:35."
+  ]
+ },
+ "P5_VIC_06": {
+  "kam": "Přes celou hodinu počítej po částech: nejdřív do celé, pak zbytek. Délku filmu umíš zapsat i v minutách.",
+  "svit": [
+   "17:35",
+   "1 hodinu a 50 minut"
+  ],
+  "zkus": {
+   "otazka": "Je 15:40. Kolik bude za 30 minut?",
+   "moznosti": [
+    "15:10",
+    "16:10",
+    "16:30"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 20 minut do 16:00 a ještě 10.",
+   "chyba": "Do 16:00 zbývá 20 minut. Kolik ještě zbude?"
+  }
+ },
+ "P5_VIC_13": {
+  "kam": "Přes celou hodinu počítej po částech: nejdřív do celé, pak zbytek. Čas si nejdřív spočítej a až pak ho hledej v nabídce.",
+  "svit": [
+   "správný čas"
+  ],
+  "zkus": {
+   "otazka": "Kolik je hodin 20 minut před 9:10?",
+   "moznosti": [
+    "8:30",
+    "8:50",
+    "9:30"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 10 minut zpátky je 9:00 a ještě 10 je 8:50.",
+   "chyba": "Jdi zpátky: 10 minut do 9:00 a zbylých 10."
+  }
+ },
+ "P5_VIC_21": {
+  "kam": "Nejdřív zjisti čas příjezdu. Podle něj ověř každé tvrzení zvlášť.",
+  "svit": [
+   "14:25",
+   "1 hodinu a 50 minut"
+  ],
+  "zkus": {
+   "otazka": "Je 12:30. Kolik bude za 1 hodinu a 40 minut?",
+   "moznosti": [
+    "13:10",
+    "14:00",
+    "14:10"
+   ],
+   "spravna": 2,
+   "ok": "Ano: za hodinu 13:30, za 30 minut 14:00 a ještě 10.",
+   "chyba": "Nejdřív hodina: 13:30. Pak 30 minut do celé a zbylých 10."
+  }
+ },
+ "P5_JED_04": {
+  "kam": "Každý sešit stojí stejně. Kterou operací zjistíš cenu pěti stejných věcí?",
+  "svit": [
+   "24 Kč",
+   "5 takových sešitů"
+  ],
+  "zkus": {
+   "otazka": "Tužka stojí 12 Kč. Kolik korun stojí 4 tužky?",
+   "moznosti": [
+    "16",
+    "36",
+    "48"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 4 · 12 = 48.",
+   "chyba": "Stejné ceny se násobí počtem kusů: 4 · 12."
+  },
+  "kroky": [
+   "Pět stejných cen dohromady je násobení: 5 · 24.",
+   "Rozděl 24 na 20 a 4: 5 · 20 = 100 a 5 · 4 = 20.",
+   "Sečti: 100 + 20 = 120, zaplatíš 120 Kč."
+  ]
+ },
+ "P5_G02_08": {
+  "kam": "Všechny sešity stojí stejně. Kterou operací zjistíš cenu tří kusů?",
+  "svit": [
+   "18 korun",
+   "3 stejné sešity"
+  ],
+  "zkus": {
+   "otazka": "Guma stojí 13 korun. Kolik korun stojí 3 gumy?",
+   "moznosti": [
+    "16",
+    "26",
+    "39"
+   ],
+   "spravna": 2,
+   "ok": "Ano: 3 · 13 = 39.",
+   "chyba": "Cenu jedné gumy vynásob počtem kusů."
+  },
+  "kroky": [
+   "Tři stejné ceny dohromady je násobení: 3 · 18.",
+   "Rozděl 18 na 10 a 8: 3 · 10 = 30 a 3 · 8 = 24.",
+   "Sečti: 30 + 24 = 54 korun."
+  ]
+ },
+ "P5_JED_19": {
+  "kam": "Kolikrát se cena jednoho rohlíku vejde do peněz, které máš?",
+  "svit": [
+   "3 koruny",
+   "za 27 korun"
+  ],
+  "zkus": {
+   "otazka": "Žvýkačka stojí 4 koruny. Kolik jich koupíš za 20 korun?",
+   "moznosti": [
+    "5",
+    "16",
+    "80"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 20 : 4 = 5.",
+   "chyba": "Zjisti, kolikrát se 4 vejdou do 20."
+  },
+  "kroky": [
+   "Zjisti, kolikrát se 3 koruny vejdou do 27 korun. To je dělení.",
+   "27 : 3 = 9, koupíš 9 rohlíků.",
+   "Zkouška: 9 · 3 = 27 korun."
+  ]
+ },
+ "P5_G02_10": {
+  "kam": "Znáš cenu všech rohlíků a chceš cenu jednoho. Rozděl ji na stejné díly.",
+  "svit": [
+   "Čtyři stejné rohlíky",
+   "24 korun"
+  ],
+  "zkus": {
+   "otazka": "Tři stejná jablka stojí 15 korun. Kolik korun stojí jedno?",
+   "moznosti": [
+    "5",
+    "12",
+    "45"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 15 : 3 = 5.",
+   "chyba": "Cenu všech vyděl počtem kusů: 15 : 3."
+  },
+  "kroky": [
+   "Cena se dělí na čtyři stejné díly, proto dělení.",
+   "24 : 4 = 6, jeden rohlík stojí 6 korun.",
+   "Zkouška: 4 · 6 = 24 korun."
+  ]
+ },
+ "P5_JED_33": {
+  "kam": "Část bankovky se vrátila. Kolik z ní zůstalo v obchodě?",
+  "svit": [
+   "padesátikorunou",
+   "12 korun"
+  ],
+  "zkus": {
+   "otazka": "Platíš dvacetikorunou a vrátí se ti 6 korun. Kolik korun stál nákup?",
+   "moznosti": [
+    "6",
+    "14",
+    "26"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 20 − 6 = 14.",
+   "chyba": "Od dvacetikoruny odečti, co se ti vrátilo."
+  },
+  "kroky": [
+   "Padesátikoruna má hodnotu 50 korun.",
+   "Odečti, co se vrátilo: 50 − 12 = 38 korun.",
+   "Zkouška: 38 + 12 = 50."
+  ]
+ },
+ "P5_G02_09": {
+  "kam": "Kolik korun je stokoruna? Vrací se to, co z ní po zaplacení zbude.",
+  "svit": [
+   "65 korun",
+   "stokorunou"
+  ],
+  "zkus": {
+   "otazka": "Nákup za 42 korun, platíš padesátikorunou. Kolik korun se vrátí?",
+   "moznosti": [
+    "8",
+    "12",
+    "92"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 50 − 42 = 8.",
+   "chyba": "Od zaplacených 50 korun odečti cenu nákupu."
+  },
+  "kroky": [
+   "Stokoruna má hodnotu 100 korun.",
+   "Odečti cenu nákupu: 100 − 65 = 35 korun.",
+   "Zkouška: 65 + 35 = 100."
+  ]
+ },
+ "P5_JED_24": {
+  "kam": "Nejdřív zjisti cenu jedné tužky. Z ní už snadno spočítáš osm.",
+  "svit": [
+   "5 stejných tužek",
+   "85 korun",
+   "8 takových tužek"
+  ],
+  "zkus": {
+   "otazka": "4 rohlíky stojí 12 korun. Kolik korun stojí 7 rohlíků?",
+   "moznosti": [
+    "15",
+    "21",
+    "28"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 12 : 4 = 3 a 7 · 3 = 21.",
+   "chyba": "Jeden rohlík stojí 12 : 4 = 3 koruny. Vezmi jich sedm."
+  },
+  "kroky": [
+   "Zjisti cenu jedné tužky: 85 : 5 = 17 korun.",
+   "Osm tužek je 8 · 17, po částech 8 · 10 = 80 a 8 · 7 = 56.",
+   "Sečti: 80 + 56 = 136 korun. Správně je D)."
+  ]
+ },
+ "P5_JED_39": {
+  "kam": "Nejdřív zjisti cenu jednoho bloku. U dělení 440 : 20 si pomoz desítkami: 44 : 2.",
+  "svit": [
+   "20 stejných bloků",
+   "440 korun",
+   "7 takových bloků"
+  ],
+  "zkus": {
+   "otazka": "30 stejných bonbonů stojí 90 korun. Kolik korun stojí 5 bonbonů?",
+   "moznosti": [
+    "3",
+    "15",
+    "18"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 90 : 30 = 3 a 5 · 3 = 15.",
+   "chyba": "Jeden bonbon stojí 90 : 30 = 3 koruny. Vezmi jich pět."
+  },
+  "kroky": [
+   "Zjisti cenu jednoho bloku: 440 : 20 = 22 korun.",
+   "Sedm bloků je 7 · 22, po částech 7 · 20 = 140 a 7 · 2 = 14.",
+   "Sečti: 140 + 14 = 154 korun. Správně je C)."
+  ]
+ },
+ "P5_JED_11": {
+  "kam": "Najdi cenu pro menší kousek šunky, třeba 100 gramů. Z něj pak slož 150 korun.",
+  "svit": [
+   "1 kg šunky",
+   "240 korun",
+   "za 150 korun"
+  ],
+  "zkus": {
+   "otazka": "1 kg sýra stojí 300 korun. Kolik korun stojí 100 g?",
+   "moznosti": [
+    "3",
+    "30",
+    "100"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 100 g je desetina kilogramu, 300 : 10 = 30.",
+   "chyba": "Sto gramů je desetina kilogramu. Vyděl cenu deseti."
+  },
+  "kroky": [
+   "Za 240 Kč je 1 000 g. Desetkrát méně: za 24 Kč je 100 g.",
+   "Šestkrát 100 g stojí 6 · 24 = 144 Kč, to je 600 g.",
+   "Zbývá 150 − 144 = 6 Kč. To je čtvrtina z 24 Kč, takže čtvrtina ze 100 g: 100 : 4 = 25 g.",
+   "Dohromady 600 + 25 = 625 g."
+  ]
+ },
+ "P5_JED_29": {
+  "kam": "Rozděl si jablka na 2 kilogramy a 500 gramů. Jaká část kilogramu je 500 gramů?",
+  "svit": [
+   "36 korun",
+   "2 kilogramy 500 gramů"
+  ],
+  "zkus": {
+   "otazka": "Kilogram hrušek stojí 40 korun. Kolik korun stojí 1 kg 500 g?",
+   "moznosti": [
+    "45",
+    "60",
+    "80"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 40 + 20 = 60.",
+   "chyba": "500 g je půl kilogramu, stojí polovinu ze 40."
+  }
+ },
+ "P5_JED_43": {
+  "kam": "Zjisti zvlášť cenu jednoho kilogramu brambor a jednoho kilogramu mrkve. Teprve pak skládej nákup.",
+  "svit": [
+   "54 korun",
+   "48 korun",
+   "1 kg 500 g brambor",
+   "a 500 g mrkve"
+  ],
+  "zkus": {
+   "otazka": "2 kg cibule stojí 30 korun. Kolik korun stojí 3 kg?",
+   "moznosti": [
+    "33",
+    "45",
+    "60"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 30 : 2 = 15 a 3 · 15 = 45.",
+   "chyba": "Jeden kilogram stojí 30 : 2 = 15 korun."
+  },
+  "kroky": [
+   "Brambory: kilogram stojí 54 : 3 = 18 korun, půl kilogramu 18 : 2 = 9 korun, dohromady 18 + 9 = 27 korun.",
+   "Mrkev: kilogram stojí 48 : 2 = 24 korun, 500 g stojí 24 : 2 = 12 korun.",
+   "Celý nákup: 27 + 12 = 39 korun. Správně je D)."
+  ]
+ },
+ "P5_G02_11": {
+  "kam": "Slevy jsou dvě: jedna na každou mikinu a druhá až na celý nákup. Začni cenou jedné mikiny.",
+  "svit": [
+   "600 korun",
+   "na každou mikinu sleva 150 korun",
+   "100 korun na celý nákup"
+  ],
+  "zkus": {
+   "otazka": "Tričko za 200 korun má slevu 50 korun. Kolik korun stojí 2 trička?",
+   "moznosti": [
+    "150",
+    "300",
+    "350"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 200 − 50 = 150 a 2 · 150 = 300.",
+   "chyba": "Sleva platí na každé tričko: jedno stojí 150 korun."
+  }
+ },
+ "P5_G02_12": {
+  "kam": "Cenu bloku znáš. Kolik korun z celé platby patří blokům a kolik zbude na pera?",
+  "svit": [
+   "3 stejná pera",
+   "2 stejné bloky",
+   "140 korun",
+   "blok stojí 40 korun"
+  ],
+  "zkus": {
+   "otazka": "2 sešity a guma za 10 korun stojí dohromady 60 korun. Kolik korun stojí sešit?",
+   "moznosti": [
+    "25",
+    "30",
+    "50"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 60 − 10 = 50 a 50 : 2 = 25.",
+   "chyba": "Nejdřív odečti gumu, zbytek rozděl na dva sešity."
+  }
+ },
+ "P5_G02_13": {
+  "kam": "Zjisti, kolik korun bylo v peněžence na začátku. Aby bylo mincí co nejméně, ber co největší.",
+  "svit": [
+   "padesátikoruny a dvacetikoruny",
+   "120 korun",
+   "50 korun",
+   "nejméně mincí"
+  ],
+  "zkus": {
+   "otazka": "Máš jen desetikoruny a pětikoruny. Kolik nejméně mincí dá 45 korun?",
+   "moznosti": [
+    "4",
+    "5",
+    "9"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 4 · 10 = 40 a k tomu jedna pětikoruna.",
+   "chyba": "Ber co nejvíc desetikorun: vejdou se čtyři. Zbytek doplň."
+  },
+  "kroky": [
+   "Na začátku bylo v peněžence 120 + 50 = 170 korun.",
+   "Vezmi co nejvíc padesátikorun: 3 · 50 = 150 korun. Zbývá 170 − 150 = 20, to je jedna dvacetikoruna.",
+   "Mincí je nejméně 3 + 1 = 4. Správně je B)."
+  ]
+ },
+ "P5_G02_14": {
+  "kam": "Spočítej zvlášť cenu 12 jogurtů v baleních a zvlášť po kusech. Kolik balení potřebuješ?",
+  "svit": [
+   "6 jogurtů",
+   "90 korun",
+   "18 korun",
+   "12 jogurtů"
+  ],
+  "zkus": {
+   "otazka": "Balení 5 tužek stojí 40 korun, jedna tužka 10 korun. O kolik korun ušetříš na balení?",
+   "moznosti": [
+    "10",
+    "30",
+    "50"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 5 · 10 = 50 a 50 − 40 = 10.",
+   "chyba": "Pět tužek po kusech stojí 50 korun. Porovnej s balením."
+  }
+ },
+ "P5_JED_34": {
+  "kam": "Spočítej zvlášť desetikoruny a zvlášť pětikoruny. Nakonec obě částky sečti.",
+  "svit": [
+   "6 desetikorun",
+   "3 pětikoruny"
+  ],
+  "zkus": {
+   "otazka": "Kolik korun jsou 2 desetikoruny a 4 pětikoruny?",
+   "moznosti": [
+    "6",
+    "40",
+    "60"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 2 · 10 = 20, 4 · 5 = 20 a 20 + 20 = 40.",
+   "chyba": "Každý druh zvlášť: 2 · 10 a 4 · 5. Pak sečti."
+  }
+ },
+ "P5_JED_26": {
+  "kam": "Spočítej zvlášť pětikoruny a zvlášť dvoukoruny. Nakonec obě částky sečti.",
+  "svit": [
+   "7 pětikorun",
+   "6 dvoukorun"
+  ],
+  "zkus": {
+   "otazka": "Kolik korun je 5 pětikorun a 5 dvoukorun?",
+   "moznosti": [
+    "10",
+    "35",
+    "50"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 5 · 5 = 25, 5 · 2 = 10 a 25 + 10 = 35.",
+   "chyba": "Každý druh zvlášť: 5 · 5 a 5 · 2. Pak sečti."
+  }
+ },
+ "P5_JED_12": {
+  "kam": "Aby bylo mincí co nejméně, začni největší, která se do částky vejde. Pak pokračuj se zbytkem.",
+  "svit": [
+   "1, 2, 5, 10 a 20 Kč",
+   "Kolik nejméně mincí",
+   "37 korun"
+  ],
+  "zkus": {
+   "otazka": "Kolik nejméně mincí je potřeba na 13 korun?",
+   "moznosti": [
+    "2",
+    "3",
+    "5"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 10 + 2 + 1 = 13, tři mince.",
+   "chyba": "Začni desetikorunou, zbývají 3 koruny. Na ně jsou potřeba dvě mince."
+  },
+  "kroky": [
+   "Největší mince, která se vejde, je 20 Kč. Zbývá 37 − 20 = 17 Kč.",
+   "Dál 10 Kč, zbývá 17 − 10 = 7 Kč.",
+   "Na 7 korun stačí dvě mince: 5 + 2 = 7.",
+   "Použité mince jsou 20, 10, 5 a 2 Kč, celkem 4."
+  ]
+ },
+ "P5_JED_09": {
+  "kam": "Představ si, že jsou to samé pětikoruny. Jakou by měly hodnotu a o kolik se to liší od skutečnosti?",
+  "svit": [
+   "dvoukorunové a pětikorunové",
+   "dohromady 9",
+   "30 korun"
+  ],
+  "zkus": {
+   "otazka": "Vyměníš pětikorunu za dvoukorunu. O kolik korun máš méně?",
+   "moznosti": [
+    "2",
+    "3",
+    "7"
+   ],
+   "spravna": 1,
+   "ok": "Ano: 5 − 2 = 3.",
+   "chyba": "Pětikoruna je pryč, dvoukoruna přibyla: 5 − 2."
+  },
+  "kroky": [
+   "Devět pětikorun by mělo hodnotu 9 · 5 = 45 Kč. To je o 45 − 30 = 15 Kč víc, než má být.",
+   "Výměna pětikoruny za dvoukorunu ubere 5 − 2 = 3 Kč. Výměn je potřeba 15 : 3 = 5.",
+   "Dvoukorun je 5 a pětikorun 9 − 5 = 4. Zkouška: 5 · 2 + 4 · 5 = 30."
+  ]
+ },
+ "P5_JED_27": {
+  "kam": "Představ si, že jsou to samé desetikoruny. Jakou by měly hodnotu a kolik chybí do skutečné částky?",
+  "svit": [
+   "desetikorunové a dvacetikorunové",
+   "dohromady 11",
+   "190 korun"
+  ],
+  "zkus": {
+   "otazka": "Vyměníš desetikorunu za dvacetikorunu. O kolik korun máš víc?",
+   "moznosti": [
+    "10",
+    "20",
+    "30"
+   ],
+   "spravna": 0,
+   "ok": "Ano: 20 − 10 = 10.",
+   "chyba": "Desetikoruna je pryč, dvacetikoruna přibyla: 20 − 10."
+  },
+  "kroky": [
+   "Jedenáct desetikorun by mělo hodnotu 11 · 10 = 110 Kč. Chybí 190 − 110 = 80 Kč.",
+   "Výměna desetikoruny za dvacetikorunu přidá 20 − 10 = 10 Kč. Výměn je potřeba 80 : 10 = 8.",
+   "Dvacetikorun je 8 a desetikorun 11 − 8 = 3. Zkouška: 8 · 20 + 3 · 10 = 190."
+  ]
+ },
+ "P5_JED_40": {
+  "kam": "Od každého druhu je stejně. Dej vždy jednu pětikorunu a jednu desetikorunu do dvojice: jakou má hodnotu?",
+  "svit": [
+   "stejný počet",
+   "90 korun"
+  ],
+  "zkus": {
+   "otazka": "Dvoukorun a pětikorun je stejně, dohromady mají 21 korun. Kolik je dvojic?",
+   "moznosti": [
+    "3",
+    "6",
+    "7"
+   ],
+   "spravna": 0,
+   "ok": "Ano: dvojice má 2 + 5 = 7 korun a 21 : 7 = 3.",
+   "chyba": "Dvojice má hodnotu 2 + 5 = 7 korun. Kolikrát se vejde do 21?"
+  }
+ },
+ "P5_JED_44": {
+  "kam": "Kolik pětikorun má stejnou hodnotu jako jedna desetikoruna? Kolikrát víc mincí tedy má Anička?",
+  "svit": [
+   "jen pětikoruny",
+   "jen desetikoruny",
+   "stejně korun",
+   "o 6 mincí víc"
+  ],
+  "zkus": {
+   "otazka": "Za kolik pětikorun vyměníš 3 desetikoruny?",
+   "moznosti": [
+    "3",
+    "6",
+    "15"
+   ],
+   "spravna": 1,
+   "ok": "Ano: za každou desetikorunu dvě pětikoruny, 3 · 2 = 6.",
+   "chyba": "Jedna desetikoruna jsou dvě pětikoruny."
+  }
+ }
+}

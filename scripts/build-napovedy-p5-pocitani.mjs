@@ -3,54 +3,9 @@
 // Výrazy (pořadí operací) rozebírá program: jedna operace = jeden krok a hned ukáže, co z výrazu zbývá. Ostatní úlohy
 // jsou psané ručně. Program přepočítá každou rovnost v textech a uložené odpovědi výrazů.
 // Spuštění: node scripts/build-napovedy-p5-pocitani.mjs [--ukaz ID …]
-import fs from "node:fs";
-import { tokeny, rozbor, zapis, zleva, bezZavorek, f, spatneRovnosti, doTexu } from "./lib/pocty-5.mjs";
-
-const TEMA = "p5_pocitani";
-const ulohy = new Map(JSON.parse(fs.readFileSync("src/data/databaze-5.json", "utf8")).examples.filter((e) => e.tema === TEMA).map((e) => [e.id, e]));
-let chyb = 0, rovnosti = 0;
-const chyba = (t) => { chyb++; console.log("CHYBA:", t); };
-const uniq = (a) => [...new Set(a)];
-const holy = (t) => String(t).replace(/[\s$]/g, "").replace(/\\cdot/g, "·").replace(/−/g, "-");
-const cisla = (t) => (String(t).match(/\d{1,3}(?: \d{3})+(?!\d)|\d+/g) ?? []).map((x) => x.replace(/ /g, ""));
-
-/** „Zkus sám“: správná a dvě typické chyby, čísla seřazená podle hodnoty. */
-function Z(otazka, spravne, spatne, ok, chybaText) {
-  const txt = (x) => (typeof x === "number" ? f(x) : x);
-  const moznosti = uniq([spravne, ...spatne].map(txt)).slice(0, 3);
-  if (moznosti.length < 3) chyba(`zkus „${otazka}“ má málo možností`);
-  const h = (m) => Number(m.replace(/ /g, "").match(/^\d+/)?.[0] ?? NaN);
-  if (moznosti.every((m) => !Number.isNaN(h(m)))) moznosti.sort((a, b) => h(a) - h(b));
-  return { otazka, moznosti, spravna: moznosti.indexOf(txt(spravne)), ok, chyba: chybaText };
-}
-
-const N = {};
-function n(id, kam, svit, zkus, kroky = null) {
-  const e = ulohy.get(id);
-  if (!e) return chyba(`${id} není v databázi`);
-  if (N[id]) chyba(`${id} dvakrát`);
-  for (const x of svit) {
-    const i = e.zadani.indexOf(x);
-    if (i < 0) { chyba(`${id}: rozsvícení „${x}“ v zadání není`); continue; }
-    if (e.zadani.indexOf(x, i + 1) >= 0) chyba(`${id}: rozsvícení „${x}“ je v zadání víckrát`);
-    if ((/^\d/.test(x) && /\d/.test(e.zadani[i - 1] ?? "")) || (/\d$/.test(x) && /\d/.test(e.zadani[i + x.length] ?? ""))) chyba(`${id}: rozsvícení „${x}“ chytí kus jiného čísla`);
-  }
-  const vZadani = new Set(cisla(e.zadani)), vKam = new Set(cisla(kam));
-  if (!/^[A-F\d–; ]+$/.test(e.odpoved) || /^\d/.test(e.odpoved)) for (const x of cisla(e.odpoved)) if (!vZadani.has(x) && vKam.has(x)) chyba(`${id}: kam prozrazuje výsledek ${x}`);
-  if (!zkus || zkus.spravna < 0) chyba(`${id}: Zkus sám bez správné možnosti`);
-  else if (holy(zkus.moznosti[zkus.spravna]) === holy(e.odpoved)) chyba(`${id}: Zkus sám má stejný výsledek jako úloha (${e.odpoved})`);
-  const postup = kroky ?? e.reseni_kroky;
-  if (postup.length < 3) chyba(`${id}: postup má jen ${postup.length} krok(y)`);
-  const spolu = postup.map(holy).join(" ");
-  if (!e.moznosti && !e.tvrzeni && !e.prirazeni) for (const x of cisla(e.odpoved)) if (!spolu.includes(x)) chyba(`${id}: v postupu chybí ${x} z odpovědi`);
-  for (const t of [kam, zkus?.ok, zkus?.chyba, ...postup]) { const r = spatneRovnosti(t ?? ""); rovnosti += r.pocet; for (const x of r.vadne) chyba(`${id}: neplatí ${x}`); }
-  const tx = (t) => (e.latex ? doTexu(t) : t);
-  N[id] = {
-    kam: tx(kam), ...(svit.length ? { svit } : {}),
-    zkus: { ...zkus, otazka: tx(zkus.otazka), moznosti: zkus.moznosti.map(tx), ok: tx(zkus.ok), chyba: tx(zkus.chyba) },
-    ...(kroky ? { kroky: kroky.map(tx) } : {}),
-  };
-}
+import { tokeny, rozbor, zapis, zleva, bezZavorek, f } from "./lib/pocty-5.mjs";
+import { generator, uniq } from "./lib/napovedy-gen.mjs";
+const { ulohy, n, Z, chyba, zapis: uloz } = generator("p5_pocitani");
 
 // ═════ Pořadí operací: rozbor výrazu ═════
 const NAZEV = { "·": "násobení", ":": "dělení", "+": "sčítání", "−": "odčítání" };
@@ -282,12 +237,4 @@ n("P5_G07_37", OSA, ["bod A"], osaZ(3), ["Od 200 do 300 je 100 a 5 dílků, jede
 n("P5_G07_38", "Zjisti, kolik je jeden dílek, a najdi značky vlevo a vpravo od otazníku. Přesně uprostřed je půl dílku.", ["přesně uprostřed mezi dvěma značkami"], Z("Které číslo je přesně uprostřed mezi 300 a 400?", 350, [305, 340], "Ano: polovina ze 100 je 50 a 300 + 50 = 350.", "Uprostřed je o polovinu dílku dál: 300 + 50."));
 n("P5_G07_39", OSA, ["od 500 do 800", "6 stejných dílků"], osaZ(1), ["Od 500 do 800 je 300, jeden dílek je 300 : 6 = 50.", "Otazník je 4 dílky za číslem 500, to je 4 · 50 = 200.", "500 + 200 = 700, u otazníku je 700."]);
 
-// ── kontrola a zápis ──
-const chybi = [...ulohy.keys()].filter((id) => !N[id]);
-if (chybi.length) chyba(`bez nápovědy (${chybi.length}): ${chybi.join(", ")}`);
-const h = Object.values(N);
-console.log(`nápovědy: ${h.length} úloh, Zkus sám ${h.filter((z) => z.zkus).length}, rozsvícení ${h.filter((z) => z.svit).length}, nový postup ${h.filter((z) => z.kroky).length}, přepočtených rovností ${rovnosti} | chyb: ${chyb}`);
-if (process.argv.includes("--ukaz")) for (const id of process.argv.slice(process.argv.indexOf("--ukaz") + 1)) console.log(id, ulohy.get(id).zadani, JSON.stringify(N[id], null, 1));
-if (chyb) process.exit(1);
-fs.writeFileSync(`src/data/napovedy/${TEMA}.json`, JSON.stringify(N, null, 1) + "\n");
-console.log(`zapsáno do src/data/napovedy/${TEMA}.json`);
+uloz();

@@ -11,6 +11,7 @@ import vyrazy from "../src/data/napovedy/vyrazy.json";
 import slovni from "../src/data/napovedy/slovni_ulohy.json";
 import grafy from "../src/data/napovedy/grafy_logika.json";
 import pocitani5 from "../src/data/napovedy/p5_pocitani.json";
+import jednotky5 from "../src/data/napovedy/p5_jednotky.json";
 import databaze5 from "../src/data/databaze-5.json";
 import { spatneRovnosti } from "../scripts/lib/pocty-5.mjs";
 
@@ -185,7 +186,7 @@ test.describe("pravidla nápovědy (bez prohlížeče)", () => {
   });
 
   // Okruhy 5. třídy s ručními nápovědami (další okruh = další řádek)
-  for (const [tema, data, aspon] of [["p5_pocitani", pocitani5, 140]] as const) {
+  for (const [tema, data, aspon] of [["p5_pocitani", pocitani5, 140], ["p5_jednotky", jednotky5, 70]] as const) {
     test(`5. třída ${tema}: nápověda u všech úloh, všechny 4 stupně, každá rovnost platí (14. 12.)`, () => {
       const z = data as Record<string, { kam: string; svit?: string[]; kroky?: string[]; zkus?: { otazka: string; moznosti: string[]; spravna: number; ok: string; chyba: string } }>;
       const ulohy = (databaze5 as { examples: { id: string; tema: string; zadani: string; odpoved: string; reseni_kroky: string[] }[] }).examples.filter((e) => e.tema === tema);
@@ -388,6 +389,21 @@ test("5. třída Počítání: doplnění čísla po krocích, číselná osa; m
   await tl.click();
   await expect(page.getByTestId("napoveda-stupen-1")).toContainText("jeden dílek");
   await bezPreteceni(page);
+});
+
+test("5. třída Jednotky: Zkus sám a postup bez posledního kroku; nejmenší telefon bez přetékání", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  for (const id of ["P5_JED_14", "P5_JED_01"]) {
+    await page.goto(`/nahled?ids=${id}`);
+    const tl = page.getByTestId("napoveda-tlacitko");
+    await expect(tl).toBeVisible({ timeout: 30_000 });
+    await tl.click();
+    await tl.click();
+    await expect(page.getByTestId("napoveda-zkus")).toBeVisible();
+    await tl.click();
+    await expect(page.getByTestId("napoveda-stupen-3")).toContainText("dopočítej sám");
+    await bezPreteceni(page);
+  }
 });
 
 test("po 1. chybě tlačítko zabliká, po 2. chybě se otevře jen další stupeň a jde to zkusit znovu", async ({ page }) => {
