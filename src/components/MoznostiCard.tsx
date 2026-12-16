@@ -56,6 +56,9 @@ export default function MoznostiCard({ example, cardNumber, total, onResult: onR
 
   useEffect(() => { setPicked(null); }, [example.id]);
 
+  // nápověda s plátnem (lib/platno) patří hned pod zadání, textová zůstává pod možnostmi
+  const platnoOtevrene = napovedaPoKrocich && !!napoveda.platno && napoveda.otevreno > 0 && !napoveda.platno.skryto;
+
   const moznosti = example.moznosti ?? [];
   const spravna = example.spravna ?? 0;
   if (moznosti.length === 0) return null;
@@ -108,10 +111,12 @@ export default function MoznostiCard({ example, cardNumber, total, onResult: onR
           <FitMath tex={promptSplit.expression} base={22} />
         </div>
       ) : (
-        <div className="text-base font-semibold leading-snug" style={{ color: "var(--text-primary)" }}>
+        <div className={`text-base font-semibold leading-snug ${platnoOtevrene ? "platno-zadani" : ""}`} style={{ color: "var(--text-primary)" }}>
           {!example.latex && napoveda.svit.length > 0 ? <ZadaniSeSvitem text={example.zadani} svit={napoveda.svit} /> : <Text ex={example} text={zadaniTex} />}
         </div>
       )}
+
+      {platnoOtevrene && picked === null && <NapovedaPanel example={example} napoveda={napoveda} />}
 
       {/* Možnosti A–E */}
       <div className="flex flex-col gap-2">
@@ -185,7 +190,7 @@ export default function MoznostiCard({ example, cardNumber, total, onResult: onR
         </div>
       )}
 
-      {napovedaPoKrocich && picked === null && (
+      {napovedaPoKrocich && picked === null && !platnoOtevrene && (
         <NapovedaPanel example={example} napoveda={napoveda} vysledek={<>{PISMENA[spravna]}) <Text ex={example} text={moznosti[spravna]} /></>} />
       )}
 

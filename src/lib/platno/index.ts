@@ -1,12 +1,14 @@
 import type { DBExample } from "@/types";
 import type { Scenar } from "./typy";
 import { scenarPoradiOperaci } from "./poradi-operaci";
+import { scenarSlovniDilky } from "./slovni-dilky";
 
 export type { Scenar, KrokPlatna, Merit, RadekPlatna } from "./typy";
 export { poradiMoznosti } from "./typy";
 
 /** Scénář nápovědy s plátnem pro úlohu, nebo null (pak platí textová nápověda po krocích). Další typy úloh přidat sem. */
-export function scenarUlohy(ex: Pick<DBExample, "tema" | "zadani" | "moznosti" | "image">): Scenar | null {
+export function scenarUlohy(ex: Pick<DBExample, "id" | "tema" | "zadani" | "moznosti" | "image">): Scenar | null {
+  if (ex.tema === "p5_slovni") return scenarSlovniDilky(ex.id);
   if (ex.moznosti?.length || ex.image) return null;
   if (ex.tema === "p5_pocitani") return scenarPoradiOperaci(ex.zadani);
   return null;

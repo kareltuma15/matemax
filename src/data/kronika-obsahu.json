@@ -17,6 +17,11 @@
   },
   "zapisy": [
     {
+      "datum": null,
+      "oblast": "videolekce",
+      "popis": "Nápověda s plátnem pro slovní úlohy 5. třídy s dílky: 27 úloh (násobky, o kolik víc, věk, váhy, části celku)"
+    },
+    {
       "datum": "2026-12-16",
       "oblast": "videolekce",
       "popis": "Nápovědy po krocích pro 5. třídu: Počítání (148 úloh) a Jednotky (76 úloh), u pořadí operací (69 úloh) nová nápověda s plátnem; oprava zvýraznění údajů v textových zadáních"
