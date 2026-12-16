@@ -1156,6 +1156,52 @@ html[data-vzhled="lava"], .mm-swatch[data-vz="lava"] { --vz-pozadi: radial-gradi
 .napoveda-vysledek-casti { color: #B05E00; }
 @media (prefers-reduced-motion: reduce) { .napoveda-svit, .napoveda-vyzva { animation: none; } }
 
+/* Nápověda s plátnem (lib/platno, components/trenink/PlatnoNapovedy.tsx; Karel schválil mockup 16. 12. 2026):
+   modrá = výpočet, červená = na co dát pozor, zelená = výsledek. Výraz má členy, které se přesouvají na nové místo. */
+.platno-nap, .platno-zadani {
+  --pl-ink: #0D1B3E; --pl-tlum: #5A6482; --pl-linka: #D6DAEA; --pl-karta: #fff; --pl-jemna: #F3F5FB;
+  --pl-fialova: #5B55D6; --pl-fialova-bg: #ECEBFC; --pl-na-fialove: #fff;
+  --pl-modra: #1A5CCB; --pl-modra-bg: #DCE9FF; --pl-cervena: #C5281F; --pl-cervena-bg: #FDE9E7; --pl-zelena: #14753A; --pl-zelena-bg: #E2F4E9;
+  --pl-zadani: #FFF1CF; --pl-zadani-linka: #EFC35A;
+}
+[data-theme="dark"] .platno-nap, [data-theme="dark"] .platno-zadani {
+  --pl-ink: #EEF0FF; --pl-tlum: #A6AECB; --pl-linka: #3B4768; --pl-karta: #16203A; --pl-jemna: #263351;
+  --pl-fialova: #A7A3FF; --pl-fialova-bg: #2F3163; --pl-na-fialove: #0C1124;
+  --pl-modra: #86B6FF; --pl-modra-bg: #1D3566; --pl-cervena: #FF928A; --pl-cervena-bg: #4A2025; --pl-zelena: #6FDC9A; --pl-zelena-bg: #153D29;
+  --pl-zadani: #3A3118; --pl-zadani-linka: #8A6D22;
+}
+.platno-zadani { background: var(--pl-zadani); border: 2px solid var(--pl-zadani-linka); border-radius: 16px; padding: 12px 14px; }
+.platno-nap { color: var(--pl-ink); }
+.platno-obraz { border: 1.5px solid var(--pl-linka); border-radius: 14px; background: var(--pl-karta); overflow: hidden; }
+.platno-obraz svg { display: block; width: 100%; height: auto; }
+.platno-obraz text { font-family: inherit; font-weight: 700; }
+.pl-ink { fill: var(--pl-ink); } .pl-modra { fill: var(--pl-modra); } .pl-cervena { fill: var(--pl-cervena); } .pl-zelena { fill: var(--pl-zelena); }
+.pl-podklad { fill: var(--pl-modra-bg); }
+.pl-cara-modra, .pl-cara-cervena { fill: none; stroke: var(--pl-modra); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pl-cara-cervena { stroke: var(--pl-cervena); }
+.pl-objev { animation: pl-objev .45s both; animation-delay: var(--d, 0s); }
+.pl-hop { animation: pl-hop .45s both; animation-delay: var(--d, 0s); transform-box: fill-box; transform-origin: center; }
+.pl-kresli { stroke-dasharray: 1; animation: pl-kresli .8s both; animation-delay: var(--d, 0s); }
+.pl-jede { animation: pl-jede .8s cubic-bezier(.3,.8,.3,1) both; }
+@keyframes pl-objev { from { opacity: 0; } }
+@keyframes pl-hop { from { opacity: 0; transform: scale(.3); } 70% { transform: scale(1.12); } }
+@keyframes pl-kresli { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes pl-jede { from { transform: translate(var(--fx, 0), var(--fy, 0)); } }
+.platno-radky li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 10px; padding: 4px 6px; border-top: 1.5px dashed var(--pl-linka); white-space: nowrap; font-weight: 700; color: var(--pl-tlum); }
+.platno-radky li:first-child { border-top: 0; }
+.platno-radky li.novy { color: var(--pl-modra); }
+.platno-radky li.vysledek { color: var(--pl-zelena); border: 2px solid; border-radius: 10px; margin-top: 4px; }
+.platno-radky i { font-size: 18px; line-height: 1.1; color: var(--pl-cervena); margin-left: auto; }
+.platno-bublina { background: var(--pl-fialova-bg); border-radius: 4px 16px 16px 16px; padding: 9px 12px; min-height: 52px; }
+.platno-bublina[data-nalada="ano"] { background: var(--pl-zelena-bg); }
+.platno-bublina[data-nalada="pozor"] { background: var(--pl-cervena-bg); }
+.platno-moznost { min-height: 46px; border-radius: 12px; border: 2px solid var(--pl-linka); background: var(--pl-karta); font-weight: 700; font-size: 14.5px; padding: 6px 2px; }
+@media (max-width: 349px) { .platno-moznost { font-size: 13px; } }
+.platno-moznost:disabled { opacity: .5; }
+.platno-moznost[data-stav="ok"] { border-color: var(--pl-zelena); background: var(--pl-zelena-bg); opacity: 1; }
+.platno-moznost[data-stav="ne"] { border-color: var(--pl-cervena); background: var(--pl-cervena-bg); opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .pl-objev, .pl-hop, .pl-kresli, .pl-jede { animation: none; } }
+
 /* Starý admin (/admin/testy, /admin/obsah, /admin/navstevnost, /admin/emaily…) je kreslený jen pro světlý vzhled:
    bílé boxy s barvou písma z proměnných. V tmavém režimu appky by byl text bílý na bílém (Karel 1. 12. 2026),
    proto se uvnitř vrací světlé hodnoty proměnných. */

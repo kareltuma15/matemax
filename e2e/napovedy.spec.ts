@@ -370,12 +370,13 @@ test("textové zadání se zvýrazní, místo aby ukázalo kód vzorce (5. i 9. 
   }
 });
 
-test("5. třída Počítání: závorka v závorce, jedna operace v kroku, číselná osa; mobil bez přetékání", async ({ page }) => {
-  await page.goto("/nahled?ids=P5_POR_50");
+// pořadí operací má od 16. 12. nápovědu s plátnem (e2e/platno.spec.ts), textová zůstává u ostatních úloh tématu
+test("5. třída Počítání: doplnění čísla po krocích, číselná osa; mobil bez přetékání", async ({ page }) => {
+  await page.goto("/nahled?ids=P5_POC_25");
   const tl = page.getByTestId("napoveda-tlacitko");
   await expect(tl).toBeVisible({ timeout: 30_000 });
   await tl.click();
-  await expect(page.getByTestId("napoveda-stupen-1")).toContainText("závorky v závorce");
+  await expect(page.getByTestId("napoveda-stupen-1")).toContainText("Nejdřív spočítej pravou stranu");
   await expect(page.locator(".katex .colorbox").first()).toBeVisible();
   await tl.click();
   await expect(page.getByTestId("napoveda-zkus")).toBeVisible();

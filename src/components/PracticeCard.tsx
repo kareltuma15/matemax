@@ -71,6 +71,7 @@ export default function PracticeCard({ example, cardNumber, total, consecutiveCo
   const krokovaNapoveda = napovedaPoKrocich && !noRetry;
   const napoveda = useNapoveda(example, krokovaNapoveda);
   const dalsiPokus = krokovaNapoveda && !napoveda.vse;
+  const platnoOtevrene = !!napoveda.platno && napoveda.otevreno > 0 && !napoveda.platno.skryto;
 
   /** Vloží znak na pozici kurzoru (nebo přepíše výběr) a nechá klávesnici otevřenou. */
   function insertChar(ch: string) {
@@ -319,13 +320,18 @@ export default function PracticeCard({ example, cardNumber, total, consecutiveCo
         </div>
 
         {/* Zadání */}
-        <div>
+        <div className={platnoOtevrene ? "platno-zadani" : undefined}>
           {example.image && (
             <div className="mb-4">
               <TaskImageView image={example.image} />
             </div>
           )}
-          {promptSplit ? (
+          {platnoOtevrene && napoveda.platno?.scenar.zadani ? (
+            <p className="font-bold leading-snug" style={{ color: "var(--text-primary)" }} data-testid="platno-zadani">
+              <span className="block text-sm font-semibold">{napoveda.platno.scenar.zadani.pokyn}</span>
+              <span className={napoveda.platno.scenar.zadani.vyraz.length > 30 ? "text-[17px]" : napoveda.platno.scenar.zadani.vyraz.length > 22 ? "text-[19px]" : "text-[22px]"}>{napoveda.platno.scenar.zadani.vyraz}</span>
+            </p>
+          ) : promptSplit ? (
             <>
               <p className="text-base font-semibold leading-snug mb-1" style={{ color: "var(--text-primary)" }}>
                 <MathDisplay tex={promptSplit.instruction} />
@@ -343,6 +349,11 @@ export default function PracticeCard({ example, cardNumber, total, consecutiveCo
             </div>
           )}
         </div>
+
+        {/* Nápověda s plátnem: otevřená je mezi zadáním a políčkem, aby žák viděl obrázek i při psaní výsledku */}
+        {krokovaNapoveda && status === "idle" && platnoOtevrene && (
+          <NapovedaPanel example={example} napoveda={napoveda} poVsem={aiTlacitko()} />
+        )}
 
         {/* Odpověď */}
         <form onSubmit={handleSubmit} className="flex flex-col gap-3">
@@ -404,7 +415,7 @@ export default function PracticeCard({ example, cardNumber, total, consecutiveCo
         </form>
 
         {/* Nápověda po krocích: 4 stupně od „kam se dívat“ po řešení */}
-        {krokovaNapoveda && status === "idle" && (
+        {krokovaNapoveda && status === "idle" && !platnoOtevrene && (
           <NapovedaPanel example={example} napoveda={napoveda} poVsem={aiTlacitko()} />
         )}
 
@@ -455,6 +466,9 @@ export default function PracticeCard({ example, cardNumber, total, consecutiveCo
                 Výsledek: <strong><ExMath ex={example} text={example.odpoved} /></strong>
               </p>
             )}
+            {napoveda.platno && napoveda.otevreno > 0 && (
+              <p className="text-sm" style={{ color: "#14532d" }} data-testid="platno-pozor"><strong>Na co si dát pozor:</strong> {napoveda.platno.scenar.pozor}</p>
+            )}
             {consecutiveCorrect + 1 >= 3 && (
               <p className="text-sm font-bold text-amber-700">🔥 {consecutiveCorrect + 1} správně v řadě!</p>
             )}
@@ -469,7 +483,7 @@ export default function PracticeCard({ example, cardNumber, total, consecutiveCo
             </p>
             {canRetry ? (
               <p className="text-sm" style={{ color: "#0D1B3E" }}>
-                Zkus to znovu.{krokovaNapoveda ? " Když si nevíš rady, nech si napovědět." : example.reseni_kroky.length > 0 ? " Když si nevíš rady, projdeme to spolu po krocích." : ""}
+                Zkus to znovu.{napoveda.platno && napoveda.otevreno > 0 ? ` ${napoveda.platno.scenar.rada}` : krokovaNapoveda ? " Když si nevíš rady, nech si napovědět." : example.reseni_kroky.length > 0 ? " Když si nevíš rady, projdeme to spolu po krocích." : ""}
               </p>
             ) : (
               <p className="text-sm" style={{ color: "#0D1B3E" }}>

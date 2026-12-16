@@ -1,12 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { DBExample } from "@/types";
 import MathText from "@/components/MathText";
 import MathDisplay from "@/components/MathDisplay";
 import { HEX_BODY } from "@/components/HexIkona";
 import TaskImageView from "@/components/TaskImageView";
 import { oznacNapovedu } from "@/lib/odpovedi-log";
+import { scenarUlohy, type Scenar } from "@/lib/platno";
+import PlatnoNapovedy from "./PlatnoNapovedy";
 import { CISLO_DRUHU, NAZEV_DRUHU, nactiNapovedy, rozdelProSvit, stupneNapovedy, type DruhStupne, type StupenNapovedy } from "@/lib/napovedy";
 
 /**
@@ -22,7 +24,24 @@ export interface Napoveda {
   vse: boolean;
   dalsi: () => void;
   svit: string[];
+  /** Nápověda s plátnem (lib/platno), když má typ úlohy scénář; jinak null a platí textové stupně. */
+  platno: StavPlatna | null;
 }
+
+/** Stav plátna drží karta (ne panel), aby krok a odpovědi na otázky přežily chybu a nový pokus. */
+export interface StavPlatna {
+  scenar: Scenar;
+  /** Krok na obrazovce (−1 = nápověda ještě nebyla otevřená) a nejdál odkrytý krok. */
+  krok: number;
+  max: number;
+  skryto: boolean;
+  /** Odpovědi na otázky: krok → index zvolené možnosti (0 = správná). */
+  odpovedi: Record<number, number>;
+  jdi: (krok: number) => void;
+  odpovez: (volba: number) => void;
+  prepni: () => void;
+}
+interface UlozenyStavPlatna { id: string; krok: number; max: number; skryto: boolean; odpovedi: Record<number, number> }
 
 export function useNapoveda(example: DBExample, aktivni: boolean): Napoveda {
   const [zapis, setZapis] = useState<{ id: string; z: Awaited<ReturnType<typeof nactiNapovedy>>[string] | null } | null>(null);
@@ -48,7 +67,36 @@ export function useNapoveda(example: DBExample, aktivni: boolean): Napoveda {
     });
   }, [example.id, stupne]);
 
-  return { stupne, otevreno: n, stupen, vse: n >= stupne.length, dalsi, svit: n > 0 ? stupne[0].svit : [] };
+  const scenar = useMemo(() => (aktivni ? scenarUlohy(example) : null), [example, aktivni]);
+  const [ulozeny, setUlozeny] = useState<UlozenyStavPlatna | null>(null);
+  if (scenar) {
+    const s: UlozenyStavPlatna = ulozeny?.id === example.id ? ulozeny : { id: example.id, krok: -1, max: -1, skryto: false, odpovedi: {} };
+    const konec = scenar.kroky.length - 1;
+    const jdi = (krok: number) => {
+      if (krok < 0 || krok > konec) return;
+      if (krok > s.max) oznacNapovedu(CISLO_DRUHU[scenar.kroky[krok].druh]);
+      setUlozeny({ ...s, krok, max: Math.max(s.max, krok), skryto: false });
+    };
+    return {
+      stupne,
+      otevreno: s.max + 1,
+      stupen: s.max < 0 ? 0 : CISLO_DRUHU[scenar.kroky[s.max].druh],
+      vse: s.max >= konec,
+      // po 2. a další chybě: otevřít nápovědu, potom o krok dál; celé řešení a nezodpovězená otázka zůstávají na žákovi
+      dalsi: () => {
+        const ceka = s.max >= 0 && !!scenar.kroky[s.max].otazka && s.odpovedi[s.max] === undefined;
+        jdi(s.max < 0 ? 0 : ceka || scenar.kroky[s.max].dopocitej || s.max >= konec ? s.max : s.max + 1);
+      },
+      svit: [],
+      platno: {
+        scenar, krok: s.krok, max: s.max, skryto: s.skryto, odpovedi: s.odpovedi, jdi,
+        odpovez: (volba) => { if (s.odpovedi[s.krok] === undefined) setUlozeny({ ...s, odpovedi: { ...s.odpovedi, [s.krok]: volba } }); },
+        prepni: () => setUlozeny({ ...s, skryto: !s.skryto }),
+      },
+    };
+  }
+
+  return { stupne, otevreno: n, stupen, vse: n >= stupne.length, dalsi, svit: n > 0 ? stupne[0].svit : [], platno: null };
 }
 
 const POPISEK: Record<DruhStupne, string> = { kam: "Nápověda", krok: "Napověz víc", postup: "Ukaž celý postup", reseni: "Ukaž řešení" };
@@ -122,7 +170,8 @@ export function NapovedaPanel({ example, napoveda, vyzva, vysledek, poVsem }: {
   /** Co nabídnout, když je otevřené všechno (např. „Zeptej se Hexíka“). */
   poVsem?: ReactNode;
 }) {
-  const { stupne, otevreno, vse, dalsi } = napoveda;
+  const { stupne, otevreno, vse, dalsi, platno } = napoveda;
+  if (platno) return <PlatnoNapovedy id={example.id} platno={platno} vyzva={vyzva} poVsem={poVsem} />;
   const dalsiDruh = stupne[otevreno]?.druh;
   return (
     <div className="flex flex-col gap-3" data-testid="napoveda">
