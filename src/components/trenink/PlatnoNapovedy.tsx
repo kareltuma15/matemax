@@ -82,10 +82,10 @@ export default function PlatnoNapovedy({ id, platno, vyzva, poVsem }: { id: stri
         </button>
       )}
       <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2">
-        <button type="button" onClick={() => platno.jdi(krok - 1)} disabled={krok === 0} className="min-h-12 rounded-[14px] px-4 text-[15px] font-extrabold press-scale disabled:opacity-40" style={{ background: "var(--pl-jemna)" }} data-testid="platno-zpet">Zpět</button>
-        {/* víc než 6 teček by se na malém telefonu nevešlo na řádek */}
-        {pocet > 6 ? (
-          <span className="mx-1 h-2 overflow-hidden rounded-full" style={{ background: "var(--pl-linka)" }} aria-hidden="true">
+        <button type="button" onClick={() => platno.jdi(krok - 1)} disabled={krok === 0} className="min-h-12 whitespace-nowrap rounded-[14px] px-3 text-[14.5px] font-extrabold press-scale disabled:opacity-40 min-[350px]:px-4 min-[350px]:text-[15px]" style={{ background: "var(--pl-jemna)" }} data-testid="platno-zpet">Zpět</button>
+        {/* víc než 4 tečky by se na malém telefonu nevešlo na řádek */}
+        {pocet > 4 ? (
+          <span className="mx-1 h-2 min-w-0 overflow-hidden rounded-full" style={{ background: "var(--pl-linka)" }} aria-hidden="true">
             <i className="block h-full rounded-full" style={{ width: `${Math.min(100, ((krok + 1) / pocet) * 100)}%`, background: "var(--pl-fialova)" }} />
           </span>
         ) : <span className="flex justify-center gap-1" aria-hidden="true">
@@ -93,7 +93,7 @@ export default function PlatnoNapovedy({ id, platno, vyzva, poVsem }: { id: stri
             <i key={i} className="block h-2 rounded-full" style={{ width: i === krok ? 16 : 8, background: i <= max ? "var(--pl-fialova)" : "var(--pl-linka)", opacity: i <= max && i !== krok ? 0.5 : 1 }} />
           ))}
         </span>}
-        <button type="button" onClick={() => platno.jdi(krok + 1)} disabled={ceka || !dalsi || (dalsi.druh === "reseni" && max <= krok)} className="min-h-12 rounded-[14px] px-4 text-[15px] font-extrabold press-scale disabled:opacity-40" style={{ background: "var(--pl-fialova)", color: "var(--pl-na-fialove)" }} data-testid="platno-dalsi">Další krok</button>
+        <button type="button" onClick={() => platno.jdi(krok + 1)} disabled={ceka || !dalsi || (dalsi.druh === "reseni" && max <= krok)} className="min-h-12 whitespace-nowrap rounded-[14px] px-3 text-[14.5px] font-extrabold press-scale disabled:opacity-40 min-[350px]:px-4 min-[350px]:text-[15px]" style={{ background: "var(--pl-fialova)", color: "var(--pl-na-fialove)" }} data-testid="platno-dalsi">Další krok</button>
       </div>
       <div className="-mt-1 flex items-center justify-between gap-2 whitespace-nowrap text-[13px]" style={{ color: "var(--pl-tlum)" }}>
         <span data-testid="platno-poradi">{k.druh === "reseni" ? "Celé řešení" : `Krok ${krok + 1} z ${pocet}`}</span>

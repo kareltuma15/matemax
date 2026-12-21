@@ -224,7 +224,8 @@ test.describe("pravidla nápovědy (bez prohlížeče)", () => {
 async function bezPreteceni(page: Page) {
   for (const w of [320, 375]) {
     await page.setViewportSize({ width: w, height: 900 });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth), `přetékání při ${w} px`).toBeLessThanOrEqual(w + 1);
+    // vzorec se nové šířce přizpůsobí až v dalším snímku (FitMath), proto se měří opakovaně
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth), { message: `přetékání při ${w} px` }).toBeLessThanOrEqual(w + 1);
   }
 }
 

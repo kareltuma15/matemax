@@ -9,7 +9,7 @@ import { hodnota, prosty, spatneRovnosti, tokeny, zapis } from "../scripts/lib/p
  * výsledek se ukáže až po „Ukaž mi celé řešení“, odměna platí podle stejných stupňů jako u textové nápovědy.
  */
 const odhad = (t: string, s: number) => t.length * s * 0.58;
-const seScenarem = examples5.flatMap((e) => { const s = scenarUlohy(e); return s ? [{ e, s }] : []; });
+const seScenarem = examples5.filter((e) => e.tema === "p5_pocitani").flatMap((e) => { const s = scenarUlohy(e); return s ? [{ e, s }] : []; });
 /** Hodnota výrazu, ve kterém po nahrazení dvojice mohlo zůstat číslo samotné v závorce: (18) : 6 */
 const bezPrazdnych = (t: (string | number)[]) => {
   const i = t.findIndex((x, j) => typeof x === "number" && "([".includes(String(t[j - 1] ?? "x")) && ")]".includes(String(t[j + 1] ?? "x")));
