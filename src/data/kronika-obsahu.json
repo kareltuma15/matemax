@@ -18,6 +18,11 @@
   "zapisy": [
     {
       "datum": null,
+      "oblast": "videolekce",
+      "popis": "Nápověda s plátnem pro zlomky 9. třídy: 100 úloh (společný jmenovatel, násobení, dělení převráceným zlomkem, smíšená a desetinná čísla, složené zlomky, zkracování a převody)"
+    },
+    {
+      "datum": null,
       "oblast": "priklady5",
       "popis": "4 nové přiřazovací úlohy A–F jako v testu: o kolik chlapců nebo dívek víc, třída se zvětší nebo zmenší o pětinu, šestinu, sedminu, čtvrtinu"
     },
