@@ -76,7 +76,7 @@ export function obrazDilku(plan: Plan, s: Stav, z?: Stav): Snimek {
   };
 }
 
-export const cesky = (x: number) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+export const cesky = (x: number | string) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 export const dilku = (n: number) => `${n} ${n === 1 ? "dílek" : n < 5 ? "dílky" : "dílků"}`;
 /** Výpočet v textu se nezalomí uprostřed. */
 const pevne = (t: string) => t.replace(/(\d) ([·:+−=]) (?=\d)/g, "$1 $2 ");
@@ -91,7 +91,7 @@ export interface KrokDilku {
   /** Krok s výpočtem. Poslední výpočet scénáře zbude na žákovi: plátno ukáže „?“ a řešení se otevře až na vyžádání. */
   pocet?: {
     /** Levá strana, prázdná = výsledek se jen přečte z obrázku. */
-    l: string; v: number; poznamka?: string;
+    l: string; v: number | string; poznamka?: string;
     /** Na čem výpočet stojí (popis pod plátnem doplní scénář). */
     kde: Omit<Stav, "dole">;
     /** Plátno po výpočtu. */

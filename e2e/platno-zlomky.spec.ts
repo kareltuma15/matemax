@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import { examples } from "../src/data/examples";
 import { scenarUlohy } from "../src/lib/platno";
+import { scenarZlomku } from "../src/lib/platno/zlomky9";
 
 /**
  * Nápověda s plátnem pro počítání se zlomky 9. třídy: společný jmenovatel, násobení, dělení převráceným zlomkem, smíšená čísla, zkracování (Karel 21. 12. 2026: „všude“).
@@ -8,7 +9,8 @@ import { scenarUlohy } from "../src/lib/platno";
  */
 const odhad = (t: string, s: number) => t.length * s * 0.58;
 const b = (t: string) => t.replace(/\u00A0/g, " ");
-const ulohy = examples.filter((e) => e.tema === "zlomky").map((e) => ({ e, s: scenarUlohy(e) })).filter((u) => u.s).map((u) => ({ e: u.e, s: u.s! }));
+// slovní úlohy se zlomky (pásek s dílky) hlídá e2e/platno-slovni-zlomky.spec.ts
+const ulohy = examples.filter((e) => e.tema === "zlomky" && scenarZlomku(e.zadani, e.odpoved)).map((e) => ({ e, s: scenarUlohy(e) })).filter((u) => u.s).map((u) => ({ e: u.e, s: u.s! }));
 const HORNI: Record<string, string> = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9" };
 /** Řádek postupu (jen čísla) → hodnota. */
 function hodnota(radek: string): number {
