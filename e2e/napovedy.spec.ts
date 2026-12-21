@@ -305,21 +305,20 @@ test("rovnice: plátno u rovnice, textová nápověda po krocích u slovní úlo
   await bezPreteceni(page);
 });
 
-test("výrazy: dosazení záporného čísla radí závorku, rozsvítí výraz, Zkus sám a 4 stupně; mobil bez přetékání", async ({ page }) => {
+test("výrazy: plátno u výpočtu a dosazení, textová nápověda po krocích u úpravy výrazu; mobil bez přetékání", async ({ page }) => {
   await page.goto("/nahled?ids=SES_VYR_11");
   const tl = page.getByTestId("napoveda-tlacitko");
   await expect(tl).toBeVisible({ timeout: 30_000 });
   await tl.click();
-  await expect(page.getByTestId("napoveda-stupen-1")).toContainText("do závorky");
-  await expect(page.locator(".katex .colorbox").first()).toBeVisible();
+  await expect(page.getByTestId("platno")).toBeVisible();
+  await expect(page.getByTestId("platno-bublina")).toContainText("do závorky");
+  await page.goto("/nahled?ids=SES_VYR_06");
+  await expect(tl).toBeVisible({ timeout: 30_000 });
   await tl.click();
-  await expect(page.getByTestId("napoveda-zkus")).toBeVisible();
-  await page.getByTestId("napoveda-zkus").getByRole("button").filter({ hasText: /^55$/ }).click();
-  await expect(page.getByTestId("napoveda-zkus")).toContainText("Ano");
+  await expect(page.getByTestId("napoveda-stupen-1")).toBeVisible();
   await tl.click();
-  await expect(page.getByTestId("napoveda-stupen-3")).toContainText("dopočítej sám");
   await tl.click();
-  await expect(page.getByTestId("napoveda-vysledek")).toBeVisible();
+  await expect(page.getByTestId("napoveda-stupen-3")).toBeVisible();
   await bezPreteceni(page);
 });
 

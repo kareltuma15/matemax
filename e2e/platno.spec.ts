@@ -18,11 +18,11 @@ const bezPrazdnych = (t: (string | number)[]) => {
 const bezMezer = (t: string) => t.replace(/ /g, " ");
 
 test.describe("scénář pořadí operací (bez prohlížeče)", () => {
-  test("mají ho všechny úlohy „Vypočítej“ na pořadí operací v 5. třídě a v 9. třídě jen rovnice (e2e/platno-rovnice.spec.ts)", () => {
+  test("mají ho všechny úlohy „Vypočítej“ na pořadí operací v 5. třídě a v 9. třídě jen rovnice a výrazy (e2e/platno-rovnice.spec.ts, e2e/platno-vyrazy.spec.ts)", () => {
     const maji = examples5.filter((e) => e.podtema === "poradi_operaci" && /^Vypočítej: /.test(e.zadani));
     expect(maji.length).toBeGreaterThanOrEqual(69);
     for (const e of maji) expect(scenarUlohy(e), e.id).not.toBeNull();
-    for (const e of examples.filter((x) => x.tema !== "rovnice")) expect(scenarUlohy(e), e.id).toBeNull();
+    for (const e of examples.filter((x) => x.tema !== "rovnice" && x.tema !== "vyrazy")) expect(scenarUlohy(e), e.id).toBeNull();
   });
 
   test("výsledek sedí s uloženou odpovědí, každá rovnost platí, výsledek úlohy je až v řešení", () => {
