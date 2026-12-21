@@ -230,16 +230,16 @@ async function bezPreteceni(page: Page) {
 }
 
 test("karta s psanou odpovědí: 4 stupně po klepnutí, rozsvícený vzorec, Zkus sám, řešení; mobil bez přetékání", async ({ page }) => {
-  await page.goto("/nahled?ids=G05_05");
+  await page.goto("/nahled?ids=ZLO_069");
   const tl = page.getByTestId("napoveda-tlacitko");
   await expect(tl).toBeVisible({ timeout: 30_000 });
   await expect(tl).toContainText("Nápověda");
   await tl.click();
-  await expect(page.getByTestId("napoveda-stupen-1")).toContainText("Odečíst záporné číslo");
+  await expect(page.getByTestId("napoveda-stupen-1")).toContainText("společný násobek");
   await expect(page.locator(".katex .colorbox").first()).toBeVisible();
   await tl.click();
   await expect(page.getByTestId("napoveda-zkus")).toBeVisible();
-  await page.getByTestId("napoveda-zkus").getByRole("button").filter({ hasText: /^12$/ }).click();
+  await page.getByTestId("napoveda-zkus").getByRole("button").filter({ hasText: /^6$/ }).click();
   await expect(page.getByTestId("napoveda-zkus")).toContainText("Ano");
   await tl.click();
   await expect(page.getByTestId("napoveda-stupen-3")).toBeVisible();
