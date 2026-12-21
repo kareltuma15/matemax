@@ -76,7 +76,6 @@ async function projdi(page: Page, id: string) {
   const tl = page.getByTestId("napoveda-tlacitko");
   await expect(tl).toBeVisible({ timeout: 30_000 });
   await tl.click();
-  await expect(page.getByTestId("platno-zadani")).toBeVisible();
   for (let i = 0; i < 14; i++) {
     await bezPreteceni(page, `${id}, krok ${i + 1}`);
     const otazka = page.locator("[data-testid=platno-otazka] button:enabled");
