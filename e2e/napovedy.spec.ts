@@ -230,19 +230,19 @@ async function bezPreteceni(page: Page) {
 }
 
 test("karta s psanou odpovědí: 4 stupně po klepnutí, rozsvícený vzorec, Zkus sám, řešení; mobil bez přetékání", async ({ page }) => {
-  await page.goto("/nahled?ids=ZLO_004");
+  await page.goto("/nahled?ids=ZLO_069");
   const tl = page.getByTestId("napoveda-tlacitko");
   await expect(tl).toBeVisible({ timeout: 30_000 });
   await expect(tl).toContainText("Nápověda");
   await tl.click();
-  await expect(page.getByTestId("napoveda-stupen-1")).toContainText("společný jmenovatel");
+  await expect(page.getByTestId("napoveda-stupen-1")).toContainText("společný násobek");
   await expect(page.locator(".katex .colorbox").first()).toBeVisible();
   await tl.click();
   await expect(page.getByTestId("napoveda-zkus")).toBeVisible();
-  await page.getByTestId("napoveda-zkus").getByRole("button").filter({ hasText: "10" }).click();
+  await page.getByTestId("napoveda-zkus").getByRole("button").filter({ hasText: /^6$/ }).click();
   await expect(page.getByTestId("napoveda-zkus")).toContainText("Ano");
   await tl.click();
-  await expect(page.getByTestId("napoveda-stupen-3")).toContainText("dopočítej sám");
+  await expect(page.getByTestId("napoveda-stupen-3")).toBeVisible();
   await expect(tl).toContainText("Ukaž řešení");
   await tl.click();
   await expect(page.getByTestId("napoveda-vysledek")).toBeVisible();
@@ -406,7 +406,7 @@ test("5. třída Jednotky: Zkus sám a postup bez posledního kroku; nejmenší 
 });
 
 test("po 1. chybě tlačítko zabliká, po 2. chybě se otevře jen další stupeň a jde to zkusit znovu", async ({ page }) => {
-  await page.goto("/nahled?ids=ZLO_004");
+  await page.goto("/nahled?ids=G05_05");
   const vstup = page.getByLabel("Tvoje odpověď");
   await expect(vstup).toBeVisible({ timeout: 30_000 });
   await vstup.fill("1/7");
@@ -419,7 +419,7 @@ test("po 1. chybě tlačítko zabliká, po 2. chybě se otevře jen další stup
   await expect(page.getByTestId("napoveda-stupen-2")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Zkusit znovu" })).toBeVisible();
   await page.getByRole("button", { name: "Zkusit znovu" }).click();
-  await vstup.fill("7/12");
+  await vstup.fill("17/20");
   await page.getByRole("button", { name: "Zkontrolovat" }).click();
   await expect(page.getByText("Správně!")).toBeVisible();
 });

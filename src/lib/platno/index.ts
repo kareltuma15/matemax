@@ -4,6 +4,7 @@ import { scenarPoradiOperaci } from "./poradi-operaci";
 import { scenarSlovniDilky } from "./slovni-dilky";
 import { scenarRovnice } from "./rovnice";
 import { scenarVypoctu } from "./vypocty";
+import { scenarZlomku } from "./zlomky9";
 
 export type { Scenar, KrokPlatna, Merit, RadekPlatna } from "./typy";
 export { poradiMoznosti } from "./typy";
@@ -15,5 +16,6 @@ export function scenarUlohy(ex: Pick<DBExample, "id" | "tema" | "zadani" | "mozn
   if (ex.tema === "p5_pocitani") return scenarPoradiOperaci(ex.zadani);
   if (ex.tema === "rovnice") return scenarRovnice(ex.zadani, ex.odpoved);
   if (ex.tema === "vyrazy") return scenarVypoctu(ex.zadani, ex.odpoved);
+  if (ex.tema === "zlomky") return scenarZlomku(ex.zadani, ex.odpoved);
   return null;
 }

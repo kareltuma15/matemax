@@ -2,13 +2,15 @@ import { test, expect, type Page } from "@playwright/test";
 import { examples, examples5, isPlainTyped } from "../src/data/examples";
 import { TEMATA_ORDER, TEMATA_ORDER_5 } from "../src/types";
 import { FREE_TOPICS_5 } from "../src/lib/subscription";
+import { scenarUlohy } from "../src/lib/platno";
 
 // Nový vzhled: vysvětlení po chybě po krocích a výběr témat v Tréninku (5. třída barevné řádky, jinak stejná kostra).
 // Testuje se přes /nahled, karty i mapy jsou tytéž jako v tréninku. Test nic nezapisuje na server.
 
 const dvaKroky = (e: { reseni_kroky: string[] }) => e.reseni_kroky.length >= 2;
 const moznosti5 = examples5.find((e) => e.moznosti && e.moznosti.length > 1 && dvaKroky(e))!;
-const psana9 = examples.find((e) => isPlainTyped(e) && dvaKroky(e) && !e.image)!;
+// bez plátna: úlohy s plátnem mají vlastní průchod nápovědou (e2e/platno-*.spec.ts)
+const psana9 = examples.find((e) => isPlainTyped(e) && dvaKroky(e) && !e.image && !scenarUlohy(e))!;
 
 /** Klikne na „Ukaž další krok“, dokud nějaký zbývá, a hlídá, že přibývá po jednom. */
 async function projdiKroky(page: Page, pocet: number) {
