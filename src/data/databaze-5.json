@@ -2,7 +2,7 @@
   "metadata": {
     "source": "Vlastní úlohy MateMaxu pro 5. třídu ve stylu přijímaček CERMAT (okruhy: docs/CERMAT-5-ROZBOR.md)",
     "description": "Úlohy pro 5. třídu mají vlastní témata s předponou p5_ a nikdy se nemíchají s úlohami pro 9. třídu.",
-    "total": 492,
+    "total": 685,
     "updated": "2026-11-29"
   },
   "examples": [
@@ -17467,6 +17467,166 @@
         "Přibudou 3 děti a to je osmina třídy. Nyní je ve třídě 8 · 3 = 24 dětí (E).",
         "Bez 4 chlapců navíc by bylo 24 − 4 = 20 dětí, polovina jsou dívky: 10 dívek (C) a 14 chlapců.",
         "Od příštího týdne bude 16 chlapců a 11 dívek. Dívek bude o 5 méně (A)."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_PRI_01",
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "prirazeni": {
+        "nabidka": [
+          "4",
+          "9",
+          "11",
+          "12",
+          "20",
+          "24"
+        ],
+        "polozky": [
+          {
+            "text": "Kolik dětí je nyní ve třídě?",
+            "spravna": 4
+          },
+          {
+            "text": "Kolik chlapců je nyní ve třídě?",
+            "spravna": 2
+          },
+          {
+            "text": "O kolik bude od příštího týdne více chlapců než dívek?",
+            "spravna": 0
+          }
+        ]
+      },
+      "zadani": "Ve třídě je nyní o 2 chlapce více než dívek. Od příštího týdne přibude do třídy 1 dívka a 3 chlapci. Počet dětí ve třídě se tím zvýší o pětinu. Přiřaď ke každé otázce odpovídající výsledek (A–F).",
+      "odpoved": "1–E ; 2–C ; 3–A",
+      "reseni_kroky": [
+        "Přibudou 4 děti a to je pětina třídy. Nyní je ve třídě 5 · 4 = 20 dětí (E).",
+        "Bez 2 chlapců navíc by bylo 20 − 2 = 18 dětí, polovina jsou dívky: 9 dívek a 9 + 2 = 11 chlapců (C).",
+        "Od příštího týdne bude 11 + 3 = 14 chlapců a 9 + 1 = 10 dívek. Chlapců bude o 4 více (A)."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_PRI_02",
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "prirazeni": {
+        "nabidka": [
+          "4",
+          "6",
+          "9",
+          "15",
+          "24",
+          "28"
+        ],
+        "polozky": [
+          {
+            "text": "Kolik dětí je nyní na kroužku?",
+            "spravna": 4
+          },
+          {
+            "text": "Kolik chlapců je nyní na kroužku?",
+            "spravna": 2
+          },
+          {
+            "text": "O kolik bude příští měsíc více dívek než chlapců?",
+            "spravna": 0
+          }
+        ]
+      },
+      "zadani": "Na kroužku je nyní o 6 chlapců méně než dívek. Příští měsíc se přihlásí 3 chlapci a 1 dívka. Počet dětí na kroužku se tím zvýší o šestinu. Přiřaď ke každé otázce odpovídající výsledek (A–F).",
+      "odpoved": "1–E ; 2–C ; 3–A",
+      "reseni_kroky": [
+        "Přibudou 4 děti a to je šestina kroužku. Nyní je na kroužku 6 · 4 = 24 dětí (E).",
+        "Bez 6 dívek navíc by bylo 24 − 6 = 18 dětí, polovina jsou chlapci: 9 chlapců (C) a 9 + 6 = 15 dívek.",
+        "Příští měsíc bude 15 + 1 = 16 dívek a 9 + 3 = 12 chlapců. Dívek bude o 4 více (A)."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_PRI_03",
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "prirazeni": {
+        "nabidka": [
+          "2",
+          "4",
+          "13",
+          "15",
+          "24",
+          "28"
+        ],
+        "polozky": [
+          {
+            "text": "Kolik dětí bylo v oddíle původně?",
+            "spravna": 5
+          },
+          {
+            "text": "Kolik dívek bylo v oddíle původně?",
+            "spravna": 3
+          },
+          {
+            "text": "O kolik bude po odchodu více dívek než chlapců?",
+            "spravna": 1
+          }
+        ]
+      },
+      "zadani": "V oddíle je o 2 dívky více než chlapců. Na konci roku odejde 1 dívka a 3 chlapci. Počet dětí v oddíle se tím sníží o sedminu. Přiřaď ke každé otázce odpovídající výsledek (A–F).",
+      "odpoved": "1–F ; 2–D ; 3–B",
+      "reseni_kroky": [
+        "Odejdou 4 děti a to je sedmina oddílu. Původně bylo v oddíle 7 · 4 = 28 dětí (F).",
+        "Bez 2 dívek navíc by bylo 28 − 2 = 26 dětí, polovina jsou chlapci: 13 chlapců a 13 + 2 = 15 dívek (D).",
+        "Po odchodu bude 15 − 1 = 14 dívek a 13 − 3 = 10 chlapců. Dívek bude o 4 více (B)."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_PRI_04",
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "prirazeni": {
+        "nabidka": [
+          "1",
+          "8",
+          "12",
+          "13",
+          "20",
+          "25"
+        ],
+        "polozky": [
+          {
+            "text": "Kolik dětí je nyní ve skupině?",
+            "spravna": 4
+          },
+          {
+            "text": "Kolik chlapců je nyní ve skupině?",
+            "spravna": 2
+          },
+          {
+            "text": "O kolik bude potom více chlapců než dívek?",
+            "spravna": 0
+          }
+        ]
+      },
+      "zadani": "Ve skupině je o 4 chlapce více než dívek. Přibudou 4 dívky a 1 chlapec. Počet dětí ve skupině se tím zvýší o čtvrtinu. Přiřaď ke každé otázce odpovídající výsledek (A–F).",
+      "odpoved": "1–E ; 2–C ; 3–A",
+      "reseni_kroky": [
+        "Přibude 5 dětí a to je čtvrtina skupiny. Nyní je ve skupině 4 · 5 = 20 dětí (E).",
+        "Bez 4 chlapců navíc by bylo 20 − 4 = 16 dětí, polovina jsou dívky: 8 dívek a 8 + 4 = 12 chlapců (C).",
+        "Potom bude 12 + 1 = 13 chlapců a 8 + 4 = 12 dívek. Chlapců bude už jen o 1 více (A)."
       ],
       "cas_sekund": 210,
       "sm2_interval": 1

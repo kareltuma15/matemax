@@ -2,7 +2,7 @@
   "_info": "Kronika novinek MateMaxu (viz src/lib/obsah.ts). Při každé změně obsahu přidej zápis a přepiš stav. datum = den nasazení naostro, null = hotové a čeká na nasazení. Test e2e/obsah.spec.ts hlídá, že stav sedí s kódem.",
   "stav": {
     "priklady9": 1433,
-    "priklady5": 681,
+    "priklady5": 685,
     "odmeny5": 89,
     "odmeny9": 90,
     "truhly": 9,
@@ -16,6 +16,16 @@
     "vyzvy": 30
   },
   "zapisy": [
+    {
+      "datum": null,
+      "oblast": "priklady5",
+      "popis": "4 nové přiřazovací úlohy A–F jako v testu: o kolik chlapců nebo dívek víc, třída se zvětší nebo zmenší o pětinu, šestinu, sedminu, čtvrtinu"
+    },
+    {
+      "datum": null,
+      "oblast": "videolekce",
+      "popis": "Nápověda s plátnem pro výpočty výrazů 9. třídy: 136 úloh (mocniny, odmocniny, zlomková čára, dosazování i záporných čísel) krok po kroku podle přednosti operací"
+    },
     {
       "datum": null,
       "oblast": "videolekce",
