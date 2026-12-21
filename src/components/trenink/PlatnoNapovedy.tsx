@@ -77,7 +77,7 @@ export default function PlatnoNapovedy({ id, platno, vyzva, poVsem }: { id: stri
       </div>
       <Pohled key={`${krok}-${volba ?? "x"}-${znovu}`} id={id} platno={platno} />
       {k.dopocitej && max === krok && (
-        <button type="button" onClick={() => platno.jdi(krok + 1)} className="min-h-12 rounded-[14px] border-2 border-dashed px-1 text-[14.5px] font-extrabold press-scale" style={{ borderColor: "var(--pl-fialova)", color: "var(--pl-fialova)" }} data-testid="platno-reseni">
+        <button type="button" onClick={() => platno.jdi(krok + 1)} className="min-h-12 whitespace-nowrap rounded-[14px] border-2 border-dashed px-1 text-[13px] font-extrabold press-scale min-[350px]:text-[14.5px]" style={{ borderColor: "var(--pl-fialova)", color: "var(--pl-fialova)" }} data-testid="platno-reseni">
           Ukaž mi celé řešení (bez odměny)
         </button>
       )}
