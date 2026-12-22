@@ -69,7 +69,7 @@ const TEXTY = {
   },
 } as const;
 
-const TERMINY = ["12. 12. 2026", "9. 1.", "23. 1.", "6. 2.", "20. 2.", "6. 3.", "20. 3.", "3. 4. 2027"];
+const TERMINY = ["9. 1. 2027", "23. 1.", "6. 2.", "20. 2.", "6. 3.", "20. 3.", "3. 4. 2027"];
 
 const stitek = ([c, tint]: readonly [string, string]): CSSProperties => ({ fontSize: 13, fontWeight: 800, padding: "5px 11px", borderRadius: 999, color: c, background: tint });
 
