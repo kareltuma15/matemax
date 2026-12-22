@@ -359,7 +359,7 @@ test("grafy a logika: posloupnost radí sledovat rozdíly, rozsvítí řadu, Zku
 });
 
 test("textové zadání se zvýrazní, místo aby ukázalo kód vzorce (5. i 9. třída, 14. 12.)", async ({ page }) => {
-  for (const id of ["P5_POC_27", "ZLO_L1_S1", "t04_09", "SES_ZLO_18"]) {
+  for (const id of ["P5_POC_27", "PRO_002", "t04_09", "PRO_009"]) {
     await page.goto(`/nahled?ids=${id}`);
     const tl = page.getByTestId("napoveda-tlacitko");
     await expect(tl).toBeVisible({ timeout: 30_000 });
