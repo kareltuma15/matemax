@@ -1,8 +1,8 @@
 {
   "_info": "Kronika novinek MateMaxu (viz src/lib/obsah.ts). Při každé změně obsahu přidej zápis a přepiš stav. datum = den nasazení naostro, null = hotové a čeká na nasazení. Test e2e/obsah.spec.ts hlídá, že stav sedí s kódem.",
   "stav": {
-    "priklady9": 1433,
-    "priklady5": 685,
+    "priklady9": 1376,
+    "priklady5": 727,
     "odmeny5": 89,
     "odmeny9": 90,
     "truhly": 9,
@@ -16,6 +16,26 @@
     "vyzvy": 30
   },
   "zapisy": [
+    {
+      "datum": null,
+      "oblast": "priklady9",
+      "popis": "135 nových úloh podle skutečných testů: úpravy výrazů 30, konstrukce 20, výraz s proměnnou 15, společná práce a směsi 15, zlomky s celým postupem 10, grafy a tabulky ANO/NE 15, obrázkové řady 15, tělesa 15; ke všem kromě konstrukcí nápověda po krocích"
+    },
+    {
+      "datum": null,
+      "oblast": "priklady5",
+      "popis": "90 nových úloh podle skutečných testů: skládání obrazců a obvody 25 (nová dovednost), rýsování 20, logika a úvaha 20, vzory a pravidla 15, tabulky a diagramy s chybějícím číslem 10"
+    },
+    {
+      "datum": null,
+      "oblast": "priklady9",
+      "popis": "Obsah podle skutečných testů: 192 úloh, které v přijímačkách nebývají, je mimo trénink (vyšší mocniny, dosazování, porovnávání zlomků, holé číselné řady, změny CERMATu 2027). Mocniny a odmocniny se přesunuly ke zlomkům jako součást výpočtů, ve výrazech jsou jen výrazy (zjednodušení, roznásobení, vytýkání, dosazování)"
+    },
+    {
+      "datum": null,
+      "oblast": "priklady5",
+      "popis": "Obsah podle skutečných testů: 48 úloh mimo trénink (čtení a zaokrouhlování čísel a tři věci, které CERMAT 2027 v 5. třídě ruší: dělení dvojciferným číslem, převody přes víc jednotek, doplňování souměrného obrazce). Nová dovednost Logika a úvaha"
+    },
     {
       "datum": null,
       "oblast": "videolekce",

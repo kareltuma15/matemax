@@ -1,4 +1,5 @@
-import { allExamples as examples } from "@/data/examples";
+import { allExamples, examples as examples9, examples5 } from "@/data/examples";
+import { jeMimoTrenink } from "@/data/mimo-trenink";
 import { localLoadCards } from "@/lib/storage";
 import { dovednostUlohy } from "@/lib/dovednosti";
 
@@ -10,6 +11,9 @@ import { dovednostUlohy } from "@/lib/dovednosti";
  * nanejvýš L2. Tady jen počítáme, co UI ukáže — žák poprvé uvidí, že si
  * vytrénoval přístup k těžším příkladům.
  */
+
+/** Úlohy v tréninku obou tříd (bez těch mimo trénink) – z nich se počítá „kolik z kolika“. */
+const examples = [...examples9, ...examples5];
 
 const UNLOCK_CORRECT = 4;
 const DIAG_UNLOCK_L2 = 0.6;
@@ -39,14 +43,15 @@ export function computeTrainingState(): { levels: Record<string, Level>; mistake
   if (typeof window === "undefined") return { levels: {}, mistakes: 0 };
 
   const cards = localLoadCards();
-  const exById = new Map(examples.map((e) => [e.id, e]));
+  // Úrovně se počítají i z úloh mimo trénink, ať žákovi nic odemčeného nezmizí
+  const exById = new Map(allExamples.map((e) => [e.id, e]));
   const diag = diagScoresFromStorage();
 
   // Správné odpovědi po tématu a obtížnosti (jen prokázané: lastQuality ≥ 3).
   const correct: Record<string, Record<number, number>> = {};
   let mistakes = 0;
   for (const c of cards) {
-    if (c.repetitions > 0 && c.lastQuality <= 2) mistakes++;
+    if (c.repetitions > 0 && c.lastQuality <= 2 && !jeMimoTrenink(c.exampleId)) mistakes++;
     if (c.lastQuality < 3) continue;
     const ex = exById.get(c.exampleId);
     if (!ex) continue;

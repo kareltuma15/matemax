@@ -376,7 +376,7 @@ export const TEMATA_ORDER = [
 // POZOR: TEMA_LABELS obsahuje popisky témat 9. i 5. třídy (kvůli zobrazení štítků).
 // Seznam témat pro výpis bereš vždy z TEMATA_ORDER (9. třída) nebo TEMATA_ORDER_5 (5. třída), ne z Object.keys.
 export const TEMA_LABELS: Record<string, string> = {
-  zlomky:       "Zlomky",
+  zlomky:       "Zlomky a číselné výpočty",
   vyrazy:       "Výrazy",
   rovnice:      "Rovnice",
   geometrie:    "Geometrie",
@@ -443,6 +443,7 @@ export const PODTEMA_LABELS: Record<string, string> = {
   kruznice_dotyk:     "Kružnice a tečna",
   trojuhelnik_ssu:    "Trojúhelník (ssu)",
   trojuhelnik_vyska:  "Trojúhelník s výškou",
+  trojuhelnik_teznice: "Trojúhelník s těžnicí",
   kosoctverec:        "Kosočtverec",
 
   // Zlomky — některé slugy znamenají totéž, proto sdílí popisek
@@ -475,7 +476,10 @@ export const PODTEMA_LABELS: Record<string, string> = {
   roznasobeni:          "Roznásobení závorek",
   vytkani:              "Vytýkání",
   zjednodusovani:       "Zjednodušování",
-  uprava_vyrazu:        "Úprava výrazů",
+  uprava_vyrazu:        "Zjednodušení výrazů",
+  roznasobeni_vyrazu:   "Roznásobení a umocnění",
+  vytykani_vyrazu:      "Vytýkání",
+  vyraz_promenna:       "Výraz s proměnnou",
   pythagorova_veta:     "Pythagorova věta",
 
   // Rovnice
@@ -518,6 +522,8 @@ export const PODTEMA_LABELS: Record<string, string> = {
   p5_soumernost:        "Osová souměrnost",
   p5_kvadr:             "Kvádr a krychle",
   p5_skladani:          "Skládání z dílků",
+  p5_skladani_obrazcu:  "Skládání obrazců",
+  p5_doplnit_tabulku:   "Doplň tabulku",
   kruznice:             "Kružnice",
   obdelnik:             "Obdélník",
   stred_usecky:         "Střed úsečky",

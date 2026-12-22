@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 164" width="272" height="164" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Dva překrývající se čtverce tvoří obdélník, společný svislý pruh uprostřed je tmavý</title>
+  <rect width="272" height="164" fill="#ffffff"/>
+  <g transform="translate(46 28)">
+  <rect x="0" y="0" width="108" height="108" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.7"/>
+  <rect x="72" y="0" width="108" height="108" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.7"/>
+  <rect x="72" y="0" width="36" height="108" fill="#A9CBEA" stroke="#0D1B3E" stroke-width="1.7"/>
+  <text x="-25.2" y="58" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">6 cm</text>
+  <text x="90" y="-10.4" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">2 cm</text>
+  </g>
+</svg>

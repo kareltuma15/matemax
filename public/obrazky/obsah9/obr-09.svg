@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 82" width="280" height="82" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Řady z jednoho, dvou a tří trojúhelníků ze zápalek</title>
+  <rect width="280" height="82" fill="#ffffff"/>
+  <line x1="14" y1="46.6" x2="34" y2="12" stroke="#2E6DA4" stroke-width="3"/>
+  <line x1="14" y1="46.6" x2="54" y2="46.6" stroke="#2E6DA4" stroke-width="3"/>
+  <line x1="34" y1="12" x2="54" y2="46.6" stroke="#2E6DA4" stroke-width="3"/>
+  <text x="34" y="72" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">1.</text>
+  <line x1="88" y1="46.6" x2="108" y2="12" stroke="#2E6DA4" stroke-width="3"/>
+  <line x1="88" y1="46.6" x2="128" y2="46.6" stroke="#2E6DA4" stroke-width="3"/>
+  <line x1="108" y1="12" x2="128" y2="46.6" stroke="#2E6DA4" stroke-width="3"/>
+  <line x1="108" y1="12" x2="148" y2="12" stroke="#2E6DA4" stroke-width="3"/>
+  <line x1="128" y1="46.6" x2="148" y2="12" stroke="#2E6DA4" stroke-width="3"/>
+  <text x="118" y="72" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">2.</text>
+  <line x1="182" y1="46.6" x2="202" y2="12" stroke="#2E6DA4" stroke-width="3"/>
+  <line x1="182" y1="46.6" x2="222" y2="46.6" stroke="#2E6DA4" stroke-width="3"/>
+  <line x1="202" y1="12" x2="222" y2="46.6" stroke="#2E6DA4" stroke-width="3"/>
+  <line x1="202" y1="12" x2="242" y2="12" stroke="#2E6DA4" stroke-width="3"/>
+  <line x1="222" y1="46.6" x2="242" y2="12" stroke="#2E6DA4" stroke-width="3"/>
+  <line x1="222" y1="46.6" x2="262" y2="46.6" stroke="#2E6DA4" stroke-width="3"/>
+  <line x1="242" y1="12" x2="262" y2="46.6" stroke="#2E6DA4" stroke-width="3"/>
+  <text x="222" y="72" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">3.</text>
+</svg>

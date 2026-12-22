@@ -3,7 +3,7 @@
  * povolené adresy návratu, kontrola výsledku testu, sestavení plánu do příštího testu a souhrn procvičování.
  * Formáty jsou dohodnuté s druhou appkou, neměnit bez domluvy.
  */
-import { DOVEDNOSTI } from "./dovednosti";
+import { klicProVyhodnoceni, znamaDovednost } from "./dovednosti";
 import { TEMATA_ORDER, TEMATA_ORDER_5 } from "@/types";
 import type { Doporuceni, DoporuceneTema, Jistota } from "./doporuceni";
 
@@ -71,7 +71,7 @@ export function normalizujTemata(g: Trida2, raw: unknown): DoporuceneTema[] {
     if (typeof x.k !== "string" || !poradi.includes(x.k) || x.k === "souhrnne") continue;
     const pts = Number(x.pts), max = Number(x.max);
     if (!Number.isFinite(pts) || !Number.isFinite(max) || max <= 0 || pts < 0) continue;
-    const s = typeof x.s === "string" && (DOVEDNOSTI[x.k] ?? []).some((d) => d.klic === x.s) ? x.s : undefined;
+    const s = typeof x.s === "string" && znamaDovednost(x.k, x.s) ? x.s : undefined;
     const j = JISTOTY.includes(x.j as Jistota) ? (x.j as Jistota) : "doladit";
     out.push({ k: x.k, ...(s ? { s } : {}), pts: Math.min(pts, max), max, j });
   }
@@ -153,8 +153,10 @@ export function souhrnProcvicovani(zaznamy: ZaznamProcvicovani[]): { temata: Sou
       const n = Math.max(0, Math.round(t.n)), ok = Math.min(n, Math.max(0, Math.round(t.ok)));
       if (n === 0) continue;
       const sekund = celkem > 0 ? (z.sekund * n) / celkem : 0;
-      pridej(t.k, undefined, n, ok, sekund);
-      if (t.s) pridej(t.k, t.s, n, ok, sekund);
+      // Vyhodnocení testů zná jen domluvené klíče, nové dovednosti se na ně převedou
+      const { k, s } = klicProVyhodnoceni(t.k, t.s);
+      pridej(k, undefined, n, ok, sekund);
+      if (s) pridej(k, s, n, ok, sekund);
     }
   }
   const vsechna = [...mapa.values()]

@@ -45,12 +45,12 @@ const SKILL_TEMATA: string[] = TEMATA_ORDER.filter((t) => t !== "souhrnne");
 
 /** Náhled podtémat pro každé téma — co se na zastávce naučíš (dle kapitol sešitu). */
 const PODTEMATA_NAHLED: Record<string, string> = {
-  zlomky:       "Sčítání a odčítání · Násobení a dělení · Smíšená čísla · Porovnávání",
-  vyrazy:       "Dosazování · Mocniny · Roznásobení závorek · Vytýkání",
+  zlomky:       "Sčítání a odčítání · Násobení a dělení · Složené zlomky · Mocniny ve výpočtech",
+  vyrazy:       "Zjednodušení · Roznásobení závorek · Vytýkání · Dosazování",
   rovnice:      "Lineární rovnice · Rovnice se závorkami · Zlomkové rovnice · Soustavy",
   geometrie:    "Rovinné obrazce · Prostorová tělesa · Pythagorova věta",
   slovni_ulohy: "Poměr a měřítko · Pohyb · Procenta · Finance",
-  grafy_logika: "Posloupnosti · Číselné zákonitosti · Logická dedukce",
+  grafy_logika: "Grafy a tabulky · Obrázkové řady · Číselné řady",
   konstrukce:   "Osa úsečky a úhlu · Kolmice · Trojúhelníky · Kružnice opsaná/vepsaná",
   uhly:         "Vnější a vedlejší úhly · Úhly u rovnoběžek · Mnohoúhelníky",
 };

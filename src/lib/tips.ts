@@ -10,14 +10,13 @@ const TIPS: Record<string, Tip[]> = {
     { label: "Násobení", content: "a/b · c/d = (a·c) / (b·d) — násob čitatele s čitatelem a jmenovatele s jmenovatelem." },
     { label: "Dělení", content: "a/b ÷ c/d = a/b · d/c — dělení = násobení převráceným zlomkem." },
     { label: "Zkrácení", content: "Vyděl čitatele i jmenovatele jejich největším společným dělitelem (NSD)." },
+    { label: "Mocniny a odmocniny ve výpočtu", content: "Počítají se dřív než násobení. Pod odmocninou nejdřív spočítej celý výpočet: √(5² − 4²) = √9 = 3." },
   ],
   vyrazy: [
     { label: "Distributivita", content: "a·(b + c) = a·b + a·c" },
     { label: "Kvadratické vzorce", content: "(a+b)² = a²+2ab+b²  |  (a−b)² = a²−2ab+b²  |  (a+b)(a−b) = a²−b²" },
     { label: "Vytýkání", content: "Najdi největší společný faktor všech členů a vytkni ho před závorku." },
-    { label: "Pravidla mocnin", content: "aᵐ · aⁿ = aᵐ⁺ⁿ  |  aᵐ ÷ aⁿ = aᵐ⁻ⁿ  |  (aᵐ)ⁿ = aᵐⁿ" },
-    { label: "Speciální hodnoty", content: "a⁰ = 1  |  a⁻ⁿ = 1/aⁿ  |  a^(1/2) = √a" },
-    { label: "Odmocniny", content: "√(a·b) = √a · √b  |  √(a/b) = √a / √b" },
+    { label: "Mínus před závorkou", content: "−(a − b) = −a + b. V závorce se změní všechna znaménka." },
   ],
   rovnice: [
     { label: "Zlaté pravidlo", content: "Co uděláš na jedné straně rovnice, musíš udělat i na druhé." },
@@ -29,8 +28,8 @@ const TIPS: Record<string, Tip[]> = {
     { label: "Pythagorova věta", content: "a² + b² = c²  (c je přepona pravého trojúhelníku)" },
     { label: "Obsahy", content: "Čtverec: S = a²  |  Obdélník: S = a·b  |  Trojúhelník: S = a·h/2  |  Lichoběžník: S = (a+c)·h/2" },
     { label: "Kruh", content: "Obvod: o = 2πr  |  Obsah: S = πr²  (π ≈ 3,14)" },
-    { label: "Objem těles", content: "Krychle: V = a³  |  Kvádr: V = a·b·c  |  Válec: V = πr²·h  |  Jehlan/kužel: V = (podstava·v)/3" },
-    { label: "Povrch těles", content: "Krychle: S = 6a²  |  Kvádr: S = 2(ab+bc+ac)  |  Válec: S = 2πr²+2πrh" },
+    { label: "Objem těles", content: "Krychle: V = a³  |  Kvádr: V = a·b·c  |  Hranol: V = obsah podstavy · výška" },
+    { label: "Povrch těles", content: "Krychle: S = 6a²  |  Kvádr: S = 2(ab+bc+ac)  |  Hranol: S = 2 · podstava + plášť" },
   ],
   slovni_ulohy: [
     { label: "Postup", content: "1) Co hledám? (= x)  2) Sestavím rovnici ze zadání  3) Vypočítám a ověřím výsledek." },

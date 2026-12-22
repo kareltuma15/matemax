@@ -913,7 +913,7 @@
     },
     {
       "id": "t04_01",
-      "tema": "vyrazy",
+      "tema": "zlomky",
       "podtema": "mocniny",
       "obtiznost": 1,
       "zadani": "Vypočítejte: $3^{4}$",
@@ -927,7 +927,7 @@
     },
     {
       "id": "t04_02",
-      "tema": "vyrazy",
+      "tema": "zlomky",
       "podtema": "odmocniny",
       "obtiznost": 1,
       "zadani": "Vypočítejte: $\\sqrt{144}$",
@@ -941,7 +941,7 @@
     },
     {
       "id": "t04_03",
-      "tema": "vyrazy",
+      "tema": "zlomky",
       "podtema": "mocniny",
       "obtiznost": 1,
       "zadani": "Vypočítejte: $2^{5} + 3^{2}$",
@@ -957,7 +957,7 @@
     },
     {
       "id": "t04_04",
-      "tema": "vyrazy",
+      "tema": "zlomky",
       "podtema": "odmocniny",
       "obtiznost": 1,
       "zadani": "Vypočítejte: $\\sqrt{16 \\times 25}$",
@@ -972,7 +972,7 @@
     },
     {
       "id": "t04_05",
-      "tema": "vyrazy",
+      "tema": "zlomky",
       "podtema": "mocniny",
       "obtiznost": 1,
       "zadani": "Vypočítejte: $(−3)^{2}$",
@@ -986,7 +986,7 @@
     },
     {
       "id": "t04_06",
-      "tema": "vyrazy",
+      "tema": "zlomky",
       "podtema": "mocniny",
       "obtiznost": 1,
       "zadani": "Vypočítejte: $10^{3}$",
@@ -1000,7 +1000,7 @@
     },
     {
       "id": "t04_07",
-      "tema": "vyrazy",
+      "tema": "zlomky",
       "podtema": "odmocniny",
       "obtiznost": 1,
       "zadani": "Vypočítejte: $\\sqrt{\\frac{81}{25}}$",
@@ -1016,7 +1016,7 @@
     },
     {
       "id": "t04_08",
-      "tema": "vyrazy",
+      "tema": "zlomky",
       "podtema": "mocniny",
       "obtiznost": 1,
       "zadani": "Které je větší: $2^{6}$ nebo $3^{4}$?",
@@ -1048,7 +1048,7 @@
     },
     {
       "id": "t04_10",
-      "tema": "vyrazy",
+      "tema": "zlomky",
       "podtema": "mocniny",
       "obtiznost": 1,
       "zadani": "Zjednodušte: $5^{2} \\times 5^{3}$",
@@ -1064,7 +1064,7 @@
     },
     {
       "id": "t04_11",
-      "tema": "vyrazy",
+      "tema": "zlomky",
       "podtema": "zakony_mocnin",
       "obtiznost": 2,
       "zadani": "Zjednodušte: $(2^{3})^{4} \\div 2^{6}$",
@@ -1098,7 +1098,7 @@
     },
     {
       "id": "t04_14",
-      "tema": "vyrazy",
+      "tema": "zlomky",
       "podtema": "zakony_mocnin",
       "obtiznost": 2,
       "zadani": "Vypočítejte: $4^{2} + 3^{3} - \\sqrt{49} + 2^{0}$",
@@ -1116,7 +1116,7 @@
     },
     {
       "id": "t04_15",
-      "tema": "vyrazy",
+      "tema": "zlomky",
       "podtema": "odmocniny",
       "obtiznost": 2,
       "zadani": "Obsah čtverce je 169 cm^{2}. Jaký je obvod?",
@@ -1131,7 +1131,7 @@
     },
     {
       "id": "t04_16",
-      "tema": "vyrazy",
+      "tema": "zlomky",
       "podtema": "zakony_mocnin",
       "obtiznost": 2,
       "zadani": "Zjednodušte: $(3 \\times 4)^{2} \\div 6^{2}$",
@@ -1147,7 +1147,7 @@
     },
     {
       "id": "t04_17",
-      "tema": "vyrazy",
+      "tema": "zlomky",
       "podtema": "odmocniny",
       "obtiznost": 2,
       "zadani": "Řešte rovnici: $x^{2} = 225$",
@@ -1198,7 +1198,7 @@
     },
     {
       "id": "t04_20",
-      "tema": "vyrazy",
+      "tema": "zlomky",
       "podtema": "zakony_mocnin",
       "obtiznost": 3,
       "zadani": "Vyjádřete jako zlomek: $2^{-3} + 3^{-2}$",

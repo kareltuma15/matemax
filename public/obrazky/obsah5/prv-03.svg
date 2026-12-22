@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 130" width="300" height="130" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>První tři obrazce: světlý čtverec se stranou 1, 2 a 3 čtverečky a kolem něj tmavý okraj</title>
+  <rect width="300" height="130" fill="#ffffff"/>
+  <rect x="16" y="48" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="34" y="48" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="52" y="48" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="16" y="66" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="34" y="66" width="18" height="18" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="52" y="66" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="16" y="84" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="34" y="84" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="52" y="84" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <text x="43" y="120" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">1. obrazec</text>
+  <rect x="100" y="30" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="118" y="30" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="136" y="30" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="154" y="30" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="100" y="48" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="118" y="48" width="18" height="18" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="136" y="48" width="18" height="18" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="154" y="48" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="100" y="66" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="118" y="66" width="18" height="18" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="136" y="66" width="18" height="18" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="154" y="66" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="100" y="84" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="118" y="84" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="136" y="84" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="154" y="84" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <text x="136" y="120" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">2. obrazec</text>
+  <rect x="198" y="12" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="216" y="12" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="234" y="12" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="252" y="12" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="270" y="12" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="198" y="30" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="216" y="30" width="18" height="18" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="234" y="30" width="18" height="18" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="252" y="30" width="18" height="18" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="270" y="30" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="198" y="48" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="216" y="48" width="18" height="18" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="234" y="48" width="18" height="18" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="252" y="48" width="18" height="18" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="270" y="48" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="198" y="66" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="216" y="66" width="18" height="18" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="234" y="66" width="18" height="18" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="252" y="66" width="18" height="18" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="270" y="66" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="198" y="84" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="216" y="84" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="234" y="84" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="252" y="84" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="270" y="84" width="18" height="18" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <text x="243" y="120" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">3. obrazec</text>
+</svg>

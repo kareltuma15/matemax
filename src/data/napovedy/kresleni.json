@@ -1198,5 +1198,23 @@
   "vysledekNa": [
    "stred"
   ]
+ },
+ "TLS_06": {
+  "svit": [
+   "a",
+   "b",
+   "c"
+  ],
+  "pismena": {
+   "a": "a = 50 cm",
+   "b": "b = 40 cm"
+  },
+  "vzorec": "V = dno · výška vody",
+  "dosazeni": "V = 50 · 40 · 20",
+  "reseni": "V = 40 000 cm³ = 40 l",
+  "vysledek": "40 l vody",
+  "vysledekNa": [
+   "stred"
+  ]
  }
 }

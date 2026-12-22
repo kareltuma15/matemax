@@ -369,7 +369,7 @@ export default function ConstructionMarkCard({ example, cardNumber, total, onRes
   const shownSteps = scene.steps.slice(0, stepShown);
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 flex flex-col gap-4 fade-in-up">
+    <div className="karta-ulohy bg-white rounded-2xl border border-slate-100 shadow-sm p-6 flex flex-col gap-4 fade-in-up">
       {/* Hlavička (v testu ji kreslí test sám) */}
       {!vTestu && <div className="flex items-center gap-2 text-xs">
         <span className="karta-poradi font-semibold text-slate-500 shrink-0">{cardNumber} / {total}</span>
@@ -413,7 +413,7 @@ export default function ConstructionMarkCard({ example, cardNumber, total, onRes
       {notice && <div className="text-xs font-semibold rounded-lg px-3 py-2" style={{ background: "#fef2f2", color: "#991b1b", border: "1px solid #fecaca" }}>{notice}</div>}
 
       {/* Scéna */}
-      <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+      <div className="rounded-xl border border-slate-200 papir bg-white overflow-hidden">
         <svg
           ref={svgRef}
           viewBox={`${vx} ${vy} ${vw} ${vh}`}

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { pragueDateStr } from "@/lib/date";
 import { createClient } from "@supabase/supabase-js";
 import { supabaseAdmin } from "@/lib/supabase-admin";
-import { allExamples as examples } from "@/data/examples";
+import { allExamples } from "@/data/examples";
 import { odhadDitete } from "@/lib/odhad-server";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
@@ -134,7 +134,7 @@ export async function GET(req: NextRequest) {
   const topicStats: Record<string, TopicStat> = {};
 
   if (sm2Cards && sm2Cards.length > 0) {
-    const exampleMap = new Map(examples.map((e) => [e.id, e.tema]));
+    const exampleMap = new Map(allExamples.map((e) => [e.id, e.tema]));
     for (const card of sm2Cards as { example_id: string; ease: number; interval: number }[]) {
       const tema = exampleMap.get(card.example_id);
       if (!tema) continue;

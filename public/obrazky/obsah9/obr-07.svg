@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 124" width="320" height="124" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Světlý čtverec, čtverec s tmavou čtvrtinou vpravo nahoře a čtverec, kde je stejně rozdělená i každá světlá čtvrtina</title>
+  <rect width="320" height="124" fill="#ffffff"/>
+  <rect x="12" y="12" width="84" height="84" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <text x="54" y="114" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">1. obrazec</text>
+  <rect x="118" y="12" width="42" height="42" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="118" y="54" width="42" height="42" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="160" y="54" width="42" height="42" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="160" y="12" width="42" height="42" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <text x="160" y="114" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">2. obrazec</text>
+  <rect x="224" y="12" width="21" height="21" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="224" y="33" width="21" height="21" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="245" y="33" width="21" height="21" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="224" y="54" width="21" height="21" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="224" y="75" width="21" height="21" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="245" y="75" width="21" height="21" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="266" y="54" width="21" height="21" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="266" y="75" width="21" height="21" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="287" y="75" width="21" height="21" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="266" y="12" width="42" height="42" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="245" y="12" width="21" height="21" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="245" y="54" width="21" height="21" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="287" y="54" width="21" height="21" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <text x="266" y="114" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">3. obrazec</text>
+</svg>

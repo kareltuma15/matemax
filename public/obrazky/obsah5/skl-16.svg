@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 326 160" width="326" height="160" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Tři čtverce stojící vedle sebe, zleva od nejmenšího po největší</title>
+  <rect width="326" height="160" fill="#ffffff"/>
+  <g transform="translate(46 28)">
+  <rect x="0" y="52" width="52" height="52" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.7"/>
+  <rect x="52" y="26" width="78" height="78" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.7"/>
+  <rect x="130" y="0" width="104" height="104" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.7"/>
+  <text x="26" y="126.2" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">2 cm</text>
+  <text x="91" y="126.2" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">3 cm</text>
+  <text x="182" y="126.2" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">4 cm</text>
+  </g>
+</svg>

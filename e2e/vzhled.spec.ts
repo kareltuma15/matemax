@@ -43,12 +43,17 @@ test("výběr A–E: po správné odpovědi se odkrývání neukáže", async ({
 test("psaná odpověď: od druhé chyby se otevírá vždy jen další stupeň nápovědy, nakonec řešení (Karel 1. 12. 2026)", async ({ page }) => {
   await page.goto(`/nahled?ids=${psana9.id}`);
   const pole = page.locator("form input").first();
-  await pole.fill("987654");
-  await pole.press("Enter");
+  // první odeslání se pod zátěží ztratí, když stránka ještě neožila (hydratace) – opakovat, dokud karta neodpoví
+  await expect(async () => {
+    await pole.fill("987654", { timeout: 1000 });
+    await pole.press("Enter", { timeout: 1000 });
+    await expect(page.getByText("Ještě ne")).toBeVisible({ timeout: 1500 });
+  }).toPass({ timeout: 20_000 });
   await expect(page.getByTestId("kroky-reseni")).toHaveCount(0);   // po první chybě může zkusit znovu, řešení je zavřené
   await expect(page.getByTestId("napoveda-stupen-1")).toHaveCount(0);
   for (let pokus = 2; pokus <= 6; pokus++) {
     const znovu = page.getByRole("button", { name: /Zkusit znovu/ });
+    await expect(znovu.or(page.getByText("Tentokrát ne")).first()).toBeVisible(); // karta se po odeslání překresluje
     if (!(await znovu.isVisible())) break;
     await znovu.click();
     await pole.fill("987654");

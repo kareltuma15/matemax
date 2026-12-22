@@ -12,6 +12,8 @@ import KrokyReseni from "@/components/KrokyReseni";
 import { temaStyl } from "@/lib/barvy-temat";
 import { useZaznamOdpovedi } from "@/lib/odpovedi-log";
 import NahlasitChybu from "./NahlasitChybu";
+import { useNapoveda, NapovedaPanel, ZadaniSeSvitem } from "./trenink/NapovedaPoKrocich";
+import { svitTex } from "@/lib/napovedy";
 
 /**
  * Úloha s více odpověďmi — dva tvary z CERMAT testů pro 5. třídu:
@@ -29,6 +31,8 @@ interface Props {
   onSkip?: () => void;
   /** Po chybě nabídnout videolekci k tématu (v diagnostice ne). */
   videoHint?: boolean;
+  /** Nápověda po krocích (lib/napovedy.ts): v tréninku ano, v diagnostice a u bosse ne. */
+  napovedaPoKrocich?: boolean;
 }
 
 const DIFFICULTY_BADGE: Record<number, { label: string; bg: string; color: string }> = {
@@ -43,7 +47,7 @@ function Text({ ex, text }: { ex: DBExample; text: string }) {
   return ex.latex ? <MathDisplay tex={text} /> : <MathText text={text} />;
 }
 
-export default function VicOdpovediCard({ example, cardNumber, total, onResult: onResultRodic, onSkip: onSkipRodic, videoHint = false }: Props) {
+export default function VicOdpovediCard({ example, cardNumber, total, onResult: onResultRodic, onSkip: onSkipRodic, videoHint = false, napovedaPoKrocich = false }: Props) {
   // Log odpovědí (čas, odpověď, přeskočení): obalí onResult a onSkip, rodič se volá stejně
   const { onResult, onSkip } = useZaznamOdpovedi(example, onResultRodic, onSkipRodic);
   const podulohy = example.podulohy ?? [];
@@ -54,6 +58,8 @@ export default function VicOdpovediCard({ example, cardNumber, total, onResult: 
   const [vstupy, setVstupy] = useState<string[]>(() => Array(pocet).fill(""));
   const [vybrano, setVybrano] = useState<(number | null)[]>(() => Array(pocet).fill(null));
   const [vyhodnoceno, setVyhodnoceno] = useState<boolean[] | null>(null);
+
+  const napoveda = useNapoveda(example, napovedaPoKrocich);
 
   if (pocet === 0) return null;
 
@@ -79,10 +85,19 @@ export default function VicOdpovediCard({ example, cardNumber, total, onResult: 
       : vstupy.join(" ; ");
   }
 
+  /** Správné odpovědi všech částí (řešení po chybě i poslední stupeň nápovědy). */
+  const vysledek = prirazeni
+    ? prirazeni.polozky.map((p, i) => `${i + 1}–${PISMENA[p.spravna]}`).join(", ")
+    : tvrzeni.length > 0
+      ? tvrzeni.map((t) => (t.pravda ? "ANO" : "NE")).join(", ")
+      : podulohy.map((p, i) => (
+          <span key={i}>{i > 0 && ", "}<Text ex={example} text={p.odpoved} />{p.jednotka ? ` ${p.jednotka}` : ""}</span>
+        ));
+
   const badge = DIFFICULTY_BADGE[example.obtiznost] ?? DIFFICULTY_BADGE[1];
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 flex flex-col gap-4 fade-in-up" data-testid="vic-odpovedi">
+    <div className="karta-ulohy bg-white rounded-2xl border border-slate-100 shadow-sm p-6 flex flex-col gap-4 fade-in-up" data-testid="vic-odpovedi">
       <div className="flex items-center gap-2 text-xs">
         <span className="karta-poradi font-semibold text-slate-500 shrink-0">{cardNumber} / {total}</span>
         <span className="tema-tint tema-text font-semibold px-2 py-0.5 rounded-full text-[11px] min-w-0 truncate" style={temaStyl(example.tema)}>
@@ -99,7 +114,9 @@ export default function VicOdpovediCard({ example, cardNumber, total, onResult: 
       {example.image && <TaskImageView image={example.image} />}
 
       <div className="text-base font-semibold leading-snug" style={{ color: "var(--text-primary)" }}>
-        <Text ex={example} text={example.zadani} />
+        {!example.latex && napoveda.svit.length > 0
+          ? <ZadaniSeSvitem text={example.zadani} svit={napoveda.svit} />
+          : <Text ex={example} text={example.latex ? svitTex(example.zadani, napoveda.svit) : example.zadani} />}
       </div>
 
       {tvrzeni.length > 0 ? (
@@ -117,7 +134,7 @@ export default function VicOdpovediCard({ example, cardNumber, total, onResult: 
                   {["ANO", "NE"].map((popis, j) => {
                     const zvoleno = vybrano[i] === j;
                     const spravna = vyhodnoceno !== null && (t.pravda ? 0 : 1) === j;
-                    let style: React.CSSProperties = { background: "#fff", border: "2px solid #cbd5e1", color: "#334155" };
+                    let style: React.CSSProperties = { background: "#fff", border: "2px solid #cbd5e1", color: "var(--text-primary)" };
                     if (vyhodnoceno !== null && spravna) style = { background: "#16a34a", border: "2px solid #16a34a", color: "#fff" };
                     else if (vyhodnoceno !== null && zvoleno) style = { background: "#dc2626", border: "2px solid #dc2626", color: "#fff" };
                     else if (zvoleno) style = { background: "#2E6DA4", border: "2px solid #2E6DA4", color: "#fff" };
@@ -165,7 +182,7 @@ export default function VicOdpovediCard({ example, cardNumber, total, onResult: 
                     {prirazeni.nabidka.map((_, j) => {
                       const zvoleno = vybrano[i] === j;
                       const spravna = vyhodnoceno !== null && p.spravna === j;
-                      let style: React.CSSProperties = { background: "#fff", border: "2px solid #cbd5e1", color: "#334155" };
+                      let style: React.CSSProperties = { background: "#fff", border: "2px solid #cbd5e1", color: "var(--text-primary)" };
                       if (vyhodnoceno !== null && spravna) style = { background: "#16a34a", border: "2px solid #16a34a", color: "#fff" };
                       else if (vyhodnoceno !== null && zvoleno) style = { background: "#dc2626", border: "2px solid #dc2626", color: "#fff" };
                       else if (zvoleno) style = { background: "#2E6DA4", border: "2px solid #2E6DA4", color: "#fff" };
@@ -237,6 +254,7 @@ export default function VicOdpovediCard({ example, cardNumber, total, onResult: 
           >
             Zkontrolovat
           </button>
+          {napovedaPoKrocich && <NapovedaPanel example={example} napoveda={napoveda} vysledek={vysledek} />}
           {onSkip && (
             <button onClick={onSkip} className="text-xs font-semibold self-center" style={{ color: "#94a3b8" }}>Přeskočit úlohu</button>
           )}
@@ -272,15 +290,7 @@ export default function VicOdpovediCard({ example, cardNumber, total, onResult: 
             <KrokyReseni
               key={example.id}
               example={example}
-              vysledek={
-                prirazeni
-                  ? prirazeni.polozky.map((p, i) => `${i + 1}–${PISMENA[p.spravna]}`).join(", ")
-                  : tvrzeni.length > 0
-                    ? tvrzeni.map((t) => (t.pravda ? "ANO" : "NE")).join(", ")
-                    : podulohy.map((p, i) => (
-                        <span key={i}>{i > 0 && ", "}<Text ex={example} text={p.odpoved} />{p.jednotka ? ` ${p.jednotka}` : ""}</span>
-                      ))
-              }
+              vysledek={vysledek}
             />
           )}
           {videoHint && !vseSpravne && <VideoLessonHint tema={example.tema} podtema={example.podtema} />}

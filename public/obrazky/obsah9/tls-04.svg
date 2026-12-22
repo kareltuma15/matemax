@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 285.9 208.6" width="285.9" height="208.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Trojboký hranol, podstava je pravoúhlý trojúhelník se stranami 3, 4 a 5 cm, délka 10 cm</title>
+  <rect width="285.9" height="208.6" fill="#ffffff"/>
+  <g transform="translate(48.8 175.6)">
+  <polygon points="120,0 227.1,-75.6 107.1,-165.6 0,-90" fill="#A9CBEA" stroke="#0D1B3E" stroke-width="1.7" stroke-linejoin="round"/>
+  <polygon points="0,0 120,0 0,-90" fill="#CFE3F7" stroke="#0D1B3E" stroke-width="1.7" stroke-linejoin="round"/>
+  <line x1="0" y1="0" x2="107.1" y2="-75.6" stroke="#0D1B3E" stroke-width="1.1" stroke-dasharray="4 4"/>
+  <line x1="107.1" y1="-75.6" x2="227.1" y2="-75.6" stroke="#0D1B3E" stroke-width="1.1" stroke-dasharray="4 4"/>
+  <line x1="107.1" y1="-75.6" x2="107.1" y2="-165.6" stroke="#0D1B3E" stroke-width="1.1" stroke-dasharray="4 4"/>
+  <text x="60" y="18" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">4 cm</text>
+  <text x="-24" y="-41" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">3 cm</text>
+  <text x="203.55" y="-29.8" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">10 cm</text>
+  </g>
+</svg>

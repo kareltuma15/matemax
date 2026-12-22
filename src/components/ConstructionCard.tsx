@@ -84,7 +84,7 @@ export default function ConstructionCard({ example, cardNumber, total, onResult:
   // ── Souhrn po dokončení ────────────────────────────────────────────────────
   if (finished) {
     return (
-      <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 flex flex-col gap-4 fade-in-up">
+      <div className="karta-ulohy bg-white rounded-2xl border border-slate-100 shadow-sm p-6 flex flex-col gap-4 fade-in-up">
         <div className="flex flex-col items-center gap-2 text-center">
           <div className="text-4xl">{madeMistake ? "📐" : "🎉"}</div>
           <div className="text-lg font-black" style={{ color: "var(--text-primary)" }}>
@@ -126,7 +126,7 @@ export default function ConstructionCard({ example, cardNumber, total, onResult:
 
   // ── Krok konstrukce ────────────────────────────────────────────────────────
   return (
-    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 flex flex-col gap-4 fade-in-up">
+    <div className="karta-ulohy bg-white rounded-2xl border border-slate-100 shadow-sm p-6 flex flex-col gap-4 fade-in-up">
       {/* Hlavička: pořadí + téma + obtížnost */}
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-2 text-xs">

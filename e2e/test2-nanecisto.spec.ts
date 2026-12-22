@@ -1,11 +1,11 @@
 import { test, expect, type Page } from "@playwright/test";
-import { examples, examples5 } from "../src/data/examples";
+import { allExamples } from "../src/data/examples";
 import type { DBExample } from "../src/types";
 
 // Úlohy z 2. testu nanečisto (Karel 13. 12. 2026, scripts/build-test2-nanecisto.mjs): výsledky přepočítává generátor,
 // tady se hlídá, že je karty v appce uznají a že rýsování jde opravdu sestrojit nástroji (bez odhadu od oka).
 
-const ULOHY = [...examples, ...examples5].filter((e) => /^(P5_)?TN2_/.test(e.id));
+const ULOHY = allExamples.filter((e) => /^(P5_)?TN2_/.test(e.id));
 const uloha = (text: string): DBExample => ULOHY.find((e) => e.zadani.includes(text))!;
 
 test("24 úloh pro 9. třídu a 21 pro 5. třídu, všechny mezi testovými", () => {

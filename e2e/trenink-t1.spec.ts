@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { stejnyTyp, vyberPestre, rozhazTypy, MAX_STEJNY_TYP } from "../src/lib/pestrost";
 import { statTreninku, jeRychla } from "../src/lib/admin2/trenink";
-import { examples, examples5 } from "../src/data/examples";
+import { allExamples, examples, examples5 } from "../src/data/examples";
 import type { Odpoved } from "../src/lib/admin2/uceni";
 
 /**
@@ -11,7 +11,7 @@ import type { Odpoved } from "../src/lib/admin2/uceni";
 
 test.describe("pestrost sady (bez prohlížeče)", () => {
   test("objem kvádru: různé formulace jsou stejný typ, objem a povrch kvádru ne", () => {
-    const id = (x: string) => examples.find((e) => e.id === x)!;
+    const id = (x: string) => allExamples.find((e) => e.id === x)!;
     expect(stejnyTyp(id("GEO_019"), id("GEOB1_06"))).toBe(true);
     expect(stejnyTyp(id("GEO_019"), id("GEO_056"))).toBe(true);
     expect(stejnyTyp(id("GEO_019"), id("GEO_020"))).toBe(false);

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 206 92" width="206" height="92" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Obrazec A je obdélník 3 krát 2 čtverečky, obrazec B je stejný obdélník bez prostředního horního čtverečku</title>
+  <rect width="206" height="92" fill="#ffffff"/>
+  <rect x="12" y="12" width="26" height="26" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="38" y="12" width="26" height="26" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="64" y="12" width="26" height="26" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="12" y="38" width="26" height="26" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="38" y="38" width="26" height="26" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="64" y="38" width="26" height="26" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <text x="51" y="82" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">A</text>
+  <rect x="116" y="12" width="26" height="26" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="168" y="12" width="26" height="26" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="116" y="38" width="26" height="26" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="142" y="38" width="26" height="26" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="168" y="38" width="26" height="26" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <text x="155" y="82" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">B</text>
+</svg>

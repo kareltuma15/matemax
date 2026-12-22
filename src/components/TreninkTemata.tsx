@@ -10,7 +10,8 @@ import { computeDovednostProgress } from "@/lib/levels";
 import { localLoadCards } from "@/lib/storage";
 import { loadGamification } from "@/lib/gamification";
 import { dnesniTrenink } from "@/lib/dnesni-trenink";
-import { examplesFor } from "@/data/examples";
+import { allExamples, examplesFor } from "@/data/examples";
+import { jeMimoTrenink } from "@/data/mimo-trenink";
 import { TEMATA_ORDER, TEMATA_ORDER_5, TEMA_LABELS, type Trida } from "@/types";
 
 interface Props {
@@ -43,7 +44,7 @@ export default function TreninkTemata({ trida, isPremium, onOpenTopic, onStartMi
   useEffect(() => {
     const poradi = (trida === 5 ? TEMATA_ORDER_5 : TEMATA_ORDER) as readonly string[];
     const priklady = examplesFor(trida);
-    const temaUlohy = new Map(priklady.map((e) => [e.id, e.tema]));
+    const temaUlohy = new Map(allExamples.map((e) => [e.id, e.tema]));
     const karty = localLoadCards();
     // Karta s lastQuality -1 = jen připravená diagnostikou, žák na ni ještě neodpověděl
     const zacata = new Set(karty.filter((c) => c.lastQuality >= 0).map((c) => temaUlohy.get(c.exampleId)));
@@ -60,7 +61,7 @@ export default function TreninkTemata({ trida, isPremium, onOpenTopic, onStartMi
         zacato: hotovo > 0 || zacata.has(tema) || (statsT[tema]?.total ?? 0) > 0,
       };
     }));
-    setChyby(karty.filter((c) => c.repetitions > 0 && c.lastQuality <= 2).length);
+    setChyby(karty.filter((c) => c.repetitions > 0 && c.lastQuality <= 2 && !jeMimoTrenink(c.exampleId)).length);
     const dnes = dnesniTrenink(trida, isPremium);
     let diag = false;
     try { diag = localStorage.getItem("matemax-diag-done") === "1"; } catch { /* nic */ }

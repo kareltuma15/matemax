@@ -3774,5 +3774,266 @@
    "ok": "Ano: jedna stěna má 4 cm² a 2 · 2 = 4.",
    "chyba": "Krychle má 6 stejných stěn. Vyděl povrch šesti."
   }
+ },
+ "TLS_01": {
+  "kam": "Spočítej krychličky po sloupcích. Na povrch se dívej postupně ze šesti stran.",
+  "svit": [
+   "slepená z krychliček"
+  ],
+  "zkus": {
+   "otazka": "Sloupec jsou 3 krychličky s hranou 1 cm na sobě. Jaký má povrch?",
+   "moznosti": [
+    "14 cm²",
+    "18 cm²",
+    "12 cm²"
+   ],
+   "spravna": 0,
+   "ok": "4 · 3 kolem a 2 podstavy.",
+   "chyba": "Slepené stěny se nepočítají: kolem 12 a nahoře a dole 2."
+  }
+ },
+ "TLS_02": {
+  "kam": "Rozděl těleso na dva kvádry. Druhá možnost: přední stěna krát hloubka.",
+  "svit": [
+   "ze dvou kvádrů"
+  ],
+  "zkus": {
+   "otazka": "Přední stěna má obsah 10 cm² a těleso je hluboké 4 cm. Jaký má objem?",
+   "moznosti": [
+    "14 cm³",
+    "40 cm³",
+    "80 cm³"
+   ],
+   "spravna": 1,
+   "ok": "Obsah stěny krát hloubka.",
+   "chyba": "Objem je obsah přední stěny krát hloubka: 10 · 4."
+  }
+ },
+ "TLS_03": {
+  "kam": "Představ si roh po vyříznutí: které stěny zmizely a které se nově objevily?",
+  "svit": [
+   "v jednom rohu"
+  ],
+  "zkus": {
+   "otazka": "Z krychle s objemem 27 cm³ vyřízneme krychličku s hranou 1 cm. Jaký objem zbude?",
+   "moznosti": [
+    "24 cm³",
+    "21 cm³",
+    "26 cm³"
+   ],
+   "spravna": 2,
+   "ok": "Krychlička má 1 cm³.",
+   "chyba": "Krychlička s hranou 1 cm má objem 1 cm³."
+  }
+ },
+ "TLS_04": {
+  "kam": "Začni podstavou: je to polovina obdélníku se stranami 3 cm a 4 cm.",
+  "svit": [
+   "pravoúhlý trojúhelník"
+  ],
+  "zkus": {
+   "otazka": "Podstava hranolu má obsah 8 cm², délka je 5 cm. Jaký je objem?",
+   "moznosti": [
+    "40 cm³",
+    "13 cm³",
+    "20 cm³"
+   ],
+   "spravna": 0,
+   "ok": "Obsah podstavy krát délka.",
+   "chyba": "Objem hranolu je obsah podstavy krát délka."
+  }
+ },
+ "TLS_05": {
+  "kam": "Kde jsou krychličky se dvěma obarvenými stěnami: v rohu, na hraně, nebo uprostřed stěny?",
+  "svit": [
+   "celou obarvili"
+  ],
+  "zkus": {
+   "otazka": "Kolik krychliček má obarvené tři stěny?",
+   "moznosti": [
+    "6",
+    "8",
+    "4"
+   ],
+   "spravna": 1,
+   "ok": "Jsou to rohy krychle.",
+   "chyba": "Tři stěny jsou vidět jen v rozích, a rohů je 8."
+  }
+ },
+ "TLS_06": {
+  "kam": "Jeden litr je 1 000 cm³. Voda má tvar kvádru se stejným dnem jako nádoba.",
+  "svit": [
+   "do výšky 20 cm"
+  ],
+  "zkus": {
+   "otazka": "Dno má 1 000 cm² a přilijeme 5 000 cm³ vody. O kolik centimetrů stoupne hladina?",
+   "moznosti": [
+    "o 50 cm",
+    "o 2 cm",
+    "o 5 cm"
+   ],
+   "spravna": 2,
+   "ok": "Objem děleno obsah dna.",
+   "chyba": "Vyděl objem obsahem dna: 5 000 : 1 000."
+  }
+ },
+ "TLS_07": {
+  "kam": "Které stěny po slepení už nejsou na povrchu?",
+  "svit": [
+   "celou stěnou"
+  ],
+  "zkus": {
+   "otazka": "Dvě krychle s hranou 1 cm slepíme stěnou. Jaký povrch má vzniklý kvádr?",
+   "moznosti": [
+    "10 cm²",
+    "12 cm²",
+    "11 cm²"
+   ],
+   "spravna": 0,
+   "ok": "Ze 12 čtverečků dva zmizely.",
+   "chyba": "Slepením zmizí dvě stěny: 12 − 2."
+  }
+ },
+ "TLS_08": {
+  "kam": "Otvorem objem ubude, ale povrch uvnitř přibude. Nezapomeň na dvě díry v krajních stěnách.",
+  "svit": [
+   "skrz celou krychli"
+  ],
+  "zkus": {
+   "otazka": "Otvor 2 cm × 2 cm je dlouhý 5 cm. Jaký obsah mají jeho čtyři stěny?",
+   "moznosti": [
+    "20 cm²",
+    "40 cm²",
+    "10 cm²"
+   ],
+   "spravna": 1,
+   "ok": "Čtyři obdélníky 2 cm × 5 cm.",
+   "chyba": "Každá stěna má 2 · 5 = 10 cm² a jsou čtyři."
+  }
+ },
+ "TLS_09": {
+  "kam": "Od celého povrchu odečti obě podstavy. Zbytek jsou čtyři stejné boční stěny.",
+  "svit": [
+   "312 cm²",
+   "čtvercovou podstavu"
+  ],
+  "zkus": {
+   "otazka": "Čtyři stejné boční stěny mají dohromady 80 cm², hrana podstavy je 4 cm. Jak vysoký je kvádr?",
+   "moznosti": [
+    "20 cm",
+    "10 cm",
+    "5 cm"
+   ],
+   "spravna": 2,
+   "ok": "Jedna stěna má 20 cm², 20 : 4 = 5.",
+   "chyba": "Jedna stěna má 80 : 4 = 20 cm²."
+  }
+ },
+ "TLS_10": {
+  "kam": "Hrana je dvakrát delší. Spočítej povrch i objem obou krychlí, ať nehádáš.",
+  "svit": [
+   "hranu 3 cm",
+   "hranu 6 cm"
+  ],
+  "zkus": {
+   "otazka": "Hranu krychle zvětšíme třikrát. Kolikrát se zvětší obsah jedné stěny?",
+   "moznosti": [
+    "9krát",
+    "3krát",
+    "27krát"
+   ],
+   "spravna": 0,
+   "ok": "Zvětší se obě strany čtverce: 3 · 3.",
+   "chyba": "Stěna je čtverec, zvětší se délka i šířka."
+  }
+ },
+ "TLS_11": {
+  "kam": "Boční stěnu rozděl na tři svislé obdélníky. Všechny míry počítej ve stejných jednotkách.",
+  "svit": [
+   "20 cm",
+   "30 cm",
+   "široké 1 m"
+  ],
+  "zkus": {
+   "otazka": "Kolik litrů je 150 000 cm³?",
+   "moznosti": [
+    "15 l",
+    "150 l",
+    "1 500 l"
+   ],
+   "spravna": 1,
+   "ok": "Litr má 1 000 cm³.",
+   "chyba": "Vyděl tisícem: litr je 1 000 cm³."
+  }
+ },
+ "TLS_12": {
+  "kam": "Nejdřív zjisti hranu malé krychle. Každý řez odkryje nové stěny.",
+  "svit": [
+   "8 stejných krychlí"
+  ],
+  "zkus": {
+   "otazka": "Krychli s hranou 10 cm rozřežeme na 8 stejných krychlí. Jakou mají hranu?",
+   "moznosti": [
+    "1,25 cm",
+    "2 cm",
+    "5 cm"
+   ],
+   "spravna": 2,
+   "ok": "Každá hrana se rozpůlí.",
+   "chyba": "Osm je 2 · 2 · 2, každá hrana se tedy půlí."
+  }
+ },
+ "TLS_13": {
+  "kam": "Představ si kvádr složený ze stejných krychlí: 1 na šířku, 2 na výšku a 3 na délku.",
+  "svit": [
+   "1 : 2 : 3"
+  ],
+  "zkus": {
+   "otazka": "Krychle má objem 64 cm³. Jak dlouhou má hranu?",
+   "moznosti": [
+    "4 cm",
+    "8 cm",
+    "16 cm"
+   ],
+   "spravna": 0,
+   "ok": "4 · 4 · 4 = 64.",
+   "chyba": "Hledej číslo, které třikrát vynásobené dá 64."
+  }
+ },
+ "TLS_14": {
+  "kam": "Výška trojúhelníku rozdělí základnu na dvě stejné části a vznikne pravoúhlý trojúhelník.",
+  "svit": [
+   "základnou 6 dm",
+   "rameny 5 dm"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má přeponu 10 cm a odvěsnu 6 cm. Jak dlouhá je druhá odvěsna?",
+   "moznosti": [
+    "4 cm",
+    "8 cm",
+    "16 cm"
+   ],
+   "spravna": 1,
+   "ok": "100 − 36 = 64 a odmocnina je 8.",
+   "chyba": "Podle Pythagorovy věty: 100 − 36, potom odmocni."
+  }
+ },
+ "TLS_15": {
+  "kam": "Přední stěna je obdélník bez drážky. Objem je její obsah krát 5 cm.",
+  "svit": [
+   "širokou 4 cm",
+   "hlubokou 3 cm"
+  ],
+  "zkus": {
+   "otazka": "Z obdélníku 5 cm × 4 cm vystřihneme obdélník 2 cm × 3 cm. Jaký obsah zbude?",
+   "moznosti": [
+    "20 cm²",
+    "26 cm²",
+    "14 cm²"
+   ],
+   "spravna": 2,
+   "ok": "20 − 6 = 14.",
+   "chyba": "Od celého obdélníku odečti vystřižený: 20 − 6."
+  }
  }
 }

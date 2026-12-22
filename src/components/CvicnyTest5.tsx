@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { examples, examples5 } from "@/data/examples";
+import { allExamples, examples, examples5 } from "@/data/examples";
 import {
   sestavTest5, vyhodnotTest5, jeVyplnena, spravneCasti, bodyCasti, oznaceniCasti,
   TEST5_SEKUND, TEST5_MAX_BODU, TEST5_HISTORIE,
@@ -74,7 +74,7 @@ function nactiRozpracovany(n: Nastaveni, klic = n.rozpracovany): Rozpracovany | 
   try {
     const u = JSON.parse(localStorage.getItem(klic) ?? "null") as Ulozeny | null;
     if (!u || (klic === n.rozpracovany && u.ulozeno && Date.now() - u.ulozeno > ZAHODIT_PO_MS)) return null;
-    const podleId = new Map(n.pool.map((e) => [e.id, e]));
+    const podleId = new Map(allExamples.map((e) => [e.id, e]));
     const ulohy = u.ulohy.map((x) => ({ ...x, casti: x.casti.flatMap((c) => { const ex = podleId.get(c.id); return ex ? [{ ex, body: c.body, typ: c.typ, ...(c.skala ? { skala: c.skala } : {}) }] : []; }) }));
     // rýsování se po obnovení kreslí znovu
     const odpovedi = klic === n.rozpracovany ? Object.fromEntries(Object.entries(u.odpovedi).filter(([, o]) => o.rys === undefined)) : u.odpovedi;

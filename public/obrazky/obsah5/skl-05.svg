@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 136" width="120" height="136" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Obrazec ze čtyř řad čtverečků zarovnaných vlevo: 1, 2, 4 a 1 čtvereček</title>
+  <rect width="120" height="136" fill="#ffffff"/>
+  <rect x="12" y="12" width="24" height="24" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="12" y="36" width="24" height="24" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="36" y="36" width="24" height="24" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="12" y="60" width="24" height="24" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="36" y="60" width="24" height="24" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="60" y="60" width="24" height="24" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="84" y="60" width="24" height="24" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="12" y="84" width="24" height="24" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <text x="60" y="126" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle"></text>
+</svg>

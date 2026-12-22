@@ -6264,5 +6264,506 @@
    "ok": "Ano: dílů je 5 a 500 : 5 = 100.",
    "chyba": "Sečti díly: 2 + 3."
   }
+ },
+ "VPR_01": {
+  "kam": "Petr má x. Jak zapíšeš Janin počet pomocí x?",
+  "svit": [
+   "o 8 více než Petr"
+  ],
+  "zkus": {
+   "otazka": "Eva má x korun, Jan o 5 korun více. Kolik mají dohromady?",
+   "moznosti": [
+    "x + 5",
+    "2x + 10",
+    "2x + 5"
+   ],
+   "spravna": 2,
+   "ok": "x a x + 5 dohromady.",
+   "chyba": "Eva má také x: sečti x a x + 5."
+  }
+ },
+ "VPR_02": {
+  "kam": "Vyjádři nejdřív cenu jedné dětské vstupenky.",
+  "svit": [
+   "o 40 korun levnější",
+   "2 dospělé a 3 děti"
+  ],
+  "zkus": {
+   "otazka": "Sešit stojí x korun, pero o 10 korun méně. Kolik stojí 2 pera?",
+   "moznosti": [
+    "2x − 20",
+    "2x − 10",
+    "x − 20"
+   ],
+   "spravna": 0,
+   "ok": "Obě pera jsou o 10 korun levnější.",
+   "chyba": "Dvě pera: 2 · (x − 10)."
+  }
+ },
+ "VPR_03": {
+  "kam": "Celek je x. Ptá se na zbytek, ne na půjčenou část.",
+  "svit": [
+   "čtvrtinu všech knih",
+   "zbylo"
+  ],
+  "zkus": {
+   "otazka": "V krabici je x bonbonů a snědli jsme třetinu. Kolik zbylo?",
+   "moznosti": [
+    "1/3 x",
+    "2/3 x",
+    "x − 3"
+   ],
+   "spravna": 1,
+   "ok": "Celek bez třetiny jsou dvě třetiny.",
+   "chyba": "Třetina z x je 1/3 x, tu odečti od celku."
+  }
+ },
+ "VPR_04": {
+  "kam": "Vyjádři všechny tři třídy pomocí x. Pozor, 9. C se porovnává s 9. B, ne s 9. A.",
+  "svit": [
+   "dohromady 74 žáků",
+   "než v 9. B"
+  ],
+  "zkus": {
+   "otazka": "V první vázičce je x květin, ve druhé o 5 více než v první, ve třetí o 2 méně než ve druhé. Kolik je jich ve třetí?",
+   "moznosti": [
+    "x − 2",
+    "x + 7",
+    "x + 3"
+   ],
+   "spravna": 2,
+   "ok": "x + 5 − 2 je x + 3.",
+   "chyba": "Třetí se počítá od druhé: x + 5 − 2."
+  }
+ },
+ "VPR_05": {
+  "kam": "Kolik zbude z ceny x, když se sníží o pětinu? Až potom násob pěti.",
+  "svit": [
+   "o pětinu levnější",
+   "5 zlevněných triček"
+  ],
+  "zkus": {
+   "otazka": "Lístek stál x korun a zlevnil o čtvrtinu. Kolik stojí 4 zlevněné lístky?",
+   "moznosti": [
+    "3x",
+    "4x − 1",
+    "3/4 x"
+   ],
+   "spravna": 0,
+   "ok": "Jeden stojí 3/4 x, čtyři stojí 3x.",
+   "chyba": "Jeden zlevněný lístek stojí 3/4 x, vynásob čtyřmi."
+  }
+ },
+ "VPR_06": {
+  "kam": "Kolik třetin knihy Filip přečetl za oba dny? Zbytek musí být 40 stran.",
+  "svit": [
+   "třetinu",
+   "o 10 stran více",
+   "zbývalo 40 stran"
+  ],
+  "zkus": {
+   "otazka": "Z knihy zbývá přečíst polovinu bez 10 stran a to je 50 stran. Kolik stran má kniha?",
+   "moznosti": [
+    "100",
+    "120",
+    "80"
+   ],
+   "spravna": 1,
+   "ok": "Polovina je 60, celá kniha 120.",
+   "chyba": "Polovina knihy je 50 + 10 = 60 stran."
+  }
+ },
+ "VPR_07": {
+  "kam": "Kolik je na parkovišti motorek? Zapiš to pomocí x a pak počítej kola.",
+  "svit": [
+   "o 6 méně než aut",
+   "4 kola",
+   "2 kola"
+  ],
+  "zkus": {
+   "otazka": "Tříkolek je x, kol o 2 více než tříkolek. Kolik koleček mají dohromady?",
+   "moznosti": [
+    "5x + 2",
+    "3x + 4",
+    "5x + 4"
+   ],
+   "spravna": 2,
+   "ok": "3x a k tomu 2 · (x + 2).",
+   "chyba": "Každé kolo má 2 kolečka: 2 · (x + 2) = 2x + 4."
+  }
+ },
+ "VPR_08": {
+  "kam": "Zapiš si částky všech tří pomocí x a teprve potom posuzuj tvrzení.",
+  "svit": [
+   "třikrát více",
+   "o 20 korun méně než Marek"
+  ],
+  "zkus": {
+   "otazka": "Jan má x korun, Petr dvakrát více. O kolik má Petr více než Jan?",
+   "moznosti": [
+    "o x korun",
+    "o 2x korun",
+    "o 2 koruny"
+   ],
+   "spravna": 0,
+   "ok": "2x − x je x.",
+   "chyba": "Odečti: 2x − x."
+  }
+ },
+ "VPR_09": {
+  "kam": "Zapiš delší stranu pomocí x a dosaď do vzorce pro obvod.",
+  "svit": [
+   "o 5 cm delší",
+   "46 cm"
+  ],
+  "zkus": {
+   "otazka": "Kratší strana obdélníku je x, delší x + 2, obvod je 24 cm. Kolik měří kratší strana?",
+   "moznosti": [
+    "11 cm",
+    "5 cm",
+    "6 cm"
+   ],
+   "spravna": 1,
+   "ok": "Obě strany dohromady měří 12, tedy 5 a 7.",
+   "chyba": "Polovina obvodu je 12 = x + x + 2."
+  }
+ },
+ "VPR_10": {
+  "kam": "Počet dospělých zapiš pomocí x. Pak sečti, co zaplatily děti a co dospělí.",
+  "svit": [
+   "o 12 méně než dětí",
+   "2 640 korun"
+  ],
+  "zkus": {
+   "otazka": "Dětí je x, dospělých o 3 méně. Každý dospělý platí 100 korun. Kolik zaplatí dospělí?",
+   "moznosti": [
+    "100x − 3",
+    "97x",
+    "100x − 300"
+   ],
+   "spravna": 2,
+   "ok": "100 · (x − 3) je 100x − 300.",
+   "chyba": "Stovkou se násobí celá závorka: 100 · (x − 3)."
+  }
+ },
+ "VPR_11": {
+  "kam": "Dráha je rychlost krát čas. Druhá část cesty trvala o hodinu kratší dobu.",
+  "svit": [
+   "o hodinu kratší dobu"
+  ],
+  "zkus": {
+   "otazka": "Auto jelo x hodin rychlostí 60 km/h a pak o 2 hodiny déle rychlostí 50 km/h. Kolik kilometrů měří druhá část?",
+   "moznosti": [
+    "50x + 100",
+    "50x + 2",
+    "110x"
+   ],
+   "spravna": 0,
+   "ok": "50 · (x + 2) je 50x + 100.",
+   "chyba": "Druhá část trvala x + 2 hodiny, vynásob ji padesáti."
+  }
+ },
+ "VPR_12": {
+  "kam": "O čtvrtinu více znamená celé x a k tomu čtvrtina z x.",
+  "svit": [
+   "o čtvrtinu více než dívek"
+  ],
+  "zkus": {
+   "otazka": "Hrušek je x, jablek o polovinu více. Kolik je jablek?",
+   "moznosti": [
+    "1/2 x",
+    "3/2 x",
+    "x + 1/2"
+   ],
+   "spravna": 1,
+   "ok": "Celé x a ještě polovina z x.",
+   "chyba": "Přičti polovinu z x, ne číslo 1/2."
+  }
+ },
+ "VPR_13": {
+  "kam": "Modré i zelené zapiš pomocí x. Třetina se bere z modrých, ne z červených.",
+  "svit": [
+   "dvakrát více než červených",
+   "o třetinu méně než modrých"
+  ],
+  "zkus": {
+   "otazka": "Modrých je 30 a zelených o třetinu méně. Kolik je zelených?",
+   "moznosti": [
+    "10",
+    "27",
+    "20"
+   ],
+   "spravna": 2,
+   "ok": "Třetina ze 30 je 10, zbude 20.",
+   "chyba": "O třetinu méně: od 30 odečti 10."
+  }
+ },
+ "VPR_14": {
+  "kam": "Čtvrtina se počítá z nové ceny, ne z původní x.",
+  "svit": [
+   "nová cena snížena o čtvrtinu"
+  ],
+  "zkus": {
+   "otazka": "Cena x vzrostla o polovinu a pak klesla o třetinu. Jaká je teď?",
+   "moznosti": [
+    "x",
+    "7/6 x",
+    "5/6 x"
+   ],
+   "spravna": 0,
+   "ok": "3/2 · 2/3 je 1, cena je znovu x.",
+   "chyba": "Po zdražení je 3/2 x a zbudou z ní dvě třetiny."
+  }
+ },
+ "VPR_15": {
+  "kam": "Bára má x a ještě polovinu z x. Cyril se porovnává s Bárou.",
+  "svit": [
+   "o polovinu více než Adam",
+   "o 200 korun méně než Bára"
+  ],
+  "zkus": {
+   "otazka": "Adam dostal 800 korun, Bára o polovinu více. Kolik dostala Bára?",
+   "moznosti": [
+    "400",
+    "1 200",
+    "1 600"
+   ],
+   "spravna": 1,
+   "ok": "Polovina z 800 je 400, dohromady 1 200.",
+   "chyba": "K celé částce přičti její polovinu."
+  }
+ },
+ "PRA_01": {
+  "kam": "V každé otázce si řekni, co je celek (100 %). Ve druhé otázce celek teprve hledáš.",
+  "zkus": {
+   "otazka": "Dvacet procent ceny je 30 korun. Kolik je celá cena?",
+   "moznosti": [
+    "6 korun",
+    "50 korun",
+    "150 korun"
+   ],
+   "spravna": 2,
+   "ok": "20 % je pětina, celek je 5 · 30.",
+   "chyba": "20 % je pětina celku, násob tedy pěti."
+  }
+ },
+ "PRA_02": {
+  "kam": "O kolik procent se cena změnila, se počítá vždy z původní ceny.",
+  "zkus": {
+   "otazka": "Cena klesla z 200 na 150 korun. O kolik procent?",
+   "moznosti": [
+    "o 25 %",
+    "o 50 %",
+    "o 33 %"
+   ],
+   "spravna": 0,
+   "ok": "Rozdíl 50 je čtvrtina z 200.",
+   "chyba": "Rozdíl 50 porovnej s původní cenou 200."
+  }
+ },
+ "PRA_03": {
+  "kam": "U druhé otázky je 54 víc než 100 %. U třetí najdi, kolik procent závod nedokončilo.",
+  "zkus": {
+   "otazka": "Letos je 60 členů, to je o 20 % více než loni. Kolik bylo loni?",
+   "moznosti": [
+    "48",
+    "50",
+    "72"
+   ],
+   "spravna": 1,
+   "ok": "60 je 120 %, 100 % je tedy 50.",
+   "chyba": "60 je 120 % loňského počtu, vyděl 1,2."
+  }
+ },
+ "PRA_04": {
+  "kam": "Začni vždy jedním procentem: vyděl částku stem.",
+  "zkus": {
+   "otazka": "Kolik je 4 % ze 3 000 korun?",
+   "moznosti": [
+    "12 korun",
+    "750 korun",
+    "120 korun"
+   ],
+   "spravna": 2,
+   "ok": "1 % je 30, čtyři procenta 120.",
+   "chyba": "1 % ze 3 000 je 30, násob čtyřmi."
+  }
+ },
+ "PRA_05": {
+  "kam": "Rozliš, co se mění: někde strana, jinde celý obvod.",
+  "svit": [
+   "20 cm"
+  ],
+  "zkus": {
+   "otazka": "Čtverec má stranu 10 cm. Jaký obvod bude mít, když každou stranu prodloužíme o 20 %?",
+   "moznosti": [
+    "48 cm",
+    "42 cm",
+    "12 cm"
+   ],
+   "spravna": 0,
+   "ok": "Strana 12 cm, obvod 4 · 12.",
+   "chyba": "Nová strana je 12 cm a čtverec má čtyři strany."
+  }
+ },
+ "PRA_06": {
+  "kam": "Zvol si jednoduché rozměry, třeba stranu 10, a porovnej starý a nový obsah.",
+  "zkus": {
+   "otazka": "Stranu čtverce zvětšíme o 50 %. O kolik procent se zvětší obsah?",
+   "moznosti": [
+    "o 50 %",
+    "o 125 %",
+    "o 100 %"
+   ],
+   "spravna": 1,
+   "ok": "1,5 · 1,5 = 2,25, přibylo 125 %.",
+   "chyba": "Obsah se násobí dvakrát: 1,5 · 1,5 = 2,25."
+  }
+ },
+ "PRA_07": {
+  "kam": "U hub se neptají na to, co se ztratilo, ale na to, co zbylo.",
+  "zkus": {
+   "otazka": "Ovoce sušením ztratí 80 % hmotnosti. Kolik zbude z 300 g?",
+   "moznosti": [
+    "240 g",
+    "80 g",
+    "60 g"
+   ],
+   "spravna": 2,
+   "ok": "Zbude 20 % ze 300.",
+   "chyba": "Zbude 100 − 80 = 20 % hmotnosti."
+  }
+ },
+ "PRA_08": {
+  "kam": "Druhá změna se počítá už z nové ceny.",
+  "svit": [
+   "dvakrát změnila"
+  ],
+  "zkus": {
+   "otazka": "Zboží za 500 korun zdražilo o 10 % a pak zlevnilo o 10 %. Kolik stojí?",
+   "moznosti": [
+    "495 korun",
+    "500 korun",
+    "505 korun"
+   ],
+   "spravna": 0,
+   "ok": "550 bez 55 je 495.",
+   "chyba": "Druhých 10 % se bere z 550 korun, ne z 500."
+  }
+ },
+ "PRA_09": {
+  "kam": "Nejdřív spočítej, kolik je dívek a kolik chlapců.",
+  "svit": [
+   "400 žáků",
+   "55 %"
+  ],
+  "zkus": {
+   "otazka": "Ve třídě je 20 žáků a 60 % jsou dívky. O kolik je dívek více než chlapců?",
+   "moznosti": [
+    "o 12",
+    "o 4",
+    "o 8"
+   ],
+   "spravna": 1,
+   "ok": "12 dívek a 8 chlapců.",
+   "chyba": "Dívek je 12, chlapců 8, spočítej rozdíl."
+  }
+ },
+ "PRA_10": {
+  "kam": "Zjisti, jestli hledáš část, nebo celek. V prvních dvou otázkách celek neznáš.",
+  "zkus": {
+   "otazka": "Dvacet procent čísla je 14. Kolik je 50 % tohoto čísla?",
+   "moznosti": [
+    "7",
+    "70",
+    "35"
+   ],
+   "spravna": 2,
+   "ok": "Celé číslo je 70, polovina 35.",
+   "chyba": "Celé číslo je 5 · 14 = 70, vezmi polovinu."
+  }
+ },
+ "PRA_11": {
+  "kam": "Zjisti nejdřív hodinovou mzdu nebo celou mzdu, teprve potom počítej procenta.",
+  "svit": [
+   "150 korun"
+  ],
+  "zkus": {
+   "otazka": "Hodinová mzda 200 korun se zvýší o 5 %. Kolik je to za 10 hodin?",
+   "moznosti": [
+    "2 100 korun",
+    "2 005 korun",
+    "2 500 korun"
+   ],
+   "spravna": 0,
+   "ok": "210 korun za hodinu, za deset hodin 2 100.",
+   "chyba": "Nová hodinová mzda je 210 korun."
+  }
+ },
+ "PRA_12": {
+  "kam": "Zvol si cenu jednoho kusu, třeba 100 korun, a porovnej, co zaplatíš a co ušetříš.",
+  "svit": [
+   "z celkové ceny"
+  ],
+  "zkus": {
+   "otazka": "Vezmi 3 kusy, zaplať 2. Jakou část ceny ušetříš?",
+   "moznosti": [
+    "polovinu",
+    "třetinu",
+    "čtvrtinu"
+   ],
+   "spravna": 1,
+   "ok": "Neplatíš jeden kus ze tří.",
+   "chyba": "Ušetříš jeden kus ze tří."
+  }
+ },
+ "PRA_13": {
+  "kam": "Jedno procento z nádrže je 6 litrů. Ve třetí otázce se čtvrtina bere jen z vody, která v nádrži je.",
+  "svit": [
+   "600 litrů"
+  ],
+  "zkus": {
+   "otazka": "V nádrži na 200 litrů je 40 % vody. Kolik litrů chybí do plné?",
+   "moznosti": [
+    "80 litrů",
+    "60 litrů",
+    "120 litrů"
+   ],
+   "spravna": 2,
+   "ok": "Chybí 60 % z 200.",
+   "chyba": "Chybí 100 − 40 = 60 %."
+  }
+ },
+ "PRA_14": {
+  "kam": "Procenta otázek počítej z 80. Jana se ale porovnává s Evou.",
+  "svit": [
+   "80 otázek",
+   "60 z nich"
+  ],
+  "zkus": {
+   "otazka": "Test má 50 otázek a 30 bylo správně. Kolik procent to je?",
+   "moznosti": [
+    "60 %",
+    "30 %",
+    "80 %"
+   ],
+   "spravna": 0,
+   "ok": "30 : 50 = 0,6.",
+   "chyba": "Vyděl část celkem: 30 : 50."
+  }
+ },
+ "PRA_15": {
+  "kam": "Zvol si za neznámé číslo 100. Pak změnu rovnou vidíš v procentech.",
+  "zkus": {
+   "otazka": "Číslo vynásobíme dvěma. O kolik procent se zvětší?",
+   "moznosti": [
+    "o 200 %",
+    "o 100 %",
+    "o 2 %"
+   ],
+   "spravna": 1,
+   "ok": "Ze 100 bude 200, přibylo 100.",
+   "chyba": "Ze 100 bude 200. Ptáme se, kolik přibylo."
+  }
  }
 }

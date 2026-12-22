@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 52" width="360" height="52" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Šňůrka korálků: tři modré, dva červené, jeden bílý a znovu od začátku</title>
+  <rect width="360" height="52" fill="#ffffff"/>
+  <line x1="6" y1="26" x2="354" y2="26" stroke="#0D1B3E" stroke-width="2"/>
+  <circle cx="29" cy="26" r="10" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.5"/>
+  <circle cx="52" cy="26" r="10" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.5"/>
+  <circle cx="75" cy="26" r="10" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.5"/>
+  <circle cx="98" cy="26" r="10" fill="#E4572E" stroke="#0D1B3E" stroke-width="1.5"/>
+  <circle cx="121" cy="26" r="10" fill="#E4572E" stroke="#0D1B3E" stroke-width="1.5"/>
+  <circle cx="144" cy="26" r="10" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.5"/>
+  <circle cx="167" cy="26" r="10" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.5"/>
+  <circle cx="190" cy="26" r="10" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.5"/>
+  <circle cx="213" cy="26" r="10" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.5"/>
+  <circle cx="236" cy="26" r="10" fill="#E4572E" stroke="#0D1B3E" stroke-width="1.5"/>
+  <circle cx="259" cy="26" r="10" fill="#E4572E" stroke="#0D1B3E" stroke-width="1.5"/>
+  <circle cx="282" cy="26" r="10" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.5"/>
+  <circle cx="305" cy="26" r="10" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.5"/>
+  <circle cx="328" cy="26" r="10" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 144" width="224" height="144" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Obdélník ze šesti stejných čtverců ve dvou řadách po třech</title>
+  <rect width="224" height="144" fill="#ffffff"/>
+  <g transform="translate(46 28)">
+  <rect x="0" y="0" width="44" height="44" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.7"/>
+  <rect x="0" y="44" width="44" height="44" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.7"/>
+  <rect x="44" y="0" width="44" height="44" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.7"/>
+  <rect x="44" y="44" width="44" height="44" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.7"/>
+  <rect x="88" y="0" width="44" height="44" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.7"/>
+  <rect x="88" y="44" width="44" height="44" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.7"/>
+
+  </g>
+</svg>

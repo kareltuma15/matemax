@@ -4,7 +4,7 @@
  * (bez kryptografie a prohlížeče): ověření podpisu je v doporuceni-server.ts, tady jen kontrola dat,
  * popisky a sestavení doporučené sady. Neznámé klíče témat a dovedností se tiše vynechají.
  */
-import { DOVEDNOSTI } from "./dovednosti";
+import { kdeCvicit, nazevDovednosti, znamaDovednost } from "./dovednosti";
 import { TEMA_LABELS, TEMATA_ORDER, TEMATA_ORDER_5, type Trida } from "@/types";
 
 export type Jistota = "jiste" | "zlepsuje" | "doladit" | "zhorsilo" | "klopyta" | "zatim1" | "nebylo";
@@ -56,9 +56,12 @@ export function normalizujDoporuceni(raw: unknown): Doporuceni | null {
     if (typeof x.k !== "string" || !poradi.includes(x.k) || x.k === "souhrnne") continue;
     const pts = Number(x.pts), max = Number(x.max);
     if (!Number.isFinite(pts) || !Number.isFinite(max) || max <= 0 || pts < 0) continue;
-    const s = typeof x.s === "string" && (DOVEDNOSTI[x.k] ?? []).some((d) => d.klic === x.s) ? x.s : undefined;
+    const s = typeof x.s === "string" && znamaDovednost(x.k, x.s) ? x.s : undefined;
     const j = JISTOTY.includes(x.j as Jistota) ? (x.j as Jistota) : "doladit";
-    top.push({ k: x.k, ...(s ? { s } : {}), pts: Math.min(pts, max), max, j });
+    // Mocniny a odmocniny se dnes cvičí u zlomků (Vyhodnocení testů je dál posílá pod výrazy)
+    const kde = s ? kdeCvicit(x.k, s) : null;
+    const presun = kde && kde.tema !== x.k ? { k: kde.tema, s: kde.dovednosti[0] } : { k: x.k, ...(s ? { s } : {}) };
+    top.push({ ...presun, pts: Math.min(pts, max), max, j });
   }
   if (top.length === 0) return null;
   return {
@@ -70,7 +73,7 @@ export function normalizujDoporuceni(raw: unknown): Doporuceni | null {
 
 export function nazevTematu(t: Pick<DoporuceneTema, "k" | "s">): string {
   const tema = TEMA_LABELS[t.k] ?? t.k;
-  const dov = t.s ? DOVEDNOSTI[t.k]?.find((d) => d.klic === t.s)?.nazev : undefined;
+  const dov = t.s ? nazevDovednosti(t.k, t.s) : undefined;
   return dov ? `${tema}: ${dov}` : tema;
 }
 
@@ -143,7 +146,8 @@ export function sestavDoporucenouSadu(
   volna.forEach((t, i) => {
     let pool = ulohy.filter((u) => u.tema === t.k && !vybrane.has(u.id));
     if (t.s) {
-      const jenDovednost = pool.filter((u) => dovednostUlohy(u) === t.s);
+      const kde = kdeCvicit(t.k, t.s).dovednosti;
+      const jenDovednost = pool.filter((u) => kde.includes(dovednostUlohy(u) ?? ""));
       if (jenDovednost.length >= pocty[i]) pool = jenDovednost;
     }
     const cil = cilovaObtiznost(t.pts, t.max);

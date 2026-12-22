@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 188" width="224" height="188" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Čtverec rozdělený svislými čarami na čtyři stejné pruhy</title>
+  <rect width="224" height="188" fill="#ffffff"/>
+  <g transform="translate(46 28)">
+  <rect x="0" y="0" width="33" height="132" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.7"/>
+  <rect x="33" y="0" width="33" height="132" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.7"/>
+  <rect x="66" y="0" width="33" height="132" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.7"/>
+  <rect x="99" y="0" width="33" height="132" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.7"/>
+
+  </g>
+</svg>
