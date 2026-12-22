@@ -62,7 +62,7 @@ function prehled(konec){const p=[],put=(j,a)=>{const o=misto(j);a.slice(0,40).fo
 // ── karta: jedno místo, jedna věta, jedna věc na vyzkoušení ──
 const t5=(a,b)=>tr===9?a:b;
 const LIST=()=>{const U=UL[tr],p=pas();return[
- {bg:["#8FD3FF","#E9F7FF"],h:`<div class="tr"><button data-tr="9">9. třída</button><button data-tr="5">5. třída</button></div><h1 style="margin-top:14px">Matika na přijímačky, které rozumíš.</h1><p class="po">Deset minut denně. Hexík ti příklady kreslí a rodiče vidí, jak se zlepšuješ.</p><p class="zb">Do přijímaček zbývá <b>${dny()} dní</b>.</p>`,d:"Zkusit první příklad"},
+ {bg:["#8FD3FF","#E9F7FF"],h:`<div class="tr"><button data-tr="9">9. třída</button><button data-tr="5">5. třída</button></div><h1 style="margin-top:14px">Matika na přijímačky, které rozumíš.</h1><p class="po">Deset minut denně. Hexík ti příklady kreslí a rodiče vidí, jak se zlepšuješ.</p><p class="zb">Do přijímaček zbývá <b>${dny()} dní</b>.</p><div class="dvoj"><button class="tl go" data-reg>Začít zdarma</button><button class="tl bi" data-prihl>Přihlásit se</button></div>`,d:"Nejdřív zkusit příklad →"},
  {bg:["#7CCBFF","#DDF6E8"],h:`<h2>${U.ot}</h2><p class="po">Klepni na odpověď. Kostky ti ji ukážou.</p><div class="ov moz" id="moz">${U.m.map(x=>`<button data-v="${x}">${x}</button>`).join("")}</div><div class="re" id="re" aria-live="polite"></div>`},
  {bg:["#A9A4FF","#ECEBFF"],h:`<h2>Trénuješ to, co ti zatím nejde.</h2><p class="po">${t5("9 témat z testu CERMAT, přes 1 300 úloh ve třech úrovních.","8 okruhů z testu pro páťáky, tři úrovně.")}</p><div class="ov vol dl" id="tem">${TEM[tr].map((x,i)=>`<button data-tema="${i}" aria-pressed="${!i}">${x[0]}</button>`).join("")}</div>`},
  {bg:["#62BDF0","#DDF3FF"],h:`<h2>Víš, na kolik bodů máš.</h2><p class="po">${t5("70 minut a 16 úloh","70 minut a 14 úloh")} jako u přijímaček. Potom odhad bodů z 50.</p><div class="ov vol" id="mes"><button>Začátek</button><button>Po měsíci</button><button>Před testem</button></div><p class="zb">Ukázka, jak může odhad růst. A 9. ledna je test nanečisto z domova, 199 Kč.</p>`},
@@ -102,10 +102,10 @@ function snimek(){const vh=innerHeight,u=Math.min(7,scrollY/(KROK*vh)),i=Math.ro
 setInterval(()=>{if(samo&&!klid&&!document.hidden&&akt===2&&Math.abs(scrollY-Y(2))<innerHeight*.2)dejT((tema+1)%TEM[tr].length)},2800);
 function dejT(i){tema=i;oznac();zm(2);if(mob()){const b=$$("#tem button")[i];$("#tem").scrollTo({left:b.offsetLeft-50,behavior:klid?"auto":"smooth"})}}
 // ── registrace ──
-let regje=false,cim=0;
-function registrace(j){regje=j;document.body.classList.toggle("r",j);$("#reg").classList.toggle("je",j);$("#form").hidden=false;$("#hotovo").hidden=true;cim=0;souh();$("#regT").textContent=tr+". třída";
+let regje=false,cim=0,prihl=false;
+function registrace(j,p=false){regje=j;$(".rf").scrollTop=0;prihl=p;document.body.classList.toggle("r",j);$("#reg").classList.toggle("je",j);$("#form").hidden=false;$("#hotovo").hidden=true;cim=0;souh();$("#regT").textContent=tr+". třída";
  if(j){const r=$("#regs").getBoundingClientRect(),cv=$("#svet").clientHeight,o=[0,60,0];svet?.vynut({...na(tvar(i=>{const a=i*2.39996,q=7.6+(i%7)*.5;return[Math.cos(a)*q,(i/N)*13+.6,Math.sin(a)*q,[Z,F,T,K,B][i%5],.45+(i%4)*.13]},{toci:.4,pitch:.14,hex:{p:[0,3.4,0],s:3}}),o),od:0,do:0,ram:{x:0,y:0,w:r.width/innerWidth,h:r.height/cv}});svet?.reaguj("mavani");$("#zavri").focus({preventScroll:true})}else svet?.vynut(null)}
-function souh(){$("#souh").classList.toggle("ted",!!cim);$("#souhT").textContent=cim?"Poslední věc: než účet vytvoříme, potřebujeme tvůj souhlas s":"Před vytvořením účtu se tě zeptáme na souhlas s";$("#vytvor").textContent=cim?"Souhlasím a vytvořit účet":"Vytvořit účet"}
+function souh(){$("#souh").classList.toggle("ted",!!cim);$("#souhT").textContent=cim?"Poslední věc: než účet vytvoříme, potřebujeme tvůj souhlas s":"Před vytvořením účtu se tě zeptáme na souhlas s";$("#vytvor").textContent=prihl?"Přihlásit se":cim?"Souhlasím a vytvořit účet":"Vytvořit účet";$("#reg").classList.toggle("p",prihl);$("#regH").textContent=prihl?"Vítej zpátky":"Účet zdarma";$("#prepT").textContent=prihl?"Ještě nemáš účet?":"Už máš účet?";$("#prep").textContent=prihl?"Začít zdarma":"Přihlásit se"}
 const HX={9:["ohnivy",4,{hlava:"ksiltovka",oci:"slunecni"}],5:["dracek",4,{oci:"hvezdicky"}]},SAT=[["klasik",3,{}],["dracek",4,{}],["zlaty",4,{hlava:"koruna"}],["neon",4,{krk:"retez"}]];
 function trida(n){tr=n;volba=0;krok=-1;tema=0;samo=true;try{localStorage.setItem("mm-navrh-trida",tr)}catch{}postav();svet?.oblec(...HX[tr]);svet?.reaguj("pirueta");svet?.vlna(1)}
 document.addEventListener("click",e=>{const b=e.target.closest("button,a");if(!b)return;if(b.matches("[data-nic]"))e.preventDefault();if(b.matches(".logo")){e.preventDefault();jdi(0)}
@@ -118,8 +118,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("button,a");if(!b
  if(v==="sat"){$$("#sat button").forEach(x=>x.setAttribute("aria-pressed",x===b));svet?.oblec(...SAT[i]);svet?.reaguj("pirueta");svet?.vlna(1.2);svet?.konfety()}
  if(v==="duk"){duk=i;oznac();zm(5);svet?.reaguj(i?"jasot":"poskok");if(i)svet?.konfety()}
  if(v==="plan"){plan=i;oznac();zm(6);svet?.reaguj("poskok")}
- if(b.matches("[data-reg]"))registrace(true);
- if(D.krok){if(!cim){cim=1;souh();$("#souh").scrollIntoView({block:"center",behavior:"smooth"})}else if(b.id==="vytvor"){$("#form").hidden=true;$("#hotovo").hidden=false;svet?.konfety();svet?.reaguj("radost")}}
+ if(b.matches("[data-reg]"))registrace(true);if(b.matches("[data-prihl]"))registrace(true,true);if(b.id==="prep"){prihl=!prihl;cim=0;souh();$(".rf").scrollTop=0}
+ if(D.krok&&!prihl){if(!cim){cim=1;souh();$("#souh").scrollIntoView({block:"center",behavior:"smooth"})}else if(b.id==="vytvor"){$("#form").hidden=true;$("#hotovo").hidden=false;svet?.konfety();svet?.reaguj("radost")}}
  if(b.id==="zavri"||b.id==="zpet2")registrace(false);if(b.id==="zmen"){trida(tr===9?5:9);$("#regT").textContent=tr+". třída"}});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&regje)registrace(false)});
 if(window.umi3D?.()){try{svet=vytvorSvet($("#svet"),{ostrovy:ostrovy(),oddal:.75});svet.oblec(...HX[tr])}catch(e){console.error(e);svet=null}}
