@@ -5,7 +5,7 @@
  * Výpočet je čistá funkce nad daty, která appka už má (SM-2 karty, statistiky, diagnostika, testy, Sbírka).
  * Testováno v e2e/odznaky.spec.ts.
  */
-import { examplesFor } from "@/data/examples";
+import { allExamples, examplesFor } from "@/data/examples";
 import { TEMATA_ORDER, TEMATA_ORDER_5, temaLabel, type DBExample, type SM2Card, type Trida } from "@/types";
 import { dovednostUlohy, TESTOVE } from "./dovednosti";
 
@@ -82,7 +82,8 @@ function sklon(n: number, a: string, b: string, c: string) { return n === 1 ? a 
 
 export function stavOdznaku(v: VstupOdznaku): StavMedaile[] {
   const priklady = examplesFor(v.trida);
-  const podleId = new Map<string, DBExample>(priklady.map((e) => [e.id, e]));
+  // I úlohy mimo trénink: co žák jednou vyřešil, to se mu do medaile počítá dál
+  const podleId = new Map<string, DBExample>(allExamples.filter((e) => e.tema.startsWith("p5_") === (v.trida === 5)).map((e) => [e.id, e]));
   const spravne = v.karty.filter(SPRAVNE).map((c) => podleId.get(c.exampleId)).filter((e): e is DBExample => !!e);
   const out: StavMedaile[] = [];
 

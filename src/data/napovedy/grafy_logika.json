@@ -2714,5 +2714,467 @@
    "ok": "Ano: 100 − 50 − 30 = 20.",
    "chyba": "Sečti známé části a odečti je od 100 %."
   }
+ },
+ "GTN_01": {
+  "kam": "Druhé tvrzení mluví o celém týdnu, třetí o průměru. Připrav si součet všech dnů.",
+  "zkus": {
+   "otazka": "Za týden se prodalo 50 lístků, v pátek 10. Kolik procent to je?",
+   "moznosti": [
+    "10 %",
+    "5 %",
+    "20 %"
+   ],
+   "spravna": 2,
+   "ok": "10 : 50 = 0,2.",
+   "chyba": "Část vyděl celkem: 10 : 50."
+  }
+ },
+ "GTN_02": {
+  "kam": "Rozdíl teplot přes nulu: kolik stupňů je k nule a kolik od ní dál?",
+  "zkus": {
+   "otazka": "Ráno bylo −3 °C, v poledne 4 °C. O kolik stupňů se oteplilo?",
+   "moznosti": [
+    "o 7",
+    "o 1",
+    "o 4"
+   ],
+   "spravna": 0,
+   "ok": "3 stupně k nule a 4 nad ni.",
+   "chyba": "K nule jsou to 3 stupně a pak ještě 4."
+  }
+ },
+ "GTN_03": {
+  "kam": "Celek je 200 žáků. Kolik žáků je jedno procento?",
+  "svit": [
+   "200 žáků"
+  ],
+  "zkus": {
+   "otazka": "Kolik žáků je 15 % ze 300?",
+   "moznosti": [
+    "15",
+    "45",
+    "20"
+   ],
+   "spravna": 1,
+   "ok": "1 % jsou 3 žáci, 15 · 3 = 45.",
+   "chyba": "1 % ze 300 jsou 3 žáci."
+  }
+ },
+ "GTN_04": {
+  "kam": "Nejdřív sečti řádky i sloupce tabulky. U poměru si hlídej pořadí.",
+  "zkus": {
+   "otazka": "Prodalo se 30 velkých a 10 malých porcí. Jaký je poměr velkých a malých?",
+   "moznosti": [
+    "1 : 3",
+    "3 : 4",
+    "3 : 1"
+   ],
+   "spravna": 2,
+   "ok": "Pořadí odpovídá otázce.",
+   "chyba": "Velké jsou v otázce první: 30 : 10."
+  }
+ },
+ "GTN_05": {
+  "kam": "Sloupce říkají, kolik žáků má daný počet sourozenců. U posledního tvrzení musíš násobit.",
+  "zkus": {
+   "otazka": "Dva žáci mají po 3 sourozencích a čtyři po jednom. Kolik sourozenců je to dohromady?",
+   "moznosti": [
+    "10",
+    "6",
+    "4"
+   ],
+   "spravna": 0,
+   "ok": "2 · 3 + 4 · 1 = 10.",
+   "chyba": "Násob počet žáků počtem sourozenců: 2 · 3 + 4 · 1."
+  }
+ },
+ "GTN_06": {
+  "kam": "Chybějící část dopočítej do 100 %. Jedno procento rozpočtu je 240 korun.",
+  "svit": [
+   "24 000 korun"
+  ],
+  "zkus": {
+   "otazka": "V grafu je 50 %, 20 % a 18 %. Kolik procent chybí?",
+   "moznosti": [
+    "22 %",
+    "12 %",
+    "88 %"
+   ],
+   "spravna": 1,
+   "ok": "Do 100 chybí 12.",
+   "chyba": "Sečti známé části a odečti od 100."
+  }
+ },
+ "GTN_07": {
+  "kam": "Průměrná známka: každou známku násob počtem žáků, sečti a vyděl počtem všech.",
+  "zkus": {
+   "otazka": "Dva žáci mají jedničku a dva trojku. Jaký je průměr?",
+   "moznosti": [
+    "4",
+    "1,5",
+    "2"
+   ],
+   "spravna": 2,
+   "ok": "Součet 8 vydělíme čtyřmi.",
+   "chyba": "Součet známek je 2 · 1 + 2 · 3 = 8, žáci jsou 4."
+  }
+ },
+ "GTN_08": {
+  "kam": "O kolik se tržba změnila, se porovnává vždy s předchozí hodnotou.",
+  "zkus": {
+   "otazka": "Tržba vzrostla z 30 na 45. O jakou část?",
+   "moznosti": [
+    "o polovinu",
+    "o třetinu",
+    "o 45 %"
+   ],
+   "spravna": 0,
+   "ok": "Nárůst 15 je polovina ze 30.",
+   "chyba": "Nárůst 15 porovnej s původními 30."
+  }
+ },
+ "GTN_09": {
+  "kam": "Víš, kolik dětí má červená družina a kolik je to procent. Z toho zjisti celek.",
+  "svit": [
+   "30 dětí"
+  ],
+  "zkus": {
+   "otazka": "Dvacet procent dětí je 8. Kolik je všech dětí?",
+   "moznosti": [
+    "28",
+    "40",
+    "16"
+   ],
+   "spravna": 1,
+   "ok": "20 % je pětina, 5 · 8 = 40.",
+   "chyba": "20 % je pětina celku, násob pěti."
+  }
+ },
+ "GTN_10": {
+  "kam": "Doplň obě chybějící čísla: vyjdi z řádku Celkem.",
+  "svit": [
+   "chybějí dva údaje"
+  ],
+  "zkus": {
+   "otazka": "Celkem jelo 50 mužů, v prvním vlaku 18. Kolik jich bylo ve druhém?",
+   "moznosti": [
+    "68",
+    "42",
+    "32"
+   ],
+   "spravna": 2,
+   "ok": "50 − 18 = 32.",
+   "chyba": "Od celku odečti první vlak."
+  }
+ },
+ "GTN_11": {
+  "kam": "Z průměru zjisti součet bodů všech čtyř družstev. Pak dopočítej Orly.",
+  "svit": [
+   "průměrně 50 bodů"
+  ],
+  "zkus": {
+   "otazka": "Průměr tří čísel je 20. Dvě z nich jsou 15 a 25. Jaké je třetí?",
+   "moznosti": [
+    "20",
+    "30",
+    "60"
+   ],
+   "spravna": 0,
+   "ok": "Součet je 60 a 60 − 40 = 20.",
+   "chyba": "Součet tří čísel je 3 · 20 = 60."
+  }
+ },
+ "GTN_12": {
+  "kam": "Počítej s dobou jízdy v minutách a převeď ji na hodinu.",
+  "zkus": {
+   "otazka": "Vlak ujel 20 km za 15 minut. Jaká je jeho průměrná rychlost?",
+   "moznosti": [
+    "60 km/h",
+    "80 km/h",
+    "300 km/h"
+   ],
+   "spravna": 1,
+   "ok": "Do hodiny se 15 minut vejde čtyřikrát.",
+   "chyba": "Hodina má čtyři čtvrthodiny: 4 · 20 km."
+  }
+ },
+ "GTN_13": {
+  "kam": "Procenta patří pokaždé k jinému celku. Spočítej nejdřív počty žáků.",
+  "zkus": {
+   "otazka": "Ze 100 žáků chodí na kroužek 50 % a ze 300 žáků 10 %. Kolik žáků to je dohromady?",
+   "moznosti": [
+    "240",
+    "60",
+    "80"
+   ],
+   "spravna": 2,
+   "ok": "50 + 30 = 80.",
+   "chyba": "Spočítej každou skupinu zvlášť: 50 a 30."
+  }
+ },
+ "GTN_14": {
+  "kam": "Změna je dvakrát stejně velká, ale celek, ze kterého se počítá, je pokaždé jiný.",
+  "zkus": {
+   "otazka": "Počet klesl ze 40 na 30. O kolik procent?",
+   "moznosti": [
+    "o 25 %",
+    "o 10 %",
+    "o 33 %"
+   ],
+   "spravna": 0,
+   "ok": "10 ze 40 je čtvrtina.",
+   "chyba": "Pokles 10 porovnej s původními 40."
+  }
+ },
+ "GTN_15": {
+  "kam": "Cena tarifu = měsíční částka + cena za minuty. Dosaď počty minut z tvrzení.",
+  "zkus": {
+   "otazka": "Tarif stojí 150 Kč a 3 Kč za minutu. Kolik stojí 50 minut?",
+   "moznosti": [
+    "153 Kč",
+    "300 Kč",
+    "450 Kč"
+   ],
+   "spravna": 1,
+   "ok": "150 + 3 · 50 = 300.",
+   "chyba": "K měsíční částce přičti 3 · 50."
+  }
+ },
+ "OBR_01": {
+  "kam": "Každý kříž má jeden čtvereček uprostřed a čtyři stejně dlouhá ramena.",
+  "svit": [
+   "každé rameno"
+  ],
+  "zkus": {
+   "otazka": "Hvězda má střed a 3 ramena po 5 čtverečcích. Kolik má čtverečků?",
+   "moznosti": [
+    "15",
+    "8",
+    "16"
+   ],
+   "spravna": 2,
+   "ok": "3 · 5 a ještě střed.",
+   "chyba": "K ramenům přičti střed: 3 · 5 + 1."
+  }
+ },
+ "OBR_02": {
+  "kam": "Zvlášť sleduj světlý čtverec a zvlášť rámeček. O kolik tmavých přibude v každém kroku?",
+  "svit": [
+   "rámečkem"
+  ],
+  "zkus": {
+   "otazka": "Řada začíná 5, 8, 11. Kolikáté číslo je 20?",
+   "moznosti": [
+    "šesté",
+    "páté",
+    "sedmé"
+   ],
+   "spravna": 0,
+   "ok": "Od 5 do 20 je pět kroků po 3.",
+   "chyba": "Od prvního čísla je to 15 : 3 = 5 kroků, a první číslo už tam je."
+  }
+ },
+ "OBR_03": {
+  "kam": "Kolik čtverečků přibude, když ke schodům přidáš novou dolní řadu?",
+  "zkus": {
+   "otazka": "Kolik je 1 + 2 + 3 + 4 + 5?",
+   "moznosti": [
+    "10",
+    "15",
+    "25"
+   ],
+   "spravna": 1,
+   "ok": "Pět řad schodů má 15 čtverečků.",
+   "chyba": "Sčítej postupně: 1, 3, 6, 10, 15."
+  }
+ },
+ "OBR_04": {
+  "kam": "Porovnej dva sousední obrazce: kde čtverečky přibyly a kolik jich je?",
+  "zkus": {
+   "otazka": "První obrazec má 4 čtverečky a vždy přibudou 2. Kolik jich má 6. obrazec?",
+   "moznosti": [
+    "16",
+    "12",
+    "14"
+   ],
+   "spravna": 2,
+   "ok": "Od 1. do 6. obrazce je pět kroků.",
+   "chyba": "Kroků je o jeden méně než obrazců: 4 + 5 · 2."
+  }
+ },
+ "OBR_05": {
+  "kam": "Kolik řad má obrazec a kolik čtverečků je v jedné řadě? Porovnej to s jeho pořadím.",
+  "zkus": {
+   "otazka": "Obdélník má 4 řady po 6 čtverečcích se stranou 1 cm. Jaký má obvod?",
+   "moznosti": [
+    "20 cm",
+    "24 cm",
+    "10 cm"
+   ],
+   "spravna": 0,
+   "ok": "2 · 4 + 2 · 6 = 20.",
+   "chyba": "Obvod není počet čtverečků: sečti strany 4, 6, 4, 6."
+  }
+ },
+ "OBR_06": {
+  "kam": "Světlé čtverečky tvoří čtverec. Tmavé jsou dva pruhy, které mají společný roh.",
+  "zkus": {
+   "otazka": "Čtverec 5 × 5 má vpravo a dole pruh z tmavých čtverečků. Kolik jich je?",
+   "moznosti": [
+    "10",
+    "11",
+    "12"
+   ],
+   "spravna": 1,
+   "ok": "Dva pruhy po pěti a roh.",
+   "chyba": "Dva pruhy po 5 a jeden čtvereček v rohu."
+  }
+ },
+ "OBR_07": {
+  "kam": "Z jednoho světlého čtverce vzniknou tři světlé a jeden tmavý.",
+  "svit": [
+   "na čtyři stejné"
+  ],
+  "zkus": {
+   "otazka": "V obrazci je 5 světlých čtverců a každý se rozdělí stejně. Kolik světlých bude?",
+   "moznosti": [
+    "20",
+    "5",
+    "15"
+   ],
+   "spravna": 2,
+   "ok": "Z každého vzniknou tři světlé.",
+   "chyba": "Z každého světlého jsou tři světlé a jeden tmavý."
+  }
+ },
+ "OBR_08": {
+  "kam": "Které židle přibudou s každým stolem a které jsou jen na koncích řady?",
+  "zkus": {
+   "otazka": "Kolik židlí je u řady ze 6 stolů?",
+   "moznosti": [
+    "14",
+    "24",
+    "12"
+   ],
+   "spravna": 0,
+   "ok": "6 · 2 a dvě na koncích.",
+   "chyba": "Každý stůl má 2 židle a na koncích jsou další 2."
+  }
+ },
+ "OBR_09": {
+  "kam": "Další trojúhelník využije jednu zápalku toho předchozího.",
+  "svit": [
+   "jeden trojúhelník"
+  ],
+  "zkus": {
+   "otazka": "Kolik zápalek je potřeba na 5 trojúhelníků v řadě?",
+   "moznosti": [
+    "15",
+    "11",
+    "10"
+   ],
+   "spravna": 1,
+   "ok": "3 + 4 · 2 = 11.",
+   "chyba": "První má 3 zápalky, každý další přidá jen 2."
+  }
+ },
+ "OBR_10": {
+  "kam": "Počítej zvlášť vodorovné a zvlášť svislé zápalky. Řad je vždy o jednu více, než kolik čtverečků má strana.",
+  "zkus": {
+   "otazka": "Čtverec 4 × 4 má 5 vodorovných řad po 4 zápalkách. Kolik je to všech vodorovných?",
+   "moznosti": [
+    "16",
+    "25",
+    "20"
+   ],
+   "spravna": 2,
+   "ok": "5 · 4 = 20 a svislých je stejně.",
+   "chyba": "Řad je pět: 5 · 4."
+  }
+ },
+ "OBR_11": {
+  "kam": "O kolik kruhů je nová vrstva větší než ta předchozí?",
+  "svit": [
+   "jednou vrstvou"
+  ],
+  "zkus": {
+   "otazka": "Vrstvy mají 6, 12 a 18 kruhů. Kolik jich má další vrstva?",
+   "moznosti": [
+    "24",
+    "36",
+    "20"
+   ],
+   "spravna": 0,
+   "ok": "Vrstva se zvětší vždy o 6.",
+   "chyba": "Rozdíl vrstev je pořád 6."
+  }
+ },
+ "OBR_12": {
+  "kam": "Najdi část, která se stále opakuje, a spočítej, kolik má korálků.",
+  "svit": [
+   "stále opakují"
+  ],
+  "zkus": {
+   "otazka": "Vzor má 4 korálky. Kolik celých vzorů je ve 30 korálcích?",
+   "moznosti": [
+    "8",
+    "7",
+    "26"
+   ],
+   "spravna": 1,
+   "ok": "7 · 4 = 28 a dva korálky zbudou.",
+   "chyba": "Děl 30 : 4 a vezmi jen celé vzory."
+  }
+ },
+ "OBR_13": {
+  "kam": "Kříž rozdělí světlé čtverečky na čtyři stejné čtverce.",
+  "svit": [
+   "tmavý kříž"
+  ],
+  "zkus": {
+   "otazka": "Čtyři stejné čtverce mají dohromady 36 čtverečků. Jak dlouhou stranu má jeden?",
+   "moznosti": [
+    "9",
+    "6",
+    "3"
+   ],
+   "spravna": 2,
+   "ok": "Jeden má 9 čtverečků, tedy 3 × 3.",
+   "chyba": "Nejdřív 36 : 4 = 9, pak hledej stranu."
+  }
+ },
+ "OBR_14": {
+  "kam": "Podívej se na poslední číslo v každé řadě: 1, 3, 6, 10… O kolik se zvětšuje?",
+  "svit": [
+   "o jednu více"
+  ],
+  "zkus": {
+   "otazka": "Pátá řada končí číslem 15. Jakým číslem končí šestá?",
+   "moznosti": [
+    "21",
+    "16",
+    "20"
+   ],
+   "spravna": 0,
+   "ok": "V šesté řadě je 6 kartiček.",
+   "chyba": "V šesté řadě přibude 6 kartiček: 15 + 6."
+  }
+ },
+ "OBR_15": {
+  "kam": "Každý řádek má pět čísel. Zjisti, čím řádek končí a kterým směrem se píše.",
+  "svit": [
+   "zprava doleva"
+  ],
+  "zkus": {
+   "otazka": "Jaké je první zapsané číslo v 5. řádku?",
+   "moznosti": [
+    "25",
+    "21",
+    "20"
+   ],
+   "spravna": 1,
+   "ok": "Čtyři řádky mají 20 čísel.",
+   "chyba": "Před ním je 4 · 5 = 20 čísel."
+  }
  }
 }

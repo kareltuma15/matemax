@@ -5,7 +5,7 @@ import Link from "next/link";
 import { HexIkona } from "@/components/HexIkona";
 import { temaStyl } from "@/lib/barvy-temat";
 import { isTopicLocked } from "@/lib/subscription";
-import { maDovednosti, dovednostUlohy } from "@/lib/dovednosti";
+import { kdeCvicit, maDovednosti, dovednostUlohy } from "@/lib/dovednosti";
 import { examplesFor } from "@/data/examples";
 import { zapocitejTestZOdkazu } from "@/lib/sbirka-test";
 import { nazevTematu, proc, kratkeDatum, sestavDoporucenouSadu, tridaDoporuceni, type Doporuceni } from "@/lib/doporuceni";
@@ -176,7 +176,8 @@ export default function DoporuceniPoTestu({ token, plan, isGuest, isPremium, tri
           const z = zamceno(t.k);
           const dar = jeDarek(t.k) && !z;
           const zb = zbyva(p, t.k);
-          const href = t.s ? `/trenink?tema=${t.k}&dovednost=${t.s}` : maDovednosti(t.k) ? `/trenink?vyber=${t.k}` : `/trenink?tema=${t.k}`;
+          const kde = t.s ? kdeCvicit(t.k, t.s).dovednosti : [];
+          const href = kde.length === 1 ? `/trenink?tema=${t.k}&dovednost=${kde[0]}` : maDovednosti(t.k) ? `/trenink?vyber=${t.k}` : `/trenink?tema=${t.k}`;
           return (
             <div key={`${t.k}-${t.s ?? ""}`} className="mm-karta p-4 grid grid-cols-[48px_minmax(0,1fr)] sm:grid-cols-[48px_minmax(0,1fr)_auto] gap-3 items-center" style={temaStyl(t.k)} data-tema={t.k}>
               <span className="relative">

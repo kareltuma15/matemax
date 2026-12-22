@@ -164,6 +164,8 @@ const PAP_VEDLEJSI = () => ({
 });
 
 const ZVLASTNI = {
+  // voda v nádobě: počítá se dno krát výška hladiny, ne celá výška nádoby
+  TLS_06: { svit: ["a", "b", "c"], pismena: { a: "a = 50 cm", b: "b = 40 cm" }, vzorec: "V = dno · výška vody", dosazeni: "V = 50 · 40 · 20", reseni: "V = 40 000 cm³ = 40 l", vysledek: "40 l vody", vysledekNa: ["stred"] },
   // paprsky (přímky jedním bodem)
   UHL_L1_06: { ...PAP_VEDLEJSI(), vzorec: "α + 55° = 180°", dosazeni: "α = 180° − 55°", reseni: "α = 125°", vysledek: "125°", vysledekNa: ["uhel:1"] },
   PAP_1: { ...PAP_VEDLEJSI(), vzorec: "α + 126°30′ = 180°", dosazeni: "α = 179°60′ − 126°30′", reseni: "α = 53°30′", vysledek: "53°30′", vysledekNa: ["uhel:1"] },

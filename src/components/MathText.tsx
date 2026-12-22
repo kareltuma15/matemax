@@ -115,5 +115,6 @@ export default function MathText({ text, className, large }: MathTextProps) {
 
   if (last < text.length) parts.push(text.slice(last));
 
-  return <span className={className}>{parts.length ? parts : text}</span>;
+  // pre-line: rovnice v zadání (hádanky s písmeny) mají vlastní řádky
+  return <span className={className} style={{ whiteSpace: "pre-line" }}>{parts.length ? parts : text}</span>;
 }

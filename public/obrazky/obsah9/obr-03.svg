@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 262 100" width="262" height="100" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Schody ze čtverečků se 1, 2 a 3 řadami</title>
+  <rect width="262" height="100" fill="#ffffff"/>
+  <rect x="33" y="52" width="20" height="20" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <text x="43" y="90" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">1. obrazec</text>
+  <rect x="111" y="32" width="20" height="20" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="111" y="52" width="20" height="20" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="131" y="52" width="20" height="20" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <text x="131" y="90" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">2. obrazec</text>
+  <rect x="189" y="12" width="20" height="20" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="189" y="32" width="20" height="20" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="209" y="32" width="20" height="20" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="189" y="52" width="20" height="20" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="209" y="52" width="20" height="20" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <rect x="229" y="52" width="20" height="20" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <text x="219" y="90" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">3. obrazec</text>
+</svg>

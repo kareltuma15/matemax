@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 114.6" width="128" height="114.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Pravidelný šestiúhelník rozdělený na šest trojúhelníků</title>
+  <rect width="128" height="114.6" fill="#ffffff"/>
+  <polygon points="64,57.3 114,57.3 89,14" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="14,57.3 64,57.3 39,14" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="39,100.6 89,100.6 64,57.3" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="64,57.3 89,14 39,14" fill="#CFE3F7" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="39,100.6 64,57.3 14,57.3" fill="#CFE3F7" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="89,100.6 114,57.3 64,57.3" fill="#CFE3F7" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>

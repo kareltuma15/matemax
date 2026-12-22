@@ -9,12 +9,12 @@ import { TEMATA_ORDER_5 } from "@/types";
  * a jejich správné odpovědi hlídá audit odpovědí.
  */
 export const DIAG5_IDS: Record<(typeof TEMATA_ORDER_5)[number], [string, string, string]> = {
-  p5_pocitani: ["P5_POC_03", "P5_POC_35", "P5_POC_42"],
+  p5_pocitani: ["P5_POC_03", "P5_POR_31", "P5_POC_42"],
   p5_jednotky: ["P5_JED_03", "P5_JED_08", "P5_JED_09"],
   p5_slovni: ["P5_SLO_16", "P5_SLO_07", "P5_SLO_15"],
   p5_zlomky: ["P5_ZLO_02", "P5_ZLO_25", "P5_ZLO_12"],
   p5_obsah: ["P5_OBS_31", "P5_OBS_08", "P5_OBS_26"],
-  p5_telesa: ["P5_TEL_20", "P5_TEL_05", "P5_TEL_14"],
+  p5_telesa: ["P5_TEL_20", "P5_TEL_05", "P5_TEL_13"],
   p5_rysovani: ["P5_RYS_03", "P5_RYS_04", "P5_RYS_11"],
   p5_grafy: ["P5_GRA_16", "P5_GRA_35", "P5_GRA_41"],
 };

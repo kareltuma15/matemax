@@ -55,10 +55,21 @@ export interface StupenNapovedy {
 }
 
 
+/** Úlohy ANO/NE a přiřazování: krok před řešením ukáže výpočet, ale ne verdikt („Druhé tvrzení neplatí.“, „to je C“, „(C)“). */
+export function bezVerdiktu(krok: string): string {
+  const t = krok
+    .replace(/^(Platí|Neplatí): (.)/, (_, _v, z: string) => z.toUpperCase())
+    .replace(/[.,;]? (první|druhé|druhá|třetí|čtvrté|čtvrtá) (tvrzení|rovnost) (ne)?platí(?=[.,;]|$)/gi, "")
+    .replace(/, to je [A-F]\.?$/, ".")
+    .replace(/ \([A-F]\)/g, "");
+  return t.trim();
+}
+
 /** Stupně nápovědy pro úlohu: z jejího zápisu, jinak z tipů k tématu a z dnešního postupu. */
 /** Stupně nápovědy. Bez ručního zápisu se 1. stupeň skládá z pojmu a údajů v zadání (lib/napovedy-auto.ts), nikdy z obecné rady k tématu. */
-export function stupneNapovedy(ex: Pick<DBExample, "tema" | "reseni_kroky"> & { zadani?: string; latex?: boolean }, zapis?: NapovedaUlohy | null): StupenNapovedy[] {
+export function stupneNapovedy(ex: Pick<DBExample, "tema" | "reseni_kroky"> & Partial<Pick<DBExample, "zadani" | "latex" | "tvrzeni" | "prirazeni">>, zapis?: NapovedaUlohy | null): StupenNapovedy[] {
   const kroky = (zapis?.kroky?.length ? zapis.kroky : ex.reseni_kroky ?? []).filter((k) => k.trim());
+  const ukaz = (k: string[]) => (ex.tvrzeni?.length || ex.prirazeni ? k.map(bezVerdiktu) : k);
   const auto = zapis?.kam ? null : kamAutomaticky({ zadani: ex.zadani ?? "", latex: ex.latex, tema: ex.tema });
   const kam: StupenNapovedy = {
     druh: "kam",
@@ -80,13 +91,13 @@ export function stupneNapovedy(ex: Pick<DBExample, "tema" | "reseni_kroky"> & { 
   const krok: StupenNapovedy = {
     druh: "krok",
     bublina: zapis?.zkus ? "Takhle začni. Pak si stejný krok zkus sám." : "Takhle začni. Další krok zkus sám.",
-    kroky: kroky.slice(0, 1),
+    kroky: ukaz(kroky.slice(0, 1)),
     cisloOd: 1,
     svit: [],
     ...(zapis?.zkus ? { zkus: zapis.zkus } : {}),
   };
   if (kroky.length === 2) return [kam, krok, reseni(1)];
-  const postup: StupenNapovedy = { druh: "postup", bublina: "Pokračuj takhle. Poslední krok dopočítej sám.", kroky: kroky.slice(1, -1), cisloOd: 2, dopocitej: true, svit: [] };
+  const postup: StupenNapovedy = { druh: "postup", bublina: "Pokračuj takhle. Poslední krok dopočítej sám.", kroky: ukaz(kroky.slice(1, -1)), cisloOd: 2, dopocitej: true, svit: [] };
   return [kam, krok, postup, reseni(kroky.length - 1)];
 }
 

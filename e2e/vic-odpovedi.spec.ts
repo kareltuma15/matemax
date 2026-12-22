@@ -1,10 +1,11 @@
 import { test, expect, type Page } from "@playwright/test";
-import { examples5 } from "../src/data/examples";
+import { allExamples, examples, examples5 } from "../src/data/examples";
+import { bezVerdiktu, stupneNapovedy } from "../src/lib/napovedy";
 
 // Karta s více odpověďmi (podúlohy 4.1–4.3 a přiřazování A–F). Testuje se přes /nahled?ids=… — stejná karta jako v tréninku.
 // Test nic nezapisuje na server.
 
-const vic = examples5.filter((e) => e.id.startsWith("P5_VIC_") && (e.podulohy || e.prirazeni));
+const vic = allExamples.filter((e) => e.id.startsWith("P5_VIC_") && (e.podulohy || e.prirazeni));
 
 async function karta(page: Page, id: string) {
   await page.goto(`/nahled?ids=${id}`);
@@ -134,4 +135,53 @@ test("pravda/nepravda: všech 10 úloh se vykreslí a odpověď odpovídá tvrze
   await page.getByLabel("Vypsat správné odpovědi ke kontrole").check();
   await expect(page.getByText(/P5_VIC_16 .*správně: A ; N ; A ; A/)).toBeVisible();
   await expect(page.getByText(/P5_VIC_17 .*správně: N ; A ; N/)).toBeVisible();
+});
+
+test("tmavý režim: písmena A–F jsou čitelná a rovnice v zadání mají vlastní řádky", async ({ page }) => {
+  await page.goto("/nahled?ids=P5_PRV_15,P5_LOG_04");
+  await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
+  const b = page.getByRole("button", { name: "Položka 1: A" });
+  const jas = () => b.evaluate((e) => { const c = document.createElement("canvas").getContext("2d")!; const j = (v: string) => { c.fillStyle = v; c.fillRect(0, 0, 1, 1); const d = c.getImageData(0, 0, 1, 1).data; return (d[0] + d[1] + d[2]) / 3; }; const s = getComputedStyle(e); return j(s.color) - j(s.backgroundColor); });
+  await expect.poll(jas).toBeGreaterThan(120);
+  await b.click();
+  await expect.poll(jas).toBeGreaterThan(120);
+  const radek = page.getByText("AA + B = BCC");
+  await expect(radek).toBeVisible();
+  expect(await radek.evaluate((e) => getComputedStyle(e).whiteSpace)).toContain("pre-line");
+});
+
+test("nápověda ANO/NE a přiřazování neprozradí verdikt dřív než v řešení", () => {
+  for (const e of [...examples, ...examples5].filter((x) => x.tvrzeni?.length || x.prirazeni)) {
+    const s = stupneNapovedy(e);
+    expect(s.at(-1)!.druh, e.id).toBe("reseni");
+    for (const x of s.slice(0, -1)) for (const k of x.kroky) {
+      expect(k, e.id).not.toMatch(/(tvrzení|rovnost) (ne)?platí|^(Plat|Neplat)í:|\([A-F]\)|to je [A-F]\.?$/);
+      expect(k.length, e.id).toBeGreaterThan(8);
+    }
+  }
+  expect(bezVerdiktu("Rozdíl je 40 − 35 = 5 %. První tvrzení platí.")).toBe("Rozdíl je 40 − 35 = 5 %.");
+  expect(bezVerdiktu("Neplatí: třetina je 24 : 3 = 8 žáků.")).toBe("Třetina je 24 : 3 = 8 žáků.");
+  expect(bezVerdiktu("Polovina: 24 : 2 = 12, to je D.")).toBe("Polovina: 24 : 2 = 12.");
+});
+
+test("karta s více odpověďmi má nápovědu po krocích: rozsvícení, Zkus sám, řešení; mobil bez přetékání", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/nahled?ids=GTN_03");
+  const tl = page.getByTestId("napoveda-tlacitko");
+  await tl.click();
+  await expect(page.getByTestId("napoveda-stupen-1")).toContainText("jedno procento");
+  await expect(page.locator("mark.napoveda-svit").first()).toContainText("200 žáků");
+  await tl.click();
+  await page.getByTestId("napoveda-zkus").getByRole("button", { name: "45", exact: true }).click();
+  await expect(page.getByTestId("napoveda-zkus")).toContainText("15 · 3 = 45");
+  await expect(page.getByTestId("napoveda-stupen-2")).not.toContainText("tvrzení platí");
+  await tl.click();
+  await tl.click();
+  await expect(page.getByTestId("napoveda-vysledek")).toContainText("ANO, ANO, NE");
+  await expect(tl).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
+  // odpověď jde pořád zadat
+  for (const [i, o] of ["ANO", "ANO", "NE"].entries()) await page.getByRole("button", { name: `Tvrzení ${i + 1}: ${o}` }).click();
+  await page.getByRole("button", { name: "Zkontrolovat" }).click();
+  await expect(page.getByText("✓ Správně!")).toBeVisible();
 });

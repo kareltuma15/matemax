@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 284 216" width="284" height="216" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Velký obdélník: nahoře dva ležící malé obdélníky, dole tři stojící</title>
+  <rect width="284" height="216" fill="#ffffff"/>
+  <g transform="translate(46 28)">
+  <rect x="0" y="0" width="96" height="64" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.7"/>
+  <rect x="96" y="0" width="96" height="64" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.7"/>
+  <rect x="0" y="64" width="64" height="96" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.7"/>
+  <rect x="64" y="64" width="64" height="96" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.7"/>
+  <rect x="128" y="64" width="64" height="96" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.7"/>
+  <text x="32" y="176.8" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">4 cm</text>
+  </g>
+</svg>

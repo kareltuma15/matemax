@@ -273,7 +273,7 @@ export default function PracticeCard({ example, cardNumber, total, consecutiveCo
       <div
         key={cardKey}
         style={temaStyl(example.tema)}
-        className={`card-enter bg-white rounded-3xl shadow-sm border p-5 sm:p-6 flex flex-col gap-5 relative transition-colors duration-200 ${
+        className={`karta-ulohy card-enter bg-white rounded-3xl shadow-sm border p-5 sm:p-6 flex flex-col gap-5 relative transition-colors duration-200 ${
           isFlipping
             ? "card-flip border-green-400"
             : shaking

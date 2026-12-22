@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 242 206" width="242" height="206" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Čtvercový rámeček ze čtyř stejných obdélníků, uprostřed je prázdný čtverec</title>
+  <rect width="242" height="206" fill="#ffffff"/>
+  <g transform="translate(46 28)">
+  <rect x="0" y="0" width="120" height="30" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.7"/>
+  <rect x="120" y="0" width="30" height="120" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.7"/>
+  <rect x="30" y="120" width="120" height="30" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.7"/>
+  <rect x="0" y="30" width="30" height="120" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.7"/>
+  <text x="75" y="167.5" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">10 cm</text>
+  <text x="171" y="139" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">2 cm</text>
+  </g>
+</svg>

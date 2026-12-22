@@ -5,14 +5,13 @@
  * Karel 5. 12. 2026: žák bez Premium dostane bosse jen ze zdarma témat (jinak místo bosse viděl „Toto téma je v Premium“).
  * Žáci s Premium mají bosse ze všech témat své třídy, žáci bez Premium (i hosté) ze zdarma témat.
  */
-import { allExamples } from "@/data/examples";
+import { examplesFor } from "@/data/examples";
 import type { DBExample, Trida } from "@/types";
 import { isTopicLocked } from "./subscription";
 import { vyberBosse } from "./sbirka";
 
 export function kandidatiNaBosse(trida: Trida, isPremium = true): DBExample[] {
-  return allExamples.filter((e) =>
-    (trida === 5 ? e.tema.startsWith("p5_") : !e.tema.startsWith("p5_")) &&
+  return examplesFor(trida).filter((e) =>
     e.obtiznost === 3 &&
     e.dovednost === "testove" &&
     !e.konstrukce_scena && !e.kroky_volby?.length &&

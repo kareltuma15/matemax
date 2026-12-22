@@ -129,7 +129,7 @@ test.describe("pravidla nápovědy (bez prohlížeče)", () => {
   test("výrazy: nápověda u všech úloh, všechny 4 stupně, Zkus sám s jiným výsledkem než úloha (9. 12.)", () => {
     const z = vyrazy as Record<string, { kam: string; svit?: string[]; kroky?: string[]; zkus?: { moznosti: string[]; spravna: number } }>;
     const ulohy = examples.filter((e) => e.tema === "vyrazy");
-    expect(ulohy.length).toBeGreaterThan(150);
+    expect(ulohy.length).toBeGreaterThan(70);
     expect(ulohy.filter((e) => !z[e.id]).map((e) => e.id)).toEqual([]);
     for (const e of ulohy) {
       const n = z[e.id];
@@ -167,7 +167,7 @@ test.describe("pravidla nápovědy (bez prohlížeče)", () => {
   test("grafy a logika: nápověda u všech úloh, všechny 4 stupně, rozsvícení nechytí kus jiného čísla (9. 12.)", () => {
     const z = grafy as Record<string, { kam: string; svit?: string[]; kroky?: string[]; zkus?: { moznosti: string[]; spravna: number } }>;
     const ulohy = examples.filter((e) => e.tema === "grafy_logika");
-    expect(ulohy.length).toBeGreaterThan(120);
+    expect(ulohy.length).toBeGreaterThan(110);
     expect(ulohy.filter((e) => !z[e.id]).map((e) => e.id)).toEqual([]);
     for (const e of ulohy) {
       const n = z[e.id];

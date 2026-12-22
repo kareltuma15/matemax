@@ -5,6 +5,8 @@ import cermatData from "./cermat-200.json";
 import konstrukceData from "./konstrukce-interaktivni.json";
 import doplnkyData from "./doplnky-uhly-souhrnne.json";
 
+import { jeMimoTrenink } from "./mimo-trenink";
+
 type Slim = { id: string; tema: string };
 const db = rawData as { examples: Slim[] };
 const cermat = cermatData as { examples: Slim[] };
@@ -16,4 +18,4 @@ export const examplesIndex: Slim[] = [
   ...cermat.examples.map(({ id, tema }) => ({ id, tema })),
   ...konstrukce.examples.map(({ id, tema }) => ({ id, tema })),
   ...doplnky.examples.map(({ id, tema }) => ({ id, tema })),
-];
+].filter((e) => !jeMimoTrenink(e.id));

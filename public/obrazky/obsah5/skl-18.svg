@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 66.11" width="160" height="66.11" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Pás pěti rovnostranných trojúhelníků, dole tři a nahoře dvě strany</title>
+  <rect width="160" height="66.11" fill="#ffffff"/>
+  <polygon points="14,52.11 58,52.11 36,14" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="58,52.11 80,14 36,14" fill="#CFE3F7" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="58,52.11 102,52.11 80,14" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="102,52.11 124,14 80,14" fill="#CFE3F7" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="102,52.11 146,52.11 124,14" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>

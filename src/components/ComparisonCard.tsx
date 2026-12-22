@@ -64,18 +64,18 @@ export default function ComparisonCard({ example, cardNumber, total, onResult: o
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 flex flex-col gap-4 fade-in-up">
+    <div className="karta-ulohy bg-white rounded-2xl border border-slate-100 shadow-sm p-6 flex flex-col gap-4 fade-in-up">
       {/* Hlavička: pořadí + téma + obtížnost */}
       <div className="flex items-center gap-2 text-xs">
         <span className="karta-poradi font-semibold text-slate-500 shrink-0">{cardNumber} / {total}</span>
         <span
-          className="tema-tint tema-text font-semibold px-2 py-0.5 rounded-full text-[11px] shrink-0"
+          className="tema-tint tema-text font-semibold px-2 py-0.5 rounded-full text-[11px] min-w-0 truncate"
           style={temaStyl(example.tema)}
         >
           {TEMA_LABELS[example.tema] ?? example.tema}
         </span>
         {example.dovednost !== "testove" && podtemaLabel(example.podtema) && (
-          <span className="text-slate-300 text-[10px] shrink-0 truncate max-w-[90px]">
+          <span className="text-slate-300 text-[10px] min-w-0 truncate max-w-[90px] hidden min-[420px]:inline">
             {podtemaLabel(example.podtema)}
           </span>
         )}

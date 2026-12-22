@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { examples } from "../src/data/examples";
+import { allExamples } from "../src/data/examples";
 import { scenarUlohy } from "../src/lib/platno";
 
 /**
@@ -9,7 +9,9 @@ import { scenarUlohy } from "../src/lib/platno";
 const odhad = (t: string, s: number) => t.length * s * 0.58;
 const b = (t: string) => t.replace(/\u00A0/g, " ");
 // úpravy výrazů s písmeny (roznásobení, vzorce, rozklad) hlídá e2e/platno-upravy.spec.ts
-const ulohy = examples.filter((e) => e.tema === "vyrazy").map((e) => ({ e, s: scenarUlohy(e) })).filter((u) => u.s && !["Úprava výrazu", "Rozklad výrazu", "Rozdíl čtverců"].includes(u.s.nazev)).map((u) => ({ e: u.e, s: u.s! }));
+// mocniny a odmocniny jsou od 22. 12. 2026 v tématu Zlomky a část úloh je mimo trénink; plátno musí mít všechny
+const MOCNINY = ["mocniny", "odmocniny"];
+const ulohy = allExamples.filter((e) => e.tema === "vyrazy" || (e.tema === "zlomky" && MOCNINY.includes(e.podtema))).map((e) => ({ e, s: scenarUlohy(e) })).filter((u) => u.s && !["Počítání se zlomky", "Úprava výrazu", "Rozklad výrazu", "Rozdíl čtverců"].includes(u.s.nazev)).map((u) => ({ e: u.e, s: u.s! }));
 const HORNI: Record<string, string> = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9" };
 /** Řádek postupu (jen čísla) → hodnota. */
 function hodnota(radek: string): number {
@@ -21,8 +23,8 @@ function hodnota(radek: string): number {
 }
 
 test.describe("scénáře výpočtů výrazů (bez prohlížeče)", () => {
-  test("aspoň 130 úloh má plátno; každý řádek postupu má hodnotu výsledku", () => {
-    expect(ulohy.length).toBeGreaterThanOrEqual(130);
+  test("aspoň 95 úloh má plátno; každý řádek postupu má hodnotu výsledku", () => {
+    expect(ulohy.length).toBeGreaterThanOrEqual(95);
     for (const { e, s } of ulohy) {
       const v = Number(e.odpoved.replace(/\s/g, "").replace(/[−–]/g, "-").replace(",", "."));
       for (const r of s.kroky.flatMap((k) => k.radky ?? []).filter((r) => !r.vysledek)) expect(hodnota(r.vypocet), `${e.id}: ${r.vypocet}`).toBeCloseTo(v, 9);

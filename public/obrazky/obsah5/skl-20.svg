@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 188 166.56" width="188" height="166.56" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Velký rovnostranný trojúhelník rozdělený na malé trojúhelníky ve čtyřech řadách</title>
+  <rect width="188" height="166.56" fill="#ffffff"/>
+  <polygon points="14,152.56 54,152.56 34,117.92" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="54,152.56 74,117.92 34,117.92" fill="#CFE3F7" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="54,152.56 94,152.56 74,117.92" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="94,152.56 114,117.92 74,117.92" fill="#CFE3F7" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="94,152.56 134,152.56 114,117.92" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="134,152.56 154,117.92 114,117.92" fill="#CFE3F7" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="134,152.56 174,152.56 154,117.92" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="34,117.92 74,117.92 54,83.28" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="74,117.92 94,83.28 54,83.28" fill="#CFE3F7" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="74,117.92 114,117.92 94,83.28" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="114,117.92 134,83.28 94,83.28" fill="#CFE3F7" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="114,117.92 154,117.92 134,83.28" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="54,83.28 94,83.28 74,48.64" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="94,83.28 114,48.64 74,48.64" fill="#CFE3F7" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="94,83.28 134,83.28 114,48.64" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="74,48.64 114,48.64 94,14" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>

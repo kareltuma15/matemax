@@ -12,6 +12,9 @@ export type { Scenar, KrokPlatna, Merit, RadekPlatna } from "./typy";
 export { poradiMoznosti } from "./typy";
 
 /** Scénář nápovědy s plátnem pro úlohu, nebo null (pak platí textová nápověda po krocích). Další typy úloh přidat sem. */
+/** Mocniny a odmocniny patří od 22. 12. 2026 ke zlomkům, plátno mají z výpočtů výrazů. */
+const JE_MOCNINA = /\^|\\sqrt|√|[²³⁴⁵]/;
+
 export function scenarUlohy(ex: Pick<DBExample, "id" | "tema" | "zadani" | "moznosti" | "image" | "odpoved">): Scenar | null {
   if (ex.tema === "p5_slovni") return scenarSlovniDilky(ex.id);
   if (ex.tema === "vyrazy" && ex.moznosti?.length && !ex.image) return scenarUprav(ex.zadani, ex.odpoved, true);
@@ -19,7 +22,8 @@ export function scenarUlohy(ex: Pick<DBExample, "id" | "tema" | "zadani" | "mozn
   if (ex.tema === "p5_pocitani") return scenarPoradiOperaci(ex.zadani);
   if (ex.tema === "rovnice") return scenarRovnice(ex.zadani, ex.odpoved);
   if (ex.tema === "vyrazy") return scenarVypoctu(ex.zadani, ex.odpoved) ?? scenarUprav(ex.zadani, ex.odpoved);
-  if (ex.tema === "zlomky") return scenarZlomku(ex.zadani, ex.odpoved) ?? scenarSlovnichZlomku(ex.zadani, ex.odpoved);
+  if (ex.tema === "zlomky") return scenarZlomku(ex.zadani, ex.odpoved) ?? scenarSlovnichZlomku(ex.zadani, ex.odpoved)
+    ?? (JE_MOCNINA.test(ex.zadani) ? scenarVypoctu(ex.zadani, ex.odpoved) : null);
   if (ex.tema === "p5_zlomky") return scenarSlovnichZlomku(ex.zadani, ex.odpoved, true);
   return null;
 }

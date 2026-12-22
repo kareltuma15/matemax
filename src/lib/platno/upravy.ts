@@ -344,7 +344,10 @@ export function scenarUprav(zadani: string, odpoved?: string, vyber = false): Sc
           ob = (m) => { const l = misto(pred, m), [od] = rozsahZav(l, z1), [, doo] = rozsahZav(l, z2); return podklad(l, od, doo) + vyraz(l) + svorka(l, od, doo, zapis(rez), m); };
         } else {
           t = `Každý člen první závorky vynásob každým členem druhé: ${zapis(rez)}.`;
-          ots = !bylKazdy ? otazka(`Kolik je ${soucin}?`, zapis(serad(secti(rez))), [zapis(serad(secti([monoKrat(z1.terms[0], z2.terms[0]), monoKrat(z1.terms.at(-1)!, z2.terms.at(-1)!)]))), zapis(serad(secti(rez.map((m, j) => (j === 1 ? { ...m, k: krat(m.k, q(-1)) } : m)))))],
+          // Když je součin závorek celá úloha, otázka na něj by prozradila výsledek: ptáme se jen na součet prostředních členů.
+          const celaUloha = stav.length === 1 && bezZav, stredni = rez.length === 4 && klic(rez[1]) === klic(rez[2]) ? [rez[1], rez[2]] : null;
+          ots = celaUloha ? (stredni ? otazka(`Kolik je ${zapis(stredni)}?`, zapis(secti(stredni)), [zapis(secti([stredni[0], { ...stredni[1], k: krat(stredni[1].k, q(-1)) }])), zapis([{ ...stredni[0], k: krat(stredni[0].k, stredni[1].k) }])], "Podobné členy: sečti jen čísla před písmenem.", `Podobné členy sečti: ${zapis(stredni)} = ${zapis(secti(stredni))}.`) : undefined)
+            : !bylKazdy ? otazka(`Kolik je ${soucin}?`, zapis(serad(secti(rez))), [zapis(serad(secti([monoKrat(z1.terms[0], z2.terms[0]), monoKrat(z1.terms.at(-1)!, z2.terms.at(-1)!)]))), zapis(serad(secti(rez.map((m, j) => (j === 1 ? { ...m, k: krat(m.k, q(-1)) } : m)))))],
             `Každý s každým: ${z1.terms.length * z2.terms.length} součiny a pak sečíst podobné.`, `Násob každý člen s každým, ne jen první s prvním a poslední s posledním. Vyjde ${zapis(serad(secti(rez)))}.`) : undefined;
           bylKazdy = true;
           ob = (m) => {

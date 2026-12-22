@@ -4,6 +4,7 @@ import konstrukceData from "./konstrukce-interaktivni.json";
 import doplnkyData from "./doplnky-uhly-souhrnne.json";
 import data5Raw from "./databaze-5.json";
 import { DBExample, Trida } from "@/types";
+import { jeMimoTrenink } from "./mimo-trenink";
 
 const db = rawData as { metadata: unknown; examples: DBExample[] };
 const cermat = cermatData as { metadata: unknown; examples: DBExample[] };
@@ -21,16 +22,22 @@ function unikatni(list: DBExample[]): DBExample[] {
   return list.filter((e) => (videno.has(e.id) ? false : (videno.add(e.id), true)));
 }
 
-export const examples: DBExample[] = unikatni([
+const vsechny9: DBExample[] = unikatni([
   ...db.examples, ...cermat.examples, ...konstrukce.examples, ...doplnky.examples,
 ]);
+/** Úlohy 9. třídy v tréninku (bez těch mimo trénink, viz mimo-trenink.ts). */
+export const examples: DBExample[] = vsechny9.filter((e) => !jeMimoTrenink(e.id));
 
 const data5 = data5Raw as { metadata: unknown; examples: DBExample[] };
-/** Úlohy 5. třídy (témata s předponou p5_). */
-export const examples5: DBExample[] = data5.examples.map((e) => ({ ...e, trida: 5 as const }));
+const vsechny5: DBExample[] = data5.examples.map((e) => ({ ...e, trida: 5 as const }));
+/** Úlohy 5. třídy (témata s předponou p5_) v tréninku, bez těch mimo trénink. */
+export const examples5: DBExample[] = vsechny5.filter((e) => !jeMimoTrenink(e.id));
 
-/** Všechny úlohy obou tříd — jen pro hledání podle id (uložené sezení, rodičovský přehled). Na losování se nehodí. */
-export const allExamples: DBExample[] = [...examples, ...examples5];
+/**
+ * Všechny úlohy obou tříd i s těmi mimo trénink — jen pro hledání podle id (historie žáka, uložené sezení, medaile,
+ * odemčené úrovně, administrace). NIKDY se z nich nelosuje, na to jsou examples / examples5 / examplesFor.
+ */
+export const allExamples: DBExample[] = [...vsechny9, ...vsechny5];
 
 /** Úlohy pro danou třídu — z nich se vždy losuje. */
 export function examplesFor(trida: Trida): DBExample[] {

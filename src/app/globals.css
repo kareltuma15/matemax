@@ -247,6 +247,8 @@ body {
 /* Modrý akcentní text (#2E6DA4) je na tmavém pozadí málo kontrastní → světlejší */
 [data-theme="dark"] [style*="color:#2E6DA4"],
 [data-theme="dark"] [style*="rgb(46, 109, 164)"] { color: #7cb3e8 !important; }
+/* vybraná odpověď má modré pozadí, písmo zůstává bílé */
+[data-theme="dark"] button[aria-pressed="true"][style*="rgb(46, 109, 164)"] { color: #fff !important; }
 
 /* Bílé a světlé neutrální povrchy → tmavá karta */
 [data-theme="dark"] [style*="background:#fff"],
@@ -257,6 +259,141 @@ body {
 [data-theme="dark"] [style*="background:#eff6ff"],
 [data-theme="dark"] [style*="background:#eef2f7"],
 [data-theme="dark"] [style*="background:#e2e8f0"] { background-color: var(--surface-0) !important; }
+
+/* Karty úloh v tmavém režimu (22. 12. 2026). Prohlížeč po překreslení přepíše inline barvy na rgb(), takže přepisy „background:#fff“
+   výše neplatily: písmo zesvětlalo a rámeček zůstal bílý (nápověda, vyhodnocení po chybě, rýsování). Tady mají obě podoby. */
+[data-theme="dark"] .karta-ulohy [style*="background: rgb(255, 255, 255)"],
+[data-theme="dark"] .karta-ulohy [style*="background:#fff"],
+[data-theme="dark"] .karta-ulohy [style*="background: rgb(248, 250, 252)"],
+[data-theme="dark"] .karta-ulohy [style*="background:#f8fafc"] { background: var(--surface-0) !important; }
+[data-theme="dark"] .karta-ulohy [style*="background: rgb(241, 245, 249)"],
+[data-theme="dark"] .karta-ulohy [style*="background:#f1f5f9"],
+[data-theme="dark"] .karta-ulohy [style*="background: rgb(243, 245, 251)"],
+[data-theme="dark"] .karta-ulohy [style*="background:#F3F5FB"],
+[data-theme="dark"] .karta-ulohy [style*="background: rgb(245, 246, 250)"],
+[data-theme="dark"] .karta-ulohy [style*="background:#F5F6FA"] { background: #263351 !important; }
+[data-theme="dark"] .karta-ulohy [style*="background: rgb(236, 235, 252)"],
+[data-theme="dark"] .karta-ulohy [style*="background:#ECEBFC"],
+[data-theme="dark"] .karta-ulohy [style*="background: rgb(238, 242, 255)"],
+[data-theme="dark"] .karta-ulohy [style*="background:#eef2ff"],
+[data-theme="dark"] .karta-ulohy [style*="background: rgb(250, 245, 255)"],
+[data-theme="dark"] .karta-ulohy [style*="background:#faf5ff"] { background: #2F3163 !important; }
+[data-theme="dark"] .karta-ulohy [style*="background: rgb(239, 246, 255)"],
+[data-theme="dark"] .karta-ulohy [style*="background:#eff6ff"] { background: var(--surface-2) !important; }
+[data-theme="dark"] .karta-ulohy [style*="background: rgb(240, 253, 244)"],
+[data-theme="dark"] .karta-ulohy [style*="background:#f0fdf4"],
+[data-theme="dark"] .karta-ulohy [style*="background: rgb(226, 244, 233)"],
+[data-theme="dark"] .karta-ulohy [style*="background:#E2F4E9"] { background: #153D29 !important; }
+[data-theme="dark"] .karta-ulohy [style*="background: rgb(254, 242, 242)"],
+[data-theme="dark"] .karta-ulohy [style*="background:#fef2f2"],
+[data-theme="dark"] .karta-ulohy [style*="background: rgb(252, 233, 231)"],
+[data-theme="dark"] .karta-ulohy [style*="background:#FCE9E7"],
+[data-theme="dark"] .karta-ulohy [style*="background: rgb(253, 232, 234)"],
+[data-theme="dark"] .karta-ulohy [style*="background:#FDE8EA"] { background: #4A2025 !important; }
+[data-theme="dark"] .karta-ulohy [style*="background: rgb(255, 251, 235)"],
+[data-theme="dark"] .karta-ulohy [style*="background:#fffbeb"],
+[data-theme="dark"] .karta-ulohy [style*="background: rgb(255, 247, 237)"],
+[data-theme="dark"] .karta-ulohy [style*="background:#fff7ed"] { background: #3A3118 !important; }
+[data-theme="dark"] .karta-ulohy [style*=" color: rgb(22, 101, 52)"],
+[data-theme="dark"] .karta-ulohy [style^="color: rgb(22, 101, 52)"],
+[data-theme="dark"] .karta-ulohy [style*=";color:#166534"],
+[data-theme="dark"] .karta-ulohy [style^="color:#166534"],
+[data-theme="dark"] .karta-ulohy [style*=" color: rgb(20, 117, 58)"],
+[data-theme="dark"] .karta-ulohy [style^="color: rgb(20, 117, 58)"],
+[data-theme="dark"] .karta-ulohy [style*=";color:#14753A"],
+[data-theme="dark"] .karta-ulohy [style^="color:#14753A"],
+[data-theme="dark"] .karta-ulohy [style*=" color: rgb(20, 83, 45)"],
+[data-theme="dark"] .karta-ulohy [style^="color: rgb(20, 83, 45)"],
+[data-theme="dark"] .karta-ulohy [style*=";color:#14532d"],
+[data-theme="dark"] .karta-ulohy [style^="color:#14532d"],
+[data-theme="dark"] .karta-ulohy [style*=" color: rgb(31, 138, 76)"],
+[data-theme="dark"] .karta-ulohy [style^="color: rgb(31, 138, 76)"],
+[data-theme="dark"] .karta-ulohy [style*=";color:#1F8A4C"],
+[data-theme="dark"] .karta-ulohy [style^="color:#1F8A4C"] { color: #6FDC9A !important; }
+[data-theme="dark"] .karta-ulohy [style*=" color: rgb(153, 27, 27)"],
+[data-theme="dark"] .karta-ulohy [style^="color: rgb(153, 27, 27)"],
+[data-theme="dark"] .karta-ulohy [style*=";color:#991b1b"],
+[data-theme="dark"] .karta-ulohy [style^="color:#991b1b"],
+[data-theme="dark"] .karta-ulohy [style*=" color: rgb(180, 35, 47)"],
+[data-theme="dark"] .karta-ulohy [style^="color: rgb(180, 35, 47)"],
+[data-theme="dark"] .karta-ulohy [style*=";color:#B4232F"],
+[data-theme="dark"] .karta-ulohy [style^="color:#B4232F"],
+[data-theme="dark"] .karta-ulohy [style*=" color: rgb(127, 29, 29)"],
+[data-theme="dark"] .karta-ulohy [style^="color: rgb(127, 29, 29)"],
+[data-theme="dark"] .karta-ulohy [style*=";color:#7f1d1d"],
+[data-theme="dark"] .karta-ulohy [style^="color:#7f1d1d"],
+[data-theme="dark"] .karta-ulohy [style*=" color: rgb(194, 55, 47)"],
+[data-theme="dark"] .karta-ulohy [style^="color: rgb(194, 55, 47)"],
+[data-theme="dark"] .karta-ulohy [style*=";color:#C2372F"],
+[data-theme="dark"] .karta-ulohy [style^="color:#C2372F"] { color: #FF9F98 !important; }
+[data-theme="dark"] .karta-ulohy [style*=" color: rgb(146, 64, 14)"],
+[data-theme="dark"] .karta-ulohy [style^="color: rgb(146, 64, 14)"],
+[data-theme="dark"] .karta-ulohy [style*=";color:#92400e"],
+[data-theme="dark"] .karta-ulohy [style^="color:#92400e"],
+[data-theme="dark"] .karta-ulohy [style*=" color: rgb(120, 53, 15)"],
+[data-theme="dark"] .karta-ulohy [style^="color: rgb(120, 53, 15)"],
+[data-theme="dark"] .karta-ulohy [style*=";color:#78350f"],
+[data-theme="dark"] .karta-ulohy [style^="color:#78350f"],
+[data-theme="dark"] .karta-ulohy [style*=" color: rgb(194, 65, 12)"],
+[data-theme="dark"] .karta-ulohy [style^="color: rgb(194, 65, 12)"],
+[data-theme="dark"] .karta-ulohy [style*=";color:#c2410c"],
+[data-theme="dark"] .karta-ulohy [style^="color:#c2410c"] { color: #F6C667 !important; }
+[data-theme="dark"] .karta-ulohy [style*=" color: rgb(91, 85, 214)"],
+[data-theme="dark"] .karta-ulohy [style^="color: rgb(91, 85, 214)"],
+[data-theme="dark"] .karta-ulohy [style*=";color:#5B55D6"],
+[data-theme="dark"] .karta-ulohy [style^="color:#5B55D6"],
+[data-theme="dark"] .karta-ulohy [style*=" color: rgb(71, 65, 184)"],
+[data-theme="dark"] .karta-ulohy [style^="color: rgb(71, 65, 184)"],
+[data-theme="dark"] .karta-ulohy [style*=";color:#4741B8"],
+[data-theme="dark"] .karta-ulohy [style^="color:#4741B8"],
+[data-theme="dark"] .karta-ulohy [style*=" color: rgb(67, 56, 202)"],
+[data-theme="dark"] .karta-ulohy [style^="color: rgb(67, 56, 202)"],
+[data-theme="dark"] .karta-ulohy [style*=";color:#4338ca"],
+[data-theme="dark"] .karta-ulohy [style^="color:#4338ca"],
+[data-theme="dark"] .karta-ulohy [style*=" color: rgb(99, 102, 241)"],
+[data-theme="dark"] .karta-ulohy [style^="color: rgb(99, 102, 241)"],
+[data-theme="dark"] .karta-ulohy [style*=";color:#6366f1"],
+[data-theme="dark"] .karta-ulohy [style^="color:#6366f1"],
+[data-theme="dark"] .karta-ulohy [style*=" color: rgb(79, 70, 229)"],
+[data-theme="dark"] .karta-ulohy [style^="color: rgb(79, 70, 229)"],
+[data-theme="dark"] .karta-ulohy [style*=";color:#4f46e5"],
+[data-theme="dark"] .karta-ulohy [style^="color:#4f46e5"],
+[data-theme="dark"] .karta-ulohy [style*=" color: rgb(124, 58, 237)"],
+[data-theme="dark"] .karta-ulohy [style^="color: rgb(124, 58, 237)"],
+[data-theme="dark"] .karta-ulohy [style*=";color:#7c3aed"],
+[data-theme="dark"] .karta-ulohy [style^="color:#7c3aed"],
+[data-theme="dark"] .karta-ulohy [style*=" color: rgb(76, 29, 149)"],
+[data-theme="dark"] .karta-ulohy [style^="color: rgb(76, 29, 149)"],
+[data-theme="dark"] .karta-ulohy [style*=";color:#4c1d95"],
+[data-theme="dark"] .karta-ulohy [style^="color:#4c1d95"] { color: #B5B1FF !important; }
+[data-theme="dark"] .karta-ulohy [style*=" color: rgb(51, 65, 85)"],
+[data-theme="dark"] .karta-ulohy [style^="color: rgb(51, 65, 85)"],
+[data-theme="dark"] .karta-ulohy [style*=";color:#334155"],
+[data-theme="dark"] .karta-ulohy [style^="color:#334155"],
+[data-theme="dark"] .karta-ulohy [style*=" color: rgb(30, 41, 59)"],
+[data-theme="dark"] .karta-ulohy [style^="color: rgb(30, 41, 59)"],
+[data-theme="dark"] .karta-ulohy [style*=";color:#1e293b"],
+[data-theme="dark"] .karta-ulohy [style^="color:#1e293b"],
+[data-theme="dark"] .karta-ulohy [style*=" color: rgb(71, 85, 105)"],
+[data-theme="dark"] .karta-ulohy [style^="color: rgb(71, 85, 105)"],
+[data-theme="dark"] .karta-ulohy [style*=";color:#475569"],
+[data-theme="dark"] .karta-ulohy [style^="color:#475569"] { color: #cbd5e1 !important; }
+[data-theme="dark"] .karta-ulohy [style*=" color: rgb(100, 116, 139)"],
+[data-theme="dark"] .karta-ulohy [style^="color: rgb(100, 116, 139)"],
+[data-theme="dark"] .karta-ulohy [style*=";color:#64748b"],
+[data-theme="dark"] .karta-ulohy [style^="color:#64748b"] { color: #A6AECB !important; }
+[data-theme="dark"] .karta-ulohy [style*="border-color: rgb(221, 226, 239)"],
+[data-theme="dark"] .karta-ulohy [style*="rgb(228, 230, 239)"] { border-color: #3B4768 !important; }
+/* papír na rýsování a obrázky ze souborů mají tmavé čáry → zůstávají bílé */
+[data-theme="dark"] .karta-ulohy .papir,
+[data-theme="dark"] .karta-ulohy img[style*="background"] { background: #fff !important; }
+[data-theme="dark"] .karta-ulohy .napoveda-svit { color: #0D1B3E; }
+[data-theme="dark"] .karta-ulohy .napoveda-svit * { color: #0D1B3E !important; }
+[data-theme="dark"] .karta-ulohy .napoveda-vysledek-casti { color: #F6C667; }
+[data-theme="dark"] .karta-ulohy .vys-bublina b { color: #C9C6FF; }
+/* bílé písmo na modrém tlačítku (Pokračovat, Zkontrolovat) */
+[data-theme="dark"] .karta-ulohy button.text-white[style*="rgb(46, 109, 164)"],
+[data-theme="dark"] .karta-ulohy button.text-white[style*="background:#2E6DA4"] { color: #fff !important; }
 
 /* Světlé okraje a lišty → tmavé */
 [data-theme="dark"] [style*="#e2e8f0"] { border-color: var(--border-color) !important; }
@@ -1231,6 +1368,9 @@ html[data-vzhled="lava"], .mm-swatch[data-vz="lava"] { --vz-pozadi: radial-gradi
 .kr-pruh-reseni { fill: #14753A; }
 .kr-mezera { stroke: #fff; stroke-width: 12; fill: none; }
 .kr-prekryt { fill: currentColor; font-size: 15px; font-weight: 700; stroke: #fff; stroke-width: 4px; paint-order: stroke; stroke-linejoin: round; }
+[data-theme="dark"] .karta-ulohy :is(.kr-popis, .kr-pruh) { fill: #F6C667; stroke: var(--surface-0); }
+[data-theme="dark"] .karta-ulohy :is(.kr-vysledek, .kr-pruh-reseni) { fill: #6FDC9A; stroke: var(--surface-0); }
+[data-theme="dark"] .karta-ulohy :is(.kr-mezera, .kr-prekryt) { stroke: var(--surface-0); }
 .kr-kresli { stroke-dasharray: 1; stroke-dashoffset: 1; animation: kr-kresli .9s ease-out forwards; }
 @keyframes kr-kresli { to { stroke-dashoffset: 0; } }
 .kr-objev { animation: kr-objev .45s ease both; }

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 267 109.82" width="267" height="109.82" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Obrazec A je šestiúhelník ze šesti trojúhelníků, obrazec B je rovný pás šesti trojúhelníků</title>
+  <rect width="267" height="109.82" fill="#ffffff"/>
+  <polygon points="52,46.91 90,46.91 71,14" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="14,46.91 52,46.91 33,14" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="33,79.82 71,79.82 52,46.91" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="52,46.91 71,14 33,14" fill="#CFE3F7" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="33,79.82 52,46.91 14,46.91" fill="#CFE3F7" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="71,79.82 90,46.91 52,46.91" fill="#CFE3F7" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="52" y="99.82" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">A</text>
+  <polygon points="120,79.82 158,79.82 139,46.91" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="158,79.82 177,46.91 139,46.91" fill="#CFE3F7" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="158,79.82 196,79.82 177,46.91" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="196,79.82 215,46.91 177,46.91" fill="#CFE3F7" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="196,79.82 234,79.82 215,46.91" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="234,79.82 253,46.91 215,46.91" fill="#CFE3F7" stroke="#0D1B3E" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="186.5" y="99.82" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">B</text>
+</svg>

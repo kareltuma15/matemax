@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 266.43 206" width="266.43" height="206" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Trojboký hranol ve tvaru stanu: základna 6 dm, ramena 5 dm, délka 10 dm</title>
+  <rect width="266.43" height="206" fill="#ffffff"/>
+  <g transform="translate(13.3 173)">
+  <polygon points="150,0 239.25,-63 164.25,-163 75,-100" fill="#A9CBEA" stroke="#0D1B3E" stroke-width="1.7" stroke-linejoin="round"/>
+  <polygon points="0,0 150,0 75,-100" fill="#CFE3F7" stroke="#0D1B3E" stroke-width="1.7" stroke-linejoin="round"/>
+  <line x1="0" y1="0" x2="89.25" y2="-63" stroke="#0D1B3E" stroke-width="1.1" stroke-dasharray="4 4"/>
+  <line x1="89.25" y1="-63" x2="239.25" y2="-63" stroke="#0D1B3E" stroke-width="1.1" stroke-dasharray="4 4"/>
+  <line x1="89.25" y1="-63" x2="164.25" y2="-163" stroke="#0D1B3E" stroke-width="1.1" stroke-dasharray="4 4"/>
+  <text x="75" y="18" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">6 dm</text>
+  <text x="11.5" y="-52" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">5 dm</text>
+  <text x="224.63" y="-23.5" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">10 dm</text>
+  </g>
+</svg>

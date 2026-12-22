@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useRef, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { examples, allExamples, examples5, maVicOdpovedi } from "@/data/examples";
+import { jeMimoTrenink } from "@/data/mimo-trenink";
 import { useTrida } from "@/lib/trida";
 import TreninkTemata from "@/components/TreninkTemata";
 import { SM2Card } from "@/types";
@@ -43,7 +44,7 @@ import SerieHlava from "@/components/SerieHlava";
 import UpgradeCard from "@/components/UpgradeCard";
 import GuestTopicMap from "@/components/GuestTopicMap";
 import TemaDovednosti from "@/components/TemaDovednosti";
-import { dovednostUlohy, maDovednosti, nazevDovednosti, TESTOVE } from "@/lib/dovednosti";
+import { dovednostUlohy, kdeCvicit, maDovednosti, nazevDovednosti, TESTOVE } from "@/lib/dovednosti";
 
 // Rare modals — lazy loaded to keep initial bundle small
 const BadgeToast = dynamic(() => import("@/components/BadgeToast"), { ssr: false });
@@ -225,9 +226,15 @@ function exById(): Map<string, DBExample> {
 /** Odemčená úroveň uvnitř výběru úloh (dovednosti): stejná pravidla jako u tématu, počítají se jen úlohy výběru. */
 function unlockedLevelInPool(pool: DBExample[], cards: SM2Card[], diag: number): 1 | 2 | 3 {
   const obtiznost = new Map(pool.map((e) => [e.id, e.obtiznost]));
+  const vzor = pool[0];
   const correctAt: Record<number, number> = { 1: 0, 2: 0, 3: 0 };
   for (const c of cards) {
-    const o = obtiznost.get(c.exampleId);
+    let o = obtiznost.get(c.exampleId);
+    // Dřív vyřešené úlohy, které už jsou mimo trénink, se do úrovně počítají dál (ať žákovi neklesne)
+    if (o === undefined && vzor && jeMimoTrenink(c.exampleId)) {
+      const e = exById().get(c.exampleId);
+      if (e && e.tema === vzor.tema && dovednostUlohy(e) === dovednostUlohy(vzor)) o = e.obtiznost;
+    }
     if (o !== undefined && c.lastQuality >= 3) correctAt[o]++;
   }
   let lvl: 1 | 2 | 3 = 1;
@@ -395,9 +402,11 @@ function enqueueBadges(
 function TreningPageInner() {
   const searchParams = useSearchParams();
   const router       = useRouter();
-  const urlTema     = searchParams.get("tema");
+  // Starší odkazy (e-maily, Vyhodnocení testů) vedou i na dovednosti, které dnes jsou jinde, např. vyrazy + mocniny
+  const kdeUrl      = searchParams.get("tema") && searchParams.get("dovednost") ? kdeCvicit(searchParams.get("tema")!, searchParams.get("dovednost")!) : null;
+  const urlTema     = kdeUrl?.tema ?? searchParams.get("tema");
   const urlPodtema  = searchParams.get("podtema");
-  const urlDovednost = searchParams.get("dovednost");
+  const urlDovednost = kdeUrl ? (kdeUrl.dovednosti.length === 1 ? kdeUrl.dovednosti[0] : null) : searchParams.get("dovednost");
   // ?vyber=zlomky otevře výběr dovedností v tématu (odkazy z domovské stránky)
   const urlVyber    = searchParams.get("vyber");
   const urlRezim    = searchParams.get("rezim") as "chyby" | "sm2" | null;
@@ -1368,7 +1377,7 @@ function TreningPageInner() {
           combo={{ max: comboRef.current.max, rekord: nactiSbirku().comboRekord ?? 0 }}
           onRestart={() => restart()}
           onRestartChyby={
-            cards.some((c) => c.repetitions > 0 && c.lastQuality <= 2)
+            cards.some((c) => c.repetitions > 0 && c.lastQuality <= 2 && !jeMimoTrenink(c.exampleId))
               ? () => restart("chyby")
               : undefined
           }
@@ -1552,6 +1561,7 @@ function TreningPageInner() {
           onResult={handleResult}
           onSkip={handleSkip}
           videoHint
+          napovedaPoKrocich={!urlBoss}
         />
       ) : currentExample.moznosti && currentExample.moznosti.length > 0 ? (
         <MoznostiCard

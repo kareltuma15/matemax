@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase-admin";
-import { LINK_ID, souhrnProcvicovani, type ZaznamProcvicovani } from "@/lib/vysledky";
+import { LINK_ID, normalizujTemata, souhrnProcvicovani, type ZaznamProcvicovani } from "@/lib/vysledky";
 import { normalizujDoporuceni } from "@/lib/doporuceni";
 import { overApiKlic, nactiPropojeni, chyba, ok } from "@/lib/vysledky-server";
 
@@ -32,6 +32,7 @@ export async function GET(req: NextRequest) {
   return ok({
     temata: souhrn.temata,
     posledni_aktivita: souhrn.posledni_aktivita,
-    plan: d ? d.top.map((t) => ({ k: t.k, ...(t.s ? { s: t.s } : {}) })) : [],
+    // Plán vracíme v klíčích, ve kterých přišel (normalizujDoporuceni mocniny převádí ke zlomkům)
+    plan: d ? normalizujTemata(d.g, (plan.data!.doporuceni as { top?: unknown }).top).slice(0, 3).map((t) => ({ k: t.k, ...(t.s ? { s: t.s } : {}) })) : [],
   });
 }

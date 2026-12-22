@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 138" width="292" height="138" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Obrazce z 1, 7 a 19 kruhů ve tvaru šestiúhelníku</title>
+  <rect width="292" height="138" fill="#ffffff"/>
+  <circle cx="44.0" cy="62.0" r="8.5" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <text x="44" y="128" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">1. obrazec</text>
+  <circle cx="106.0" cy="62.0" r="8.5" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <circle cx="116.0" cy="79.3" r="8.5" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <circle cx="116.0" cy="44.7" r="8.5" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <circle cx="126.0" cy="62.0" r="8.5" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <circle cx="136.0" cy="79.3" r="8.5" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <circle cx="136.0" cy="44.7" r="8.5" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <circle cx="146.0" cy="62.0" r="8.5" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <text x="126" y="128" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">2. obrazec</text>
+  <circle cx="188.0" cy="62.0" r="8.5" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <circle cx="198.0" cy="79.3" r="8.5" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <circle cx="208.0" cy="96.6" r="8.5" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <circle cx="198.0" cy="44.7" r="8.5" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <circle cx="208.0" cy="62.0" r="8.5" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <circle cx="218.0" cy="79.3" r="8.5" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <circle cx="228.0" cy="96.6" r="8.5" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <circle cx="208.0" cy="27.4" r="8.5" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <circle cx="218.0" cy="44.7" r="8.5" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <circle cx="228.0" cy="62.0" r="8.5" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <circle cx="238.0" cy="79.3" r="8.5" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <circle cx="248.0" cy="96.6" r="8.5" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <circle cx="228.0" cy="27.4" r="8.5" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <circle cx="238.0" cy="44.7" r="8.5" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <circle cx="248.0" cy="62.0" r="8.5" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.4"/>
+  <circle cx="258.0" cy="79.3" r="8.5" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <circle cx="248.0" cy="27.4" r="8.5" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <circle cx="258.0" cy="44.7" r="8.5" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <circle cx="268.0" cy="62.0" r="8.5" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.4"/>
+  <text x="228" y="128" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">3. obrazec</text>
+</svg>

@@ -76,7 +76,7 @@ export default function MoznostiCard({ example, cardNumber, total, onResult: onR
   const promptSplit = example.latex ? splitPrompt(zadaniTex) : null;
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 flex flex-col gap-4 fade-in-up">
+    <div className="karta-ulohy bg-white rounded-2xl border border-slate-100 shadow-sm p-6 flex flex-col gap-4 fade-in-up">
       {/* Hlavička: pořadí + téma + obtížnost */}
       <div className="flex items-center gap-2 text-xs">
         <span className="karta-poradi font-semibold text-slate-500 shrink-0">{cardNumber} / {total}</span>

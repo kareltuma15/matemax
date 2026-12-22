@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { examples } from "../src/data/examples";
+import { allExamples, examples } from "../src/data/examples";
 import kresleni from "../src/data/napovedy/kresleni.json";
 import { kostra } from "../src/lib/diagram-geometrie";
 import type { KresleniVse } from "../src/lib/kresleni";
@@ -11,7 +11,7 @@ import type { KresleniVse } from "../src/lib/kresleni";
  */
 
 const VSE = kresleni as unknown as KresleniVse;
-const sObrazkem = examples.filter((e) => (e.tema === "uhly" || e.tema === "geometrie") && e.image?.kind === "parametric");
+const sObrazkem = allExamples.filter((e) => (e.tema === "uhly" || e.tema === "geometrie") && e.image?.kind === "parametric");
 const cisla = (s: string) => (s.match(/\d{1,3}(?: \d{3})+|\d+(?:,\d+)?/g) ?? []).map((x) => x.replace(/ /g, ""));
 
 test.describe("zápisy kreslení (bez prohlížeče)", () => {

@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { examples, examples5 } from "../src/data/examples";
+import { allExamples, examples } from "../src/data/examples";
 import { poradiMoznosti, scenarUlohy } from "../src/lib/platno";
 import { checkAnswer } from "../src/lib/normalize";
 import { hodnota, prosty, spatneRovnosti, tokeny, zapis } from "../scripts/lib/pocty-5.mjs";
@@ -9,6 +9,8 @@ import { hodnota, prosty, spatneRovnosti, tokeny, zapis } from "../scripts/lib/p
  * výsledek se ukáže až po „Ukaž mi celé řešení“, odměna platí podle stejných stupňů jako u textové nápovědy.
  */
 const odhad = (t: string, s: number) => t.length * s * 0.58;
+// i úlohy mimo trénink (22. 12. 2026), plátno mají dál kvůli historii a rozpracovaným sezením
+const examples5 = allExamples.filter((e) => e.trida === 5);
 const seScenarem = examples5.filter((e) => e.tema === "p5_pocitani").flatMap((e) => { const s = scenarUlohy(e); return s ? [{ e, s }] : []; });
 /** Hodnota výrazu, ve kterém po nahrazení dvojice mohlo zůstat číslo samotné v závorce: (18) : 6 */
 const bezPrazdnych = (t: (string | number)[]) => {
