@@ -44,6 +44,8 @@ export const MIMO_TRENINK: SkupinaMimo[] = [
     "GEO_021 GEO_022 GEO_087 GEOB1_08 TEL_4 t07_04 t07_05 GEOB2_04 SOU2_36 t07_13 t07_15 t07_16 GEO_041 GEO_069",
     "t07_10 GEO_042 KONS3_09 KONS2_02 KONS3_03 KONS3_08 G05_35 G05_37 G05_38 VYR3_01 VYR3_10 SES_VYR_14 TN2_05",
     "MOC_049 MOC_057 MOC_065 t04_04 t04_07",
+    // jehlan a kužel: Karel schválil 22. 12. večer
+    "GEO_031 GEO_032 GEO_064 t07_09 t07_12 t07_18 t07_19 t07_20",
   ) },
   { trida: 5, duvod: "Čtení, řády a zaokrouhlování čísel", ids: ids(
     "P5_G03_16 P5_G03_18 P5_G07_33 P5_POC_20 P5_POC_30 P5_G03_17 P5_G03_20 P5_G03_21 P5_VIC_08 P5_VIC_22",

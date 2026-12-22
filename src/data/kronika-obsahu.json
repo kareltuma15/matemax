@@ -1,7 +1,7 @@
 {
   "_info": "Kronika novinek MateMaxu (viz src/lib/obsah.ts). Při každé změně obsahu přidej zápis a přepiš stav. datum = den nasazení naostro, null = hotové a čeká na nasazení. Test e2e/obsah.spec.ts hlídá, že stav sedí s kódem.",
   "stav": {
-    "priklady9": 1376,
+    "priklady9": 1368,
     "priklady5": 727,
     "odmeny5": 89,
     "odmeny9": 90,
@@ -17,57 +17,57 @@
   },
   "zapisy": [
     {
-      "datum": null,
+      "datum": "2026-12-22",
       "oblast": "priklady9",
       "popis": "135 nových úloh podle skutečných testů: úpravy výrazů 30, konstrukce 20, výraz s proměnnou 15, společná práce a směsi 15, zlomky s celým postupem 10, grafy a tabulky ANO/NE 15, obrázkové řady 15, tělesa 15; ke všem kromě konstrukcí nápověda po krocích"
     },
     {
-      "datum": null,
+      "datum": "2026-12-22",
       "oblast": "priklady5",
       "popis": "90 nových úloh podle skutečných testů: skládání obrazců a obvody 25 (nová dovednost), rýsování 20, logika a úvaha 20, vzory a pravidla 15, tabulky a diagramy s chybějícím číslem 10"
     },
     {
-      "datum": null,
+      "datum": "2026-12-22",
       "oblast": "priklady9",
-      "popis": "Obsah podle skutečných testů: 192 úloh, které v přijímačkách nebývají, je mimo trénink (vyšší mocniny, dosazování, porovnávání zlomků, holé číselné řady, změny CERMATu 2027). Mocniny a odmocniny se přesunuly ke zlomkům jako součást výpočtů, ve výrazech jsou jen výrazy (zjednodušení, roznásobení, vytýkání, dosazování)"
+      "popis": "Obsah podle skutečných testů: 200 úloh, které v přijímačkách nebývají, je mimo trénink (vyšší mocniny, dosazování, porovnávání zlomků, holé číselné řady, změny CERMATu 2027, jehlan a kužel). Mocniny a odmocniny se přesunuly ke zlomkům jako součást výpočtů, ve výrazech jsou jen výrazy (zjednodušení, roznásobení, vytýkání, dosazování)"
     },
     {
-      "datum": null,
+      "datum": "2026-12-22",
       "oblast": "priklady5",
       "popis": "Obsah podle skutečných testů: 48 úloh mimo trénink (čtení a zaokrouhlování čísel a tři věci, které CERMAT 2027 v 5. třídě ruší: dělení dvojciferným číslem, převody přes víc jednotek, doplňování souměrného obrazce). Nová dovednost Logika a úvaha"
     },
     {
-      "datum": null,
+      "datum": "2026-12-22",
       "oblast": "videolekce",
       "popis": "Nápověda s plátnem pro úpravy výrazů 9. třídy: 33 úloh (roznásobení šipkami, minus před závorkou, vzorce (a ± b)² a (a + b)(a − b), každý s každým, sčítání podobných členů, vytýkání a rozklad na součin)"
     },
     {
-      "datum": null,
+      "datum": "2026-12-22",
       "oblast": "videolekce",
       "popis": "Nápověda s plátnem pro slovní úlohy se zlomky: 18 úloh 9. třídy a 30 úloh 5. třídy (celek jako pásek z dílků, části se škrtají, část ze zbytku, celek z části, zvětšení a zmenšení o část)"
     },
     {
-      "datum": null,
+      "datum": "2026-12-21",
       "oblast": "videolekce",
       "popis": "Nápověda s plátnem pro zlomky 9. třídy: 100 úloh (společný jmenovatel, násobení, dělení převráceným zlomkem, smíšená a desetinná čísla, složené zlomky, zkracování a převody)"
     },
     {
-      "datum": null,
+      "datum": "2026-12-21",
       "oblast": "priklady5",
       "popis": "4 nové přiřazovací úlohy A–F jako v testu: o kolik chlapců nebo dívek víc, třída se zvětší nebo zmenší o pětinu, šestinu, sedminu, čtvrtinu"
     },
     {
-      "datum": null,
+      "datum": "2026-12-21",
       "oblast": "videolekce",
       "popis": "Nápověda s plátnem pro výpočty výrazů 9. třídy: 136 úloh (mocniny, odmocniny, zlomková čára, dosazování i záporných čísel) krok po kroku podle přednosti operací"
     },
     {
-      "datum": null,
+      "datum": "2026-12-21",
       "oblast": "videolekce",
       "popis": "Nápověda s plátnem pro rovnice 9. třídy: 96 rovnic (závorky, minus před závorkou, zlomky, desetinná čísla) krok po kroku se zkouškou"
     },
     {
-      "datum": null,
+      "datum": "2026-12-21",
       "oblast": "videolekce",
       "popis": "Nápověda s plátnem pro slovní úlohy 5. třídy s dílky: 27 úloh (násobky, o kolik víc, věk, váhy, části celku)"
     },
