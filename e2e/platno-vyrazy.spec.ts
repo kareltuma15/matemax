@@ -8,7 +8,8 @@ import { scenarUlohy } from "../src/lib/platno";
  */
 const odhad = (t: string, s: number) => t.length * s * 0.58;
 const b = (t: string) => t.replace(/\u00A0/g, " ");
-const ulohy = examples.filter((e) => e.tema === "vyrazy").map((e) => ({ e, s: scenarUlohy(e) })).filter((u) => u.s).map((u) => ({ e: u.e, s: u.s! }));
+// úpravy výrazů s písmeny (roznásobení, vzorce, rozklad) hlídá e2e/platno-upravy.spec.ts
+const ulohy = examples.filter((e) => e.tema === "vyrazy").map((e) => ({ e, s: scenarUlohy(e) })).filter((u) => u.s && !["Úprava výrazu", "Rozklad výrazu", "Rozdíl čtverců"].includes(u.s.nazev)).map((u) => ({ e: u.e, s: u.s! }));
 const HORNI: Record<string, string> = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9" };
 /** Řádek postupu (jen čísla) → hodnota. */
 function hodnota(radek: string): number {
