@@ -69,7 +69,9 @@ export async function proxy(request: NextRequest) {
   }
 
   // Skip auth check for routes that don't need it — just add security headers
-  if (!isStudentProtected && !isParentProtected && !isAuthPage) {
+  // E2E test uvítání po registraci s falešným účtem: jen vývojový server s ADMIN2_E2E=1 (stránka si přihlášení ověřuje i sama)
+  const vitejE2e = process.env.NODE_ENV === "development" && process.env.ADMIN2_E2E === "1" && pathname === "/vitej" && request.cookies.get("vitej_e2e")?.value === "1";
+  if (vitejE2e || (!isStudentProtected && !isParentProtected && !isAuthPage)) {
     return withSecurityHeaders(NextResponse.next());
   }
 

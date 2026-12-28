@@ -15,15 +15,12 @@ for (const route of PUBLIC_ROUTES) {
   });
 }
 
-// Registrace: jedno nepovinné pole „Tvoje křestní jméno“ místo jména a příjmení; e-mail a heslo zůstávají povinné.
-test("registrace má jedno nepovinné pole jména (ne jméno a příjmení)", async ({ page }) => {
+// Registrace: před založením účtu jen e-mail a heslo (nebo Google); jméno se ptá až uvítání.
+test("registrace chce jen e-mail a heslo", async ({ page }) => {
   await page.goto("/registrace");
-  const name = page.getByLabel(/Tvoje křestní jméno/);
-  await expect(name).toBeVisible();
-  await expect(name).not.toHaveAttribute("required", "");
-  await expect(page.getByText("Příjmení")).toHaveCount(0);
-  await expect(page.getByPlaceholder("tvuj@email.cz")).toHaveAttribute("required", "");
-  await expect(page.getByPlaceholder("alespoň 8 znaků")).toHaveAttribute("required", "");
+  await expect(page.getByLabel("E-mail")).toBeVisible();
+  await expect(page.getByLabel("Heslo, aspoň 8 znaků")).toBeVisible();
+  await expect(page.locator(".rg input")).toHaveCount(2);
 });
 
 // Ochrana tras: nepřihlášený nesmí do chráněných částí (hlídá src/proxy.ts).

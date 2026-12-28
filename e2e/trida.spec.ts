@@ -30,15 +30,19 @@ test("zámky: u 5. třídy jsou první tři okruhy zdarma, ostatní v Premium", 
   expect(isTopicLocked("geometrie", false)).toBe(true);
 });
 
-test("registrace: třídu je nutné vybrat a volba se zapamatuje", async ({ page }) => {
+test("registrace: bez známé třídy se na ni zeptá až posledním klepnutím, z odkazu je předvyplněná", async ({ page }) => {
+  let signUp = 0;
+  await page.route("**/auth/v1/signup**", async (r) => { signUp++; await r.abort(); });
   await page.goto("/registrace");
   const pet = page.getByTestId("trida-5"), devet = page.getByTestId("trida-9");
-  await expect(pet).toHaveAttribute("aria-pressed", "false");
-  await expect(devet).toHaveAttribute("aria-pressed", "false");
-  await page.getByPlaceholder("tvuj@email.cz").fill("nekdo@example.invalid");
-  await page.getByPlaceholder("alespoň 8 znaků").fill("dlouheheslo123");
-  await page.getByRole("button", { name: /Vytvořit účet/ }).click();
-  await expect(page.getByText("Vyber, jestli jsi v 5. nebo 9. třídě.")).toBeVisible();   // bez třídy se neodešle
+  await expect(pet).toHaveCount(0);
+  await page.getByLabel("E-mail").fill("nekdo@example.invalid");
+  await page.getByLabel("Heslo, aspoň 8 znaků").fill("dlouheheslo123");
+  await page.getByRole("button", { name: "Vytvořit účet" }).click();
+  await expect(page.getByTestId("reg-otazka-trida")).toBeVisible();
+  expect(signUp).toBe(0); // bez třídy se neodešle
+  await page.goto("/registrace?trida=9");
+  await expect(devet).toHaveAttribute("aria-pressed", "true");
   await pet.click();
   await expect(pet).toHaveAttribute("aria-pressed", "true");
   await expect(devet).toHaveAttribute("aria-pressed", "false");

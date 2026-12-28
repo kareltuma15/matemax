@@ -95,6 +95,8 @@ export const NAZVY_PRVKU: Record<string, string> = {
   "registrace-trida-9": "Registrace: vybral 9. třídu",
   "registrace-odeslat": "Registrace: Vytvořit účet",
   "registrace-google": "Registrace: přes Google",
+  "registrace-oprava-jmena": "Registrace: opravil jméno podle návrhu",
+  "vitej-diagnostika": "Vítej: spustil diagnostiku", "vitej-trenink": "Vítej: přeskočil rovnou na trénink", "vitej-odkud": "Vítej: vybral, odkud nás zná",
   "registrace-heslo-zobrazit": "Registrace: zobrazit heslo",
   "prihlaseni-odeslat": "Přihlášení: Přihlásit se",
   "prihlaseni-google": "Přihlášení: přes Google",

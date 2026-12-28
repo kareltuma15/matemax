@@ -39,14 +39,16 @@ test("návrh jména: pozná 5. pád, skutečná jména nechá být", () => {
   expect(vokativ("Adélka")).toBe("Adélko");
 });
 
-test("registrace: ptá se na křestní jméno a u oslovení nabídne opravu", async ({ page }) => {
-  await page.goto("/registrace");
-  const pole = page.getByLabel(/Tvoje křestní jméno/);
-  await expect(page.getByText("Napiš ho tak, jak si ho píšeš na sešit. Můžeš ho kdykoli změnit.")).toBeVisible();
+test("uvítání po registraci: ptá se na křestní jméno a u oslovení nabídne opravu", async ({ page, context }) => {
+  const { ulozeno } = await relace(context, { trida: 9 });
+  await context.addCookies([{ name: "vitej_e2e", value: "1", domain: "localhost", path: "/" }]);
+  await page.goto("/vitej");
+  const pole = page.getByLabel(/Stačí křestní jméno/);
   await pole.fill("Emo");
-  await page.getByTestId("reg-name-navrh").click();
+  await page.getByTestId("vitej-jmeno-navrh").click();
   await expect(pole).toHaveValue("Ema");
-  await expect(page.getByTestId("reg-name-navrh")).toHaveCount(0);
+  await expect(page.getByTestId("vitej-jmeno-navrh")).toHaveCount(0);
+  await expect.poll(() => ulozeno.at(-1)?.first_name).toBe("Ema");
   await bezPreteceni(page);
 });
 

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kratší registrace MateMaxu</title>
+<meta name="claude:search" content="Klikací návrh kratší registrace do matematické appky. Vlevo jsou čísla o dnešní registraci, vpravo telefon, ve kterém jde nová registrace projít od formuláře až k první obrazovce po založení účtu. Přepínačem se mění, odkud člověk přišel.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+:root{color-scheme:light;--na:#0D1B3E;--se:#55607F;--fi:#5B55D6;--or:#F5A524;--lav:#CFCBFF;--li:#D9DEEC;--ce:#C8402F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--lav);color:var(--na);font:17px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--fi);outline-offset:3px}
+.str{max-width:1160px;margin:0 auto;padding:48px 24px 64px;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:32px 72px;align-items:start}
+h1{font-size:clamp(34px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.uv{margin-top:16px;max-width:56ch}
+h2{font-size:22px;line-height:1.2;margin-bottom:14px}
+section{margin-top:40px}
+.tr li{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:12px;margin-bottom:8px}
+.tr b{font-size:26px;text-align:right;line-height:1}
+.tr div{background:var(--na);color:#fff;border-radius:6px;padding:9px 12px;white-space:nowrap;font-weight:500;font-size:16px;width:var(--w)}
+.tr .m{background:none;color:var(--na);padding:0;width:auto;display:flex;align-items:center;gap:12px}
+.tr .m i{height:42px;border-radius:6px;background:var(--na);width:var(--w);flex:none}
+.po{margin-top:12px;max-width:58ch}
+.sr{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.sr h3{font-size:17px;margin-bottom:8px}
+.sr li{border-top:1.5px solid rgba(13,27,62,.2);padding:8px 0}
+.sr small{display:block;font-size:14.5px;color:#3E4868}
+.te{position:sticky;top:24px}
+.vo{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:16px}
+.vo button{min-height:44px;border-radius:8px;background:rgba(255,255,255,.55);font-weight:600;font-size:15px;padding:6px 8px;line-height:1.2}
+.vo button[aria-pressed=true]{background:var(--na);color:#fff}
+.vop{font-weight:600;margin-bottom:8px;font-size:16px}
+.tel{background:var(--na);border-radius:44px;padding:11px;box-shadow:0 24px 50px rgba(13,27,62,.28)}
+.di{background:#fff;border-radius:34px;height:720px;overflow:auto;scrollbar-width:none;display:flex;flex-direction:column}
+.di::-webkit-scrollbar{display:none}
+.li{background:var(--na);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:8px 18px;min-height:58px;font-weight:600;font-size:16px}
+.li button{min-height:44px}
+.ob{padding:20px 20px 22px;display:flex;flex-direction:column;gap:13px;flex:1}
+.ob h2{font-size:28px;letter-spacing:-.015em;margin:0}
+.pz{background:#E3F5EB;border-radius:10px;padding:10px 13px;font-size:15.5px;line-height:1.4}
+.ti{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--li);border-radius:10px;padding:3px}
+.ti button{min-height:42px;border-radius:7px;font-weight:600;color:var(--se);font-size:16px}
+.ti [aria-pressed=true]{background:var(--fi);color:#fff}
+.go{display:flex;align-items:center;justify-content:center;gap:11px;min-height:50px;border:1.5px solid #AEB7CF;border-radius:10px;font-weight:600}
+.ne{display:flex;align-items:center;gap:12px;color:var(--se);font-size:15px;line-height:1}.ne::before,.ne::after{content:"";height:1px;background:var(--li);flex:1}
+label{font-weight:600;font-size:15.5px;display:block}
+.po2{position:relative}
+input{width:100%;min-height:50px;border:1.5px solid #AEB7CF;border-radius:10px;padding:0 14px;font-size:17px;margin-top:4px;background:#fff;font-weight:400}
+input:focus{outline:0;border-color:var(--fi);box-shadow:0 0 0 3px #DEDCFF}
+input[aria-invalid=true]{border-color:var(--ce)}
+.zo{position:absolute;right:4px;bottom:3px;min-height:44px;padding:0 11px;font-weight:600;font-size:15px;color:#4A45B8}
+.ch{color:#A8301F;font-weight:500;font-size:15px;margin-top:5px}
+.hl{min-height:54px;border-radius:10px;background:var(--or);font-weight:700;font-size:17.5px;width:100%}
+.pt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pt p{grid-column:1/-1;font-weight:600;line-height:1.35}
+.so{font-size:14px;line-height:1.4;color:var(--se)}
+.od{min-height:44px;font-weight:600;font-size:15.5px;color:#4A45B8;text-decoration:underline;text-underline-offset:4px;align-self:center}
+.ci{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.ci button{border:1.5px solid #AEB7CF;border-radius:99px;min-height:44px;padding:0 14px;font-size:15px;font-weight:500}
+.ci [aria-pressed=true]{background:var(--fi);border-color:var(--fi);color:#fff}
+.he{width:112px;align-self:center;height:auto;display:block}
+.kon{justify-content:center;text-align:center}
+.pa{font-size:15px;margin-top:14px;color:#3E4868}
+[hidden]{display:none!important}
+@media(max-width:960px){.str{grid-template-columns:minmax(0,1fr);padding:28px 16px 48px}.te{position:static;order:-1;max-width:400px;width:100%;margin:0 auto}.hla{order:-2}.te{grid-row:2}section{margin-top:32px}.lev{display:contents}.lev section{order:2;margin:0}}
+@media(max-width:480px){.sr{gap:18px}.tel{border-radius:36px;padding:8px}.di{border-radius:28px;height:700px}.ob{padding:18px 16px 20px}}
+@media(prefers-reduced-motion:no-preference){.ob{animation:v .28s ease-out}@keyframes v{from{opacity:0;transform:translateX(18px)}}}
+</style></head><body>
+<main class="str"><div class="lev">
+<div class="hla"><h1>Účet na jednu obrazovku</h1><p class="uv">Zůstane jen e-mail a heslo, nebo Google. Všechno ostatní appka buď už ví, nebo se zeptá, až je účet hotový. Telefon je klikací, projděte si ho.</p></div>
+<section><h2>Kde dnes lidé končí</h2><ul class="tr" id="tr"></ul>
+<p class="po">Chybové hlášky viděli skoro jen ti, kdo zapomněli vybrat třídu nebo zaškrtnout souhlas. Z 12 takových návštěv jich 7 registraci nedokončilo. Tlačítko Google je dnes až úplně dole a nestiskl ho nikdo.</p></section>
+<section><h2>Co se změní</h2><div class="sr"><div><h3>Dnes před založením účtu</h3><ul><li>Výběr třídy</li><li>Křestní jméno<small>nepovinné</small></li><li>E-mail</li><li>Heslo</li><li>Odkud nás znáte<small>nepovinné</small></li><li>Zaškrtnout souhlas</li></ul></div>
+<div><h3>Nově</h3><ul><li>Třída je předvyplněná<small>z úvodní stránky, jde změnit; kdo přijde z reklamy, vybere ji až na konci</small></li><li>E-mail</li><li>Heslo</li><li>Souhlas je věta u tlačítka<small>uloží se stejně jako dnes</small></li><li>Jméno a odkud nás znáte<small>až po založení, jde přeskočit</small></li></ul></div></div>
+<p class="pa">Čísla jsou návštěvy registrace od 26. 11. do 28. 12. 2026.</p></section>
+</div>
+<div class="te"><p class="vop">Odkud člověk přišel</p><div class="vo" id="vo"></div><div class="tel"><div class="di" id="di"></div></div></div>
+</main>
+<script>{
+const $=(s,r=document)=>r.querySelector(s),di=$("#di");
+const G='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.8h3.6c2.1-2 3.3-4.8 3.3-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7a6.7 6.7 0 0 1-9.9-3.5H2.2v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.1a6.7 6.7 0 0 1 0-4.2V7.1H2.2a11 11 0 0 0 0 9.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3 .6 4.2 1.6l3.2-3.1A11 11 0 0 0 2.2 7.1l3.6 2.8A6.6 6.6 0 0 1 12 5.4z"/></svg>';
+$("#tr").innerHTML=[[111,"otevřelo registraci"],[33,"začalo vyplňovat"],[17,"odeslalo ji"]].map(([n,t],i)=>`<li><b>${n}</b>${i?`<div class="m" style="--w:${n/111*100}%"><i></i>${t}</div>`:`<div>${t}</div>`}</li>`).join("");
+const CESTY=[["uvod","Z úvodní stránky"],["priklad","Po vyřešeném příkladu"],["fb","Z reklamy na Facebooku"],["kamarad","Od kamaráda"]];
+const ODKUD=["Facebook nebo Instagram","Od kamaráda","Ve škole","Z letáku","Na testu nanečisto","Na webu Matematika Snadno","Jinde"];
+const Z={cesta:"uvod",obr:"reg",trida:9,mail:"",heslo:"",vidim:false,ch:{},jmeno:"",odkud:-1};let s={...Z};
+const esc=t=>t.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const chyba=k=>s.ch[k]?`<p class="ch" role="alert" id="ch-${k}">${s.ch[k]}</p>`:"";
+const inv=k=>s.ch[k]?`aria-invalid="true" aria-describedby="ch-${k}"`:"";
+const obr={
+reg:()=>`<div class="li"><button data-a="nic">Zpátky</button><button data-a="nic">Přihlásit se</button></div><form class="ob" novalidate>
+<h2>Účet zdarma, bez karty</h2>
+${s.cesta==="priklad"?'<p class="pz">První příklad máte hotový. Krystaly za něj budou čekat v účtu.</p>':""}${s.cesta==="kamarad"?'<p class="pz">Kamarád vás zve. Oba dostanete 7 dní Premium zdarma.</p>':""}
+${s.trida?`<div class="ti" role="group" aria-label="Třída">${[9,5].map(t=>`<button type="button" data-a="tr" data-v="${t}" aria-pressed="${s.trida===t}">${t}. třída</button>`).join("")}</div>`:""}
+${s.cesta==="fb"?"":`<button type="button" class="go" data-a="google">${G}Pokračovat přes Google</button><div class="ne">nebo e-mailem</div>`}
+<label>E-mail<input id="mail" type="email" inputmode="email" autocomplete="off" value="${esc(s.mail)}" ${inv("mail")}>${chyba("mail")}</label>
+<div><div class="po2"><label for="heslo">Heslo, aspoň 8 znaků</label><input id="heslo" type="${s.vidim?"text":"password"}" autocomplete="off" value="${esc(s.heslo)}" ${inv("heslo")}><button type="button" class="zo" data-a="vidim">${s.vidim?"Skrýt":"Zobrazit"}</button></div>${chyba("heslo")}</div>
+${s.ptam?`<div class="pt" role="group" aria-labelledby="ptt"><p id="ptt">Poslední věc: do které třídy chodí ten, kdo bude počítat?</p>${[9,5].map(t=>`<button type="button" class="hl" data-a="hotovo" data-v="${t}">${t}. třída</button>`).join("")}</div>`:`<button class="hl">Vytvořit účet</button>`}
+<p class="so">Vytvořením účtu${s.cesta==="fb"?"":", i přes Google,"} souhlasíte s <a href="https://www.matematika-snadno.cz/obchodni-podminky">obchodními podmínkami</a> a <a href="https://www.matematika-snadno.cz/ochrana-osobnich-udaju">zásadami ochrany osobních údajů</a>.</p>
+<button type="button" class="od" data-a="nic">Mám kód z testu nanečisto</button></form>`,
+vitej:()=>`<div class="li"><span>MateMax</span></div><div class="ob"><img class="he" src="hexik.webp" alt="" width="400" height="470"><h2 style="text-align:center">Účet je hotový</h2>
+${s.cesta==="priklad"?'<p class="pz">Krystaly za první příklad jsou připsané.</p>':""}
+<label>Kdo bude počítat? Stačí křestní jméno<input id="jmeno" maxlength="40" autocomplete="off" value="${esc(s.jmeno)}"></label>
+<div><label id="odl">Odkud nás znáte?</label><div class="ci" role="group" aria-labelledby="odl">${ODKUD.map((o,i)=>`<button data-a="od" data-v="${i}" aria-pressed="${s.odkud===i}">${o}</button>`).join("")}</div></div>
+<button class="hl" data-a="konec">Spustit diagnostiku</button><button class="od" data-a="konec">Přeskočit a rovnou trénovat</button></div>`,
+konec:()=>`<div class="li"><span>MateMax</span></div><div class="ob kon"><h2>Tady už začíná appka</h2><p>Jméno i odpověď jsou nepovinné, tlačítko funguje i bez nich.</p><button class="hl" data-a="znovu">Projít znovu</button></div>`};
+function kresli(f){di.innerHTML=obr[s.obr]();if(f)$(f,di)?.focus({preventScroll:true});$("#vo").innerHTML=CESTY.map(([k,n])=>`<button data-c="${k}" aria-pressed="${s.cesta===k}">${n}</button>`).join("")}
+$("#vo").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;s={...Z,cesta:b.dataset.c,trida:b.dataset.c==="fb"?null:9};kresli();di.scrollTop=0;$(`#vo [data-c=${s.cesta}]`).focus({preventScroll:true})});
+di.addEventListener("input",e=>{if(["mail","heslo","jmeno"].includes(e.target.id)){s[e.target.id]=e.target.value;if(s.ch[e.target.id]){delete s.ch[e.target.id];e.target.removeAttribute("aria-invalid");$(`#ch-${e.target.id}`)?.remove()}}});
+di.addEventListener("submit",e=>{e.preventDefault();s.ch={};if(!/^\S+@\S+\.\S+$/.test(s.mail.trim()))s.ch.mail="Tady patří celý e-mail, třeba ema@seznam.cz.";if(s.heslo.length<8)s.ch.heslo=s.heslo?`Chybí ještě znaky: ${8-s.heslo.length}.`:"Zvolte heslo, aspoň 8 znaků.";const p=Object.keys(s.ch)[0];if(!p&&!s.trida){s.ptam=true;kresli(".pt button");return}if(!p)s.obr="vitej";kresli(p&&"#"+p);if(!p)di.scrollTop=0});
+di.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=+b.dataset.v;if(a==="hotovo"){s.trida=v;s.obr="vitej";kresli();di.scrollTop=0}if(a==="tr"){s.trida=v;kresli(`[data-a=tr][data-v="${v}"]`)}if(a==="vidim"){s.vidim=!s.vidim;kresli(".zo")}if(a==="google"||a==="konec"||a==="znovu"){if(a==="znovu")s={...Z,cesta:s.cesta,trida:s.cesta==="fb"?null:9};else s.obr=a==="google"?"vitej":"konec";kresli();di.scrollTop=0}if(a==="od"){s.odkud=s.odkud===v?-1:v;const y=di.scrollTop;kresli(`[data-a=od][data-v="${v}"]`);di.scrollTop=y}});
+kresli();
+}</script></body></html>

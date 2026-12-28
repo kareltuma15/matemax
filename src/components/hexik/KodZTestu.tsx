@@ -8,7 +8,7 @@ import { VYSLEDKY_QR, normalizujKod, platnyKod } from "@/lib/vysledky";
  * naskenovat QR z letáčku. Kód se jen převede na velká písmena bez mezer a pomlček a přesměruje
  * na Vyhodnocení (/q/<kód>), které ho ověří a pošle zpátky na /propojit stejně jako po QR.
  */
-export function MamKodZTestu({ varianta = "formular", otevreno = false }: { varianta?: "formular" | "domov"; otevreno?: boolean }) {
+export function MamKodZTestu({ varianta = "formular", otevreno = false }: { varianta?: "formular" | "domov" | "odkaz"; otevreno?: boolean }) {
   const [otevrit, setOtevrit] = useState(otevreno);
   const [kod, setKod] = useState("");
   const [chyba, setChyba] = useState(false);
@@ -27,8 +27,8 @@ export function MamKodZTestu({ varianta = "formular", otevreno = false }: { vari
         onClick={() => setOtevrit(true)}
         className={varianta === "domov"
           ? "mm-karta w-full flex items-center gap-3 px-4 py-3 text-left mm-klik"
-          : "w-full py-3 rounded-xl text-sm font-bold border mm-klik"}
-        style={varianta === "domov" ? undefined : { borderColor: "var(--border-color, #E4E6EF)", color: "#2E6DA4", background: "transparent" }}
+          : varianta === "odkaz" ? "od" : "w-full py-3 rounded-xl text-sm font-bold border mm-klik"}
+        style={varianta !== "formular" ? undefined : { borderColor: "var(--border-color, #E4E6EF)", color: "#2E6DA4", background: "transparent" }}
         data-testid="kod-z-testu"
       >
         {varianta === "domov" ? (
@@ -39,13 +39,13 @@ export function MamKodZTestu({ varianta = "formular", otevreno = false }: { vari
               <span className="block text-[13px]" style={{ color: "#5F6982" }}>Kód z letáčku z testu nanečisto, když nemáš čím naskenovat QR.</span>
             </span>
           </>
-        ) : "📝 Mám kód z testu"}
+        ) : varianta === "odkaz" ? "Mám kód z testu nanečisto" : "📝 Mám kód z testu"}
       </button>
     );
   }
 
   return (
-    <form onSubmit={odeslat} className={varianta === "domov" ? "mm-karta p-4 flex flex-col gap-2" : "flex flex-col gap-2"} data-testid="kod-z-testu-formular">
+    <form method="post" onSubmit={odeslat} className={varianta === "domov" ? "mm-karta p-4 flex flex-col gap-2" : "flex flex-col gap-2"} data-testid="kod-z-testu-formular">
       <label htmlFor="kod-z-testu-pole" className="text-sm font-bold" style={{ color: "#0D1B3E" }}>Kód z letáčku z testu nanečisto</label>
       <div className="flex gap-2">
         <input

@@ -11,6 +11,7 @@ import { MESICNE_KC, PAS_DO_TEXT, cenaPasu, prodejPasu } from "@/lib/pas";
 import { EXAMPLES_TEXT } from "@/lib/site-stats";
 import { ODKAZ_ZASADY } from "@/lib/souhlasy";
 import { readLocalTrida, saveLocalTrida, subscribe } from "@/lib/trida";
+import { ulozUvodniPriklad } from "@/lib/uvod-priklad";
 import type { Trida } from "@/types";
 import type { Uvod } from "./motor/stranka";
 import { VYVOJ } from "./motor/obsah";
@@ -74,7 +75,7 @@ export default function UvodHost({ diagDone }: { diagDone: boolean }) {
   const t = TEXTY[trida];
 
   const obal = useRef<HTMLDivElement>(null), motor = useRef<Uvod | null>(null), tridaRef = useRef(trida);
-  const start = diagDone ? "/trenink" : zvolena ? `/registrace?trida=${zvolena}` : "/registrace";
+  const start = diagDone ? "/trenink" : `/registrace?trida=${trida}`;
   const startText = diagDone ? "Trénovat" : "Začít zdarma";
 
   useEffect(() => {
@@ -90,8 +91,9 @@ export default function UvodHost({ diagDone }: { diagDone: boolean }) {
       motor.current = spustUvod(obal.current, {
         trida: tridaRef.current,
         start: { href: diagDone ? "/trenink" : "/registrace" },
-        jdi: (href) => router.push(href === "/registrace" && readLocalTrida() ? `${href}?trida=${readLocalTrida()}` : href),
+        jdi: (href) => router.push(href === "/registrace" ? `${href}?trida=${tridaRef.current}` : href),
         odpovedNaPriklad: (hodnota, spravne, tr) => {
+          if (spravne) ulozUvodniPriklad(); // krystaly za něj se připíšou po registraci
           if (zodpovezeno.has(tr)) return;
           zodpovezeno.add(tr);
           mer("sample_answered", { o: String(hodnota), ok: spravne ? 1 : 0, trida: tr });
