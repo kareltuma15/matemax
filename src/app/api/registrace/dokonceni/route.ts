@@ -54,6 +54,9 @@ export async function POST(req: NextRequest) {
   );
   vysledek.navstevy = chybaNavstev ? chybaNavstev.message : "ok";
 
+  // Druhé volání (nový žák se týž den přihlásí znovu přes Google) už Karla neupozorňuje
+  if (uz?.length) return NextResponse.json({ ok: true, ...vysledek });
+
   const meta = (user.user_metadata ?? {}) as Record<string, unknown>;
   const jmenoZaka = (typeof meta.first_name === "string" && meta.first_name) || (typeof meta.full_name === "string" && meta.full_name.split(" ")[0]) || null; // jméno se ptá až uvítání po registraci
   const tridaZaka = meta.trida === 5 || meta.trida === "5" ? 5 : 9;
