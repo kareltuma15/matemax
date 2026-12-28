@@ -53,7 +53,7 @@ test.describe("plán měření", () => {
     expect(STARE_NAZVY.navsteva).toBe("page_viewed");
     expect(STARE_NAZVY.zive).toBe("app_heartbeat");
     // Každý data-track v kódu má lidský název v plánu měření
-    const kod = ["src/app/(auth)/registrace/form.tsx", "src/components/uvod/UvodHost.tsx"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
+    const kod = ["src/app/registrace/form.tsx", "src/app/vitej/page.tsx", "src/components/uvod/UvodHost.tsx"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
     const tracky = [...kod.matchAll(/data-track="([^"]+)"/g)].map((m) => m[1]);
     expect(tracky.length).toBeGreaterThan(3);
     for (const t of tracky) expect(NAZVY_PRVKU[t], t).toBeTruthy();
@@ -115,30 +115,24 @@ test.describe("žebříček: přezdívka místo jména", () => {
 });
 
 test.describe("registrace: souhlasy a odkud ses dozvěděl", () => {
-  test("bez souhlasu s podmínkami se registrace neodešle a chyba je u políčka", async ({ page }) => {
-    let signUp = 0;
-    await page.route("**/auth/v1/signup**", async (route) => { signUp++; await route.abort(); });
-    await page.goto("/registrace");
-    await page.getByTestId("trida-9").click();
-    await page.getByPlaceholder("tvuj@email.cz").fill("nekdo@example.invalid");
-    await page.getByPlaceholder("alespoň 8 znaků").fill("dlouheheslo123");
-    await expect(page.getByTestId("reg-odkud")).toBeVisible();
+  test("souhlas je věta u tlačítka s odkazy na podmínky a zásady a s účtem se uloží", async ({ page }) => {
+    await page.goto("/registrace?trida=9");
     // Novinky v registraci nejsou (žáky bereme jako mladší 15 let, souhlas dává rodič, Karel 4. 12. 2026)
     await expect(page.getByTestId("reg-novinky")).toHaveCount(0);
-    await page.getByRole("button", { name: /Vytvořit účet/ }).click();
-    await expect(page.getByText("Potvrď souhlas s podmínkami a zásadami ochrany údajů.")).toBeVisible();
-    expect(signUp).toBe(0);
+    await expect(page.getByText(/Vytvořením účtu, i přes Google, souhlasíte s/)).toBeVisible();
+    expect(fs.readFileSync("src/app/registrace/form.tsx", "utf8")).toContain("podminky: true");
     await expect(page.getByRole("link", { name: "obchodními podmínkami" })).toHaveAttribute("href", /obchodni-podminky/);
     await expect(page.getByRole("link", { name: "zásadami ochrany osobních údajů" })).toHaveAttribute("href", /ochrana-osobnich-udaju/);
   });
 
-  test("bez třídy se ukáže chyba přímo u výběru třídy", async ({ page }) => {
-    await page.goto("/registrace");
-    await page.getByTestId("reg-podminky").check();
-    await page.getByPlaceholder("tvuj@email.cz").fill("nekdo@example.invalid");
-    await page.getByPlaceholder("alespoň 8 znaků").fill("dlouheheslo123");
-    await page.getByRole("button", { name: /Vytvořit účet/ }).click();
-    await expect(page.getByTestId("chyba-trida")).toBeVisible();
+  test("prázdný formulář ukáže chybu u e-mailu i hesla a nic neodešle", async ({ page }) => {
+    let signUp = 0;
+    await page.route("**/auth/v1/signup**", async (route) => { signUp++; await route.abort(); });
+    await page.goto("/registrace?trida=9");
+    await page.getByRole("button", { name: "Vytvořit účet" }).click();
+    await expect(page.getByTestId("chyba-email")).toBeVisible();
+    await expect(page.getByTestId("chyba-heslo")).toBeVisible();
+    expect(signUp).toBe(0);
   });
 });
 
@@ -155,7 +149,7 @@ test.describe("měření v prohlížeči", () => {
     expect(pv.p).toBe("/prihlaseni");
     expect(pv.tema).toBe("zlomky");
     expect(JSON.stringify(udalosti)).not.toContain("TAJNE");
-    await page.goto("/registrace");
+    await page.goto("/registrace?trida=9");
     await page.getByTestId("trida-5").click();
     await expect.poll(() => udalosti.find((u) => u.e === "element_clicked" && u.c === "registrace-trida-5" || (u.e === "element_clicked" && String(u.c).includes("5. třídu")))).toBeTruthy();
     for (const u of udalosti.filter((x) => x.e === "element_clicked")) {

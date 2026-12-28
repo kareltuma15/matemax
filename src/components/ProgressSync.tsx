@@ -7,6 +7,7 @@ import { obnovSbirku, zalohujSbirku } from "@/lib/sbirka-sync";
 import { SBIRKA_EVENT } from "@/lib/sbirka";
 import { zdrojProUcet } from "@/components/Mereni";
 import { dokonciRegistraci } from "@/lib/registrace-dokonceni";
+import { pripisUvodniPriklad } from "@/lib/uvod-priklad";
 
 /**
  * Obnoví postup ze serveru po přihlášení (nález #17).
@@ -61,6 +62,7 @@ export default function ProgressSync() {
     }
 
     supabase.auth.getSession().then(({ data }) => {
+      if (data.session && !cancelled) pripisUvodniPriklad(data.session.user.created_at); // před obnovou Sbírky, ať se rovnou zazálohuje
       if (data.session && !cancelled) void doplnZdroj(data.session.user);
       // Registrace přes Google: souhlasy a „odkud ses dozvěděl“ čekají v sessionStorage
       if (data.session && !cancelled) void dokonciRegistraci(data.session.access_token);
@@ -68,7 +70,7 @@ export default function ProgressSync() {
     });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "SIGNED_IN" && session) { run(session.user.id); void dokonciRegistraci(session.access_token); }
+      if (event === "SIGNED_IN" && session) { pripisUvodniPriklad(session.user.created_at); run(session.user.id); void dokonciRegistraci(session.access_token); }
       if (event === "SIGNED_OUT") { userId = null; if (casovac) clearTimeout(casovac); }
     });
 

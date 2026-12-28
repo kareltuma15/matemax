@@ -109,3 +109,5 @@ Události pro Loops (`session_completed` a další v `/api/loops-event`) jsou n�
 Části (`data-sekce`): `uvod`, `trenink`, `cvicny-test`, `temata`, `pro-rodice`, `hexik`, `autor`, `cenik`, `novinky`. Starší záznamy mají i `zkus-priklad`, `ukazky`, `otazky`, `zaver`, názvy proto v `lib/mereni-plan.ts` zůstávají.
 
 Kliky navíc: `uvod-priklad-pokracovat` (vyřešil příklad a jde k registraci), `uvod-trenink-uloha`, `uvod-trenink-prehrat`, `uvod-trenink-pokracovat`. Psaní do ukázkového telefonu se jako rozepsaný formulář nepočítá (`data-ukazka`).
+
+Registrace od 28. 12. 2026 (e-mail a heslo, nebo Google): třídu ani souhlas už nejde vynechat, takže `form_error_shown` hlásí jen e-mail, heslo a výpadek. Uvítání po založení účtu má kliky `vitej-odkud`, `vitej-diagnostika` a `vitej-trenink`.
