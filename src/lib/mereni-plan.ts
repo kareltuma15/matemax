@@ -85,6 +85,8 @@ export const NAZVY_SEKCI: Record<string, string> = {
   uvod: "Úvodní blok", "zkus-priklad": "Zkus si příklad", ukazky: "Ukázky appky", temata: "Témata",
   hexik: "Hexík a odměny", novinky: "Novinky", cisla: "Čísla", srovnani: "Srovnání", "pro-rodice": "Pro rodiče",
   cenik: "Ceník", autor: "O autorovi", otazky: "Časté otázky", zaver: "Závěrečná výzva",
+  // nový úvod (28. 12. 2026) a jeho odkazy v hlavičce
+  trenink: "Ukázka tréninku", "cvicny-test": "Cvičný test", test: "Cvičný test", rodice: "Pro rodiče", karel: "O autorovi", cena: "Ceník",
 };
 
 /** Lidské názvy prvků s atributem data-track (tlačítka, která nejsou odkazem). */
@@ -100,6 +102,10 @@ export const NAZVY_PRVKU: Record<string, string> = {
   "uvod-trida-5": "Úvod: přepnul na 5. třídu",
   "uvod-trida-9": "Úvod: přepnul na 9. třídu",
   "uvod-zkus-odeslat": "Úvod: odeslal ukázkový příklad",
+  "uvod-priklad-pokracovat": "Úvod: vyřešil příklad a pokračuje k registraci",
+  "uvod-trenink-uloha": "Úvod: vybral jinou ukázku tréninku",
+  "uvod-trenink-prehrat": "Úvod: pozastavil nebo přehrál ukázku tréninku",
+  "uvod-trenink-pokracovat": "Úvod: dořešil ukázku tréninku a pokračuje k registraci",
 };
 
 /** Appka Vyhodnocení testů: návštěva odtud je zdroj „vysledky“, ne web matematika-snadno.cz. */
