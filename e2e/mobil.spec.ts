@@ -20,7 +20,7 @@ for (const sirka of [320, 375]) {
         const mimo = await page.evaluate((W) => {
           const vadne: string[] = [];
           for (const el of Array.from(document.querySelectorAll<HTMLElement>("body *"))) {
-            if (el.children.length || !(el.innerText || "").trim() || el.closest("[aria-hidden='true']")) continue;
+            if (el.children.length || !(el.innerText || "").trim() || el.closest("[aria-hidden='true'], [data-pohyblivy]")) continue; // pohyblivý pás na úvodu hlídá e2e/uvod.spec.ts
             const cs = getComputedStyle(el);
             if (cs.display === "none" || cs.visibility === "hidden" || cs.position === "fixed") continue;
             const r = el.getBoundingClientRect();

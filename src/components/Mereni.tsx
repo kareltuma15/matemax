@@ -195,7 +195,7 @@ export default function Mereni() {
     function fokus(ev: FocusEvent) {
       const p = pobyt.current;
       const t = ev.target as HTMLElement | null;
-      if (!p || !t || !/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return;
+      if (!p || !t || !/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName) || t.closest("[data-ukazka]")) return; // ukázka tréninku na úvodu není formulář
       const pole = (t.getAttribute("name") ?? t.getAttribute("id") ?? t.getAttribute("type") ?? t.tagName.toLowerCase()).slice(0, 40);
       p.pole = pole;
       if (p.formular) return;

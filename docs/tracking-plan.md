@@ -26,7 +26,7 @@ Platí od 26. 11. 2026 (admin 2.1, fáze A1). Kód plánu je v `src/lib/mereni-p
 | `page_left` | odchod z veřejné stránky (úvod, registrace, přihlášení, ceník…) | `cesta`, `sekund`, `scroll` (%), `kliku`, `sekce` (poslední viděná), `posledni_pole` (poslední pole formuláře) |
 | `element_clicked` | klik na pojmenovaný prvek | `cil` (lidský název), `cil_cesta` (šablona cíle odkazu) |
 | `rage_clicked` | 3 kliky do 1 s na stejné místo | `cil` (název prvku nebo sekce) |
-| `sample_answered` | odpověď v ukázkovém příkladu na úvodu | `odpoved` (volba), `spravne`, `trida` |
+| `sample_answered` | první odpověď v rozepsaném příkladu v čele úvodu (v každé třídě jednou) | `odpoved` (volba), `spravne`, `trida` |
 | `form_started` | první klepnutí do formuláře | `cil` (název pole, nikdy obsah) |
 | `form_error_shown` | chyba formuláře (náš text chyby) | `cil` (text chyby) |
 | `signup_submitted` | odeslaná registrace e-mailem | `cil` (třída) |
@@ -103,3 +103,9 @@ Migrace `20261126_admin_a1_udalosti.sql` je přejmenuje v databázi a `/api/t` j
 | error_client | client_error_reported | | |
 
 Události pro Loops (`session_completed` a další v `/api/loops-event`) jsou názvy v Loops, ne v naší databázi, a zůstávají.
+
+## Úvodní stránka od 28. 12. 2026
+
+Části (`data-sekce`): `uvod`, `trenink`, `cvicny-test`, `temata`, `pro-rodice`, `hexik`, `autor`, `cenik`, `novinky`. Starší záznamy mají i `zkus-priklad`, `ukazky`, `otazky`, `zaver`, názvy proto v `lib/mereni-plan.ts` zůstávají.
+
+Kliky navíc: `uvod-priklad-pokracovat` (vyřešil příklad a jde k registraci), `uvod-trenink-uloha`, `uvod-trenink-prehrat`, `uvod-trenink-pokracovat`. Psaní do ukázkového telefonu se jako rozepsaný formulář nepočítá (`data-ukazka`).

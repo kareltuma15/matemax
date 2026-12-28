@@ -175,9 +175,8 @@ test.describe("měření v prohlížeči", () => {
     await page.goto("/");
     // Klik před oživením stránky (hydratace) by se ztratil; měření se ozve page_viewed, až běží
     await expect.poll(() => udalosti.some((u) => u.e === "page_viewed"), { timeout: 30_000 }).toBe(true);
-    const sekce = page.locator('[data-sekce="zkus-priklad"]');
-    await sekce.scrollIntoViewIfNeeded();
-    await sekce.locator("button.u-moz").first().click();
+    await page.locator("#kr button").last().click({ force: true }); // poslední krok rozepsaného příkladu
+    await page.locator("#moz [data-v]").first().click({ force: true });
     await expect.poll(() => udalosti.find((u) => u.e === "sample_answered")).toBeTruthy();
     const s = udalosti.find((u) => u.e === "sample_answered")!;
     expect(typeof s.o).toBe("string");

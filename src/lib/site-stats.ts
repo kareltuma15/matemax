@@ -11,7 +11,7 @@
  */
 
 /** Počet příkladů pro počítadlo na landingu (bez „+"). */
-export const EXAMPLES_ROUNDED = 1200;
+export const EXAMPLES_ROUNDED = 1300;
 
 /** Počet s pevnou mezerou jako tisícovým oddělovačem: „1 200" (bez „+"). */
 export const EXAMPLES_TEXT = `${Math.floor(EXAMPLES_ROUNDED / 1000)} ${String(EXAMPLES_ROUNDED % 1000).padStart(3, "0")}`;

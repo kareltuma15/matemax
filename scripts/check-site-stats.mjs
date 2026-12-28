@@ -17,12 +17,15 @@ const num = (name) => {
   return Number(m[1]);
 };
 
+// Úlohy mimo trénink se do počtu nepočítají (src/data/mimo-trenink.ts)
+const mimo = new Set([...fs.readFileSync("src/data/mimo-trenink.ts", "utf8").matchAll(/"([^"]+)"/g)].flatMap((m) => m[1].split(" ")));
+
 // ── Počet příkladů ───────────────────────────────────────────────────────────
 let total = 0;
 const temata = new Set();
 for (const f of DATA_FILES) {
   const { examples } = JSON.parse(fs.readFileSync(f, "utf8"));
-  total += examples.length;
+  total += examples.filter((e) => !mimo.has(e.id)).length;
   for (const e of examples) temata.add(e.tema);
 }
 
