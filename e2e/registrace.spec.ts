@@ -148,3 +148,18 @@ test("tmavý režim appky registraci neovlivní", async ({ page }) => {
   expect(barvy[3][0]).toBe("rgb(13, 27, 62)");
   expect(fs.existsSync("src/app/(auth)/registrace")).toBe(false);
 });
+
+test("přihlášení přes Google: věta o souhlasu pod tlačítkem a souhlas čeká na uložení", async ({ page }) => {
+  let cil = "";
+  await page.route("**/auth/v1/authorize**", (r) => { cil = r.request().url(); return r.fulfill({ status: 200, contentType: "text/html", body: "Google" }); });
+  await page.goto("/prihlaseni");
+  const veta = page.getByTestId("prihlaseni-souhlas");
+  await expect(veta.getByRole("link", { name: "obchodními podmínkami" })).toHaveAttribute("href", /obchodni-podminky/);
+  await expect(veta.getByRole("link", { name: "zásadami ochrany osobních údajů" })).toHaveAttribute("href", /ochrana-osobnich-udaju/);
+  await bezPreteceni(page);
+  await page.screenshot({ path: ".shots/prihlaseni-375.png", fullPage: true });
+  await page.getByRole("button", { name: "Přihlásit se přes Google" }).click();
+  await expect.poll(() => cil).toContain("provider=google");
+  await page.goto("/ochrana-udaju-neexistuje");
+  expect(await page.evaluate(() => sessionStorage.getItem("matemax-registrace-cekajici"))).toContain('"podminky":true');
+});

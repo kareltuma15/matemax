@@ -9,6 +9,8 @@ import { supabase } from "@/lib/supabase";
 import { getSmartRedirect } from "@/lib/smart-redirect";
 import { hydrateFromRemote } from "@/lib/storage";
 import { bezpecnyNext, navratPoRegistraci } from "@/lib/bezpecny-next";
+import { ulozCekajici } from "@/lib/registrace-dokonceni";
+import { ODKAZ_PODMINKY, ODKAZ_ZASADY } from "@/lib/souhlasy";
 
 export default function PrihlaseniPage() {
   return (
@@ -32,6 +34,8 @@ function PrihlaseniForm() {
   async function handleGoogleLogin() {
     if (!supabase) return;
     setGoogleLoading(true);
+    // Kdo ještě nemá účet, tímhle si ho založí: souhlas z věty pod tlačítkem se uloží po návratu (server ho zapíše jen novému účtu)
+    ulozCekajici({ podminky: true, novinky: false, odkud: null });
     const next = bezpecnyNext(searchParams.get("next")) ?? "/trenink";
     await supabase.auth.signInWithOAuth({
       provider: "google",
@@ -152,6 +156,11 @@ function PrihlaseniForm() {
         </svg>
         {googleLoading ? "Přesměrovávám…" : "Přihlásit se přes Google"}
       </button>
+      <p className="text-xs leading-relaxed text-slate-500 -mt-2" data-testid="prihlaseni-souhlas">
+        Nemáš ještě účet? Přes Google ti ho založíme a tím souhlasíš s{" "}
+        <a href={ODKAZ_PODMINKY} target="_blank" rel="noopener noreferrer" className="underline">obchodními podmínkami</a> a{" "}
+        <a href={ODKAZ_ZASADY} target="_blank" rel="noopener noreferrer" className="underline">zásadami ochrany osobních údajů</a>.
+      </p>
 
       <MamKodZTestu />
 
