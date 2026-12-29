@@ -67,6 +67,7 @@ export const NAZVY_ODKAZU: Record<string, string> = {
   "/testy": "Testy",
   "/testy-nanecisto": "Testy nanečisto",
   "/cermat-test": "Cvičný test",
+  "/rozehrivacka": "Rozehřívačka",
   "/sbirka": "Hexík",
   "/profil": "Profil",
   "/studijni-plan": "Studijní plán",

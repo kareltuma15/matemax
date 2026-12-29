@@ -7,8 +7,8 @@ import type { User } from "@supabase/supabase-js";
 import { supabaseAdmin } from "./supabase-admin";
 import { upozorniAdmina } from "./admin-push";
 
-const TRENINK = /^\/(trenink|rychly-mod|vyzva|cermat-test|diagnostika)/;
-const NAZEV_CESTY: [RegExp, string][] = [[/^\/rychly-mod/, "rychlý trénink"], [/^\/vyzva/, "výzvu"], [/^\/cermat-test/, "cvičný test"], [/^\/diagnostika/, "diagnostiku"], [/^\/trenink/, "trénink"]];
+const TRENINK = /^\/(trenink|rychly-mod|vyzva|cermat-test|rozehrivacka|diagnostika)/;
+const NAZEV_CESTY: [RegExp, string][] = [[/^\/rychly-mod/, "rychlý trénink"], [/^\/vyzva/, "výzvu"], [/^\/cermat-test/, "cvičný test"], [/^\/rozehrivacka/, "rozehřívačku"], [/^\/diagnostika/, "diagnostiku"], [/^\/trenink/, "trénink"]];
 const MIN = 60_000, DEN = 86_400_000;
 
 export async function upozorniNaAktivitu(user: User, cesta: string | undefined): Promise<void> {

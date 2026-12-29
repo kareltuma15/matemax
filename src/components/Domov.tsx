@@ -36,6 +36,7 @@ import PropojenoKarta from "@/components/hexik/PropojenoKarta";
 import { KodNeplatnyHlaska, MamKodZTestu } from "@/components/hexik/KodZTestu";
 import DenniMise from "@/components/hexik/DenniMise";
 import PlanKarta from "@/components/PlanKarta";
+import RozehratOdkaz from "@/components/RozehratOdkaz";
 import { tridaDoporuceni } from "@/lib/doporuceni";
 import { darekZDoporuceni, nactiPouzito, pouzitoLokalne, type Pouzito } from "@/lib/ochutnavka";
 import { nactiVyvoj, popisTestu, type Vyvoj } from "@/lib/odhad-bodu";
@@ -377,10 +378,11 @@ export default function Domov({ session, trida, xp, streak, diagDone }: Props) {
                   </div>
                 </div>
                 <p className="text-sm lg:text-base" style={{ color: "#5F6982" }}>{trenink.duvod}</p>
-                <div className="flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-5">
+                <div className="flex flex-col lg:flex-row lg:flex-wrap lg:items-center gap-3 lg:gap-5">
                   <Link href={trenink.href} className={hlavniTlacitko} style={{ background: "#F5A623", color: "#0D1B3E" }}>
                     Pokračovat →
                   </Link>
+                  <RozehratOdkaz tema={trenink.tema} dovednost={trenink.dovednost} />
                   <Link href="/trenink" className="text-center text-sm font-semibold mm-odkaz" style={{ color: "#4741B8" }}>Vybrat jiné téma</Link>
                 </div>
               </div>

@@ -69,7 +69,7 @@ import { ODPOVED_EVENT } from "@/lib/sound";
 import { getReadiness } from "@/lib/readiness";
 import DoporuceniPoTestu, { type DarekSezeni } from "@/components/DoporuceniPoTestu";
 import { nactiPlan, type PlanPoTestu } from "@/lib/plan-po-testu";
-import { zapocitejDarek, zbyva, DAREK_NA_TEMA } from "@/lib/ochutnavka";
+import { darekZRychlehoTestu, nactiPouzito, zapocitejDarek, zbyva, DAREK_NA_TEMA } from "@/lib/ochutnavka";
 import OchutnavkaKonec from "@/components/OchutnavkaKonec";
 import { nastavRezim, ukonciRezim, posledniOdpoved } from "@/lib/odpovedi-log";
 import { kartaPoNapovede, krystalyPoNapovede } from "@/lib/napovedy";
@@ -415,6 +415,9 @@ function TreningPageInner() {
   const urlPlan       = searchParams.get("plan") === "1";
   // ?plan=1&start=geometrie = rovnou příklady z tématu plánu, které je na řadě (Domov)
   const urlStart      = searchParams.get("start");
+  // ?tema=uhly&darek=test10 = 10 příkladů zdarma z Premium tématu, kde chyběly body v testu na 10 minut
+  const urlDarek      = searchParams.get("darek") === "test10" && !!urlTema;
+  const [darekVyrizen, setDarekVyrizen] = useState(!urlDarek);
   // ?boss=1 = Boss týdne ze Sbírky: jedna těžká úloha, jeden pokus za týden
   const urlBoss       = searchParams.get("boss") === "1";
   useEffect(() => { if (urlBoss) merFunkci("boss"); }, [urlBoss]);
@@ -704,7 +707,7 @@ function TreningPageInner() {
       const draft = loadSessionDraft();
       if (
         draft &&
-        !urlDoporuceni && !urlPlan && !urlBoss &&
+        !urlDoporuceni && !urlPlan && !urlBoss && (!urlDarek || !!draft.darek) &&
         draft.temaFilter === urlTema &&
         (draft.podtemaFilter ?? null) === urlPodtema &&
         (draft.dovednostFilter ?? null) === urlDovednost &&
@@ -721,6 +724,8 @@ function TreningPageInner() {
         // Premium se načítá zvlášť: tady bezpečně ze zdarma témat, po načtení Premium se boss případně vymění (efekt níže)
         const boss = bossTydne(readTridaForSession(), localDateStr(), false);
         if (boss) { bossIdRef.current = boss.id; setSessionIds([boss.id]); }
+      } else if (urlDarek) {
+        // sadu sestaví efekt níže, až bude vědět, jestli má žák Premium a kolik z dárku zbývá
       } else if (guest ? !!urlTema : !!(urlTema || urlRezim || urlPodtema)) {
         setSessionIds(buildSession(loaded, urlTema, urlRezim, guest, urlPodtema, readTridaForSession(), urlDovednost));
       }
@@ -733,6 +738,25 @@ function TreningPageInner() {
       finish(true);
     }
   }, []);
+
+  // Dárek po testu na 10 minut: žák bez Premium dostane z tématu jednou 10 příkladů, ostatní běžný trénink tématu
+  useEffect(() => {
+    if (darekVyrizen || !hydrated || premiumNacita || isGuest === null || !urlTema) return;
+    let zruseno = false;
+    const d = darekZRychlehoTestu(trida, urlTema);
+    const patri = !isGuest && isTopicLocked(urlTema, isPremium);
+    void (patri ? nactiPouzito(d) : Promise.resolve(null)).then((pouzito) => {
+      if (zruseno) return;
+      if (sessionIds.length === 0) {
+        const ids = buildSession(cards, urlTema, null, isGuest, null, trida);
+        const zb = pouzito ? zbyva(pouzito, urlTema) : 0;
+        if (pouzito && zb > 0) setDarek({ ...d, pouzito, navrat: `/trenink?tema=${urlTema}&darek=test10` });
+        setSessionIds(zb > 0 ? ids.slice(0, zb) : ids);
+      }
+      setDarekVyrizen(true);
+    });
+    return () => { zruseno = true; };
+  }, [darekVyrizen, hydrated, premiumNacita, isGuest, isPremium, urlTema, trida, sessionIds.length, cards]);
 
   useEffect(() => {
     if (sessionIds.length > 0 && !odhadZakladRef.current) {
@@ -1122,7 +1146,7 @@ function TreningPageInner() {
   const currentToastCfg = currentToast ? getBadgeConfig(currentToast) : null;
   const useOverlay = currentToastCfg?.rarity === "epic" || currentToastCfg?.rarity === "legendary";
 
-  if (!hydrated) {
+  if (!hydrated || !darekVyrizen) {
     return (
       <div className="flex flex-col gap-4 fade-in-up">
         <div className="bg-white rounded-2xl border border-slate-100 p-6 flex flex-col gap-4">

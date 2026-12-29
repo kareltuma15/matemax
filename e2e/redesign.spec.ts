@@ -116,7 +116,7 @@ test("tlačítka mají kurzor ruky a Testy doporučí diagnostiku nováčkovi, p
   await expect(page.getByTestId("testy-diagnostika").getByTestId("testy-doporuceno")).toBeVisible();
   await page.evaluate(() => localStorage.setItem("matemax-diag-done", "1"));
   await page.reload();
-  await expect(page.getByTestId("testy-cermat").getByTestId("testy-doporuceno")).toBeVisible();
+  await expect(page.getByTestId("testy-cas").getByTestId("testy-doporuceno")).toBeVisible();
   await expect(page.getByTestId("testy-diagnostika")).toContainText("Hotovo");
 
   await page.goto("/nahled?mapa=9");

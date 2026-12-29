@@ -8,7 +8,7 @@ import { nactiZTestu, obnovZTestu } from "@/lib/odhad-test";
 import type { TestOdhadu } from "@/lib/odhad-vypocet";
 import { temataPlanuLokalne } from "@/lib/plan-po-testu";
 import { kratkeDatum } from "@/lib/doporuceni";
-import { nactiHistorii5, nactiHistorii9, nactiHistoriiKratkeho, type VysledekCvicnehoTestu5 } from "@/components/CvicnyTest5";
+import { nactiHistorii5, nactiHistorii9, nactiHistoriiKratkeho, nactiHistoriiRychleho, jeRozdelanyRychly, type VysledekCvicnehoTestu5 } from "@/components/CvicnyTest5";
 
 type Stitek = "Zdarma" | "První zdarma" | "Zvlášť";
 
@@ -27,6 +27,8 @@ interface Polozka {
   testid: string;
   /** Víc cest v jednom kroku (test nanečisto: v gymnáziu, nebo online z domova) */
   moznosti?: Moznost[];
+  /** Test na čas ve třech délkách */
+  delky?: { minut: number; popis: string; stitek: Stitek; href: string; stav?: string; testid: string }[];
 }
 
 interface Moznost {
@@ -43,8 +45,8 @@ interface Moznost {
 const TESTY_NANECISTO_WEB = "https://www.matematika-snadno.cz/prijimacky-nanecisto";
 
 /**
- * Testy = ověř se. Tři kroky (u 5. třídy dva), každý jinou barvou a s tím, co obnáší:
- * 1. diagnostika (kde jsem), 2. cvičný test na čas, 3. test nanečisto jako generálka.
+ * Testy = ověř se. Tři kroky, každý jinou barvou a s tím, co obnáší:
+ * 1. diagnostika (kde jsem), 2. test na čas (10, 25, nebo 70 minut), 3. test nanečisto jako generálka.
  * Kdo má v appce výsledek testu nanečisto, diagnostiku nepotřebuje (Karel 14. 12. 2026): nahradil ji test.
  * Krok, který je pro žáka teď na řadě, má štítek „Doporučujeme teď“ a plné tlačítko.
  * U každé možnosti je napsané, jestli je zdarma, nebo se platí zvlášť (cena testu nanečisto jen na jeho stránce).
@@ -53,6 +55,8 @@ export default function TestyPage() {
   const { trida, ready } = useTrida();
   const [diagHotova, setDiagHotova] = useState(false);
   const [kratky, setKratky] = useState<VysledekCvicnehoTestu5 | null>(null);
+  const [rychly, setRychly] = useState<VysledekCvicnehoTestu5 | null>(null);
+  const [rozdelany, setRozdelany] = useState(false);
   const [cely5, setCely5] = useState<VysledekCvicnehoTestu5 | null>(null);
   const [test, setTest] = useState<TestOdhadu | null>(null);
   const [zPlanu, setZPlanu] = useState(false);
@@ -71,6 +75,7 @@ export default function TestyPage() {
     try {
       setDiagHotova(localStorage.getItem("matemax-diag-done") === "1");
       setCely5((trida === 5 ? nactiHistorii5() : nactiHistorii9())[0] ?? null);
+      setRychly(nactiHistoriiRychleho(trida)[0] ?? null); setRozdelany(jeRozdelanyRychly(trida));
       setKratky(nactiHistoriiKratkeho(trida)[0] ?? null);
     } catch { /* soukromé okno */ }
   }, [trida]);
@@ -128,54 +133,39 @@ export default function TestyPage() {
       },
     ],
   };
-  // Krátký cvičný test (3 témata, 25 minut) pro obě třídy; celý test na 70 minut: 5. třída zdarma (29. 11. 2026), 9. třída simulace, první zdarma a další v Premium (13. 12. 2026)
-  const cvicnyTest: Polozka = {
+  // Jedna karta, tři délky (Karel schválil návrh 29. 12. 2026): 10 a 25 minut zdarma pro všechny, celý test 5. třída zdarma, simulace 9. třídy první zdarma
+  const vysledek = (v: VysledekCvicnehoTestu5 | null) => (v ? `Naposledy ${v.body} z ${v.max} bodů` : undefined);
+  const naCas: Polozka = {
     krok: "Zkoušej na čas",
     ikona: "⏱️",
-    nazev: "Cvičný test",
-    popis: zPlanu
-      ? "Témata z tvého plánu máš předvybraná. Dostaneš úlohy na úrovni přijímaček, body a řešení uvidíš hned po odevzdání."
-      : "Vybereš si 3 témata a dostaneš úlohy na úrovni přijímaček. Body a řešení uvidíš hned po odevzdání.",
-    fakta: ["3 témata", "6 úloh", "25 minut"],
+    nazev: "Kolik máš času?",
+    popis: "Úlohy na úrovni přijímaček. Body a řešení uvidíš hned po odevzdání.",
+    fakta: [],
     stitek: "Zdarma",
     barva: "#2E6DA4",
     tint: "#E4EEF7",
-    href: "/cermat-test",
-    tlacitko: "Vybrat témata",
-    stav: kratky ? `Naposledy ${kratky.body} z ${kratky.max} bodů` : undefined,
-    testid: "testy-cermat",
+    testid: "testy-cas",
+    delky: [
+      { minut: 10, popis: "5 úloh, každá z jiného tématu", stitek: "Zdarma", href: "/cermat-test?rychly=1", stav: rozdelany ? "Rozdělaný, můžeš ho dokončit" : vysledek(rychly), testid: "testy-rychly" },
+      { minut: 25, popis: zPlanu ? "6 úloh ze 3 témat, témata z tvého plánu máš předvybraná" : "6 úloh ze 3 témat, která si vybereš", stitek: "Zdarma", href: "/cermat-test", stav: vysledek(kratky), testid: "testy-cermat" },
+      { minut: 70, popis: g5 ? "14 úloh, celý test jako u přijímaček" : "16 úloh, celá simulace přijímaček", stitek: g5 ? "Zdarma" : "První zdarma", href: "/cermat-test?cely=1", stav: vysledek(cely5), testid: "testy-cely" },
+    ],
   };
-  const celyTest: Polozka = {
-    krok: "Generálka doma",
-    ikona: "🏁",
-    nazev: g5 ? "Celý test doma" : "Simulace přijímaček",
-    popis: g5
-      ? "Celý test jako u přijímaček na víceleté gymnázium. Jde přerušit a dokončit později."
-      : "Stejné druhy úloh, stejný čas i body jako u přijímaček. Pokaždé nový test. Jde přerušit a dokončit později.",
-    fakta: [g5 ? "14 úloh" : "16 úloh", "70 minut", "50 bodů"],
-    stitek: g5 ? "Zdarma" : "První zdarma",
-    barva: "#0D1B3E",
-    tint: "#E8EAF2",
-    href: "/cermat-test?cely=1",
-    tlacitko: g5 ? (cely5 ? "Zkusit znovu" : "Spustit celý test") : cely5 ? "Otevřít simulaci" : "Vyzkoušet simulaci",
-    stav: cely5 ? `Naposledy ${cely5.body} z ${cely5.max} bodů` : undefined,
-    testid: "testy-cely",
-  };
-  const polozky: Polozka[] = [diagnostika, cvicnyTest, celyTest, nanecisto];
+  const polozky: Polozka[] = [diagnostika, naCas, nanecisto];
 
   // Co je teď na řadě: bez diagnostiky i testu nanečisto diagnostika, potom cvičný test
-  const doporuceno = !diagHotova && !nahrazena ? "testy-diagnostika" : "testy-cermat";
+  const doporuceno = !diagHotova && !nahrazena ? "testy-diagnostika" : "testy-cas";
 
   return (
     <div className="flex flex-col gap-5 max-w-xl lg:max-w-5xl mx-auto w-full" data-testid="testy">
       <div>
         <h1 className="text-[26px] lg:text-[32px] font-extrabold leading-tight" style={{ color: "#0D1B3E" }}>Testy</h1>
         <p className="text-sm lg:text-base mt-1" style={{ color: "#5F6982" }}>
-          {g5 ? "Zjisti, kde jsi, zkoušej na čas po tématech, napiš si celý test doma a nakonec test nanečisto." : "Čtyři kroky k přijímačkám: zjisti, kde jsi, zkoušej na čas po tématech, napiš si simulaci doma a nakonec test nanečisto."}
+          Tři kroky k přijímačkám: zjisti, kde jsi, zkoušej na čas a nakonec si napiš test nanečisto.
         </p>
       </div>
 
-      <div className={`grid gap-4 ${polozky.length === 4 ? "lg:grid-cols-2" : "lg:grid-cols-3"}`}>
+      <div className="grid gap-4 lg:grid-cols-[1fr_1.3fr_1fr]">
         {polozky.map((p, i) => {
           const doporucena = p.testid === doporuceno;
           return (
@@ -198,19 +188,34 @@ export default function TestyPage() {
                 )}
                 <div className="flex items-start justify-between gap-2">
                   <b className="text-lg leading-tight" style={{ color: "#0D1B3E" }}>{p.nazev}</b>
-                  <span
+                  {!p.delky && <span
                     className="shrink-0 text-[12px] font-extrabold px-2.5 py-1 rounded-lg"
                     style={p.stitek !== "Zvlášť" ? { background: "#E2F4E9", color: "#14753A" } : { background: "#EEF0F6", color: "#5F6982" }}
                   >
                     {p.stitek}
-                  </span>
+                  </span>}
                 </div>
                 <p className="text-sm" style={{ color: "#5F6982" }}>{p.popis}</p>
-                <ul className="flex flex-wrap gap-1.5">
+                {p.delky && (
+                  <div className="flex flex-col gap-2.5">
+                    {p.delky.map((d) => (
+                      <Link key={d.testid} href={d.href} className={`mm-klik rounded-2xl px-4 py-3.5 flex flex-col gap-2 ${d.minut === 10 ? "delka-prvni" : ""}`} style={{ border: `2px solid ${d.minut === 10 ? "#F5A623" : "var(--border-color)"}` }} data-testid={d.testid}>
+                        <span className="flex items-center justify-between gap-2">
+                          <b className="text-[21px] leading-tight" style={{ color: "#0D1B3E" }}>{d.minut} minut</b>
+                          <span className="shrink-0 text-[12px] font-extrabold px-2.5 py-1 rounded-lg" style={{ background: "#E2F4E9", color: "#14753A" }}>{d.stitek}</span>
+                        </span>
+                        <span className="delka-pruh" style={{ width: `${(d.minut / 70) * 100}%` }} />
+                        <span className="text-sm" style={{ color: "#5F6982" }}>{d.popis}</span>
+                        {d.stav && <span className="text-sm font-bold" style={{ color: p.barva }}>{d.stav}</span>}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+                {p.fakta.length > 0 && <ul className="flex flex-wrap gap-1.5">
                   {p.fakta.map((f) => (
                     <li key={f} className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: "#F3F4F9", color: "#0D1B3E" }}>{f}</li>
                   ))}
-                </ul>
+                </ul>}
                 {p.stav && <p className="text-sm font-bold" style={{ color: p.stav.startsWith("✓") ? "#14753A" : p.barva }}>{p.stav}</p>}
                 <div className="flex-1" />
                 {p.moznosti && (

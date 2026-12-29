@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import RozehratOdkaz from "@/components/RozehratOdkaz";
 import { temaStyl } from "@/lib/barvy-temat";
 import { dniDo, kratkeDatum } from "@/lib/doporuceni";
 import { DAREK_NA_TEMA } from "@/lib/ochutnavka";
@@ -41,6 +42,7 @@ export default function PlanKarta({ plan, polozky }: { plan: PlanPoTestu; polozk
           <Link href={`/trenink?plan=1&start=${dnes.k}`} className="w-full lg:w-auto lg:self-start lg:px-10 py-3.5 rounded-2xl text-center text-base font-extrabold mm-tlacitko" style={{ background: "#F5A623", color: "#0D1B3E" }} data-testid="domov-plan-start">
             {dnes.pribylo > 0 ? "Pokračovat" : "Začít"}, {pocet} {prikladu(pocet)}
           </Link>
+          <RozehratOdkaz tema={dnes.k} plan />
         </>
       ) : (
         <p className="text-sm lg:text-base" style={{ color: "#33405F" }} data-testid="domov-plan-vycerpano">
