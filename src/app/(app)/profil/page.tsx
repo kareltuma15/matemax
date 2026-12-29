@@ -13,7 +13,7 @@ import { localLoadSessions, SessionHistoryEntry } from "@/lib/storage";
 import PropojeniVysledky from "@/components/PropojeniVysledky";
 import ReportRodicum from "@/components/ReportRodicum";
 import { TEMA_LABELS, TEMATA_ORDER, TEMATA_ORDER_5, SM2Card } from "@/types";
-import { examplesIndex } from "@/data/examples-index";
+import { infoTridy } from "@/data/ulohy-seznam";
 import MedailovaStena, { NejblizsiMedaileKarta } from "@/components/odznaky/MedailovaStena";
 import PostupPrehled from "@/components/PostupPrehled";
 import { computeTrainingState, computeTopicProgress, type Level, type LevelProgress } from "@/lib/levels";
@@ -542,7 +542,7 @@ export default function ProfilPage() {
   // SM-2 progress per topic
   const sm2CardMap = new Map(sm2Cards.map((c) => [c.exampleId, c]));
   const sm2TopicStats = [...TEMATA_ORDER].reduce<Record<string, { practiced: number; mastered: number; total: number }>>((acc, tema) => {
-    const topicExamples = examplesIndex.filter((ex) => ex.tema === tema);
+    const topicExamples = infoTridy(tema.startsWith("p5_") ? 5 : 9).filter((ex) => ex.tema === tema);
     const practiced = topicExamples.filter((ex) => (sm2CardMap.get(ex.id)?.repetitions ?? 0) > 0).length;
     const mastered  = topicExamples.filter((ex) => (sm2CardMap.get(ex.id)?.interval ?? 0) >= 7).length;
     acc[tema] = { practiced, mastered, total: topicExamples.length };

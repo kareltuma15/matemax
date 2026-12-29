@@ -5,8 +5,8 @@
  * Výpočet je čistá funkce nad daty, která appka už má (SM-2 karty, statistiky, diagnostika, testy, Sbírka).
  * Testováno v e2e/odznaky.spec.ts.
  */
-import { allExamples, examplesFor } from "@/data/examples";
-import { TEMATA_ORDER, TEMATA_ORDER_5, temaLabel, type DBExample, type SM2Card, type Trida } from "@/types";
+import { infoTridy, vsechnyInfo, type UlohaInfo } from "@/data/ulohy-seznam";
+import { TEMATA_ORDER, TEMATA_ORDER_5, temaLabel, type SM2Card, type Trida } from "@/types";
 import { dovednostUlohy, TESTOVE } from "./dovednosti";
 
 export type Stupen = -1 | 0 | 1 | 2 | 3;
@@ -81,10 +81,10 @@ export const ZVLADNUTI = 4;
 function sklon(n: number, a: string, b: string, c: string) { return n === 1 ? a : n >= 2 && n <= 4 ? b : c; }
 
 export function stavOdznaku(v: VstupOdznaku): StavMedaile[] {
-  const priklady = examplesFor(v.trida);
+  const priklady = infoTridy(v.trida);
   // I úlohy mimo trénink: co žák jednou vyřešil, to se mu do medaile počítá dál
-  const podleId = new Map<string, DBExample>(allExamples.filter((e) => e.tema.startsWith("p5_") === (v.trida === 5)).map((e) => [e.id, e]));
-  const spravne = v.karty.filter(SPRAVNE).map((c) => podleId.get(c.exampleId)).filter((e): e is DBExample => !!e);
+  const podleId = new Map<string, UlohaInfo>(vsechnyInfo.filter((e) => e.trida === v.trida).map((e) => [e.id, e]));
+  const spravne = v.karty.filter(SPRAVNE).map((c) => podleId.get(c.exampleId)).filter((e): e is UlohaInfo => !!e);
   const out: StavMedaile[] = [];
 
   // ── Mistr témat / okruhů ──
@@ -148,9 +148,9 @@ export function stavOdznaku(v: VstupOdznaku): StavMedaile[] {
   prahova("generalka", "testy", "Generálka", "★", "Test nanečisto v gymnáziu nebo online.", v.generalek, [1, 2, 3, 5], ["1 test", "2 testy", "3 testy", "5 testů"], (n) => `${n} ${sklon(n, "test", "testy", "testů")} nanečisto`);
 
   // ── Typy úloh (z karet: různé úlohy vyřešené správně) ──
-  const rys = spravne.filter((e) => e.konstrukce_scena || (e.kroky_volby && e.kroky_volby.length > 0)).length;
-  const ae = spravne.filter((e) => e.moznosti && e.moznosti.length > 0).length;
-  const obr = spravne.filter((e) => !!e.image).length;
+  const rys = spravne.filter((e) => e.rys).length;
+  const ae = spravne.filter((e) => e.ae).length;
+  const obr = spravne.filter((e) => e.obrazek).length;
   prahova("rysovac", "typy", "Rýsovač", "∡", "Správně narýsované konstrukce.", rys, [5, 20, 50, 120], ["5", "20", "50", "120"], (n) => `${n} ${sklon(n, "konstrukce", "konstrukce", "konstrukcí")}`);
   prahova("detektiv", "typy", "Detektiv A–E", "A–E", "Správně vyřešené úlohy s výběrem A–E.", ae, [10, 50, 150, 400], ["10", "50", "150", "400"], (n) => `${n} ${sklon(n, "úloha", "úlohy", "úloh")} s výběrem`);
   prahova("obrazky", "typy", "Čtenář obrázků", "▥", "Správně úlohy s obrázkem, grafem nebo tabulkou.", obr, [10, 50, 150, 400], ["10", "50", "150", "400"], (n) => `${n} ${sklon(n, "úloha", "úlohy", "úloh")} s obrázkem`);

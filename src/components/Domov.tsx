@@ -23,6 +23,7 @@ import { temaStyl } from "@/lib/barvy-temat";
 import { isTopicLocked } from "@/lib/subscription";
 import { maDovednosti } from "@/lib/dovednosti";
 import { computeDovednostProgress } from "@/lib/levels";
+import { predstahniUlohy } from "@/lib/ulohy-tridy";
 import { dnesniTrenink, type DnesniTrenink } from "@/lib/dnesni-trenink";
 import { nactiOdkaz, nactiPlan, jeSplneny, oznacSplneny, polozkyPlanu, type PlanPoTestu } from "@/lib/plan-po-testu";
 import { odmenaZaDoporuceni, zkontrolujUroven } from "@/lib/sbirka-trenink";
@@ -142,6 +143,8 @@ export default function Domov({ session, trida, xp, streak, diagDone }: Props) {
 
   // Odměny za XP úrovně (i zpětně za XP z doby před herním systémem)
   useEffect(() => { zkontrolujUroven(trida); }, [trida, xp]);
+  // Úlohy žákovy třídy se stáhnou na pozadí, ať se trénink otevře hned
+  useEffect(() => predstahniUlohy(trida), [trida]);
 
   const [diagHotova, setDiagHotova] = useState(diagDone);
   const [trenink, setTrenink] = useState<DnesniTrenink | null>(null);

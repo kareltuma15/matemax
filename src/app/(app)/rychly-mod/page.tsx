@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
-import { plainExamples } from "@/data/examples";
+import { plainExamples } from "@/data/ulohy-9";
 import { checkAnswer } from "@/lib/normalize";
 import { TEMA_LABELS, DBExample } from "@/types";
 import MathText from "@/components/MathText";

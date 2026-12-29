@@ -5,20 +5,20 @@
  * Karel 5. 12. 2026: žák bez Premium dostane bosse jen ze zdarma témat (jinak místo bosse viděl „Toto téma je v Premium“).
  * Žáci s Premium mají bosse ze všech témat své třídy, žáci bez Premium (i hosté) ze zdarma témat.
  */
-import { examplesFor } from "@/data/examples";
-import type { DBExample, Trida } from "@/types";
+import { infoTridy, type UlohaInfo } from "@/data/ulohy-seznam";
+import type { Trida } from "@/types";
 import { isTopicLocked } from "./subscription";
 import { vyberBosse } from "./sbirka";
 
-export function kandidatiNaBosse(trida: Trida, isPremium = true): DBExample[] {
-  return examplesFor(trida).filter((e) =>
+export function kandidatiNaBosse(trida: Trida, isPremium = true): UlohaInfo[] {
+  return infoTridy(trida).filter((e) =>
     e.obtiznost === 3 &&
     e.dovednost === "testove" &&
-    !e.konstrukce_scena && !e.kroky_volby?.length &&
+    !e.rys &&
     !isTopicLocked(e.tema, isPremium),
   );
 }
 
-export function bossTydne(trida: Trida, den: string, isPremium = true): DBExample | null {
+export function bossTydne(trida: Trida, den: string, isPremium = true): UlohaInfo | null {
   return vyberBosse(kandidatiNaBosse(trida, isPremium), den);
 }

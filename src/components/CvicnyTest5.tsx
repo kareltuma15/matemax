@@ -2,7 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { allExamples, examples, examples5 } from "@/data/examples";
+import { ulohaPodleId, ulohyTridy, useUlohyTrid } from "@/lib/ulohy-tridy";
+import CekaniNaUlohy from "@/components/CekaniNaUlohy";
+import { klicRozdelaneho, nactiHistorii, ZAHODIT_PO_MS, type DruhTestu, type VysledekCvicnehoTestu5 } from "@/lib/testy-historie";
 import {
   sestavTest5, vyhodnotTest5, jeVyplnena, spravneCasti, bodyCasti, oznaceniCasti,
   TEST5_SEKUND, TEST5_MAX_BODU, TEST5_HISTORIE,
@@ -41,21 +43,14 @@ import ConstructionMarkCard from "@/components/ConstructionMarkCard";
  * Rozpracovaný test přežije obnovení stránky (bez rýsování, to se kreslí znovu).
  */
 
-/** Rozpracovaný test starší než 14 dní se zahodí. */
-const ZAHODIT_PO_MS = 14 * 24 * 3600 * 1000;
-
-export type DruhTestu = "rychly" | "kratky" | "cely";
-
-export interface VysledekCvicnehoTestu5 { date: string; body: number; max: number; pct: number }
-
 interface Nastaveni { sekund: number; rozpracovany: string; historie: string; pool: DBExample[] }
 function nastaveni(druh: DruhTestu, trida: Trida): Nastaveni {
-  if (druh === "rychly") return { sekund: RYCHLY_SEKUND, rozpracovany: `rychly-test-${trida}-rozpracovany`, historie: `${RYCHLY_HISTORIE}-${trida}`, pool: trida === 5 ? examples5 : examples };
+  if (druh === "rychly") return { sekund: RYCHLY_SEKUND, rozpracovany: klicRozdelaneho("rychly", trida), historie: `${RYCHLY_HISTORIE}-${trida}`, pool: ulohyTridy(trida) };
   return druh === "cely"
     ? trida === 9
-      ? { sekund: SIMULACE_SEKUND, rozpracovany: "simulace-9-rozpracovany", historie: SIMULACE_HISTORIE, pool: examples }
-      : { sekund: TEST5_SEKUND, rozpracovany: "cvicny-test-5-rozpracovany", historie: TEST5_HISTORIE, pool: examples5 }
-    : { sekund: KRATKY_SEKUND, rozpracovany: `kratky-test-${trida}-rozpracovany`, historie: `${KRATKY_HISTORIE}-${trida}`, pool: trida === 5 ? examples5 : examples };
+      ? { sekund: SIMULACE_SEKUND, rozpracovany: klicRozdelaneho("cely", 9), historie: SIMULACE_HISTORIE, pool: ulohyTridy(9) }
+      : { sekund: TEST5_SEKUND, rozpracovany: klicRozdelaneho("cely", 5), historie: TEST5_HISTORIE, pool: ulohyTridy(5) }
+    : { sekund: KRATKY_SEKUND, rozpracovany: klicRozdelaneho("kratky", trida), historie: `${KRATKY_HISTORIE}-${trida}`, pool: ulohyTridy(trida) };
 }
 
 interface Ulozeny {
@@ -76,8 +71,7 @@ function nactiRozpracovany(n: Nastaveni, klic = n.rozpracovany): Rozpracovany | 
   try {
     const u = JSON.parse(localStorage.getItem(klic) ?? "null") as Ulozeny | null;
     if (!u || (klic === n.rozpracovany && u.ulozeno && Date.now() - u.ulozeno > ZAHODIT_PO_MS)) return null;
-    const podleId = new Map(allExamples.map((e) => [e.id, e]));
-    const ulohy = u.ulohy.map((x) => ({ ...x, casti: x.casti.flatMap((c) => { const ex = podleId.get(c.id); return ex ? [{ ex, body: c.body, typ: c.typ, ...(c.skala ? { skala: c.skala } : {}) }] : []; }) }));
+    const ulohy = u.ulohy.map((x) => ({ ...x, casti: x.casti.flatMap((c) => { const ex = ulohaPodleId(c.id); return ex ? [{ ex, body: c.body, typ: c.typ, ...(c.skala ? { skala: c.skala } : {}) }] : []; }) }));
     // rýsování se po obnovení kreslí znovu
     const odpovedi = klic === n.rozpracovany ? Object.fromEntries(Object.entries(u.odpovedi).filter(([, o]) => o.rys === undefined)) : u.odpovedi;
     return { ulohy, odpovedi, ubehlo: Math.max(0, u.ubehlo ?? 0), temata: u.temata ?? [] };
@@ -93,24 +87,6 @@ function ulozRozpracovany(n: Nastaveni, r: Rozpracovany, klic = n.rozpracovany) 
 }
 
 function smazRozpracovany(n: Nastaveni) { try { localStorage.removeItem(n.rozpracovany); } catch { /* nic */ } }
-
-function nactiHistorii(klic: string): VysledekCvicnehoTestu5[] {
-  try {
-    const h = JSON.parse(localStorage.getItem(klic) ?? "[]");
-    return Array.isArray(h) ? h : [];
-  } catch { return []; }
-}
-
-/** Výsledky celého testu 5. třídy (nejnovější první). */
-export function nactiHistorii5(): VysledekCvicnehoTestu5[] { return nactiHistorii(TEST5_HISTORIE); }
-/** Výsledky simulace přijímaček 9. třídy (nejnovější první). */
-export function nactiHistorii9(): VysledekCvicnehoTestu5[] { return nactiHistorii(SIMULACE_HISTORIE); }
-/** Výsledky krátkého cvičného testu dané třídy (nejnovější první). */
-export function nactiHistoriiKratkeho(trida: Trida): VysledekCvicnehoTestu5[] { return nactiHistorii(`${KRATKY_HISTORIE}-${trida}`); }
-/** Výsledky testu na 10 minut dané třídy (nejnovější první). */
-export function nactiHistoriiRychleho(trida: Trida): VysledekCvicnehoTestu5[] { return nactiHistorii(`${RYCHLY_HISTORIE}-${trida}`); }
-/** Test na 10 minut je rozdělaný (jde dokončit). */
-export function jeRozdelanyRychly(trida: Trida): boolean { return !!nactiRozpracovany(nastaveni("rychly", trida))?.ulohy.length; }
 
 function Volba({ vybrano, onClick, children, testid }: { vybrano: boolean; onClick: () => void; children: React.ReactNode; testid?: string }) {
   return (
@@ -287,6 +263,11 @@ function novyRychly(pool: DBExample[], trida: Trida): UlohaTestu[] {
 }
 
 export default function CvicnyTest5({ druh = "cely", trida = 5 }: { druh?: DruhTestu; trida?: Trida } = {}) {
+  const { hotovo, chyba } = useUlohyTrid([trida]);
+  return hotovo ? <TestSUlohami druh={druh} trida={trida} /> : <CekaniNaUlohy chyba={chyba} />;
+}
+
+function TestSUlohami({ druh, trida }: { druh: DruhTestu; trida: Trida }) {
   const { isPremium, loading: premiumNacita } = usePremium();
   const n = useMemo(() => nastaveni(druh, trida), [druh, trida]);
   const kratky = druh === "kratky", rychly = druh === "rychly";

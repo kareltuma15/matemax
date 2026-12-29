@@ -10,7 +10,7 @@ import { computeDovednostProgress } from "@/lib/levels";
 import { localLoadCards } from "@/lib/storage";
 import { loadGamification } from "@/lib/gamification";
 import { dnesniTrenink } from "@/lib/dnesni-trenink";
-import { allExamples, examplesFor } from "@/data/examples";
+import { infoPodleId, infoTridy } from "@/data/ulohy-seznam";
 import { jeMimoTrenink } from "@/data/mimo-trenink";
 import { TEMATA_ORDER, TEMATA_ORDER_5, TEMA_LABELS, type Trida } from "@/types";
 
@@ -43,11 +43,10 @@ export default function TreninkTemata({ trida, isPremium, onOpenTopic, onStartMi
 
   useEffect(() => {
     const poradi = (trida === 5 ? TEMATA_ORDER_5 : TEMATA_ORDER) as readonly string[];
-    const priklady = examplesFor(trida);
-    const temaUlohy = new Map(allExamples.map((e) => [e.id, e.tema]));
+    const priklady = infoTridy(trida);
     const karty = localLoadCards();
     // Karta s lastQuality -1 = jen připravená diagnostikou, žák na ni ještě neodpověděl
-    const zacata = new Set(karty.filter((c) => c.lastQuality >= 0).map((c) => temaUlohy.get(c.exampleId)));
+    const zacata = new Set(karty.filter((c) => c.lastQuality >= 0).map((c) => infoPodleId.get(c.exampleId)?.tema));
     const statsT = loadGamification().topicStats;
     setRadky(poradi.map((tema) => {
       const postup = Object.values(computeDovednostProgress(tema));

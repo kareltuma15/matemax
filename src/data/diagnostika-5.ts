@@ -1,4 +1,4 @@
-import { examples5 } from "@/data/examples";
+import { examples5 } from "@/data/ulohy-5";
 import type { DBExample } from "@/types";
 import { TEMATA_ORDER_5 } from "@/types";
 
