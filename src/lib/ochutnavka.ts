@@ -15,6 +15,10 @@ import type { Doporuceni } from "./doporuceni";
 
 export const DAREK_NA_TEMA = 10;
 const KLIC = "matemax-darek-po-testu";
+/** Dárek po testu na 10 minut má vlastní počítadlo, ať se nepřepisuje s dárkem po testu nanečisto. */
+const KLIC_RYCHLY = "matemax-darek-rychly-test";
+const jeRychly = (klic: string) => klic.startsWith("test10-");
+const ulozisteDarku = (klic: string) => (jeRychly(klic) ? KLIC_RYCHLY : KLIC);
 
 export interface Darek {
   /** Který test dárek dal (třída + pořadí + datum testu). */
@@ -35,13 +39,23 @@ export function darekZDoporuceni(d: Doporuceni, isPremium: boolean, isGuest: boo
   return { klic: `${d.g}-${d.test.n}-${d.test.d}`, od: d.test.d, temata };
 }
 
+/**
+ * Dárek po testu na 10 minut (Karel 29. 12. 2026): z Premium tématu, kde chyběly body, 10 příkladů zdarma.
+ * Z každého tématu jednou za celou dobu, další testy ho neobnoví.
+ */
+export function darekZRychlehoTestu(trida: 5 | 9, tema: string): Darek {
+  return { klic: `test10-${trida}`, od: "2026-12-29", temata: [tema] };
+}
+
+export function jeDarekZRychlehoTestu(d: Darek): boolean { return jeRychly(d.klic); }
+
 export function zbyva(pouzito: Pouzito, tema: string): number {
   return Math.max(0, DAREK_NA_TEMA - (pouzito[tema] ?? 0));
 }
 
 export function pouzitoLokalne(klic: string): Pouzito {
   try {
-    const raw = JSON.parse(localStorage.getItem(KLIC) ?? "null") as { klic: string; pouzito: Pouzito } | null;
+    const raw = JSON.parse(localStorage.getItem(ulozisteDarku(klic)) ?? "null") as { klic: string; pouzito: Pouzito } | null;
     return raw && raw.klic === klic ? raw.pouzito : {};
   } catch { return {}; }
 }
@@ -50,7 +64,7 @@ export function pouzitoLokalne(klic: string): Pouzito {
 export function zapocitejDarek(klic: string, tema: string): Pouzito {
   const pouzito = { ...pouzitoLokalne(klic) };
   pouzito[tema] = (pouzito[tema] ?? 0) + 1;
-  try { localStorage.setItem(KLIC, JSON.stringify({ klic, pouzito })); } catch { /* soukromé okno */ }
+  try { localStorage.setItem(ulozisteDarku(klic), JSON.stringify({ klic, pouzito })); } catch { /* soukromé okno */ }
   return pouzito;
 }
 

@@ -43,6 +43,8 @@ export const OBLASTI: Oblast[] = [
 export const CVICNE_TESTY: { nazev: string; trida: Trida }[] = [
   { nazev: "Celý test doma 5. třídy: 14 úloh, 70 minut, 50 bodů", trida: 5 },
   { nazev: "Simulace přijímaček 9. třídy: 16 úloh, 70 minut, 50 bodů", trida: 9 },
+  { nazev: "Test na 10 minut 5. třídy: 5 úloh, každá z jiného okruhu", trida: 5 },
+  { nazev: "Test na 10 minut 9. třídy: 5 úloh, každá z jiného tématu", trida: 9 },
   { nazev: "Krátký cvičný test 5. třídy: 3 témata, 6 úloh, 25 minut", trida: 5 },
   { nazev: "Krátký cvičný test 9. třídy: 3 témata, 6 úloh, 25 minut", trida: 9 },
 ];

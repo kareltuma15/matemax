@@ -113,8 +113,8 @@ test("Testy a cvičný test: diagnostiku nahradil test, témata jsou předvybran
   const diag = page.getByTestId("testy-diagnostika");
   await expect(diag).toContainText("Nahradil ji tvůj test nanečisto 12. 12.: 24 z 50 bodů", { timeout: 30_000 });
   await expect(diag).toContainText("Přesto udělat diagnostiku");
-  await expect(page.getByTestId("testy-cermat").getByTestId("testy-doporuceno")).toBeVisible();
-  await expect(page.getByTestId("testy-cermat")).toContainText("Témata z tvého plánu máš předvybraná");
+  await expect(page.getByTestId("testy-cas").getByTestId("testy-doporuceno")).toBeVisible();
+  await expect(page.getByTestId("testy-cermat")).toContainText("témata z tvého plánu máš předvybraná");
   await bezPreteceni(page);
   await page.screenshot({ path: ".shots/plan-testy-375.png", fullPage: true });
   await page.goto("/cermat-test");

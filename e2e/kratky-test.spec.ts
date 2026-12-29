@@ -96,7 +96,7 @@ test.describe("obrazovka", () => {
 
     await page.goto("/testy");
     await expect(page.getByTestId("testy-cermat")).toContainText(/Naposledy \d+ z \d+ bodů/);
-    await expect(page.getByTestId("testy-cely")).toContainText("Simulace přijímaček");
+    await expect(page.getByTestId("testy-cely")).toContainText("celá simulace přijímaček");
   });
 
   test("5. třída: z diagnostiky předvybraná 3 nejslabší témata, v Testech cvičný i celý test", async ({ page }) => {
@@ -118,7 +118,7 @@ test.describe("obrazovka", () => {
     expect(w.s).toBeLessThanOrEqual(w.c + 1);
 
     await page.goto("/testy");
-    await expect(page.getByTestId("testy-cermat")).toContainText("3 témata");
+    await expect(page.getByTestId("testy-cermat")).toContainText("6 úloh ze 3 témat");
     await expect(page.getByTestId("testy-cely")).toContainText("70 minut");
   });
 });

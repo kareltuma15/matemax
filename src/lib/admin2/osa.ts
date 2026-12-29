@@ -68,7 +68,9 @@ export async function nactiOsu(z: Zak, k: Kontext): Promise<DataOsy> {
         }
         case "training_completed": if (!maProc(cas)) polozky.push({ cas, typ: "trenink", text: `Trénink: ${pr.total ?? "?"} příkladů, ${pr.correct ?? "?"} správně` }); break;
         case "diagnostic_completed": polozky.push({ cas, typ: "trenink", text: "Diagnostika hotová" }); break;
-        case "mock_test_completed": polozky.push({ cas, typ: "trenink", text: `Cvičný test hotový${pr.body !== undefined ? `: ${pr.body} bodů` : ""}` }); break;
+        case "mock_test_started": polozky.push({ cas, typ: "trenink", text: "Začal test na 10 minut" }); break;
+        case "warmup_completed": polozky.push({ cas, typ: "trenink", text: `Rozehřívačka (${tema(String(pr.tema ?? ""))}): ${pr.spravne ?? "?"} z ${pr.celkem ?? "?"} správně` }); break;
+        case "mock_test_completed": polozky.push({ cas, typ: "trenink", text: `${pr.druh === "rychly" ? "Test na 10 minut hotový" : "Cvičný test hotový"}${pr.body !== undefined ? `: ${pr.body} bodů` : ""}` }); break;
         case "feature_used": polozky.push({ cas, typ: "trenink", text: `Hexík: ${NAZEV_FUNKCE[pr.f as string] ?? pr.f}` }); break;
         case "video_lesson_opened": polozky.push({ cas, typ: "trenink", text: `Otevřel videolekci (${tema(String(pr.tema ?? ""))})` }); break;
         case "email_sent": polozky.push({ cas, typ: "zpravy", text: `E-mail: ${(NAZVY_EMAILU as Record<string, string>)[pr.e as string] ?? pr.e}` }); break;

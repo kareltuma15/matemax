@@ -9,13 +9,33 @@
     "trofeje": 23,
     "sady": 21,
     "odznaky": 47,
-    "cvicne_testy": 4,
+    "cvicne_testy": 6,
     "diagnostika": 2,
     "videolekce": 2,
     "vysvetleni": 10,
     "vyzvy": 30
   },
   "zapisy": [
+    {
+      "datum": "2026-12-29",
+      "oblast": "testy",
+      "popis": "Test na 10 minut pro obě třídy: 5 úloh na úrovni přijímaček, každá z jiného tématu, témata vybere appka; z Premium tématu, kde chyběly body, 10 příkladů zdarma",
+      "novinka": {
+        "nadpis": "Test na 10 minut",
+        "text": "5 úloh, každá z jiného tématu. Výsledek ti ukáže, co teď potrénovat.",
+        "vizual": "test",
+        "odkaz": "/testy",
+        "test": {
+          "cislo": "5",
+          "popisek": "úloh · 10 min"
+        }
+      }
+    },
+    {
+      "datum": "2026-12-29",
+      "oblast": "testy",
+      "popis": "Rozehřívačka před tréninkem: 5 rychlých otázek k dnešnímu tématu, 160 otázek pro 9. třídu a 160 pro 5. třídu, krystal za správnou odpověď jednou denně"
+    },
     {
       "datum": "2026-12-22",
       "oblast": "priklady9",

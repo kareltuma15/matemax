@@ -9,10 +9,10 @@ export function bezpecnyNext(next: string | null | undefined): string | null {
 
 /**
  * Po registraci se normálně jde na uvítání (/vitej). Výjimka: doporučení po testu nanečisto
- * a propojení s Testy nanečisto, ze kterých žák k registraci přišel — tam se vrátí rovnou.
+ * nebo po testu na 10 minut a propojení s Testy nanečisto, ze kterých žák k registraci přišel — tam se vrátí rovnou.
  */
 export function navratPoRegistraci(next: string | null | undefined): string | null {
   const n = bezpecnyNext(next);
   if (!n) return null;
-  return n.startsWith("/trenink?doporuceni=") || n.startsWith("/propojit?") ? n : null;
+  return n.startsWith("/trenink?doporuceni=") || n.startsWith("/propojit?") || /^\/trenink\?tema=\w+&darek=test10$/.test(n) ? n : null;
 }

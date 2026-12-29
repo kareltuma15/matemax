@@ -16,6 +16,7 @@ import {
 import { krokComba, COMBO_EVENT, type StavComba, type DetailComba } from "./combo";
 import { zapocitejTreninkAdvent } from "./kalendar";
 import { noveStupne, type StavMedaile } from "./odznaky";
+import { odmenRozehrivacku } from "./rozehrivacka";
 
 export const KRYSTALY_EVENT = "matemax-krystaly";
 /** Splněná denní mise (detail: { ids }) — Hexík u příkladu ji ohlásí. */
@@ -77,6 +78,13 @@ export function odmenaZaOdznaky(medaile: StavMedaile[], maxSerie: number): { nov
   });
   ohlasKrystaly(r.krystaly);
   return r;
+}
+
+/** Dokončená rozehřívačka: krystal za správnou odpověď, jednou denně. Vrací, kolik se připsalo. */
+export function odmenaZaRozehrivacku(spravne: number): number {
+  const n = upravSbirku((s) => odmenRozehrivacku(s, spravne, localDateStr()));
+  ohlasKrystaly(n);
+  return n;
 }
 
 /** Splněné doporučení (zvládnuté téma, plán po testu) přidá Truhlu doporučení. Vrací true, když je nová. */

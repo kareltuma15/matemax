@@ -1380,3 +1380,23 @@ html[data-vzhled="lava"], .mm-swatch[data-vz="lava"] { --vz-pozadi: radial-gradi
   .kr-kresli { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
   .kr-objev { animation: none; }
 }
+
+/* ── Rozehřívačka a test na 10 minut (29. 12. 2026) ───────────────────────── */
+.rozehrat { background: linear-gradient(100deg, #DEDBFF, #FFDDAE); color: #0D1B3E; }
+[data-theme="dark"] .rozehrat { background: linear-gradient(100deg, #37346E, #6B4418); color: #fff; }
+/* Zpátky a Další drží nad spodní lištou, ať jsou po ruce i u úlohy s obrázkem */
+.rychly-dole { position: sticky; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); z-index: 20; padding: 8px; margin: 0 -8px; border-radius: 20px; background: #EEF1F8; }
+[data-theme="dark"] .rychly-dole { background: var(--surface-1); }
+@media (min-width: 1024px) { .rychly-dole { bottom: 12px; } }
+.rychly-pruh { animation: rychly-roste .8s cubic-bezier(.2, .8, .2, 1); }
+@keyframes rychly-roste { from { width: 0; } }
+.rychly-sipka { transition: transform .2s; }
+details[open] > summary .rychly-sipka { transform: rotate(180deg); }
+/* Výběr délky testu: pruh ukazuje poměr délek */
+.delka-pruh { display: block; height: 10px; border-radius: 5px; background: #BCD0E2; }
+[data-theme="dark"] .delka-pruh { background: #3B5670; }
+.delka-prvni .delka-pruh { background: #F5A623; }
+@media (prefers-reduced-motion: reduce) { .rychly-pruh { animation: none; } .rychly-sipka { transition: none; } }
+/* Čísla úloh a odpovědi v testech na čas: v tmavém režimu byl bílý text na bílém */
+[data-theme="dark"] .test-volba:not([data-vybrano]):not([data-stav="1"]):not([data-stav="2"]) { background: var(--surface-1) !important; border-color: #4A5A78 !important; color: #fff !important; }
+[data-theme="dark"] .test-volba[data-vybrano] { background: #5B55D6 !important; border-color: #A5A0F0 !important; color: #fff !important; }

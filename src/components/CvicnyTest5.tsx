@@ -13,6 +13,7 @@ import {
   KRATKY_SEKUND, KRATKY_TEMAT, KRATKY_HISTORIE,
 } from "@/lib/kratky-test";
 import { jePostup, sestavSimulaci9, SIMULACE_HISTORIE, SIMULACE_POUZITE, SIMULACE_SEKUND, SIMULACE_ZDARMA } from "@/lib/simulace-9";
+import { nactiPouzite, RYCHLY_HISTORIE, RYCHLY_SEKUND, sestavRychlyTest, vyberTemata, zapisPouzite } from "@/lib/rychly-test";
 import { nactiSimulaceUctu, ulozSimulaceUctu } from "@/lib/simulace-ucet";
 import PrehledVzorcu from "@/components/PrehledVzorcu";
 import { supabase } from "@/lib/supabase";
@@ -24,13 +25,15 @@ import { vzhledTematu } from "@/lib/barvy-temat";
 import { nactiZTestu } from "@/lib/odhad-test";
 import { temataPlanuLokalne } from "@/lib/plan-po-testu";
 import { TEMA_LABELS, type DBExample, type Trida } from "@/types";
-import MathText from "@/components/MathText";
-import MathDisplay from "@/components/MathDisplay";
+import { bodu, formatCas, NAVY, PISMENA, spravnaOdpoved, Text, tvojeOdpoved } from "@/components/test-spolecne";
+import RychlyVysledek from "@/components/RychlyVysledek";
 import TaskImageView from "@/components/TaskImageView";
 import ConstructionMarkCard from "@/components/ConstructionMarkCard";
 
 /**
  * Testy na čas v MateMaxu. Během testu žádná kontrola, body (i dílčí) a řešení až po odevzdání.
+ * - Test na 10 minut (druh "rychly", obě třídy, 29. 12. 2026): 5 úloh z 5 témat, která vybere appka; spustí se hned po otevření
+ *   a má vlastní výsledek (RychlyVysledek.tsx).
  * - Krátký cvičný test (druh "kratky", obě třídy): žák vybere 3 témata, 6 úloh na úrovni přijímaček, 25 minut.
  * - Celý test (druh "cely"): 5. třída 14 úloh, 9. třída simulace přijímaček s 16 úlohami (lib/simulace-9.ts); oba 70 minut
  *   a 50 bodů. Vidět je jedna úloha, přechází se čísly nahoře (skryté úlohy zůstávají, ať nezmizí rýsování).
@@ -38,17 +41,16 @@ import ConstructionMarkCard from "@/components/ConstructionMarkCard";
  * Rozpracovaný test přežije obnovení stránky (bez rýsování, to se kreslí znovu).
  */
 
-const PISMENA = ["A", "B", "C", "D", "E", "F"];
-const NAVY = "#0D1B3E";
 /** Rozpracovaný test starší než 14 dní se zahodí. */
 const ZAHODIT_PO_MS = 14 * 24 * 3600 * 1000;
 
-export type DruhTestu = "kratky" | "cely";
+export type DruhTestu = "rychly" | "kratky" | "cely";
 
 export interface VysledekCvicnehoTestu5 { date: string; body: number; max: number; pct: number }
 
 interface Nastaveni { sekund: number; rozpracovany: string; historie: string; pool: DBExample[] }
 function nastaveni(druh: DruhTestu, trida: Trida): Nastaveni {
+  if (druh === "rychly") return { sekund: RYCHLY_SEKUND, rozpracovany: `rychly-test-${trida}-rozpracovany`, historie: `${RYCHLY_HISTORIE}-${trida}`, pool: trida === 5 ? examples5 : examples };
   return druh === "cely"
     ? trida === 9
       ? { sekund: SIMULACE_SEKUND, rozpracovany: "simulace-9-rozpracovany", historie: SIMULACE_HISTORIE, pool: examples }
@@ -105,21 +107,15 @@ export function nactiHistorii5(): VysledekCvicnehoTestu5[] { return nactiHistori
 export function nactiHistorii9(): VysledekCvicnehoTestu5[] { return nactiHistorii(SIMULACE_HISTORIE); }
 /** Výsledky krátkého cvičného testu dané třídy (nejnovější první). */
 export function nactiHistoriiKratkeho(trida: Trida): VysledekCvicnehoTestu5[] { return nactiHistorii(`${KRATKY_HISTORIE}-${trida}`); }
-
-function formatCas(s: number) {
-  return `${Math.floor(s / 60).toString().padStart(2, "0")}:${(s % 60).toString().padStart(2, "0")}`;
-}
-
-function bodu(n: number) { return n === 1 ? "bod" : n >= 2 && n <= 4 ? "body" : "bodů"; }
-
-function Text({ ex, text }: { ex: DBExample; text: string }) {
-  return ex.latex ? <MathDisplay tex={text} /> : <MathText text={text} />;
-}
+/** Výsledky testu na 10 minut dané třídy (nejnovější první). */
+export function nactiHistoriiRychleho(trida: Trida): VysledekCvicnehoTestu5[] { return nactiHistorii(`${RYCHLY_HISTORIE}-${trida}`); }
+/** Test na 10 minut je rozdělaný (jde dokončit). */
+export function jeRozdelanyRychly(trida: Trida): boolean { return !!nactiRozpracovany(nastaveni("rychly", trida))?.ulohy.length; }
 
 function Volba({ vybrano, onClick, children, testid }: { vybrano: boolean; onClick: () => void; children: React.ReactNode; testid?: string }) {
   return (
     <button type="button" onClick={onClick} data-testid={testid}
-      className="mm-obrys rounded-xl px-3 py-2 text-sm font-bold border-2 transition-colors text-left"
+      data-vybrano={vybrano ? "1" : undefined} className="test-volba mm-obrys rounded-xl px-3 py-2 text-sm font-bold border-2 transition-colors text-left"
       style={{ borderColor: vybrano ? NAVY : "#e2e8f0", background: vybrano ? NAVY : "#fff", color: vybrano ? "#fff" : NAVY }}>
       {children}
     </button>
@@ -192,7 +188,7 @@ function CastVTestu({ c, oznaceni, odpoved, zmena }: { c: CastTestu; oznaceni: s
           </div>
           {ex.prirazeni!.polozky.map((p, i) => (
             <div key={i} className="flex flex-col gap-2">
-              <div className="text-sm" style={{ color: "#334155" }}><span className="font-black mr-1">{i + 1}.</span><Text ex={ex} text={p.text} /></div>
+              <div className="text-sm" style={{ color: "var(--text-primary)" }}><span className="font-black mr-1">{i + 1}.</span><Text ex={ex} text={p.text} /></div>
               <div className="flex flex-wrap gap-1.5">
                 {ex.prirazeni!.nabidka.map((_, j) => (
                   <Volba key={j} vybrano={volby[i] === j} onClick={() => nastavVolbu(i, j)} testid={`af-${oznaceni}-${i + 1}-${PISMENA[j]}`}>{PISMENA[j]}</Volba>
@@ -204,23 +200,6 @@ function CastVTestu({ c, oznaceni, odpoved, zmena }: { c: CastTestu; oznaceni: s
       )}
     </div>
   );
-}
-
-function tvojeOdpoved(c: CastTestu, o: OdpovedCasti | undefined): string {
-  const v = o?.volby ?? [];
-  if (c.typ === "text") return o?.text?.trim() || "bez odpovědi";
-  if (c.typ === "rys") return o?.rys == null ? "nic neoznačeno" : "body neleží na správném místě";
-  if (c.typ === "AE") return v[0] == null ? "bez odpovědi" : PISMENA[v[0]];
-  if (c.typ === "AN") return c.ex.tvrzeni!.map((_, i) => `${i + 1} ${v[i] == null ? "?" : v[i] === 0 ? "ANO" : "NE"}`).join(", ");
-  return c.ex.prirazeni!.polozky.map((_, i) => `${i + 1}–${v[i] == null ? "?" : PISMENA[v[i]!]}`).join(", ");
-}
-
-function spravnaOdpoved(c: CastTestu): string | null {
-  if (c.typ === "text") return c.ex.odpoved;
-  if (c.typ === "rys") return null;
-  if (c.typ === "AE") return `${PISMENA[c.ex.spravna ?? 0]}) ${c.ex.moznosti![c.ex.spravna ?? 0]}`;
-  if (c.typ === "AN") return c.ex.tvrzeni!.map((t, i) => `${i + 1} ${t.pravda ? "ANO" : "NE"}`).join(", ");
-  return c.ex.prirazeni!.polozky.map((p, i) => `${i + 1}–${PISMENA[p.spravna]}`).join(", ");
 }
 
 /** Návrat k poslednímu odevzdanému testu, když je v prohlížeči uložený. */
@@ -296,10 +275,21 @@ function VyberTemat({ trida, vybrana, slabsi, zmena }: { trida: Trida; vybrana: 
   );
 }
 
+/** Sestaví test na 10 minut (nejvýš dvě slabší témata + ta, která v testu nebyla nejdéle) a zapíše start do měření. */
+function novyRychly(pool: DBExample[], trida: Trida): UlohaTestu[] {
+  const zTestu = predvybranaZTestu(trida, temataPlanuLokalne(trida), nactiZTestu(trida)?.test.temata ?? {});
+  const minule = nactiPouzite(trida);
+  const temata = vyberTemata(trida, zTestu.length ? zTestu : predvybranaTemata(trida, nactiDiagnostiku()), minule.temata);
+  const ulohy = sestavRychlyTest(pool, temata, minule.ulohy);
+  zapisPouzite(trida, ulohy);
+  void supabase?.auth.getSession().then(({ data }) => trackEvent(data.session?.user.id ?? null, "mock_test_started", { druh: "rychly", trida, temata }).catch(() => {}));
+  return ulohy;
+}
+
 export default function CvicnyTest5({ druh = "cely", trida = 5 }: { druh?: DruhTestu; trida?: Trida } = {}) {
   const { isPremium, loading: premiumNacita } = usePremium();
   const n = useMemo(() => nastaveni(druh, trida), [druh, trida]);
-  const kratky = druh === "kratky";
+  const kratky = druh === "kratky", rychly = druh === "rychly";
   const simulace = druh === "cely" && trida === 9;
   /** Celý test: která úloha je vidět, jestli je otevřený přehled vzorců a jestli se ptáme na odevzdání. */
   const [cislo, setCislo] = useState(1);
@@ -320,6 +310,8 @@ export default function CvicnyTest5({ druh = "cely", trida = 5 }: { druh?: DruhT
   const [zbyva, setZbyva] = useState(n.sekund);
   const [vyprselo, setVyprselo] = useState(false);
   const [posledni, setPosledni] = useState<VysledekCvicnehoTestu5 | null>(null);
+  /** Test na 10 minut: za jak dlouho byl odevzdaný. */
+  const [trvalo, setTrvalo] = useState(0);
   const odevzdano = useRef(false);
   const ubehloTed = useCallback(() => ubehloPred + (od ? Date.now() - od : 0), [ubehloPred, od]);
 
@@ -328,6 +320,16 @@ export default function CvicnyTest5({ druh = "cely", trida = 5 }: { druh?: DruhT
     const r = nactiRozpracovany(n);
     /* eslint-disable react-hooks/set-state-in-effect -- čtení z localStorage až po připojení */
     if (r && r.ulohy.length) { setUlohy(r.ulohy); setOdpovedi(r.odpovedi); setTemata(r.temata); setUbehloPred(r.ubehlo); setOd(Date.now()); setFaze("test"); }
+    // Test na 10 minut nemá úvod: začne hned. Po odevzdání má adresa „hotovo“, aby obnovení stránky a návrat z tréninku ukázaly výsledek.
+    else if (rychly) {
+      const h = new URLSearchParams(window.location.search).has("hotovo") ? nactiRozpracovany(n, klicRozboru(n)) : null;
+      if (h?.ulohy.length) { setUlohy(h.ulohy); setOdpovedi(h.odpovedi); setTrvalo(h.ubehlo); setFaze("vysledky"); }
+      else {
+        const nove = novyRychly(n.pool, trida);
+        setUlohy(nove); setOd(Date.now()); setFaze("test");
+        ulozRozpracovany(n, { ulohy: nove, odpovedi: {}, ubehlo: 0, temata: [] });
+      }
+    }
     setPosledni(nactiHistorii(n.historie)[0] ?? null);
     if (simulace) {
       setHotovych(nactiHistorii(n.historie).length);
@@ -345,7 +347,7 @@ export default function CvicnyTest5({ druh = "cely", trida = 5 }: { druh?: DruhT
       if (!r) setTemata(p);
     }
     /* eslint-enable react-hooks/set-state-in-effect */
-  }, [n, kratky, trida, simulace]);
+  }, [n, kratky, rychly, trida, simulace]);
 
   const casti = useMemo(() => ulohy.flatMap((u) => u.casti.map((c, i) => ({ c, oznaceni: oznaceniCasti(u, i) }))), [ulohy]);
   const vyplneno = casti.filter(({ c }) => jeVyplnena(c, odpovedi[c.ex.id])).length;
@@ -355,11 +357,12 @@ export default function CvicnyTest5({ druh = "cely", trida = 5 }: { druh?: DruhT
     if (zamceno) return;
     let nedavne: string[] = [];
     if (simulace) { try { nedavne = JSON.parse(localStorage.getItem(SIMULACE_POUZITE) ?? "[]"); } catch { /* nic */ } }
-    const nove = kratky ? sestavKratkyTest(n.pool, vybrana) : simulace ? sestavSimulaci9(n.pool, nedavne) : sestavTest5(n.pool);
+    const nove = rychly ? novyRychly(n.pool, trida) : kratky ? sestavKratkyTest(n.pool, vybrana) : simulace ? sestavSimulaci9(n.pool, nedavne) : sestavTest5(n.pool);
     setCislo(1); setVzorce(false); setDotaz(false);
     odevzdano.current = false;
     setUlohy(nove); setOdpovedi({}); setUbehloPred(0); setOd(Date.now()); setZbyva(n.sekund); setVyprselo(false); setFaze("test");
     ulozRozpracovany(n, { ulohy: nove, odpovedi: {}, ubehlo: 0, temata: vybrana });
+    if (rychly) window.history.replaceState(null, "", "/cermat-test?rychly=1");
     window.scrollTo({ top: 0 });
   }
 
@@ -389,25 +392,26 @@ export default function CvicnyTest5({ druh = "cely", trida = 5 }: { druh?: DruhT
         localStorage.setItem(SIMULACE_POUZITE, JSON.stringify([...new Set([...ulohy.flatMap((u) => u.casti.map((c) => c.ex.id)), ...pouzite])].slice(0, 200)));
       }
       // 9. třída: profil a medaile čtou výsledky cvičného testu z dřívější historie
-      if (trida === 9) {
+      if (trida === 9 && !rychly) {
         const stara = JSON.parse(localStorage.getItem("cermat-test-history") ?? "[]");
         localStorage.setItem("cermat-test-history", JSON.stringify([{ date: zaznam.date, score: v.body, total: v.max, pct: zaznam.pct }, ...(Array.isArray(stara) ? stara : [])].slice(0, 20)));
       }
     } catch { /* nic */ }
     smazRozpracovany(n);
+    if (rychly) { setTrvalo(Math.min(ubehloTed(), n.sekund * 1000)); window.history.replaceState(null, "", "/cermat-test?rychly=1&hotovo=1"); }
     setPosledni(zaznam);
     setVyprselo(casVyprsel);
     if (supabase) {
       supabase.auth.getSession().then(({ data }) => {
         trackEvent(data.session?.user.id ?? null, "mock_test_completed", {
           trida, druh, body: v.body, max: v.max, pct: zaznam.pct, timed_out: casVyprsel,
-          minut: Math.round(ubehloTed() / 60000), ...(kratky ? { temata } : {}),
+          minut: Math.round(ubehloTed() / 60000), ...(kratky ? { temata } : rychly ? { temata: ulohy.map((u) => u.casti[0].ex.tema) } : {}),
         }).catch(() => {});
       });
     }
     setFaze("vysledky");
     window.scrollTo({ top: 0 });
-  }, [ulohy, odpovedi, n, kratky, simulace, trida, druh, temata, ubehloTed]);
+  }, [ulohy, odpovedi, n, kratky, rychly, simulace, trida, druh, temata, ubehloTed]);
 
   // Odpočet: čas se průběžně ukládá, takže po zavření stránky stojí a po návratu běží dál
   useEffect(() => {
@@ -423,6 +427,9 @@ export default function CvicnyTest5({ druh = "cely", trida = 5 }: { druh?: DruhT
     const id = setInterval(tik, 1000);
     return () => clearInterval(id);
   }, [faze, n, ulohy, odpovedi, temata, ubehloTed, odevzdat]);
+
+  if (rychly && faze === "uvod") return null;
+  if (rychly && faze === "vysledky") return <RychlyVysledek trida={trida} casti={casti.map((x) => x.c)} odpovedi={odpovedi} trvalo={trvalo} isPremium={isPremium} nacitaPremium={premiumNacita} onNovy={() => spustit()} />;
 
   // ── ÚVOD ──
   if (faze === "uvod" && kratky) {
@@ -598,7 +605,7 @@ export default function CvicnyTest5({ druh = "cely", trida = 5 }: { druh?: DruhT
   }
 
   // ── TEST ──
-  const malo = zbyva < (kratky ? 5 : 10) * 60, minuta = zbyva < 60;
+  const malo = zbyva < (rychly ? 2 : kratky ? 5 : 10) * 60, minuta = zbyva < 60;
   /** 0 = prázdná, 1 = zčásti, 2 = vyplněná */
   const stavUlohy = (u: UlohaTestu) => { const k = u.casti.filter((c) => jeVyplnena(c, odpovedi[c.ex.id])).length; return k === 0 ? 0 : k === u.casti.length ? 2 : 1; };
   const prazdne = ulohy.filter((u) => stavUlohy(u) !== 2).map((u) => u.cislo);
@@ -609,7 +616,7 @@ export default function CvicnyTest5({ druh = "cely", trida = 5 }: { druh?: DruhT
         style={{ background: minuta ? "#fef2f2" : malo ? "#fff7ed" : NAVY, boxShadow: "0 2px 12px rgba(0,0,0,0.15)" }}>
         <div className="min-w-0">
           <p className="text-xs font-bold" style={{ color: minuta ? "#dc2626" : malo ? "#c2410c" : "rgba(255,255,255,0.6)" }}>
-            {minuta ? "⚠️ Méně než minuta!" : malo ? "⏱ Zbývá málo času" : kratky ? "Cvičný test · 3 témata" : simulace ? "Simulace přijímaček" : "Celý test · 5. třída"}
+            {minuta ? "⚠️ Méně než minuta!" : malo ? "⏱ Zbývá málo času" : rychly ? "Test na 10 minut" : kratky ? "Cvičný test · 3 témata" : simulace ? "Simulace přijímaček" : "Celý test · 5. třída"}
           </p>
           <p className="text-sm font-semibold" style={{ color: minuta ? "#991b1b" : malo ? "#9a3412" : "rgba(255,255,255,0.75)" }} data-testid="cvicny-test-5-vyplneno">
             Vyplněno {kratky ? vyplneno : ulohy.length - prazdne.length} z {kratky ? casti.length : ulohy.length}
@@ -619,13 +626,13 @@ export default function CvicnyTest5({ druh = "cely", trida = 5 }: { druh?: DruhT
       </div>
 
       {!kratky && (
-        <nav className="grid grid-cols-8 gap-1.5" aria-label="Úlohy testu" data-testid="cisla-uloh">
+        <nav className={`grid ${rychly ? "grid-cols-5" : "grid-cols-8"} gap-1.5`} aria-label="Úlohy testu" data-testid="cisla-uloh">
           {ulohy.map((u) => {
             const ted = u.cislo === cislo && !vzorce, s = stavUlohy(u);
             return (
               <button key={u.cislo} type="button" onClick={() => jdiNa(u.cislo)} aria-current={ted ? "step" : undefined} data-stav={s} data-testid={`cislo-${u.cislo}`}
                 aria-label={`Úloha ${u.cislo}${s === 2 ? ", vyplněná" : s === 1 ? ", zčásti vyplněná" : ""}`}
-                className="h-11 rounded-xl text-sm font-extrabold"
+                data-vybrano={ted ? "1" : undefined} className="test-volba h-11 rounded-xl text-sm font-extrabold"
                 style={{ background: ted ? NAVY : s === 2 ? "#D9D7FB" : "#fff", color: ted ? "#fff" : s ? "#3F39AD" : NAVY, border: `2px solid ${ted ? NAVY : s ? "#A5A0F0" : "#E2E6F0"}` }}>
                 {u.cislo}
               </button>
@@ -647,10 +654,12 @@ export default function CvicnyTest5({ druh = "cely", trida = 5 }: { druh?: DruhT
       ))}
 
       {!kratky && (
-        <div className="flex gap-2">
+        <div className={`flex gap-2 ${rychly ? "rychly-dole" : ""}`}>
+          {rychly && <button type="button" onClick={() => jdiNa(cislo - 1)} disabled={cislo === 1} className="flex-1 min-h-12 rounded-2xl font-extrabold disabled:opacity-45" style={{ background: "#EBEAFE", color: "#312E81" }} data-testid="predchozi-uloha">Zpátky</button>}
+          {rychly && cislo === ulohy.length && !dotaz && <button type="button" onClick={() => (prazdne.length ? setDotaz(true) : odevzdat(false))} className="mm-tlacitko flex-[1.6] min-h-12 rounded-2xl font-extrabold" style={{ background: "#F5A623", color: NAVY }} data-testid="cvicny-test-5-odevzdat">{prazdne.length ? `Odevzdat, ${prazdne.length} chybí` : "Odevzdat"}</button>}
           {simulace && <button type="button" onClick={() => { setVzorce((x) => !x); window.scrollTo({ top: 0 }); }} className="flex-1 min-h-12 rounded-2xl font-extrabold" style={{ background: "#EBEAFE", color: "#312E81" }} data-testid="vzorce">{vzorce ? "Zpět k úloze" : "Vzorce"}</button>}
-          {!simulace && cislo > 1 && <button type="button" onClick={() => jdiNa(cislo - 1)} className="flex-1 min-h-12 rounded-2xl font-extrabold" style={{ background: "#EBEAFE", color: "#312E81" }}>Předchozí</button>}
-          {cislo < ulohy.length && <button type="button" onClick={() => jdiNa(cislo + 1)} className="mm-tlacitko flex-1 min-h-12 rounded-2xl font-extrabold" style={{ background: "#F5A623", color: NAVY }} data-testid="dalsi-uloha">Další úloha</button>}
+          {!simulace && !rychly && cislo > 1 && <button type="button" onClick={() => jdiNa(cislo - 1)} className="flex-1 min-h-12 rounded-2xl font-extrabold" style={{ background: "#EBEAFE", color: "#312E81" }}>Předchozí</button>}
+          {cislo < ulohy.length && <button type="button" onClick={() => jdiNa(cislo + 1)} className={`mm-tlacitko ${rychly ? "flex-[1.6]" : "flex-1"} min-h-12 rounded-2xl font-extrabold`} style={{ background: "#F5A623", color: NAVY }} data-testid="dalsi-uloha">{rychly ? "Další" : "Další úloha"}</button>}
         </div>
       )}
       {dotaz && prazdne.length > 0 ? (
@@ -661,7 +670,7 @@ export default function CvicnyTest5({ druh = "cely", trida = 5 }: { druh?: DruhT
             <button type="button" onClick={() => odevzdat(false)} className="flex-1 min-h-12 rounded-2xl font-extrabold" style={{ background: "#EEF1F6", color: NAVY }} data-testid="odevzdat-i-tak">Odevzdat i tak</button>
           </div>
         </div>
-      ) : (
+      ) : rychly ? null : (
         <button onClick={() => (!kratky && prazdne.length ? setDotaz(true) : odevzdat(false))} className="mm-tlacitko w-full py-4 text-white font-black rounded-2xl text-base" style={{ background: "linear-gradient(135deg, #0D1B3E 0%, #2E6DA4 100%)" }} data-testid="cvicny-test-5-odevzdat">
           {!kratky || vyplneno === casti.length ? "Odevzdat test" : `Odevzdat (vyplněno ${vyplneno} z ${casti.length})`}
         </button>
@@ -669,7 +678,7 @@ export default function CvicnyTest5({ druh = "cely", trida = 5 }: { druh?: DruhT
       <Link href="/testy" className="block w-full py-2.5 rounded-xl border border-slate-200 text-center text-slate-600 font-semibold text-sm" data-testid="test-prerusit">
         ⏸️ Přerušit a dokončit později
       </Link>
-      <p className="text-center text-xs text-slate-400">Čas běží jen při otevřeném testu. Až vyprší, test se sám odevzdá. Celkem {kratky ? maxBodu : TEST5_MAX_BODU} bodů.</p>
+      <p className="text-center text-xs text-slate-400">Čas běží jen při otevřeném testu. Až vyprší, test se sám odevzdá. Celkem {kratky || rychly ? maxBodu : TEST5_MAX_BODU} bodů.</p>
     </div>
   );
 }

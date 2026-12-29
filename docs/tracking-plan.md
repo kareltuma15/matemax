@@ -48,7 +48,10 @@ Platí od 26. 11. 2026 (admin 2.1, fáze A1). Kód plánu je v `src/lib/mereni-p
 | `explanation_tried` | odpověď na krok „zkus sám“ ve vysvětlení | `id`, `krok`, `spravne` |
 | `diagnostic_completed` | konec diagnostiky (klient) | `weak_topics`, `trida` (u 5. třídy), `urovne` (úroveň 0–3 každého tématu, od které začne trénink; krok T4) |
 | `diagnostic_training_started` | první trénink z výsledků diagnostiky | `tema`, `zdroj` |
-| `mock_test_completed` | konec cvičného testu (klient) | body |
+| `mock_test_started` | start testu na 10 minut (klient) | `druh` (rychly), `trida`, `temata` |
+| `mock_test_completed` | konec cvičného testu (klient) | `druh` (rychly / kratky / cely), `trida`, body, `temata` |
+| `warmup_started` | otevřená rozehřívačka před tréninkem (klient, jen přihlášený) | `tema`, `trida` |
+| `warmup_completed` | poslední otázka rozehřívačky (klient, jen přihlášený) | `tema`, `trida`, `spravne`, `celkem`, `sekund`, `chyby` (id pokažených otázek) |
 | `video_lesson_opened` | otevření videolekce po chybě | `lekce`, `tema`, `podtema` |
 | `feature_used` | herní funkce, nejvýš 1× denně na funkci a zařízení | `f` (truhla, šatník, obchůdek, boss, mise, pokojíček, sady, kalendář) |
 | `email_sent` | odeslaný e-mail žákovi (server) | `e` (který e-mail) |

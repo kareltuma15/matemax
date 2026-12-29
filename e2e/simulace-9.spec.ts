@@ -97,7 +97,7 @@ test.describe("obrazovky", () => {
 
   test("z Testů do simulace: jedna úloha, čísla, vzorce, obnovení stránky, výsledek a návrat k řešení", async ({ page }) => {
     await page.goto("/testy");
-    await expect(page.getByTestId("testy-cely")).toContainText("Simulace přijímaček");
+    await expect(page.getByTestId("testy-cely")).toContainText("celá simulace přijímaček");
     await page.goto("/cermat-test?cely=1");
     await expect(page.getByTestId("cvicny-test-5")).toContainText("16 úloh, 70 minut, 50 bodů");
     await expect(page.getByTestId("simulace-zdarma")).toBeVisible();
