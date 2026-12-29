@@ -85,7 +85,7 @@ test.describe("výběr témat v Tréninku, 5. třída", () => {
     expect(new Set(barvy).size).toBe(TEMATA_ORDER_5.length);
     await expect(page.locator("button[data-tema]")).toHaveCount(FREE_TOPICS_5.size);
     await expect(page.getByText("V Premium", { exact: true })).toBeVisible();
-    await expect(page.getByTestId("odemknout-premium")).toContainText("99 Kč");
+    await expect(page.getByTestId("odemknout-premium")).toHaveText("Co je v Premium"); // dítěti bez ceny
     // nováček: doporučení „Začni tady“ u prvního okruhu
     await expect(page.getByTestId("doporuceny-okruh")).toHaveText("Začni tady");
     await expect(page.locator('[data-tema="p5_pocitani"] [data-testid="doporuceny-okruh"]')).toHaveCount(1);

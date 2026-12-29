@@ -5,14 +5,14 @@ import { pragueDateStr } from "@/lib/date";
 import { obsahEmailu, ukazkovaData, NAZVY, KDY, PRIPOMINKY, type EmailZaka } from "@/lib/emaily/katalog";
 import { sestavHtml } from "@/lib/emaily/sablona";
 import { denniBeh } from "@/lib/emaily/denni-beh";
-import { pozvankaRodice, premiumAktivni, platbaSeNepovedla } from "@/lib/emaily/rodice";
+import { pozvankaRodice, premiumAktivni, platbaSeNepovedla, stoDniRodici } from "@/lib/emaily/rodice";
 import { buildEnrollmentConfirmation, buildReminder24h, buildSubmissionReceived } from "@/lib/online-test-emails";
 
 /**
  * Admin → E-maily: náhledy všech e-mailů (ukázková data, pro 5. i 9. třídu), kdo by je dnes dostal (nanečisto,
  * nic se neposílá) a co naposledy odešlo.
  */
-const PORADI: EmailZaka[] = ["uvitani", "nezacal", "plan", "plan_test", "styska", "spi", "advent"];
+const PORADI: EmailZaka[] = ["uvitani", "nezacal", "plan", "plan_test", "styska", "spi", "advent", "sto_dni"];
 const UKAZKA_ODKAZY = { nastaveni: "#nastaveni", odhlasit: "#odhlasit" };
 
 export async function GET(req: NextRequest) {
@@ -31,6 +31,7 @@ export async function GET(req: NextRequest) {
   const zaznam = (id: string, nazev: string, kdy: string, predmet: string, html: string) => ({ id, trida: 0 as const, nazev, kdy, pripominka: false, predmet, pre: "", html });
   const ostatni = [
     (() => { const o = pozvankaRodice("Tomáš", "#potvrdit"); return zaznam("pozvanka", "Pozvánka rodiči", "Dítě v profilu zadá e-mail rodiče", o.predmet, sestavHtml(o)); })(),
+    (() => { const o = stoDniRodici({ odhad: { celkem: 24, max: 50, tema: "Slovní úlohy" }, dnuTreninku: 11 }); return zaznam("sto_dni_rodic", "Zbývá 100 dní (rodiči)", "9. třída 2. 1., 5. třída 4. 1. 2027 v 16:00; propojený rodič dítěte s Premium, když mu ten den nepřišel přehled", o.predmet, sestavHtml(o, UKAZKA_ODKAZY)); })(),
     (() => { const o = premiumAktivni(); return zaznam("premium", "Vítejte v Premium", "Hned po zaplacení Premium (Stripe)", o.predmet, sestavHtml(o)); })(),
     (() => { const o = platbaSeNepovedla("99 Kč", null); return zaznam("platba", "Platba se nepovedla", "Při prvním selhání platby (Stripe)", o.predmet, sestavHtml(o)); })(),
     (() => { const e = buildEnrollmentConfirmation(t); return zaznam("test-potvrzeni", "Test: přihlášení potvrzeno", "Po zaplacení online testu", e.subject, e.html); })(),

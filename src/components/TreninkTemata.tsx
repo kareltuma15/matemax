@@ -193,7 +193,7 @@ export default function TreninkTemata({ trida, isPremium, onOpenTopic, onStartMi
             ))}
           </div>
           <Link href="/premium" className="w-full lg:w-auto lg:self-start lg:px-8 py-3.5 rounded-2xl text-center text-base font-extrabold text-white mm-tlacitko" style={{ background: "#0D1B3E" }} data-testid="odemknout-premium">
-            Odemknout {g5 ? `všech ${radky.length} okruhů` : `všech ${radky.length} témat`} · 99 Kč/měs.
+            Co je v Premium
           </Link>
         </section>
       )}

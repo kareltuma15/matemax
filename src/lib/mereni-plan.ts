@@ -102,6 +102,7 @@ export const NAZVY_PRVKU: Record<string, string> = {
   "prihlaseni-odeslat": "Přihlášení: Přihlásit se",
   "prihlaseni-google": "Přihlášení: přes Google",
   "premium-koupit": "Premium: Začít platit",
+  "pro-rodice-pas": "Pro rodiče: Podívat se na Pas",
   "uvod-trida-5": "Úvod: přepnul na 5. třídu",
   "uvod-trida-9": "Úvod: přepnul na 9. třídu",
   "uvod-zkus-odeslat": "Úvod: odeslal ukázkový příklad",

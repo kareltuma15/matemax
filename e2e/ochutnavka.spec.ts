@@ -1,4 +1,5 @@
 import { test, expect, type BrowserContext } from "@playwright/test";
+import { cenaPasu, pasVPopredi } from "../src/lib/pas";
 import { sestavDoporucenouSadu } from "../src/lib/doporuceni";
 import { novinky } from "../src/lib/novinky";
 
@@ -48,7 +49,7 @@ test("bez Premium: dárek po testu místo zámků, cena jen pro rodiče", async 
   await expect(page.getByTestId("doporuceni-start")).toContainText("dárkový trénink");
   // Dítěti žádná cena, ta je jen v rámečku Pro rodiče
   const rodice = page.getByTestId("pro-rodice");
-  await expect(rodice).toContainText("99 Kč měsíčně");
+  await expect(rodice).toContainText(pasVPopredi() ? `${cenaPasu()} Kč` : "99 Kč měsíčně");
   const textBezRodicu = await obrazovka.evaluate((el) => {
     const kopie = el.cloneNode(true) as HTMLElement;
     kopie.querySelectorAll("[data-testid=pro-rodice]").forEach((x) => x.remove());
@@ -97,7 +98,7 @@ for (const sirka of [320, 375]) {
     await expect(page.getByTestId("domov-temata-souhrn")).toHaveText("3 otevřená · 6 v Premium");
     const rodice = page.getByTestId("domov-pro-rodice");
     await expect(rodice).toBeVisible();
-    await expect(rodice).toContainText("99 Kč měsíčně");
+    await expect(rodice).toContainText(pasVPopredi() ? `${cenaPasu()} Kč` : "99 Kč měsíčně");
     await expect(page.getByTestId("domov-premium")).toHaveCount(0);
     // Rámeček je v horní části Domova (dřív byla karta až pod misemi a Bossem)
     const y = (await rodice.boundingBox())!.y;

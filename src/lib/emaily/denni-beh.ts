@@ -4,6 +4,8 @@ import { pragueDateStr } from "@/lib/date";
 import { odhadDitete, tridaUzivatele } from "@/lib/odhad-server";
 import { krystaly, type SbirkaStav } from "@/lib/sbirka";
 import { normalizujDoporuceni, nazevTematu, tridaDoporuceni, type Doporuceni } from "@/lib/doporuceni";
+import { isTopicLocked } from "@/lib/subscription";
+import { maPremium } from "@/lib/premium-server";
 import { coPoslat, serie, ZACATEK_SEZONY } from "./rozhodnuti";
 import { emailovyStav, posliEmailZakovi } from "./odeslat";
 import type { DataZaka, EmailZaka } from "./katalog";
@@ -43,14 +45,13 @@ export async function denniBeh(nanecisto: boolean): Promise<{ dnes: string; polo
   if (!supabaseAdmin) throw new Error("Chybí service role");
   const dnes = pragueDateStr();
   const ted = new Date().toISOString();
-  const od = pragueDateStr(new Date(Date.now() - 40 * 86400000));
 
   const uzivatele = (await vsichniUzivatele()).filter((u) => pragueDateStr(new Date(u.created_at)) >= ZACATEK_SEZONY);
   const ids = new Set(uzivatele.map((u) => u.id));
 
   const [treninky, diagnostiky] = await Promise.all([
     vsechnyRadky<{ user_id: string; date: string }>((a, b) =>
-      supabaseAdmin!.from("sessions").select("user_id, date").gte("date", od).order("date").range(a, b)),
+      supabaseAdmin!.from("sessions").select("user_id, date").gte("date", ZACATEK_SEZONY).order("date").range(a, b)),
     vsechnyRadky<{ user_id: string; updated_at: string }>((a, b) =>
       supabaseAdmin!.from("diagnostic_results").select("user_id, updated_at").order("updated_at").range(a, b)),
   ]);
@@ -88,6 +89,7 @@ export async function denniBeh(nanecisto: boolean): Promise<{ dnes: string; polo
     const planT = planUctu.get(u.id);
     const planTest = planT && tridaDoporuceni(planT.d) === trida ? planT : null;
     const posle = coPoslat({
+      trida,
       registrace: pragueDateStr(new Date(u.created_at)),
       emailPotvrzen: !!u.email_confirmed_at,
       testovaci: !!u.app_metadata?.testovaci,
@@ -103,10 +105,11 @@ export async function denniBeh(nanecisto: boolean): Promise<{ dnes: string; polo
     if (nanecisto) continue;
 
     const data: DataZaka = { trida, dnes };
-    if (posle === "plan") {
+    if (posle === "plan" || posle === "sto_dni") {
       const o = await odhadDitete(supabaseAdmin, u, dnes);
       const nej = [...o.temata].sort((a, b) => (b.max - b.body) - (a.max - a.body))[0];
       data.odhad = o.bezDat ? undefined : { celkem: o.celkem, max: o.max, tema: nej && nej.max - nej.body >= 1 ? { klic: nej.tema, label: nej.label } : null };
+      if (posle === "sto_dni" && data.odhad?.tema) data.temaZamcene = isTopicLocked(data.odhad.tema.klic, await maPremium(u.id));
     }
     if (posle === "plan_test" && planTest) {
       const jmeno = u.user_metadata?.first_name;

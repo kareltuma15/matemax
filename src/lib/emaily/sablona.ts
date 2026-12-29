@@ -26,6 +26,8 @@ export interface ObsahEmailu {
   rodic?: boolean;
   /** Vlastní HTML blok pod textem (např. tabulka), dynamické hodnoty musí projít esc(). */
   vlastniHtml?: string;
+  /** Totéž pro textovou verzi e-mailu (řádky oddělené \n). */
+  vlastniText?: string;
   /** Vlastní věta v patičce místo výchozí. */
   pata?: string;
   /** Servisní e-mail, kde se není z čeho odhlásit (pozvánka, platba, test): patička bez odkazů na odhlášení. */
@@ -50,7 +52,7 @@ export function sestavHtml(e: ObsahEmailu, odkazy: { nastaveni?: string; odhlasi
     ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F4F3FF;border-radius:14px;margin:4px 0 20px"><tr><td style="padding:16px 18px;font-size:15px;line-height:1.7;color:#0D1B3E">${e.box}</td></tr></table>`
     : "";
   const tl = e.tlacitko
-    ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:6px auto 10px"><tr><td style="background:#F5A623;border-radius:14px"><a href="${esc(e.tlacitko.href)}" style="display:inline-block;padding:15px 30px;font-size:16px;font-weight:800;color:#0D1B3E;text-decoration:none;font-family:Arial,sans-serif">${esc(e.tlacitko.text)}</a></td></tr></table>`
+    ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:6px auto 10px"><tr><td style="background:#F5A623;border-radius:14px"><a href="${esc(e.tlacitko.href)}" style="display:inline-block;text-align:center;padding:15px 30px;font-size:16px;font-weight:800;color:#0D1B3E;text-decoration:none;font-family:Arial,sans-serif">${esc(e.tlacitko.text)}</a></td></tr></table>`
     : "";
   const druhe = e.druhe
     ? `<p style="margin:6px 0 0;text-align:center;font-size:14px"><a href="${esc(e.druhe.href)}" style="color:#5B55D6;font-weight:700">${esc(e.druhe.text)}</a></p>`
@@ -84,6 +86,7 @@ export function sestavText(e: ObsahEmailu, odkazy: { odhlasit?: string } = {}): 
     e.nadpis, "",
     ...e.odstavce.map(bezTagu).flatMap((p) => [p, ""]),
     ...(e.box ? [bezTagu(e.box), ""] : []),
+    ...(e.vlastniText ? [e.vlastniText, ""] : []),
     ...(e.tlacitko ? [`${e.tlacitko.text}: ${e.tlacitko.href}`, ""] : []),
     ...(e.druhe ? [`${e.druhe.text}: ${e.druhe.href}`, ""] : []),
     e.rodic ? "S pozdravem\nKarel Tůma · Matematika Snadno" : "Drž se!\nHexík a Karel z MateMaxu",

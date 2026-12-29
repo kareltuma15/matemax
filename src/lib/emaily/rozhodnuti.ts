@@ -18,6 +18,12 @@ export const ADVENT_DEN = "2026-12-01";
  */
 export const PLAN_TEST_OD = "2027-01-09";
 
+/**
+ * „Zbývá 100 dní“: jednou, přesně 100 dní před prvním dnem přijímaček (9. třída 12. 4., 5. třída 14. 4. 2027).
+ * Kdo aspoň jednou trénoval nebo má diagnostiku; po „Hexík usnul“ platí slíbené ticho (Karel 29. 12. 2026).
+ */
+export const STO_DNI: Record<5 | 9, string> = { 9: "2027-01-02", 5: "2027-01-04" };
+
 export interface PlanTestu {
   /** Den testu (YYYY-MM-DD). */
   test: string;
@@ -36,6 +42,7 @@ export interface EmailovyStav {
 }
 
 export interface VstupRozhodnuti {
+  trida: 5 | 9;
   /** Datum registrace (YYYY-MM-DD, Praha). */
   registrace: string;
   emailPotvrzen: boolean;
@@ -82,6 +89,12 @@ export function coPoslat(v: VstupRozhodnuti): EmailZaka | null {
 
   // Adventní kalendář: jednorázová novinka, má přednost a nepodléhá týdennímu stropu
   if (dnes === ADVENT_DEN && !odeslanoDen("advent") && posledni && rozdilDni(posledni, dnes) <= 30) return "advent";
+
+  // 100 dní do přijímaček: jednorázově, stejně jako advent má přednost a nepodléhá týdennímu stropu
+  if (dnes === STO_DNI[v.trida] && !odeslanoDen("sto_dni") && (posledni || v.diagnostika)) {
+    const usnul = odeslanoDen("spi");
+    if (!usnul || (posledni && posledni >= usnul)) return "sto_dni";
+  }
 
   if (nedavne.length >= MAX_ZA_TYDEN) return null;
 
