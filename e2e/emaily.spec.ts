@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { coPoslat, serie, type VstupRozhodnuti } from "../src/lib/emaily/rozhodnuti";
+import { coPoslat, serie, STO_DNI, type VstupRozhodnuti } from "../src/lib/emaily/rozhodnuti";
 import { obsahEmailu, ukazkovaData, dniDoPrijimacek, type EmailZaka } from "../src/lib/emaily/katalog";
 import { sestavHtml, sestavText } from "../src/lib/emaily/sablona";
 
@@ -7,7 +7,7 @@ import { sestavHtml, sestavText } from "../src/lib/emaily/sablona";
 // a obsah šablon (žádné {{proměnné}}, stará adresa ani nabídka placených věcí dětem).
 
 const ZAKLAD: VstupRozhodnuti = {
-  registrace: "2026-11-20", emailPotvrzen: true, testovaci: false, diagnostika: null, treninky: [],
+  trida: 9, registrace: "2026-11-20", emailPotvrzen: true, testovaci: false, diagnostika: null, treninky: [],
   stav: {}, dnes: "2026-11-24", ted: "2026-11-24T15:00:00Z",
 };
 const v = (x: Partial<VstupRozhodnuti>) => coPoslat({ ...ZAKLAD, ...x });
@@ -80,6 +80,29 @@ test.describe("kdo dostane jaký e-mail", () => {
     expect(v({ ...den, planTest: plan, stav: { odhlaseno: true } })).toBeNull();
     expect(v({ ...den, planTest: plan, testovaci: true })).toBeNull();
   });
+  test("100 dní: 9. třída 2. 1., 5. třída 4. 1., jednou, ne spícím a odhlášeným", () => {
+    expect(dniDoPrijimacek(9, STO_DNI[9])).toBe(100);
+    expect(dniDoPrijimacek(5, STO_DNI[5])).toBe(100);
+    const d9 = { dnes: "2027-01-02", ted: "2027-01-02T15:00:00Z" };
+    const d5 = { trida: 5 as const, dnes: "2027-01-04", ted: "2027-01-04T15:00:00Z" };
+    expect(v({ ...d9, treninky: ["2026-12-30"] })).toBe("sto_dni"); // přednost před „Stýská se mi“
+    expect(v({ ...d9, treninky: ["2027-01-02"] })).toBe("sto_dni"); // i kdo dnes trénoval
+    expect(v({ ...d9, treninky: ["2026-11-22"] })).toBe("sto_dni"); // stačí jeden trénink kdykoli od září
+    expect(v({ ...d9, diagnostika: "2026-12-01" })).toBe("sto_dni");
+    expect(v({ ...d9 })).toBeNull(); // nikdy nic nepočítal
+    expect(v({ ...d5, treninky: ["2026-12-30"] })).toBe("sto_dni");
+    // jiná třída, jiný den
+    expect(v({ ...d5, trida: 9, treninky: ["2027-01-04"] })).toBeNull();
+    expect(v({ ...d9, trida: 5, treninky: ["2027-01-02"] })).toBeNull();
+    // jednou; po „Hexík usnul“ ticho až do návratu
+    expect(v({ ...d9, treninky: ["2027-01-02"], stav: { odeslano: { sto_dni: "2027-01-02T15:00:00Z" } } })).toBeNull();
+    expect(v({ ...d9, treninky: ["2026-12-10"], stav: { odeslano: { spi: "2026-12-17T15:00:00Z" } } })).toBeNull();
+    expect(v({ ...d9, treninky: ["2026-12-10", "2026-12-20"], stav: { odeslano: { spi: "2026-12-17T15:00:00Z" } } })).toBe("sto_dni");
+    // nikdy dva za den; týdenní strop neplatí (jednorázová zpráva)
+    expect(v({ ...d9, treninky: ["2026-12-30"], stav: { historie: ["2027-01-02T09:00:00Z"] } })).toBeNull();
+    expect(v({ ...d9, treninky: ["2026-12-30"], stav: { historie: ["2026-12-28T15:00:00Z", "2026-12-30T15:00:00Z"] } })).toBe("sto_dni");
+    for (const x of [{ stav: { odhlaseno: true } }, { testovaci: true }, { emailPotvrzen: false }, { registrace: "2026-05-10" }]) expect(v({ ...d9, treninky: ["2026-12-30"], ...x })).toBeNull();
+  });
   test("série a dny do přijímaček", () => {
     expect(serie(["2026-11-18", "2026-11-19", "2026-11-20", "2026-11-15"])).toBe(3);
     expect(serie([])).toBe(0);
@@ -90,7 +113,7 @@ test.describe("kdo dostane jaký e-mail", () => {
 
 test.describe("obsah e-mailů", () => {
   const ODKAZY = { nastaveni: "https://matemax.matematika-snadno.cz/emaily?u=x&t=y", odhlasit: "https://matemax.matematika-snadno.cz/emaily?u=x&t=y&odhlasit=1" };
-  for (const id of ["uvitani", "nezacal", "plan", "plan_test", "styska", "spi", "advent"] as EmailZaka[]) {
+  for (const id of ["uvitani", "nezacal", "plan", "plan_test", "styska", "spi", "advent", "sto_dni"] as EmailZaka[]) {
     for (const trida of [5, 9] as const) {
       test(`${id} · ${trida}. třída`, () => {
         const obsah = obsahEmailu(id, ukazkovaData(trida, "2026-11-24"));
@@ -116,6 +139,33 @@ test.describe("obsah e-mailů", () => {
     expect(text).not.toMatch(/\d+ z \d+/);
     expect(sestavText(obsahEmailu("plan_test", { trida: 9, dnes: "2027-01-10" }), ODKAZY)).toContain("Ahoj! Z testu nanečisto jsem vybral témata, kde můžeš přidat nejvíc bodů.");
     expect(sestavHtml(obsahEmailu("plan_test", { ...d, jmeno: "<b>x" }), ODKAZY)).not.toContain("Ahoj, <b>x");
+  });
+  test("100 dní: tlačítko podle dat, zamčené téma vede na test na 10 minut, plán je i v textové verzi", () => {
+    const d = ukazkovaData(9, "2027-01-02");
+    const o = obsahEmailu("sto_dni", d);
+    expect(o.tlacitko!.text).toBe("Začít tématem Slovní úlohy");
+    expect(o.tlacitko!.href).toContain("/trenink?tema=slovni_ulohy");
+    expect(sestavText(o, ODKAZY)).toContain("3. Poslední měsíc: celé testy. Test na 70 minut");
+    const zamceno = obsahEmailu("sto_dni", { ...d, temaZamcene: true });
+    expect(zamceno.box).toContain("24 z 50");
+    expect(zamceno.tlacitko!.href).toContain("/cermat-test?rychly=1");
+    const bez = obsahEmailu("sto_dni", { trida: 5, dnes: "2027-01-04" });
+    expect(bez.tlacitko!.text).toBe("Zkusit test na 10 minut");
+    expect(bez.box).toContain("Nevíš, kde začít?");
+  });
+  test("100 dní rodiči: jen přehled, nic neprodává, odhlášení a skloňování dní", async () => {
+    const { stoDniRodici } = await import("../src/lib/emaily/rodice");
+    const e = stoDniRodici({ odhad: { celkem: 24, max: 50, tema: "Slovní <b>" }, dnuTreninku: 11 });
+    const html = sestavHtml(e, ODKAZY);
+    expect(html).toContain("Odhlásit jedním klikem");
+    expect(html).toContain("Slovní &lt;b&gt;");
+    expect(html).toMatch(/rodice\/dashboard\?utm_source=email&amp;utm_campaign=sto_dni_rodic/);
+    expect(html).not.toMatch(/\bKč|Premium|kupte|undefined|null/i);
+    const box = (dnuTreninku: number) => stoDniRodici({ odhad: null, dnuTreninku }).box;
+    expect(box(1)).toBe("📅 Trénink v jednom dni z posledních 30");
+    expect(box(3)).toBe("📅 Trénink ve 3 dnech z posledních 30");
+    expect(box(11)).toBe("📅 Trénink v 11 dnech z posledních 30");
+    expect(box(0)).toBe("📅 Za posledních 30 dní zatím žádný trénink");
   });
   test("dynamické hodnoty se escapují", () => {
     const d = ukazkovaData(9, "2026-11-24");

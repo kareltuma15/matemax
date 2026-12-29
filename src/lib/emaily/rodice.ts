@@ -52,6 +52,31 @@ export function premiumAktivni(pasDo?: string): ObsahEmailu {
   };
 }
 
+export interface DataStoDni { odhad: { celkem: number; max: number; tema: string | null } | null; dnuTreninku: number }
+
+/** „100 dní do přijímaček“ rodiči propojenému s dítětem v Premium (Karel 29. 12. 2026). Jen přehled, nic neprodává. */
+export function stoDniRodici(d: DataStoDni): ObsahEmailu {
+  return {
+    predmet: "Do přijímaček zbývá 100 dní",
+    pre: "Kde je vaše dítě teď a jak využít zbývající čas.",
+    nadpis: "100 dní do přijímaček",
+    odstavce: [
+      "Dobrý den, do přijímacích zkoušek zbývá 100 dní. Posíláme krátký přehled, jak na tom vaše dítě je.",
+      "Nejvíc pomáhá pravidelnost: 15 minut denně je za 100 dní 25 hodin tréninku.",
+    ],
+    box: [
+      d.odhad ? `📈 Odhad bodů z matematiky dnes: <b>${esc(d.odhad.celkem)} z ${esc(d.odhad.max)}</b>` : null,
+      d.dnuTreninku > 0
+        ? `📅 Trénink ${d.dnuTreninku === 1 ? "v jednom dni" : `${d.dnuTreninku >= 2 && d.dnuTreninku <= 4 ? "ve" : "v"} ${d.dnuTreninku} dnech`} z posledních 30`
+        : "📅 Za posledních 30 dní zatím žádný trénink",
+      d.odhad?.tema ? `🎯 Nejvíc bodů může přidat v tématu ${esc(d.odhad.tema)}` : null,
+    ].filter(Boolean).join("<br>"),
+    tlacitko: { text: "Otevřít přehled dítěte", href: odkaz("/rodice/dashboard", "sto_dni_rodic") },
+    img: "rodic",
+    rodic: true,
+  };
+}
+
 export function platbaSeNepovedla(castka: string | null, odkazPlatby: string | null): ObsahEmailu {
   return {
     predmet: "Platba za MateMax Premium se nepovedla",

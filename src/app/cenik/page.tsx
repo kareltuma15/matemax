@@ -5,38 +5,27 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { usePremium } from "@/lib/premium";
-import { EXAMPLES_LABEL } from "@/lib/site-stats";
-import { PAS_DO_TEXT, cenaPasu, prodejPasu } from "@/lib/pas";
+import { useTrida } from "@/lib/trida";
+import { mer } from "@/components/Mereni";
+import { MESICNE_KC, PAS_DO_TEXT, cenaPasu, pasVPopredi, prodejPasu, usporaPasu } from "@/lib/pas";
 
-const FREE_FEATURES = [
-  "✓ Diagnostický test (8 hlavních témat, cca 10 minut)",
-  "✓ 3 témata: Zlomky, Výrazy, Rovnice",
-  "✓ 10 příkladů denně",
-  "✓ Streak systém a XP",
-  "✓ Základní statistiky a odznaky",
-  "✗ Geometrie, Slovní úlohy, Úhly",
-  "✗ Konstrukce, Grafy a logika, Souhrnné",
-  "✗ Týdenní report pro rodiče",
-];
-
-const PREMIUM_FEATURES = [
-  "✓ Všech 9 témat CERMAT",
-  `✓ ${EXAMPLES_LABEL} úloh, neomezený přístup`,
-  "✓ Adaptivní algoritmus SM-2",
-  "✓ Streak systém a XP",
-  "✓ Všechny odznaky a achievementy",
-  "✓ Týdenní report pro rodiče (email)",
-  "✓ Přístup na mobilu i PC",
-];
+/**
+ * Ceník: od 1. 1. do 15. 4. 2027 je první Pas do přijímaček, pak měsíční platba a zdarma (Karel 29. 12. 2026).
+ * Před 1. 1. je první měsíční platba, po konci prodeje Pas zmizí. Ceny z lib/pas.
+ */
+type Plan = "pas" | "mesicne";
 
 function CenikContent() {
   const router = useRouter();
   const params = useSearchParams();
-  const [checkoutState, setCheckoutState] = useState<"idle" | "loading" | "error">("idle");
+  const [platba, setPlatba] = useState<{ plan: Plan; stav: "loading" | "error"; text?: string } | null>(null);
   const [portalState, setPortalState] = useState<"idle" | "loading" | "error">("idle");
-  const { isPremium, pasDo, loading: premiumLoading } = usePremium();
-  const [pasCena] = useState(() => cenaPasu());
-  const [pasNaProdej] = useState(() => prodejPasu());
+  const { isPremium, pasDo, mesicne, loading: premiumLoading } = usePremium();
+  const { trida } = useTrida();
+  const [ted] = useState(() => new Date());
+  const pasCena = cenaPasu(ted);
+  const pasNaProdej = prodejPasu(ted);
+  const uspora = usporaPasu(ted);
 
   const success = params.get("success") === "1";
   const canceled = params.get("canceled") === "1";
@@ -51,38 +40,23 @@ function CenikContent() {
     }
   }, [success, canceled]);
 
-  /** Pas do přijímaček: jednorázová platba (lib/pas, mockup schválený 30. 11. 2026) */
-  async function handlePas() {
-    if (!supabase) { router.push("/registrace?next=/premium"); return; }
-    const { data } = await supabase.auth.getSession();
-    if (!data.session) { router.push("/prihlaseni?next=/premium"); return; }
-    setCheckoutState("loading");
-    try {
-      const res = await fetch("/api/stripe/pas-checkout", { method: "POST", headers: { Authorization: `Bearer ${data.session.access_token}` } });
-      if (!res.ok) throw new Error("pas checkout failed");
-      const { url } = await res.json();
-      window.location.href = url;
-    } catch {
-      setCheckoutState("error");
-    }
-  }
-
-  async function handleCheckout() {
+  async function zaplatit(plan: Plan) {
     if (!supabase) { router.push("/registrace?next=/cenik"); return; }
     const { data } = await supabase.auth.getSession();
     if (!data.session) { router.push("/prihlaseni?next=/cenik"); return; }
-
-    setCheckoutState("loading");
+    setPlatba({ plan, stav: "loading" });
+    mer("checkout_started", { plan });
+    let text: string | undefined;
     try {
-      const res = await fetch("/api/stripe/create-checkout", {
+      const res = await fetch(plan === "pas" ? "/api/stripe/pas-checkout" : "/api/stripe/create-checkout", {
         method: "POST",
         headers: { Authorization: `Bearer ${data.session.access_token}` },
       });
-      if (!res.ok) throw new Error("checkout failed");
-      const { url } = await res.json();
-      window.location.href = url;
+      const j = await res.json().catch(() => ({}));
+      if (!res.ok || !j.url) { text = j.error; throw new Error("checkout"); }
+      window.location.href = j.url;
     } catch {
-      setCheckoutState("error");
+      setPlatba({ plan, stav: "error", text });
     }
   }
 
@@ -104,6 +78,16 @@ function CenikContent() {
       setPortalState("error");
     }
   }
+
+  const g5 = trida === 5;
+  const vse = g5 ? "Všech 8 okruhů" : "Všech 9 témat";
+  const karta = "rounded-[20px] bg-white p-5 flex flex-col gap-3.5";
+  const nazev = "text-[19px] font-extrabold leading-tight text-[#0D1B3E]";
+  const tlacitko = "block w-full py-3.5 px-3 rounded-2xl text-center text-base font-extrabold mm-tlacitko disabled:opacity-60";
+  const aktivni = "rounded-2xl py-3 px-3 text-center text-sm font-extrabold";
+  const chybaPlatby = (plan: Plan) => platba?.plan === plan && platba.stav === "error"
+    ? <p className="text-sm text-red-700" role="alert">{platba.text ?? "Platbu se nepodařilo otevřít. Zkus to prosím za chvíli."}</p>
+    : null;
 
   return (
     <div className="bg-white min-h-screen">
@@ -162,137 +146,68 @@ function CenikContent() {
           <br />
           Upgraduj kdykoliv.
         </h1>
-        <p className="mt-3 text-gray-500 text-base">
-          Žádná kreditní karta pro free plán · Premium za 99 Kč / měsíc.
+        <p className="mt-3 text-gray-600 text-base text-balance">
+          {pasVPopredi(ted) ? `Zkusit jde bez karty. Pas do přijímaček stojí ${pasCena} Kč jednou, měsíční platba ${MESICNE_KC} Kč.` : `Zkusit jde bez karty. Premium stojí ${MESICNE_KC} Kč měsíčně.`}
         </p>
       </section>
 
-      {/* Pricing cards */}
-      <section className="max-w-3xl mx-auto px-6 pb-16">
-        <div className="grid md:grid-cols-2 gap-6">
-
-          {/* Free */}
-          <div className="rounded-2xl border-2 border-slate-200 p-7 flex flex-col">
-            <div>
-              <p className="text-lg font-bold" style={{ color: "var(--text-primary)" }}>Zdarma</p>
-              <div className="mt-2 flex items-end gap-1">
-                <span className="text-4xl font-extrabold" style={{ color: "var(--text-primary)" }}>0 Kč</span>
-              </div>
-              <p className="text-sm text-slate-500 mt-1">Navždy zdarma, bez závazku</p>
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-16">
+        <div className={`grid gap-4 ${pasNaProdej ? (pasVPopredi(ted) ? "md:grid-cols-[1.25fr_1fr_1fr]" : "md:grid-cols-3") : "md:grid-cols-2 max-w-3xl mx-auto"}`} data-testid="cenik-plany">
+          {pasNaProdej && (
+            <div className={karta} style={{ border: "2.5px solid #F5A623", background: "#FFFBF3", order: pasVPopredi(ted) ? undefined : 1 }} data-testid="cenik-pas">
+              <h2 className={nazev}>Pas do přijímaček</h2>
+              <Cena kc={pasCena} text="jednou platbou" />
+              <Body body={[`${vse} a všechny úlohy`, "Odhad bodů a plán, co trénovat", "Každé pondělí přehled pro rodiče", `Platí do ${PAS_DO_TEXT}, samo se neprodlouží`]} />
+              {uspora && <p className="text-sm text-slate-600">Měsíčně by to do konce dubna bylo {`${uspora.mesicu}\u00a0×\u00a0${MESICNE_KC}\u00a0Kč =\u00a0${uspora.mesicne}\u00a0Kč`}.</p>}
+              {pasDo ? (
+                <p className={aktivni} style={{ background: "#E2F4E9", color: "#14753A" }}>✓ Pas platí do {PAS_DO_TEXT}</p>
+              ) : (
+                <>
+                  <button type="button" onClick={() => zaplatit("pas")} disabled={platba?.stav === "loading" || premiumLoading} className={tlacitko} style={{ background: "#F5A623", color: "#0D1B3E" }}>
+                    {platba?.plan === "pas" && platba.stav === "loading" ? "Otevírám platbu…" : `Koupit Pas za ${pasCena} Kč`}
+                  </button>
+                  {isPremium && <p className="text-sm text-slate-600">Kdo platí měsíčně, tomu se předplatné samo zruší ke konci zaplaceného měsíce.</p>}
+                </>
+              )}
+              {chybaPlatby("pas")}
             </div>
+          )}
 
-            <ul className="mt-6 space-y-2.5 flex-1">
-              {FREE_FEATURES.map((f) => (
-                <li
-                  key={f}
-                  className={`text-sm flex items-start gap-2 ${f.startsWith("✗") ? "text-slate-400" : "text-slate-700"}`}
-                >
-                  {f}
-                </li>
-              ))}
-            </ul>
-
-            <Link
-              href="/registrace"
-              className="mt-8 block w-full text-center font-bold py-3 rounded-xl border-2 transition-colors"
-              style={{ borderColor: "#2E6DA4", color: "#2E6DA4" }}
-            >
-              Začít zdarma
-            </Link>
+          <div className={karta} style={{ border: "1.5px solid #D5DAE8" }} data-testid="cenik-mesicne">
+            <h2 className={nazev}>Měsíčně</h2>
+            <Cena kc={MESICNE_KC} text="za měsíc" />
+            <Body body={pasNaProdej
+              ? ["Stejné jako Pas", "Platí se každý měsíc, zrušit jde kdykoli"]
+              : [`${vse} a všechny úlohy`, "Odhad bodů a plán, co trénovat", "Každé pondělí přehled pro rodiče", "Platí se každý měsíc, zrušit jde kdykoli"]} />
+            {!premiumLoading && isPremium ? (
+              <>
+                {!pasDo && <p className={aktivni} style={{ background: "#E2F4E9", color: "#14753A" }}>✓ Premium aktivní</p>}
+                {(mesicne || !pasDo) && (
+                  <button type="button" onClick={handlePortal} disabled={portalState === "loading"} className={tlacitko} style={{ background: "#fff", border: "1.5px solid #C9CFDF", color: "#0D1B3E" }}>
+                    {portalState === "loading" ? "Přesměrovávám…" : "Spravovat předplatné"}
+                  </button>
+                )}
+                {portalState === "error" && <p className="text-sm text-red-700">Nepodařilo se otevřít portál, zkus znovu.</p>}
+              </>
+            ) : (
+              <button type="button" onClick={() => zaplatit("mesicne")} disabled={platba?.stav === "loading" || premiumLoading} className={tlacitko} style={{ background: "#0D1B3E", color: "#fff" }}>
+                {platba?.plan === "mesicne" && platba.stav === "loading" ? "Otevírám platbu…" : "Platit měsíčně"}
+              </button>
+            )}
+            {chybaPlatby("mesicne")}
           </div>
 
-          {/* Premium */}
-          <div
-            className="rounded-2xl border-2 p-7 flex flex-col relative shadow-xl"
-            style={{ borderColor: "#2E6DA4", boxShadow: "0 20px 40px rgba(46,109,164,0.12)" }}
-          >
-            <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-              <span
-                className="text-white text-xs font-bold px-4 py-1 rounded-full"
-                style={{ background: "#2E6DA4" }}
-              >
-                Nejoblíbenější
-              </span>
-            </div>
-
-            <div>
-              <p className="text-lg font-bold" style={{ color: "var(--text-primary)" }}>Premium</p>
-              <div className="mt-2 flex items-end gap-1">
-                <span className="text-4xl font-extrabold" style={{ color: "var(--text-primary)" }}>99 Kč</span>
-                <span className="text-slate-400 mb-1">/ měsíc</span>
-              </div>
-              <p className="text-sm text-slate-500 mt-1">Plná příprava na přijímačky</p>
-            </div>
-
-            <ul className="mt-6 space-y-2.5 flex-1">
-              {PREMIUM_FEATURES.map((f) => (
-                <li key={f} className="text-sm text-slate-700 flex items-start gap-2">
-                  {f}
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-8">
-              {!premiumLoading && isPremium ? (
-                // Already premium — show manage subscription
-                <div className="flex flex-col gap-3">
-                  <div
-                    className="w-full py-3 rounded-xl text-center font-black text-sm"
-                    style={{ background: "#f0fdf4", color: "#166534", border: "2px solid #bbf7d0" }}
-                  >
-                    {pasDo ? `✓ Pas do přijímaček do ${PAS_DO_TEXT}` : "✓ Premium aktivní"}
-                  </div>
-                  <button
-                    onClick={handlePortal}
-                    disabled={portalState === "loading"}
-                    className="w-full py-2.5 rounded-xl text-sm font-semibold border-2 transition-opacity disabled:opacity-60"
-                    style={{ borderColor: "#e2e8f0", color: "#64748b" }}
-                  >
-                    {portalState === "loading" ? "Přesměrovávám…" : "Spravovat předplatné →"}
-                  </button>
-                  {portalState === "error" && (
-                    <p className="text-xs text-center text-red-500">Nepodařilo se otevřít portál, zkus znovu.</p>
-                  )}
-                </div>
-              ) : (
-                // Not premium — show checkout button
-                <div className="flex flex-col gap-2">
-                  <button
-                    onClick={handleCheckout}
-                    disabled={checkoutState === "loading" || premiumLoading}
-                    className="w-full py-3.5 text-white font-black rounded-xl text-base transition-opacity disabled:opacity-60 glow-pulse"
-                    style={{ background: "linear-gradient(135deg, #0D1B3E 0%, #2E6DA4 100%)" }}
-                  >
-                    {checkoutState === "loading" ? "Přesměrovávám na platbu…" : "Koupit Premium — 99 Kč / měsíc"}
-                  </button>
-                  {checkoutState === "error" && (
-                    <p className="text-xs text-center text-red-500">Něco se pokazilo, zkus to znovu.</p>
-                  )}
-                  <p className="text-xs text-center text-slate-400 mt-1">
-                    Bezpečná platba kartou přes Stripe · Zrušení kdykoliv
-                  </p>
-                </div>
-              )}
-            </div>
+          <div className={karta} style={{ border: "1.5px solid #D5DAE8", order: 2 }} data-testid="cenik-zdarma">
+            <h2 className={nazev}>Zdarma</h2>
+            <Cena kc={0} />
+            <Body body={[g5 ? "Diagnostika a 3 okruhy" : "Diagnostika a 3 témata", "Testy na 10 a 25 minut"]} />
+            {!isPremium && <Link href="/registrace" className={tlacitko} style={{ background: "#fff", border: "1.5px solid #C9CFDF", color: "#0D1B3E" }}>Začít zdarma</Link>}
           </div>
         </div>
 
-        {pasNaProdej && !pasDo && (
-          <div className="mt-6 rounded-2xl border-2 p-6 flex flex-col sm:flex-row sm:items-center gap-4" style={{ borderColor: "#A66300", background: "#FFFBF3" }} data-testid="cenik-pas">
-            <div className="flex-1 min-w-0">
-              <p className="text-lg font-bold" style={{ color: "var(--text-primary)" }}>Pas do přijímaček</p>
-              <p className="mt-1"><span className="text-3xl font-extrabold" style={{ color: "var(--text-primary)" }}>{pasCena} Kč</span> <span className="text-slate-500">jednou platbou</span></p>
-              <p className="text-sm text-slate-500 mt-1">Stejné jako Premium. Platí do {PAS_DO_TEXT}, nic se neprodlužuje. Kdo platí měsíčně, tomu se předplatné samo zruší ke konci zaplaceného měsíce.</p>
-            </div>
-            <button onClick={handlePas} disabled={checkoutState === "loading" || premiumLoading} className="py-3.5 px-6 rounded-xl font-black text-base disabled:opacity-60" style={{ background: "#F5A623", color: "#0D1B3E" }}>
-              {checkoutState === "loading" ? "Přesměrovávám…" : `Koupit pas · ${pasCena} Kč`}
-            </button>
-          </div>
-        )}
-
         {/* Note */}
         <p className="text-center text-sm text-slate-400 mt-6">
-          Platba kartou · Zrušení kdykoliv · Faktura na firmu k dispozici
+          Platba kartou přes Stripe · Měsíční platbu zrušíte kdykoli · Faktura na firmu k dispozici
         </p>
 
         {/* FAQ mini */}
@@ -317,6 +232,23 @@ function CenikContent() {
         <Link href="/" className="hover:underline">Zpět na úvod</Link>
       </div>
     </div>
+  );
+}
+
+function Cena({ kc, text }: { kc: number; text?: string }) {
+  return (
+    <p className="flex items-baseline gap-2 flex-wrap text-[#0D1B3E]">
+      <b className="text-[34px] leading-none font-extrabold">{kc} Kč</b>
+      {text && <span>{text}</span>}
+    </p>
+  );
+}
+
+function Body({ body }: { body: string[] }) {
+  return (
+    <ul className="flex flex-col gap-1.5 text-[15px] flex-1 text-[#33405F]">
+      {body.map((b) => <li key={b} className="grid grid-cols-[20px_minmax(0,1fr)]"><span style={{ color: "#5B55D6" }} aria-hidden>✓</span>{b}</li>)}
+    </ul>
   );
 }
 

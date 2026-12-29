@@ -11,10 +11,11 @@ import { esc, odkaz, type ObsahEmailu } from "./sablona";
  * - plan_test: když z testu nanečisto dorazí plán (Karel 14. 12. 2026, docs/plan-z-testu-2026-12); jediný s oslovením
  * - styska: 3 dny bez tréninku (kdo dřív trénoval)
  * - spi: 7 dní bez tréninku, poslední připomínka, pak ticho (nahrazuje Loops D+7)
+ * - sto_dni: jednou, 100 dní před přijímačkami (Karel 29. 12. 2026, docs/sto-dni-a-pas-2027-01)
  * - advent: 1. 12. jednorázově všem, kdo trénovali v posledních 30 dnech (Karel 25. 11. 2026)
  */
-export type EmailZaka = "uvitani" | "nezacal" | "plan" | "plan_test" | "styska" | "spi" | "advent";
-export const PRIPOMINKY: EmailZaka[] = ["nezacal", "plan", "plan_test", "styska", "spi", "advent"];
+export type EmailZaka = "uvitani" | "nezacal" | "plan" | "plan_test" | "styska" | "spi" | "advent" | "sto_dni";
+export const PRIPOMINKY: EmailZaka[] = ["nezacal", "plan", "plan_test", "styska", "spi", "advent", "sto_dni"];
 
 export const NAZVY: Record<EmailZaka, string> = {
   uvitani: "Uvítání",
@@ -24,6 +25,7 @@ export const NAZVY: Record<EmailZaka, string> = {
   styska: "Stýská se mi (3 dny)",
   spi: "Hexík usnul (7 dní)",
   advent: "Adventní kalendář (1. 12.)",
+  sto_dni: "Zbývá 100 dní (2. a 4. 1.)",
 };
 
 export const KDY: Record<EmailZaka, string> = {
@@ -34,14 +36,17 @@ export const KDY: Record<EmailZaka, string> = {
   styska: "3 dny bez tréninku (kdo už trénoval)",
   spi: "7 dní bez tréninku, poslední připomínka",
   advent: "1. 12. v 16:00, jednou, kdo trénoval v posledních 30 dnech",
+  sto_dni: "V 16:00, jednou: 9. třída 2. 1. 2027, 5. třída 4. 1. 2027; kdo aspoň jednou trénoval nebo má diagnostiku a nespí mu Hexík",
 };
 
 export interface DataZaka {
   trida: 5 | 9;
   /** Dnešní datum v Praze (YYYY-MM-DD). */
   dnes: string;
-  /** Odhad bodů z diagnostiky (pro „plan“). */
+  /** Odhad bodů (pro „plan“ a „sto_dni“). */
   odhad?: { celkem: number; max: number; tema: { klic: string; label: string } | null };
+  /** Nejslabší téma je v Premium a žák ho nemá: „sto_dni“ pak vede na test na 10 minut, ne do zamčeného tématu. */
+  temaZamcene?: boolean;
   /** Datum posledního tréninku (YYYY-MM-DD). */
   posledniTrenink?: string;
   /** Kolik dní v řadě trénoval(a) před pauzou. */
@@ -67,6 +72,15 @@ function kdyNaposledy(datum: string): string {
 function dni(n: number): string {
   return n === 1 ? "den" : n >= 2 && n <= 4 ? "dny" : "dní";
 }
+
+const PLAN_100: [string, string][] = [
+  ["Do konce února: témata", "Každý den jedno téma. Začni tam, kde přidáš nejvíc bodů."],
+  ["Do půlky března: úlohy jako u přijímaček", "Testové příklady a krátké testy na 10 nebo 25 minut."],
+  ["Poslední měsíc: celé testy", "Test na 70 minut a oprava toho, co se nepovedlo."],
+];
+const PLAN_100_HTML = `<p style="margin:0 0 4px;font-size:16px;font-weight:800;color:#0D1B3E">Jak je rozdělit</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 18px">${PLAN_100.map(([nadpis, text], i) =>
+  `<tr><td style="padding:8px 0;vertical-align:top;width:34px"><div style="width:26px;height:26px;border-radius:13px;background:${i ? "#E4E2FF" : "#5B55D6"};color:${i ? "#5B55D6" : "#fff"};font-weight:800;font-size:13px;line-height:26px;text-align:center">${i + 1}</div></td><td style="padding:8px 0;font-size:15px;line-height:1.5;color:#33405F"><b style="color:#0D1B3E">${nadpis}</b><br>${text}</td></tr>`).join("")}</table>`;
+const PLAN_100_TEXT = ["Jak je rozdělit", ...PLAN_100.map(([nadpis, text], i) => `${i + 1}. ${nadpis}. ${text}`)].join("\n");
 
 export function obsahEmailu(id: EmailZaka, d: DataZaka): ObsahEmailu {
   const o = (cesta: string) => odkaz(cesta, id);
@@ -177,6 +191,24 @@ export function obsahEmailu(id: EmailZaka, d: DataZaka): ObsahEmailu {
         tlacitko: { text: "Otevřít 1. okénko", href: o("/sbirka?tab=kalendar") },
         img: "advent",
       };
+    case "sto_dni": {
+      const tema = d.odhad?.tema ?? null;
+      return {
+        predmet: "Do přijímaček zbývá 100 dní 🚀",
+        pre: "Ukážu ti, jak je rozdělit.",
+        nadpis: "Zbývá 100 dní!",
+        odstavce: ["Do přijímaček je to přesně 100 dní. Když budeš počítat 15 minut denně, nasbíráš do té doby 25 hodin tréninku."],
+        box: d.odhad
+          ? `📈 Tvůj odhad dnes: <b>${esc(d.odhad.celkem)} z ${esc(d.odhad.max)} bodů</b>${tema ? `<br>🎯 Nejvíc přidáš v tématu ${esc(tema.label)}` : ""}`
+          : "⏱️ Nevíš, kde začít? Zkus test na 10 minut. Hned uvidíš, co ti jde a co potrénovat.",
+        vlastniHtml: PLAN_100_HTML,
+        vlastniText: PLAN_100_TEXT,
+        tlacitko: tema && !d.temaZamcene
+          ? { text: `Začít tématem ${tema.label}`, href: o(`/trenink?tema=${encodeURIComponent(tema.klic)}`) }
+          : { text: "Zkusit test na 10 minut", href: o("/cermat-test?rychly=1") },
+        img: "plan",
+      };
+    }
   }
 }
 

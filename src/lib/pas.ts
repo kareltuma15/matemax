@@ -25,6 +25,11 @@ export function cenaPasu(ted: Date = new Date()): number {
 
 export const prodejPasu = (ted: Date = new Date()) => ted.getTime() < Date.parse(PAS_PRODEJ_DO);
 
+/** Od kdy appka ukazuje Pas rodičům jako první (Karel 29. 12. 2026: s cenou 299 Kč, tedy od 1. 1. 2027 v Praze). */
+export const PAS_V_POPREDI_OD = "2026-12-31T23:00:00.000Z";
+/** Ukazovat Pas jako první nabídku? Po konci prodeje (15. 4.) se vrací měsíční platba. */
+export const pasVPopredi = (ted: Date = new Date()) => ted.getTime() >= Date.parse(PAS_V_POPREDI_OD) && prodejPasu(ted);
+
 /** Kolik měsíčních plateb by bylo do konce dubna 2027 (každý načatý měsíc od teď, pražský čas). */
 export function mesicuDoKonce(ted: Date = new Date()): number {
   const [r, m] = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", timeZone: "Europe/Prague" }).format(ted).split("-").map(Number);

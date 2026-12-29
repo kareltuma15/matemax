@@ -17,7 +17,7 @@ test.describe("pravidla (bez prohlížeče)", () => {
   });
 
   test("připomínky e-mailem jsou součást služby: chodí i bez souhlasu rodiče, jen odhlášení je zastaví (varianta 2)", () => {
-    const v = { registrace: "2026-11-20", emailPotvrzen: true, testovaci: false, diagnostika: null, treninky: [], stav: {}, dnes: "2026-11-24", ted: "2026-11-24T15:00:00Z" };
+    const v = { trida: 9 as const, registrace: "2026-11-20", emailPotvrzen: true, testovaci: false, diagnostika: null, treninky: [], stav: {}, dnes: "2026-11-24", ted: "2026-11-24T15:00:00Z" };
     expect(coPoslat(v)).toBe("nezacal");
     expect(coPoslat({ ...v, stav: { odhlaseno: true } })).toBe(null);
   });

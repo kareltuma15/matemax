@@ -59,7 +59,7 @@ export default function AdminEmaily() {
             <button key={n.id} type="button" onClick={() => setVybrany(n.id)} className="mm-karta p-3 text-left flex flex-col gap-0.5" style={{ border: vybrany === n.id ? "2px solid #5B55D6" : undefined }} data-testid={`admin-email-${n.id}`}>
               <b className="text-sm" style={{ color: "#0D1B3E" }}>{n.nazev}</b>
               <span className="text-xs" style={{ color: "#5F6982" }}>{n.kdy}</span>
-              <span className="text-[11px] font-bold" style={{ color: n.pripominka ? "#9A6200" : "#14753A" }}>{n.id === "advent" ? "Novinka · lze odhlásit · jednou za rok" : n.pripominka ? "Připomínka · lze odhlásit · strop 2 týdně" : "Servisní · chodí vždy"}</span>
+              <span className="text-[11px] font-bold" style={{ color: n.pripominka ? "#9A6200" : "#14753A" }}>{n.id === "advent" || n.id === "sto_dni" ? "Novinka · lze odhlásit · jednou za rok" : n.pripominka ? "Připomínka · lze odhlásit · strop 2 týdně" : "Servisní · chodí vždy"}</span>
             </button>
           ))}
           <p className="text-xs font-bold mt-2 px-1" style={{ color: "#8A93AA" }}>Rodiče, platby a testy</p>
