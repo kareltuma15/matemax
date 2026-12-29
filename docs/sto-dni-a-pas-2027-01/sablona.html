@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>100 dní do přijímaček a Pas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#EEF1F8;color:#0D1B3E;font:17px/1.5 "DM Sans",system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 16px 64px}h1{font-size:clamp(28px,5vw,42px);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}h2{font-size:clamp(23px,3.4vw,30px);line-height:1.15;font-weight:800;margin:52px 0 8px}h3{font-size:18px;margin:0 0 10px}p{margin:0 0 12px;max-width:66ch}.m{color:#45506E}
+.osa{display:grid;gap:8px;margin:18px 0 0;padding:0;list-style:none}.osa li{background:#fff;border-radius:14px;padding:13px 16px;display:grid;grid-template-columns:104px 1fr;gap:12px}.osa b{font-weight:800}
+.ceny{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.ceny div{border-radius:16px;padding:14px;background:#fff}.ceny b{display:block;font-size:clamp(24px,5vw,36px);line-height:1;font-weight:800;margin-bottom:6px}.ceny .ted{background:#F5A623}.ceny span{font-size:15px;display:block;line-height:1.3}
+.mrizka{display:grid;gap:22px}.mrizka>*{min-width:0}img{display:block;width:100%;border-radius:18px;border:1px solid #D5DAE8}
+.dvoj{display:grid;gap:22px;margin-top:18px}
+.r{border-radius:20px;padding:20px;border:1.5px solid #C9C7F5;background:linear-gradient(150deg,#EBEAFE 0%,#F7F6FF 60%,#FFF6E5 100%);display:flex;flex-direction:column;gap:12px}
+.stitek{align-self:flex-start;background:#0D1B3E;color:#fff;font-size:13px;font-weight:700;border-radius:99px;padding:3px 11px}.r ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15.5px;color:#33405F}.r li{display:grid;grid-template-columns:20px 1fr}.r li::before{content:"✓";color:#5B55D6}
+.n{font-size:19px;font-weight:800;line-height:1.25}.c{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.c b{font-size:32px;font-weight:800;line-height:1}.pod{font-size:15px;color:#45506E}
+.t{border-radius:14px;padding:13px 16px;text-align:center;font-weight:800;background:#F5A623;color:#0D1B3E}.t.d{background:#0D1B3E;color:#fff}.t.s{background:#fff;border:1.5px solid #C9CFDF}
+.bylo{opacity:.72}.plany{display:grid;gap:14px;margin-top:18px}.pl{background:#fff;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;border:1.5px solid #D5DAE8}.pl.h{border:2.5px solid #F5A623;background:#FFFBF3}.pl ul{margin:0;padding-left:20px;font-size:15.5px;color:#33405F;flex:1}
+.q{background:#0D1B3E;color:#fff;border-radius:20px;padding:20px 22px;margin-top:18px}.q ol{margin:0;padding-left:22px;display:grid;gap:10px}
+@media(min-width:800px){main{padding-top:52px}.dvoj{grid-template-columns:1fr 1fr}.mrizka{grid-template-columns:repeat(3,1fr);align-items:start}.plany{grid-template-columns:1.25fr 1fr 1fr}.ceny div{padding:20px}}
+</style></head><body><main>
+<h1>100 dní do přijímaček a Pas, který je vidět</h1>
+<p class="m">Návrh ke schválení. V appce se zatím nic nezměnilo.</p>
+<ul class="osa"><li><b>1. ledna</b><span>Pas sám zlevní na 299 Kč. Od té chvíle ho appka ukazuje rodičům jako první.</span></li><li><b>2. ledna</b><span>E-mail „100 dní“ odejde deváťákům v 16:00.</span></li><li><b>4. ledna</b><span>Stejný e-mail odejde páťákům, mají přijímačky o dva dny později.</span></li></ul>
+
+<h2>E-mail „Zbývá 100 dní“</h2>
+<p>Dostanou ho žáci s potvrzeným e-mailem, kteří už něco počítali nebo mají diagnostiku. Odhlášeným nepřijde, a ten den jim nepřijde žádný jiný e-mail. Dětem v něm nic neprodáváme.</p>
+<div class="mrizka"><div><h3>Žák, u kterého známe odhad bodů</h3>{{dite}}</div><div><h3>Žák bez diagnostiky</h3>{{bez}}</div><div><h3>Rodič propojený s dítětem v Premium</h3>{{rodic}}</div></div>
+<p class="m" style="margin-top:14px">Odhad, téma a dny tréninku jsou tady ukázkové. Každý uvidí svoje.</p>
+
+<h2>Pas do přijímaček</h2>
+<p>Celé Premium jednou platbou do 30. dubna 2027. Samo se neprodlouží. V prodeji je od 30. listopadu a cena se mění podle dne koupě:</p>
+<div class="ceny"><div><b>399 Kč</b><span>do 31. prosince</span></div><div class="ted"><b>299 Kč</b><span>od 1. ledna</span></div><div><b>199 Kč</b><span>od 1. března do 15. dubna</span></div></div>
+
+<h3 style="margin-top:28px">Rámeček Pro rodiče: na Domově, po testu a u zamčeného tématu</h3>
+<p>Dnes v něm Pas chybí, rodič vidí jen měsíční platbu.</p>
+<div class="dvoj"><div class="bylo"><h3>Teď</h3><div class="r"><div class="c" style="justify-content:space-between"><span class="stitek">Pro rodiče</span><span style="font-weight:800;font-size:15px">99 Kč měsíčně</span></div><div class="n">MateMax Premium: celá příprava na přijímačky v jedné appce</div><ul><li>Všech 9 témat, přes 1 200 úloh ve stylu CERMAT</li><li>Odhad bodů u přijímaček a kde se trénink vyplatí nejvíc</li><li>Každé pondělí e-mail, jak dítěti příprava jde</li></ul><span style="font-weight:800;color:#4741B8;font-size:15px">Co Premium obsahuje →</span></div></div>
+<div><h3>Nově od 1. ledna</h3><div class="r"><span class="stitek">Pro rodiče</span><div class="n">Pas do přijímaček: celá příprava do 30. dubna</div><div class="c"><b>299 Kč</b><span>jednou platbou</span></div><ul><li>Všech 9 témat, přes 1 200 úloh ve stylu CERMAT</li><li>Odhad bodů u přijímaček a kde se trénink vyplatí nejvíc</li><li>Každé pondělí e-mail, jak dítěti příprava jde</li></ul><div class="t">Podívat se na Pas</div><span class="pod">Samo se neprodlouží. Jde i platit měsíčně, 99 Kč.</span></div></div></div>
+
+<h3 style="margin-top:36px">Ceník</h3>
+<p>Dnes je první měsíční Premium se štítkem „Nejoblíbenější“ a Pas je až pod ním. Nově je Pas první. Štítek zmizí, protože ho nemáme čím doložit.</p>
+<div class="plany"><div class="pl h"><div class="n">Pas do přijímaček</div><div class="c"><b>299 Kč</b><span>jednou platbou</span></div><ul><li>Všech 9 témat a všechny úlohy</li><li>Odhad bodů a plán, co trénovat</li><li>Každé pondělí přehled pro rodiče</li><li>Platí do 30. 4. 2027, samo se neprodlouží</li></ul><span class="pod">Měsíčně by to do konce dubna bylo 4 × 99 Kč = 396 Kč.</span><div class="t">Koupit Pas za 299 Kč</div></div><div class="pl"><div class="n">Měsíčně</div><div class="c"><b>99 Kč</b><span>za měsíc</span></div><ul><li>Stejné jako Pas</li><li>Platí se každý měsíc, zrušit jde kdykoli</li></ul><div class="t d">Platit měsíčně</div></div><div class="pl"><div class="n">Zdarma</div><div class="c"><b>0 Kč</b></div><ul><li>Diagnostika a 3 témata</li><li>Testy na 10 a 25 minut</li></ul><div class="t s">Začít zdarma</div></div></div>
+
+<h3 style="margin-top:36px">Tlačítko v Tréninku</h3>
+<p>Dítě dnes pod zamčenými tématy vidí „Odemknout všech 9 témat · 99 Kč/měs.“ Nově tam bude bez ceny, cena patří do rámečku pro rodiče.</p>
+<div class="dvoj" style="margin-top:0"><div class="t d bylo">Odemknout všech 9 témat · 99 Kč/měs.</div><div class="t d">Co je v Premium</div></div>
+
+<h2>Co potřebuju od tebe</h2>
+<div class="q"><ol><li>Můžou e-maily „100 dní“ odejít 2. a 4. ledna v tomhle znění?</li><li>Můžu Pas v appce ukázat takhle, od 1. ledna?</li></ol></div>
+</main></body></html>
