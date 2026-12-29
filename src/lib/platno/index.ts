@@ -7,6 +7,7 @@ import { scenarVypoctu } from "./vypocty";
 import { scenarZlomku } from "./zlomky9";
 import { scenarSlovnichZlomku } from "./slovni-zlomky";
 import { scenarUprav } from "./upravy";
+import { scenarProcent } from "./procenta";
 
 export type { Scenar, KrokPlatna, Merit, RadekPlatna } from "./typy";
 export { poradiMoznosti } from "./typy";
@@ -19,6 +20,7 @@ export function scenarUlohy(ex: Pick<DBExample, "id" | "tema" | "zadani" | "mozn
   if (ex.tema === "p5_slovni") return scenarSlovniDilky(ex.id);
   if (ex.tema === "vyrazy" && ex.moznosti?.length && !ex.image) return scenarUprav(ex.zadani, ex.odpoved, true);
   if (ex.moznosti?.length || ex.image) return null;
+  if (ex.tema === "slovni_ulohy") return scenarProcent(ex.id, ex.odpoved);
   if (ex.tema === "p5_pocitani") return scenarPoradiOperaci(ex.zadani);
   if (ex.tema === "rovnice") return scenarRovnice(ex.zadani, ex.odpoved);
   if (ex.tema === "vyrazy") return scenarVypoctu(ex.zadani, ex.odpoved) ?? scenarUprav(ex.zadani, ex.odpoved);

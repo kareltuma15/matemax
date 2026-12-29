@@ -900,8 +900,8 @@
       "tema": "slovni_ulohy",
       "podtema": "procenta",
       "obtiznost": 3,
-      "zadani": "Firma zvýšila cenu o 20 % a pak snížila o 20 %. Je výsledná cena stejná jako původní?",
-      "odpoved": "Ne, je o 4 % nižší",
+      "zadani": "Firma zvýšila cenu o 20 % a pak ji snížila o 20 %. O kolik procent je výsledná cena nižší než původní?",
+      "odpoved": "4 %",
       "reseni_kroky": [
         "Původní cena: 100",
         "Po zdražení: 100 × 1,20 = 120",

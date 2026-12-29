@@ -148,7 +148,7 @@ function Pohled({ id, platno }: { id: string; platno: StavPlatna }) {
         </p>
       </div>
       {q && (
-        <div className={`grid gap-2 ${q.moznosti.some((m) => m.length > 11) ? "grid-cols-1" : q.moznosti.length === 2 ? "grid-cols-2" : "grid-cols-3"}`} data-testid="platno-otazka">
+        <div className={`grid gap-2 ${q.moznosti.some((m) => m.length > (q.moznosti.length === 2 ? 11 : 10)) ? "grid-cols-1" : q.moznosti.length === 2 ? "grid-cols-2" : "grid-cols-3"}`} data-testid="platno-otazka">
           {poradi.map((i) => (
             <button key={i} type="button" onClick={() => platno.odpovez(i)} disabled={!ceka} className="platno-moznost press-scale" data-stav={ceka ? undefined : i === 0 ? "ok" : i === volba ? "ne" : undefined}>
               {q.moznosti[i]}

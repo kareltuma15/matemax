@@ -1501,10 +1501,10 @@
       "tema": "slovni_ulohy",
       "podtema": "procenta",
       "obtiznost": 2,
-      "zadani": "Zboží zdražilo o 10 %, pak zlevnilo o 10 %. Výsledná změna?",
-      "odpoved": "-1 %",
+      "zadani": "Zboží zdražilo o 10 %, pak zlevnilo o 10 %. O kolik procent je nakonec levnější?",
+      "odpoved": "1 %",
       "reseni_kroky": [
-        "1,10×0,90=0,99 → -1 %"
+        "1,10×0,90=0,99 → o 1 % levnější"
       ],
       "cas_sekund": 120,
       "sm2_interval": 1
@@ -3418,8 +3418,8 @@
       "tema": "slovni_ulohy",
       "podtema": "procenta",
       "obtiznost": 3,
-      "zadani": "Obdélník se prodloužil o 20 % a zúžil o 10 %. Změna obsahu?",
-      "odpoved": "navýšení o 8 %",
+      "zadani": "Obdélník se prodloužil o 20 % a zúžil o 10 %. O kolik procent se zvětšil jeho obsah?",
+      "odpoved": "8 %",
       "reseni_kroky": [
         "nový obsah: 1,2a × 0,9b = 1,08ab",
         "navýšení 8 %"
