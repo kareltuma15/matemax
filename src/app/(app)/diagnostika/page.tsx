@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { examples } from "@/data/examples";
+import { infoTridy } from "@/data/ulohy-seznam";
 import { createCard } from "@/lib/sm2";
 import { SM2Card, DBExample } from "@/types";
 import { supabase } from "@/lib/supabase";
@@ -17,7 +18,7 @@ import { usePremium } from "@/lib/premium";
 import { FREE_TOPICS, GUEST_FREE_TOPICS } from "@/lib/subscription";
 import { jenPro9 } from "@/components/JenPro9";
 import { useTrida } from "@/lib/trida";
-import Diagnostika5 from "@/components/Diagnostika5";
+import CekaniNaUlohy from "@/components/CekaniNaUlohy";
 import TadyZacnes from "@/components/diagnostika/TadyZacnes";
 import { ulozUrovneZDiagnostiky, urovenZDiagnostiky } from "@/lib/adaptivni";
 import { nastavRezim, ukonciRezim } from "@/lib/odpovedi-log";
@@ -41,7 +42,7 @@ function seedCardsFromDiag(results: Record<string, { correct: number; total: num
     const score = total > 0 ? correct / total : 1;
     if (score < DIAG_WEAK_BELOW) {
       // Slabé téma (výsledek pod prahem odemčení L2) — přidej nejlehčí příklady s nextReview = teď (interval 1)
-      const temaExamples = examples
+      const temaExamples = infoTridy(9)
         .filter((e) => e.tema === tema && !existingIds.has(e.id))
         .sort((a, b) => a.obtiznost - b.obtiznost)
         .slice(0, SEED_PER_WEAK_TOPIC);
@@ -463,6 +464,8 @@ function DiagResults({ start, dostupna, onStart }: { start: { tema: string; labe
   );
 }
 
+// Zvlášť, ať si deváťák nestahuje úlohy 5. třídy
+const Diagnostika5 = dynamic(() => import("@/components/Diagnostika5"), { ssr: false, loading: () => <CekaniNaUlohy /> });
 const Diagnostika9 = jenPro9(DiagnostikaPage, "Diagnostika");
 
 /** 9. třída má adaptivní diagnostiku s vlastními otázkami, 5. třída vlastní z okruhů 5. třídy (Diagnostika5). */

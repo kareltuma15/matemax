@@ -1,4 +1,4 @@
-import { allExamples, examples as examples9, examples5 } from "@/data/examples";
+import { infoPodleId, infoTridy } from "@/data/ulohy-seznam";
 import { jeMimoTrenink } from "@/data/mimo-trenink";
 import { localLoadCards } from "@/lib/storage";
 import { dovednostUlohy } from "@/lib/dovednosti";
@@ -13,7 +13,7 @@ import { dovednostUlohy } from "@/lib/dovednosti";
  */
 
 /** Úlohy v tréninku obou tříd (bez těch mimo trénink) – z nich se počítá „kolik z kolika“. */
-const examples = [...examples9, ...examples5];
+const examples = [...infoTridy(9), ...infoTridy(5)];
 
 const UNLOCK_CORRECT = 4;
 const DIAG_UNLOCK_L2 = 0.6;
@@ -44,7 +44,7 @@ export function computeTrainingState(): { levels: Record<string, Level>; mistake
 
   const cards = localLoadCards();
   // Úrovně se počítají i z úloh mimo trénink, ať žákovi nic odemčeného nezmizí
-  const exById = new Map(allExamples.map((e) => [e.id, e]));
+  const exById = infoPodleId;
   const diag = diagScoresFromStorage();
 
   // Správné odpovědi po tématu a obtížnosti (jen prokázané: lastQuality ≥ 3).

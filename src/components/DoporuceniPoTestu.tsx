@@ -6,7 +6,7 @@ import { HexIkona } from "@/components/HexIkona";
 import { temaStyl } from "@/lib/barvy-temat";
 import { isTopicLocked } from "@/lib/subscription";
 import { kdeCvicit, maDovednosti, dovednostUlohy } from "@/lib/dovednosti";
-import { examplesFor } from "@/data/examples";
+import { infoTridy } from "@/data/ulohy-seznam";
 import { zapocitejTestZOdkazu } from "@/lib/sbirka-test";
 import { nazevTematu, proc, kratkeDatum, sestavDoporucenouSadu, tridaDoporuceni, type Doporuceni } from "@/lib/doporuceni";
 import { ulozOdkaz, ulozPlan, zapomenOdkaz, type PlanPoTestu } from "@/lib/plan-po-testu";
@@ -113,7 +113,7 @@ export default function DoporuceniPoTestu({ token, plan, isGuest, isPremium, tri
   const darekZbyva = darek ? darek.temata.some((k) => zbyva(p, k) > 0) : false;
   const vycerpano = darek ? darek.temata.some((k) => zbyva(p, k) === 0) : false;
   const navrat = token ? `/trenink?doporuceni=${encodeURIComponent(token)}` : "/trenink?plan=1";
-  const ulohyTridy = () => (examplesFor(trida) as DBExample[]).map((e) => ({ id: e.id, tema: e.tema, obtiznost: e.obtiznost, podtema: e.podtema, dovednost: e.dovednost }));
+  const ulohyTridy = () => infoTridy(trida).map((e) => ({ id: e.id, tema: e.tema, obtiznost: e.obtiznost, podtema: e.podtema, dovednost: e.dovednost }));
   const sezeni = (ids: string[]) => {
     const tema = new Map(ulohyTridy().map((u) => [u.id, u.tema]));
     const vDarku = !!darek && ids.some((id) => darek.temata.includes(tema.get(id) ?? ""));

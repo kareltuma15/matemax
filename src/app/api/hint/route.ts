@@ -1,9 +1,15 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { NextRequest, NextResponse } from "next/server";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
+import { getExampleById } from "@/data/examples";
+import { ocistiOdpoved } from "@/lib/hint";
 import { TEMA_LABELS } from "@/types";
 
 const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+
+/** Hotové nápovědy (stejná úloha + stejná chyba = stejná odpověď), ať se neplatí dvakrát. */
+const ulozene = new Map<string, string>();
+const ULOZENYCH_NEJVYS = 500;
 
 export async function POST(req: NextRequest) {
   // Bez API klíče funkci raději vypneme — klient pak hint tlačítko skryje,
@@ -18,23 +24,25 @@ export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => null);
   if (!body) return NextResponse.json({ error: "Invalid body" }, { status: 400 });
 
-  const { zadani, odpoved, tema, podtema, chybna_odpoved } = body as {
-    zadani?: string;
-    odpoved?: string;
-    tema?: string;
-    podtema?: string;
-    chybna_odpoved?: string;
-  };
+  // Zadání i správnou odpověď si server bere z databáze úloh. Dřív je posílal prohlížeč, takže si kdokoli
+  // mohl přes tuhle adresu nechat zdarma odpovídat na vlastní text.
+  const { id, chybna_odpoved } = body as { id?: unknown; chybna_odpoved?: unknown };
+  const uloha = typeof id === "string" && id.length <= 60 ? getExampleById(id) : undefined;
+  if (!uloha) return NextResponse.json({ error: "Neznámá úloha" }, { status: 400 });
 
-  if (!zadani || !odpoved || !tema) {
-    return NextResponse.json({ error: "Chybí povinná pole" }, { status: 400 });
+  const cleanZadani = uloha.zadani.trim().slice(0, 1200);
+  const cleanOdpoved = String(uloha.odpoved).trim().slice(0, 100);
+  const cleanTema = String(uloha.tema);
+  const cleanPodtema = uloha.podtema ? String(uloha.podtema) : "";
+  const cleanChybna = ocistiOdpoved(chybna_odpoved);
+
+  const klic = `${uloha.id}|${cleanChybna}`;
+  const hotova = ulozene.get(klic);
+  if (hotova) return NextResponse.json({ hint: hotova });
+  // Strop pro celý server: i kdyby někdo střídal adresy, víc než tolik volání za hodinu neprojde
+  if (!rateLimit("hint:celkem", 300, 60 * 60_000)) {
+    return NextResponse.json({ error: "Příliš mnoho požadavků, zkus to za chvíli." }, { status: 429 });
   }
-
-  const cleanZadani = String(zadani).trim().slice(0, 500);
-  const cleanOdpoved = String(odpoved).trim().slice(0, 100);
-  const cleanTema = String(tema).trim().slice(0, 100);
-  const cleanPodtema = podtema ? String(podtema).trim().slice(0, 100) : "";
-  const cleanChybna = chybna_odpoved ? String(chybna_odpoved).trim().slice(0, 100) : "";
 
   const pata = cleanTema.startsWith("p5_");
   const temaPopis = pata ? (TEMA_LABELS[cleanTema] ?? cleanTema) : cleanTema;
@@ -71,6 +79,10 @@ Hint:`;
       .join("")
       .trim();
 
+    if (hint) {
+      if (ulozene.size >= ULOZENYCH_NEJVYS) ulozene.delete(ulozene.keys().next().value!);
+      ulozene.set(klic, hint);
+    }
     return NextResponse.json({ hint });
   } catch (err) {
     console.error("[hint] Anthropic error:", err);

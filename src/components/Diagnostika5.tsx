@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { examples5, maVicOdpovedi } from "@/data/examples";
+import { examples5 } from "@/data/ulohy-5";
+import { maVicOdpovedi } from "@/data/druh-ulohy";
 import { diag5Question } from "@/data/diagnostika-5";
 import { createCard } from "@/lib/sm2";
 import { supabase } from "@/lib/supabase";

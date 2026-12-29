@@ -11,9 +11,9 @@ import { animujOblicej } from "./oblicej";
 import { umi3D } from "./scena";
 import { postavTruhlu, type DruhModelu } from "./truhla-model";
 import type { Sklad } from "./doplnky";
+import { hotove, klicMiniatury, type DruhMiniatury } from "./miniatury-pamet";
 
-/** „truhla“ = 3D model truhly (klíč = druh modelu z truhla-model.ts) pro obchod a kartu testu. */
-export type DruhMiniatury = "podoba" | "hlava" | "oci" | "krk" | "ruce" | "nohy" | "truhla";
+export type { DruhMiniatury };
 
 /** Záběr kamery pro každé místo na těle (cíl, vzdálenost, výška, natočení Hexíka). */
 const RAMCE: Record<DruhMiniatury, { cil: [number, number, number]; z: number; y: number; rotY: number }> = {
@@ -28,7 +28,6 @@ const RAMCE: Record<DruhMiniatury, { cil: [number, number, number]; z: number; y
 
 interface Pozadavek { druh: DruhMiniatury; klic: string; etapa: number; px: number; klicCache: string }
 
-const hotove = new Map<string, string>();
 const cekaji = new Map<string, ((url: string | null) => void)[]>();
 const fronta: Pozadavek[] = [];
 
@@ -143,14 +142,9 @@ async function zpracuj() {
   uvolnit = setTimeout(zrusStudio, 4000);
 }
 
-/** Hotová miniatura z paměti (bez čekání), nebo null. */
-export function miniaturaZPameti(druh: DruhMiniatury, klic: string, etapa = 1, px = 192): string | null {
-  return hotove.get(`${druh}:${klic}:${druh === "podoba" ? etapa : 1}:${px}`) ?? null;
-}
-
 /** Vrátí adresu obrázku s 3D miniaturou, nebo null (bez WebGL nebo při chybě, pak zůstane 2D). */
 export function miniatura(druh: DruhMiniatury, klic: string, etapa = 1, px = 192): Promise<string | null> {
-  const klicCache = `${druh}:${klic}:${druh === "podoba" ? etapa : 1}:${px}`;
+  const klicCache = klicMiniatury(druh, klic, etapa, px);
   const hotova = hotove.get(klicCache);
   if (hotova) return Promise.resolve(hotova);
   if (typeof window === "undefined" || !umi3D()) return Promise.resolve(null);

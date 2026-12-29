@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Hexik from "./Hexik";
 import { IKONA_ODMENY, SLOTY, type Odmena } from "@/lib/sbirka";
-import { miniatura, miniaturaZPameti, type DruhMiniatury } from "@/lib/hexik3d/miniatury";
+import { miniaturaZPameti, type DruhMiniatury } from "@/lib/hexik3d/miniatury-pamet";
 
 const S_MINIATUROU = new Set<string>(["podoba", ...SLOTY]);
 
@@ -19,7 +19,11 @@ function Miniatura3D({ o, velikost, etapa, vyplnit }: { o: Odmena; velikost: num
   const [url, setUrl] = useState<string | null>(() => miniaturaZPameti(druh, o.klic, etapa));
   useEffect(() => {
     let zivy = true;
-    void miniatura(druh, o.klic, etapa).then((u) => { if (zivy) setUrl(u); });
+    // 3D knihovna se stáhne až tady, stránka se mezitím ukáže s 2D podobou
+    import("@/lib/hexik3d/miniatury")
+      .then(({ miniatura }) => miniatura(druh, o.klic, etapa))
+      .then((u) => { if (zivy) setUrl(u); })
+      .catch(() => { /* zůstane 2D */ });
     return () => { zivy = false; };
   }, [druh, o.klic, etapa]);
   if (!url) return <Dvourozmerne o={o} velikost={velikost} />;

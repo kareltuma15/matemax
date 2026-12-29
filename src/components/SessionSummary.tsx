@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import confetti from "canvas-confetti";
 import Link from "next/link";
 import { DBExample, TEMA_LABELS } from "@/types";
-import { getExampleById } from "@/data/examples";
+import { ulohaPodleId } from "@/lib/ulohy-tridy";
 import MathText from "./MathText";
 import BossKarta from "./hexik/BossKarta";
 import { useTrida } from "@/lib/trida";
@@ -70,7 +70,7 @@ function useCountUp(target: number, duration = 900): number {
 function WrongAnswersReview({ wrongAnswers }: { wrongAnswers: WrongAnswer[] }) {
   const [open, setOpen] = useState(false);
   const items = wrongAnswers
-    .map(({ exampleId, userAnswer }) => ({ ex: getExampleById(exampleId), userAnswer }))
+    .map(({ exampleId, userAnswer }) => ({ ex: ulohaPodleId(exampleId), userAnswer }))
     .filter((x): x is { ex: NonNullable<typeof x.ex>; userAnswer: string } => !!x.ex);
 
   if (items.length === 0) return null;

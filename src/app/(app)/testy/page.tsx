@@ -8,7 +8,7 @@ import { nactiZTestu, obnovZTestu } from "@/lib/odhad-test";
 import type { TestOdhadu } from "@/lib/odhad-vypocet";
 import { temataPlanuLokalne } from "@/lib/plan-po-testu";
 import { kratkeDatum } from "@/lib/doporuceni";
-import { nactiHistorii5, nactiHistorii9, nactiHistoriiKratkeho, nactiHistoriiRychleho, jeRozdelanyRychly, type VysledekCvicnehoTestu5 } from "@/components/CvicnyTest5";
+import { nactiHistorii5, nactiHistorii9, nactiHistoriiKratkeho, nactiHistoriiRychleho, jeRozdelanyRychly, type VysledekCvicnehoTestu5 } from "@/lib/testy-historie";
 
 type Stitek = "Zdarma" | "První zdarma" | "Zvlášť";
 

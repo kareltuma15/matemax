@@ -198,10 +198,7 @@ export default function PracticeCard({ example, cardNumber, total, consecutiveCo
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          zadani: example.zadani,
-          odpoved: example.odpoved,
-          tema: example.tema,
-          podtema: example.podtema,
+          id: example.id,
           chybna_odpoved: lastWrongInput,
         }),
       });

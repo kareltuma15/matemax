@@ -2,7 +2,10 @@
 
 import { useState, useEffect, useCallback, useRef, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { examples, allExamples, examples5, maVicOdpovedi } from "@/data/examples";
+import { maVicOdpovedi } from "@/data/druh-ulohy";
+import { infoPodleId } from "@/data/ulohy-seznam";
+import { stazeneUlohy, ulohaPodleId, ulohyTridy, useUlohyTrid } from "@/lib/ulohy-tridy";
+import CekaniNaUlohy from "@/components/CekaniNaUlohy";
 import { jeMimoTrenink } from "@/data/mimo-trenink";
 import { useTrida } from "@/lib/trida";
 import TreninkTemata from "@/components/TreninkTemata";
@@ -122,8 +125,7 @@ function loadSessionDraft(): SessionDraft | null {
     if (raw) {
       const d = JSON.parse(raw) as SessionDraft;
       // úlohy mezitím mohly být vyřazeny z databáze — rozpracovaná session s neexistující úlohou se zahodí
-      const known = new Set(allExamples.map((e) => e.id));
-      if (!d.sessionIds.every((id) => known.has(id))) { localStorage.removeItem(SESSION_DRAFT_KEY); return null; }
+      if (!d.sessionIds.every((id) => infoPodleId.has(id))) { localStorage.removeItem(SESSION_DRAFT_KEY); return null; }
       return d;
     }
   } catch { /* ignore */ }
@@ -217,11 +219,7 @@ function unlockedMaxLevel(
   return lvl;
 }
 
-let EX_BY_ID: Map<string, DBExample> | null = null;
-function exById(): Map<string, DBExample> {
-  if (!EX_BY_ID) EX_BY_ID = new Map(allExamples.map((e) => [e.id, e]));
-  return EX_BY_ID;
-}
+const exById = stazeneUlohy;
 
 /** Odemčená úroveň uvnitř výběru úloh (dovednosti): stejná pravidla jako u tématu, počítají se jen úlohy výběru. */
 function unlockedLevelInPool(pool: DBExample[], cards: SM2Card[], diag: number): 1 | 2 | 3 {
@@ -250,9 +248,12 @@ function jeAdaptivni(tema?: string | null, rezim?: string | null, dovednost?: st
   return !!tema && !rezim && !podtema && dovednost !== TESTOVE;
 }
 
+/** Téma určuje třídu samo (p5_ = 5. třída). */
+const tridaTematu = (tema: string): Trida => (tema.startsWith("p5_") ? 5 : 9);
+
 /** Úlohy, ze kterých přizpůsobivý trénink vybírá (bez testových, ty přijdou až po zvládnutí nejvyšší úrovně). */
 function poolAdaptivni(tema: string, dovednost: string | null | undefined, guestOnly: boolean): DBExample[] {
-  const zaklad = tema.startsWith("p5_") ? examples5 : examples;
+  const zaklad = ulohyTridy(tridaTematu(tema));
   let pool = zaklad.filter((ex) => ex.tema === tema && dovednostUlohy(ex) !== TESTOVE);
   if (dovednost) pool = pool.filter((ex) => dovednostUlohy(ex) === dovednost);
   if (guestOnly) pool = pool.filter((ex) => GUEST_FREE_TOPICS.has(ex.tema));
@@ -260,7 +261,7 @@ function poolAdaptivni(tema: string, dovednost: string | null | undefined, guest
 }
 
 function testoveTematu(tema: string): DBExample[] {
-  return (tema.startsWith("p5_") ? examples5 : examples).filter((ex) => ex.tema === tema && dovednostUlohy(ex) === TESTOVE);
+  return ulohyTridy(tridaTematu(tema)).filter((ex) => ex.tema === tema && dovednostUlohy(ex) === TESTOVE);
 }
 
 function odpovezenoVPoolu(pool: DBExample[], cards: SM2Card[]): boolean {
@@ -295,7 +296,7 @@ function buildSession(
     }
   }
   // Základ losování: téma určuje třídu samo (p5_ = 5. třída); bez tématu rozhoduje třída žáka.
-  const zaklad = temaFilter ? (temaFilter.startsWith("p5_") ? examples5 : examples) : (trida === 5 ? examples5 : examples);
+  const zaklad = ulohyTridy(temaFilter ? tridaTematu(temaFilter) : trida);
   let pool = temaFilter ? zaklad.filter((ex) => ex.tema === temaFilter) : zaklad;
   if (podtemaFilter) pool = pool.filter((ex) => ex.podtema === podtemaFilter);
   if (dovednostFilter) pool = pool.filter((ex) => dovednostUlohy(ex) === dovednostFilter);
@@ -325,7 +326,7 @@ function buildSession(
 
   const cardMap = new Map(cards.map((c) => [c.exampleId, c]));
   const diagScores = loadDiagScores();
-  const exById = new Map(allExamples.map((e) => [e.id, e]));
+  const exById = stazeneUlohy();
 
   // Odemčená obtížnost per téma — počítá se jednou na téma
   const levelCache = new Map<string, 1 | 2 | 3>();
@@ -774,7 +775,7 @@ function TreningPageInner() {
 
     // Save session to localStorage history
     const practiceTopics = [...new Set(
-      sessionIds.map((id) => allExamples.find((ex) => ex.id === id)?.tema ?? "").filter(Boolean)
+      sessionIds.map((id) => infoPodleId.get(id)?.tema ?? "").filter(Boolean)
     )];
     localSaveSession({
       date: localDateStr(),
@@ -886,7 +887,7 @@ function TreningPageInner() {
       if (!readinessBeforeRef.current) readinessBeforeRef.current = snapshotReadiness();
 
       const exId = sessionIds[currentIdx];
-      const example = allExamples.find((ex) => ex.id === exId);
+      const example = ulohaPodleId(exId);
       if (example) odpovediRef.current.push({ tema: example.tema, ...(example.dovednost ? { dovednost: example.dovednost } : {}), ok: wasCorrect });
       if (exId) ulohyRef.current.push([exId, wasCorrect ? 1 : 0]);
       // Dárek po testu: každá odeslaná odpověď na dárkový příklad se počítá (přeskočení ne)
@@ -1332,7 +1333,7 @@ function TreningPageInner() {
   if (done) {
     const progress = loadProgress();
     const practiceTopics = [...new Set(
-      sessionIds.map((id) => allExamples.find((ex) => ex.id === id)?.tema ?? "").filter(Boolean)
+      sessionIds.map((id) => infoPodleId.get(id)?.tema ?? "").filter(Boolean)
     )];
     return (
       <>
@@ -1410,7 +1411,7 @@ function TreningPageInner() {
     );
   }
 
-  const currentExample = allExamples.find((ex) => ex.id === sessionIds[currentIdx]);
+  const currentExample = ulohaPodleId(sessionIds[currentIdx]);
   if (!currentExample) return null;
 
   // „Jak ti to jde?“ při prvním vstupu do dovednosti, nebo „změnit“ z čipu úrovně
@@ -1628,21 +1629,28 @@ function TreningPageInner() {
   );
 }
 
+/**
+ * Trénink se otevře, až jsou stažené úlohy: třída žáka, třída tématu z adresy a rozdělané sady.
+ * Běžně je to jedna třída, takže si páťák nestahuje úlohy 9. třídy a naopak.
+ */
+function TreninkSUlohami() {
+  const searchParams = useSearchParams();
+  const { trida, ready } = useTrida();
+  const zAdresy = [searchParams.get("tema"), searchParams.get("start"), searchParams.get("vyber")];
+  const { hotovo, chyba } = useUlohyTrid(ready ? [trida, ...zAdresy.filter((t) => !!t).map((t) => tridaTematu(t!)), ...tridyRozdelane()] : []);
+  if (!hotovo) return <CekaniNaUlohy chyba={chyba} />;
+  return <TreningPageInner />;
+}
+
+function tridyRozdelane(): Trida[] {
+  const d = loadSessionDraft();
+  return d ? [...new Set(d.sessionIds.map((id) => infoPodleId.get(id)!.trida))] : [];
+}
+
 export default function TreningPage() {
   return (
-    <Suspense fallback={
-      <div className="flex flex-col gap-4 fade-in-up">
-        <div className="bg-white rounded-2xl border border-slate-100 p-6 flex flex-col gap-4">
-          <div className="flex justify-between">
-            <div className="skeleton rounded-full" style={{ width: 60, height: 20 }} />
-            <div className="skeleton rounded-full" style={{ width: 80, height: 20 }} />
-          </div>
-          <div className="skeleton rounded-full" style={{ width: "100%", height: 12 }} />
-          <div className="skeleton rounded-xl" style={{ width: "100%", height: 80 }} />
-        </div>
-      </div>
-    }>
-      <TreningPageInner />
+    <Suspense fallback={<CekaniNaUlohy />}>
+      <TreninkSUlohami />
     </Suspense>
   );
 }
