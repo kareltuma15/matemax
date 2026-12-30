@@ -1,5 +1,5 @@
 {
-  "nazev": "9. třída: rovinná geometrie, 30 testových úloh",
+  "nazev": "9. třída: 30 úloh z rovinné geometrie a 30 slovních úloh",
   "examples": [
     {
       "id": "ROG_01",
@@ -991,6 +991,947 @@
         "Úsečka KL je střední příčka: je poloviční než strana AB a rovnoběžná s ní.",
         "Trojúhelník KLC má poloviční základnu i poloviční výšku, jeho obsah je tedy čtvrtina: 48 : 4 = 12 cm².",
         "Čtyřúhelníku ABLK zbývá 48 − 12 = 36 cm². Správně je B)."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "VPR_16",
+      "latex": true,
+      "tema": "slovni_ulohy",
+      "podtema": "vyraz_promenna",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/slovni9/vpr-16.svg",
+        "width": 240,
+        "height": 178,
+        "alt": "Obdélníkový záhon se stranami x a x + 3 metrů, kolem něj chodník široký 1 metr"
+      },
+      "zadani": "Obdélníkový záhon má šířku x metrů a jeho délka je o 3 metry větší. Kolem celého záhonu vede chodník široký 1 metr (viz obrázek). Který výraz udává obsah chodníku v metrech čtverečních?",
+      "moznosti": [
+        "$4x + 6$",
+        "$4x + 10$",
+        "$2x + 4$",
+        "$4x + 14$",
+        "$2x + 10$"
+      ],
+      "spravna": 1,
+      "odpoved": "$4x + 10$",
+      "reseni_kroky": [
+        "Záhon má strany x a x + 3 metrů, jeho obsah je $x \\cdot (x + 3) = x^{2} + 3x$.",
+        "Chodník přidá na každé straně 1 metr. Záhon i s chodníkem má tedy strany x + 2 a x + 5 a obsah $(x + 2) \\cdot (x + 5) = x^{2} + 7x + 10$.",
+        "Chodník je rozdíl obou obsahů: $x^{2} + 7x + 10 - (x^{2} + 3x) = 4x + 10$. Správně je B)."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "VPR_17",
+      "latex": true,
+      "tema": "slovni_ulohy",
+      "podtema": "vyraz_promenna",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Rovnoramenný trojúhelník má základnu dlouhou x cm. Jeho rameno je o 7 cm kratší než dvojnásobek základny. Obvod trojúhelníku je 36 cm.",
+      "podulohy": [
+        {
+          "otazka": "Jak dlouhá je základna?",
+          "odpoved": "10",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "Jak dlouhé je rameno?",
+          "odpoved": "13",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "Jaký je obsah trojúhelníku?",
+          "odpoved": "60",
+          "jednotka": "cm²"
+        }
+      ],
+      "odpoved": "10 ; 13 ; 60",
+      "reseni_kroky": [
+        "Rameno měří 2x − 7. Obvod je $x + 2 \\cdot (2x - 7) = 5x - 14$. Má to být 36, tedy 5x = 50 a základna měří 10 cm.",
+        "Rameno měří 2 · 10 − 7 = 13 cm. Zkouška: 10 + 13 + 13 = 36.",
+        "Výška půlí základnu na 5 cm. Z Pythagorovy věty je 169 − 25 = 144, výška měří 12 cm. Obsah je 10 · 12 : 2 = 60 cm²."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "VPR_18",
+      "latex": true,
+      "tema": "slovni_ulohy",
+      "podtema": "vyraz_promenna",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "V divadle je x míst v přízemí. Na balkoně je o třetinu méně míst než v přízemí a v lóžích je šestina počtu míst na balkoně. Celkem je v divadle 320 míst.",
+      "podulohy": [
+        {
+          "otazka": "Kolik míst je v přízemí?",
+          "odpoved": "180"
+        },
+        {
+          "otazka": "Kolik míst je na balkoně?",
+          "odpoved": "120"
+        },
+        {
+          "otazka": "Kolik míst je v lóžích?",
+          "odpoved": "20"
+        }
+      ],
+      "odpoved": "180 ; 120 ; 20",
+      "reseni_kroky": [
+        "Na balkoně je $x - \\dfrac{1}{3}x = \\dfrac{2}{3}x$ míst, v lóžích $\\dfrac{1}{6} \\cdot \\dfrac{2}{3}x = \\dfrac{1}{9}x$ míst.",
+        "Dohromady: $x + \\dfrac{2}{3}x + \\dfrac{1}{9}x = \\dfrac{16}{9}x$. Má to být 320, takže devítina je 320 : 16 = 20 a v přízemí je 9 · 20 = 180 míst.",
+        "Na balkoně je 180 − 60 = 120 míst a v lóžích 120 : 6 = 20 míst. Zkouška: 180 + 120 + 20 = 320."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "VPR_19",
+      "latex": true,
+      "tema": "slovni_ulohy",
+      "podtema": "vyraz_promenna",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Zahradník koupil x sazenic, každou za 35 korun. Deset sazenic uschlo. Všechny ostatní prodal po 60 korunách. Který výraz udává, o kolik korun více utržil, než za sazenice zaplatil?",
+      "moznosti": [
+        "$25x - 10$",
+        "$25x - 250$",
+        "$25x - 350$",
+        "$25x + 600$",
+        "$25x - 600$"
+      ],
+      "spravna": 4,
+      "odpoved": "$25x - 600$",
+      "reseni_kroky": [
+        "Za nákup zaplatil 35x korun, platil i sazenice, které uschly.",
+        "Prodal x − 10 sazenic a utržil $60 \\cdot (x - 10) = 60x - 600$ korun.",
+        "Rozdíl: $60x - 600 - 35x = 25x - 600$. Správně je E)."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "VPR_20",
+      "latex": true,
+      "tema": "slovni_ulohy",
+      "podtema": "vyraz_promenna",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Čtverec má stranu dlouhou x cm, kde x je větší než 6. Dvě jeho protější strany prodloužíme o 3 cm a zbylé dvě zkrátíme o 2 cm, vznikne obdélník. Ke každému údaji přiřaď výraz, který ho udává (A–F).",
+      "prirazeni": {
+        "nabidka": [
+          "$4x + 2$",
+          "$4x + 5$",
+          "$x^{2} + x - 6$",
+          "$x^{2} - 6$",
+          "$x - 6$",
+          "$x + 1$"
+        ],
+        "polozky": [
+          {
+            "text": "Obvod obdélníku v cm",
+            "spravna": 0
+          },
+          {
+            "text": "Obsah obdélníku v cm²",
+            "spravna": 2
+          },
+          {
+            "text": "O kolik cm² je obsah obdélníku větší než obsah čtverce",
+            "spravna": 4
+          }
+        ]
+      },
+      "odpoved": "1–A ; 2–C ; 3–E",
+      "reseni_kroky": [
+        "Obdélník má strany x + 3 a x − 2. Obvod: $2 \\cdot (x + 3 + x - 2) = 2 \\cdot (2x + 1) = 4x + 2$ (A)",
+        "Obsah: $(x + 3) \\cdot (x - 2) = x^{2} - 2x + 3x - 6 = x^{2} + x - 6$ (C)",
+        "Čtverec má obsah x². Rozdíl: $x^{2} + x - 6 - x^{2} = x - 6$ (E)"
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "VPR_21",
+      "latex": true,
+      "tema": "slovni_ulohy",
+      "podtema": "vyraz_promenna",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Adam má x kartiček. Bořek jich má o 6 více než Adam. Cyril má polovinu toho, co mají Adam s Bořkem dohromady. Rozhodni o každém tvrzení, zda je pravdivé.",
+      "tvrzeni": [
+        {
+          "text": "Cyril má o 3 kartičky více než Adam.",
+          "pravda": true
+        },
+        {
+          "text": "Všichni tři mají dohromady 3x + 9 kartiček.",
+          "pravda": true
+        },
+        {
+          "text": "Všichni tři mohou mít dohromady 50 kartiček.",
+          "pravda": false
+        }
+      ],
+      "odpoved": "A ; A ; N",
+      "reseni_kroky": [
+        "Adam s Bořkem mají $x + x + 6 = 2x + 6$ kartiček. Cyril má polovinu, tedy x + 3. První tvrzení platí.",
+        "Dohromady: $x + x + 6 + x + 3 = 3x + 9$. Druhé tvrzení platí.",
+        "Kdyby 3x + 9 bylo 50, muselo by 3x být 41. Číslo 41 ale není násobek tří a počet kartiček je celé číslo. Třetí tvrzení neplatí."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "VPR_22",
+      "latex": true,
+      "tema": "slovni_ulohy",
+      "podtema": "vyraz_promenna",
+      "obtiznost": 2,
+      "dovednost": "testove",
+      "zadani": "Půjčení jedné loďky stojí 200 korun a k tomu 150 korun za každou hodinu. Šest kamarádů si půjčilo 3 loďky na x hodin a o celou částku se rozdělili rovným dílem. Který výraz udává, kolik korun zaplatil každý z nich?",
+      "moznosti": [
+        "$75x + 200$",
+        "$150x + 100$",
+        "$25x + 100$",
+        "$75x + 100$",
+        "$450x + 600$"
+      ],
+      "spravna": 3,
+      "odpoved": "$75x + 100$",
+      "reseni_kroky": [
+        "Jedna loďka na x hodin stojí 200 + 150x korun.",
+        "Tři loďky stojí $3 \\cdot (200 + 150x) = 600 + 450x$ korun.",
+        "Šestina z toho: $\\dfrac{600 + 450x}{6} = 100 + 75x$. Správně je D)."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "VPR_23",
+      "latex": true,
+      "tema": "slovni_ulohy",
+      "podtema": "vyraz_promenna",
+      "obtiznost": 2,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/slovni9/vpr-23.svg",
+        "width": 226,
+        "height": 152,
+        "alt": "Čtverec se stranou x a rovnostranný trojúhelník se stranou x + 3"
+      },
+      "zadani": "Čtverec má stranu dlouhou x cm. Rovnostranný trojúhelník má stranu o 3 cm delší než čtverec (viz obrázek). Oba útvary mají stejný obvod.",
+      "podulohy": [
+        {
+          "otazka": "Jak dlouhá je strana čtverce?",
+          "odpoved": "9",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "Jak dlouhá je strana trojúhelníku?",
+          "odpoved": "12",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "Jaký obvod mají oba útvary?",
+          "odpoved": "36",
+          "jednotka": "cm"
+        }
+      ],
+      "odpoved": "9 ; 12 ; 36",
+      "reseni_kroky": [
+        "Obvod čtverce je 4x, obvod trojúhelníku $3 \\cdot (x + 3) = 3x + 9$. Obvody se rovnají: 4x je stejně jako 3x + 9, proto x = 9 a strana čtverce měří 9 cm.",
+        "Strana trojúhelníku měří 9 + 3 = 12 cm.",
+        "Obvod čtverce je 4 · 9 = 36 cm. Zkouška pro trojúhelník: 3 · 12 = 36 cm."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "VPR_24",
+      "latex": true,
+      "tema": "slovni_ulohy",
+      "podtema": "vyraz_promenna",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Dětská vstupenka do zoo stojí x korun, vstupenka pro dospělého je o 60 korun dražší. Rodinná vstupenka pro 2 dospělé a 2 děti stojí 510 korun a je o 50 korun levnější než čtyři samostatné vstupenky pro stejné osoby.",
+      "podulohy": [
+        {
+          "otazka": "Kolik korun stojí dětská vstupenka?",
+          "odpoved": "110",
+          "jednotka": "Kč"
+        },
+        {
+          "otazka": "Kolik korun stojí vstupenka pro dospělého?",
+          "odpoved": "170",
+          "jednotka": "Kč"
+        },
+        {
+          "otazka": "Kolik korun zaplatí jeden dospělý se třemi dětmi za samostatné vstupenky?",
+          "odpoved": "500",
+          "jednotka": "Kč"
+        }
+      ],
+      "odpoved": "110 ; 170 ; 500",
+      "reseni_kroky": [
+        "Čtyři samostatné vstupenky stojí $2x + 2 \\cdot (x + 60) = 4x + 120$ korun. Rodinná je o 50 korun levnější, samostatné tedy stojí 510 + 50 = 560 korun.",
+        "Ze 4x + 120 je 560 plyne 4x = 440 a dětská vstupenka stojí 110 korun. Pro dospělého stojí 110 + 60 = 170 korun.",
+        "Dospělý se třemi dětmi zaplatí 170 + 3 · 110 = 500 korun."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "VPR_25",
+      "latex": true,
+      "tema": "slovni_ulohy",
+      "podtema": "vyraz_promenna",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/slovni9/vpr-25.svg",
+        "width": 241,
+        "height": 192,
+        "alt": "Velký obdélník ze dvou ležících malých obdélníků nahoře a tří stojících dole, kratší strana malého je x"
+      },
+      "zadani": "Velký obdélník je složený z pěti shodných malých obdélníků (viz obrázek). Kratší strana malého obdélníku měří x cm. Který výraz udává obvod velkého obdélníku v centimetrech?",
+      "moznosti": [
+        "$10x$",
+        "$11x$",
+        "$12x$",
+        "$\\dfrac{11}{2}x$",
+        "$14x$"
+      ],
+      "spravna": 1,
+      "odpoved": "$11x$",
+      "reseni_kroky": [
+        "Dvě delší strany malého obdélníku jsou stejně dlouhé jako tři kratší, dohromady 3x. Delší strana tedy měří $\\dfrac{3}{2}x$.",
+        "Velký obdélník má šířku 3x a výšku $x + \\dfrac{3}{2}x = \\dfrac{5}{2}x$.",
+        "Obvod: $2 \\cdot (3x + \\dfrac{5}{2}x) = 6x + 5x = 11x$. Správně je B)."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "ROV4_01",
+      "tema": "rovnice",
+      "podtema": "slovni",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Maminka je o 24 let starší než dcera. Před třemi lety byla pětkrát starší než dcera.",
+      "podulohy": [
+        {
+          "otazka": "Kolik let je dceři teď?",
+          "odpoved": "9"
+        },
+        {
+          "otazka": "Kolik let je mamince teď?",
+          "odpoved": "33"
+        },
+        {
+          "otazka": "Za kolik let bude maminka třikrát starší než dcera?",
+          "odpoved": "3"
+        }
+      ],
+      "odpoved": "9 ; 33 ; 3",
+      "reseni_kroky": [
+        "Rozdíl věků se nemění, i před třemi lety to bylo 24 let. Maminka tehdy měla pět dílů a dcera jeden, rozdíl jsou čtyři díly: 24 : 4 = 6. Dceři bylo 6 let, teď je jí 6 + 3 = 9 let.",
+        "Mamince je 9 + 24 = 33 let. Zkouška: před třemi lety jí bylo 30 a 5 · 6 = 30.",
+        "Až bude třikrát starší, bude rozdíl 24 let tvořit dva díly. Jeden díl je 24 : 2 = 12, dceři tedy bude 12 let. To bude za 12 − 9 = 3 roky."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "ROV4_02",
+      "tema": "rovnice",
+      "podtema": "slovni",
+      "obtiznost": 2,
+      "dovednost": "testove",
+      "zadani": "Sud plný vody má hmotnost 64 kg. Když z něj odlijeme polovinu vody, má hmotnost 34 kg. Kolik kilogramů má prázdný sud?",
+      "odpoved": "4 kg",
+      "reseni_kroky": [
+        "Hmotnost se zmenšila o 64 − 34 = 30 kg. To je polovina vody, sud zůstal stejný.",
+        "Všechna voda má 2 · 30 = 60 kg.",
+        "Prázdný sud má 64 − 60 = 4 kg. Zkouška: 4 + 30 = 34."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "ROV4_03",
+      "tema": "rovnice",
+      "podtema": "slovni",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/slovni9/rov4-03.svg",
+        "width": 260,
+        "height": 150,
+        "alt": "Dvoje váhy v rovnováze: dvě koule a krychle váží 700 g, koule a dvě krychle váží 800 g"
+      },
+      "zadani": "Obě váhy na obrázku jsou v rovnováze. Všechny koule jsou stejně těžké a všechny krychle také.",
+      "podulohy": [
+        {
+          "otazka": "Kolik gramů má dohromady jedna koule a jedna krychle?",
+          "odpoved": "500",
+          "jednotka": "g"
+        },
+        {
+          "otazka": "Kolik gramů má jedna koule?",
+          "odpoved": "200",
+          "jednotka": "g"
+        },
+        {
+          "otazka": "Kolik gramů má jedna krychle?",
+          "odpoved": "300",
+          "jednotka": "g"
+        }
+      ],
+      "odpoved": "500 ; 200 ; 300",
+      "reseni_kroky": [
+        "Na obou vahách dohromady jsou tři koule a tři krychle: 700 + 800 = 1 500 g. Jedna koule s jednou krychlí mají 1 500 : 3 = 500 g.",
+        "Na první váze je navíc ještě jedna koule: 700 − 500 = 200 g.",
+        "Krychle má 500 − 200 = 300 g. Zkouška na druhé váze: 200 + 2 · 300 = 800 g."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "ROV4_04",
+      "tema": "rovnice",
+      "podtema": "slovni",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Dvojciferné číslo má ciferný součet 12. Když jeho číslice prohodíme, dostaneme číslo o 36 menší. Které číslo to je?",
+      "moznosti": [
+        "93",
+        "75",
+        "66",
+        "48",
+        "84"
+      ],
+      "spravna": 4,
+      "odpoved": "84",
+      "reseni_kroky": [
+        "Označíme desítky a, jednotky b. Číslo je 10a + b, po prohození 10b + a. Rozdíl je 9a − 9b, tedy devítinásobek rozdílu číslic.",
+        "Rozdíl číslic je 36 : 9 = 4 a jejich součet 12. Větší číslice je (12 + 4) : 2 = 8 a menší 12 − 8 = 4.",
+        "Číslo se prohozením zmenší, větší číslice je tedy na místě desítek. Zkouška: 84 − 48 = 36. Správně je E)."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "ROV4_05",
+      "tema": "rovnice",
+      "podtema": "slovni",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/slovni9/rov4-05.svg",
+        "width": 190,
+        "height": 186,
+        "alt": "Dvě hořící svíčky, první vysoká 24 cm, druhá 18 cm"
+      },
+      "zadani": "Dvě svíčky zapálíme ve stejnou chvíli. První je vysoká 24 cm a každou hodinu se zkrátí o 2 cm. Druhá je vysoká 18 cm a každou hodinu se zkrátí o 1 cm (viz obrázek).",
+      "podulohy": [
+        {
+          "otazka": "Za kolik hodin budou svíčky stejně vysoké?",
+          "odpoved": "6",
+          "jednotka": "h"
+        },
+        {
+          "otazka": "Jak vysoké v tu chvíli budou?",
+          "odpoved": "12",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "Za kolik hodin od zapálení bude druhá svíčka dvakrát vyšší než první?",
+          "odpoved": "10",
+          "jednotka": "h"
+        }
+      ],
+      "odpoved": "6 ; 12 ; 10",
+      "reseni_kroky": [
+        "První svíčka je o 24 − 18 = 6 cm vyšší. Každou hodinu se rozdíl zmenší o 1 cm, stejně vysoké tedy budou za 6 hodin.",
+        "První bude mít 24 − 6 · 2 = 12 cm a druhá 18 − 6 = 12 cm.",
+        "Za t hodin měří první 24 − 2t a druhá 18 − t. Má platit 18 − t = 2 · (24 − 2t), tedy 18 − t = 48 − 4t, 3t = 30 a t = 10. Zkouška: první má 24 − 20 = 4 cm, druhá 18 − 10 = 8 cm."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "ROV4_06",
+      "tema": "rovnice",
+      "podtema": "slovni",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Ve třídě je dívek o 4 více než chlapců. Kdyby přibyly ještě 3 dívky, bylo by dívek o polovinu více než chlapců. Rozhodni o každém tvrzení, zda je pravdivé.",
+      "tvrzeni": [
+        {
+          "text": "Ve třídě je 14 chlapců.",
+          "pravda": true
+        },
+        {
+          "text": "Ve třídě je dohromady 32 žáků.",
+          "pravda": true
+        },
+        {
+          "text": "Kdyby odešli 4 chlapci a 4 dívky, bylo by dívek dvakrát více než chlapců.",
+          "pravda": false
+        }
+      ],
+      "odpoved": "A ; A ; N",
+      "reseni_kroky": [
+        "S dalšími třemi by bylo dívek o 4 + 3 = 7 více než chlapců. To je polovina počtu chlapců, chlapců je tedy 2 · 7 = 14. První tvrzení platí.",
+        "Dívek je 14 + 4 = 18, dohromady 14 + 18 = 32 žáků. Druhé tvrzení platí.",
+        "Zůstalo by 14 − 4 = 10 chlapců a 18 − 4 = 14 dívek. Dvakrát více by bylo 20 dívek. Třetí tvrzení neplatí."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "ROV4_07",
+      "tema": "rovnice",
+      "podtema": "slovni",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Když délku obdélníku zkrátíme o 4 cm a jeho šířku prodloužíme o 2 cm, vznikne čtverec se stejným obsahem, jako měl obdélník.",
+      "podulohy": [
+        {
+          "otazka": "Jak dlouhá je strana čtverce?",
+          "odpoved": "4",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "Jaký byl obvod původního obdélníku?",
+          "odpoved": "20",
+          "jednotka": "cm"
+        }
+      ],
+      "odpoved": "4 ; 20",
+      "reseni_kroky": [
+        "Stranu čtverce označíme s. Obdélník měl strany s + 4 a s − 2 a obsahy se rovnají: (s + 4) · (s − 2) = s².",
+        "Po roznásobení je s² + 2s − 8 = s², tedy 2s = 8 a strana čtverce měří 4 cm.",
+        "Obdélník měl strany 4 + 4 = 8 cm a 4 − 2 = 2 cm, obvod 2 · (8 + 2) = 20 cm. Zkouška obsahů: 8 · 2 = 16 a 4 · 4 = 16."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "ROV4_08",
+      "tema": "rovnice",
+      "podtema": "slovni",
+      "obtiznost": 2,
+      "dovednost": "testove",
+      "zadani": "Bunda a čepice stojí dohromady 1 100 korun. Bunda je o 1 000 korun dražší než čepice. Kolik korun stojí čepice?",
+      "moznosti": [
+        "100 Kč",
+        "75 Kč",
+        "150 Kč",
+        "50 Kč",
+        "200 Kč"
+      ],
+      "spravna": 3,
+      "odpoved": "50 Kč",
+      "reseni_kroky": [
+        "Když od celé ceny odečteme rozdíl 1 000 korun, zbudou dvě ceny čepice: 1 100 − 1 000 = 100 korun.",
+        "Čepice stojí 100 : 2 = 50 korun.",
+        "Zkouška: bunda stojí 50 + 1 000 = 1 050 korun a dohromady je to 1 050 + 50 = 1 100 korun. Správně je D)."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "ROV4_09",
+      "tema": "rovnice",
+      "podtema": "slovni",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Každá věta popisuje jedno neznámé číslo. Přiřaď k ní správné číslo (A–F).",
+      "prirazeni": {
+        "nabidka": [
+          "4",
+          "6",
+          "8",
+          "12",
+          "24",
+          "36"
+        ],
+        "polozky": [
+          {
+            "text": "Když číslo zvětšíme o 12, dostaneme jeho čtyřnásobek.",
+            "spravna": 0
+          },
+          {
+            "text": "Třetina čísla je o 6 menší než jeho polovina.",
+            "spravna": 5
+          },
+          {
+            "text": "Když od pětinásobku čísla odečteme 14, dostaneme o 2 více než jeho trojnásobek.",
+            "spravna": 2
+          }
+        ]
+      },
+      "odpoved": "1–A ; 2–F ; 3–C",
+      "reseni_kroky": [
+        "Přičtením 12 přibyly tři díly stejně velké jako hledané číslo: 12 : 3 = 4. Zkouška: 4 + 12 = 16 a 4 · 4 = 16 (A)",
+        "Polovina bez třetiny je šestina čísla a to je 6. Číslo je 6 · 6 = 36. Zkouška: 36 : 2 = 18 a 36 : 3 = 12 (F)",
+        "Rovnice je 5x − 14 = 3x + 2, tedy 2x = 16 a x = 8. Zkouška: 5 · 8 − 14 = 26 a 3 · 8 + 2 = 26 (C)"
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "ROV4_10",
+      "tema": "rovnice",
+      "podtema": "slovni",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Žáci vybírají peníze na dárek. Když každý dá 40 korun, bude 60 korun chybět. Když každý dá 50 korun, bude 150 korun přebývat.",
+      "podulohy": [
+        {
+          "otazka": "Kolik žáků se skládá?",
+          "odpoved": "21"
+        },
+        {
+          "otazka": "Kolik korun stojí dárek?",
+          "odpoved": "900",
+          "jednotka": "Kč"
+        },
+        {
+          "otazka": "Kolik korun by musel dát každý, kdyby se jich skládalo jen 18?",
+          "odpoved": "50",
+          "jednotka": "Kč"
+        }
+      ],
+      "odpoved": "21 ; 900 ; 50",
+      "reseni_kroky": [
+        "Každý žák přidá o 10 korun více a vybere se o 60 + 150 = 210 korun více. Žáků je 210 : 10 = 21.",
+        "Dárek stojí 21 · 40 + 60 = 900 korun. Zkouška: 21 · 50 − 150 = 900.",
+        "Při 18 žácích by každý dal 900 : 18 = 50 korun."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "ZLS_01",
+      "tema": "zlomky",
+      "podtema": "slovni_uloha",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "V košíku byla jablka. Anna si vzala polovinu všech jablek a ještě 2. Ben si vzal polovinu zbytku a ještě 2. V košíku zůstala 3 jablka.",
+      "podulohy": [
+        {
+          "otazka": "Kolik jablek si vzal Ben?",
+          "odpoved": "7"
+        },
+        {
+          "otazka": "Kolik jablek si vzala Anna?",
+          "odpoved": "14"
+        },
+        {
+          "otazka": "Kolik jablek bylo v košíku na začátku?",
+          "odpoved": "24"
+        }
+      ],
+      "odpoved": "7 ; 14 ; 24",
+      "reseni_kroky": [
+        "Počítáme odzadu. Kdyby si Ben nevzal poslední 2 jablka, zůstalo by 3 + 2 = 5 jablek a to je polovina toho, co našel. Našel tedy 2 · 5 = 10 jablek a vzal si 10 − 3 = 7.",
+        "Kdyby si Anna nevzala poslední 2 jablka, zůstalo by po ní 10 + 2 = 12 jablek a to je polovina všech. Anna si vzala 12 + 2 = 14 jablek.",
+        "Na začátku bylo 2 · 12 = 24 jablek. Zkouška: 24 − 14 − 7 = 3."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "ZLS_02",
+      "tema": "zlomky",
+      "podtema": "cast_obrazce",
+      "obtiznost": 2,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/slovni9/zls-02.svg",
+        "width": 250,
+        "height": 148,
+        "alt": "Obdélník ze tří sloupců: v prvním je vybarvená horní polovina, ve druhém trojúhelník pod úhlopříčkou, ve třetím spodní čtvrtina"
+      },
+      "zadani": "Obdélník je rozdělený na tři shodné sloupce. V prvním je vybarvená polovina, ve druhém trojúhelník oddělený úhlopříčkou a ve třetím čtvrtina sloupce (viz obrázek). Jaká část celého obdélníku je vybarvená?",
+      "moznosti": [
+        "5/4",
+        "1/3",
+        "5/12",
+        "1/2",
+        "7/12"
+      ],
+      "spravna": 2,
+      "odpoved": "5/12",
+      "reseni_kroky": [
+        "Každý sloupec je třetina obdélníku. Polovina sloupce je tedy šestina obdélníku.",
+        "Úhlopříčka půlí sloupec, trojúhelník je také šestina. Čtvrtina sloupce je dvanáctina obdélníku.",
+        "Dohromady je to 2/12 + 2/12 + 1/12, tedy 5/12. Správně je C)."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "ZLS_03",
+      "tema": "zlomky",
+      "podtema": "slovni_uloha",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Ve třídě je 28 žáků. Na hory jede třetina chlapců a polovina dívek, dohromady 11 žáků.",
+      "podulohy": [
+        {
+          "otazka": "Kolik je ve třídě chlapců?",
+          "odpoved": "18"
+        },
+        {
+          "otazka": "Kolik je ve třídě dívek?",
+          "odpoved": "10"
+        },
+        {
+          "otazka": "Jaká část všech žáků třídy jede na hory? (Zapiš zlomkem.)",
+          "odpoved": "11/28"
+        }
+      ],
+      "odpoved": "18 ; 10 ; 11/28",
+      "reseni_kroky": [
+        "Kdyby jela polovina chlapců i polovina dívek, jelo by 28 : 2 = 14 žáků. Jede jich 11, tedy o 3 méně. Ten rozdíl je polovina bez třetiny, to je šestina chlapců. Chlapců je 6 · 3 = 18.",
+        "Dívek je 28 − 18 = 10. Zkouška: 18 : 3 = 6 a 10 : 2 = 5, dohromady 6 + 5 = 11.",
+        "Na hory jede 11 z 28 žáků, tedy 11/28."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "ZLS_04",
+      "tema": "zlomky",
+      "podtema": "slovni_uloha",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Petr a Jana mají dohromady 350 korun. Třetina Petrových peněz je stejná částka jako čtvrtina Janiných peněz.",
+      "podulohy": [
+        {
+          "otazka": "Kolik korun má Petr?",
+          "odpoved": "150",
+          "jednotka": "Kč"
+        },
+        {
+          "otazka": "Kolik korun má Jana?",
+          "odpoved": "200",
+          "jednotka": "Kč"
+        },
+        {
+          "otazka": "Jakou část Janiných peněz tvoří Petrovy peníze? (Zapiš zlomkem v základním tvaru.)",
+          "odpoved": "3/4"
+        }
+      ],
+      "odpoved": "150 ; 200 ; 3/4",
+      "reseni_kroky": [
+        "Stejnou částku nazveme jeden díl. Petr má 3 díly a Jana 4 díly, dohromady 7 dílů. Jeden díl je 350 : 7 = 50 korun, Petr má 3 · 50 = 150 korun.",
+        "Jana má 4 · 50 = 200 korun. Zkouška: 150 : 3 = 50 a 200 : 4 = 50.",
+        "Petr má 3 díly, Jana 4 stejné díly. Petrovy peníze jsou tedy 3/4 Janiných."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "ZLS_05",
+      "tema": "zlomky",
+      "podtema": "slovni_uloha",
+      "obtiznost": 2,
+      "dovednost": "testove",
+      "zadani": "Čtvrtinu zahrady zabírá zelenina a třetinu zbytku květiny. Na zbylých 90 m² je trávník. Rozhodni o každém tvrzení, zda je pravdivé.",
+      "tvrzeni": [
+        {
+          "text": "Zelenina a květiny zabírají stejně velkou plochu.",
+          "pravda": true
+        },
+        {
+          "text": "Trávník tvoří polovinu zahrady.",
+          "pravda": true
+        },
+        {
+          "text": "Celá zahrada má 270 m².",
+          "pravda": false
+        }
+      ],
+      "odpoved": "A ; A ; N",
+      "reseni_kroky": [
+        "Po zelenině zbývají tři čtvrtiny zahrady. Třetina z nich je jedna čtvrtina zahrady, stejně jako zelenina. První tvrzení platí.",
+        "Na trávník zbývají dvě čtvrtiny, a to je polovina zahrady. Druhé tvrzení platí.",
+        "Polovina zahrady je 90 m², celá má 2 · 90 = 180 m². Třetí tvrzení neplatí."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "ZLS_06",
+      "tema": "zlomky",
+      "podtema": "slovni_uloha",
+      "obtiznost": 2,
+      "dovednost": "testove",
+      "zadani": "Ke každé otázce přiřaď správný výsledek (A–F).",
+      "prirazeni": {
+        "nabidka": [
+          "24",
+          "36",
+          "40",
+          "54",
+          "60",
+          "72"
+        ],
+        "polozky": [
+          {
+            "text": "Dvě třetiny čísla jsou 48. Kolik je polovina tohoto čísla?",
+            "spravna": 1
+          },
+          {
+            "text": "Číslo zmenšené o svou čtvrtinu je 45. Které je to číslo?",
+            "spravna": 4
+          },
+          {
+            "text": "Číslo zvětšené o svou pětinu je 48. Které je to číslo?",
+            "spravna": 2
+          }
+        ]
+      },
+      "odpoved": "1–B ; 2–E ; 3–C",
+      "reseni_kroky": [
+        "Jedna třetina je 48 : 2 = 24, celé číslo je 3 · 24 = 72 a jeho polovina 72 : 2 = 36 (B)",
+        "Zbyly tři čtvrtiny. Jedna čtvrtina je 45 : 3 = 15 a celé číslo 4 · 15 = 60 (E)",
+        "Vzniklo šest pětin. Jedna pětina je 48 : 6 = 8 a celé číslo 5 · 8 = 40 (C)"
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "ZLS_07",
+      "tema": "zlomky",
+      "podtema": "slovni_uloha",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Prodavač balonků prodal dopoledne čtvrtinu všech balonků. Odpoledne prodal třetinu zbylých a ještě 10 balonků. Večer mu zbylo 80 balonků.",
+      "podulohy": [
+        {
+          "otazka": "Kolik balonků měl ráno?",
+          "odpoved": "180"
+        },
+        {
+          "otazka": "Kolik balonků prodal dopoledne?",
+          "odpoved": "45"
+        },
+        {
+          "otazka": "Kolik balonků prodal odpoledne?",
+          "odpoved": "55"
+        }
+      ],
+      "odpoved": "180 ; 45 ; 55",
+      "reseni_kroky": [
+        "Bez posledních 10 prodaných balonků by zbylo 80 + 10 = 90. To jsou dvě třetiny toho, co měl v poledne: jedna třetina je 90 : 2 = 45 a v poledne měl 3 · 45 = 135 balonků. To jsou tři čtvrtiny všech, čtvrtina je 135 : 3 = 45 a ráno měl 4 · 45 = 180 balonků.",
+        "Dopoledne prodal čtvrtinu: 180 : 4 = 45 balonků.",
+        "Odpoledne prodal 45 + 10 = 55 balonků. Zkouška: 180 − 45 − 55 = 80."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "ZLS_08",
+      "tema": "zlomky",
+      "podtema": "slovni_uloha",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Cena vstupenky se zvýšila o čtvrtinu. O jakou část nové ceny by se teď musela snížit, aby byla stejná jako na začátku?",
+      "moznosti": [
+        "o čtvrtinu",
+        "o třetinu",
+        "o šestinu",
+        "o pětinu",
+        "o tři čtvrtiny"
+      ],
+      "spravna": 3,
+      "odpoved": "o pětinu",
+      "reseni_kroky": [
+        "Původní cenu rozdělíme na 4 díly. Po zvýšení o čtvrtinu má nová cena 5 dílů.",
+        "Aby zase zbyly 4 díly, musí ubýt jeden díl.",
+        "Jeden díl z pěti je pětina nové ceny. Zkouška: ze 100 korun je 125 korun a 125 : 5 = 25 korun ubude. Správně je D)."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "ZLS_09",
+      "tema": "zlomky",
+      "podtema": "slovni_uloha",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/slovni9/zls-09.svg",
+        "width": 258,
+        "height": 104,
+        "alt": "Dva pásky papíru za sebou, které se kousek překrývají, celková délka je 60 cm"
+      },
+      "zadani": "Dva pásky papíru se zčásti překrývají (viz obrázek). Překrytá část tvoří třetinu délky kratšího pásku a čtvrtinu délky delšího pásku. Oba pásky takto dohromady sahají do délky 60 cm.",
+      "podulohy": [
+        {
+          "otazka": "Jak dlouhá je překrytá část?",
+          "odpoved": "10",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "Jak dlouhý je kratší pásek?",
+          "odpoved": "30",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "Jak dlouhý je delší pásek?",
+          "odpoved": "40",
+          "jednotka": "cm"
+        }
+      ],
+      "odpoved": "10 ; 30 ; 40",
+      "reseni_kroky": [
+        "Překrytou část vezmeme jako jeden díl. Kratší pásek má 3 díly, delší 4 díly a jeden díl je společný. Celá délka má 3 + 4 − 1 = 6 dílů, jeden díl měří 60 : 6 = 10 cm.",
+        "Kratší pásek měří 3 · 10 = 30 cm.",
+        "Delší pásek měří 4 · 10 = 40 cm. Zkouška: 30 + 40 − 10 = 60 cm."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "ZLS_10",
+      "tema": "zlomky",
+      "podtema": "slovni_uloha",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Dvě stejně velké sklenice jsou plné sirupu s vodou. V první tvoří sirup třetinu objemu, ve druhé čtvrtinu. Obě sklenice přelijeme do prázdného džbánu. Jakou část nápoje ve džbánu tvoří sirup?",
+      "moznosti": [
+        "7/12",
+        "7/24",
+        "2/7",
+        "1/12",
+        "1/2"
+      ],
+      "spravna": 1,
+      "odpoved": "7/24",
+      "reseni_kroky": [
+        "Každou sklenici rozdělíme na 12 stejných dílů. V první je 12 : 3 = 4 díly sirupu, ve druhé 12 : 4 = 3 díly.",
+        "Ve džbánu je 4 + 3 = 7 dílů sirupu.",
+        "Celý nápoj má ale 12 + 12 = 24 dílů, sirup tedy tvoří 7/24. Správně je B)."
       ],
       "cas_sekund": 210,
       "sm2_interval": 1
