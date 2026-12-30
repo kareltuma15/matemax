@@ -27,7 +27,7 @@ export async function GET(req: NextRequest) {
   }));
 
   // Rodiče, platby a testy nanečisto (ukázková data). Týdenní report má vlastní náhled /report-preview.
-  const t = { jmeno: "Tomáš", title: "Online test nanečisto 12. 12.", scheduledAt: "2026-12-12T09:00:00Z", sessionId: "ukazka", archUrl: "#" };
+  const t = { jmeno: "Tomáš", title: "Online test nanečisto 9. 1.", scheduledAt: "2027-01-09T09:00:00Z", sessionId: "ukazka", archUrl: "#" };
   const zaznam = (id: string, nazev: string, kdy: string, predmet: string, html: string) => ({ id, trida: 0 as const, nazev, kdy, pripominka: false, predmet, pre: "", html });
   const ostatni = [
     (() => { const o = pozvankaRodice("Tomáš", "#potvrdit"); return zaznam("pozvanka", "Pozvánka rodiči", "Dítě v profilu zadá e-mail rodiče", o.predmet, sestavHtml(o)); })(),

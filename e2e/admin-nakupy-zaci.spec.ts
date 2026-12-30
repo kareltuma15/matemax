@@ -43,6 +43,8 @@ test("Žáci: skupina podle Premium sedí s počtem i štítky, na telefonu řá
   }
   for (const [klic, stitek] of [["pas", "Pas"], ["stripe", "Měsíční"]]) {
     const s = page.getByTestId(`a2-skupina-${klic}`);
+    // Měsíční Premium je ve filtrech, hlavní řádek má jen čtyři skupiny
+    if (!(await s.isVisible())) await page.getByTestId("a2-dalsi-filtry").locator("summary").click();
     const pocet = Number(await s.locator("b").innerText());
     expect(pocet).toBe(zaci.filter((z) => z.premium === klic).length);
     await s.click();

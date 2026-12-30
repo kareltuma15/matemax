@@ -40,5 +40,5 @@ export async function ulozPravidla(p: { typy: Record<TypUpozorneni, boolean>; ti
 export async function posliZkusebni(): Promise<number> {
   await vyzadujAdmina();
   if (await jeE2e()) return undefined as never;
-  return upozorniAdmina("test", "MateMax Admin", "Zkušební upozornění. Tohle zařízení dostává upozornění z adminu.", "/admin/novy/nastaveni#upozorneni");
+  return upozorniAdmina("test", "MateMax Admin", "Zkušební upozornění. Tohle zařízení dostává upozornění z adminu.", "/admin/novy/nastaveni/telefon");
 }

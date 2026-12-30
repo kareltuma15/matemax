@@ -3,7 +3,7 @@
  * (viewBox se škáluje), barvy z proměnných adminu. Každý graf má aria-label a popisek osy po týdnech.
  */
 
-const dm = (d: string) => { const [, m, den] = d.split("-"); return `${Number(den)}. ${Number(m)}.`; };
+const dm = (d: string) => { if (!/^\d{4}-/.test(d)) return d; const [, m, den] = d.split("-"); return `${Number(den)}. ${Number(m)}.`; };
 
 export interface SloupecDne {
   d: string;

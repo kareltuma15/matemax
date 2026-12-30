@@ -46,7 +46,7 @@ export default function AdminEmaily() {
     <div className="flex flex-col gap-5 max-w-6xl mx-auto w-full" data-testid="admin-emaily">
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <h1 className="text-2xl font-black" style={{ color: "#0D1B3E" }}>E-maily</h1>
-        <Link href="/admin" className="text-sm font-bold underline" style={{ color: "#2E6DA4" }}>← Admin</Link>
+        <Link href="/admin/novy/zpravy" className="text-sm font-bold underline" style={{ color: "#2E6DA4" }}>← Zprávy</Link>
       </div>
 
       <Analytika />

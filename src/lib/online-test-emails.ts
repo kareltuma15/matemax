@@ -4,6 +4,7 @@
 // ani odevzdání archu. Volající dostane true/false.
 import { ADRESA_FIRMY } from "./emaily/sablona";
 import { adresaOdpovedi, posliResend } from "./zpravy-log";
+import { hodnoceniDo } from "./online-test-papir";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://matemax.matematika-snadno.cz";
 
@@ -226,11 +227,11 @@ export function buildPapirPotvrzeni(o: PapirEmailOpts): BuiltEmail {
       p(`Dobrý den, přihláška pro <strong>${esc(o.osloveni)}</strong> na online test nanečisto je ${o.zkouska ? "hotová" : "zaplacená"}. Je to stejný test, jaký se ten den píše na gymnáziu v Týně nad Vltavou.`) +
       papirPrubeh(o) +
       p("Zadání ani arch předem neuvidíte, ukážou se až po kliknutí na Začít. Doporučujeme si do mobilu předem připravit skenovací aplikaci (Google Disk, Adobe Scan, v iPhonu Poznámky → Skenovat dokumenty).") +
-      p("Test opraví Karel a hodnocení přijde na tento e-mail do pondělí 14. 12."),
+      p(`Test opraví Karel a hodnocení přijde na tento e-mail do ${hodnoceniDo(o.oknoDo)}`),
     ctaHref: `${APP_URL}/test/${o.sessionId}`,
     ctaLabel: "Otevřít testovou místnost",
   });
-  return { subject: o.zkouska ? "Zkouška online testu: přihláška hotová" : "Přihláška potvrzena: online test nanečisto 12. 12.", html };
+  return { subject: o.zkouska ? "Zkouška online testu: přihláška hotová" : `Přihláška potvrzena: online test nanečisto ${new Date(o.oknoOd).toLocaleDateString("cs-CZ", { day: "numeric", month: "numeric", timeZone: "Europe/Prague" })}`, html };
 }
 
 export function buildPapirPripominka(o: PapirEmailOpts): BuiltEmail {

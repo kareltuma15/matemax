@@ -49,7 +49,7 @@ test.describe("admin není dostupný bez přihlášení", () => {
     await expect(page).toHaveURL(/\/prihlaseni/, { timeout: 30_000 });
   });
 
-  for (const endpoint of ["/api/admin/users", "/api/admin/stats", "/api/admin/testy"]) {
+  for (const endpoint of ["/api/admin/users", "/api/admin/stats", "/api/admin/testy/00000000-0000-4000-8000-000000000000/submissions"]) {
     test(`${endpoint} bez tokenu vrací 401`, async ({ request }) => {
       const res = await request.get(endpoint);
       expect(res.status()).toBe(401);

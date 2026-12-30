@@ -84,7 +84,7 @@ test("Analytika: dlaždice, graf proti minulému období, živě, zdroje s útra
   await expect(page.getByTestId("a2-an-stranky")).toContainText("Zobrazení");
   await expect(page.getByTestId("a2-an-zarizeni")).toContainText("Mobil");
   await expect(page.getByTestId("a2-an-mapa")).toContainText("Nejvíc lidí");
-  await expect(page.getByTestId("a2-nav-analytika").first()).toHaveAttribute("aria-current", "page");
+  await expect(page.getByTestId("a2-nav-cisla").first()).toHaveAttribute("aria-current", "page");
   await page.getByTestId("a2-utrata").locator("summary").click();
   await expect(page.getByTestId("a2-utrata")).toContainText("Uložit útratu");
   await page.screenshot({ path: ".shots/admin-analytika-1440.png", fullPage: true });
