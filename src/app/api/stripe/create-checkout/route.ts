@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { stripe } from "@/lib/stripe";
 import { pasPlati } from "@/lib/pas";
+import { zapisOtevrenouPlatbu } from "@/lib/platba-zahajena";
 
 const supabaseAdmin = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -73,6 +74,7 @@ export async function POST(req: Request) {
       },
     });
 
+    await zapisOtevrenouPlatbu(supabaseAdmin, { userId: user.id, co: "mesicne", platba: session });
     return NextResponse.json({ url: session.url });
   } catch (err) {
     console.error("create-checkout error:", err);

@@ -9,6 +9,7 @@ import { posliEmail, premiumAktivni, platbaSeNepovedla } from "@/lib/emaily/rodi
 import { dokonciWebhook, prijmiWebhook } from "@/lib/zpravy-log";
 import { zapisChybu } from "@/lib/system-log";
 import { upozorniAdmina } from "@/lib/admin-push";
+import { zapisZaplacenouFakturu } from "@/lib/platba-zahajena";
 
 const supabaseAdmin = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -190,7 +191,7 @@ export async function POST(req: Request) {
       case "invoice.paid": {
         const inv = event.data.object as Stripe.Invoice;
         const uid = inv.customer ? await findUserId(inv.customer as string).catch(() => null) : null;
-        await supabaseAdmin.from("analytics_events").insert({ user_id: uid, event_name: "invoice_paid", properties: { castka: inv.amount_paid, mena: inv.currency, faktura: inv.id, duvod: inv.billing_reason ?? null } });
+        await zapisZaplacenouFakturu(supabaseAdmin, { userId: uid, faktura: inv.id ?? null, castka: inv.amount_paid, mena: inv.currency, duvod: inv.billing_reason ?? null });
         break;
       }
       case "charge.refunded": {
@@ -212,6 +213,8 @@ export async function POST(req: Request) {
           const komu = session.customer_details?.email ?? session.customer_email;
           if (komu) await posliEmail(komu, premiumAktivni(), "premium", {}, { userId: session.metadata?.supabase_user_id ?? null }).catch(() => false);
           const k = await kdoKoupil(session.metadata?.supabase_user_id ?? (await findUserId(session.customer as string).catch(() => null)));
+          // První měsíční platba do Posledních nákupů hned odsud: zpráva invoice.paid ze Stripe nemusí být zapnutá
+          await zapisZaplacenouFakturu(supabaseAdmin, { userId: session.metadata?.supabase_user_id ?? (await findUserId(session.customer as string).catch(() => null)), faktura: (session.invoice as string | null) ?? null, castka: session.amount_total ?? 0, mena: session.currency, duvod: "subscription_create" });
           await upozorniAdmina("platba", `Premium ${Math.round((session.amount_total ?? 0) / 100)} Kč: ${k.kdo}`, "Koupeno měsíční Premium.", k.url);
         }
         // Pas do přijímaček: Premium do 30. 4. 2027, měsíční předplatné se zruší ke konci zaplaceného měsíce
