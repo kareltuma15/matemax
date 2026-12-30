@@ -1,5 +1,7 @@
 # Předání: obsah, leden 2027
 
+**Změna 30. 12. večer (podle zprávy hlavní konverzace):** hlavní konverzace nasazuje admin, opravuje čtení výrazů a zapisuje i nasazuje 30 úloh rovinné geometrie. Tady se proto geometrie nezapisuje, `normalize.ts` nemění a převod 18 výrazů na A–E je ze skriptu úprav odebraný. Úprav zbývá 74. Do `main` nic, dokud hlavní konverzace neohlásí hotovo, pak stáhnout nový `main`. Druhou várku a zbylé úpravy Karel zatím nepotvrdil.
+
 Větev `obsah-2027-01`, založená z `origin/main` 30. 12. 2026. V databázi úloh ani v ostré appce se nic nezměnilo.
 
 ## Co je hotové (čeká na schválení)

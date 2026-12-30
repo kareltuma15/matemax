@@ -15,7 +15,7 @@ const FORMA = (e) => e.podulohy ? (e.podulohy.length === 2 ? "dvě podotázky" :
 const uloha = (e, i) => `<article id="u${i + 1}"><h3>${i + 1}. úloha <small>${FORMA(e)} · ${e.obtiznost === 3 ? "těžká" : "střední"}</small></h3>${e.image ? `<div class="obr">${fs.readFileSync("public" + e.image.url, "utf8")}</div>` : ""}<p>${t(e.zadani)}</p>${odpovedi(e)}<details><summary>Postup</summary><ol>${e.reseni_kroky.map((k) => `<li>${t(k)}</li>`).join("")}</ol></details></article>`;
 const DILY = [["Pythagorova věta", 0, 10], ["Kruh a kružnice", 10, 20], ["Obvod a obsah", 20, 30]];
 const TYPY = [["policka", "Každý údaj dostane vlastní políčko", "Dnes má žák napsat dva nebo tři údaje do jednoho políčka. Appka pak neuzná „3 a 2“ místo „x = 3, y = 2“, u některých úloh naopak uzná jen půlku odpovědi."],
-  ["nabidka", "Výběr z možností", "U výrazů dnes appka uzná i špatné znaménko: místo 10x − 5 projde 10x + 5. Nabídka obsahuje typické chyby. Stejně jsou řešené slovní závěry."],
+  ["nabidka", "Výběr z možností", "Slovní závěr žák vybere z nabídky, která obsahuje typické chyby. Výrazy zůstávají psané, jejich čtení se opravuje přímo v appce."],
   ["cislo", "Otázka přímo na jedno číslo", "Odpovědi typu „za 3 roky“ nebo „V 9:30“ dnes neuznají prosté 3 nebo 9:30."],
   ["anone", "ANO / NE", "Místo psaní slov Ano a Ne rozhodne žák o třech trojúhelnících."]];
 const skup = (typ) => [...navrh].filter(([, n]) => n.typ === typ).map(([id]) => id);
