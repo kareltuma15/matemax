@@ -19,6 +19,12 @@
 3. `node scripts/build-seznam-uloh.mjs`, zápis do `src/data/kronika-obsahu.json`, vyprázdnit `src/data/nahled-batch.json`.
 4. Audity odpovědí, KaTeXu a nápověd, `tsc`, `eslint`, e2e, `npm run build`.
 
+### Co je ověřené
+
+- Várka pro 5. třídu: 110 kontrol v generátoru, druhý nezávislý přepočet 43 úloh, 1 329 zkoušek čtení odpovědí, všech 80 karet v prohlížeči na 320 px světle i tmavě (správná odpověď uznána, špatná ne, nic nepřetéká). U rýsování se v kartě ověřilo zobrazení, sestrojitelnost hlídá generátor. Zápis do databáze se zkouší až po schválení.
+- 9. třída (zapsaný stav): audity, `tsc`, `eslint`, build. Celá e2e: 1 492 prošlo, 19 selhalo, 7 se nespustilo, 224 přeskočeno. Opakování těch 26 na čerstvém serveru: 25 prošlo, combo (pozdní bublina Hexíka) prošlo až samostatně, 5× z 5.
+- Pozor: během běhu celé sady nepouštět druhý Playwright bez vlastního `--output`, smaže první sadě záznamy. E2E nepouštět proti `next start`: v ostrém režimu appka zapisuje návštěvy do databáze.
+
 ## Nasazení 9. třídy (až po „nasaď“)
 
 1. Stáhnout `origin/main`, zkontrolovat souběh s adminem a nápovědami s plátnem.
