@@ -46,6 +46,11 @@ export const MIMO_TRENINK: SkupinaMimo[] = [
     "MOC_049 MOC_057 MOC_065 t04_04 t04_07",
     // jehlan a kužel: Karel schválil 22. 12. večer
     "GEO_031 GEO_032 GEO_064 t07_09 t07_12 t07_18 t07_19 t07_20",
+    // Karel schválil 30. 12.: pravoúhlý trojúhelník přes Thaletovu kružnici, tečna v bodě, tečny z vnějšího bodu
+    "KO9_05 KO9_19 KO9_11 KO9_10",
+  ) },
+  { trida: 9, duvod: "Dvojníci a mimo učivo (Karel schválil 30. 12.)", ids: ids(
+    "SLO_070 t05_20 t09_16 KOM_058 KOM_060",
   ) },
   { trida: 5, duvod: "Čtení, řády a zaokrouhlování čísel", ids: ids(
     "P5_G03_16 P5_G03_18 P5_G07_33 P5_POC_20 P5_POC_30 P5_G03_17 P5_G03_20 P5_G03_21 P5_VIC_08 P5_VIC_22",

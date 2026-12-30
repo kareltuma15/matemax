@@ -49,7 +49,9 @@ SOU("t05_17", [3, 4], [(x, y) => 3 * x - y - 5, (x, y) => 2 * x + 3 * y - 18]);
 P("ROV_038", "Součet dvou po sobě jdoucích celých čísel je 25. Která čísla to jsou?", [["Menší číslo", "12"], ["Větší číslo", "13"]], ["Menší číslo označíme x, větší je x + 1: x + (x + 1) = 25.", "2x = 24, takže x = 12.", "Čísla jsou 12 a 13. Zkouška: 12 + 13 = 25."]);
 P("ROV_039", "Obdélník má obvod 32 cm. Jeho délka je o 4 cm větší než šířka. Jaké má rozměry?", [["Délka", "10", "cm"], ["Šířka", "6", "cm"]]);
 P("ROV_041", "Dvě čísla mají součet 20 a rozdíl 6. Která čísla to jsou?", [["Větší číslo", "13"], ["Menší číslo", "7"]]);
-P("ROV_049", "Otec je nyní 4× starší než syn. Za 6 let bude 2× starší než syn. Kolik let je každému z nich teď?", [["Věk syna", "3", "let"], ["Věk otce", "12", "let"]], ["Věk syna označíme s, otci je 4s. Za 6 let: 4s + 6 = 2 · (s + 6).", "4s + 6 = 2s + 12, takže 2s = 6 a s = 3.", "Synovi jsou 3 roky a otci 4 · 3 = 12 let. Zkouška za 6 let: 18 = 2 · 9."]);
+P("ROV_049", "Otec je nyní 5× starší než syn. Za 9 let bude 3× starší než syn. Kolik let je každému z nich teď?", [["Věk syna", "9", "let"], ["Věk otce", "45", "let"]], ["Věk syna označíme s, otci je 5s. Za 9 let: 5s + 9 = 3 · (s + 9).", "5s + 9 = 3s + 27, takže 2s = 18 a s = 9.", "Synovi je 9 let a otci 5 · 9 = 45 let. Zkouška za 9 let: 54 = 3 · 18."], ["5× starší", "Za 9 let bude 3× starší"]);
+/** Změnila se čísla v zadání, proto i vlastní kroky v nápovědě (dřív vycházelo synovi 3 a otci 12 let). */
+const NAPOVEDA = { ROV_049: { kam: "Syn má teď s let, otec 5s. Za 9 let přičti 9 oběma, nejen synovi.", kroky: ["Syn má s let, otec 5s. Za 9 let: syn s + 9, otec 5s + 9.", "Rovnice: 5s + 9 = 3(s + 9), tedy 5s + 9 = 3s + 27.", "2s = 18, s = 9. Synovi je 9 let, otci 45 let."] } };
 C("ROV_050", "Cyklista A jede rychlostí 18 km/h. O 30 minut později vyjede za ním cyklista B rychlostí 24 km/h. Za kolik hodin od výjezdu cyklisty A ho dohoní?", "2 hodiny");
 P("ROV_054", "Součet tří po sobě jdoucích lichých čísel je 51. Která čísla to jsou?", [["Nejmenší číslo", "15"], ["Prostřední číslo", "17"], ["Největší číslo", "19"]], ["Nejmenší číslo označíme n, další jsou n + 2 a n + 4.", "n + (n + 2) + (n + 4) = 51, tedy 3n + 6 = 51 a n = 15.", "Čísla jsou 15, 17 a 19. Zkouška: 15 + 17 + 19 = 51."]);
 P("SLO_009", "Vlak A jede 60 km/h a vlak B 90 km/h. Vyjedou zároveň proti sobě z míst vzdálených 300 km.", [["Za kolik hodin se setkají?", "2", "h"], ["Jak daleko od místa výjezdu vlaku A se setkají?", "120", "km"]]);
@@ -129,6 +131,7 @@ for (const [id, n] of navrh) {
   if (n.typ === "nabidka" && e.tema === "vyrazy") { const vz = e.zadani.match(/\$(.+)\$/)[1]; if (!stejne(vz, e.odpoved)) zle(id, "správná možnost se nerovná zadání"); for (const m of n.spatne) if (stejne(vz, m)) zle(id, `chybná možnost ${m} je také správně`); }
   if (n.kroky) for (const m of text.matchAll(/((?:\d[\d ]*(?:,\d+)?)(?: [+−·:] \d[\d ]*(?:,\d+)?)+) = (−?\d[\d ]*(?:,\d+)?)(?![\d/])/g)) { if (/\/\s*$/.test(text.slice(0, m.index))) continue; const c = (s) => s.replace(/(\d) (?=\d)/g, "$1").replace(/,/g, ".").replace(/−/g, "-").replace(/·/g, "*").replace(/:/g, "/"), v = Function(`return ${c(m[1])}`)(); if (Math.abs(v - Number(c(m[2]))) > 1e-6) zle(id, `v postupu ${m[0]} (je ${v})`); }
   const z = soubory.find((s) => s.z[id]); if (!z) continue; const h = z.z[id];
+  Object.assign(h, NAPOVEDA[id] ?? {});
   if (n.svit) h.svit = n.svit; for (const s of h.svit ?? []) if (!e.zadani.includes(s)) zle(id, `nápověda rozsvěcí „${s}“, v novém zadání to není`);
   if (h.zkus && h.zkus.moznosti[h.zkus.spravna].replace(/\s/g, "") === e.odpoved.replace(/\s/g, "")) zle(id, "Zkus sám má stejný výsledek");
 }

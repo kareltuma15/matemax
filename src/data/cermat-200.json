@@ -10,8 +10,8 @@
       "tema": "slovni_ulohy",
       "podtema": "pomer_meritko",
       "obtiznost": 1,
-      "zadani": "Dělte číslo 90 v poměru 2 : 3.",
-      "odpoved": "36 a 54",
+      "zadani": "Rozděl číslo 90 v poměru 2 : 3.",
+      "odpoved": "36 ; 54",
       "reseni_kroky": [
         "Součet dílů: 2 + 3 = 5",
         "Hodnota jednoho dílu: 90 ÷ 5 = 18",
@@ -20,7 +20,17 @@
         "Ověření: 36 + 54 = 90 ✓"
       ],
       "cas_sekund": 90,
-      "sm2_interval": 1
+      "sm2_interval": 1,
+      "podulohy": [
+        {
+          "otazka": "Menší část",
+          "odpoved": "36"
+        },
+        {
+          "otazka": "Větší část",
+          "odpoved": "54"
+        }
+      ]
     },
     {
       "id": "t01_02",
@@ -133,14 +143,26 @@
       "tema": "slovni_ulohy",
       "podtema": "pomer_meritko",
       "obtiznost": 1,
-      "zadani": "Plán pokoje má měřítko 1 : 50. Pokoj na plánu má rozměry 6 cm × 4 cm. Jaké jsou skutečné rozměry?",
-      "odpoved": "3 m × 2 m",
+      "zadani": "Plán pokoje má měřítko 1 : 50. Pokoj na plánu má rozměry 6 cm × 4 cm. Jaké jsou skutečné rozměry pokoje?",
+      "odpoved": "3 ; 2",
       "reseni_kroky": [
         "Délka: 6 × 50 = 300 cm = 3 m",
         "Šířka: 4 × 50 = 200 cm = 2 m"
       ],
       "cas_sekund": 90,
-      "sm2_interval": 1
+      "sm2_interval": 1,
+      "podulohy": [
+        {
+          "otazka": "Délka",
+          "odpoved": "3",
+          "jednotka": "m"
+        },
+        {
+          "otazka": "Šířka",
+          "odpoved": "2",
+          "jednotka": "m"
+        }
+      ]
     },
     {
       "id": "t01_10",
@@ -162,8 +184,8 @@
       "tema": "slovni_ulohy",
       "podtema": "pomer_meritko",
       "obtiznost": 2,
-      "zadani": "Rozdělte 360 Kč mezi Adama, Bořka a Cecílii v poměru 2 : 3 : 4.",
-      "odpoved": "Adam 80 Kč, Bořek 120 Kč, Cecílie 160 Kč",
+      "zadani": "Rozděl 360 Kč mezi Adama, Bořka a Cecílii v poměru 2 : 3 : 4.",
+      "odpoved": "80 ; 120 ; 160",
       "reseni_kroky": [
         "Součet dílů: 2+3+4 = 9",
         "1 díl: 360 ÷ 9 = 40 Kč",
@@ -172,7 +194,24 @@
         "Cecílie: 4×40 = 160 Kč"
       ],
       "cas_sekund": 90,
-      "sm2_interval": 1
+      "sm2_interval": 1,
+      "podulohy": [
+        {
+          "otazka": "Kolik dostane Adam?",
+          "odpoved": "80",
+          "jednotka": "Kč"
+        },
+        {
+          "otazka": "Kolik dostane Bořek?",
+          "odpoved": "120",
+          "jednotka": "Kč"
+        },
+        {
+          "otazka": "Kolik dostane Cecílie?",
+          "odpoved": "160",
+          "jednotka": "Kč"
+        }
+      ]
     },
     {
       "id": "t01_12",
@@ -210,8 +249,8 @@
       "tema": "slovni_ulohy",
       "podtema": "pomer_meritko",
       "obtiznost": 2,
-      "zadani": "Poměr délky a šířky obdélníku je 5 : 3 a obvod je 80 cm. Určete rozměry obdélníku.",
-      "odpoved": "Délka 25 cm, šířka 15 cm",
+      "zadani": "Poměr délky a šířky obdélníku je 5 : 3 a obvod je 80 cm. Urči rozměry obdélníku.",
+      "odpoved": "25 ; 15",
       "reseni_kroky": [
         "Obvod: 2(a + b) = 80, tedy a + b = 40",
         "Poměr: a = 5k, b = 3k",
@@ -219,7 +258,19 @@
         "a = 5×5 = 25 cm, b = 3×5 = 15 cm"
       ],
       "cas_sekund": 90,
-      "sm2_interval": 1
+      "sm2_interval": 1,
+      "podulohy": [
+        {
+          "otazka": "Délka",
+          "odpoved": "25",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "Šířka",
+          "odpoved": "15",
+          "jednotka": "cm"
+        }
+      ]
     },
     {
       "id": "t01_15",
@@ -271,8 +322,8 @@
       "tema": "slovni_ulohy",
       "podtema": "pomer_meritko",
       "obtiznost": 3,
-      "zadani": "Pavel, Radek a Simona investovali do firmy v poměru 3 : 5 : 7. Firma vydělala 180 000 Kč. Pavel dostane o kolik méně než Simona?",
-      "odpoved": "O 48 000 Kč méně",
+      "zadani": "Pavel, Radek a Simona investovali do firmy v poměru 3 : 5 : 7. Firma vydělala 180 000 Kč a zisk si rozdělí ve stejném poměru. O kolik korun dostane Pavel méně než Simona?",
+      "odpoved": "48 000 Kč",
       "reseni_kroky": [
         "Součet dílů: 3+5+7 = 15",
         "1 díl: 180 000 ÷ 15 = 12 000 Kč",
@@ -1376,14 +1427,24 @@
       "podtema": "soustava_rovnic",
       "obtiznost": 2,
       "zadani": "Řešte soustavu: x + y = 10, x − y = 4",
-      "odpoved": "x = 7, y = 3",
+      "odpoved": "7 ; 3",
       "reseni_kroky": [
         "Sečteme rovnice: 2x = 14 → x = 7",
         "y = 10 − 7 = 3",
         "Ověření: 7+3=10 ✓, 7−3=4 ✓"
       ],
       "cas_sekund": 90,
-      "sm2_interval": 1
+      "sm2_interval": 1,
+      "podulohy": [
+        {
+          "otazka": "Kolik je x?",
+          "odpoved": "7"
+        },
+        {
+          "otazka": "Kolik je y?",
+          "odpoved": "3"
+        }
+      ]
     },
     {
       "id": "t05_13",
@@ -1391,7 +1452,7 @@
       "podtema": "soustava_rovnic",
       "obtiznost": 2,
       "zadani": "Řešte soustavu: 2x + y = 7, x + 2y = 8",
-      "odpoved": "x = 2, y = 3",
+      "odpoved": "2 ; 3",
       "reseni_kroky": [
         "Z 1. rovnice: y = 7 − 2x",
         "Dosadím do 2.: x + 2(7−2x) = 8",
@@ -1399,7 +1460,17 @@
         "y = 7 − 4 = 3"
       ],
       "cas_sekund": 90,
-      "sm2_interval": 1
+      "sm2_interval": 1,
+      "podulohy": [
+        {
+          "otazka": "Kolik je x?",
+          "odpoved": "2"
+        },
+        {
+          "otazka": "Kolik je y?",
+          "odpoved": "3"
+        }
+      ]
     },
     {
       "id": "t05_14",
@@ -1455,7 +1526,7 @@
       "podtema": "soustava_rovnic",
       "obtiznost": 2,
       "zadani": "Řešte soustavu: 3x − y = 5, 2x + 3y = 18",
-      "odpoved": "x = 3, y = 4",
+      "odpoved": "3 ; 4",
       "reseni_kroky": [
         "Z 1. rovnice: y = 3x − 5",
         "Dosad: 2x + 3(3x−5) = 18",
@@ -1464,7 +1535,17 @@
         "y = 9 − 5 = 4"
       ],
       "cas_sekund": 90,
-      "sm2_interval": 1
+      "sm2_interval": 1,
+      "podulohy": [
+        {
+          "otazka": "Kolik je x?",
+          "odpoved": "3"
+        },
+        {
+          "otazka": "Kolik je y?",
+          "odpoved": "4"
+        }
+      ]
     },
     {
       "id": "t05_18",
@@ -1524,14 +1605,26 @@
       "tema": "geometrie",
       "podtema": "rovinne",
       "obtiznost": 1,
-      "zadani": "Čtverec má stranu 9 cm. Vypočítejte obvod a obsah.",
-      "odpoved": "Obvod = 36 cm, Obsah = 81 cm²",
+      "zadani": "Čtverec má stranu 9 cm. Vypočítej jeho obvod a obsah.",
+      "odpoved": "36 ; 81",
       "reseni_kroky": [
         "Obvod: 4 × 9 = 36 cm",
         "Obsah: 9² = 81 cm²"
       ],
       "cas_sekund": 90,
-      "sm2_interval": 1
+      "sm2_interval": 1,
+      "podulohy": [
+        {
+          "otazka": "Obvod",
+          "odpoved": "36",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "Obsah",
+          "odpoved": "81",
+          "jednotka": "cm²"
+        }
+      ]
     },
     {
       "id": "t06_02",
@@ -1740,30 +1833,54 @@
       "tema": "geometrie",
       "podtema": "rovinne",
       "obtiznost": 2,
-      "zadani": "Obdélník má obvod 60 cm a délka je 1,5krát větší než šířka. Určete rozměry.",
-      "odpoved": "Délka 18 cm, šířka 12 cm",
+      "zadani": "Obdélník má obvod 60 cm a jeho délka je 1,5krát větší než šířka. Urči jeho rozměry.",
+      "odpoved": "18 ; 12",
       "reseni_kroky": [
         "2(a + b) = 60, tedy a + b = 30 a a = 1,5b.",
         "1,5b + b = 30, takže 2,5b = 30 a b = 12 cm.",
         "a = 1,5 · 12 = 18 cm."
       ],
       "cas_sekund": 90,
-      "sm2_interval": 1
+      "sm2_interval": 1,
+      "podulohy": [
+        {
+          "otazka": "Délka",
+          "odpoved": "18",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "Šířka",
+          "odpoved": "12",
+          "jednotka": "cm"
+        }
+      ]
     },
     {
       "id": "t06_18",
       "tema": "geometrie",
       "podtema": "rovinne",
       "obtiznost": 3,
-      "zadani": "Zahrada ve tvaru písmene L: velký obdélník 15 × 8 m, z něho odebrán obdélník 5 × 4 m. Vypočítejte obvod a obsah.",
-      "odpoved": "Obsah = 100 m², Obvod = 46 m",
+      "zadani": "Zahrada má tvar písmene L: z velkého obdélníku 15 × 8 m je v rohu odebraný obdélník 5 × 4 m. Vypočítej obvod a obsah zahrady.",
+      "odpoved": "46 ; 100",
       "reseni_kroky": [
-        "Obsah: 15×8 − 5×4 = 120 − 20 = 100 m²",
-        "Obvod L-tvaru: 15+8+5+4+10+4 = 46 m",
-        "(strany tvaru L zleva: 15, 8, 10 (15−5), 4, 5, 4 = 46 m)"
+        "Velký obdélník má 15 · 8 = 120 m², odebraný 5 · 4 = 20 m². Zbývá 120 − 20 = 100 m².",
+        "Odebráním rohu se obvod nezmění, strany se jen posunou dovnitř.",
+        "Obvod je stejný jako u velkého obdélníku: 2 · 23 = 46 m, protože 15 + 8 = 23."
       ],
       "cas_sekund": 90,
-      "sm2_interval": 1
+      "sm2_interval": 1,
+      "podulohy": [
+        {
+          "otazka": "Obvod",
+          "odpoved": "46",
+          "jednotka": "m"
+        },
+        {
+          "otazka": "Obsah",
+          "odpoved": "100",
+          "jednotka": "m²"
+        }
+      ]
     },
     {
       "id": "t06_19",
@@ -1815,14 +1932,26 @@
       "tema": "geometrie",
       "podtema": "prostorova",
       "obtiznost": 1,
-      "zadani": "Krychle má stranu 4 cm. Vypočítejte objem a povrch.",
-      "odpoved": "Objem = 64 cm³, Povrch = 96 cm²",
+      "zadani": "Krychle má stranu 4 cm. Vypočítej její objem a povrch.",
+      "odpoved": "64 ; 96",
       "reseni_kroky": [
         "Objem: V = a³ = 4³ = 64 cm³",
         "Povrch: S = 6a² = 6 × 16 = 96 cm²"
       ],
       "cas_sekund": 90,
-      "sm2_interval": 1
+      "sm2_interval": 1,
+      "podulohy": [
+        {
+          "otazka": "Objem",
+          "odpoved": "64",
+          "jednotka": "cm³"
+        },
+        {
+          "otazka": "Povrch",
+          "odpoved": "96",
+          "jednotka": "cm²"
+        }
+      ]
     },
     {
       "id": "t07_04",
@@ -2096,10 +2225,11 @@
       "tema": "slovni_ulohy",
       "podtema": "pohyb",
       "obtiznost": 1,
-      "zadani": "Vzdálenost dvou měst je 120 km. Auto jede rychlostí 80 km/h. Za jak dlouho dojede?",
-      "odpoved": "1,5 hodiny (1 h 30 min)",
+      "zadani": "Vzdálenost dvou měst je 120 km. Auto jede rychlostí 80 km/h. Za kolik hodin dojede? (Zapiš desetinným číslem.)",
+      "odpoved": "1,5 hodiny",
       "reseni_kroky": [
-        "t = s/v = 120/80 = 1,5 h = 90 minut"
+        "Čas je dráha dělená rychlostí: 120 : 80 = 1,5.",
+        "Auto dojede za 1,5 hodiny, to je 1 hodina a 30 minut."
       ],
       "cas_sekund": 90,
       "sm2_interval": 1
@@ -2151,8 +2281,8 @@
       "tema": "slovni_ulohy",
       "podtema": "pohyb",
       "obtiznost": 1,
-      "zadani": "Dva chodci vyrazí vstříc sobě ze vzdálenosti 24 km. Jeden jde 4 km/h, druhý 2 km/h. Za jak dlouho se setkají?",
-      "odpoved": "Za 4 hodiny",
+      "zadani": "Dva chodci vyrazí vstříc sobě ze vzdálenosti 24 km. Jeden jde 4 km/h, druhý 2 km/h. Za kolik hodin se setkají?",
+      "odpoved": "4 hodiny",
       "reseni_kroky": [
         "Společná rychlost: 4 + 2 = 6 km/h",
         "Čas: 24/6 = 4 hodiny"
@@ -2179,12 +2309,12 @@
       "tema": "slovni_ulohy",
       "podtema": "spolecna_prace",
       "obtiznost": 1,
-      "zadani": "Kohoutek naplní nádrž za 4 hodiny. Po 1,5 hodině se otevře druhý kohoutek a naplní nádrž za 3 hodiny. Jak jsou výkony kohoutků v poměru?",
-      "odpoved": "Poměr 3 : 4",
+      "zadani": "Jedním kohoutkem se nádrž naplní za 4 hodiny, druhým za 3 hodiny. V jakém poměru jsou výkony prvního a druhého kohoutku?",
+      "odpoved": "3 : 4",
       "reseni_kroky": [
-        "1. kohoutek: 1/4 nádrže/h",
-        "2. kohoutek: 1/3 nádrže/h",
-        "Poměr: (1/4):(1/3) = 3:4"
+        "První kohoutek naplní za hodinu 1/4 nádrže, druhý 1/3 nádrže.",
+        "Zlomky převedeme na společného jmenovatele: 3/12 a 4/12.",
+        "Výkony jsou v poměru 3 : 4. Pomalejší kohoutek má menší výkon."
       ],
       "cas_sekund": 90,
       "sm2_interval": 1
@@ -2194,8 +2324,8 @@
       "tema": "slovni_ulohy",
       "podtema": "pohyb",
       "obtiznost": 1,
-      "zadani": "Chodec vyjde v 8:00 rychlostí 5 km/h. O hodinu později vyjde cyklista rychlostí 15 km/h týmž směrem. V kolik hodin cyklista chodce dohoní?",
-      "odpoved": "V 9:30",
+      "zadani": "Chodec vyjde v 8:00 rychlostí 5 km/h. O hodinu později vyjede cyklista rychlostí 15 km/h týmž směrem. V kolik hodin cyklista chodce dohoní?",
+      "odpoved": "9:30",
       "reseni_kroky": [
         "Cyklista vyjde v 9:00, chodec má náskok 5 km",
         "Relativní rychlost: 15 − 5 = 10 km/h",
@@ -2225,15 +2355,27 @@
       "tema": "slovni_ulohy",
       "podtema": "pohyb",
       "obtiznost": 2,
-      "zadani": "Vlak A jede 80 km/h, vlak B jede 60 km/h naproti. Vyjedou zároveň, vzdálenost 350 km. Za jak dlouho se setkají a kde (od A)?",
-      "odpoved": "Za 2,5 h, 200 km od A",
+      "zadani": "Vlak A jede 80 km/h, vlak B jede 60 km/h proti němu. Vyjedou zároveň z míst vzdálených 350 km.",
+      "odpoved": "2,5 ; 200",
       "reseni_kroky": [
-        "Společná rychlost: 80 + 60 = 140 km/h",
-        "Čas: 350/140 = 2,5 h",
-        "Vzdálenost od A: 80 × 2,5 = 200 km"
+        "Vlaky se k sobě blíží rychlostí 80 + 60 = 140 km/h.",
+        "Setkají se za 350 : 140 = 2,5 h.",
+        "Vlak A ujede 80 · 2,5 = 200 km."
       ],
       "cas_sekund": 90,
-      "sm2_interval": 1
+      "sm2_interval": 1,
+      "podulohy": [
+        {
+          "otazka": "Za kolik hodin se setkají?",
+          "odpoved": "2,5",
+          "jednotka": "h"
+        },
+        {
+          "otazka": "Jak daleko od místa výjezdu vlaku A se setkají?",
+          "odpoved": "200",
+          "jednotka": "km"
+        }
+      ]
     },
     {
       "id": "t08_12",
@@ -2287,7 +2429,7 @@
       "podtema": "spolecna_prace",
       "obtiznost": 2,
       "zadani": "Dělník A pracuje 4 hodiny, pak odejde. Dělník B pracuje celých 8 hodin. Dohromady dokončí dílo přesně. A by dílo dokončil sám za 12 hodin. Za kolik hodin by dílo dokončil sám B?",
-      "odpoved": "Za 12 hodin",
+      "odpoved": "12 hodin",
       "reseni_kroky": [
         "A udělá za 4 h: 4/12 = 1/3 díla.",
         "B musí udělat zbylé 2/3 díla za 8 hodin, za hodinu tedy (2/3) : 8 = 1/12 díla.",
@@ -2331,8 +2473,8 @@
       "tema": "slovni_ulohy",
       "podtema": "pohyb",
       "obtiznost": 3,
-      "zadani": "Dva chodci vyjdou ze stejného místa opačnými směry. Jeden jde 5 km/h, druhý 3 km/h. Za jak dlouho budou od sebe 32 km? A kde bude každý z nich?",
-      "odpoved": "Za 4 hodiny. První chodec bude 20 km, druhý 12 km od startu.",
+      "zadani": "Dva chodci vyjdou ze stejného místa opačnými směry. Jeden jde 5 km/h, druhý 3 km/h. Časem budou od sebe 32 km.",
+      "odpoved": "4 ; 20 ; 12",
       "reseni_kroky": [
         "Vzdálenost narůstá rychlostí 5+3=8 km/h",
         "Čas: 32/8 = 4 h",
@@ -2340,7 +2482,24 @@
         "20+12=32 ✓"
       ],
       "cas_sekund": 90,
-      "sm2_interval": 1
+      "sm2_interval": 1,
+      "podulohy": [
+        {
+          "otazka": "Za kolik hodin to bude?",
+          "odpoved": "4",
+          "jednotka": "h"
+        },
+        {
+          "otazka": "Kolik kilometrů ujde rychlejší chodec?",
+          "odpoved": "20",
+          "jednotka": "km"
+        },
+        {
+          "otazka": "Kolik kilometrů ujde pomalejší chodec?",
+          "odpoved": "12",
+          "jednotka": "km"
+        }
+      ]
     },
     {
       "id": "t08_19",
@@ -2388,15 +2547,27 @@
       "tema": "uhly",
       "podtema": "vedlejsi_a_vrcholove_uhly",
       "obtiznost": 1,
-      "zadani": "Dvě přímky se kříží. Jeden z úhlů je 65°. Jaký je úhel vrcholový a jaký vedlejší?",
-      "odpoved": "Vrcholový = 65°, vedlejší = 115°",
+      "zadani": "Dvě přímky se kříží. Jeden z úhlů je 65°. Jak velký je k němu úhel vrcholový a jak velký vedlejší?",
+      "odpoved": "65 ; 115",
       "reseni_kroky": [
         "Vrcholové úhly jsou shodné: α = 65°",
         "Vedlejší úhel: β = 180° − 65° = 115°",
         "Ověření: 65° + 115° = 180° ✓"
       ],
       "cas_sekund": 90,
-      "sm2_interval": 1
+      "sm2_interval": 1,
+      "podulohy": [
+        {
+          "otazka": "Vrcholový úhel",
+          "odpoved": "65",
+          "jednotka": "°"
+        },
+        {
+          "otazka": "Vedlejší úhel",
+          "odpoved": "115",
+          "jednotka": "°"
+        }
+      ]
     },
     {
       "id": "t09_02",
@@ -2536,8 +2707,8 @@
       "tema": "uhly",
       "podtema": "rovnobeznik_uhly",
       "obtiznost": 2,
-      "zadani": "Rovnoběžník má jeden úhel 70°. Jaké jsou zbývající tři úhly?",
-      "odpoved": "110°, 70°, 110°",
+      "zadani": "Rovnoběžník má jeden úhel 70°. Jak velké jsou ostatní úhly?",
+      "odpoved": "70 ; 110",
       "reseni_kroky": [
         "V rovnoběžníku jsou protilehlé úhly shodné",
         "Sousední úhly jsou doplňkové (součet 180°)",
@@ -2545,23 +2716,50 @@
         "Dva sousední: 180° − 70° = 110°"
       ],
       "cas_sekund": 90,
-      "sm2_interval": 1
+      "sm2_interval": 1,
+      "podulohy": [
+        {
+          "otazka": "Protější úhel",
+          "odpoved": "70",
+          "jednotka": "°"
+        },
+        {
+          "otazka": "Každý ze sousedních úhlů",
+          "odpoved": "110",
+          "jednotka": "°"
+        }
+      ]
     },
     {
       "id": "t09_12",
       "tema": "uhly",
       "podtema": "stridave_a_souhlasne_vypocet",
       "obtiznost": 2,
-      "zadani": "Přímky p ∥ q. Příčka svírá s přímkou p úhel 112°. Určete všechny 8 úhlů vzniklých průsečíky příčky s p a q.",
-      "odpoved": "α=112°, β=68°, γ=112°, δ=68° (opakuje se pro q)",
+      "zadani": "Přímky p ∥ q protíná příčka. Jeden z úhlů u přímky p měří 112°.",
+      "odpoved": "68 ; 112 ; 4",
       "reseni_kroky": [
-        "U průsečíku s p: 112° a vrcholový 112°; vedlejší 68° a jeho vrcholový 68°",
-        "U průsečíku s q (rovnoběžné přímky):",
-        "Souhlasné úhly = 112° a 68°",
-        "Celkem: čtyři úhly 112° a čtyři úhly 68°"
+        "Vedlejší úhly mají součet 180 stupňů: 180 − 112 = 68.",
+        "Souhlasné úhly u rovnoběžek jsou stejně velké, u přímky q je tedy také úhel 112°.",
+        "U každého průsečíku jsou dva úhly 112° a dva úhly 68°. Ostré jsou ty po 68°, celkem 2 · 2 = 4."
       ],
       "cas_sekund": 90,
-      "sm2_interval": 1
+      "sm2_interval": 1,
+      "podulohy": [
+        {
+          "otazka": "Jak velký je jeho vedlejší úhel?",
+          "odpoved": "68",
+          "jednotka": "°"
+        },
+        {
+          "otazka": "Jak velký je souhlasný úhel u přímky q?",
+          "odpoved": "112",
+          "jednotka": "°"
+        },
+        {
+          "otazka": "Kolik z osmi vzniklých úhlů je ostrých?",
+          "odpoved": "4"
+        }
+      ]
     },
     {
       "id": "t09_13",
@@ -2583,23 +2781,35 @@
       "tema": "uhly",
       "podtema": "kosoctverec_uhly",
       "obtiznost": 2,
-      "zadani": "Kosočtverec má jeden úhel 54°. Jaké jsou všechny čtyři úhly?",
-      "odpoved": "54°, 126°, 54°, 126°",
+      "zadani": "Kosočtverec má jeden úhel 54°. Jak velké jsou ostatní úhly?",
+      "odpoved": "54 ; 126",
       "reseni_kroky": [
         "Protilehlé úhly kosočtverce jsou shodné: 54° a 54°",
         "Sousední úhly jsou doplňkové: 180° − 54° = 126°",
         "Pořadí: 54°, 126°, 54°, 126°"
       ],
       "cas_sekund": 90,
-      "sm2_interval": 1
+      "sm2_interval": 1,
+      "podulohy": [
+        {
+          "otazka": "Protější úhel",
+          "odpoved": "54",
+          "jednotka": "°"
+        },
+        {
+          "otazka": "Každý ze sousedních úhlů",
+          "odpoved": "126",
+          "jednotka": "°"
+        }
+      ]
     },
     {
       "id": "t09_15",
       "tema": "uhly",
       "podtema": "pricka_a_rovnobezky_neznamy_uhel",
       "obtiznost": 2,
-      "zadani": "Přímky p ∥ q. Příčka t svírá s p úhel (3x + 10)° a s q úhel (5x − 20)°. Tyto úhly jsou střídavé. Najděte x a oba úhly.",
-      "odpoved": "x = 15, úhly = 55°",
+      "zadani": "Přímky p ∥ q. Příčka t svírá s p úhel (3x + 10)° a s q úhel (5x − 20)°. Tyto úhly jsou střídavé.",
+      "odpoved": "15 ; 55",
       "reseni_kroky": [
         "Střídavé úhly jsou si rovny:",
         "3x + 10 = 5x − 20",
@@ -2607,7 +2817,18 @@
         "Úhel: 3(15)+10 = 55°; ověření: 5(15)−20 = 55° ✓"
       ],
       "cas_sekund": 90,
-      "sm2_interval": 1
+      "sm2_interval": 1,
+      "podulohy": [
+        {
+          "otazka": "Kolik je x?",
+          "odpoved": "15"
+        },
+        {
+          "otazka": "Jak velké jsou oba úhly?",
+          "odpoved": "55",
+          "jednotka": "°"
+        }
+      ]
     },
     {
       "id": "t09_16",
@@ -2691,15 +2912,23 @@
       "tema": "grafy_logika",
       "podtema": "logicka_dedukce",
       "obtiznost": 1,
-      "zadani": "Jsou-li tato tvrzení pravdivá: 'Všichni žáci v kroužku hrají šachy nebo fotbal. Karel nehraje fotbal.' Co platí o Karlovi?",
+      "zadani": "Všichni žáci v kroužku hrají šachy nebo fotbal. Karel nehraje fotbal, ale do kroužku chodí. Co o něm určitě platí?",
       "odpoved": "Karel hraje šachy.",
       "reseni_kroky": [
         "Každý žák hraje šachy nebo fotbal (nebo obojí)",
         "Karel nehraje fotbal",
-        "→ Karel musí hrát šachy"
+        "→ Karel musí hrát šachy. Správně je B)."
       ],
       "cas_sekund": 90,
-      "sm2_interval": 1
+      "sm2_interval": 1,
+      "moznosti": [
+        "Karel nehraje šachy.",
+        "Karel hraje šachy.",
+        "Karel nehraje šachy ani fotbal.",
+        "Karel hraje šachy i fotbal.",
+        "Nejde to rozhodnout."
+      ],
+      "spravna": 1
     },
     {
       "id": "t10_03",
@@ -2724,10 +2953,17 @@
       "odpoved": "Cecil",
       "reseni_kroky": [
         "Adam > Bořek > Cecil",
-        "Nejmenší je Cecil"
+        "Nejmenší je Cecil. Správně je A)."
       ],
       "cas_sekund": 90,
-      "sm2_interval": 1
+      "sm2_interval": 1,
+      "moznosti": [
+        "Cecil",
+        "Adam",
+        "Bořek",
+        "Nejde to rozhodnout."
+      ],
+      "spravna": 0
     },
     {
       "id": "t10_05",
@@ -2764,8 +3000,8 @@
       "tema": "grafy_logika",
       "podtema": "ciselne_zakonitosti",
       "obtiznost": 1,
-      "zadani": "Čísla 1 až 100 jsou napsána za sebou: 12345678910111213... Jaká číslice je na 15. místě?",
-      "odpoved": "2 (ze čísla 12)",
+      "zadani": "Čísla 1 až 100 jsou napsaná za sebou: 12345678910111213… Jaká číslice je na 15. místě?",
+      "odpoved": "2",
       "reseni_kroky": [
         "Čísla 1–9: 9 číslic (9 míst)",
         "Od 10. místa začínají dvojciferná čísla",
@@ -2781,15 +3017,22 @@
       "tema": "grafy_logika",
       "podtema": "logicka_dedukce",
       "obtiznost": 1,
-      "zadani": "V obchodě jsou 3 krabice: červená, modrá, zelená. V každé je jiný předmět: kniha, hračka, sešit. Víme: Kniha není v červené. Hračka je v modré. Co je v zelené krabici?",
-      "odpoved": "Kniha",
+      "zadani": "V obchodě jsou 3 krabice: červená, modrá a zelená. V každé je jiný předmět: kniha, hračka a sešit. Kniha není v červené. Hračka je v modré. Co je v zelené krabici?",
+      "odpoved": "kniha",
       "reseni_kroky": [
         "Hračka je v modré krabici.",
         "Kniha není v červené ani v modré (tam je hračka), takže je v zelené.",
-        "V červené krabici je sešit; v zelené je kniha."
+        "V červené krabici je sešit; v zelené je kniha. Správně je B)."
       ],
       "cas_sekund": 90,
-      "sm2_interval": 1
+      "sm2_interval": 1,
+      "moznosti": [
+        "hračka",
+        "kniha",
+        "sešit",
+        "Nejde to rozhodnout."
+      ],
+      "spravna": 1
     },
     {
       "id": "t10_10",
@@ -2856,17 +3099,25 @@
       "tema": "grafy_logika",
       "podtema": "logicka_dedukce",
       "obtiznost": 3,
-      "zadani": "Pět závodníků (A–E) doběhlo cílem. Víme: (1) A skončil před B. (2) C skončil za D. (3) E skončil mezi A a B. (4) D skončil jako první. (5) C skončil poslední. Seřaďte závodníky.",
+      "zadani": "Do cíle doběhlo pět závodníků (A–E). Víme: (1) A skončil před B. (2) C skončil za D. (3) E skončil mezi A a B. (4) D skončil jako první. (5) C skončil poslední. V jakém pořadí doběhli?",
       "odpoved": "D, A, E, B, C",
       "reseni_kroky": [
         "D = 1. místo (podmínka 4)",
         "A před B, E mezi A a B: pořadí A, E, B",
         "C za D — C je někde za D",
         "Celkové pořadí: D, A, E, B, C",
-        "Ověření: C za D ✓, A před B ✓, E mezi A a B ✓"
+        "Ověření: C za D ✓, A před B ✓, E mezi A a B ✓. Správně je D)."
       ],
       "cas_sekund": 90,
-      "sm2_interval": 1
+      "sm2_interval": 1,
+      "moznosti": [
+        "D, B, E, A, C",
+        "D, A, B, E, C",
+        "A, E, B, D, C",
+        "D, A, E, B, C",
+        "C, B, E, A, D"
+      ],
+      "spravna": 3
     },
     {
       "id": "t10_19",
