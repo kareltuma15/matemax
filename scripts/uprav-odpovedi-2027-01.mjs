@@ -20,6 +20,9 @@ const T = (id, zadani, tvrzeni, kroky, svit) => pridej(id, { typ: "anone", zadan
 const VEN = (id, duvod) => pridej(id, { typ: "mimo", duvod });
 const NIC = (id, duvod) => pridej(id, { typ: "beze", duvod });
 
+/** Uložená podoba úlohy před úpravou. */
+export const puvodni = (id) => podle.get(id);
+
 // ── Soustavy: řešení se ověří dosazením do rovnic ──
 const SOU = (id, r, rovnice) => { for (const f of rovnice) if (Math.abs(f(...r)) > 1e-9) zle(id, "řešení nevyhovuje rovnici"); P(id, null, r.map((v, i) => [`Kolik je ${"xyz"[i]}?`, String(v)])); };
 SOU("ROV_026", [3, 2], [(x, y) => x + y - 5, (x, y) => x - y - 1]);
@@ -56,8 +59,8 @@ V("SES_VYR_09", "3k(3k - 2)", ["3k(3k - 6)", "3k(6k - 3)", "3(3k - 2)", "9k(k - 
 V("SES_VYR_10", "x^{2} - 3x - 3", ["x^{2} + 5x - 3", "x^{2} - 5x - 3", "x^{2} - 3x + 3", "3x^{2} - 3x - 3"]);
 V("SES_VYR_12", "7y^{2} - 11y + 1", ["7y^{2} - 5y + 1", "7y^{2} - 5y - 1", "7y^{2} - y + 1", "7y^{2} + 5y + 1"]);
 V("SES_VYR_13", "-x + 2", ["-2x^{2} - x + 2", "-x - 2", "x + 2", "-3x + 2"]);
-V("SES_VYR_16", "\\frac{x}{5} + 1", ["\\frac{x}{5} - 2", "\\frac{x}{5} - 1", "\\frac{x}{5} + 2", "x + 1"]);
-V("SES_VYR_17", "\\frac{-11a^{2} - 63a + 30}{3}", ["\\frac{-11a^{2} + 63a + 30}{3}", "\\frac{-11a^{2} - 7a + 10}{3}", "\\frac{25a^{2} - 63a + 30}{3}", "\\frac{-11a^{2} - 63a - 30}{3}"]);
+V("SES_VYR_16", "\\frac{1}{5}x + 1", ["\\frac{1}{5}x - 2", "\\frac{1}{5}x - 1", "\\frac{1}{5}x + 2", "x + 1"]);
+V("SES_VYR_17", "\\frac{1}{3}(-11a^{2} - 63a + 30)", ["\\frac{1}{3}(-11a^{2} + 63a + 30)", "\\frac{1}{3}(-11a^{2} - 7a + 10)", "\\frac{1}{3}(25a^{2} - 63a + 30)", "\\frac{1}{3}(-11a^{2} - 63a - 30)"]);
 V("G05_42", "3x + 10", ["7x + 10", "3x - 4", "13x", "3x + 4"]);
 V("G05_43", "4x + 8", ["4x + 2", "4x + 6", "8x", "x + 8"]);
 V("G05_44", "3(2x + 3)", ["3(2x + 9)", "3(3x + 6)", "6(x + 3)", "3(2x + 6)"]);
