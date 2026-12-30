@@ -20,9 +20,11 @@ export interface Stav {
   svorka?: [number, number];
   /** Červený rám kolem řádku, na který se úloha ptá. */
   ptame?: number;
+  /** Hodnota celého spodního řádku pod svorkou (kreslí obrazPasku v procenta.ts). */
+  pod?: string;
 }
 export type Barva = "modra" | "cervena" | "zelena";
-export interface Plan { jmena: string[]; /** nejdelší řádek v dílcích */ sirka: number; /** hodnoty za řádky */ konce?: string[] }
+export interface Plan { jmena: string[]; /** nejdelší řádek v dílcích */ sirka: number; /** hodnoty za řádky */ konce?: string[]; /** místo pro `Stav.pod` */ pod?: boolean }
 
 const ROZTEC = 56, NAHORE = 16, VYSKA_DILU = 40;
 const n1 = (x: number) => Number(x.toFixed(1));
@@ -85,6 +87,8 @@ export interface KrokDilku {
   text: string;
   /** otázka, možnosti (první správná), po správné, po špatné odpovědi */
   otazka?: [string, string[], string, string];
+  /** Co je na plátně, než žák odpoví (jinak stav po předchozím kroku). */
+  pred?: Stav;
   /** Co je na plátně po kroku; víc stavů se přehraje za sebou. */
   stavy?: Stav[];
   radky?: RadekPlatna[];
@@ -109,20 +113,24 @@ export interface ZadaniScenare {
   rada: string; pozor: string;
   /** Úloha s nabídkou odpovědí. */
   vyber?: boolean;
+  /** Jiné kreslení stavů než dílky (procenta: pásky podle velikosti). */
+  obraz?: typeof obrazDilku;
 }
 
 export function sestavDilky(u: ZadaniScenare): Scenar {
+  const obraz = u.obraz ?? obrazDilku;
   const prazdny: Stav = { rady: u.plan.jmena.map(() => []) };
   const kroky: KrokPlatna[] = [];
   let posledni: Stav = prazdny;
   const druh = (i: number): KrokPlatna["druh"] => (i === 0 ? "kam" : i === 1 ? "krok" : "postup");
-  const bezPopisu = (s: Stav): Stav => ({ rady: s.rady, celek: s.celek });
+  const bezPopisu = (s: Stav): Stav => ({ rady: s.rady, celek: s.celek, ...(s.pod ? { pod: s.pod } : {}) });
   /** Pro porovnání, co je nové: popis se ukáže vždy znovu, dílky jen jednou. */
-  const snimky = (stavy: Stav[]) => stavy.map((s) => { const z = posledni; posledni = s; return obrazDilku(u.plan, s, z); });
+  const snimky = (stavy: Stav[]) => stavy.map((s) => { const z = posledni; posledni = s; return obraz(u.plan, s, z); });
 
   u.kroky.forEach((k, i) => {
     const otazka: OtazkaPlatna | undefined = k.otazka && { otazka: pevne(k.otazka[0]), moznosti: k.otazka[1].map(pevne), ok: pevne(k.otazka[2]), chyba: pevne(k.otazka[3]) };
-    const pred = otazka ? { pred: obrazDilku(u.plan, bezPopisu(posledni)) } : {};
+    if (k.pred) posledni = k.pred;
+    const pred = otazka ? { pred: obraz(u.plan, bezPopisu(posledni)) } : {};
     if (!k.pocet) {
       kroky.push({ druh: druh(i), text: pevne(k.text), ...(otazka ? { otazka } : {}), ...pred, snimky: snimky(k.stavy ?? [bezPopisu(posledni)]), radky: k.radky });
       return;
