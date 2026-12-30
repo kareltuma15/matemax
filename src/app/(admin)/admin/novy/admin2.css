@@ -363,6 +363,9 @@ a.a2-krok:hover { border-color: var(--a-akcent); }
 .a2-pruhpremium[data-druh="pas"] b, .a2-pruhpremium[data-druh="zkusebni"] b { color: var(--a-pozor); }
 .a2-pruhpremium[data-druh="stripe"] { background: var(--a-ok-slaby); } .a2-pruhpremium[data-druh="stripe"] b { color: var(--a-ok); }
 .a2-pruhpremium[data-druh="rucne"] { background: var(--a-akcent-slaby); } .a2-pruhpremium[data-druh="rucne"] b { color: var(--a-akcent); }
+.a2-nedokoncena { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.a2-nedokoncena .a2-btn { flex: none; }
+.a2-karta-nedokoncene { border-color: color-mix(in srgb, var(--a-pozor) 45%, var(--a-linka)) !important; }
 .a2-kal { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 4px; }
 .a2-kal i { aspect-ratio: 1; border-radius: 5px; background: var(--a-linka); }
 .a2-kal i.j { background: color-mix(in srgb, var(--a-ok) 50%, var(--a-plocha)); } .a2-kal i.jj { background: var(--a-ok); }

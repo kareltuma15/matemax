@@ -8,7 +8,8 @@ import { zobraz } from "@/lib/admin2/sdileni";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { pragueDateStr } from "@/lib/date";
 import { nactiNakupy } from "@/lib/admin2/nakupy";
-import { Analytika, AktivitaFeed, CilKarta, Nakupy, TedVAppce } from "@/components/admin2/Domu";
+import { nactiNedokoncene } from "@/lib/admin2/nedokoncene";
+import { Analytika, AktivitaFeed, CilKarta, Nakupy, NedokoncenePlatby, TedVAppce } from "@/components/admin2/Domu";
 import { nactiAnalytiku, nactiFeed, obdobiZ, type ObdobiDomu } from "@/lib/admin2/domu";
 
 /**
@@ -59,12 +60,13 @@ export default async function Dnes({ searchParams }: { searchParams: SP }) {
     // Horní část ve stylu Wixu (mockup 30. 11. 2026): období analytiky v adrese ?an= (filtr dlaždic níž má vlastní ?obdobi=)
     const an = obdobiZ(sp.an);
     const adresaAn = (o: ObdobiDomu) => { const p = new URLSearchParams(); for (const [k, v] of Object.entries(sp)) if (typeof v === "string" && k !== "an") p.set(k, v); if (o !== "30") p.set("an", o); const s = p.toString(); return s ? `/admin/novy?${s}` : "/admin/novy"; };
-    const [nakupy, analytika, feed] = await Promise.all([nactiNakupy(z.zaci, jm, z.k.demo), nactiAnalytiku(an, z.zaci, z.aktivita, z.k.demo), nactiFeed(z.zaci, jm, z.k.demo)]);
+    const [nakupy, analytika, feed, nedokoncene] = await Promise.all([nactiNakupy(z.zaci, jm, z.k.demo), nactiAnalytiku(an, z.zaci, z.aktivita, z.k.demo), nactiFeed(z.zaci, jm, z.k.demo), nactiNedokoncene(z.zaci, z.k)]);
     obsah = (
       <>
         <div className="a2-dva">
           <div className="a2-sekce">
             <TedVAppce zaci={onl.zaci.map((id) => ({ id, jmeno: jm(id), trida: podleId.get(id)?.trida ?? 9 }))} anonymne={onl.anonymne} sdileni={z.k.sdileni} />
+            {nedokoncene.length > 0 && <NedokoncenePlatby polozky={nedokoncene.map((n) => ({ ...n, jmeno: jm(n.userId), trida: podleId.get(n.userId)?.trida ?? 9 }))} demo={demo} />}
             <Nakupy polozky={nakupy} />
             <Analytika obdobi={an} r={analytika.r} metriky={analytika.metriky} adresa={adresaAn} />
           </div>

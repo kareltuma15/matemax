@@ -32,7 +32,7 @@ Platí od 26. 11. 2026 (admin 2.1, fáze A1). Kód plánu je v `src/lib/mereni-p
 | `signup_submitted` | odeslaná registrace e-mailem | `cil` (třída) |
 | `signup_google_started` | klik na registraci přes Google | |
 | `premium_viewed` | otevření stránky Premium | |
-| `checkout_started` | přesměrování na platbu | |
+| `checkout_started` | přesměrování na platbu | `plan` (pas, mesicne), od 30. 12. 2026 |
 | `checkout_canceled` | návrat ze Stripe bez zaplacení | `cil` (stránka) |
 | `recommendation_opened` | otevření doporučení po testu | |
 
@@ -54,6 +54,8 @@ Platí od 26. 11. 2026 (admin 2.1, fáze A1). Kód plánu je v `src/lib/mereni-p
 | `warmup_completed` | poslední otázka rozehřívačky (klient, jen přihlášený) | `tema`, `trida`, `spravne`, `celkem`, `sekund`, `chyby` (id pokažených otázek) |
 | `video_lesson_opened` | otevření videolekce po chybě | `lekce`, `tema`, `podtema` |
 | `feature_used` | herní funkce, nejvýš 1× denně na funkci a zařízení | `f` (truhla, šatník, obchůdek, boss, mise, pokojíček, sady, kalendář) |
+| `platba_otevrena` | založená platba ve Stripe (server, jen ostré platby) | `co` (pas / mesicne / online_test), `castka` (v haléřích), `platba` (ID), `prihlaska`. Kdo do hodiny nezaplatí, má nedokončenou platbu. |
+| `platba_napsano`, `platba_neresena`, `platba_upozorneno` | co se stalo s nedokončenou platbou: Karel napsal, odložil ji, odešlo upozornění na telefon | `platba` (ID) |
 | `email_sent` | odeslaný e-mail žákovi (server) | `e` (který e-mail) |
 | `email_status_received` | webhook Resendu | `typ` (delivered, bounced, complained, opened), `e` |
 | `email_unsubscribed` | odhlášení e-mailů | |

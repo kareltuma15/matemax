@@ -109,17 +109,22 @@ test.describe("nový admin (demo data)", () => {
     await expect(page).toHaveURL(/razeni=aktivita/);
   });
 
-  test("režim sdílení skryje jména a e-maily", async ({ page }) => {
+  test("režim sdílení skryje jména a e-maily", async ({ page, isMobile }) => {
     await page.goto("/admin/novy/zaci");
     await expect(page.getByTestId("a2-zak").first()).toBeVisible({ timeout: 30_000 });
+    // Na telefonu není postranní panel, přepínač je v nabídce Více
+    const sdileni = page.getByTestId(isMobile ? "a2-vice-jmena" : "a2-sdileni"), nabidka = page.getByRole("dialog", { name: "Další sekce" });
+    const otevri = async () => { if (isMobile && !(await nabidka.isVisible())) await page.getByTestId("a2-nav-vice").click(); };
+    const zavri = async () => { if (isMobile && (await nabidka.isVisible())) await page.locator(".a2-zavoj").click({ position: { x: 10, y: 10 } }); };
     // Při souběhu testů může klik přijít dřív, než se tlačítko oživí (hydratace): zkusit znovu, dokud není zapnuté.
     // Přepnutí jde přes server (tlačítko je mezitím zakázané), znovu klikat jen po jeho dokončení, ať se režim nevypne.
-    const sdileni = page.getByTestId("a2-sdileni");
     await expect(async () => {
+      await otevri();
       await expect(sdileni).toBeEnabled({ timeout: 15_000 });
       if ((await sdileni.getAttribute("aria-checked")) !== "true") await sdileni.click();
       await expect(sdileni).toHaveAttribute("aria-checked", "true", { timeout: 10_000 });
     }).toPass({ timeout: 45_000 });
+    await zavri();
     await expect(page.getByTestId("a2-zak").first()).toContainText(/Žák [A-Z]+/);
     const text = await page.locator("main").innerText();
     expect(text).not.toMatch(/@example\.invalid/);
@@ -127,8 +132,9 @@ test.describe("nový admin (demo data)", () => {
     await page.getByTestId("a2-zak").first().locator("a").first().click();
     await expect(page.getByTestId("a2-karta-hlavicka")).toContainText(/Žák [A-Z]+/);
     expect(await page.locator("main").innerText()).not.toMatch(/@example\.invalid/);
-    await page.getByTestId("a2-sdileni").click();
-    await expect(page.getByTestId("a2-sdileni")).toHaveAttribute("aria-checked", "false");
+    await otevri();
+    await sdileni.click();
+    await expect(sdileni).toHaveAttribute("aria-checked", "false");
   });
 
   test("hledání (Ctrl+K) najde žáka a otevře kartu", async ({ page }) => {

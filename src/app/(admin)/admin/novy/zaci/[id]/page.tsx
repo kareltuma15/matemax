@@ -26,6 +26,8 @@ import { DRUHY_SCHRANKY, kroky as krokyZpravy, nazevSablony, nazevStavu, platbyZ
 import { kdy } from "@/lib/admin2/cas";
 import { ZalozkaRodina, ZalozkaTesty, ZalozkaUceni } from "@/components/admin2/KartaUceni";
 import ZalozkaHexik from "@/components/admin2/ZalozkaHexik";
+import NeresitPlatbu from "@/components/admin2/NeresitPlatbu";
+import { nactiNedokoncene } from "@/lib/admin2/nedokoncene";
 import { nactiHexikZaka } from "@/lib/admin2/hexik-zak";
 
 /**
@@ -103,15 +105,16 @@ export default async function KartaZaka({ params, searchParams }: { params: P; s
     const zebricekSkryty = !!appMeta.zebricek_skryty;
     const prezdivka = prezdivkaUctu(id, meta);
     const zacal = zak.dny_celkem > 0 || !!zak.diagnostika;
-    const [zpr, testy, platby, odhad, hexik] = await Promise.all([
+    const [zpr, testy, platby, odhad, hexik, nedokoncene] = await Promise.all([
       zpravyZaka(z.k, id), nactiTesty(z.k, id), platbyZaka(z.k, id), zacal ? odhadZaka(z.k, zak) : null,
       rada === "hexik" ? nactiHexikZaka(z.k, id, vyber.trida, new Set(dnyZaka), dnes) : null,
+      vyloucen ? [] : nactiNedokoncene(z.zaci, z.k, id),
     ]);
     const zaklad = `/admin/novy/zaci/${id}`;
     const temata = osa.temata.filter((t) => t.n > 0).map((t) => ({ nazev: t.nazev, pct: Math.round((t.ok / t.n) * 100), n: t.n }));
     const noveOdZaka = zpr.schranka.filter((p) => p.stav === "nove").length;
     const hotovo = aktivace.filter((x) => x.ok).length;
-    const krok = vyloucen ? null : dalsiKrok(vyber, stav, !!osa.premiumVidel);
+    const krok = vyloucen ? null : dalsiKrok(vyber, stav, !!osa.premiumVidel, new Date(), nedokoncene[0] ?? null);
     const pocty = new Map<string, number>();
     for (const x of z.aktivita) if (x.user_id === id && x.druh !== "diagnostika") pocty.set(x.den, (pocty.get(x.den) ?? 0) + x.pocet);
 
@@ -152,7 +155,13 @@ export default async function KartaZaka({ params, searchParams }: { params: P; s
                   <div className="a2-radek" style={{ gap: 6, marginTop: 2 }}><TridaStitek t={vyber.trida} /><span className={`a2-stitek ${stav === "aktivni" ? "ok" : stav === "usina" ? "pozor" : stav === "novy" ? "" : "seda"}`}>{NAZEV_STAVU[stav]}</span></div>
                 </div>
               </div>
-              <PruhPremium zak={vyber} platby={platby} videl={osa.premiumVidel} />
+              {nedokoncene.map((n) => (
+                <div key={n.platba} className="a2-pruhpremium a2-nedokoncena" data-druh="pas" data-testid="a2-pruh-platba">
+                  <div style={{ minWidth: 0 }}><b>Nedokončená platba, {n.castka.toLocaleString("cs-CZ")}{"\u00a0"}Kč</b><span>{n.nazev}, {kdy(n.cas)}{n.napsano ? `. Napsáno ${kdy(n.napsano)}` : ""}</span></div>
+                  <NeresitPlatbu userId={id} platba={n.platba} demo={z.k.demo} />
+                </div>
+              ))}
+              <PruhPremium zak={vyber} platby={platby} videl={osa.premiumVidel ?? nedokoncene.find((n) => n.co !== "online_test")?.cas ?? null} />
               <p style={{ margin: 0, fontSize: 16, fontWeight: 600, lineHeight: 1.4 }} data-testid="a2-shrnuti">{vetaZaka(vyber, osa.nejslabsi?.nazev ?? null, dnes)}</p>
               <AkceZaka id={id} jmeno={zz.jmeno} trida={vyber.trida} premium={vyber.premium} premiumDo={vyber.premium_do} naostro={z.nastaveni.emailyNaostro} testovaci={!!appMeta.testovaci} deaktivovan={deaktivovan} zebricekSkryty={zebricekSkryty} prezdivka={(meta.prezdivka as string) ?? ""} demo={z.k.demo} otevrit={sp.akce === "email" ? "email" : sp.akce === "premium" ? "premium" : undefined} krok={krok} />
             </section>

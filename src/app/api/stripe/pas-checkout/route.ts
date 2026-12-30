@@ -3,6 +3,7 @@ import { stripe } from "@/lib/stripe";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { prihlasenyZak } from "@/lib/vysledky-server";
 import { PAS_DO_TEXT, cenaPasu, pasPlati, prodejPasu } from "@/lib/pas";
+import { zapisOtevrenouPlatbu } from "@/lib/platba-zahajena";
 
 /**
  * Stripe Checkout pro Pas do přijímaček (jednorázová platba, Premium do 30. 4. 2027).
@@ -50,6 +51,7 @@ export async function POST(req: Request) {
       metadata: { type: "pas", supabase_user_id: user.id, cena_kc: String(kc) },
       payment_intent_data: { metadata: { type: "pas", supabase_user_id: user.id } },
     });
+    await zapisOtevrenouPlatbu(supabaseAdmin, { userId: user.id, co: "pas", platba: session });
     return NextResponse.json({ url: session.url });
   } catch (err) {
     console.error("pas-checkout error:", err);

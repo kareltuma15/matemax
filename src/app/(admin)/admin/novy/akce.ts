@@ -16,6 +16,8 @@ import { sestavHtml, sestavText, esc, type ObsahEmailu } from "@/lib/emaily/sabl
 import { posliEmailZakovi } from "@/lib/emaily/odeslat";
 import { posliResend } from "@/lib/zpravy-log";
 import { pragueDateStr } from "@/lib/date";
+import { nactiNedokoncene, type Nedokoncena } from "@/lib/admin2/nedokoncene";
+import { nactiZaky } from "@/lib/admin2/data";
 import { chybaPrezdivky } from "@/lib/prezdivka";
 import { smazUcetKompletne } from "@/lib/smazani-uctu";
 
@@ -201,28 +203,53 @@ export async function posliSablonu(userIds: string[], sablona: EmailZaka, potvrz
   return { rezim: "ostry", odeslano, preskoceno, chyby, zprava: `Odesláno ${odeslano}, přeskočeno ${preskoceno} (odhlášení nebo bez e-mailu), chyby ${chyby}.` };
 }
 
-/** Vlastní text žákovi. V testovacím režimu přijde na adresu admina. */
-export async function posliVlastni(userId: string, predmet: string, text: string, potvrzeno: boolean): Promise<VysledekOdeslani> {
+/** Nedokončená platba žáka podle ID; jinou než jeho vlastní nejde použít. */
+async function nedokoncenaZaka(userId: string, platba: string): Promise<Nedokoncena | null> {
+  const zaci = (await nactiZaky({ demo: false, sdileni: false })).filter((z) => z.id === userId);
+  return (await nactiNedokoncene(zaci, { demo: false }, userId)).find((n) => n.platba === platba) ?? null;
+}
+
+/** Schová nedokončenou platbu z Dnes i karty žáka, dokud ji žák neotevře znovu. */
+export async function neresitPlatbu(userId: string, platba: string): Promise<void> {
+  await vyzadujAdmina();
+  if (await jeE2e()) return;
+  const n = await nedokoncenaZaka(kontrolaId(userId), platba);
+  if (!n) throw new Error("Platba už je vyřízená.");
+  const { error } = await db().from("analytics_events").insert({ user_id: userId, event_name: "platba_neresena", properties: { platba: n.platba } });
+  if (error) throw new Error("Nepodařilo se uložit.");
+  refresh();
+}
+
+/**
+ * Vlastní text žákovi. V testovacím režimu přijde na adresu admina. S ID nedokončené platby jde u přihlášky na online
+ * test rodiči a k platbě se zapíše, že je napsáno. Kdo mezitím zaplatil, tomu se neposílá.
+ */
+export async function posliVlastni(userId: string, predmet: string, text: string, potvrzeno: boolean, platba?: string): Promise<VysledekOdeslani> {
   const admin = await vyzadujAdmina();
   if (await jeE2e()) return undefined as never; // testy s demo daty nic nezapisují
   const n = await nactiNastaveni();
   kontrolaId(userId);
   const p = predmet.trim().slice(0, 120), t = text.trim().slice(0, 4000);
   if (!p || !t) throw new Error("Vyplň předmět a text.");
-  const obsah: ObsahEmailu = { predmet: p, pre: t.slice(0, 90), nadpis: p, odstavce: t.split(/\n{2,}/).map((x) => esc(x).replace(/\n/g, "<br>")), img: "uvitani", pata: "Píše ti Karel z MateMaxu. Na e-mail můžeš rovnou odpovědět." };
+  const nd = platba ? await nedokoncenaZaka(userId, platba) : null;
+  if (platba && !nd) throw new Error("Platba je mezitím vyřízená, nic se neposlalo.");
+  const obsah: ObsahEmailu = { predmet: p, pre: t.slice(0, 90), nadpis: p, odstavce: t.split(/\n{2,}/).map((x) => esc(x).replace(/\n/g, "<br>")), img: "uvitani", pata: nd?.rodic ? "Píše vám Karel Tůma z MateMaxu. Na e-mail můžete rovnou odpovědět." : "Píše ti Karel z MateMaxu. Na e-mail můžeš rovnou odpovědět." };
   if (!n.emailyNaostro) {
-    const ok = await posliTest(admin.email!, obsah, "1 žáka");
+    const ok = await posliTest(admin.email!, obsah, nd?.rodic ? "rodiče" : "1 žáka");
     await zapisAudit({ adminId: admin.id, akce: "email_odeslan_rucne", cilUserId: userId, detail: { vlastni: true, rezim: "test" } });
     return { rezim: "test", odeslano: ok ? 1 : 0, preskoceno: 0, chyby: ok ? 0 : 1, zprava: ok ? "Testovací režim: e-mail přišel na tvou adresu, žákovi nic neodešlo." : "E-mail se nepodařilo odeslat." };
   }
   if (!potvrzeno) throw new Error("Potvrď odeslání.");
   const { data } = await db().auth.admin.getUserById(userId);
-  if (!data.user?.email) throw new Error("Žák nemá e-mail.");
+  let komu = data.user?.email ?? null;
+  if (nd?.rodic && nd.prihlaska) { const { data: en } = await db().from("online_test_enrollments").select("rodic_email").eq("id", nd.prihlaska).eq("user_id", userId).maybeSingle(); komu = (en?.rodic_email as string | null) ?? null; }
+  if (!komu) throw new Error(nd?.rodic ? "V přihlášce chybí e-mail rodiče." : "Žák nemá e-mail.");
   const { posliEmail } = await import("@/lib/emaily/rodice");
   const { odkazyUctu } = await import("@/lib/emaily/odeslat");
-  const ok = await posliEmail(data.user.email, obsah, "vlastni_admin", odkazyUctu(userId), { userId });
-  await zapisAudit({ adminId: admin.id, akce: "email_odeslan_rucne", cilUserId: userId, detail: { vlastni: true, rezim: "ostry" }, vysledek: ok ? "ok" : "chyba" });
-  return { rezim: "ostry", odeslano: ok ? 1 : 0, preskoceno: 0, chyby: ok ? 0 : 1, zprava: ok ? "Odesláno žákovi." : "E-mail se nepodařilo odeslat." };
+  const ok = await posliEmail(komu, obsah, nd ? "platba_dotaz" : "vlastni_admin", nd?.rodic ? {} : odkazyUctu(userId), { userId });
+  if (ok && nd) { await db().from("analytics_events").insert({ user_id: userId, event_name: "platba_napsano", properties: { platba: nd.platba } }); refresh(); }
+  await zapisAudit({ adminId: admin.id, akce: "email_odeslan_rucne", cilUserId: userId, detail: { vlastni: true, rezim: "ostry", ...(nd ? { platba: true } : {}) }, vysledek: ok ? "ok" : "chyba" });
+  return { rezim: "ostry", odeslano: ok ? 1 : 0, preskoceno: 0, chyby: ok ? 0 : 1, zprava: ok ? (nd?.rodic ? "Odesláno rodiči." : "Odesláno žákovi.") : "E-mail se nepodařilo odeslat." };
 }
 
 // ── Správa účtu žáka ──

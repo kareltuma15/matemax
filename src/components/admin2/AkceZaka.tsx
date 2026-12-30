@@ -25,6 +25,8 @@ export default function AkceZaka({ id, jmeno, trida, premium, premiumDo, naostro
   const [sablona, setSablona] = useState<EmailZaka>("nezacal");
   const [predmet, setPredmet] = useState("");
   const [text, setText] = useState("");
+  // Zpráva k nedokončené platbě (u online testu jde rodiči)
+  const [kPlatbe, setKPlatbe] = useState<{ id: string; rodic: boolean } | null>(null);
   const [potvrzeno, setPotvrzeno] = useState(false);
   const [doKdy, setDoKdy] = useState(premiumDo?.slice(0, 10) ?? "");
   const [poznamka, setPoznamka] = useState("");
@@ -38,7 +40,7 @@ export default function AkceZaka({ id, jmeno, trida, premium, premiumDo, naostro
     catch (e) { toast({ text: e instanceof Error ? e.message : "Akce se nepovedla" }); }
   });
   const napis = (k: DalsiKrok | null) => {
-    setDruh(k?.text ? "vlastni" : "sablona"); setSablona(k?.sablona ?? "nezacal"); setPredmet(k?.predmet ?? ""); setText(k?.text ?? ""); setPotvrzeno(false); setOkno("email");
+    setDruh(k?.text ? "vlastni" : "sablona"); setSablona(k?.sablona ?? "nezacal"); setPredmet(k?.predmet ?? ""); setText(k?.text ?? ""); setKPlatbe(k?.platba ? { id: k.platba, rodic: !!k.rodic } : null); setPotvrzeno(false); setOkno("email");
   };
   const zavrit = () => { setOkno(null); setPotvrzeno(false); };
 
@@ -53,19 +55,19 @@ export default function AkceZaka({ id, jmeno, trida, premium, premiumDo, naostro
 
       {okno && <div className="a2-okno-zavoj" onClick={zavrit} />}
       {okno === "email" && (
-        <form className="a2-okno" role="dialog" aria-modal="true" onSubmit={(e) => { e.preventDefault(); proved(async () => { const r = druh === "sablona" ? await A.posliSablonu([id], sablona, potvrzeno) : await A.posliVlastni(id, predmet, text, potvrzeno); toast({ text: r.zprava }); }, naostro ? "Odesláno" : "Test odeslán na tvou adresu"); }}>
+        <form className="a2-okno" role="dialog" aria-modal="true" onSubmit={(e) => { e.preventDefault(); proved(async () => { const r = druh === "sablona" ? await A.posliSablonu([id], sablona, potvrzeno) : await A.posliVlastni(id, predmet, text, potvrzeno, kPlatbe?.id); toast({ text: r.zprava }); }, naostro ? "Odesláno" : "Test odeslán na tvou adresu"); }}>
           <b>E-mail pro {jmeno}</b>
-          <div className="a2-cipy"><button type="button" className="a2-cip" aria-pressed={druh === "sablona"} onClick={() => setDruh("sablona")}>Šablona</button><button type="button" className="a2-cip" aria-pressed={druh === "vlastni"} onClick={() => setDruh("vlastni")}>Vlastní text</button></div>
+          {kPlatbe ? <span className="a2-s" data-testid="a2-komu">{kPlatbe.rodic ? "Jde na e-mail rodiče z přihlášky na test." : "Jde na e-mail účtu."}</span> : <div className="a2-cipy"><button type="button" className="a2-cip" aria-pressed={druh === "sablona"} onClick={() => setDruh("sablona")}>Šablona</button><button type="button" className="a2-cip" aria-pressed={druh === "vlastni"} onClick={() => setDruh("vlastni")}>Vlastní text</button></div>}
           {druh === "sablona" ? (
             <label className="a2-pole">Šablona<select id="karta-sablona" value={sablona} onChange={(e) => setSablona(e.target.value as EmailZaka)}>{SABLONY.map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></label>
           ) : (
             <>
               <label className="a2-pole">Předmět<input type="text" id="karta-predmet" value={predmet} onChange={(e) => setPredmet(e.target.value)} maxLength={120} required /></label>
-              <label className="a2-pole">Text (žákovi tykej)<textarea id="karta-text" value={text} onChange={(e) => setText(e.target.value)} maxLength={4000} required /></label>
+              <label className="a2-pole">{kPlatbe?.rodic ? "Text (rodiči vykej)" : "Text (žákovi tykej)"}<textarea id="karta-text" style={kPlatbe ? { minHeight: 262 } : undefined} value={text} onChange={(e) => setText(e.target.value)} maxLength={4000} required /></label>
             </>
           )}
-          {naostro ? <label className="a2-check"><input type="checkbox" checked={potvrzeno} onChange={(e) => setPotvrzeno(e.target.checked)} /><span><b>Ostrý režim:</b> odeslat žákovi. Nejde vzít zpět.</span></label>
-            : <span className="a2-s">Testovací režim: přijde na tvou adresu s „TEST“ v předmětu, žákovi nic. Ostrý režim zapneš v Systému → Nastavení.</span>}
+          {naostro ? <label className="a2-check"><input type="checkbox" checked={potvrzeno} onChange={(e) => setPotvrzeno(e.target.checked)} /><span><b>Ostrý režim:</b> odeslat {kPlatbe?.rodic ? "rodiči" : "žákovi"}. Nejde vzít zpět.</span></label>
+            : <span className="a2-s">Testovací režim: přijde na tvou adresu s „TEST“ v předmětu, {kPlatbe?.rodic ? "rodiči" : "žákovi"} nic. Ostrý režim zapneš v Systému → Nastavení.</span>}
           <div className="a2-radek"><button type="submit" className="a2-btn" disabled={pending || (naostro && !potvrzeno)}>{naostro ? "Odeslat" : "Poslat test"}</button><button type="button" className="a2-btn a2-sek" onClick={zavrit}>Zrušit</button></div>
         </form>
       )}
