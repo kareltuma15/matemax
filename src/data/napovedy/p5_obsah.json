@@ -176,5 +176,348 @@
    "ok": "Celkem 16 čtverečků bez 4 uprostřed.",
    "chyba": "Rohové čtverečky nezapočítej dvakrát."
   }
+ },
+ "P5_SIT_01": {
+  "kam": "Doplň si trojúhelník na celý obdélník. Jakou jeho část zabírá?",
+  "svit": [
+   "tmavý trojúhelník"
+  ],
+  "zkus": {
+   "otazka": "Trojúhelník je polovina obdélníku ze 6 čtverečků. Kolik má čtverečků?",
+   "moznosti": [
+    "3",
+    "6",
+    "12"
+   ],
+   "spravna": 0,
+   "ok": "6 : 2 = 3.",
+   "chyba": "Polovina ze 6 jsou 3."
+  }
+ },
+ "P5_SIT_02": {
+  "kam": "Počítej jen strany na okraji, ne čtverečky.",
+  "svit": [
+   "obvod kříže"
+  ],
+  "zkus": {
+   "otazka": "Dva čtverečky se stranou 1 cm leží vedle sebe. Jaký mají dohromady obvod?",
+   "moznosti": [
+    "8 cm",
+    "6 cm",
+    "2 cm"
+   ],
+   "spravna": 1,
+   "ok": "Společná strana je uvnitř, na okraji zbylo 6 stran.",
+   "chyba": "Strana mezi čtverečky na okraji neleží."
+  }
+ },
+ "P5_SIT_03": {
+  "kam": "Pozor na velikost čtverečku. Kolik centimetrů měří strana obdélníku?",
+  "svit": [
+   "stranu 5 cm"
+  ],
+  "zkus": {
+   "otazka": "Čtvereček má stranu 3 cm. Kolik měří úsečka dlouhá 4 čtverečky?",
+   "moznosti": [
+    "4 cm",
+    "7 cm",
+    "12 cm"
+   ],
+   "spravna": 2,
+   "ok": "4 · 3 = 12.",
+   "chyba": "Každý ze 4 dílků měří 3 cm."
+  }
+ },
+ "P5_SIT_04": {
+  "kam": "Rozděl trojúhelník svislou čárou z horního vrcholu na dva menší.",
+  "svit": [
+   "tmavý trojúhelník"
+  ],
+  "zkus": {
+   "otazka": "Trojúhelník jsme rozdělili na poloviny obdélníků se 6 a 10 čtverečky. Kolik má čtverečků?",
+   "moznosti": [
+    "8",
+    "16",
+    "5"
+   ],
+   "spravna": 0,
+   "ok": "3 + 5 = 8.",
+   "chyba": "Z každého obdélníku vezmi polovinu."
+  }
+ },
+ "P5_SIT_05": {
+  "kam": "Rozděl kosočtverec na čtyři stejné trojúhelníky a jeden spočítej.",
+  "svit": [
+   "tmavý kosočtverec"
+  ],
+  "zkus": {
+   "otazka": "Obrazec se skládá ze 4 stejných trojúhelníků, každý má 3 čtverečky. Kolik má obrazec?",
+   "moznosti": [
+    "7",
+    "12",
+    "6"
+   ],
+   "spravna": 1,
+   "ok": "4 · 3 = 12.",
+   "chyba": "Vynásob počet trojúhelníků."
+  }
+ },
+ "P5_SIT_06": {
+  "kam": "Na jaké dva jednoduché obrazce šipku rozdělíš?",
+  "svit": [
+   "tmavá šipka"
+  ],
+  "zkus": {
+   "otazka": "Domeček je čtverec z 9 čtverečků a střecha ze 3 čtverečků. Kolik má dohromady?",
+   "moznosti": [
+    "27",
+    "6",
+    "12"
+   ],
+   "spravna": 2,
+   "ok": "9 + 3 = 12.",
+   "chyba": "Obsahy částí se sčítají."
+  }
+ },
+ "P5_SIT_07": {
+  "kam": "Nejdřív zjisti, kolik čtverečků je třetina celé sítě.",
+  "svit": [
+   "přesně třetina"
+  ],
+  "zkus": {
+   "otazka": "Síť má 20 čtverečků. Kolik je čtvrtina?",
+   "moznosti": [
+    "5",
+    "4",
+    "16"
+   ],
+   "spravna": 0,
+   "ok": "20 : 4 = 5.",
+   "chyba": "Čtvrtina znamená rozdělit na 4 stejné části."
+  }
+ },
+ "P5_SIT_08": {
+  "kam": "Obsah mají všechny stejný, obvod ne. Obejdi prstem každý okraj zvlášť.",
+  "svit": [
+   "6 čtverečků"
+  ],
+  "zkus": {
+   "otazka": "Obdélník má strany 5 cm a 1 cm. Jaký má obvod?",
+   "moznosti": [
+    "6 cm",
+    "12 cm",
+    "5 cm"
+   ],
+   "spravna": 1,
+   "ok": "5 + 1 + 5 + 1 = 12.",
+   "chyba": "Sečti všechny čtyři strany."
+  }
+ },
+ "P5_SIT_09": {
+  "kam": "Kolik stran čtverečku leží na okraji obdélníku?",
+  "svit": [
+   "obvod je 64 cm"
+  ],
+  "zkus": {
+   "otazka": "Čtverec ze čtyř čtverečků má na okraji 8 stran čtverečku a obvod 24 cm. Kolik měří strana čtverečku?",
+   "moznosti": [
+    "6 cm",
+    "8 cm",
+    "3 cm"
+   ],
+   "spravna": 2,
+   "ok": "24 : 8 = 3.",
+   "chyba": "Obvod rozděl na 8 stejných stran."
+  }
+ },
+ "P5_SIT_10": {
+  "kam": "Jaký obsah má jeden čtvereček?",
+  "svit": [
+   "63 cm²"
+  ],
+  "zkus": {
+   "otazka": "Pět čtverečků má obsah 20 cm². Jaký obsah má jeden?",
+   "moznosti": [
+    "4 cm²",
+    "15 cm²",
+    "5 cm²"
+   ],
+   "spravna": 0,
+   "ok": "20 : 5 = 4.",
+   "chyba": "Obsah rozděl na 5 stejných čtverečků."
+  }
+ },
+ "P5_SIT_11": {
+  "kam": "Co je snazší: počítat tmavou část po kouskách, nebo odečíst, co chybí?",
+  "svit": [
+   "vystřihli trojúhelník"
+  ],
+  "zkus": {
+   "otazka": "Papír má 20 čtverečků, vystřihneme 3 a pak ještě 2. Kolik zbyde?",
+   "moznosti": [
+    "17",
+    "15",
+    "25"
+   ],
+   "spravna": 1,
+   "ok": "20 − 3 − 2 = 15.",
+   "chyba": "Odečti obě vystřižené části."
+  }
+ },
+ "P5_SIT_12": {
+  "kam": "Velikost čtverečku neznáš a nepotřebuješ. Porovnávej jen počty čtverečků.",
+  "svit": [
+   "obrazce A, B a C"
+  ],
+  "zkus": {
+   "otazka": "Obrazec má 9 čtverečků. Kolik má obrazec o třetinu menší?",
+   "moznosti": [
+    "3",
+    "12",
+    "6"
+   ],
+   "spravna": 2,
+   "ok": "Třetina z 9 je 3 a 9 − 3 = 6.",
+   "chyba": "Tři čtverečky je ta třetina, kterou odečteš."
+  }
+ },
+ "P5_SIT_13": {
+  "kam": "Spočítej strany čtverečku na okraji obou obrazců. Kolika stranám odpovídá 12 cm?",
+  "svit": [
+   "o 12 cm větší"
+  ],
+  "zkus": {
+   "otazka": "Jeden okraj má 10 stran čtverečku, druhý 8. Liší se o 6 cm. Kolik měří strana?",
+   "moznosti": [
+    "3 cm",
+    "6 cm",
+    "2 cm"
+   ],
+   "spravna": 0,
+   "ok": "Rozdíl jsou 2 strany a 6 : 2 = 3.",
+   "chyba": "Rozdíl v centimetrech rozděl na rozdíl počtu stran."
+  }
+ },
+ "P5_SIT_14": {
+  "kam": "Ke každému obrazci si napiš počet čtverečků. Obvod počítej zvlášť.",
+  "svit": [
+   "šest obrazců"
+  ],
+  "zkus": {
+   "otazka": "Obrazec má 5 čtverečků v jedné řadě. Kolik stran čtverečku je na okraji?",
+   "moznosti": [
+    "10",
+    "12",
+    "20"
+   ],
+   "spravna": 1,
+   "ok": "Nahoře 5, dole 5 a po stranách 1 + 1.",
+   "chyba": "Nezapomeň na obě krátké strany."
+  }
+ },
+ "P5_SIT_15": {
+  "kam": "Nakresli si, co vznikne z jednoho čtverečku, když jsou jeho strany dvakrát delší.",
+  "svit": [
+   "dvakrát delší"
+  ],
+  "zkus": {
+   "otazka": "Čtverec má stranu 1 cm. Kolikrát větší obsah má čtverec se stranou 3 cm?",
+   "moznosti": [
+    "3krát",
+    "6krát",
+    "9krát"
+   ],
+   "spravna": 2,
+   "ok": "3 · 3 = 9 čtverečků.",
+   "chyba": "Větší čtverec má 3 řady po 3 čtverečcích."
+  }
+ },
+ "P5_SIT_16": {
+  "kam": "Nejdřív obsah trojúhelníku. Obdélník pak skládej po řadách ze 2 čtverečků.",
+  "svit": [
+   "široký 2 cm",
+   "stejný obsah"
+  ],
+  "zkus": {
+   "otazka": "Obdélník má obsah 15 cm² a je široký 3 cm. Jak je dlouhý?",
+   "moznosti": [
+    "5 cm",
+    "12 cm",
+    "45 cm"
+   ],
+   "spravna": 0,
+   "ok": "15 : 3 = 5.",
+   "chyba": "Kolik řad po 3 čtverečcích dá 15?"
+  }
+ },
+ "P5_SIT_17": {
+  "kam": "Vyzkoušej různá místa: zvenku, v mezeře nahoře a v mezeře dole. Které strany zmizí a které přibudou?",
+  "svit": [
+   "aspoň jednu celou stranu"
+  ],
+  "zkus": {
+   "otazka": "Ke čtverečku se stranou 1 cm přiložíš druhý stejný. O kolik se zvětší obvod?",
+   "moznosti": [
+    "o 4 cm",
+    "o 2 cm",
+    "o 3 cm"
+   ],
+   "spravna": 1,
+   "ok": "Jedna strana zmizí a 3 přibudou, 4 + 2 = 6.",
+   "chyba": "Společná strana už na okraji neleží."
+  }
+ },
+ "P5_SIT_18": {
+  "kam": "Část B se počítá těžko. Které dvě části spočítáš snadno?",
+  "svit": [
+   "obsahem 144 cm²",
+   "tři části"
+  ],
+  "zkus": {
+   "otazka": "Obdélník má 20 čtverečků. Dva trojúhelníky v něm mají 5 a 8. Kolik zbývá?",
+   "moznosti": [
+    "13",
+    "33",
+    "7"
+   ],
+   "spravna": 2,
+   "ok": "20 − 5 − 8 = 7.",
+   "chyba": "Odečti oba trojúhelníky."
+  }
+ },
+ "P5_SIT_19": {
+  "kam": "Doplň trojúhelník vpravo na větší, který je polovina obdélníku. Co jsi přidal, zase odečti.",
+  "svit": [
+   "tmavý trojúhelník"
+  ],
+  "zkus": {
+   "otazka": "Obdélník má 30 čtverečků, tmavých je 6. Jaká je to část?",
+   "moznosti": [
+    "pětina",
+    "šestina",
+    "třetina"
+   ],
+   "spravna": 0,
+   "ok": "30 : 5 = 6.",
+   "chyba": "Kolikrát se 6 vejde do 30?"
+  }
+ },
+ "P5_SIT_20": {
+  "kam": "Najdi oba čtverce 4 krát 4. Která část patří oběma?",
+  "svit": [
+   "Dva stejné čtverce",
+   "překrývají"
+  ],
+  "zkus": {
+   "otazka": "Dva papíry po 10 čtverečcích se překrývají ve 3. Kolik čtverečků zakryjí?",
+   "moznosti": [
+    "20",
+    "17",
+    "14"
+   ],
+   "spravna": 1,
+   "ok": "10 + 10 − 3 = 17.",
+   "chyba": "Společné čtverečky odečti jen jednou."
+  }
  }
 }

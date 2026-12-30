@@ -8,13 +8,13 @@ import { cesky, dilku, sestavDilky, type Dil, type KrokDilku, type Stav, type Za
 
 type Otazka = NonNullable<KrokDilku["otazka"]>;
 const N = (n: number, t?: string): Dil[] => Array.from({ length: n }, () => (t ? { t } : {}));
-type Zbytek = Pick<ZadaniScenare, "ptaSe" | "odpoved" | "zkouska" | "pozor" | "vyber">;
+type Zbytek = Pick<ZadaniScenare, "ptaSe" | "odpoved" | "zkouska" | "pozor" | "vyber" | "viceOtazek">;
 const sedi = (vypocet: string, proc = "sedí"): RadekPlatna => ({ vypocet, poznamka: proc });
 
 // ───── 1. Násobek: „čtyřikrát starší, dohromady 50“, „pětkrát tolik, o 720 dražší“, „o polovinu víc“ ─────
 interface Nasobek extends Zbytek {
   jmena: string[];
-  /** Počet dílků v řádcích, nejdelší poslední. */
+  /** Počet dílků v řádcích; u rozdílu a známého řádku je nejdelší poslední. */
   d: number[];
   /** Co je známé: součet všech řádků, rozdíl posledního a prvního, nebo celý poslední řádek. */
   zname: "soucet" | "rozdil" | "radek";
@@ -44,7 +44,7 @@ function nasobek(u: Nasobek): Scenar {
   ];
   if (u.krat) kroky.push({ text: u.krat, pocet: { l: `${k} · ${cesky(v)}`, v: k * v, kde: { rady: rady(cesky(v)), ptame: u.ptame }, po: { rady: rady(cesky(v)), ptame: u.ptame } } });
   kroky.push(...(u.potom ?? []));
-  return sestavDilky({ ...u, nazev: "Dílky", plan: { jmena: u.jmena, sirka: last }, kroky, rada: "Zkontroluj, kolik dílků patří ke známému číslu a na co se úloha ptá." });
+  return sestavDilky({ ...u, nazev: "Dílky", plan: { jmena: u.jmena, sirka: Math.max(...u.d) }, kroky, rada: "Zkontroluj, kolik dílků patří ke známému číslu a na co se úloha ptá." });
 }
 
 // ───── 2. O kolik víc a dohromady: „dohromady 340, hruška o 40 víc“ ─────
@@ -379,6 +379,206 @@ const SCENARE: Record<string, () => Scenar> = {
       rada: "Zjisti, kolik váží polovina čaje, a odečti ji od druhého vážení.", pozor: "950 není prázdná konvice, je v ní ještě polovina čaje.",
     });
   },
+  // ── leden 2027: podtéma Úlohy na dílky ──
+  P5_DIL_01: () => nasobek({
+    jmena: ["Volejbalové", "Fotbalové"], d: [1, 3], zname: "soucet", c: 24, ptame: 0,
+    prvni: { text: "Fotbalových míčů je třikrát víc než volejbalových.", otazka: ["Kterých míčů je méně?", ["volejbalových", "fotbalových", "je jich stejně"], "Volejbalové míče budou jeden dílek.", "Fotbalových je víc. Jeden dílek budou volejbalové."] },
+    dalsi: [{ text: "Kdyby volejbalových bylo 5, fotbalových by bylo 3 · 5 = 15.", otazka: ["Kolik dílků budou fotbalové?", ["3", "4", "2"], "Třikrát víc jsou 3 stejné dílky.", "Třikrát víc jsou přesně 3 stejné dílky."] }],
+    pocitam: { text: "Na hřišti je 24 míčů. To jsou oba řádky.", otazka: ["Kolik je to dílků?", ["4", "3", "24"], "1 + 3 = 4.", "Patří sem i dílek za volejbalové míče: 1 + 3 = 4."] },
+    jeden: "Čtyři stejné dílky jsou 24 míčů. Jeden dílek jsou volejbalové míče.", ptaSe: "Kolik jich je?", odpoved: "Volejbalových míčů je 6.",
+    zkouska: [sedi("3 · 6 = 18", "fotbalové, třikrát víc"), sedi("6 + 18 = 24", "dohromady, sedí")], pozor: "Nestačí vydělit 24 třemi. Ke třem dílkům patří ještě dílek za volejbalové míče.",
+  }),
+  P5_DIL_02: () => nasobek({
+    jmena: ["Červená", "Modrá"], d: [1, 4], zname: "rozdil", c: 15, ptame: 0,
+    prvni: { text: "Modrá stuha je čtyřikrát delší než červená.", otazka: ["Která stuha je kratší?", ["červená", "modrá", "jsou stejné"], "Červená stuha bude jeden dílek.", "Modrá je delší. Jeden dílek bude červená."] },
+    dalsi: [{ text: "Kdyby červená měřila 2 metry, modrá by měřila 4 · 2 = 8 metrů.", otazka: ["Kolik dílků bude modrá stuha?", ["4", "5", "3"], "Čtyřikrát delší jsou 4 stejné dílky.", "Čtyřikrát delší jsou přesně 4 stejné dílky."] }],
+    pocitam: { text: "Modrá je delší o 15 metrů. To je kus, o který spodní řádek přečnívá.", otazka: ["Kolik je to dílků?", ["3", "4", "5"], "4 − 1 = 3. Jeden dílek mají obě stejný.", "Jeden dílek mají obě stuhy stejný. Navíc jsou 4 − 1 = 3 dílky."] },
+    jeden: "Tři stejné dílky jsou 15 metrů. Jeden dílek je červená stuha.", ptaSe: "Kolik metrů měří?", odpoved: "Červená stuha měří 5 metrů.",
+    zkouska: [sedi("4 · 5 = 20", "modrá, čtyřikrát delší"), sedi("20 − 5 = 15", "o 15 metrů delší, sedí")], pozor: "15 metrů není délka modré stuhy, je to rozdíl. Patří ke 3 dílkům, ne ke 4.",
+  }),
+  P5_DIL_03: () => nasobek({
+    jmena: ["Malý", "Velký"], d: [1, 3], zname: "radek", c: 12, ptame: 0,
+    prvni: { text: "Do velkého kbelíku se vejde třikrát víc než do malého.", otazka: ["Který kbelík bude jeden dílek?", ["malý", "velký", "oba"], "Do malého se vejde méně, bude jeden dílek.", "Začínáme tím, čeho je méně. Jeden dílek bude malý kbelík."] },
+    dalsi: [{ text: "Kdyby se do malého vešly 2 litry, do velkého by se vešlo 3 · 2 = 6.", otazka: ["Kolik dílků bude velký kbelík?", ["3", "4", "2"], "Třikrát víc jsou 3 stejné dílky.", "Třikrát víc jsou přesně 3 stejné dílky."] }],
+    pocitam: { text: "Do velkého kbelíku se vejde 12 litrů.", otazka: ["Kolik dílků je 12 litrů?", ["3", "4", "1"], "12 litrů je jen velký kbelík, ten má 3 dílky.", "12 litrů je jen velký kbelík, a ten má 3 dílky."] },
+    jeden: "Tři stejné dílky jsou 12 litrů. Jeden dílek je malý kbelík.",
+    potom: [{ text: "Do malého kbelíku se vejdou 4 litry a do velkého 12.", pocet: { l: "4 + 12", v: 16, kde: { rady: [N(1, "4"), N(3, "4")], celek: true }, po: { rady: [N(1, "4"), N(3, "4")], celek: true } } }],
+    ptaSe: "Kolik litrů se vejde do obou dohromady?", odpoved: "Do obou kbelíků se vejde 16 litrů.",
+    zkouska: [sedi("3 · 4 = 12", "velký, třikrát víc, sedí")], pozor: "Slovo třikrát tady nevede k násobení. 12 litrů už je ten větší kbelík, malý má méně.",
+  }),
+  P5_DIL_04: () => nasobek({
+    jmena: ["Adam", "Bára", "Cyril"], d: [1, 1, 2], zname: "soucet", c: 40, ptame: 2,
+    prvni: { text: "Adam a Bára mají stejně, Cyril má víc.", otazka: ["Kdo bude jeden dílek?", ["Adam", "Cyril", "všichni dohromady"], "Adamovy kaštany budou jeden dílek.", "Začínáme tím, kdo má méně. Jeden dílek bude Adam."] },
+    dalsi: [
+      { text: "Bára má stejně jako Adam.", otazka: ["Kolik dílků bude mít Bára?", ["1", "2", "3"], "Stejně, tedy také 1 dílek.", "Má stejně jako Adam, tedy také jen 1 dílek."] },
+      { text: "Cyril má dvakrát víc než Adam.", otazka: ["Kolik dílků bude mít Cyril?", ["2", "3", "4"], "Dvakrát víc jsou 2 dílky.", "Porovnáváme jen s Adamem, ne s oběma. Jsou to 2 dílky."] },
+    ],
+    pocitam: { text: "Všichni tři nasbírali 40 kaštanů.", otazka: ["Kolik je to dílků?", ["4", "3", "2"], "1 + 1 + 2 = 4.", "Počítají se všechny tři řádky: 1 + 1 + 2 = 4."] },
+    jeden: "Čtyři stejné dílky jsou 40 kaštanů. Spočítáme jeden.", krat: "Cyril má 2 dílky po 10 kaštanech.", ptaSe: "Kolik kaštanů má Cyril?", odpoved: "Cyril má 20 kaštanů.",
+    zkouska: [sedi("10 + 10 + 20 = 40", "dohromady, sedí")], pozor: "Jeden dílek je Adam. Úloha se ptá na Cyrila, ten má dílky dva.",
+  }),
+  P5_DIL_05: () => nasobek({
+    jmena: ["Kratší", "Delší"], d: [1, 2], zname: "soucet", c: 27, ptame: 1,
+    prvni: { text: "Jeden kus provazu je dvakrát delší než druhý.", otazka: ["Který kus bude jeden dílek?", ["kratší", "delší", "celý provaz"], "Kratší kus bude jeden dílek.", "Začínáme tím, čeho je méně. Jeden dílek bude kratší kus."] },
+    dalsi: [{ text: "Kdyby kratší měřil 4 metry, delší by měřil 8.", otazka: ["Kolik dílků bude delší kus?", ["2", "3", "1"], "Dvakrát delší jsou 2 stejné dílky.", "Dvakrát delší jsou přesně 2 stejné dílky."] }],
+    pocitam: { text: "Celý provaz měří 27 metrů.", otazka: ["Kolik je to dílků?", ["3", "2", "4"], "1 + 2 = 3.", "Celý provaz jsou oba kusy: 1 + 2 = 3 dílky."] },
+    jeden: "Tři stejné dílky jsou 27 metrů. Spočítáme jeden.", krat: "Delší kus má 2 dílky po 9 metrech.", ptaSe: "Kolik metrů měří?", odpoved: "Delší kus měří 18 metrů.",
+    zkouska: [sedi("9 + 18 = 27", "celý provaz, sedí")], pozor: "Dva kusy nejsou stejné, proto provaz nepůlíme. Jsou to tři stejné dílky.",
+  }),
+  P5_DIL_06: () => nasobek({
+    jmena: ["Ota", "Nela"], d: [2, 3], zname: "soucet", c: 45, ptame: 1,
+    prvni: { text: "Nela má o polovinu víc známek než Ota.", otazka: ["Z čeho se bere ta polovina?", ["z Otových známek", "z Neliných známek", "ze všech známek"], "Otovy známky rozdělíme na dvě poloviny, to jsou 2 dílky.", "Porovnáváme s Otou, proto půlíme jeho známky. Budou to 2 dílky."] },
+    dalsi: [{ text: "Kdyby Ota měl 10 známek, Nela by měla 10 + 5 = 15.", otazka: ["Kolik dílků bude mít Nela?", ["3", "4", "1"], "Stejně jako Ota a ještě polovina: 2 + 1 = 3.", "Stejně jako Ota jsou 2 dílky a polovina navíc je 1 dílek: 2 + 1 = 3."] }],
+    pocitam: { text: "Dohromady mají 45 známek.", otazka: ["Kolik je to dílků?", ["5", "3", "2"], "2 + 3 = 5.", "Počítají se oba řádky: 2 + 3 = 5 dílků."] },
+    jeden: "Pět stejných dílků je 45 známek. Spočítáme jeden.", krat: "Nela má 3 dílky po 9 známkách.", ptaSe: "Kolik známek má Nela?", odpoved: "Nela má 27 známek.",
+    zkouska: [sedi("2 · 9 = 18", "Ota"), sedi("18 + 9 = 27", "o polovinu víc"), sedi("18 + 27 = 45", "dohromady, sedí")], pozor: "O polovinu víc není dvakrát víc. K Otovým dvěma dílkům přibude jen jeden.",
+  }),
+  P5_DIL_07: () => nasobek({
+    jmena: ["1. autobus", "2. autobus"], d: [3, 2], zname: "soucet", c: 75, ptame: 1,
+    prvni: { text: "Ve druhém autobuse jede o třetinu míň lidí než v prvním.", otazka: ["Z čeho se bere ta třetina?", ["z prvního autobusu", "z druhého autobusu", "ze všech lidí"], "První autobus rozdělíme na třetiny, to jsou 3 dílky.", "Porovnáváme s prvním autobusem, ten rozdělíme na 3 dílky."] },
+    dalsi: [{ text: "Kdyby v prvním jelo 30 lidí, ve druhém by jelo 30 − 10 = 20.", otazka: ["Kolik dílků bude druhý autobus?", ["2", "1", "4"], "O jednu třetinu míň: 3 − 1 = 2.", "Ze tří dílků jeden ubude: 3 − 1 = 2."] }],
+    pocitam: { text: "V obou autobusech jede 75 lidí.", otazka: ["Kolik je to dílků?", ["5", "3", "2"], "3 + 2 = 5.", "Počítají se oba autobusy: 3 + 2 = 5 dílků."] },
+    jeden: "Pět stejných dílků je 75 lidí. Spočítáme jeden.", krat: "Druhý autobus má 2 dílky po 15 lidech.", ptaSe: "Kolik lidí v něm jede?", odpoved: "Ve druhém autobuse jede 30 lidí.",
+    zkouska: [sedi("3 · 15 = 45", "první autobus"), sedi("45 − 15 = 30", "o třetinu míň"), sedi("45 + 30 = 75", "dohromady, sedí")], pozor: "O třetinu míň neznamená třetina. Dva dílky ze tří zůstaly.",
+  }),
+  P5_DIL_08: () => sestavDilky({
+    nazev: "Dílky", plan: { jmena: ["Pátek", "Sobota"], sirka: 5 },
+    kroky: [
+      { text: "V sobotu přišlo o čtvrtinu víc lidí než v pátek.", otazka: ["Z čeho se bere ta čtvrtina?", ["z pátku", "ze soboty", "z obou dnů"], "Pátek rozdělíme na čtvrtiny, to jsou 4 dílky.", "Porovnáváme s pátkem, proto na čtvrtiny dělíme pátek. Budou to 4 dílky."], stavy: [{ rady: [N(4), []] }] },
+      { text: "Kdyby v pátek přišlo 40 lidí, v sobotu by jich přišlo 40 + 10 = 50.", otazka: ["Kolik dílků bude sobota?", ["5", "4", "8"], "Stejně jako v pátek a ještě čtvrtina: 4 + 1 = 5.", "Stejně jako v pátek jsou 4 dílky a čtvrtina navíc je 1 dílek: 4 + 1 = 5."], stavy: [{ rady: [N(4), N(5)] }] },
+      { text: "V sobotu přišlo o 60 lidí víc.", otazka: ["Kolik dílků je 60 lidí?", ["1", "4", "5"], "5 − 4 = 1. Navíc je přesně jeden dílek.", "60 je jen to, co má sobota navíc: 5 − 4 = 1 dílek."], stavy: [{ rady: [N(4), N(5)], svorka: [4, 4], dole: { t: "1 dílek = 60" } }, { rady: [N(4, "60"), N(5, "60")] }] },
+      { text: "Sobota má 5 dílků po 60 lidech.", pocet: { l: "5 · 60", v: 300, kde: { rady: [N(4, "60"), N(5, "60")], ptame: 1 }, po: { rady: [N(4, "60"), N(5, "60")], ptame: 1 } } },
+    ],
+    ptaSe: "Kolik lidí přišlo v sobotu?", odpoved: "V sobotu přišlo 300 lidí.",
+    zkouska: [sedi("4 · 60 = 240", "pátek"), sedi("300 − 240 = 60", "o 60 víc, sedí")], rada: "Zkontroluj, kolik dílků má sobota navíc. Tolik je těch 60 lidí.", pozor: "60 lidí je čtvrtina pátku, ne celý pátek.",
+  }),
+  P5_DIL_09: () => {
+    const r = (t?: string, pryc?: boolean): Dil[][] => [N(1, t), [...N(2, t), { w: 0.6, navic: true, t: "3", pryc }]];
+    return sestavDilky({
+      nazev: "Dílky", plan: { jmena: ["Hugo", "Tereza"], sirka: 2.6 },
+      kroky: [
+        { text: "Tereza má dvakrát víc pastelek než Hugo a k tomu ještě 3.", otazka: ["Kdo bude jeden dílek?", ["Hugo", "Tereza", "oba dohromady"], "Hugo má méně, bude jeden dílek.", "Tereza má víc. Jeden dílek bude Hugo."], stavy: [{ rady: [N(1), []] }] },
+        { text: "Kdyby Hugo měl 10 pastelek, Tereza by měla 20 a ještě 3.", otazka: ["Jak nakreslíme Terezu?", ["dva dílky a k tomu 3", "pět dílků", "tři dílky"], "Dva stejné dílky a k tomu kousek 3.", "Dvakrát víc jsou 2 dílky. Ty 3 pastelky navíc jsou jen malý kousek, ne dílky."], stavy: [{ rady: r() }] },
+        { text: "Dohromady mají 39 pastelek. To jsou tři stejné dílky a kousek navíc.", otazka: ["Kolik zbude na tři stejné dílky?", ["36", "39", "42"], "Co je navíc, škrtneme: 39 − 3 = 36.", "Kousek 3 do stejných dílků nepatří. Škrtni ho: 39 − 3 = 36."],
+          stavy: [{ rady: r(), celek: true, dole: { t: "dohromady 39" } }, { rady: r(undefined, true), celek: true, dole: { t: "39 − 3 = 36" } }], radky: [{ vypocet: "39 − 3 = 36", poznamka: "bez kousku navíc" }] },
+        { text: "Zbyly tři stejné dílky, dohromady 36 pastelek. Jeden dílek má Hugo.", pocet: { l: "36 : 3", v: 12, kde: { rady: r(undefined, true) }, po: { rady: r("12", true), ptame: 0 } } },
+      ],
+      ptaSe: "Kolik pastelek má Hugo?", odpoved: "Hugo má 12 pastelek.",
+      zkouska: [sedi("2 · 12 + 3 = 27", "Tereza"), sedi("12 + 27 = 39", "dohromady, sedí")], rada: "Zkontroluj, jestli jsou dílky, které dělíš, opravdu stejné.", pozor: "Nejdřív odečti 3 pastelky navíc a teprve potom děl třemi.",
+    });
+  },
+  P5_DIL_10: () => {
+    const r = (t?: string): Dil[][] => [N(1, t), N(3, t)];
+    return sestavDilky({
+      nazev: "Dílky", plan: { jmena: ["Dan", "Lukáš + 4"], sirka: 3 },
+      kroky: [
+        { text: "Představ si, že Lukáš ty 4 kuličky dostal. Potom by měl přesně třikrát víc než Dan.", otazka: ["Kdo bude jeden dílek?", ["Dan", "Lukáš", "oba dohromady"], "Dan má méně, bude jeden dílek.", "Lukáš by měl víc. Jeden dílek bude Dan."], stavy: [{ rady: [N(1), []] }] },
+        { text: "Lukáš i s těmi 4 kuličkami má třikrát víc než Dan.", otazka: ["Kolik dílků to bude?", ["3", "4", "2"], "Třikrát víc jsou 3 stejné dílky.", "Třikrát víc jsou přesně 3 stejné dílky."], stavy: [{ rady: r() }] },
+        { text: "Dohromady mají 36 kuliček, ale na obrázku má Lukáš ještě 4 navíc.", otazka: ["Kolik kuliček je na obrázku?", ["40", "36", "32"], "Přidali jsme 4 kuličky: 36 + 4 = 40.", "Lukášovi jsme 4 kuličky přidali, proto je jich víc: 36 + 4 = 40."], stavy: [{ rady: r(), celek: true, dole: { t: "36 + 4 = 40" } }], radky: [{ vypocet: "36 + 4 = 40", poznamka: "i s přidanými kuličkami" }] },
+        { text: "Čtyři stejné dílky jsou 40 kuliček. Jeden dílek má Dan.", pocet: { l: "40 : 4", v: 10, kde: { rady: r(), celek: true }, po: { rady: r("10"), ptame: 0 } } },
+      ],
+      ptaSe: "Kolik kuliček má Dan?", odpoved: "Dan má 10 kuliček.",
+      zkouska: [sedi("36 − 10 = 26", "Lukáš"), sedi("26 + 4 = 30", "kdyby měl o 4 víc"), sedi("3 · 10 = 30", "třikrát víc než Dan, sedí")], rada: "Zkontroluj, kolik kuliček je dohromady, když Lukášovi 4 přidáš.", pozor: "Lukáš ty 4 kuličky ve skutečnosti nemá. Když je přidáš jemu, přidej je i do součtu.",
+    });
+  },
+  P5_DIL_11: () => {
+    const r = (t?: string): Dil[][] => [N(3, t), N(1, t)];
+    return sestavDilky({
+      nazev: "Dílky", plan: { jmena: ["1. krabice", "2. krabice"], sirka: 3 },
+      kroky: [
+        { text: "V první krabici je třikrát víc knih než ve druhé.", otazka: ["Kolik dílků bude první krabice?", ["3", "1", "4"], "Druhá bude 1 dílek, první 3 dílky.", "Třikrát víc jsou 3 dílky. Jeden dílek bude druhá krabice."], stavy: [{ rady: r() }] },
+        { text: "Přendáme knihy tak, aby v obou krabicích bylo stejně.", otazka: ["Kolik dílků bude potom v každé?", ["2", "3", "1"], "Dílky jsou 4 a krabice dvě, v každé budou 2.", "Dohromady jsou 4 dílky. Do dvou krabic vyjdou po dvou."], stavy: [{ rady: [[{}, {}, { pryc: true }], [{}, { navic: true }]] }] },
+        { text: "Z první krabice jsme přendali 8 knih.", otazka: ["Kolik dílků je 8 knih?", ["1", "2", "3"], "Ze tří dílků zbyly dva, přesunul se jeden.", "V první byly 3 dílky a zbyly 2. Přesunul se tedy 1 dílek."], stavy: [{ rady: [[{}, {}, { pryc: true }], [{}, { navic: true, t: "8" }]], svorka: [1, 1], dole: { t: "1 dílek = 8" } }, { rady: r("8") }] },
+        { text: "Na začátku byly v první krabici 3 dílky po 8 knihách.", pocet: { l: "3 · 8", v: 24, kde: { rady: r("8"), ptame: 0 }, po: { rady: r("8"), ptame: 0 } } },
+      ],
+      ptaSe: "Kolik knih v ní bylo?", odpoved: "V první krabici je 24 knih.",
+      zkouska: [sedi("24 − 8 = 16", "první krabice po přendání"), sedi("8 + 8 = 16", "druhá krabice, sedí")], rada: "Zkontroluj, kolik dílků se přesunulo, aby byly řádky stejné.", pozor: "Osm knih není celý rozdíl. V jedné krabici ubudou a ve druhé přibudou.",
+    });
+  },
+  P5_DIL_12: () => nasobek({
+    jmena: ["První", "Druhý", "Třetí"], d: [1, 2, 4], zname: "soucet", c: 84, ptame: 2,
+    prvni: { text: "Druhý kus je delší než první a třetí je ještě delší.", otazka: ["Který kus je nejkratší?", ["první", "druhý", "třetí"], "První kus bude jeden dílek.", "Nejkratší je první kus. Ten bude jeden dílek."] },
+    dalsi: [
+      { text: "Druhý kus je dvakrát delší než první.", otazka: ["Kolik dílků bude druhý kus?", ["2", "3", "4"], "Dvakrát delší jsou 2 dílky.", "Dvakrát delší jsou přesně 2 dílky."] },
+      { text: "Třetí kus je dvakrát delší než druhý.", otazka: ["Kolik dílků bude třetí kus?", ["4", "2", "3"], "Dvakrát 2 dílky jsou 4 dílky.", "Porovnáváme s druhým, ne s prvním: 2 · 2 = 4 dílky."] },
+    ],
+    pocitam: { text: "Celý prut měřil 84 cm.", otazka: ["Kolik je to dílků?", ["7", "4", "6"], "1 + 2 + 4 = 7.", "Počítají se všechny tři kusy: 1 + 2 + 4 = 7 dílků."] },
+    jeden: "Sedm stejných dílků je 84 cm. Spočítáme jeden.", krat: "Třetí kus má 4 dílky po 12 cm.", ptaSe: "Kolik centimetrů měří nejdelší kus?", odpoved: "Nejdelší kus měří 48 cm.",
+    zkouska: [sedi("12 + 24 + 48 = 84", "celý prut, sedí")], pozor: "Třetí kus se porovnává s druhým, ne s prvním.",
+  }),
+  P5_DIL_13: () => {
+    const r = (t?: string, pryc?: boolean): Dil[][] => [N(1, t), [...N(1, t), { w: 0.7, navic: true, t: "12", pryc }], N(3, t)];
+    return sestavDilky({
+      nazev: "Dílky", plan: { jmena: ["Větrníky", "Laskonky", "Věnečky"], sirka: 3 }, viceOtazek: true,
+      kroky: [
+        { text: "Laskonky i věnečky se porovnávají s větrníky.", otazka: ["Co bude jeden dílek?", ["větrníky", "laskonky", "věnečky"], "Větrníků je nejméně, budou jeden dílek.", "Laskonek i věnečků je víc než větrníků. Jeden dílek budou větrníky."], stavy: [{ rady: [N(1), [], []] }] },
+        { text: "Věnečků je třikrát víc než větrníků a laskonek o 12 víc.", otazka: ["Jak nakreslíme laskonky?", ["dílek a k tomu 12", "12 dílků", "dva dílky"], "Stejný dílek jako větrníky a k tomu kousek 12.", "O 12 víc znamená stejný dílek a k němu kousek 12."], stavy: [{ rady: r() }] },
+        { text: "Všech zákusků je 112. To je pět stejných dílků a kousek navíc.", otazka: ["Kolik zbude na pět stejných dílků?", ["100", "112", "124"], "Co je navíc, škrtneme: 112 − 12 = 100.", "Kousek 12 do stejných dílků nepatří. Škrtni ho: 112 − 12 = 100."],
+          stavy: [{ rady: r(), celek: true, dole: { t: "dohromady 112" } }, { rady: r(undefined, true), celek: true, dole: { t: "112 − 12 = 100" } }], radky: [{ vypocet: "112 − 12 = 100", poznamka: "bez kousku navíc" }] },
+        { text: "Zbylo pět stejných dílků, dohromady 100 zákusků. Jeden dílek jsou větrníky.", pocet: { l: "100 : 5", v: 20, kde: { rady: r(undefined, true) }, po: { rady: r("20"), ptame: 0 } } },
+      ],
+      ptaSe: "Kolik prodala větrníků?", odpoved: "Větrníků bylo 20. Laskonky i věnečky teď spočítáš z obrázku.",
+      zkouska: [sedi("20 + 12 = 32", "laskonky"), sedi("3 · 20 = 60", "věnečky"), sedi("20 + 32 + 60 = 112", "dohromady, sedí")], rada: "Zkontroluj, jestli jsou dílky, které dělíš, opravdu stejné.", pozor: "Nejdřív odečti 12 laskonek navíc a teprve potom děl pěti.",
+    });
+  },
+  P5_DIL_16: () => {
+    const r = (t?: string): Dil[][] => [N(2, t), N(3, t), N(6, t)];
+    return sestavDilky({
+      nazev: "Dílky", plan: { jmena: ["Adéla", "Břeťa", "Celá kniha"], sirka: 6 }, vyber: true,
+      kroky: [
+        { text: "Adéla přečetla třetinu knihy. Celou knihu nakreslíme jako 6 dílků, ať jdou dobře dělit.", otazka: ["Kolik dílků přečetla Adéla?", ["2", "3", "1"], "Třetina ze 6 dílků jsou 2 dílky.", "Třetina ze 6 je 6 : 3 = 2 dílky."], pred: { rady: [[], [], N(6)] }, stavy: [{ rady: [N(2), [], N(6)] }] },
+        { text: "Břeťa přečetl o polovinu víc stran než Adéla.", otazka: ["Kolik dílků přečetl Břeťa?", ["3", "4", "5"], "Dva dílky a ještě polovina z nich: 2 + 1 = 3.", "Polovina se bere z Adéliných dvou dílků, to je 1 dílek: 2 + 1 = 3."], stavy: [{ rady: r() }] },
+        { text: "Cyril knihu dočetl, přečetl tedy celou. To je o 90 stran víc než Břeťa.", otazka: ["Kolik dílků je 90 stran?", ["3", "6", "2"], "Celá kniha má 6 dílků, Břeťa 3: 6 − 3 = 3.", "Porovnej celou knihu s Břeťou: 6 − 3 = 3 dílky."], stavy: [{ rady: r(), svorka: [3, 5], dole: { t: "3 dílky = 90" } }] },
+        { text: "Tři stejné dílky jsou 90 stran. Spočítáme jeden.", pocet: { l: "90 : 3", v: 30, poznamka: "jeden dílek", kde: { rady: r(), svorka: [3, 5] }, po: { rady: r("30") } } },
+        { text: "Celá kniha má 6 dílků po 30 stranách.", pocet: { l: "6 · 30", v: 180, kde: { rady: r("30"), ptame: 2 }, po: { rady: r("30"), ptame: 2 } } },
+      ],
+      ptaSe: "Kolik stran má celá kniha?", odpoved: "Kniha má 180 stran.",
+      zkouska: [sedi("2 · 30 = 60", "Adéla, třetina knihy"), sedi("3 · 30 = 90", "Břeťa, o polovinu víc"), sedi("180 − 90 = 90", "Cyril o 90 víc, sedí")], rada: "Zkontroluj, s kým se Cyril porovnává a kolik dílků mu k celé knize přidáš.", pozor: "90 stran je rozdíl mezi celou knihou a Břeťou, ne mezi Břeťou a Adélou.",
+    });
+  },
+  P5_DIL_17: () => nasobek({
+    jmena: ["Králík", "Kočka", "Pes"], d: [1, 2, 6], zname: "rozdil", c: 10, ptame: 0, viceOtazek: true,
+    prvni: { text: "Kočka je těžší než králík a pes je těžší než kočka.", otazka: ["Kdo je nejlehčí?", ["králík", "kočka", "pes"], "Králík bude jeden dílek.", "Nejlehčí je králík. Ten bude jeden dílek."] },
+    dalsi: [
+      { text: "Kočka váží dvakrát víc než králík.", otazka: ["Kolik dílků bude kočka?", ["2", "3", "1"], "Dvakrát víc jsou 2 dílky.", "Dvakrát víc jsou přesně 2 dílky."] },
+      { text: "Pes váží třikrát víc než kočka.", otazka: ["Kolik dílků bude pes?", ["6", "3", "5"], "Třikrát 2 dílky je 6 dílků.", "Porovnáváme s kočkou, ta má 2 dílky: 3 · 2 = 6."] },
+    ],
+    pocitam: { text: "Pes je o 10 kg těžší než králík.", otazka: ["Kolik je to dílků?", ["5", "6", "4"], "6 − 1 = 5. Jeden dílek mají oba stejný.", "Porovnej psa s králíkem: 6 − 1 = 5 dílků."] },
+    jeden: "Pět stejných dílků je 10 kg. Jeden dílek je králík.", ptaSe: "Kolik kilogramů váží králík?", odpoved: "Králík váží 2 kg. Psa i kočku teď spočítáš z dílků.",
+    zkouska: [sedi("6 · 2 = 12", "pes"), sedi("12 − 2 = 10", "o 10 kg těžší, sedí")], pozor: "10 kg není hmotnost psa, je to rozdíl. Patří k 5 dílkům, ne k 6.",
+  }),
+  P5_DIL_18: () => {
+    const r = (t?: string): Dil[][] => [N(4, t), N(3, t), N(2, t)];
+    return sestavDilky({
+      nazev: "Dílky", plan: { jmena: ["Ovce", "Krávy", "Kozy"], sirka: 4 }, viceOtazek: true,
+      kroky: [
+        { text: "Krávy i kozy se porovnávají s ovcemi. Potřebujeme čtvrtinu i polovinu.", otazka: ["Na kolik dílků ovce rozdělíme?", ["na 4", "na 3", "na 5"], "Ze 4 dílků jde udělat čtvrtina i polovina.", "Ze 4 dílků je čtvrtina 1 dílek a polovina 2 dílky."], stavy: [{ rady: [N(4), [], []] }] },
+        { text: "Krav je o čtvrtinu míň než ovcí.", otazka: ["Kolik dílků budou krávy?", ["3", "1", "4"], "Ze 4 dílků jeden ubude: 4 − 1 = 3.", "O čtvrtinu míň neznamená čtvrtina: 4 − 1 = 3 dílky."], stavy: [{ rady: [N(4), N(3), []] }] },
+        { text: "Koz je polovina z počtu ovcí.", otazka: ["Kolik dílků budou kozy?", ["2", "3", "1"], "Polovina ze 4 dílků jsou 2 dílky.", "Polovina ze 4 dílků je 4 : 2 = 2."], stavy: [{ rady: r() }] },
+        { text: "Krav je o 5 víc než koz.", otazka: ["Kolik dílků je 5 zvířat?", ["1", "2", "5"], "3 − 2 = 1. Je to přesně jeden dílek.", "Krávy mají 3 dílky a kozy 2, rozdíl je 3 − 2 = 1 dílek."], stavy: [{ rady: r(), ptame: 1, dole: { t: "1 dílek = 5" } }, { rady: r("5") }] },
+        { text: "Ovce mají 4 dílky po 5 zvířatech.", pocet: { l: "4 · 5", v: 20, kde: { rady: r("5"), ptame: 0 }, po: { rady: r("5"), ptame: 0 } } },
+      ],
+      ptaSe: "Kolik je na louce ovcí?", odpoved: "Ovcí je 20. Další otázky spočítáš ze stejných dílků.",
+      zkouska: [sedi("3 · 5 = 15", "krávy"), sedi("2 · 5 = 10", "kozy"), sedi("15 − 10 = 5", "krav o 5 víc, sedí")], rada: "Zkontroluj, o kolik dílků mají krávy víc než kozy.", pozor: "Čtvrtina i polovina se berou z ovcí, ne z krav.",
+    });
+  },
+  P5_DIL_19: () => nasobek({
+    jmena: ["3 dětské", "2 dospělé"], d: [3, 4], zname: "soucet", c: 560, ptame: 0, viceOtazek: true,
+    prvni: { text: "Dětská vstupenka je levnější, bude jeden dílek. Rodina koupila 3 pro děti.", otazka: ["Kolik dílků stojí 3 dětské vstupenky?", ["3", "1", "6"], "Každá je jeden dílek, dohromady 3.", "Každá dětská vstupenka je jeden dílek, tři jsou 3 dílky."] },
+    dalsi: [{ text: "Vstupenka pro dospělého stojí dvakrát víc, tedy 2 dílky. Rodina koupila 2.", otazka: ["Kolik dílků stojí obě dohromady?", ["4", "2", "3"], "Dvě vstupenky po 2 dílcích: 2 · 2 = 4.", "Jedna stojí 2 dílky a jsou dvě: 2 · 2 = 4."] }],
+    pocitam: { text: "Za všechny vstupenky rodina zaplatila 560 korun.", otazka: ["Kolik je to dílků?", ["7", "5", "4"], "3 + 4 = 7.", "Počítají se oba řádky: 3 + 4 = 7 dílků."] },
+    // ptáme se na jeden dílek, ne na celý řádek
+    potom: [], jeden: "Sedm stejných dílků je 560 korun. Jeden dílek je dětská vstupenka.", ptaSe: "Kolik korun stojí?", odpoved: "Vstupenka pro dítě stojí 80 korun. Další otázky spočítáš z ní.",
+    zkouska: [sedi("3 · 80 = 240", "děti"), sedi("4 · 80 = 320", "dospělí"), sedi("240 + 320 = 560", "dohromady, sedí")], pozor: "Nestačí vydělit 560 pěti, vstupenky nestojí stejně.",
+  }),
+  P5_DIL_20: () => nasobek({
+    jmena: ["2. zbytek", "1. zbytek"], d: [1, 3], zname: "rozdil", c: 30, ptame: 0, viceOtazek: true,
+    prvni: { text: "Z prvního pásku jsme odstřihli 10 cm, z druhého 40 cm. Pásky byly na začátku stejné.", otazka: ["Který zbytek je kratší?", ["z druhého pásku", "z prvního pásku", "jsou stejné"], "Zbytek druhého bude jeden dílek.", "Z druhého jsme odstřihli víc, jeho zbytek je kratší. Bude to jeden dílek."] },
+    dalsi: [{ text: "Zbytek prvního pásku je třikrát delší.", otazka: ["Kolik dílků to bude?", ["3", "4", "2"], "Třikrát delší jsou 3 stejné dílky.", "Třikrát delší jsou přesně 3 stejné dílky."] }],
+    pocitam: { text: "Z druhého pásku jsme odstřihli o 40 − 10 = 30 cm víc. O tolik se zbytky liší.", otazka: ["Kolik dílků je 30 cm?", ["2", "3", "4"], "3 − 1 = 2. Jeden dílek mají oba stejný.", "Jeden dílek mají oba zbytky stejný, navíc jsou 3 − 1 = 2 dílky."] },
+    jeden: "Dva stejné dílky jsou 30 cm. Jeden dílek je zbytek druhého pásku.", ptaSe: "Kolik centimetrů měří?", odpoved: "Zbytek druhého pásku měří 15 cm. Další otázky spočítáš z něj.",
+    zkouska: [sedi("3 · 15 = 45", "zbytek prvního"), sedi("45 + 10 = 55", "celý první pásek"), sedi("15 + 40 = 55", "celý druhý pásek, sedí")], pozor: "30 cm není délka zbytku. Je to rozdíl mezi zbytky, tedy 2 dílky.",
+  }),
 };
 
 /** Úlohy, které mají scénář s dílky (pro testy). */

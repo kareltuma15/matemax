@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { nastavUroven } from "./pomoc-uroven";
 import { examples, examples5 } from "../src/data/examples";
-import { DOVEDNOSTI, TESTOVE, dovednostUlohy, dovednostiTematu } from "../src/lib/dovednosti";
+import { DOVEDNOSTI, TESTOVE, dovednostUlohy, dovednostiTematu, klicProVyhodnoceni } from "../src/lib/dovednosti";
 import { TEMATA_ORDER, TEMATA_ORDER_5 } from "../src/types";
 
 // Témata obou tříd rozdělená na dovednosti + testové příklady (src/lib/dovednosti.ts, scripts/rozdel-dovednosti.mjs).
@@ -35,6 +35,13 @@ test.describe(`rozdělení úloh ${trida}. třídy`, () => {
     const lehke = ulohy.filter((e) => dovednostUlohy(e) === TESTOVE && e.obtiznost === 1).map((e) => e.id);
     expect(lehke).toEqual([]);
   });
+});
+
+test("5. třída: úlohy na dílky mají vlastní podtéma od lehkých po těžké a do Vyhodnocení testů jde jen okruh", () => {
+  const dilky = examples5.filter((e) => dovednostUlohy(e) === "dilky");
+  expect(dilky.length).toBeGreaterThanOrEqual(30);
+  for (const o of [1, 2, 3]) expect(dilky.filter((e) => e.obtiznost === o).length, `úroveň ${o}`).toBeGreaterThanOrEqual(5);
+  expect(klicProVyhodnoceni("p5_slovni", "dilky")).toEqual({ k: "p5_slovni" });
 });
 
 test("výběr dovedností: zlomky mají pět dovedností, testové příklady a celé téma", async ({ page }) => {

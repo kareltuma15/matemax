@@ -329,5 +329,364 @@
    "ok": "V sáčku je rozdíl 3 a 15 : 3 = 5.",
    "chyba": "Rozdíl v jednom sáčku je 4 − 1 = 3."
   }
+ },
+ "P5_DIL_01": {
+  "kam": "Volejbalových je méně, budou jeden dílek. Kolik dílků budou fotbalové?",
+  "svit": [
+   "24 míčů",
+   "třikrát víc"
+  ],
+  "zkus": {
+   "otazka": "Vlašských ořechů je čtyřikrát víc než lískových. Kolik dílků je to dohromady?",
+   "moznosti": [
+    "4",
+    "5",
+    "3"
+   ],
+   "spravna": 1,
+   "ok": "Lískové 1 dílek, vlašské 4 dílky, dohromady 5.",
+   "chyba": "Nezapomeň přičíst dílek za lískové ořechy."
+  }
+ },
+ "P5_DIL_02": {
+  "kam": "Nakresli obě stuhy pod sebe. Kolik dílků má modrá navíc?",
+  "svit": [
+   "čtyřikrát delší",
+   "o 15 metrů"
+  ],
+  "zkus": {
+   "otazka": "Strom je pětkrát vyšší než keř. O kolik dílků je vyšší?",
+   "moznosti": [
+    "o 5 dílků",
+    "o 6 dílků",
+    "o 4 dílky"
+   ],
+   "spravna": 2,
+   "ok": "Strom má 5 dílků, keř 1 a 5 − 1 = 4.",
+   "chyba": "Odečti dílek, který mají oba stejný."
+  }
+ },
+ "P5_DIL_03": {
+  "kam": "Do kterého kbelíku se vejde 12 litrů? Který bude jeden dílek?",
+  "svit": [
+   "velkého kbelíku",
+   "třikrát víc"
+  ],
+  "zkus": {
+   "otazka": "Táta váží 80 kg, to je dvakrát víc než Ela. Kolik váží Ela?",
+   "moznosti": [
+    "40 kg",
+    "160 kg",
+    "78 kg"
+   ],
+   "spravna": 0,
+   "ok": "Táta jsou 2 dílky, 80 : 2 = 40.",
+   "chyba": "Ela je lehčí, bude jeden dílek."
+  }
+ },
+ "P5_DIL_04": {
+  "kam": "Každé dítě nakresli do jednoho řádku. Kdo má nejméně, je jeden dílek.",
+  "svit": [
+   "dohromady 40 kaštanů",
+   "dvakrát víc"
+  ],
+  "zkus": {
+   "otazka": "Petr a Iva mají stejně, Olda třikrát víc než Petr. Kolik dílků je to dohromady?",
+   "moznosti": [
+    "4",
+    "5",
+    "3"
+   ],
+   "spravna": 1,
+   "ok": "1 + 1 + 3 = 5.",
+   "chyba": "Petr i Iva mají každý svůj dílek."
+  }
+ },
+ "P5_DIL_05": {
+  "kam": "Na kolik stejných dílků se provaz rozdělí? Pak se podívej, na který kus se úloha ptá.",
+  "svit": [
+   "27 metrů",
+   "dvakrát delší"
+  ],
+  "zkus": {
+   "otazka": "Tyč měří 20 cm. Jeden kus je třikrát delší než druhý. Kolik měří kratší?",
+   "moznosti": [
+    "15 cm",
+    "10 cm",
+    "5 cm"
+   ],
+   "spravna": 2,
+   "ok": "Celá tyč jsou 4 dílky, 20 : 4 = 5.",
+   "chyba": "Dílky jsou 1 a 3, dohromady 4."
+  }
+ },
+ "P5_DIL_06": {
+  "kam": "Z čeho se bere ta polovina? Toho nakresli jako dva dílky.",
+  "svit": [
+   "o polovinu víc"
+  ],
+  "zkus": {
+   "otazka": "Pes váží 10 kg. Druhý pes váží o polovinu víc. Kolik váží?",
+   "moznosti": [
+    "15 kg",
+    "20 kg",
+    "5 kg"
+   ],
+   "spravna": 0,
+   "ok": "Polovina z 10 je 5 a 10 + 5 = 15.",
+   "chyba": "O polovinu víc není dvakrát víc."
+  }
+ },
+ "P5_DIL_07": {
+  "kam": "Který autobus rozdělíš na třetiny? S ním se ten druhý porovnává.",
+  "svit": [
+   "o třetinu míň",
+   "než v prvním"
+  ],
+  "zkus": {
+   "otazka": "Kniha stála 90 korun a zlevnila o třetinu. Kolik stojí teď?",
+   "moznosti": [
+    "30 korun",
+    "60 korun",
+    "87 korun"
+   ],
+   "spravna": 1,
+   "ok": "Třetina je 30 a 90 − 30 = 60.",
+   "chyba": "Třicet korun je sleva, ne nová cena."
+  }
+ },
+ "P5_DIL_08": {
+  "kam": "Kolika dílkům odpovídá těch 60 lidí?",
+  "svit": [
+   "o čtvrtinu víc",
+   "o 60 lidí víc"
+  ],
+  "zkus": {
+   "otazka": "Vlak zpomalil a jel o pětinu déle, to bylo o 10 minut. Jak dlouho měl jet původně?",
+   "moznosti": [
+    "60 minut",
+    "10 minut",
+    "50 minut"
+   ],
+   "spravna": 2,
+   "ok": "Pětina je 10 minut, celek 5 · 10 = 50.",
+   "chyba": "Deset minut je jen jedna pětina."
+  }
+ },
+ "P5_DIL_09": {
+  "kam": "Které pastelky do stejných dílků nepatří? Ty nejdřív odečti.",
+  "svit": [
+   "dvakrát víc",
+   "k tomu ještě 3"
+  ],
+  "zkus": {
+   "otazka": "Tři stejné sáčky a 2 bonbony navíc je dohromady 17 bonbonů. Kolik je v sáčku?",
+   "moznosti": [
+    "5",
+    "15",
+    "6"
+   ],
+   "spravna": 0,
+   "ok": "17 − 2 = 15 a 15 : 3 = 5.",
+   "chyba": "Nejdřív odečti 2 bonbony navíc."
+  }
+ },
+ "P5_DIL_10": {
+  "kam": "Přidej Lukášovi 4 kuličky. Kolik jich pak mají oba dohromady?",
+  "svit": [
+   "dohromady 36 kuliček",
+   "o 4 kuličky víc"
+  ],
+  "zkus": {
+   "otazka": "Ve dvou krabicích je 18 tužek. Do druhé přidáme 2. Kolik jich je dohromady?",
+   "moznosti": [
+    "16",
+    "20",
+    "22"
+   ],
+   "spravna": 1,
+   "ok": "18 + 2 = 20.",
+   "chyba": "Přidané tužky zvětší i součet."
+  }
+ },
+ "P5_DIL_11": {
+  "kam": "Nakresli 3 dílky a 1 dílek. Kolik dílků přesuneš, aby byly řádky stejné?",
+  "svit": [
+   "třikrát víc",
+   "8 knih"
+  ],
+  "zkus": {
+   "otazka": "Iva má 5 dílků, Jan 1 dílek. Kolik dílků dá Iva Janovi, aby měli stejně?",
+   "moznosti": [
+    "4",
+    "3",
+    "2"
+   ],
+   "spravna": 2,
+   "ok": "Pak budou mít oba 3 dílky.",
+   "chyba": "Když dá 4, bude mít Jan víc než Iva."
+  }
+ },
+ "P5_DIL_12": {
+  "kam": "Třetí kus porovnej s druhým, ne s prvním.",
+  "svit": [
+   "Druhý kus",
+   "dvakrát delší než druhý"
+  ],
+  "zkus": {
+   "otazka": "Ema má 1 dílek, Filip třikrát víc a Gita dvakrát víc než Filip. Kolik dílků má Gita?",
+   "moznosti": [
+    "6",
+    "2",
+    "5"
+   ],
+   "spravna": 0,
+   "ok": "Filip má 3 dílky a 2 · 3 = 6.",
+   "chyba": "Gitu porovnáváš s Filipem."
+  }
+ },
+ "P5_DIL_13": {
+  "kam": "Všechno se porovnává s větrníky, ty budou jeden dílek. Co do stejných dílků nepatří?",
+  "svit": [
+   "třikrát víc",
+   "o 12 víc"
+  ],
+  "zkus": {
+   "otazka": "Dvě stejné krabice a 5 kostek navíc je 25 kostek. Kolik je v krabici?",
+   "moznosti": [
+    "15",
+    "10",
+    "20"
+   ],
+   "spravna": 1,
+   "ok": "25 − 5 = 20 a 20 : 2 = 10.",
+   "chyba": "Nejdřív odečti kostky navíc."
+  }
+ },
+ "P5_DIL_14": {
+  "kam": "Polovina se bere z Rysů, třetina z Vlků. Kolik dílků bude mít každé družstvo?",
+  "svit": [
+   "o polovinu víc",
+   "o třetinu míň"
+  ],
+  "zkus": {
+   "otazka": "Kočka má 2 dílky, pes o polovinu víc. Kolik dílků má pes?",
+   "moznosti": [
+    "4",
+    "1",
+    "3"
+   ],
+   "spravna": 2,
+   "ok": "Polovina ze 2 dílků je 1 dílek a 2 + 1 = 3.",
+   "chyba": "Čtyři dílky by bylo dvakrát víc."
+  }
+ },
+ "P5_DIL_15": {
+  "kam": "Když jeden dá a druhý dostane, o kolik se změní rozdíl mezi nimi?",
+  "svit": [
+   "pětkrát víc",
+   "60 korun"
+  ],
+  "zkus": {
+   "otazka": "Ota dal Janě 5 kuliček a mají stejně. O kolik jich měl Ota původně víc?",
+   "moznosti": [
+    "o 10",
+    "o 5",
+    "o 15"
+   ],
+   "spravna": 0,
+   "ok": "Otovi 5 ubylo a Janě 5 přibylo, 5 + 5 = 10.",
+   "chyba": "Kuličky Otovi ubyly a Janě přibyly."
+  }
+ },
+ "P5_DIL_16": {
+  "kam": "Cyril knihu dočetl. Kolik dílků knihy je těch 90 stran, které má navíc?",
+  "svit": [
+   "třetinu knihy",
+   "o polovinu víc"
+  ],
+  "zkus": {
+   "otazka": "Pásek má 6 dílků. Kolik dílků je třetina pásku?",
+   "moznosti": [
+    "3",
+    "2",
+    "4"
+   ],
+   "spravna": 1,
+   "ok": "6 : 3 = 2.",
+   "chyba": "Tři dílky by byla polovina."
+  }
+ },
+ "P5_DIL_17": {
+  "kam": "Kdo je nejlehčí, je jeden dílek. Psa porovnej s kočkou.",
+  "svit": [
+   "dvakrát víc než králík",
+   "třikrát víc než kočka"
+  ],
+  "zkus": {
+   "otazka": "Myš má 1 dílek, krysa 3 dílky a morče dvakrát víc než krysa. Kolik dílků má morče?",
+   "moznosti": [
+    "5",
+    "2",
+    "6"
+   ],
+   "spravna": 2,
+   "ok": "2 · 3 = 6.",
+   "chyba": "Morče porovnáváš s krysou, ne s myší."
+  }
+ },
+ "P5_DIL_18": {
+  "kam": "Čtvrtina i polovina se berou z ovcí. Na kolik dílků je nakreslíš?",
+  "svit": [
+   "o čtvrtinu míň",
+   "polovina z počtu ovcí"
+  ],
+  "zkus": {
+   "otazka": "Ovce jsou 4 dílky. Kolik dílků je o čtvrtinu víc?",
+   "moznosti": [
+    "5",
+    "8",
+    "6"
+   ],
+   "spravna": 0,
+   "ok": "Čtvrtina ze 4 dílků je 1 dílek a 4 + 1 = 5.",
+   "chyba": "Přidej jen jednu čtvrtinu, ne čtyři."
+  }
+ },
+ "P5_DIL_19": {
+  "kam": "Vstupenku pro dospělého si vyměň za dvě dětské. Kolik dětských by to bylo celkem?",
+  "svit": [
+   "dvakrát víc",
+   "560 korun"
+  ],
+  "zkus": {
+   "otazka": "Velký džus stojí jako 2 malé. Kolik malých džusů stojí stejně jako 3 velké?",
+   "moznosti": [
+    "5",
+    "6",
+    "3"
+   ],
+   "spravna": 1,
+   "ok": "3 · 2 = 6.",
+   "chyba": "Každý velký vyměň za dva malé."
+  }
+ },
+ "P5_DIL_20": {
+  "kam": "O kolik centimetrů se liší zbytky, když byly pásky na začátku stejné?",
+  "svit": [
+   "stejně dlouhé",
+   "třikrát delší"
+  ],
+  "zkus": {
+   "otazka": "Dvě stejné svíčky. Z jedné ubylo 3 cm, z druhé 8 cm. O kolik se teď liší?",
+   "moznosti": [
+    "o 11 cm",
+    "o 8 cm",
+    "o 5 cm"
+   ],
+   "spravna": 2,
+   "ok": "8 − 3 = 5.",
+   "chyba": "Na začátku byly stejné, liší se jen tím, kolik ubylo."
+  }
  }
 }
