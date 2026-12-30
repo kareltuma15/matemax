@@ -63,7 +63,7 @@ test("tmavý vzhled podle telefonu", async ({ page, context }) => {
 test("bublinka „i“ na telefonu: celá na displeji a zavře se klepnutím jinam", async ({ page, context }) => {
   await prihlas(context);
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto("/admin/novy?demo=1");
+  await page.goto("/admin/novy/metriky?demo=1");
   const info = page.locator("details.a2-info summary").first();
   await info.scrollIntoViewIfNeeded();
   await info.click();

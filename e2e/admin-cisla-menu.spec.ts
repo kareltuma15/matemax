@@ -39,7 +39,9 @@ test("Čísla: pět oblastí, číslo na řádku sedí s podrobností a podrobn�
   await expect(page.getByTestId("a2-nav-cisla").first()).toHaveAttribute("aria-current", "page", { timeout: 30_000 });
   await page.getByRole("navigation", { name: "Drobečková navigace" }).getByRole("link", { name: /Čísla/ }).click();
   await expect(page).toHaveURL(/\/cisla\/web/, { timeout: 30_000 });
-  expect((await page.goto("/admin/novy/cisla/nesmysl"))!.status()).toBe(404);
+  // Stránka se posílá postupně, stav je proto 200; důležité je, co člověk vidí
+  await page.goto("/admin/novy/cisla/nesmysl");
+  await expect(page.getByRole("heading", { name: "404" })).toBeVisible({ timeout: 30_000 });
 });
 
 test("Dnes: čára s novinkami od minulé návštěvy, jediný cíl a na mobilu nejvýš tři obrazovky", async ({ page }) => {

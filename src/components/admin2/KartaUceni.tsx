@@ -3,6 +3,7 @@
  * Testy nanečisto (body z Vyhodnocení vedle tréninku) a Rodina (rodič, odběr reportu, sourozenci, zprávy rodině).
  */
 import Link from "next/link";
+import { nazevUlohy } from "@/lib/admin2/uloha-nazev";
 import { Info, Prazdne } from "./Prvky";
 import KopirovatClaude from "./KopirovatClaude";
 import { ChybiMigraceUceni, MERI_SE_OD, PRIJIMACKY, nactiKarty, nactiOdpovedi, opakovani, pripravenost, tematZaka, type Odpoved, type Karta } from "@/lib/admin2/uceni";
@@ -70,7 +71,7 @@ export async function ZalozkaUceni({ k, zak, dny, pseudonym }: { k: Kontext; zak
         <h2 className="a2-h2"><span>Opakování</span></h2>
         <div className="a2-karta">
           <span className="a2-s">{op.karet} karet · dnes na řadě <b>{op.naRade}</b> · po termínu <b>{op.poTerminu}</b> · úspěšnost v opakování {op.uspesnost ?? "–"}{op.uspesnost !== null ? ` % (${op.opakovani})` : ""}</span>
-          {op.zapomina.length > 0 && <span className="a2-s">Zapomíná stejné úlohy: {op.zapomina.map((x) => <Link key={x.uloha_id} href={`/admin/novy/uceni/uloha/${encodeURIComponent(x.uloha_id)}`} style={{ color: "var(--a-modra)", marginRight: 6 }}>{x.uloha_id} ({x.neuspechu}×)</Link>)}</span>}
+          {op.zapomina.length > 0 && <span className="a2-s">Zapomíná stejné úlohy: {op.zapomina.map((x) => <Link key={x.uloha_id} href={`/admin/novy/uceni/uloha/${encodeURIComponent(x.uloha_id)}`} style={{ color: "var(--a-modra)", marginRight: 6 }}>{nazevUlohy(x.uloha_id, 32)} ({x.neuspechu}×)</Link>)}</span>}
         </div>
       </div>
       <div className="a2-sekce">
@@ -79,7 +80,7 @@ export async function ZalozkaUceni({ k, zak, dny, pseudonym }: { k: Kontext; zak
           <div className="a2-karta">
             {posl.map((r, i) => (
               <div key={i} className="a2-zprava">
-                <span className="a2-t"><Link href={`/admin/novy/uceni/uloha/${encodeURIComponent(r.uloha_id)}`}>{r.uloha_id}</Link> <span className="a2-s">· {r.tema ? temaLabel(r.tema) : "?"}{r.rezim === "opakovani" ? " · opakování" : r.rezim === "diagnostika" ? " · diagnostika" : ""}</span></span>
+                <span className="a2-t"><Link href={`/admin/novy/uceni/uloha/${encodeURIComponent(r.uloha_id)}`}>{nazevUlohy(r.uloha_id)}</Link> <span className="a2-s">· {r.tema ? temaLabel(r.tema) : "?"}{r.rezim === "opakovani" ? " · opakování" : r.rezim === "diagnostika" ? " · diagnostika" : ""}</span></span>
                 <b style={{ color: r.preskoceno ? "var(--a-slaby)" : r.spravne ? "var(--a-ok)" : "var(--a-spatne)" }} aria-label={r.preskoceno ? "přeskočeno" : r.spravne ? "správně" : "špatně"}>{r.preskoceno ? "–" : r.spravne ? "✓" : "✗"}</b>
                 <span className="a2-s" style={{ gridColumn: "1 / -1" }}>{r.preskoceno ? "přeskočeno" : `odpověď „${r.odpoved ?? "?"}“`} · {sek(r.cas_ms)}{r.napoveda ? " · nápověda" : ""}{r.postup ? " · postup" : ""}{r.pokus && r.pokus > 1 ? ` · ${r.pokus}. pokus` : ""} · {new Date(r.created_at).toLocaleString("cs-CZ", { timeZone: "Europe/Prague", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" })}</span>
               </div>

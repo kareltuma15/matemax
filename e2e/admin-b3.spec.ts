@@ -66,7 +66,7 @@ test.describe("nový admin, fáze B3 (demo data)", () => {
     expect(await page.getByTestId("a2-uc-temata-radek").count()).toBeGreaterThanOrEqual(3);
     await page.getByTestId("a2-tab-ulohy").click();
     await page.getByRole("group", { name: "Příznak" }).getByRole("link", { name: /podezřelá/ }).click();
-    await expect(page.getByTestId("a2-uloha").first()).toContainText("ZLO2_14");
+    await expect(page.getByTestId("a2-uloha").first()).toHaveAttribute("href", /ZLO2_14/);
     await page.getByTestId("a2-uloha").first().click();
     await expect(page.getByTestId("a2-detail-ulohy")).toContainText("ZLO2_14");
     await expect(page.getByText("Jaké odpovědi žáci dávají?")).toBeVisible();
