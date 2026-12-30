@@ -43,7 +43,8 @@ test("pět příkladů, konec s tlačítkem na dalších pět", async ({ page, c
   await expect(jeste).toBeVisible({ timeout: 15_000 });
   await expect(page.getByRole("link", { name: "Pro dnešek stačí" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
-  await page.screenshot({ path: test.info().outputPath("konec.png"), fullPage: true });
+  await page.waitForTimeout(2500);
+  await page.screenshot({ path: test.info().outputPath("konec.png") });
   await jeste.click();
   await expect(sezeni).toBeAttached({ timeout: 15_000 });
   expect(await ids()).toHaveLength(5);

@@ -46,12 +46,11 @@ test("odchod po dvou úlohách se zapíše, po návratu se doplní do stejné sa
   await odpovez();
   await odpovez();
   await page.getByRole("button", { name: "Ukončit sérii" }).click();
-  await expect.poll(() => zapisy.length, { timeout: 15_000 }).toBe(1);
-  expect(n(0)).toBe(2);
+  // Bez potvrzení (zavřená stránka) se tentýž zápis pošle znovu, server ho podruhé nezapočítá (zapis-treninku-server.spec.ts)
+  await expect.poll(() => zapisy.length && n(zapisy.length - 1), { timeout: 15_000 }).toBe(2);
   await page.goto("/trenink?tema=zlomky&dovednost=scitani_odcitani");
   await odpovez();
   await page.getByRole("button", { name: "Ukončit sérii" }).click();
-  await expect.poll(() => zapisy.length, { timeout: 15_000 }).toBe(2);
-  expect(n(1)).toBe(3);
-  expect(zapisy[1].kdy).toBe(zapisy[0].kdy);
+  await expect.poll(() => n(zapisy.length - 1), { timeout: 15_000 }).toBe(3);
+  expect(new Set(zapisy.map((z) => z.kdy)).size).toBe(1);
 });
