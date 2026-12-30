@@ -81,7 +81,7 @@ import { nactiRozpracovany, navazatelny, posliRozpracovany, ulozRozpracovany, za
 import { vyberPestre, rozhazTypy } from "@/lib/pestrost";
 import {
   klicUrovne, nactiUroven, ulozUroven, novyStav, vyhodnotOdpoved, chciTezsi, zeptatSe, predvybranaUroven,
-  naplanuj, testovaUloha, type StavUrovne, type Uroven, type Zmena,
+  naplanuj, naplanujSadu, testovaUloha, type StavUrovne, type Uroven, type Zmena,
 } from "@/lib/adaptivni";
 import JakTiToJde from "@/components/trenink/JakTiToJde";
 import Vysvetleni, { type ZdrojVysvetleni } from "@/components/trenink/Vysvetleni";
@@ -98,7 +98,8 @@ const PROGRESS_MILESTONES: Record<number, number> = { 10: 30, 25: 50, 50: 100, 1
 
 const CARDS_KEY = "matemax-cards";
 const DIAG_KEY  = "matemax-diag-results";
-const SESSION_SIZE = 7;
+/** Délka tréninku (Karel 30. 12. 2026: místo 7 jen 5, na konci jde přidat dalších 5). */
+const SESSION_SIZE = 5;
 const SESSION_DRAFT_KEY = "matemax-session-draft";
 
 type SessionDraft = {
@@ -287,13 +288,16 @@ function buildSession(
   podtemaFilter?: string | null,
   trida: Trida = 9,
   dovednostFilter?: string | null,
-  startUroven?: Uroven
+  startUroven?: Uroven,
+  /** Rozřazení („Nevím, vyzkoušej mě“) začíná rovnou na své úrovni, jinak je první úloha lehčí. */
+  rozrazeni = false
 ): string[] {
   if (jeAdaptivni(temaFilter, rezim, dovednostFilter, podtemaFilter)) {
     const poolA = poolAdaptivni(temaFilter, dovednostFilter, guestOnly);
     if (poolA.length > 0) {
       const u = startUroven ?? vychoziStav(temaFilter, dovednostFilter, poolA, cards).u;
-      return naplanuj(poolA, u, [], SESSION_SIZE, new Map(cards.map((c) => [c.exampleId, c]))).map((ex) => ex.id);
+      const karty = new Map(cards.map((c) => [c.exampleId, c]));
+      return (rozrazeni ? naplanuj(poolA, u, [], SESSION_SIZE, karty) : naplanujSadu(poolA, u, SESSION_SIZE, karty)).map((ex) => ex.id);
     }
   }
   // Základ losování: téma určuje třídu samo (p5_ = 5. třída); bez tématu rozhoduje třída žáka.
@@ -614,7 +618,7 @@ function TreningPageInner() {
     if (naZacatku) {
       setUrovenOd(stav.u);
       clearSessionDraft();
-      const ids = buildSession(cards, temaFilter, null, !!isGuest, null, trida, dovednostFilter, stav.u);
+      const ids = buildSession(cards, temaFilter, null, !!isGuest, null, trida, dovednostFilter, stav.u, v === "zkouska");
       setSessionIds(ids);
       // Začínám: Hexík nejdřív vysvětlí, o co jde (když k dovednosti vysvětlení máme)
       if (stav.u === 0) {

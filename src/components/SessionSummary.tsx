@@ -342,7 +342,7 @@ export default function SessionSummary({ correct, total, skipped = 0, xpEarned, 
         {/* Topics practiced */}
         {topics.length > 0 && (
           <div>
-            <p className="text-xs text-slate-400 font-medium mb-2">Procvičoval jsi</p>
+            <p className="text-xs text-slate-400 font-medium mb-2">Procvičeno</p>
             <div className="flex flex-wrap gap-1.5">
               {topics.map((tema) => (
                 <span
@@ -405,28 +405,30 @@ export default function SessionSummary({ correct, total, skipped = 0, xpEarned, 
             className="flex items-center gap-2 text-xs font-semibold px-3 py-2 rounded-lg"
             style={{ background: "#fef2f2", color: "#dc2626", border: "1px solid #fecaca" }}
           >
-            🔄 Procvičoval jsi pouze chyby
+            🔄 Opakování chyb
           </div>
         )}
 
         {/* Jedna hlavní cesta ven, zbytek podřadný — konec tréninku nemá být
             další rozcestník s pěti rovnocennými tlačítky. */}
         <div className="flex flex-col gap-2 mt-1">
-          <Link
-            href="/"
-            className="block w-full py-3.5 text-white font-black rounded-xl text-base text-center press-scale"
-            style={{ background: "#0D1B3E" }}
-          >
-            Zpět na cestu →
-          </Link>
-
           <button
             onClick={onRestart}
-            className="w-full py-2.5 font-bold rounded-xl border text-sm transition-colors"
+            className="w-full py-3.5 font-black rounded-xl text-base text-center mm-tlacitko"
+            style={{ background: "#F5A623", color: "#0D1B3E" }}
+            data-testid="jeste-pet"
+            data-track="jeste-pet"
+          >
+            Dát ještě 5 příkladů
+          </button>
+
+          <Link
+            href="/"
+            className="block w-full py-2.5 font-bold rounded-xl border text-sm text-center"
             style={{ borderColor: "#bfdbfe", color: "#2E6DA4", background: "#eff6ff" }}
           >
-            Ještě 5 minut navíc
-          </button>
+            Pro dnešek stačí
+          </Link>
 
           {onRestartChyby && correct < total && (
             <button

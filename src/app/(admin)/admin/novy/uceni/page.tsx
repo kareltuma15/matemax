@@ -198,7 +198,7 @@ export default async function Uceni({ searchParams }: { searchParams: SP }) {
     telo = !t.sad ? prazdno : (
       <section className="a2-dva" data-testid="a2-trenink">
         <div className="a2-sekce">
-          <h2 className="a2-h2"><span>Dokončují sady?</span><Info>Sada = jeden trénink (7 úloh) od otevření do konce. Počítá se trénink a opakování chyb, ne testy ani diagnostika.</Info></h2>
+          <h2 className="a2-h2"><span>Dokončují sady?</span><Info>Sada = jeden trénink (5 úloh, do konce roku 2026 jich bylo 7) od otevření do konce. Počítá se trénink a opakování chyb, ne testy ani diagnostika.</Info></h2>
           <div className="a2-karta">
             <span className="a2-radek" style={{ gap: 16 }}>
               <span><b style={{ fontSize: 22 }} data-testid="a2-trenink-sad">{t.sad}</b><br /><span className="a2-s">sad</span></span>
