@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 254 132" width="254" height="132" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Rovnoramenný lichoběžník se základnami 20 cm a 8 cm a výškou 8 cm</title>
+  <rect width="254" height="132" fill="#ffffff"/>
+  <path d="M22 106 L232 106 L169 22 L85 22 Z" fill="#EAF3FC" fill-rule="evenodd" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <line x1="85" y1="22" x2="85" y2="106" stroke="#0D1B3E" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M95 106 L95 96 L85 96" fill="none" stroke="#0D1B3E" stroke-width="1.4"/>
+  <text x="127" y="127" font-size="15" font-weight="600" fill="#2E6DA4" text-anchor="middle">20 cm</text>
+  <text x="127" y="17" font-size="15" font-weight="600" fill="#2E6DA4" text-anchor="middle">8 cm</text>
+  <text x="111" y="69" font-size="15" font-weight="600" fill="#2E6DA4" text-anchor="middle">8 cm</text>
+</svg>
