@@ -1,5 +1,7 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import type { Nakup } from "@/lib/admin2/nakupy";
+import type { StavCile } from "@/lib/admin2/metriky";
 import { OBDOBI_DOMU, type Metrika, type ObdobiDomu, type PolozkaAktivity, type Rozsah } from "@/lib/admin2/domu";
 
 /**
@@ -58,7 +60,7 @@ export function TedVAppce({ zaci, anonymne, sdileni }: { zaci: { id: string; jme
 export function Nakupy({ polozky }: { polozky: Nakup[] }) {
   return (
     <section className="a2-karta" aria-labelledby="h-nakupy" data-testid="a2-nakupy" style={{ gap: 0 }}>
-      <h2 className="a2-h2" id="h-nakupy" style={{ margin: "0 0 4px" }}><span style={{ fontSize: 16, textTransform: "none", letterSpacing: 0, color: "var(--a-text)" }}>Poslední nákupy</span><Link href="/admin/novy/rust?tab=penize">všechny peníze</Link></h2>
+      <h2 className="a2-h2" id="h-nakupy" style={{ margin: "0 0 4px" }}><span style={{ fontSize: 16, textTransform: "none", letterSpacing: 0, color: "var(--a-text)" }}>Poslední nákupy</span><Link href="/admin/novy/cisla/penize">všechny peníze</Link></h2>
       {polozky.length === 0 && <span className="a2-s">Za posledních 60 dní žádný.</span>}
       {polozky.map((p, i) => {
         const radek = (
@@ -77,7 +79,7 @@ export function Nakupy({ polozky }: { polozky: Nakup[] }) {
 export function Analytika({ obdobi, r, metriky, adresa }: { obdobi: ObdobiDomu; r: Rozsah; metriky: Metrika[]; adresa: (o: ObdobiDomu) => string }) {
   return (
     <section className="a2-karta" aria-labelledby="h-analytika" data-testid="a2-analytika" style={{ gap: 8 }}>
-      <h2 className="a2-h2" id="h-analytika" style={{ margin: 0 }}><span style={{ fontSize: 16, textTransform: "none", letterSpacing: 0, color: "var(--a-text)" }}>Analytika</span><Link href="/admin/novy/analytika">víc přehledů</Link></h2>
+      <h2 className="a2-h2" id="h-analytika" style={{ margin: 0 }}><span style={{ fontSize: 16, textTransform: "none", letterSpacing: 0, color: "var(--a-text)" }}>Analytika</span><Link href="/admin/novy/cisla">víc přehledů</Link></h2>
       <nav className="a2-cipy" aria-label="Období">
         {OBDOBI_DOMU.map((o) => <Link key={o.id} href={adresa(o.id)} className="a2-cip" aria-current={o.id === obdobi ? "true" : undefined} data-testid={`a2-obdobi-${o.id}`}>{o.nazev}</Link>)}
       </nav>
@@ -107,22 +109,50 @@ export function Analytika({ obdobi, r, metriky, adresa }: { obdobi: ObdobiDomu; 
   );
 }
 
-export function AktivitaFeed({ polozky }: { polozky: PolozkaAktivity[] }) {
+/** „dnes 14:05“, „včera 21:40“ (2. pád: od dneška, od včerejška), jinak datum. */
+function odKdy(cas: string): string {
+  const den = (x: Date) => x.toLocaleDateString("cs-CZ", { timeZone: "Europe/Prague" });
+  const d = new Date(cas), hod = d.toLocaleTimeString("cs-CZ", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Prague" });
+  return den(d) === den(new Date()) ? `dneška ${hod}` : den(d) === den(new Date(Date.now() - 86_400_000)) ? `včerejška ${hod}` : `${d.toLocaleDateString("cs-CZ", { day: "numeric", month: "numeric", timeZone: "Europe/Prague" })} ${hod}`;
+}
+
+const VIDET = 7;
+
+/** Nejbližší cíl sezóny: jeden řádek s pruhem. */
+export function CilKarta({ c, href }: { c: StavCile; href: string }) {
+  const kolik = c.od === c.az ? c.az : `${c.od}–${c.az}`;
+  return (
+    <Link href={href} className="a2-karta a2-odkazradek a2-cil" data-testid="a2-cil">
+      <span className="a2-radek a2-mezi"><b>{c.nazev}</b><span className="a2-s">do {new Date(c.doKdy + "T12:00:00").toLocaleDateString("cs-CZ", { day: "numeric", month: "numeric" })}</span></span>
+      <span className="a2-pruh" role="img" aria-label={`${c.hodnota} z ${c.az}`}><span style={{ width: `${Math.min(100, ((c.hodnota ?? 0) / Math.max(1, c.az)) * 100)}%` }} /></span>
+      <span className="a2-s">{c.hodnota} z {kolik} {c.jednotka}</span>
+    </Link>
+  );
+}
+
+export function AktivitaFeed({ polozky, od = null }: { polozky: PolozkaAktivity[]; od?: string | null }) {
+  // Čára oddělí, co přibylo od minulé návštěvy adminu
+  const novych = od ? polozky.filter((p) => p.cas > od).length : 0;
+  const cara = od && polozky.length > 0 ? <div className="a2-novecara" data-testid="a2-nove-od">{novych ? `nové od ${odKdy(od)}` : `od ${odKdy(od)} nic nového`}</div> : null;
+  const radky = polozky.map((p, i) => <Fragment key={i}>{i === novych && cara}<PolozkaFeedu p={p} />{i === polozky.length - 1 && novych === polozky.length && cara}</Fragment>);
   return (
     <section className="a2-karta" aria-labelledby="h-aktivita" data-testid="a2-aktivita" style={{ gap: 0 }}>
       <h2 className="a2-h2" id="h-aktivita" style={{ margin: "0 0 4px" }}><span style={{ fontSize: 16, textTransform: "none", letterSpacing: 0, color: "var(--a-text)" }}>Aktivita</span><span>posledních 7 dní</span></h2>
       {polozky.length === 0 && <span className="a2-s">Za posledních 7 dní se nic nestalo.</span>}
-      {polozky.map((p, i) => {
-        const [ik, bg] = IKONA[p.typ];
-        const radek = (
-          <>
-            <span className="a2-ikona-akt" style={{ background: bg }} aria-hidden="true">{ik}</span>
-            <span style={{ minWidth: 0 }}><b style={{ display: "block", fontSize: 13 }}>{p.titulek}</b>{p.text && <span className="a2-s">{p.text}</span>}</span>
-            <time className="a2-s" dateTime={p.cas}>{pred(p.cas)}</time>
-          </>
-        );
-        return p.href ? <Link key={i} href={p.href} className="a2-akt">{radek}</Link> : <div key={i} className="a2-akt">{radek}</div>;
-      })}
+      {radky.slice(0, VIDET)}
+      {radky.length > VIDET && <details className="a2-dalsitemata a2-dalsiakt"><summary>starší ({radky.length - VIDET})</summary>{radky.slice(VIDET)}</details>}
     </section>
   );
+}
+
+function PolozkaFeedu({ p }: { p: PolozkaAktivity }) {
+  const [ik, bg] = IKONA[p.typ];
+  const radek = (
+    <>
+      <span className="a2-ikona-akt" style={{ background: bg }} aria-hidden="true">{ik}</span>
+      <span style={{ minWidth: 0 }}><b style={{ display: "block", fontSize: 14 }}>{p.titulek}</b>{p.text && <span className="a2-s">{p.text}</span>}</span>
+      <time className="a2-s" dateTime={p.cas}>{pred(p.cas)}</time>
+    </>
+  );
+  return p.href ? <Link href={p.href} className="a2-akt">{radek}</Link> : <div className="a2-akt">{radek}</div>;
 }

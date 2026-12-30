@@ -97,11 +97,11 @@ export async function nactiAnalytiku(o: ObdobiDomu, zaci: Zak[], aktivita: Aktiv
   return {
     r,
     metriky: [
-      { id: "navstevy", nazev: "Návštěvy appky", ...navstevy, odkaz: "/admin/novy/analytika" },
+      { id: "navstevy", nazev: "Návštěvy appky", ...navstevy, odkaz: "/admin/novy/cisla/web" },
       { id: "registrace", nazev: "Nové registrace", ...registrace, odkaz: "/admin/novy/zaci?segment=novi" },
       { id: "trenovalo", nazev: "Trénovalo žáků", ...trenovalo, rada: r.poHodinach ? trenovalo.rada : radaTren, odkaz: "/admin/novy/zaci" },
-      { id: "priklady", nazev: "Vyřešené příklady", ...priklady, odkaz: "/admin/novy/uceni" },
-      { id: "trzby", nazev: "Tržby v MateMaxu", ...trzby, jednotka: "Kč", odkaz: "/admin/novy/rust?tab=penize" },
+      { id: "priklady", nazev: "Vyřešené příklady", ...priklady, odkaz: "/admin/novy/cisla/uceni" },
+      { id: "trzby", nazev: "Tržby v MateMaxu", ...trzby, jednotka: "Kč", odkaz: "/admin/novy/cisla/penize" },
       { id: "testy", nazev: "Přihlášky na online test", ...testy, odkaz: "/admin/novy/testy" },
     ],
   };

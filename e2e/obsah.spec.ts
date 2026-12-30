@@ -1,6 +1,5 @@
 import { test, expect } from "@playwright/test";
-import fs from "fs";
-import { rozdilyProtiKronice, cerstvost, navrhUkolu, KRONIKA, OBLASTI, shrnutiProKokpit, dalsiSezona, prehledObsahu, type Kronika } from "../src/lib/obsah";
+import { rozdilyProtiKronice, cerstvost, navrhUkolu, KRONIKA, OBLASTI, shrnutiProKokpit, dalsiSezona, type Kronika } from "../src/lib/obsah";
 
 // Obsah a odměny (Karel 18. 11. 2026): kronika novinek musí sedět s kódem, semafor a návrhy úkolů pro kokpit.
 
@@ -62,23 +61,14 @@ test.describe("Obsah a odměny", () => {
   });
 });
 
-test("stránka Obsah a odměny v administraci ukáže semafor, témata i kroniku", async ({ page, context }) => {
-  // Falešná relace jen v prohlížeči testu, API se podvrhne skutečným přehledem z kódu; nic se neposílá ven.
-  const env = fs.readFileSync(".env.local", "utf8");
-  const ref = new URL(env.match(/NEXT_PUBLIC_SUPABASE_URL=(\S+)/)![1].replace(/["']/g, "")).hostname.split(".")[0];
-  const user = { id: "00000000-0000-4000-8000-000000000000", aud: "authenticated", role: "authenticated", email: "admin@example.com", app_metadata: {}, user_metadata: {}, created_at: "2026-10-01T00:00:00Z" };
-  const relace = { access_token: "x", refresh_token: "y", token_type: "bearer", expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 86400, user };
-  await context.addCookies([{ name: `sb-${ref}-auth-token`, value: "base64-" + Buffer.from(JSON.stringify(relace)).toString("base64url"), domain: "localhost", path: "/" }]);
-  await context.route("**/auth/v1/user**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(user) }));
-  await context.route("**/rest/v1/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: "[]" }));
-  await page.route("**/api/admin/obsah", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(prehledObsahu("2026-11-18")) }));
-  await page.goto("/admin/obsah");
-  await expect(page.getByTestId("obsah-semafor-vyzvy")).toHaveAttribute("data-stav", "zle");
-  await expect(page.getByTestId("obsah-semafor-odmeny")).toHaveAttribute("data-stav", /ok|ceka/);
-  await page.getByTestId("obsah-tema-konstrukce").click();
-  await expect(page.getByText("Trojúhelníky", { exact: false }).first()).toBeVisible();
-  await expect(page.getByText("Kronika novinek")).toBeVisible();
-  const sirka = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-  expect(sirka).toBeLessThanOrEqual(0);
-  if (process.env.OBSAH_SHOT) await page.screenshot({ path: `.shots/obsah-${test.info().project.name}.png`, fullPage: true });
+test("stránka Obsah v administraci ukáže semafor, témata i kroniku", async ({ page, context }) => {
+  await context.addCookies([{ name: "admin2_e2e", value: "1", domain: "localhost", path: "/" }]);
+  await page.goto("/admin/novy/obsah");
+  await expect(page.getByTestId("obsah-semafor-vyzvy")).toHaveAttribute("data-stav", "zle", { timeout: 30_000 });
+  await page.getByTestId("a2-obsah-9").locator("summary").first().click();
+  await page.getByTestId("obsah-tema-konstrukce").locator("summary").click();
+  await expect(page.getByTestId("obsah-tema-konstrukce")).toContainText("Trojúhelníky");
+  await page.getByTestId("a2-obsah-kronika").locator("summary").click();
+  await expect(page.getByTestId("a2-obsah-kronika").locator("li").first()).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 });

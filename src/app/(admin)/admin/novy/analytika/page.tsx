@@ -117,7 +117,7 @@ export default async function Analytika({ searchParams }: { searchParams: SP }) 
       </div>
 
       <div className="a2-dva">
-        <section className="a2-karta" data-testid="a2-an-zdroje">
+        <section className="a2-karta" id="zdroje" style={{ scrollMarginTop: 76 }} data-testid="a2-an-zdroje">
           <h2 className="a2-h2"><span>Odkud přišli</span><Info>Návštěvníci = první stránka dne návštěvníka bez účtu. Registrace podle zdroje uloženého u účtu. Konverze = registrace ÷ návštěvníci. Útrata za reklamu ze zadané útraty.</Info></h2>
           {!zz.length ? <span className="a2-s">Zatím žádná data.</span> : (
             <div style={{ overflowX: "auto" }}>

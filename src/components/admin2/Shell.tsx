@@ -5,32 +5,33 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import Hledani from "./Hledani";
 import Zvonek from "./Zvonek";
+import { Ikona, ObsahRady } from "./Rada";
 import type { Upozorneni } from "@/lib/admin2/upozorneni";
 import { ToastProvider } from "./Toast";
 import { prepniRezim, zapisPouziti } from "@/app/(admin)/admin/novy/akce";
 
 /**
  * Vlastní rozvržení adminu (KO-01 až KO-03): na mobilu spodní lišta Dnes · Žáci · Zprávy · Plán · Více,
- * na desktopu levý panel se všemi sekcemi. Nahoře název sekce nebo drobečky, hledání (Ctrl+K)
- * a přepínač režimu sdílení. Filtry z adresy (období, třída, zdroj) se přenášejí mezi sekcemi.
+ * na desktopu levý panel. Od 30. 12. 2026 osm sekcí místo třinácti (podrobné přehledy jsou pod Čísly) a přepínač
+ * „Skrýt jména“ v menu. Nahoře název sekce nebo drobečky a hledání (Ctrl+K). Filtry z adresy (období, třída, zdroj) se přenášejí mezi sekcemi.
  */
-export interface Sekce { klic: string; nazev: string; href: string; odznak?: number; pozn?: string; mobil?: boolean }
+export interface Sekce { klic: string; nazev: string; href: string; mobil?: boolean; popis?: string; ikona?: string }
 
 export const SEKCE: Sekce[] = [
   { klic: "dnes", nazev: "Dnes", href: "/admin/novy", mobil: true },
   { klic: "zaci", nazev: "Žáci", href: "/admin/novy/zaci", mobil: true },
   { klic: "zpravy", nazev: "Zprávy", href: "/admin/novy/zpravy", mobil: true },
   { klic: "plan", nazev: "Plán", href: "/admin/novy/plan", mobil: true },
-  { klic: "uceni", nazev: "Učení", href: "/admin/novy/uceni" },
-  { klic: "hexik", nazev: "Hexík a hra", href: "/admin/novy/hexik" },
-  { klic: "analytika", nazev: "Analytika", href: "/admin/novy/analytika" },
-  { klic: "obsah", nazev: "Obsah", href: "/admin/obsah", pozn: "starý vzhled" },
-  { klic: "hlas", nazev: "Hlas", href: "/admin/novy/hlas", pozn: "fáze C" },
-  { klic: "chovani", nazev: "Chování", href: "/admin/novy/chovani" },
-  { klic: "rust", nazev: "Růst", href: "/admin/novy/rust" },
-  { klic: "testy", nazev: "Testy", href: "/admin/novy/testy" },
-  { klic: "system", nazev: "Systém", href: "/admin/novy/nastaveni" },
+  { klic: "cisla", nazev: "Čísla", href: "/admin/novy/cisla", popis: "Web, cesta k platbě, peníze, učení, Hexík", ikona: "cisla" },
+  { klic: "testy", nazev: "Testy", href: "/admin/novy/testy", popis: "Online test, přihlášky a archy", ikona: "testy" },
+  { klic: "obsah", nazev: "Obsah", href: "/admin/novy/obsah", popis: "Kolik je úloh a co dlouho nepřibylo", ikona: "obsah" },
+  { klic: "system", nazev: "Systém", href: "/admin/novy/nastaveni", popis: "Nastavení, zdraví, zálohy", ikona: "system" },
 ];
+
+/** Podrobné přehledy patří pod Čísla (od 30. 12. 2026 nejsou v menu samostatně). */
+const POD_CISLY: Record<string, [string, string]> = {
+  analytika: ["Lidé na webu", "web"], chovani: ["Lidé na webu", "web"], rust: ["Cesta k platbě", "cesta"], uceni: ["Učení", "uceni"], hexik: ["Hexík a hra", "hexik"],
+};
 
 const IKONY: Record<string, React.ReactNode> = {
   dnes: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg>,
@@ -76,12 +77,15 @@ export default function Shell({ sekce, titulek, drobky, odznaky, sdileni, demo, 
   // Admin se učí: které sekce Karel otevírá (jednou za načtení stránky)
   useEffect(() => { void zapisPouziti(sekce).catch(() => {}); }, [sekce]);
 
-  const aktivni = (s: Sekce) => s.klic === sekce;
+  const hlavni = sekce in POD_CISLY ? "cisla" : sekce;
+  const aktivni = (s: Sekce) => s.klic === hlavni;
+  // Podrobný přehled bez vlastních drobečků vede zpátky do Čísel
+  const cesta = drobky?.length ? drobky : sekce in POD_CISLY ? [{ nazev: "Čísla", href: `/admin/novy/cisla/${POD_CISLY[sekce][1]}` }] : undefined;
+  const prepniJmena = () => start(() => prepniRezim("sdileni", !sdileni));
   const odkaz = (s: Sekce, mobil = false) => (
     <Link key={s.klic} href={sFiltry(s.href)} className={mobil ? undefined : "a2-odkaz"} aria-current={aktivni(s) ? "page" : undefined} onClick={() => setVice(false)} data-testid={`a2-nav-${s.klic}`}>
       {mobil && IKONY[s.klic]}
       <span>{s.nazev}</span>
-      {!mobil && s.pozn && !odznaky[s.klic] && <small>{s.pozn}</small>}
       {(odznaky[s.klic] ?? 0) > 0 && <span className="a2-odz">{odznaky[s.klic]}</span>}
     </Link>
   );
@@ -94,13 +98,13 @@ export default function Shell({ sekce, titulek, drobky, odznaky, sdileni, demo, 
             <span className="a2-logo"><i>M²</i>MateMax Admin</span>
             {SEKCE.map((s) => odkaz(s))}
             <span style={{ flex: 1 }} />
-            <Link href="/admin" className="a2-odkaz"><span>Starý admin</span><small>do přepnutí</small></Link>
+            <button type="button" className="a2-odkaz a2-prepinac" role="switch" aria-checked={sdileni} disabled={pending} onClick={prepniJmena} title="Skryje jména, e-maily a ID, pro snímky a sdílení obrazovky" data-testid="a2-sdileni"><span>Skrýt jména</span><i aria-hidden="true" /></button>
           </nav>
           <div className="a2-hlavni">
             <header className="a2-lista">
-              {drobky?.length ? (
+              {cesta ? (
                 <nav className="a2-drobky" aria-label="Drobečková navigace">
-                  {drobky.map((d) => (
+                  {cesta.map((d) => (
                     <span key={d.href} className="a2-radek" style={{ gap: 6, flexWrap: "nowrap" }}>
                       {/* Zpět na seznam se stejnými filtry (KO-05): adresu si pamatuje seznam žáků */}
                       <Link href={d.href} onClick={(e) => { try { const ulozeno = sessionStorage.getItem("admin2-seznam"); if (ulozeno && ulozeno.startsWith(d.href)) { e.preventDefault(); router.push(ulozeno); } } catch { /* nic */ } }}>← {d.nazev}</Link>
@@ -115,13 +119,15 @@ export default function Shell({ sekce, titulek, drobky, odznaky, sdileni, demo, 
                 <span className="hidden lg:inline">Hledat</span><kbd>Ctrl K</kbd>
               </button>
               <Zvonek seznam={upozorneni} demo={demo} />
-              <button type="button" className="a2-ikbtn" aria-pressed={sdileni} disabled={pending} onClick={() => start(() => prepniRezim("sdileni", !sdileni))} title="Režim sdílení: skryje jména, e-maily a ID" data-testid="a2-sdileni">
-                {sdileni ? "Sdílení ✓" : "Sdílení"}
-              </button>
             </header>
             {demo && (
               <div className="a2-obsah" style={{ paddingBottom: 0 }}>
                 <div className="a2-banner demo" data-testid="a2-demo-banner"><span><b>Demo data.</b> Vymyšlení žáci pro ukázky a screenshoty, nic se nečte z databáze.</span><button type="button" className="a2-btn a2-sek a2-male" onClick={() => start(() => prepniRezim("demo", false))}>Vypnout demo</button></div>
+              </div>
+            )}
+            {sdileni && (
+              <div className="a2-obsah" style={{ paddingBottom: 0 }}>
+                <div className="a2-banner" data-testid="a2-jmena-skryta"><span><b>Jména jsou skrytá.</b> Místo nich je Žák A, Žák B.</span><button type="button" className="a2-btn a2-sek a2-male" disabled={pending} onClick={prepniJmena}>Ukázat jména</button></div>
               </div>
             )}
             <main className="a2-obsah" key={pathname}>{children}</main>
@@ -130,7 +136,7 @@ export default function Shell({ sekce, titulek, drobky, odznaky, sdileni, demo, 
 
         <nav className="a2-spodni" aria-label="Hlavní sekce">
           {SEKCE.filter((s) => s.mobil).map((s) => odkaz(s, true))}
-          <button type="button" onClick={() => setVice(true)} aria-expanded={vice} aria-current={!SEKCE.find((s) => s.klic === sekce)?.mobil ? "page" : undefined} data-testid="a2-nav-vice">
+          <button type="button" onClick={() => setVice(true)} aria-expanded={vice} aria-current={!SEKCE.find((s) => s.klic === hlavni)?.mobil ? "page" : undefined} data-testid="a2-nav-vice">
             {IKONY.vice}<span>Více</span>
             {SEKCE.filter((s) => !s.mobil).some((s) => (odznaky[s.klic] ?? 0) > 0) && <span className="a2-odz">•</span>}
           </button>
@@ -139,8 +145,13 @@ export default function Shell({ sekce, titulek, drobky, odznaky, sdileni, demo, 
           <>
             <div className="a2-zavoj" onClick={() => setVice(false)} />
             <div className="a2-vice" role="dialog" aria-label="Další sekce">
-              {SEKCE.filter((s) => !s.mobil).map((s) => odkaz(s))}
-              <Link href="/admin" className="a2-odkaz"><span>Starý admin</span></Link>
+              <b className="a2-vice-nadpis">Více</b>
+              {SEKCE.filter((s) => !s.mobil).map((s) => (
+                <Link key={s.klic} href={sFiltry(s.href)} className="a2-rada" aria-current={aktivni(s) ? "page" : undefined} onClick={() => setVice(false)} data-testid={`a2-vice-${s.klic}`}><ObsahRady ikona={s.ikona!} nazev={s.nazev} popis={s.popis} /></Link>
+              ))}
+              <button type="button" className="a2-rada a2-prepinac" role="switch" aria-checked={sdileni} disabled={pending} onClick={prepniJmena} data-testid="a2-vice-jmena">
+                <span className="a2-rada-ik"><Ikona n="oko" /></span><span style={{ minWidth: 0 }}><b>Skrýt jména</b><span className="a2-s">Pro snímky a sdílení obrazovky</span></span><i aria-hidden="true" />
+              </button>
             </div>
           </>
         )}
