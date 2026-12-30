@@ -93,8 +93,8 @@ test.describe("nový admin, fáze B3 (demo data)", () => {
     await expect(page.getByTestId("admin2")).toContainText(/Rodiče|propojený rodič/);
   });
 
-  test("doporučení z učení se objeví na Dnes", async ({ page }) => {
-    await page.goto("/admin/novy");
+  test("doporučení z učení se objeví v Plánu", async ({ page }) => {
+    await page.goto("/admin/novy/plan");
     await expect(page.getByTestId("admin2")).toBeVisible({ timeout: 30_000 });
     await expect(page.getByTestId("a2-akce-uloha_ZLO2_14")).toBeVisible();
   });

@@ -58,11 +58,13 @@ test("nový admin bez přihlášení přesměruje na přihlášení", async ({ p
 test.describe("nový admin (demo data)", () => {
   test.beforeEach(async ({ context }) => { await prihlas(context); });
 
-  test("Dnes: fronta akcí, čísla, cíle, plán a vlastní navigace bez studentské lišty", async ({ page }) => {
+  test("Dnes: nákupy, odkaz na frontu akcí v Plánu, čísla, cíle, plán a vlastní navigace bez studentské lišty", async ({ page }) => {
     await page.goto("/admin/novy");
     await expect(page.getByTestId("admin2")).toBeVisible({ timeout: 30_000 });
     await expect(page.getByTestId("a2-demo-banner")).toBeVisible();
-    await expect(page.getByRole("heading", { name: /Na co se podívat/ })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Na co se podívat/ })).toHaveCount(0);
+    await expect(page.getByTestId("a2-na-co-se-podivat")).toBeVisible();
+    await expect(page.getByTestId("a2-nakupy")).toBeVisible();
     await expect(page.getByTestId("a2-dl-pravidelni")).toBeVisible();
     await expect(page.getByTestId("a2-dl-novi")).toBeVisible();
     await expect(page.getByTestId("a2-cil").first()).toBeVisible();

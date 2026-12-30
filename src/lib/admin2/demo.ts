@@ -42,7 +42,8 @@ export function demoData(): DemoData {
     for (const d of serazene) aktivita.push({ user_id: id, den: d, druh: "trenink", pocet: 1 + Math.floor(r() * 3) });
     if (diag) aktivita.push({ user_id: id, den: denPraha(diag), druh: "diagnostika", pocet: 1 });
     const odpovedi = serazene.length * (8 + Math.floor(r() * 10));
-    const premiumLos = r();
+    // Pas a měsíční Premium jsou v ukázce vždy (3., 6. a 10. žák), ať jdou v adminu vidět a otestovat
+    const los = r(), premiumLos = i === 2 ? 0.06 : i === 5 || i === 9 ? 0.01 : los;
     const regDen = denPraha(registrace);
     const druhyDen = denPraha(new Date(registrace.getTime() + 86400000));
     zaci.push({
@@ -63,8 +64,8 @@ export function demoData(): DemoData {
       odpovedi,
       spravne: Math.round(odpovedi * (0.5 + r() * 0.45)),
       vratil_2den: dny.has(druhyDen) && regDen !== druhyDen,
-      premium: premiumLos < 0.08 ? "stripe" : premiumLos < 0.14 ? "rucne" : premiumLos < 0.18 ? "zkusebni" : "zdarma",
-      premium_do: premiumLos >= 0.08 && premiumLos < 0.18 ? new Date(ted + Math.floor(r() * 30) * 86400000).toISOString() : null,
+      premium: premiumLos < 0.05 ? "stripe" : premiumLos < 0.08 ? "pas" : premiumLos < 0.14 ? "rucne" : premiumLos < 0.18 ? "zkusebni" : "zdarma",
+      premium_do: premiumLos >= 0.05 && premiumLos < 0.08 ? "2027-04-30T21:59:59.000Z" : premiumLos >= 0.08 && premiumLos < 0.18 ? new Date(ted + Math.floor(r() * 30) * 86400000).toISOString() : null,
       souhlas_podminky: dnyZpet < 1 ? registrace.toISOString() : null,
       souhlas_novinky: dnyZpet < 1 ? r() < 0.4 : null,
       prezdivka: null,

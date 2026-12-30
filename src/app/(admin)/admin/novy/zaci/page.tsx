@@ -8,19 +8,29 @@ import { DEFINICE, NAZEV_STAVU, krokyAktivace, lideMetriky, stavZaka, uspesnost,
 import { segmenty, serad, type Razeni } from "@/lib/admin2/segmenty";
 import { nazevZdroje } from "@/lib/admin2/nastaveni";
 import { zobraz } from "@/lib/admin2/sdileni";
+import type { Zak } from "@/lib/admin2/typy";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { pragueDateStr } from "@/lib/date";
 import { nactiSbirky } from "@/lib/admin2/hra";
 import { posunDen } from "@/lib/admin2/metriky";
+import { DRUHY_PREMIUM, druhPremium, filtrPremium, nactiNakupy } from "@/lib/admin2/nakupy";
 
 /**
- * Žáci (ZA-01 až ZA-03): hledání, segmenty jako čipy, tabulka žáků s řazením podle sloupců (mockup 8. 12. 2026), tečky aktivace,
+ * Žáci (ZA-01 až ZA-03, přestavba 30. 12. 2026): hledání, skupiny podle Premium (kdo má Pas, kdo platí měsíčně…), ostatní filtry schované, tabulka žáků s řazením podle sloupců (mockup 8. 12. 2026), tečky aktivace,
  * hromadné akce a export. ?metrika=… ukáže přesně ty lidi, kteří stojí za dlaždicí na Dnes.
  */
 export const metadata = { title: "Žáci · MateMax Admin" };
 type SP = Promise<Record<string, string | string[] | undefined>>;
 
 const TON: Record<string, string> = { novy: "", aktivni: "ok", usina: "pozor", spi: "spatne", nezacal: "seda" };
+
+const datum = (d: string) => new Date(d).toLocaleDateString("cs-CZ", { day: "numeric", month: "numeric", timeZone: "Europe/Prague" });
+/** Štítek Premium u žáka: druh a pod ním do kdy nebo kdy přišla poslední platba. */
+function premiumZaka(x: Zak, platba: string | undefined): KartaZaka["premium"] {
+  const d = druhPremium(x.premium);
+  const casti = [platba ? `${x.premium === "pas" ? "koupeno" : "platba"} ${datum(platba)}` : "", x.premium_do ? `do ${datum(x.premium_do)}` : ""].filter(Boolean);
+  return { klic: x.premium, nazev: d.kratce, ton: d.ton, detail: x.premium === "zdarma" ? "" : casti.join(", "), poradi: DRUHY_PREMIUM.findIndex((y) => y.klic === x.premium) };
+}
 
 export default async function Zaci({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
@@ -50,7 +60,14 @@ export default async function Zaci({ searchParams }: { searchParams: SP }) {
     if (seg) seznam = seznam.filter(seg.test);
     if (ids) seznam = seznam.filter((x) => ids.has(x.id));
     if (hledat) seznam = seznam.filter((x) => { const zz = zobraz(x, z.k.sdileni, z.ps); return [zz.jmeno, z.k.sdileni ? "" : x.email ?? "", x.prezdivka ?? ""].some((s) => s.toLowerCase().includes(hledat)); });
+    // Počty ve skupinách Premium se počítají z ostatních filtrů, teprve potom se vybere skupina
+    const predPremium = seznam;
+    const premium = typeof sp.premium === "string" && filtrPremium(sp.premium) ? sp.premium : null;
+    const fp = filtrPremium(premium ?? undefined);
+    if (fp) seznam = seznam.filter(fp);
     seznam = serad(seznam, razeni, dnes);
+    const platby = new Map<string, string>();
+    for (const n of await nactiNakupy(z.zaci, () => "", z.k.demo, 400, 1000).catch(() => [])) if (n.userId && !n.vraceno && n.nazev !== "Online test" && !platby.has(n.userId)) platby.set(n.userId, n.cas);
 
     const stitkyMapa = new Map<string, string[]>();
     if (!z.k.demo && supabaseAdmin) {
@@ -75,6 +92,7 @@ export default async function Zaci({ searchParams }: { searchParams: SP }) {
         dny: x.dny_celkem, uspesnost: u, odpovedi: x.odpovedi,
         krystaly: sbirky.has(x.id) ? (sbirky.get(x.id)!.ziskano ?? 0) - (sbirky.get(x.id)!.utraceno ?? 0) : null,
         aktivita: dny28.map((d) => (z.dny.get(x.id)?.has(d) ? 1 : 0)),
+        premium: premiumZaka(x, platby.get(x.id)),
         poradiStavu: ["aktivni", "novy", "usina", "spi", "nezacal"].indexOf(st),
       };
     });
@@ -82,10 +100,16 @@ export default async function Zaci({ searchParams }: { searchParams: SP }) {
     const zakladni = z.zaci.filter((x) => vyhovujeFiltru(x, f));
     const odkaz = (zmeny: Record<string, string | null>) => {
       const q = new URLSearchParams();
-      for (const [k, v] of Object.entries(sp)) if (typeof v === "string" && v && !["segment", "metrika", "ids"].includes(k)) q.set(k, v);
+      for (const [k, v] of Object.entries(sp)) if (typeof v === "string" && v && !["segment", "metrika", "ids", "premium"].includes(k)) q.set(k, v);
       for (const [k, v] of Object.entries(zmeny)) { if (v) q.set(k, v); else q.delete(k); }
       return `/admin/novy/zaci${q.toString() ? `?${q}` : ""}`;
     };
+    const ted = { segment: seg?.klic ?? null, metrika, ids: ids ? [...ids].join(",") : null, premium };
+    const skupiny: [string | null, string, number][] = [
+      [null, "Všichni", predPremium.length], ["ano", "Premium", predPremium.filter((x) => x.premium !== "zdarma").length],
+      ...DRUHY_PREMIUM.map((d): [string, string, number] => [d.klic, d.kratce, predPremium.filter((x) => x.premium === d.klic).length]),
+    ];
+    const dalsiFiltr = !!seg || razeni !== "registrace";
     const exportQ = new URLSearchParams();
     for (const [k, v] of Object.entries(sp)) if (typeof v === "string" && v) exportQ.set(k, v);
 
@@ -96,26 +120,31 @@ export default async function Zaci({ searchParams }: { searchParams: SP }) {
           <input type="search" name="q" defaultValue={hledat} placeholder="Hledat jméno, přezdívku, e-mail" aria-label="Hledat žáka" id="zaci-hledat" style={{ flex: 1 }} />
           <button type="submit" className="a2-btn a2-sek">Hledat</button>
         </form>
-        <div className="a2-cipy" role="group" aria-label="Segmenty" data-testid="a2-segmenty">
-          <Link className="a2-cip" aria-current={!seg && !metrika && !ids ? "true" : undefined} href={odkaz({})}>Všichni <b>{zakladni.length}</b></Link>
-          {segs.map((s) => <Link key={s.klic} className="a2-cip" aria-current={seg?.klic === s.klic ? "true" : undefined} href={odkaz({ segment: s.klic })} title={s.popis}>{s.nazev} <b>{zakladni.filter(s.test).length}</b></Link>)}
-          {z.nastaveni.segmenty.map((s) => <Link key={s.nazev} className="a2-cip" href={`/admin/novy/zaci?${s.dotaz}`}>★ {s.nazev}</Link>)}
-          <Link className="a2-cip" href="/admin/novy/zaci/rodice" data-testid="a2-odkaz-rodice">Rodiče →</Link>
-        </div>
+        <nav className="a2-skupiny" aria-label="Skupiny podle Premium" data-testid="a2-skupiny">
+          {skupiny.filter(([kl, , n]) => n > 0 || kl === null || kl === "pas" || kl === "stripe" || kl === premium).map(([kl, n, pocet]) => (
+            <Link key={n} href={odkaz({ ...ted, premium: kl })} aria-current={premium === kl ? "true" : undefined} data-druh={kl ?? "vse"} data-testid={`a2-skupina-${kl ?? "vse"}`}><b>{pocet}</b><span>{n}</span></Link>
+          ))}
+        </nav>
         {(popis || ids) && (
           <div className="a2-banner" style={{ background: "var(--a-akcent-slaby)" }}>
             <span>{popis || `Vybraní žáci (${seznam.length})`} {metrika && <Info>{DEFINICE[metrika].definice}</Info>}</span>
             <Link className="a2-btn a2-sek a2-male" href={odkaz({})}>Zrušit výběr</Link>
           </div>
         )}
-        <div className="a2-radek a2-mezi">
-          <span className="a2-s">{zaku(seznam.length)}{f.trida ? ` · ${f.trida}. třída` : ""}{f.zdroj ? ` · ${nazevZdroje(f.zdroj, z.nastaveni.kampane)}` : ""}</span>
-          <span className="a2-cipy" role="group" aria-label="Řazení">
-            {([["registrace", "Nejnovější"], ["aktivita", "Poslední aktivita"], ["pauza", "Nejdelší pauza"]] as const).map(([k, n]) => <Link key={k} className="a2-cip" aria-current={razeni === k ? "true" : undefined} href={odkaz({ razeni: k === "registrace" ? null : k, segment: seg?.klic ?? null, metrika, ids: ids ? [...ids].join(",") : null })}>{n}</Link>)}
-          </span>
-        </div>
+        <details className="a2-dalsi" open={dalsiFiltr || undefined} data-testid="a2-dalsi-filtry">
+          <summary><span><b>{zaku(seznam.length)}</b>{seg ? ` · ${seg.nazev}` : ""}{f.trida ? ` · ${f.trida}. třída` : ""}{f.zdroj ? ` · ${nazevZdroje(f.zdroj, z.nastaveni.kampane)}` : ""}</span><span className="a2-btn a2-sek a2-male">Filtry a řazení</span></summary>
+          <div className="a2-cipy" role="group" aria-label="Segmenty" data-testid="a2-segmenty">
+            <Link className="a2-cip" aria-current={!seg && !metrika && !ids ? "true" : undefined} href={odkaz({ premium })}>Všichni <b>{zakladni.length}</b></Link>
+            {segs.filter((x) => x.klic !== "premium").map((x) => <Link key={x.klic} className="a2-cip" aria-current={seg?.klic === x.klic ? "true" : undefined} href={odkaz({ segment: x.klic, premium })} title={x.popis}>{x.nazev} <b>{zakladni.filter(x.test).length}</b></Link>)}
+            {z.nastaveni.segmenty.map((x) => <Link key={x.nazev} className="a2-cip" href={`/admin/novy/zaci?${x.dotaz}`}>★ {x.nazev}</Link>)}
+          </div>
+          <div className="a2-cipy" role="group" aria-label="Řazení">
+            {([["registrace", "Nejnovější"], ["aktivita", "Poslední aktivita"], ["pauza", "Nejdelší pauza"]] as const).map(([kl, n]) => <Link key={kl} className="a2-cip" aria-current={razeni === kl ? "true" : undefined} href={odkaz({ ...ted, razeni: kl === "registrace" ? null : kl })}>{n}</Link>)}
+          </div>
+        </details>
         {karty.length === 0 ? <Prazdne titulek="Nikdo neodpovídá filtrům.">Zkus jiný segment nebo období. <Link href="/admin/novy/zaci" style={{ color: "var(--a-modra)" }}>Zobrazit všechny</Link></Prazdne>
           : <VyberZaku zaci={karty} naostro={z.nastaveni.emailyNaostro} exportHref={`/admin/novy/zaci/export${exportQ.toString() ? `?${exportQ}` : ""}`} demo={z.k.demo} />}
+        <Link className="a2-btn a2-sek" href="/admin/novy/zaci/rodice" data-testid="a2-odkaz-rodice" style={{ alignSelf: "flex-start" }}>Rodiče</Link>
         <p className="a2-s">Tečky aktivace: e-mail ověřen · diagnostika · 1. trénink · návrat 2. den. Filtry: {filtryDoAdresy(f) || "7 dní, obě třídy"}.</p>
       </>
     );

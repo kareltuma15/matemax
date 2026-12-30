@@ -63,7 +63,7 @@ export async function spocitejDoporuceni(zaci: Zak[], dny: DnyAktivity, n: Nasta
   pridej({ pravidlo: "prestal", oblast: "navrat", titulek: `${prestali.length} ${prestali.length === 1 ? "aktivní žák přestal" : "aktivní žáci přestali"} trénovat`, proc: `Dřív trénovali aspoň 3 dny, teď ${p.prestalDni}+ dní nic. Osobní zpráva teď funguje líp než za měsíc.`, lide: prestali.map((z) => z.id), akce: { typ: "email", text: "Poslat zprávu", sablona: "styska" } }, 1.2);
 
   // Peníze: ruční nebo zkušební Premium končí do X dní
-  const konci = zaci.filter((z) => z.premium !== "zdarma" && z.premium !== "stripe" && z.premium_do && Date.parse(z.premium_do) - ted <= p.premiumKonciDni * 24 * H && Date.parse(z.premium_do) > ted);
+  const konci = zaci.filter((z) => z.premium !== "zdarma" && z.premium !== "stripe" && z.premium !== "pas" && z.premium_do && Date.parse(z.premium_do) - ted <= p.premiumKonciDni * 24 * H && Date.parse(z.premium_do) > ted);
   pridej({ pravidlo: "premium_konci", oblast: "penize", titulek: `Premium končí do ${p.premiumKonciDni} dní (${konci.length})`, proc: "Prodluž, nebo nech skončit. Žák po konci ztratí přístup k zamčeným tématům.", lide: konci.map((z) => z.id), akce: { typ: "odkaz", text: konci.length === 1 ? "Otevřít žáka" : "Otevřít seznam", href: konci.length === 1 ? `/admin/novy/zaci/${konci[0].id}` : `/admin/novy/zaci?segment=premium` } }, 1.3);
 
   // Obsah: oblast po limitu čerstvosti (kokpit obsahu)

@@ -16,14 +16,16 @@ export interface KartaZaka {
   treninky: string; kroky: { nazev: string; ok: boolean }[]; stitky: string[];
   zdroj: string; registrace: string; naposledy: number | null; dny: number; uspesnost: number | null; odpovedi: number;
   krystaly: number | null; aktivita: number[]; poradiStavu: number;
+  premium: { klic: string; nazev: string; ton: string; detail: string; poradi: number };
 }
 
-type Sloupec = "jmeno" | "zdroj" | "naposledy" | "dny" | "uspesnost" | "krystaly" | "stav" | "registrace";
-const SLOUPCE: [Sloupec, string, boolean][] = [["jmeno", "Žák", false], ["zdroj", "Zdroj", false], ["naposledy", "Naposledy", true], ["registrace", "Aktivita 4 týdny", false], ["dny", "Dní", true], ["uspesnost", "Úspěšnost", true], ["krystaly", "💎", true], ["stav", "Stav", false]];
+type Sloupec = "jmeno" | "premium" | "zdroj" | "naposledy" | "dny" | "uspesnost" | "krystaly" | "stav" | "registrace";
+const SLOUPCE: [Sloupec, string, boolean][] = [["jmeno", "Žák", false], ["premium", "Premium", false], ["zdroj", "Zdroj", false], ["naposledy", "Naposledy", true], ["registrace", "Aktivita 4 týdny", false], ["dny", "Dní", true], ["uspesnost", "Úspěšnost", true], ["krystaly", "💎", true], ["stav", "Stav", false]];
 /** Hodnota pro řazení; null (netrénoval, nemá Sbírku) jde vždy na konec. */
 function klic(z: KartaZaka, s: Sloupec): string | number | null {
   switch (s) {
     case "jmeno": return z.jmeno.toLowerCase();
+    case "premium": return z.premium.poradi;
     case "zdroj": return z.zdroj.toLowerCase();
     case "naposledy": return z.naposledy;
     case "dny": return z.dny;
@@ -57,6 +59,7 @@ export default function VyberZaku({ zaci, naostro, exportHref, demo }: { zaci: K
   const [stitek, setStitek] = useState("");
   const [nazevSeg, setNazevSeg] = useState("");
   const [potvrzeno, setPotvrzeno] = useState(false);
+  const [vybirani, setVybirani] = useState(false); // na telefonu se zaškrtávátka ukážou až po klepnutí
   const [pending, start] = useTransition();
   const [razeni, setRazeni] = useState<{ s: Sloupec; sestupne: boolean } | null>(null);
   const serazeni = useMemo(() => {
@@ -80,7 +83,8 @@ export default function VyberZaku({ zaci, naostro, exportHref, demo }: { zaci: K
 
   return (
     <div className="a2-sekce">
-      <div className="a2-radek a2-mezi">
+      <button type="button" className="a2-btn a2-sek a2-male a2-jenmobil" style={{ alignSelf: "flex-start", order: vybirani ? undefined : 1 }} aria-expanded={vybirani} onClick={() => { setVybirani(!vybirani); if (vybirani) setVybrane(new Set()); }}>{vybirani ? "Zrušit výběr" : "Vybrat a poslat"}</button>
+      <div className={`a2-radek a2-mezi a2-vyberlista${vybirani ? " zap" : ""}`}>
         <label className="a2-check" style={{ alignItems: "center" }}><input type="checkbox" checked={vse} onChange={() => setVybrane(vse ? new Set() : new Set(zaci.map((z) => z.id)))} aria-label="Vybrat všechny" /> <span className="a2-s">{vybrane.size ? `Vybráno ${vybrane.size}` : "Vybrat všechny"}</span></label>
         <span className="a2-radek" style={{ gap: 6 }}>
           <a className="a2-btn a2-sek a2-male" href={`${exportHref}${vybrane.size ? `${exportHref.includes("?") ? "&" : "?"}ids=${ids.join(",")}` : ""}`} data-testid="a2-export">Export CSV</a>
@@ -118,7 +122,7 @@ export default function VyberZaku({ zaci, naostro, exportHref, demo }: { zaci: K
         </form>
       )}
 
-      <div className="a2-karta a2-tabzaku" data-testid="a2-tabulka-zaku">
+      <div className={`a2-karta a2-tabzaku a2-seznamzaku${vybirani ? " vybirani" : ""}`} data-testid="a2-tabulka-zaku">
         <table>
           <thead>
             <tr>
@@ -140,13 +144,17 @@ export default function VyberZaku({ zaci, naostro, exportHref, demo }: { zaci: K
                     {z.stitky.length > 0 && <span className="a2-radek" style={{ gap: 4 }}>{z.stitky.map((s) => <span key={s} className="a2-stitek seda">{s}</span>)}</span>}
                   </Link>
                 </td>
-                <td className="a2-s" style={{ maxWidth: 180, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={z.prisel}>{z.zdroj}</td>
-                <td className="c">{naposledy(z.naposledy)}</td>
-                <td><Aktivita dny={z.aktivita} /></td>
-                <td className="c"><b>{z.dny}</b></td>
-                <td className="c" title={z.odpovedi ? `${z.odpovedi} odpovědí` : undefined}>{z.uspesnost !== null ? `${z.uspesnost} %` : "–"}</td>
-                <td className="c">{z.krystaly !== null ? z.krystaly.toLocaleString("cs-CZ") : "–"}</td>
-                <td>
+                <td className="prem" data-testid="a2-zak-premium">
+                  <span className={`a2-stitek ${z.premium.ton}`}>{z.premium.nazev}</span>
+                  {z.premium.detail && <span className="a2-s">{z.premium.detail}</span>}
+                </td>
+                <td className="a2-s jendesk" style={{ maxWidth: 180, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={z.prisel}>{z.zdroj}</td>
+                <td className="c nap">{naposledy(z.naposledy)}</td>
+                <td className="akt"><Aktivita dny={z.aktivita} /></td>
+                <td className="c jendesk"><b>{z.dny}</b></td>
+                <td className="c jendesk" title={z.odpovedi ? `${z.odpovedi} odpovědí` : undefined}>{z.uspesnost !== null ? `${z.uspesnost} %` : "–"}</td>
+                <td className="c jendesk">{z.krystaly !== null ? z.krystaly.toLocaleString("cs-CZ") : "–"}</td>
+                <td className="stav">
                   <span className="a2-radek" style={{ gap: 6, flexWrap: "nowrap" }}>
                     <span className={`a2-stitek ${z.stavTon}`}>{z.stav}</span>
                     <span className="a2-tecky" title={z.kroky.map((k) => `${k.ok ? "✓" : "✗"} ${k.nazev}`).join(", ")} aria-label={z.kroky.map((k) => `${k.nazev} ${k.ok ? "ano" : "ne"}`).join(", ")}>{z.kroky.map((k) => <b key={k.nazev} className={k.ok ? "ok" : ""} />)}</span>
@@ -157,7 +165,7 @@ export default function VyberZaku({ zaci, naostro, exportHref, demo }: { zaci: K
           </tbody>
         </table>
       </div>
-      <span className="a2-s">Klepnutím na název sloupce se řadí (podruhé obráceně). Aktivita a Naposledy: trénink nebo diagnostika, každý čtvereček je den (nejstarší vlevo). Dní = dny s tréninkem celkem.</span>
+      <span className="a2-s a2-jendesktop">Klepnutím na název sloupce se řadí (podruhé obráceně). Aktivita a Naposledy: trénink nebo diagnostika, každý čtvereček je den (nejstarší vlevo). Dní = dny s tréninkem celkem.</span>
     </div>
   );
 }

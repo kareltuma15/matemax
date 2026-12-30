@@ -72,7 +72,7 @@ test.describe("nový admin, fáze B2 (demo data)", () => {
   });
 
   test("večerní kolečko: karta po kartě, Hotovo posune dál, na konci shrnutí", async ({ page }) => {
-    await page.goto("/admin/novy");
+    await page.goto("/admin/novy/plan");
     await page.getByTestId("a2-spustit-kolecko").click();
     await expect(page.getByTestId("a2-kolecko")).toBeVisible({ timeout: 30_000 });
     await expect(page.getByTestId("a2-kolecko-karta")).toHaveAttribute("data-druh", "zprava");
