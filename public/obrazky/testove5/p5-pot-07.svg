@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 144" width="184" height="144" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Tabulka násobení se smazanými čísly na okrajích, v poli jsou součiny 24, 40, otazník a 35</title>
+  <rect width="184" height="144" fill="#ffffff"/>
+  <rect x="14" y="12" width="52" height="40" fill="#C9DDF0" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="40" y="38" font-size="17" font-weight="600" fill="#0D1B3E" text-anchor="middle">·</text>
+  <rect x="66" y="12" width="52" height="40" fill="#C9DDF0" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="92" y="38" font-size="17" font-weight="600" fill="#0D1B3E" text-anchor="middle"></text>
+  <rect x="118" y="12" width="52" height="40" fill="#C9DDF0" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="144" y="38" font-size="17" font-weight="600" fill="#0D1B3E" text-anchor="middle"></text>
+  <rect x="14" y="52" width="52" height="40" fill="#C9DDF0" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="40" y="78" font-size="17" font-weight="600" fill="#0D1B3E" text-anchor="middle"></text>
+  <rect x="66" y="52" width="52" height="40" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="92" y="78" font-size="17" font-weight="600" fill="#0D1B3E" text-anchor="middle">24</text>
+  <rect x="118" y="52" width="52" height="40" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="144" y="78" font-size="17" font-weight="600" fill="#0D1B3E" text-anchor="middle">40</text>
+  <rect x="14" y="92" width="52" height="40" fill="#C9DDF0" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="40" y="118" font-size="17" font-weight="600" fill="#0D1B3E" text-anchor="middle"></text>
+  <rect x="66" y="92" width="52" height="40" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="92" y="118" font-size="17" font-weight="600" fill="#0D1B3E" text-anchor="middle">?</text>
+  <rect x="118" y="92" width="52" height="40" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="144" y="118" font-size="17" font-weight="600" fill="#0D1B3E" text-anchor="middle">35</text>
+</svg>

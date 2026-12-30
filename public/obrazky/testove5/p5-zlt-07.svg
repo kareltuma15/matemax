@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 166" width="212" height="166" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Obdélník ze 3 řad po 4 čtverečcích, dva čtverečky jsou tmavé celé a čtyři z poloviny</title>
+  <rect width="212" height="166" fill="#ffffff"/>
+  <rect x="14" y="14" width="184" height="138" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M14 14 L60 14 L60 60 L14 60 Z" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M152 106 L198 106 L198 152 L152 152 Z" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M60 14 L60 60 L106 60 Z" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M60 60 L106 60 L106 106 Z" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M106 60 L106 106 L152 106 Z" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M106 106 L152 106 L152 152 Z" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1" stroke-linejoin="round"/>
+  <line x1="60" y1="14" x2="60" y2="152" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="106" y1="14" x2="106" y2="152" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="152" y1="14" x2="152" y2="152" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="14" y1="60" x2="198" y2="60" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="14" y1="106" x2="198" y2="106" stroke="#0D1B3E" stroke-width="1.5"/>
+  <path d="M14 14 L198 14 L198 152 L14 152 Z" fill="none" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+</svg>

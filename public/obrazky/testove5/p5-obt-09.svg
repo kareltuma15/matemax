@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 158 158" width="158" height="158" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Čtverec, ze kterého je vystřižený malý čtverec v pravém horním rohu a druhý u levého okraje</title>
+  <rect width="158" height="158" fill="#ffffff"/>
+  <path d="M14 144 L144 144 L144 53 L105 53 L105 14 L14 14 L14 53 L53 53 L53 92 L14 92 Z" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>

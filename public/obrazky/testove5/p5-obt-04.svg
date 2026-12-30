@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 144" width="288" height="144" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Čtvercová síť, v ní tmavý pětiúhelník a světlý trojúhelník</title>
+  <rect width="288" height="144" fill="#ffffff"/>
+  <rect x="12" y="12" width="264" height="120" fill="#ffffff" stroke="#0D1B3E" stroke-width="1"/>
+  <path d="M12 132 L108 132 L108 84 L60 36 L12 60 Z" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M156 132 L252 132 L228 36 Z" fill="#C9DDF0" stroke="#0D1B3E" stroke-width="1.8" stroke-linejoin="round"/>
+  <line x1="36" y1="12" x2="36" y2="132" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="60" y1="12" x2="60" y2="132" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="84" y1="12" x2="84" y2="132" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="108" y1="12" x2="108" y2="132" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="132" y1="12" x2="132" y2="132" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="156" y1="12" x2="156" y2="132" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="180" y1="12" x2="180" y2="132" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="204" y1="12" x2="204" y2="132" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="228" y1="12" x2="228" y2="132" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="252" y1="12" x2="252" y2="132" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="36" x2="276" y2="36" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="60" x2="276" y2="60" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="84" x2="276" y2="84" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="108" x2="276" y2="108" stroke="#8AA4BF" stroke-width="0.8"/>
+  <path d="M12 132 L108 132 L108 84 L60 36 L12 60 Z" fill="none" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M156 132 L252 132 L228 36 Z" fill="none" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+</svg>

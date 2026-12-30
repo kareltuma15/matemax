@@ -1,6 +1,35 @@
 # Předání: obsah, leden 2027
 
-**Stav 30. 12. večer:** v ostré appce je 30 úloh rovinné geometrie, nové čtení výrazů (`src/lib/vyraz.ts`) a admin. 9. třída má 1398 úloh. Geometrii znovu nezapisovat, převod 18 výrazů na A–E odpadl, úprav odpovědí zbývá 74. Na Karla čeká druhá várka (30 slovních úloh), úpravy 74 úloh, vyřazení 5 úloh, konstrukce mimo test 2027 a pořadí várek. S druhou várkou bude úloh 1428, vyřazení počet sníží.
+**Stav 30. 12. pozdě večer**
+
+- **9. třída je zapsaná ve větvi a čeká na Karlovo „nasaď“.** Karel 30. 12. schválil 30 slovních úloh, úpravy 74 odpovědí, vyřazení pěti úloh i konstrukce mimo test 2027. V téhle větvi má 9. třída 1419 úloh (1398 + 30 − 9), v ostré appce zatím 1398.
+- **5. třída: 80 nových testových úloh čeká na schválení.** V databázi nejsou.
+
+## Várka pro 5. třídu
+
+- Náhled: `docs/obsah-2027-01/nahled-3-paty.html` (vytváří `node scripts/nahled-5-html-2027-01.mjs`), v appce `/nahled`.
+- Úlohy: `scripts/varka-5-2027-01/`, obrázky `public/obrazky/testove5/`.
+- Kontrola: `node scripts/build-5-testove-2027-01.mjs`, dávka na /nahled: totéž s `nahled`, zápis do databáze: totéž s `zapis`.
+- Počty: slovní 18, počítání 10, jednotky 10, zlomky 12, obsah 10, tělesa 6, grafy a řady 6, rýsování 8.
+
+### Po schválení
+
+1. `node scripts/build-5-testove-2027-01.mjs zapis` (úlohy i nápovědy).
+2. Nápovědy pro p5_slovni, p5_zlomky, p5_obsah, p5_telesa a p5_grafy jsou nové soubory. Doplnit je do `SOUBORY` v `src/lib/napovedy.ts`, jinak se neukážou.
+3. `node scripts/build-seznam-uloh.mjs`, zápis do `src/data/kronika-obsahu.json`, vyprázdnit `src/data/nahled-batch.json`.
+4. Audity odpovědí, KaTeXu a nápověd, `tsc`, `eslint`, e2e, `npm run build`.
+
+## Nasazení 9. třídy (až po „nasaď“)
+
+1. Stáhnout `origin/main`, zkontrolovat souběh s adminem a nápovědami s plátnem.
+2. V `kronika-obsahu.json` doplnit datum u posledního záznamu (teď `null`).
+3. Zopakovat kontroly a poslat do `main`.
+
+---
+
+# Starší stav (před schválením 30. 12. večer, jen pro historii)
+
+**Tehdejší stav:** v ostré appce je 30 úloh rovinné geometrie, nové čtení výrazů (`src/lib/vyraz.ts`) a admin. 9. třída má 1398 úloh. Geometrii znovu nezapisovat, převod 18 výrazů na A–E odpadl, úprav odpovědí zbývá 74. Na Karla čeká druhá várka (30 slovních úloh), úpravy 74 úloh, vyřazení 5 úloh, konstrukce mimo test 2027 a pořadí várek. S druhou várkou bude úloh 1428, vyřazení počet sníží.
 
 Větev `obsah-2027-01`, založená z `origin/main` 30. 12. 2026. V databázi úloh ani v ostré appce se nic nezměnilo.
 

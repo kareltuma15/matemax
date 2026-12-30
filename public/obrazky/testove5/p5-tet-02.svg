@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 143.3 66.8" width="143.3" height="66.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Řada ze tří krychliček slepených za sebou</title>
+  <rect width="143.3" height="66.8" fill="#ffffff"/>
+  <g transform="translate(10 56.8)">
+  <polygon points="0,-36 36,-36 51.3,-46.8 15.3,-46.8" fill="#F4F9FE" stroke="#F4F9FE" stroke-width="0.6"/>
+  <line x1="0" y1="-36" x2="36" y2="-36" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="36" y1="-36" x2="51.3" y2="-46.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="51.3" y1="-46.8" x2="15.3" y2="-46.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="15.3" y1="-46.8" x2="0" y2="-36" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="0,0 36,0 36,-36 0,-36" fill="#CFE3F7" stroke="#CFE3F7" stroke-width="0.6"/>
+  <line x1="0" y1="0" x2="36" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="36" y1="0" x2="36" y2="-36" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="36" y1="-36" x2="0" y2="-36" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="0" y1="-36" x2="0" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="36,-36 72,-36 87.3,-46.8 51.3,-46.8" fill="#F4F9FE" stroke="#F4F9FE" stroke-width="0.6"/>
+  <line x1="36" y1="-36" x2="72" y2="-36" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="72" y1="-36" x2="87.3" y2="-46.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="87.3" y1="-46.8" x2="51.3" y2="-46.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="51.3" y1="-46.8" x2="36" y2="-36" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="36,0 72,0 72,-36 36,-36" fill="#CFE3F7" stroke="#CFE3F7" stroke-width="0.6"/>
+  <line x1="36" y1="0" x2="72" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="72" y1="0" x2="72" y2="-36" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="72" y1="-36" x2="36" y2="-36" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="36" y1="-36" x2="36" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="72,-36 108,-36 123.3,-46.8 87.3,-46.8" fill="#F4F9FE" stroke="#F4F9FE" stroke-width="0.6"/>
+  <line x1="72" y1="-36" x2="108" y2="-36" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="108" y1="-36" x2="123.3" y2="-46.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="123.3" y1="-46.8" x2="87.3" y2="-46.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="87.3" y1="-46.8" x2="72" y2="-36" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="108,0 123.3,-10.8 123.3,-46.8 108,-36" fill="#A9CBEA" stroke="#A9CBEA" stroke-width="0.6"/>
+  <line x1="108" y1="0" x2="123.3" y2="-10.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="123.3" y1="-10.8" x2="123.3" y2="-46.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="123.3" y1="-46.8" x2="108" y2="-36" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="108" y1="-36" x2="108" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="72,0 108,0 108,-36 72,-36" fill="#CFE3F7" stroke="#CFE3F7" stroke-width="0.6"/>
+  <line x1="72" y1="0" x2="108" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="108" y1="0" x2="108" y2="-36" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="108" y1="-36" x2="72" y2="-36" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="72" y1="-36" x2="72" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  </g>
+</svg>

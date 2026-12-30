@@ -1,0 +1,65 @@
+import { okruh, na, je, jen, obr, rect, plocha, pis, line, kota, obsah, T, ROZ, TMAVA } from "./spolecne.mjs";
+const S = okruh("p5_zlomky"), OZ = "p5_o_zlomek", CC = "p5_cast_celku", ZB = "p5_zbytek", ZO = "p5_zlomek_obrazku";
+
+{ const id = "P5_ZLT_01"; jen(S, id, 60, (k) => k + k / 2 === 27, [18]); jen(S, id, 60, (l) => l / 2 - 6 === 8, [28]); jen(S, id, 60, (m) => m - m / 3 === 8, [12]);
+  S.af(id, 3, OZ, "Ke každému hledanému číslu přiřaď jeho hodnotu (A–F).", ["12", "14", "18", "24", "28", "36"], [["Číslo K: když ho zvětšíme o jeho polovinu, dostaneme 27.", "18"], ["Číslo L: když od jeho poloviny odečteme 6, dostaneme 8.", "28"], ["Číslo M: jeho třetina je o 8 menší než celé číslo M.", "12"]],
+    ["K jsou dvě poloviny, po zvětšení tři: 27 : 3 = 9 je polovina, K je 2 · 9 = 18", "Polovina čísla L je 8 + 6 = 14, L je 2 · 14 = 28", "Číslo M jsou tři třetiny. Rozdíl 8 jsou dvě třetiny, jedna třetina je 8 : 2 = 4, M je 3 · 4 = 12"], T);
+  na(id, "Nakresli si hledané číslo jako proužek rozdělený na poloviny nebo na třetiny.", [], "Číslo zvětšené o třetinu je 20. Které to je číslo?", "15", ["12", "60"], "Čtyři třetiny jsou 20, jedna je 5 a tři jsou 15.", "Po zvětšení má číslo čtyři třetiny, ne tři."); }
+
+{ const id = "P5_ZLT_02", a = 30 - 6, b = 30 - 12, c = 30;
+  S.tv(id, 3, OZ, `Adéla, Bořek a Cyril dostali každý 30 bonbonů. Adéla jich snědla 6, Bořek 12 a Cyril zatím žádný. ${ROZ}`, [["Adéle zbylo o třetinu víc bonbonů než Bořkovi.", a === b + b / 3], ["Bořkovi zbylo o třetinu méně bonbonů než Cyrilovi.", b === c - c / 3], ["Cyrilovi zbylo o čtvrtinu víc bonbonů než Adéle.", c === a + a / 4]],
+    ["Adéle zbylo 30 − 6 = 24, Bořkovi 30 − 12 = 18. O třetinu víc než 18 je 18 + 6 = 24. První tvrzení platí.", "O třetinu méně než 30 je 30 − 10 = 20, Bořkovi ale zbylo 18. Druhé tvrzení neplatí.", "O čtvrtinu víc než 24 je 24 + 6 = 30. Třetí tvrzení platí."], T);
+  na(id, "Zlomek se vždy počítá z toho, s kým porovnáváš, tedy z čísla za slovem než.", ["Adéla jich snědla 6", "Bořek 12"], "Kolik je o polovinu víc než 8?", "12", ["16", "4"], "Polovina z 8 jsou 4 a 8 + 4 = 12.", "O polovinu víc znamená přičíst polovinu."); }
+
+{ const id = "P5_ZLT_03"; jen(S, id, 100, (v) => v - v / 3 === v / 3 + 12, [36]);
+  S.pu(id, 3, ZB, "Ze sudu plného vody odebrali třetinu vody. V sudu zbylo o 12 litrů víc, než kolik odebrali.", [["Kolik litrů vody bylo v plném sudu?", 36, "litrů"], ["Kolik litrů vody v sudu zbylo?", 24, "litrů"], ["Druhý sud pojme o polovinu víc vody než první. Kolik litrů se do něj vejde?", 54, "litrů"]],
+    ["Odebrali jednu třetinu, zbyly dvě třetiny. Rozdíl je jedna třetina a to je 12 litrů. Plný sud má 3 · 12 = 36 litrů.", "V sudu zbyly dvě třetiny: 2 · 12 = 24 litrů.", "Polovina z 36 je 18, druhý sud pojme 36 + 18 = 54 litrů."], T);
+  na(id, "Rozděl si sud na tři stejné části. Kolik částí odebrali a kolik jich zbylo?", ["třetinu vody", "o 12 litrů víc"], "Snědl jsem čtvrtinu koláče. O kolik čtvrtin víc zbylo, než jsem snědl?", "o dvě", ["o tři", "o jednu"], "Zbyly tři čtvrtiny a 3 − 1 = 2.", "Spočítej, kolik čtvrtin zbylo, a odečti tu snědenou."); }
+
+{ const id = "P5_ZLT_04"; jen(S, id, 100, (n) => n / 4 + 12 + 18 === n, [40]); jen(S, id, 12, (o) => 2 * 18 === 40 - o, [4]);
+  S.pu(id, 3, CC, "V rybníčku plavou zlaté, červené a modré rybičky. Zlaté tvoří čtvrtinu všech rybiček. Červených je 12. Modrých je o polovinu víc než červených.", [["Kolik je modrých rybiček?", 18], ["Kolik je v rybníčku všech rybiček?", 40], ["Kolik červených rybiček by se muselo vylovit, aby modré tvořily přesně polovinu všech zbylých?", 4]],
+    ["Polovina z 12 je 6, modrých je 12 + 6 = 18.", "Červené a modré jsou dohromady 12 + 18 = 30 a tvoří tři čtvrtiny všech. Jedna čtvrtina je 30 : 3 = 10, všech je 4 · 10 = 40.", "Modrých je 18 a mají být polovina, všech musí zbýt 2 · 18 = 36. Vylovit se musí 40 − 36 = 4 červené."], T);
+  na(id, "Když zlaté tvoří čtvrtinu, jakou část tvoří červené a modré dohromady?", ["čtvrtinu všech rybiček", "o polovinu víc než červených"], "Tři čtvrtiny třídy je 21 dětí. Kolik dětí je ve třídě?", "28", ["63", "24"], "Čtvrtina je 21 : 3 = 7 a 4 · 7 = 28.", "Nejdřív najdi jednu čtvrtinu, dělíš třemi."); }
+
+{ const id = "P5_ZLT_05"; jen(S, id, 2000, (c) => c - c / 4 === 900, [1200]); je(S, id, "zvýšení", 900 / 3, 300);
+  S.pu(id, 3, OZ, "Boty zlevnily o čtvrtinu původní ceny a stály potom 900 korun. Za měsíc obchod tuto novou cenu zase zvýšil o třetinu.", [["Kolik korun stály boty před zlevněním?", "1 200", "Kč"], ["O kolik korun obchod cenu za měsíc zvýšil?", 300, "Kč"], ["Kolik korun stály boty po zvýšení ceny?", "1 200", "Kč"]],
+    ["Po zlevnění zbyly tři čtvrtiny původní ceny a to je 900 korun. Jedna čtvrtina je 900 : 3 = 300, původní cena 4 · 300 = 1 200 korun.", "Zvýšení se počítá z nové ceny: třetina z 900 je 900 : 3 = 300 korun.", "Po zvýšení stály 900 + 300 = 1 200 korun, tedy stejně jako na začátku."], T);
+  na(id, "Pozor, z čeho se zlomek počítá. Sleva je z původní ceny, zvýšení z nové.", ["o čtvrtinu původní ceny", "900 korun", "o třetinu"], "Bunda zlevnila o třetinu a stojí 400 korun. Kolik stála předtím?", "600", ["800", "1 200"], "Dvě třetiny jsou 400, jedna 200 a tři 600.", "Po slevě zbyly dvě třetiny ceny."); }
+
+{ const id = "P5_ZLT_06"; je(S, id, "méně", (4 / 3 - 1) / (4 / 3), 1 / 4);
+  S.ae(id, 3, OZ, "Petra má o třetinu víc pastelek než Quido. O jakou část má Quido méně pastelek než Petra?", "o čtvrtinu", ["o třetinu", "o polovinu", "o pětinu", "o dvě třetiny"],
+    ["Quidovy pastelky rozdělíme na 3 stejné díly. Petra má o jeden díl víc, tedy 4 díly.", "Quido má o jeden díl méně než Petra. Porovnáváme s Petrou a ta má 4 díly.", "Jeden díl ze čtyř je čtvrtina. Zkouška: Quido 12, Petra 12 + 4 = 16 a čtvrtina z 16 jsou 4."], T);
+  na(id, "Zkus si dosadit čísla. Quido může mít třeba 12 pastelek.", ["o třetinu víc", "méně pastelek než Petra"], "Jana má 6 korun, Karel 9. O jakou část má Jana méně než Karel?", "o třetinu", ["o polovinu", "o čtvrtinu"], "Rozdíl 3 je třetina z 9.", "Rozdíl porovnej s tím, co má Karel."); }
+
+{ const id = "P5_ZLT_07", c = 46, x = 14, y = 14, B = (i, j) => [x + j * c, y + i * c]; const tr = (a, b, d) => [B(...a), B(...b), B(...d)], tm = [[B(0, 0), B(0, 1), B(1, 1), B(1, 0)], [B(2, 3), B(2, 4), B(3, 4), B(3, 3)], tr([0, 1], [1, 1], [1, 2]), tr([1, 1], [1, 2], [2, 2]), tr([1, 2], [2, 2], [2, 3]), tr([2, 2], [2, 3], [3, 3])];
+  je(S, id, "tmavé", tm.reduce((s, b) => s + obsah(b), 0) / c / c, 4);
+  S.pu(id, 3, ZO, "Obdélník je složený z 12 stejných čtverečků. Některé čtverečky jsou tmavé celé, některé jen z poloviny (viz obrázek).", [["Jaká část obdélníku je tmavá? Napiš zlomek v základním tvaru.", "1/3"], ["Kolik celých čtverečků je potřeba ještě vybarvit, aby byla tmavá přesně polovina obdélníku?", 2]],
+    ["Celé tmavé čtverečky jsou 2. Půlky jsou 4 a dají dohromady další 2 čtverečky. Tmavé jsou celkem 2 + 2 = 4 čtverečky.", "Ze 12 čtverečků jsou tmavé 4, to je třetina, protože 3 · 4 = 12. Zlomek je 1/3.", "Polovina z 12 je 6 čtverečků. Chybí 6 − 4 = 2 čtverečky."],
+    obr(S, id, 2 * x + 4 * c, 2 * y + 3 * c, [rect(x, y, 4 * c, 3 * c), ...tm.map((b) => plocha(b, TMAVA, 1)), ...[1, 2, 3].map((j) => line(x + j * c, y, x + j * c, y + 3 * c)), ...[1, 2].map((i) => line(x, y + i * c, x + 4 * c, y + i * c)), plocha([B(0, 0), B(0, 4), B(3, 4), B(3, 0)], "none", 2)], "Obdélník ze 3 řad po 4 čtverečcích, dva čtverečky jsou tmavé celé a čtyři z poloviny"));
+  na(id, "Dvě poloviny čtverečku dají dohromady jeden celý.", ["12 stejných čtverečků", "jen z poloviny"], "Z 8 čtverečků je tmavý 1 celý a 2 z poloviny. Jaká část je tmavá?", "čtvrtina", ["třetina", "tři osminy"], "Dohromady 2 čtverečky z 8, to je čtvrtina.", "Dvě půlky spoj v jeden čtvereček."); }
+
+{ const id = "P5_ZLT_08", m = 13, x = 24, Y = 40; jen(S, id, 60, (ab) => ab / 3 === 6, [18]);
+  S.pu(id, 3, ZO, "Na úsečce AB leží bod C. Úsečka AC měří 6 cm a tvoří třetinu úsečky AB. Bod D leží přesně uprostřed mezi body C a B.", [["Kolik centimetrů měří úsečka AB?", 18, "cm"], ["Kolik centimetrů měří úsečka AD?", 12, "cm"], ["Jakou část úsečky AB tvoří úsečka AD? Napiš zlomek v základním tvaru.", "2/3"]],
+    ["Úsečka AC je třetina, celá úsečka AB měří 3 · 6 = 18 cm.", "Úsečka CB měří 18 − 6 = 12 cm. Bod D je v její polovině, CD měří 12 : 2 = 6 cm a AD měří 6 + 6 = 12 cm.", "Úsečka AB má tři díly po 6 cm, AD dva takové díly. Tvoří tedy 2/3 úsečky AB."],
+    obr(S, id, 2 * x + 18 * m, 82, [line(x, Y, x + 18 * m, Y, { w: 2.4 }), ...[["A", 0], ["C", 6], ["D", 12], ["B", 18]].flatMap(([p, k]) => [line(x + k * m, Y - 7, x + k * m, Y + 7, { w: 2.2 }), pis(x + k * m, Y - 14, p, { size: 16 })]), kota(x, Y + 20, x + 6 * m, Y + 20, "6 cm", 0, 18)], "Úsečka AB, na ní body C a D, úsečka AC měří 6 cm"));
+  na(id, "Dívej se na úsečku jako na díly dlouhé stejně jako AC.", ["třetinu úsečky AB", "přesně uprostřed"], "Pětina tyče měří 4 cm. Kolik měří celá tyč?", "20 cm", ["9 cm", "16 cm"], "Celá tyč má pět pětin a 5 · 4 = 20.", "Celek je pětkrát delší než pětina."); }
+
+{ const id = "P5_ZLT_09", ch = (60 / 5) * 2, d = 60 - ch, pd = d / 3, pch = ch / 2;
+  S.tv(id, 3, CC, `Na tábor jelo 60 dětí, dvě pětiny z nich byli chlapci. Poprvé tam jela třetina dívek a polovina chlapců. ${ROZ}`, [["Dívek bylo o polovinu víc než chlapců.", d === ch + ch / 2], ["Poprvé jelo na tábor stejně dívek jako chlapců.", pd === pch], ["Děti, které jely poprvé, tvořily polovinu všech dětí na táboře.", (pd + pch) * 2 === 60]],
+    ["Pětina ze 60 je 12, chlapců bylo 2 · 12 = 24 a dívek 60 − 24 = 36. O polovinu víc než 24 je 24 + 12 = 36. První tvrzení platí.", "Poprvé jelo 36 : 3 = 12 dívek a 24 : 2 = 12 chlapců. Druhé tvrzení platí.", "Poprvé jelo 12 + 12 = 24 dětí, polovina všech je ale 30. Třetí tvrzení neplatí."], T);
+  na(id, "Nejdřív zjisti počet chlapců a dívek. Další zlomky už se počítají z nich, ne ze všech dětí.", ["dvě pětiny", "třetina dívek", "polovina chlapců"], "Kolik jsou dvě pětiny z 30?", "12", ["6", "15"], "Pětina je 6 a 2 · 6 = 12.", "Nejdřív najdi jednu pětinu, potom ji vezmi dvakrát."); }
+
+{ const id = "P5_ZLT_10"; jen(S, id, 300, (c) => { let z = c; z -= z / 3; z -= z / 2; z -= z / 4; return Math.abs(z - 30) < 1e-9; }, [120]);
+  S.pu(id, 3, ZB, "Rodina jela na dovolenou. Před první zastávkou ujela třetinu celé cesty, před druhou zastávkou polovinu zbytku a před třetí zastávkou čtvrtinu toho, co ještě zbývalo. Po třetí zastávce jí zbývalo 30 kilometrů.", [["Kolik kilometrů jí zbývalo po druhé zastávce?", 40, "km"], ["Kolik kilometrů měří celá cesta?", 120, "km"]],
+    ["Jdeme od konce. Zbylých 30 kilometrů jsou tři čtvrtiny toho, co zbývalo po druhé zastávce. Čtvrtina je 30 : 3 = 10, celý zbytek 4 · 10 = 40 kilometrů.", "Těch 40 kilometrů je polovina toho, co zbývalo po první zastávce. Zbývalo tedy 2 · 40 = 80 kilometrů.", "80 kilometrů jsou dvě třetiny cesty. Třetina je 80 : 2 = 40, celá cesta 3 · 40 = 120 kilometrů."], T);
+  na(id, "Postupuj od konce. Jakou část posledního zbytku tvoří 30 kilometrů?", ["třetinu celé cesty", "polovinu zbytku", "čtvrtinu toho, co ještě zbývalo"], "Po utracení třetiny peněz zbylo 20 korun. Kolik bylo na začátku?", "30", ["60", "40"], "20 korun jsou dvě třetiny, jedna je 10 a tři 30.", "Zbyly dvě třetiny, ne jedna."); }
+
+{ const id = "P5_ZLT_11"; jen(S, id, 72, (a, b) => a + b === 72 && b === a + a / 4, [32, 40]);
+  S.pu(id, 3, OZ, "Ve dvou krabicích je dohromady 72 knoflíků. Ve druhé krabici je o čtvrtinu víc knoflíků než v první.", [["Kolik knoflíků je v první krabici?", 32], ["Kolik knoflíků je ve druhé krabici?", 40], ["Kolik knoflíků musíme přendat z druhé krabice do první, aby jich v obou bylo stejně?", 4]],
+    ["První krabici rozdělíme na 4 díly, druhá má 5 dílů. Dohromady je to 9 dílů a jeden díl je 72 : 9 = 8 knoflíků. V první krabici je 4 · 8 = 32.", "Ve druhé je 5 · 8 = 40.", "Rozdíl je 40 − 32 = 8. Přendáme polovinu rozdílu: 8 : 2 = 4. Pak bude v obou 36."], T);
+  na(id, "První krabici si rozděl na čtvrtiny. Kolik takových dílů má druhá krabice?", ["72 knoflíků", "o čtvrtinu víc"], "Dvě čísla mají součet 25 a druhé je o polovinu větší než první. Které je první?", "10", ["15", "5"], "Díly jsou 2 a 3, jeden díl je 5 a dva díly 10.", "První číslo má dva díly, druhé tři."); }
+
+{ const id = "P5_ZLT_12", v = [240 / 3 * 2 / 2, 240 / 4 * 1.5, 240 / 2 * 0.8].map(String); je(S, id, "hodnoty", v.join(), "80,90,96");
+  S.af(id, 3, CC, "Vezmeme část z čísla 240 a tu pak ještě změníme. Ke každému popisu přiřaď výsledek (A–F).", ["60", "80", "90", "96", "120", "160"], [["Dvě třetiny z 240, zmenšené o polovinu.", v[0]], ["Čtvrtina z 240, zvětšená o polovinu.", v[1]], ["Polovina z 240, zmenšená o pětinu.", v[2]]],
+    ["Třetina z 240 je 80, dvě třetiny 160. Polovina ubude: 160 − 80 = 80", "Čtvrtina z 240 je 60. Zvětšíme ji o polovinu, tedy o 30: 60 + 30 = 90", "Polovina z 240 je 120. Pětina z toho je 24: 120 − 24 = 96"], T);
+  na(id, "Druhý zlomek se počítá z toho, co ti vyšlo v prvním kroku, ne z 240.", ["240"], "Třetina z 60 zvětšená o polovinu je kolik?", "30", ["20", "50"], "Třetina je 20, polovina z 20 je 10 a 20 + 10 = 30.", "Přičti polovinu z dvaceti, ne ze šedesáti."); }
