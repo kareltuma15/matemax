@@ -4035,5 +4035,525 @@
    "ok": "20 − 6 = 14.",
    "chyba": "Od celého obdélníku odečti vystřižený: 20 − 6."
   }
+ },
+ "ROG_01": {
+  "kam": "Cestička dělí zahradu na dva pravoúhlé trojúhelníky. Chodníček BP je výška jednoho z nich.",
+  "svit": [
+   "40 m",
+   "30 m"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má odvěsny 6 cm a 8 cm. Jak dlouhá je přepona?",
+   "moznosti": [
+    "14 cm",
+    "10 cm",
+    "48 cm"
+   ],
+   "spravna": 1,
+   "ok": "36 + 64 = 100 a odmocnina ze 100 je 10.",
+   "chyba": "Odvěsny se nesčítají. Sečti jejich druhé mocniny a výsledek odmocni."
+  }
+ },
+ "ROG_02": {
+  "kam": "Rameno neznáš. Spusť výšku z horního vrcholu a hledej pravoúhlý trojúhelník u kraje.",
+  "svit": [
+   "20 cm a 8 cm",
+   "výšku 8 cm"
+  ],
+  "zkus": {
+   "otazka": "Rovnoramenný lichoběžník má základny 16 cm a 10 cm. Kolik centimetrů přečnívá delší základna na každé straně?",
+   "moznosti": [
+    "6 cm",
+    "13 cm",
+    "3 cm"
+   ],
+   "spravna": 2,
+   "ok": "Rozdíl 6 cm se rozdělí na dvě stejné části.",
+   "chyba": "Rozdíl základen je 6 cm, na každou stranu připadne polovina."
+  }
+ },
+ "ROG_03": {
+  "kam": "Strana čtverce vede šikmo. Najdi v rohu sítě pravoúhlý trojúhelník a spočítej, kolik čtverečků měří jeho odvěsny.",
+  "svit": [
+   "1 cm"
+  ],
+  "zkus": {
+   "otazka": "Úsečka v síti vede o 5 čtverečků doprava a o 12 nahoru. Jak je dlouhá?",
+   "moznosti": [
+    "13 cm",
+    "17 cm",
+    "12 cm"
+   ],
+   "spravna": 0,
+   "ok": "25 + 144 = 169 a odmocnina ze 169 je 13.",
+   "chyba": "Je to přepona: sečti 5² a 12² a výsledek odmocni."
+  }
+ },
+ "ROG_04": {
+  "kam": "Úhlopříčka AC rozdělí obrazec na dva pravoúhlé trojúhelníky a je přeponou obou.",
+  "svit": [
+   "pravé úhly u vrcholů B a D"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má přeponu 13 cm a jednu odvěsnu 12 cm. Jak dlouhá je druhá odvěsna?",
+   "moznosti": [
+    "1 cm",
+    "5 cm",
+    "25 cm"
+   ],
+   "spravna": 1,
+   "ok": "169 − 144 = 25 a odmocnina z 25 je 5.",
+   "chyba": "Od druhé mocniny přepony odečti druhou mocninu odvěsny a výsledek odmocni."
+  }
+ },
+ "ROG_05": {
+  "kam": "Výška rozdělí trojúhelník na dva pravoúhlé. Strany AC a BC jsou jejich přepony.",
+  "svit": [
+   "5 cm a 9 cm",
+   "12 cm"
+  ],
+  "zkus": {
+   "otazka": "Má trojúhelník se stranami 7 cm, 24 cm a 25 cm pravý úhel?",
+   "moznosti": [
+    "nemá, 7 + 24 není 25",
+    "nejde to určit",
+    "má, 49 + 576 = 625"
+   ],
+   "spravna": 2,
+   "ok": "Součet druhých mocnin kratších stran se rovná druhé mocnině nejdelší.",
+   "chyba": "Porovnávej druhé mocniny stran, ne samotné délky."
+  }
+ },
+ "ROG_06": {
+  "kam": "Lano vede šikmo. Rozhoduje, o kolik je jeden sloup vyšší než druhý.",
+  "svit": [
+   "9 m a 4 m",
+   "12 m"
+  ],
+  "zkus": {
+   "otazka": "Sloupy jsou vysoké 10 m a 7 m. O kolik metrů leží konec lana na jednom sloupu výš než na druhém?",
+   "moznosti": [
+    "3 m",
+    "17 m",
+    "7 m"
+   ],
+   "spravna": 0,
+   "ok": "Počítá se rozdíl výšek.",
+   "chyba": "Výšky odečti, nesčítej je."
+  }
+ },
+ "ROG_07": {
+  "kam": "Stranu čtverce vůbec nepotřebuješ znát. Do Pythagorovy věty se dosazují druhé mocniny stran.",
+  "svit": [
+   "obsah 18 cm²"
+  ],
+  "zkus": {
+   "otazka": "Čtverec má obsah 50 cm². Jaká je druhá mocnina délky jeho úhlopříčky?",
+   "moznosti": [
+    "50",
+    "100",
+    "2 500"
+   ],
+   "spravna": 1,
+   "ok": "50 + 50 = 100.",
+   "chyba": "Sečti druhé mocniny obou stran: každá se rovná obsahu čtverce."
+  }
+ },
+ "ROG_08": {
+  "kam": "V každém útvaru najdi pravoúhlý trojúhelník a dopočítej chybějící stranu. Pomůže náčrtek.",
+  "zkus": {
+   "otazka": "Úhlopříčky kosočtverce měří 6 cm a 8 cm. Jak dlouhá je jeho strana?",
+   "moznosti": [
+    "10 cm",
+    "7 cm",
+    "5 cm"
+   ],
+   "spravna": 2,
+   "ok": "Odvěsny jsou poloviny úhlopříček: 3 cm a 4 cm.",
+   "chyba": "Do pravoúhlého trojúhelníku patří poloviny úhlopříček, ne celé."
+  }
+ },
+ "ROG_09": {
+  "kam": "Úhlopříčky kosočtverce jsou na sebe kolmé a navzájem se půlí. Strana je přepona malého trojúhelníku.",
+  "svit": [
+   "15 cm",
+   "18 cm"
+  ],
+  "zkus": {
+   "otazka": "Přepona měří 10 cm a jedna odvěsna 6 cm. Jak dlouhá je druhá odvěsna?",
+   "moznosti": [
+    "8 cm",
+    "4 cm",
+    "16 cm"
+   ],
+   "spravna": 0,
+   "ok": "100 − 36 = 64 a odmocnina z 64 je 8.",
+   "chyba": "Odečti druhé mocniny, 100 − 36, a teprve potom odmocni."
+  }
+ },
+ "ROG_10": {
+  "kam": "Obsah čtverce je druhá mocnina jeho strany. Tou stranou je přepona trojúhelníku.",
+  "svit": [
+   "6 cm a 8 cm"
+  ],
+  "zkus": {
+   "otazka": "Odvěsny měří 5 cm a 12 cm. Jaký obsah má čtverec sestrojený nad přeponou?",
+   "moznosti": [
+    "289 cm²",
+    "169 cm²",
+    "60 cm²"
+   ],
+   "spravna": 1,
+   "ok": "25 + 144 = 169, odmocňovat není potřeba.",
+   "chyba": "Nejdřív umocni každou odvěsnu, potom výsledky sečti."
+  }
+ },
+ "ROG_11": {
+  "kam": "Obsahy odečítej, ale obvod projdi prstem po čáře: tvoří ho jen oblouky, žádná rovná část.",
+  "svit": [
+   "průměrem 12 cm",
+   "průměrem 6 cm"
+  ],
+  "zkus": {
+   "otazka": "Jak dlouhá je půlkružnice s průměrem 10 cm?",
+   "moznosti": [
+    "10π cm",
+    "25π cm",
+    "5π cm"
+   ],
+   "spravna": 2,
+   "ok": "Celá kružnice měří 10π cm, polovina 5π cm.",
+   "chyba": "Délka celé kružnice je π krát průměr. Tady chceš jen polovinu."
+  }
+ },
+ "ROG_12": {
+  "kam": "Dvě půlkružnice dají dohromady jednu celou kružnici. Rovné úseky počítej zvlášť.",
+  "svit": [
+   "50 m",
+   "40 m"
+  ],
+  "zkus": {
+   "otazka": "Průměr kružnice zvětšíme o 5 cm. O kolik se prodlouží kružnice (π ≈ 3,14)?",
+   "moznosti": [
+    "o 15,7 cm",
+    "o 5 cm",
+    "o 78,5 cm"
+   ],
+   "spravna": 0,
+   "ok": "Délka kružnice je π krát průměr, roste tedy o 3,14 · 5.",
+   "chyba": "Stačí vynásobit přírůstek průměru číslem π."
+  }
+ },
+ "ROG_13": {
+  "kam": "Stranu čtverce nehledej. Rozděl čtverec úhlopříčkami na čtyři trojúhelníky, jejich odvěsny znáš.",
+  "svit": [
+   "poloměrem 10 cm"
+  ],
+  "zkus": {
+   "otazka": "Do kruhu s poloměrem 4 cm je vepsaný čtverec. Jaký má obsah?",
+   "moznosti": [
+    "16 cm²",
+    "32 cm²",
+    "64 cm²"
+   ],
+   "spravna": 1,
+   "ok": "Čtyři trojúhelníky po 8 cm².",
+   "chyba": "Každý ze čtyř trojúhelníků má obsah 4 · 4 : 2 = 8 cm²."
+  }
+ },
+ "ROG_14": {
+  "kam": "Chodník je velký kruh bez malého. Dej pozor, jestli máš zadaný průměr, nebo poloměr.",
+  "svit": [
+   "průměr 8 m",
+   "široký 1 m"
+  ],
+  "zkus": {
+   "otazka": "Rybník má průměr 20 m, cesta kolem je široká 2 m. Jaký je poloměr rybníka i s cestou?",
+   "moznosti": [
+    "22 m",
+    "11 m",
+    "12 m"
+   ],
+   "spravna": 2,
+   "ok": "10 m a k tomu 2 m cesty.",
+   "chyba": "Z průměru nejdřív udělej poloměr a potom přičti šířku cesty."
+  }
+ },
+ "ROG_15": {
+  "kam": "Zjisti, jakou část plného úhlu výseč zabírá. U obvodu projdi po čáře celý okraj výseče.",
+  "svit": [
+   "120°",
+   "poloměrem 6 cm"
+  ],
+  "zkus": {
+   "otazka": "Jakou část kruhu tvoří výseč se středovým úhlem 90°?",
+   "moznosti": [
+    "čtvrtinu",
+    "třetinu",
+    "devítinu"
+   ],
+   "spravna": 0,
+   "ok": "90 je čtvrtina ze 360.",
+   "chyba": "Porovnej 90° s plným úhlem 360°."
+  }
+ },
+ "ROG_16": {
+  "kam": "Při jednom otočení ujede kolo přesně délku svého obvodu. Hlídej metry a centimetry.",
+  "svit": [
+   "průměrem 50 cm"
+  ],
+  "zkus": {
+   "otazka": "Průměr kruhu se zvětší o 30 %. O kolik procent se zvětší jeho obvod?",
+   "moznosti": [
+    "o 69 %",
+    "o 30 %",
+    "o 94,2 %"
+   ],
+   "spravna": 1,
+   "ok": "Obvod je π krát průměr, roste tedy stejně.",
+   "chyba": "O 69 % by vzrostl obsah. Obvod roste stejně jako průměr."
+  }
+ },
+ "ROG_17": {
+  "kam": "Projdi prstem po okraji vybarvené části: tvoří ho čtyři stejné oblouky.",
+  "svit": [
+   "poloměrem 5 cm",
+   "obvod vybarvené části"
+  ],
+  "zkus": {
+   "otazka": "Kolik celých kruhů složíš z osmi stejných čtvrtkruhů?",
+   "moznosti": [
+    "čtyři",
+    "osm",
+    "dva"
+   ],
+   "spravna": 2,
+   "ok": "Čtyři čtvrtkruhy dají jeden celý.",
+   "chyba": "Na jeden celý kruh potřebuješ čtyři čtvrtkruhy."
+  }
+ },
+ "ROG_18": {
+  "kam": "Obvod je celá hranice obrazce. U půlkruhu a čtvrtkruhu k oblouku patří i rovné části.",
+  "zkus": {
+   "otazka": "Které rovné části patří k obvodu čtvrtkruhu?",
+   "moznosti": [
+    "dva poloměry",
+    "jeden průměr",
+    "žádné"
+   ],
+   "spravna": 0,
+   "ok": "Od středu vedou k oblouku dva poloměry.",
+   "chyba": "Nakresli si čtvrtku pizzy: kromě oblouku má dva rovné okraje."
+  }
+ },
+ "ROG_19": {
+  "kam": "Pásek je místy rovný a místy zahnutý. Rozděl ho na dvě rovné části a dva oblouky.",
+  "svit": [
+   "průměrem 20 cm"
+  ],
+  "zkus": {
+   "otazka": "Středy dvou trubek jsou od sebe 12 cm. Jak dlouhá je jedna rovná část pásku?",
+   "moznosti": [
+    "6 cm",
+    "12 cm",
+    "24 cm"
+   ],
+   "spravna": 1,
+   "ok": "Rovná část je stejně dlouhá jako vzdálenost středů.",
+   "chyba": "Rovná část vede od úrovně jednoho středu k úrovni druhého."
+  }
+ },
+ "ROG_20": {
+  "kam": "Vnější pás je největší kruh bez toho prostředně velkého. Číslo π se při porovnání zkrátí.",
+  "svit": [
+   "1 dm, 2 dm a 3 dm"
+  ],
+  "zkus": {
+   "otazka": "Kolikrát větší obsah má kruh s poloměrem 4 cm než kruh s poloměrem 1 cm?",
+   "moznosti": [
+    "4krát",
+    "8krát",
+    "16krát"
+   ],
+   "spravna": 2,
+   "ok": "Porovnávají se druhé mocniny poloměrů, 16 a 1.",
+   "chyba": "Obsah roste s druhou mocninou poloměru."
+  }
+ },
+ "ROG_21": {
+  "kam": "Dva malé čtverce nad sebou jsou stejně vysoké jako jeden velký.",
+  "svit": [
+   "Obvod jednoho malého čtverce je 12 cm"
+  ],
+  "zkus": {
+   "otazka": "Obvod čtverce je 20 cm. Jak dlouhá je jeho strana?",
+   "moznosti": [
+    "5 cm",
+    "4 cm",
+    "10 cm"
+   ],
+   "spravna": 0,
+   "ok": "Čtverec má čtyři stejné strany, 20 : 4 = 5.",
+   "chyba": "Obvod rozděl na čtyři stejné strany."
+  }
+ },
+ "ROG_22": {
+  "kam": "Strany trojúhelníku AEF vedou šikmo a výšku neznáš. Zkus od obdélníku odečíst to, co je kolem.",
+  "svit": [
+   "12 cm",
+   "8 cm"
+  ],
+  "zkus": {
+   "otazka": "Pravoúhlý trojúhelník má odvěsny 10 cm a 6 cm. Jaký je jeho obsah?",
+   "moznosti": [
+    "60 cm²",
+    "30 cm²",
+    "16 cm²"
+   ],
+   "spravna": 1,
+   "ok": "Je to polovina obdélníku 10 cm × 6 cm.",
+   "chyba": "Trojúhelník je jen polovina obdélníku se stranami 10 cm a 6 cm."
+  }
+ },
+ "ROG_23": {
+  "kam": "Každé procento se počítá z jiné strany. Nejdřív si vypočítej nové rozměry v centimetrech.",
+  "svit": [
+   "o 25 %",
+   "o 40 %"
+  ],
+  "zkus": {
+   "otazka": "Stranu dlouhou 20 cm zkrátíme o 25 %. Kolik centimetrů bude měřit?",
+   "moznosti": [
+    "5 cm",
+    "19,75 cm",
+    "15 cm"
+   ],
+   "spravna": 2,
+   "ok": "Čtvrtina z 20 cm je 5 cm a ta ubude.",
+   "chyba": "25 % je čtvrtina. Vypočítej ji a odečti."
+  }
+ },
+ "ROG_24": {
+  "kam": "Vezmi za základnu trojúhelníků strany AB a CD. Jakou výšku má pak každý z nich?",
+  "svit": [
+   "15 cm",
+   "9 cm"
+  ],
+  "zkus": {
+   "otazka": "Dva trojúhelníky mají stejnou výšku a základny 8 cm a 6 cm. V jakém poměru jsou jejich obsahy?",
+   "moznosti": [
+    "4 : 3",
+    "16 : 9",
+    "1 : 1"
+   ],
+   "spravna": 0,
+   "ok": "Při stejné výšce rozhodují jen základny.",
+   "chyba": "Výška je stejná, poměr obsahů je tedy poměr základen 8 : 6."
+  }
+ },
+ "ROG_25": {
+  "kam": "Přeložením se délky nemění: strana AD je po přeložení část strany AB. Zkus si to s papírem.",
+  "svit": [
+   "25 cm a 20 cm"
+  ],
+  "zkus": {
+   "otazka": "Lichoběžník má základny 8 cm a 4 cm a výšku 5 cm. Jaký je jeho obsah?",
+   "moznosti": [
+    "60 cm²",
+    "30 cm²",
+    "17 cm²"
+   ],
+   "spravna": 1,
+   "ok": "(8 + 4) · 5 : 2 = 30.",
+   "chyba": "Součet základen vynásob výškou a výsledek vyděl dvěma."
+  }
+ },
+ "ROG_26": {
+  "kam": "Obvod se rozdělením pozemku nepůlí. Nejdřív z poměru vypočítej obě strany.",
+  "svit": [
+   "obvod 100 m",
+   "3 : 2"
+  ],
+  "zkus": {
+   "otazka": "Obdélník má obvod 28 cm a strany v poměru 4 : 3. Jak dlouhá je delší strana?",
+   "moznosti": [
+    "16 cm",
+    "4 cm",
+    "8 cm"
+   ],
+   "spravna": 2,
+   "ok": "Délka a šířka mají dohromady 14 cm, jeden díl jsou 2 cm.",
+   "chyba": "Poměr rozděluje polovinu obvodu, tedy délku a šířku dohromady."
+  }
+ },
+ "ROG_27": {
+  "kam": "Obsah můžeš vypočítat z kterékoli strany, vždy ale s výškou k ní. Šikmá strana není výška.",
+  "svit": [
+   "12 cm",
+   "6 cm"
+  ],
+  "zkus": {
+   "otazka": "Rovnoběžník má obsah 40 cm² a jednu stranu dlouhou 5 cm. Jaká je výška na tuto stranu?",
+   "moznosti": [
+    "8 cm",
+    "35 cm",
+    "200 cm"
+   ],
+   "spravna": 0,
+   "ok": "40 : 5 = 8.",
+   "chyba": "Obsah je strana krát výška. Výšku tedy získáš dělením."
+  }
+ },
+ "ROG_28": {
+  "kam": "Základny a výšky přečti ze sítě. Šikmé strany podél čtverečků počítat nejde, na ty je Pythagorova věta.",
+  "svit": [
+   "1 cm"
+  ],
+  "zkus": {
+   "otazka": "Šikmá úsečka v síti vede o 6 čtverečků doprava a o 8 nahoru. Jak je dlouhá?",
+   "moznosti": [
+    "14 cm",
+    "10 cm",
+    "8 cm"
+   ],
+   "spravna": 1,
+   "ok": "36 + 64 = 100 a odmocnina ze 100 je 10.",
+   "chyba": "Je to přepona pravoúhlého trojúhelníku s odvěsnami 6 cm a 8 cm."
+  }
+ },
+ "ROG_29": {
+  "kam": "Spočítej, kolik stran čtverců leží na obvodu. Strany uvnitř kříže se nepočítají.",
+  "svit": [
+   "Obvod kříže je 60 cm"
+  ],
+  "zkus": {
+   "otazka": "Dva shodné čtverce leží vedle sebe a mají společnou stranu. Kolik stran čtverců tvoří obvod obdélníku?",
+   "moznosti": [
+    "8",
+    "7",
+    "6"
+   ],
+   "spravna": 2,
+   "ok": "Z osmi stran ubude společná strana u obou čtverců.",
+   "chyba": "Společná strana je uvnitř a chybí oběma čtvercům."
+  }
+ },
+ "ROG_30": {
+  "kam": "Porovnej malý trojúhelník KLC s celým: jakou má základnu a jakou výšku?",
+  "svit": [
+   "48 cm²",
+   "střed strany AC"
+  ],
+  "zkus": {
+   "otazka": "Trojúhelník zmenšíme tak, že má poloviční základnu i výšku. Jakou část obsahu bude mít?",
+   "moznosti": [
+    "čtvrtinu",
+    "polovinu",
+    "osminu"
+   ],
+   "spravna": 0,
+   "ok": "Polovina krát polovina je čtvrtina.",
+   "chyba": "Zmenšila se základna i výška, obsah se půlí dvakrát."
+  }
  }
 }

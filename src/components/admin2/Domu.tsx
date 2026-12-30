@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Nakup } from "@/lib/admin2/nakupy";
 import { OBDOBI_DOMU, type Metrika, type ObdobiDomu, type PolozkaAktivity, type Rozsah } from "@/lib/admin2/domu";
 
 /**
@@ -49,6 +50,26 @@ export function TedVAppce({ zaci, anonymne, sdileni }: { zaci: { id: string; jme
       <span className="a2-avatary" aria-hidden="true">
         {zaci.slice(0, 4).map((z) => <i key={z.id} className={`t${z.trida}`}>{sdileni ? "•" : (z.jmeno[0] ?? "?").toUpperCase()}</i>)}
       </span>
+    </section>
+  );
+}
+
+/** Kdo si naposledy co koupil. Klepnutí otevře kartu žáka. */
+export function Nakupy({ polozky }: { polozky: Nakup[] }) {
+  return (
+    <section className="a2-karta" aria-labelledby="h-nakupy" data-testid="a2-nakupy" style={{ gap: 0 }}>
+      <h2 className="a2-h2" id="h-nakupy" style={{ margin: "0 0 4px" }}><span style={{ fontSize: 16, textTransform: "none", letterSpacing: 0, color: "var(--a-text)" }}>Poslední nákupy</span><Link href="/admin/novy/rust?tab=penize">všechny peníze</Link></h2>
+      {polozky.length === 0 && <span className="a2-s">Za posledních 60 dní žádný.</span>}
+      {polozky.map((p, i) => {
+        const radek = (
+          <>
+            <span className="a2-ikona-akt" style={{ background: p.vraceno ? "var(--a-spatne-slaby)" : "var(--a-pozor-slaby)" }} aria-hidden="true">💳</span>
+            <span style={{ minWidth: 0 }}><b style={{ display: "block", fontSize: 15 }}>{p.jmeno}{p.trida && <> <span className={`a2-tr t${p.trida}`}>{p.trida}.</span></>}</b><span className="a2-s">{p.nazev}</span></span>
+            <span style={{ textAlign: "right", whiteSpace: "nowrap" }}><b style={{ display: "block", fontSize: 15, color: p.vraceno ? "var(--a-spatne)" : undefined }}>{p.vraceno ? "−" : ""}{p.castka.toLocaleString("cs-CZ")} Kč</b><time className="a2-s" dateTime={p.cas}>{pred(p.cas)}</time></span>
+          </>
+        );
+        return p.userId ? <Link key={i} href={`/admin/novy/zaci/${p.userId}`} className="a2-akt">{radek}</Link> : <div key={i} className="a2-akt">{radek}</div>;
+      })}
     </section>
   );
 }

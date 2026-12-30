@@ -2,6 +2,7 @@ import Link from "next/link";
 import Stranka from "@/components/admin2/Stranka";
 import { UkolRadek, NovyUkol } from "@/components/admin2/Ukoly";
 import { Info, Prazdne } from "@/components/admin2/Prvky";
+import FrontaAkci from "@/components/admin2/FrontaAkci";
 import KopirovatClaude from "@/components/admin2/KopirovatClaude";
 import { ExperimentForm, PridatUkol } from "@/components/admin2/PlanPrvky";
 import { nactiDoporuceni, nactiKontext, nactiZaklad } from "@/lib/admin2/stranka";
@@ -52,6 +53,7 @@ export default async function Plan({ searchParams }: { searchParams: SP }) {
 
   return (
     <Stranka sekce="plan" titulek="Plán" demo={demo}>
+      {z && dop && <FrontaAkci z={z} dop={dop} demo={demo} />}
       {tyden && (
         <section className="a2-sekce" data-testid="a2-tyden">
           <h2 className="a2-h2"><span>Týden v kostce · {dat(tyden.od)}–{dat(tyden.do)}</span><Info>Poslední celý týden (pondělí až neděle) proti předchozímu. Stejné definice jako dlaždice na Dnes a pondělní report. Procentní změna až od základu 20.</Info></h2>
@@ -112,10 +114,6 @@ export default async function Plan({ searchParams }: { searchParams: SP }) {
               {udalosti.map((u, i) => { const za = dnyMezi(dnes, u.datum); return <span key={i} className="a2-radek a2-mezi" style={{ flexWrap: "nowrap" }}><span style={{ minWidth: 0 }}>{u.nazev}</span><span className="a2-radek" style={{ gap: 6, flexWrap: "nowrap" }}><span className={`a2-stitek ${za <= 7 ? "pozor" : "seda"}`} style={{ whiteSpace: "nowrap" }}>{za === 0 ? "dnes" : za === 1 ? "zítra" : `za ${za} ${za <= 4 ? "dny" : "dní"}`}</span><span className="a2-s" style={{ whiteSpace: "nowrap" }}>{dat(u.datum)}</span></span></span>; })}
             </div>
           )}
-          <h2 className="a2-h2"><span>Doporučení ({dop?.aktivni.length ?? 0})</span><Link href="/admin/novy">na Dnes</Link></h2>
-          {!dop || !dop.aktivni.length ? <Prazdne titulek="Nic nečeká." /> : dop.aktivni.map((d) => (
-            <div key={d.klic} className="a2-karta a2-akce" data-oblast={d.oblast}><span className="a2-t" style={{ fontSize: 14 }}>{d.titulek}</span><span className="a2-s">{d.proc}</span></div>
-          ))}
         </section>
       </div>
     </Stranka>

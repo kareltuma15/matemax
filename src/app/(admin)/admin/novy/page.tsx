@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Stranka, { ChybaMigrace } from "@/components/admin2/Stranka";
-import KartaAkce from "@/components/admin2/KartaAkce";
 import ListaFiltru from "@/components/admin2/ListaFiltru";
 import { DlazdiceMetriky, Prazdne, zaku } from "@/components/admin2/Prvky";
 import UpravitDlazdice from "@/components/admin2/UpravitDlazdice";
@@ -13,12 +12,13 @@ import { zobraz } from "@/lib/admin2/sdileni";
 import { cislo } from "@/lib/admin2/mala-cisla";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { pragueDateStr } from "@/lib/date";
-import { Analytika, AktivitaFeed, TedVAppce } from "@/components/admin2/Domu";
+import { nactiNakupy } from "@/lib/admin2/nakupy";
+import { Analytika, AktivitaFeed, Nakupy, TedVAppce } from "@/components/admin2/Domu";
 import { nactiAnalytiku, nactiFeed, obdobiZ, type ObdobiDomu } from "@/lib/admin2/domu";
 
 /**
- * Dnes (DN-01, DN-03, DN-04, DN-07, DN-08, DN-09): nahoře co čeká na mě (fronta akcí), pod tím
- * od poslední návštěvy, čísla s lidmi za nimi, cíle sezóny, plán týdne a kdo je teď v appce.
+ * Dnes (DN-03, DN-04, DN-07, DN-08, DN-09): kdo je teď v appce, kdo co koupil, analytika s grafy a aktivita, pod tím
+ * od poslední návštěvy, čísla s lidmi za nimi, cíle sezóny a plán týdne. Fronta akcí je od 30. 12. 2026 v Plánu.
  */
 export const metadata = { title: "Dnes · MateMax Admin" };
 
@@ -38,7 +38,7 @@ async function odPosledniNavstevy(demo: boolean): Promise<{ od: string | null; n
   if (!od) return prazdne;
   const [tren, plat, fb, ch] = await Promise.all([
     db.from("procvicovani").select("user_id").gt("kdy", od).limit(1000),
-    db.from("user_premium").select("user_id", { count: "exact", head: true }).gt("updated_at", od).not("stripe_subscription_id", "is", null),
+    db.from("analytics_events").select("id", { count: "exact", head: true }).in("event_name", ["invoice_paid", "pas_zaplacen", "online_test_zaplacen"]).gt("created_at", od),
     db.from("user_feedback").select("id", { count: "exact", head: true }).gt("created_at", od),
     db.from("analytics_events").select("id", { count: "exact", head: true }).eq("event_name", "client_error_reported").gt("created_at", od),
   ]);
@@ -65,7 +65,7 @@ export default async function Dnes({ searchParams }: { searchParams: SP }) {
   if (!z) return <Stranka sekce="dnes" titulek="Dnes" demo={demo}><ChybaMigrace /></Stranka>;
   {
     const f = nactiFiltry(sp);
-    const { aktivni, stavy } = await nactiDoporuceni(demo);
+    const { aktivni } = await nactiDoporuceni(demo);
     const podleId = new Map(z.zaci.map((x) => [x.id, x]));
     const jm = (id: string) => { const x = podleId.get(id); return x ? zobraz(x, z.k.sdileni, z.ps).jmeno : "?"; };
     const dl = dlazdice(z.zaci, z.dny, f);
@@ -82,31 +82,27 @@ export default async function Dnes({ searchParams }: { searchParams: SP }) {
     const q = filtryDoAdresy(f);
     const zdroje = [...new Set(z.zaci.map((x) => x.zdroj).filter(Boolean) as string[])].map((kod) => ({ kod, nazev: nazevZdroje(kod, z.nastaveni.kampane) }));
     const popisObdobi = f.obdobi === "dnes" ? "Dnes proti včerejšku" : `${new Date(f.od + "T12:00:00").toLocaleDateString("cs-CZ")} až ${new Date(f.do + "T12:00:00").toLocaleDateString("cs-CZ")} proti předchozím ${f.dni} dnům`;
-    const fronta = aktivni.slice(0, 7);
     // Horní část ve stylu Wixu (mockup 30. 11. 2026): období analytiky v adrese ?an= (filtr dlaždic níž má vlastní ?obdobi=)
     const an = obdobiZ(sp.an);
     const adresaAn = (o: ObdobiDomu) => { const p = new URLSearchParams(); for (const [k, v] of Object.entries(sp)) if (typeof v === "string" && k !== "an") p.set(k, v); if (o !== "30") p.set("an", o); const s = p.toString(); return s ? `/admin/novy?${s}` : "/admin/novy"; };
-    const [analytika, feed] = await Promise.all([nactiAnalytiku(an, z.zaci, z.aktivita, z.k.demo), nactiFeed(z.zaci, jm, z.k.demo)]);
+    const [nakupy, analytika, feed] = await Promise.all([nactiNakupy(z.zaci, jm, z.k.demo), nactiAnalytiku(an, z.zaci, z.aktivita, z.k.demo), nactiFeed(z.zaci, jm, z.k.demo)]);
     obsah = (
       <>
         <div className="a2-dva">
           <div className="a2-sekce">
             <TedVAppce zaci={onl.zaci.map((id) => ({ id, jmeno: jm(id), trida: podleId.get(id)?.trida ?? 9 }))} anonymne={onl.anonymne} sdileni={z.k.sdileni} />
+            <Nakupy polozky={nakupy} />
             <Analytika obdobi={an} r={analytika.r} metriky={analytika.metriky} adresa={adresaAn} />
           </div>
-          <AktivitaFeed polozky={feed} />
+          <div className="a2-sekce">
+            {aktivni.length > 0 && (
+              <Link href={`/admin/novy/plan${q}#podivat`} className="a2-karta a2-odkazradek" data-testid="a2-na-co-se-podivat">
+                <span><b>Na co se podívat</b><span className="a2-s"> v Plánu</span></span><span className="a2-odz">{aktivni.length}</span>
+              </Link>
+            )}
+            <AktivitaFeed polozky={feed} />
+          </div>
         </div>
-
-        <section className="a2-sekce" aria-labelledby="h-fronta">
-          <h2 className="a2-h2" id="h-fronta"><span>Na co se podívat ({aktivni.length})</span>{aktivni.length > 7 && <span>nejdůležitějších 7</span>}</h2>
-          {fronta.length > 0 && <p className="a2-s" data-testid="a2-fronta-legenda" style={{ margin: 0 }}><b>✓ Hotovo</b> upozornění schová (vrátí se za 3 dny, když problém trvá). <b>👍 👎</b> jen hodnotí, jestli bylo užitečné. Pod <b>⋯</b> je odložení a skrytí natrvalo.</p>}
-          {fronta.length === 0 && <Prazdne titulek="Nic nehoří.">Všechno vyřízené. Mrkni na <Link href={`/admin/novy/plan${q}`} style={{ color: "var(--a-modra)", fontWeight: 700 }}>plán týdne</Link>.</Prazdne>}
-          {fronta.map((d) => (
-            <KartaAkce key={d.klic} klic={d.klic} pravidlo={d.pravidlo} oblast={d.oblast} titulek={d.titulek} proc={d.proc}
-              lide={d.lide.map((id) => ({ id, jmeno: jm(id), trida: podleId.get(id)?.trida ?? 9 }))} akce={d.akce} palec={stavy.get(d.klic)?.palec ?? null} naostro={z.nastaveni.emailyNaostro} />
-          ))}
-          <Link className="a2-btn a2-akc" href={`/admin/novy/kolecko${z.k.demo && demo ? "?demo=1" : ""}`} style={{ alignSelf: "flex-start" }} data-testid="a2-spustit-kolecko">Spustit večerní kolečko</Link>
-        </section>
 
         <section className="a2-sekce" aria-labelledby="h-od">
           <h2 className="a2-h2" id="h-od"><span>Od tvé poslední návštěvy</span>{od.od && <span style={{ textTransform: "none", letterSpacing: 0 }}>{new Date(od.od).toLocaleString("cs-CZ", { timeZone: "Europe/Prague", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" })}</span>}</h2>

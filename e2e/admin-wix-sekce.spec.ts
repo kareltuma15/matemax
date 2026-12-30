@@ -59,7 +59,7 @@ test("Žáci: tabulka, řazení klepnutím na sloupec, karta po klepnutí na jm�
   const radky = page.getByTestId("a2-zak");
   await expect(radky.first()).toBeVisible({ timeout: 30_000 });
   await page.getByTestId("a2-razeni-dny").click();
-  const dny = async () => (await page.locator("[data-testid=a2-zak] td:nth-child(6)").allInnerTexts()).map(Number);
+  const dny = async () => (await page.locator("[data-testid=a2-zak] td:nth-child(7)").allInnerTexts()).map(Number);
   const sest = await dny();
   expect(sest).toEqual([...sest].sort((a, b) => b - a));
   await expect(page.locator("th[aria-sort=descending]")).toContainText("Dní");

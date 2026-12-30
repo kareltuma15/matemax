@@ -1,6 +1,6 @@
 # Předání: obsah, leden 2027
 
-**Změna 30. 12. večer (podle zprávy hlavní konverzace):** hlavní konverzace nasazuje admin, opravuje čtení výrazů a zapisuje i nasazuje 30 úloh rovinné geometrie. Tady se proto geometrie nezapisuje, `normalize.ts` nemění a převod 18 výrazů na A–E je ze skriptu úprav odebraný. Úprav zbývá 74. Do `main` nic, dokud hlavní konverzace neohlásí hotovo, pak stáhnout nový `main`. Druhou várku a zbylé úpravy Karel zatím nepotvrdil.
+**Stav 30. 12. večer:** v ostré appce je 30 úloh rovinné geometrie, nové čtení výrazů (`src/lib/vyraz.ts`) a admin. 9. třída má 1398 úloh. Geometrii znovu nezapisovat, převod 18 výrazů na A–E odpadl, úprav odpovědí zbývá 74. Na Karla čeká druhá várka (30 slovních úloh), úpravy 74 úloh, vyřazení 5 úloh, konstrukce mimo test 2027 a pořadí várek. S druhou várkou bude úloh 1428, vyřazení počet sníží.
 
 Větev `obsah-2027-01`, založená z `origin/main` 30. 12. 2026. V databázi úloh ani v ostré appce se nic nezměnilo.
 

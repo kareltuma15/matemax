@@ -226,7 +226,7 @@ process.argv[2] = ""; for (const [S] of sady) await S.hotovo(); // nejdřív jen
 process.argv[2] = rezim; if (rezim === "zapis") for (const [S] of sady) await S.hotovo("src/data/databaze.json");
 if (rezim === "nahled") {
   const s = "src/data/nahled-batch.json", b = JSON.parse(fs.readFileSync(s, "utf8")), ids = new Set(vsechny.map((e) => e.id));
-  fs.writeFileSync(s, JSON.stringify({ nazev: "9. třída: 30 úloh z rovinné geometrie a 30 slovních úloh", examples: [...b.examples.filter((e) => !ids.has(e.id)), ...vsechny] }, null, 2));
+  fs.writeFileSync(s, JSON.stringify({ nazev: "9. třída: 30 slovních úloh", examples: [...b.examples.filter((e) => !ids.has(e.id)), ...vsechny] }, null, 2));
 }
 if (rezim === "zapis") for (const [tema, n] of Object.entries(zapisNapoved)) { const s = `src/data/napovedy/${tema}.json`, z = JSON.parse(fs.readFileSync(s, "utf8")); fs.writeFileSync(s, JSON.stringify({ ...z, ...n }, null, 1) + "\n"); }
 export { zapisNapoved };

@@ -1,3 +1,5 @@
+import { jeVyraz, stejnyVyraz } from "./vyraz";
+
 export function normalize(raw: string): string {
   // „−“ (U+2212), „–“ a „—“ z jiných klávesnic berou jako obyčejné mínus
   const s = raw.trim().replace(/[−–—]/g, "-").replace(/\s/g, "").toLowerCase();
@@ -127,6 +129,9 @@ export function checkAnswer(userAnswer: string, correct: string): boolean {
     const u = toAngleMinutes(userAnswer);
     return c !== null && u !== null && c === u;
   }
+
+  // Výraz s proměnnou („10x − 5“): porovnává se celý, ne jen první číslo
+  if (toValue(correct) === null && jeVyraz(correct)) return stejnyVyraz(userAnswer, correct);
 
   // Když jde obojí převést na číslo, rozhoduje hodnota — 47/12 = 3 11/12 = 3,9166…
   const u = toValue(userAnswer);

@@ -3,7 +3,8 @@
 import fs from "node:fs";
 import katex from "katex";
 import { navrh, nova, puvodni } from "./uprav-odpovedi-2027-01.mjs";
-const davka = JSON.parse(fs.readFileSync("src/data/nahled-batch.json", "utf8")).examples;
+const cti = (f) => JSON.parse(fs.readFileSync(`src/data/${f}`, "utf8")).examples;
+const davka = [...cti("databaze.json").filter((e) => e.id.startsWith("ROG_")), ...cti("nahled-batch.json")]; // geometrie je od 30. 12. v databázi
 const h = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const t = (s) => String(s).split(/(\$[^$]+\$)/).map((x) => (/^\$.+\$$/.test(x) ? katex.renderToString(x.slice(1, -1), { output: "mathml", throwOnError: true }) : h(x))).join("");
 const P = "ABCDEF";

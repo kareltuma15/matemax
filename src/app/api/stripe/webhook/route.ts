@@ -114,6 +114,21 @@ async function sendOnlineTestConfirmation(enrollmentId: string) {
   }
 }
 
+/** Kdo koupil, pro upozornění na Karlův telefon (jména tam smí, Karel 30. 11.). Nikdy neshodí webhook. */
+async function kdoKoupil(userId: string | null): Promise<{ kdo: string; url: string }> {
+  const bez = { kdo: "Neznámý účet", url: "/admin/novy/rust?tab=penize" };
+  if (!userId) return bez;
+  try {
+    const { data } = await supabaseAdmin.auth.admin.getUserById(userId);
+    if (!data.user) return bez;
+    const m = (data.user.user_metadata ?? {}) as Record<string, unknown>;
+    const jmeno = (typeof m.first_name === "string" && m.first_name) || (typeof m.full_name === "string" && m.full_name.split(" ")[0]) || (data.user.email ?? "Žák").split("@")[0];
+    return { kdo: `${jmeno} (${Number(m.trida) === 5 ? 5 : 9}. tř.)`, url: `/admin/novy/zaci/${userId}` };
+  } catch {
+    return bez;
+  }
+}
+
 /** Pas do přijímaček po zaplacení. Selhání zápisu shodí webhook (Stripe zopakuje); e-mail a upozornění jsou vedlejší. */
 async function aktivujPas(session: Stripe.Checkout.Session) {
   const customerId = session.customer as string | null;
@@ -139,7 +154,8 @@ async function aktivujPas(session: Stripe.Checkout.Session) {
   await supabaseAdmin.from("analytics_events").insert({ user_id: userId, event_name: "pas_zaplacen", properties: { castka: session.amount_total, mena: session.currency, platba: session.id } });
   const komu = session.customer_details?.email ?? session.customer_email;
   if (komu) await posliEmail(komu, premiumAktivni(PAS_DO_TEXT), "premium", {}, { userId }).catch(() => false);
-  await upozorniAdmina("platba", `Pas do přijímaček ${Math.round((session.amount_total ?? 0) / 100)} Kč`, "Někdo si koupil Pas do přijímaček.", "/admin/novy/rust?tab=penize");
+  const k = await kdoKoupil(userId);
+  await upozorniAdmina("platba", `Pas ${Math.round((session.amount_total ?? 0) / 100)} Kč: ${k.kdo}`, `Koupen Pas do přijímaček, Premium do ${PAS_DO_TEXT}.`, k.url);
 }
 
 export async function POST(req: Request) {
@@ -195,7 +211,8 @@ export async function POST(req: Request) {
           // Potvrzení „Vítejte v Premium“ plátci (rodiči), vedlejší efekt, nesmí shodit webhook
           const komu = session.customer_details?.email ?? session.customer_email;
           if (komu) await posliEmail(komu, premiumAktivni(), "premium", {}, { userId: session.metadata?.supabase_user_id ?? null }).catch(() => false);
-          await upozorniAdmina("platba", "Nová platba Premium", "Někdo si koupil MateMax Premium.", "/admin/novy/rust?tab=penize");
+          const k = await kdoKoupil(session.metadata?.supabase_user_id ?? (await findUserId(session.customer as string).catch(() => null)));
+          await upozorniAdmina("platba", `Premium ${Math.round((session.amount_total ?? 0) / 100)} Kč: ${k.kdo}`, "Koupeno měsíční Premium.", k.url);
         }
         // Pas do přijímaček: Premium do 30. 4. 2027, měsíční předplatné se zruší ke konci zaplaceného měsíce
         if (session.mode === "payment" && session.metadata?.type === "pas" && session.payment_status === "paid") {

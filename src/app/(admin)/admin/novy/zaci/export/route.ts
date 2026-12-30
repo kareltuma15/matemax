@@ -7,6 +7,7 @@ import { segmenty } from "@/lib/admin2/segmenty";
 import { pseudonymy, zobraz } from "@/lib/admin2/sdileni";
 import { zapisAudit } from "@/lib/admin-audit";
 import { pragueDateStr } from "@/lib/date";
+import { druhPremium, filtrPremium } from "@/lib/admin2/nakupy";
 
 /**
  * Export žáků do CSV (ZA-03) se stejnými filtry jako seznam. V režimu sdílení bez jmen a e-mailů.
@@ -28,16 +29,18 @@ export async function GET(req: NextRequest) {
   }
   const seg = segmenty(nastaveni, dnes).find((x) => x.klic === sp.segment);
   if (seg) seznam = seznam.filter(seg.test);
+  const fp = filtrPremium(sp.premium);
+  if (fp) seznam = seznam.filter(fp);
   if (sp.ids) { const ids = new Set(sp.ids.split(",")); seznam = seznam.filter((z) => ids.has(z.id)); }
 
   const ps = pseudonymy(zaci);
   const esc = (v: unknown) => { const t = v === null || v === undefined ? "" : String(v); return /[";\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
-  const hlavicka = ["jméno", ...(k.sdileni ? [] : ["e-mail"]), "třída", "registrace", "zdroj", "odkud se dozvěděl", "stav", "poslední aktivita", "dny s tréninkem", "dny za 7 dní", "odpovědí", "úspěšnost %", "diagnostika", "premium"];
+  const hlavicka = ["jméno", ...(k.sdileni ? [] : ["e-mail"]), "třída", "registrace", "zdroj", "odkud se dozvěděl", "stav", "poslední aktivita", "dny s tréninkem", "dny za 7 dní", "odpovědí", "úspěšnost %", "diagnostika", "premium", "premium do"];
   const radky = seznam.map((z) => [
     zobraz(z, k.sdileni, ps).jmeno, ...(k.sdileni ? [] : [z.email ?? ""]), z.trida,
     new Date(z.registrace).toLocaleString("cs-CZ", { timeZone: "Europe/Prague" }), nazevZdroje(z.zdroj, nastaveni.kampane), z.odkud ?? "",
     NAZEV_STAVU[stavZaka(z, nastaveni, dnes)], z.posledni_aktivita ?? "", z.dny_celkem, z.dny_7, z.odpovedi, uspesnost(z) ?? "",
-    z.diagnostika ? "ano" : "ne", z.premium,
+    z.diagnostika ? "ano" : "ne", druhPremium(z.premium).nazev, z.premium_do?.slice(0, 10) ?? "",
   ].map(esc).join(";"));
   if (!k.demo) await zapisAudit({ adminId: s.user.id, akce: "export_ucty", detail: { pocet: seznam.length, sdileni: k.sdileni } });
   // BOM, ať Excel pozná UTF-8 a české znaky

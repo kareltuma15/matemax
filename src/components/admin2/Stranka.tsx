@@ -8,7 +8,7 @@ import { ChybiMigrace } from "@/lib/admin2/data";
 import { pocetNovychVeSchrance } from "@/lib/admin2/zpravy";
 
 /**
- * Obal každé stránky nového adminu: ověří druhý faktor, spočítá odznaky (počet doporučení na Dnes)
+ * Obal každé stránky nového adminu: ověří druhý faktor, spočítá odznaky (počet doporučení v Plánu)
  * a vykreslí rozvržení. Chyba výpočtu odznaků nikdy neshodí stránku.
  */
 export default async function Stranka({ sekce, titulek, drobky, demo = false, bezFaktoru = false, children }: {
@@ -18,10 +18,10 @@ export default async function Stranka({ sekce, titulek, drobky, demo = false, be
   if (!s.ok) redirect(s.duvod === "overit_faktor" ? "/admin/novy/overeni" : "/prihlaseni?next=/admin/novy");
   const k = await nactiKontext();
   const odznaky: Record<string, number> = {};
-  try { const d = await nactiDoporuceni(demo); odznaky.dnes = d.aktivni.length; } catch (e) { if (!(e instanceof ChybiMigrace)) console.error("[admin2] odznaky", e); }
+  try { const d = await nactiDoporuceni(demo); odznaky.plan = d.aktivni.length; } catch (e) { if (!(e instanceof ChybiMigrace)) console.error("[admin2] odznaky", e); }
   try { odznaky.zpravy = await pocetNovychVeSchrance(k.demo || demo); } catch { /* bez odznaku */ }
   let upozorneni: Upozorneni[] = [];
-  try { const z = await nactiZaklad(demo); upozorneni = await nactiUpozorneni(z.k, z.zaci); } catch (e) { if (!(e instanceof ChybiMigrace)) console.error("[admin2] upozornění", e); }
+  try { const z = await nactiZaklad(demo); upozorneni = await nactiUpozorneni(z.k, z.zaci, z.ps); } catch (e) { if (!(e instanceof ChybiMigrace)) console.error("[admin2] upozornění", e); }
   return (
     <Suspense>
       <Shell sekce={sekce} titulek={titulek} drobky={drobky} odznaky={odznaky} sdileni={k.sdileni} demo={k.demo || demo} upozorneni={upozorneni}>
