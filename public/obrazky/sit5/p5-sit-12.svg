@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 297 171" width="297" height="171" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Čtvercová síť, v ní trojúhelník A, čtverec B postavený na vrchol a lichoběžník C</title>
+  <rect width="297" height="171" fill="#ffffff"/>
+  <rect x="12" y="12" width="273" height="147" fill="#ffffff" stroke="#0D1B3E" stroke-width="1"/>
+  <path d="M33 138 L159 138 L117 54 Z" fill="#C9DDF0" stroke="#0D1B3E" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M180 54 L222 96 L264 54 L222 12 Z" fill="#C9DDF0" stroke="#0D1B3E" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M180 159 L264 159 L243 117 L201 117 Z" fill="#C9DDF0" stroke="#0D1B3E" stroke-width="1.8" stroke-linejoin="round"/>
+  <line x1="33" y1="12" x2="33" y2="159" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="54" y1="12" x2="54" y2="159" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="75" y1="12" x2="75" y2="159" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="96" y1="12" x2="96" y2="159" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="117" y1="12" x2="117" y2="159" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="138" y1="12" x2="138" y2="159" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="159" y1="12" x2="159" y2="159" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="180" y1="12" x2="180" y2="159" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="201" y1="12" x2="201" y2="159" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="222" y1="12" x2="222" y2="159" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="243" y1="12" x2="243" y2="159" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="264" y1="12" x2="264" y2="159" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="33" x2="285" y2="33" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="54" x2="285" y2="54" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="75" x2="285" y2="75" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="96" x2="285" y2="96" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="117" x2="285" y2="117" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="138" x2="285" y2="138" stroke="#8AA4BF" stroke-width="0.8"/>
+  <path d="M33 138 L159 138 L117 54 Z" fill="none" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M180 54 L222 96 L264 54 L222 12 Z" fill="none" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M180 159 L264 159 L243 117 L201 117 Z" fill="none" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <text x="110.7" y="113.6" font-size="16" font-weight="600" fill="#0D1B3E" text-anchor="middle">A</text>
+  <text x="222" y="59" font-size="16" font-weight="600" fill="#0D1B3E" text-anchor="middle">B</text>
+  <text x="222" y="143" font-size="16" font-weight="600" fill="#0D1B3E" text-anchor="middle">C</text>
+</svg>

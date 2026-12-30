@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 222" width="288" height="222" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Čtvercová síť se šesti obrazci: čtverec A, obrazec B ve tvaru L, trojúhelník C, obrazec D z pěti čtverečků, obdélník E a zalomený obrazec F</title>
+  <rect width="288" height="222" fill="#ffffff"/>
+  <rect x="12" y="12" width="264" height="198" fill="#ffffff" stroke="#0D1B3E" stroke-width="1"/>
+  <path d="M34 78 L78 78 L78 34 L34 34 Z" fill="#C9DDF0" stroke="#0D1B3E" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M100 100 L144 100 L144 78 L122 78 L122 34 L100 34 Z" fill="#C9DDF0" stroke="#0D1B3E" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M166 78 L254 78 L210 34 Z" fill="#C9DDF0" stroke="#0D1B3E" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M34 188 L78 188 L78 144 L56 144 L56 122 L34 122 Z" fill="#C9DDF0" stroke="#0D1B3E" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M100 188 L166 188 L166 144 L100 144 Z" fill="#C9DDF0" stroke="#0D1B3E" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M188 188 L232 188 L232 166 L254 166 L254 144 L210 144 L210 166 L188 166 Z" fill="#C9DDF0" stroke="#0D1B3E" stroke-width="1.8" stroke-linejoin="round"/>
+  <line x1="34" y1="12" x2="34" y2="210" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="56" y1="12" x2="56" y2="210" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="78" y1="12" x2="78" y2="210" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="100" y1="12" x2="100" y2="210" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="122" y1="12" x2="122" y2="210" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="144" y1="12" x2="144" y2="210" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="166" y1="12" x2="166" y2="210" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="188" y1="12" x2="188" y2="210" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="210" y1="12" x2="210" y2="210" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="232" y1="12" x2="232" y2="210" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="254" y1="12" x2="254" y2="210" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="34" x2="276" y2="34" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="56" x2="276" y2="56" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="78" x2="276" y2="78" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="100" x2="276" y2="100" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="122" x2="276" y2="122" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="144" x2="276" y2="144" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="166" x2="276" y2="166" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="188" x2="276" y2="188" stroke="#8AA4BF" stroke-width="0.8"/>
+  <path d="M34 78 L78 78 L78 34 L34 34 Z" fill="none" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M100 100 L144 100 L144 78 L122 78 L122 34 L100 34 Z" fill="none" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M166 78 L254 78 L210 34 Z" fill="none" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M34 188 L78 188 L78 144 L56 144 L56 122 L34 122 Z" fill="none" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M100 188 L166 188 L166 144 L100 144 Z" fill="none" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M188 188 L232 188 L232 166 L254 166 L254 144 L210 144 L210 166 L188 166 Z" fill="none" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <text x="56" y="61" font-size="16" font-weight="600" fill="#0D1B3E" text-anchor="middle">A</text>
+  <text x="111" y="72" font-size="16" font-weight="600" fill="#0D1B3E" text-anchor="middle">B</text>
+  <text x="210" y="69.8" font-size="16" font-weight="600" fill="#0D1B3E" text-anchor="middle">C</text>
+  <text x="45" y="160" font-size="16" font-weight="600" fill="#0D1B3E" text-anchor="middle">D</text>
+  <text x="133" y="171" font-size="16" font-weight="600" fill="#0D1B3E" text-anchor="middle">E</text>
+  <text x="221" y="171" font-size="16" font-weight="600" fill="#0D1B3E" text-anchor="middle">F</text>
+</svg>

@@ -15,7 +15,7 @@ export function sada(tema, extra = {}) {
         const v = Function(`return ${n(m[1])}`)(); if (Math.abs(v - Number(n(m[2]))) > 1e-6) zle(id, `v postupu ${m[0]} (je ${v})`);
       }
     }
-    out.push({ id, ...extra, tema, podtema, obtiznost: o, ...(x.testove ? { dovednost: "testove" } : {}), ...(x.image ? { image: x.image } : {}), ...x.telo, reseni_kroky: kroky, cas_sekund: cas[o], sm2_interval: 1 });
+    out.push({ id, ...extra, tema, podtema, obtiznost: o, ...(x.testove ? { dovednost: "testove" } : x.dovednost ? { dovednost: x.dovednost } : {}), ...(x.image ? { image: x.image } : {}), ...x.telo, reseni_kroky: kroky, cas_sekund: cas[o], sm2_interval: 1 });
   };
   return {
     out, zle,

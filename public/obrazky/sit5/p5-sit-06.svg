@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 285 198" width="285" height="198" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Čtvercová síť, v ní šipka složená z obdélníku a trojúhelníku</title>
+  <rect width="285" height="198" fill="#ffffff"/>
+  <rect x="12" y="12" width="261" height="174" fill="#ffffff" stroke="#0D1B3E" stroke-width="1"/>
+  <path d="M41 128 L157 128 L157 157 L244 99 L157 41 L157 70 L41 70 Z" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.8" stroke-linejoin="round"/>
+  <line x1="41" y1="12" x2="41" y2="186" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="70" y1="12" x2="70" y2="186" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="99" y1="12" x2="99" y2="186" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="128" y1="12" x2="128" y2="186" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="157" y1="12" x2="157" y2="186" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="186" y1="12" x2="186" y2="186" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="215" y1="12" x2="215" y2="186" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="244" y1="12" x2="244" y2="186" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="41" x2="273" y2="41" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="70" x2="273" y2="70" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="99" x2="273" y2="99" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="128" x2="273" y2="128" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="157" x2="273" y2="157" stroke="#8AA4BF" stroke-width="0.8"/>
+  <path d="M41 128 L157 128 L157 157 L244 99 L157 41 L157 70 L41 70 Z" fill="none" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+</svg>
