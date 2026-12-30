@@ -61,10 +61,6 @@ export default function PracticeCard({ example, cardNumber, total, consecutiveCo
   const [isFlipping, setIsFlipping]     = useState(false);
 
   // AI hint state
-  const [aiHint, setAiHint]             = useState<string | null>(null);
-  const [aiHintLoading, setAiHintLoading] = useState(false);
-  const [aiHintError, setAiHintError]   = useState(false);
-  const [aiHintUnavailable, setAiHintUnavailable] = useState(false); // klíč nenastaven → skryj tlačítko
 
   const inputRef = useRef<HTMLInputElement>(null);
   // Nápověda po krocích: po 2. chybě se otevře jen další stupeň a žák zkouší dál, dokud nejsou otevřené všechny
@@ -104,9 +100,6 @@ export default function PracticeCard({ example, cardNumber, total, consecutiveCo
     setWrongAttempts(0);
     setLastWrongInput("");
     setIsFlipping(false);
-    setAiHint(null);
-    setAiHintLoading(false);
-    setAiHintError(false);
     setCardKey((k) => k + 1);
     inputRef.current?.focus();
   }, [example.id]);
@@ -186,43 +179,6 @@ export default function PracticeCard({ example, cardNumber, total, consecutiveCo
     setFlashColor("");
     setShaking(false);
     setTimeout(() => inputRef.current?.focus(), 50);
-  }
-
-  async function fetchAiHint() {
-    if (aiHintLoading || aiHint) return;
-    oznacNapovedu();
-    setAiHintLoading(true);
-    setAiHintError(false);
-    try {
-      const res = await fetch("/api/hint", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          id: example.id,
-          chybna_odpoved: lastWrongInput,
-        }),
-      });
-      const data = await res.json();
-      if (data.hint) {
-        setAiHint(data.hint);
-      } else if (data.unavailable) {
-        setAiHintUnavailable(true); // funkce vypnutá — tlačítko zmizí, žádná chyba
-      } else {
-        setAiHintError(true);
-      }
-    } catch {
-      setAiHintError(true);
-    } finally {
-      setAiHintLoading(false);
-    }
-  }
-
-  /** „Zeptej se Hexíka“ (AI) až po otevření všech stupňů nápovědy. */
-  function aiTlacitko() {
-    if (aiHint || aiHintUnavailable) return null;
-    return aiHintLoading
-      ? <span className="self-center text-sm animate-pulse" style={{ color: "#4741B8" }}>🤖 Hexík přemýšlí…</span>
-      : <button type="button" onClick={fetchAiHint} className="self-center text-sm font-semibold hover:underline underline-offset-2" style={{ color: "#4741B8" }}>🤖 Pořád nevíš? Zeptej se Hexíka</button>;
   }
 
   // „Řešte rovnici: $…$" → pokyn malým písmem a výraz vlastním řádkem (jinak se dlouhý zlomkový výraz
@@ -349,7 +305,7 @@ export default function PracticeCard({ example, cardNumber, total, consecutiveCo
 
         {/* Nápověda s plátnem: otevřená je mezi zadáním a políčkem, aby žák viděl obrázek i při psaní výsledku */}
         {krokovaNapoveda && status === "idle" && platnoOtevrene && (
-          <NapovedaPanel example={example} napoveda={napoveda} poVsem={aiTlacitko()} />
+          <NapovedaPanel example={example} napoveda={napoveda} />
         )}
 
         {/* Odpověď */}
@@ -413,7 +369,7 @@ export default function PracticeCard({ example, cardNumber, total, consecutiveCo
 
         {/* Nápověda po krocích: 4 stupně od „kam se dívat“ po řešení */}
         {krokovaNapoveda && status === "idle" && !platnoOtevrene && (
-          <NapovedaPanel example={example} napoveda={napoveda} poVsem={aiTlacitko()} />
+          <NapovedaPanel example={example} napoveda={napoveda} />
         )}
 
         {/* Nápověda k tématu (jen bez nápovědy po krocích): malý odkaz, ať nepřebíjí hlavní akci */}
@@ -506,7 +462,7 @@ export default function PracticeCard({ example, cardNumber, total, consecutiveCo
             >
               Zkusit znovu
             </button>
-            {krokovaNapoveda && <NapovedaPanel example={example} napoveda={napoveda} vyzva poVsem={aiTlacitko()} />}
+            {krokovaNapoveda && <NapovedaPanel example={example} napoveda={napoveda} vyzva />}
             {!krokovaNapoveda && example.reseni_kroky.length > 0 && (
               <button
                 type="button"
@@ -519,25 +475,8 @@ export default function PracticeCard({ example, cardNumber, total, consecutiveCo
             )}
             <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 pt-1">
               <VideoLessonHint tema={example.tema} podtema={example.podtema} maly />
-              {!krokovaNapoveda && !aiHint && !aiHintLoading && !aiHintUnavailable && (
-                <button type="button" onClick={fetchAiHint} className="text-sm font-semibold hover:underline underline-offset-2" style={{ color: "#4741B8" }}>
-                  🤖 Nápověda od AI
-                </button>
-              )}
-              {aiHintLoading && <span className="text-sm animate-pulse" style={{ color: "#4741B8" }}>🤖 Načítám nápovědu…</span>}
             </div>
           </div>
-        )}
-
-        {/* Nápověda od AI */}
-        {aiHint && (
-          <div className="rounded-2xl p-4 fade-in-up" style={{ background: "#faf5ff", border: "1.5px solid #c4b5fd" }}>
-            <p className="text-xs font-bold uppercase tracking-wide mb-2" style={{ color: "#7c3aed" }}>🤖 Nápověda od AI</p>
-            <p className="text-sm leading-relaxed" style={{ color: "#4c1d95" }}>{aiHint}</p>
-          </div>
-        )}
-        {aiHintError && (
-          <p className="text-xs text-slate-400 text-center">Nápovědu se nepodařilo načíst. Zkus to za chvíli.</p>
         )}
 
         {/* Postup řešení: po chybě (rovnou otevřený) nebo po správné odpovědi na vyžádání */}

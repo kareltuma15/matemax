@@ -161,17 +161,15 @@ function ZkusSamOtazka({ ex, zkus }: { ex: Pick<DBExample, "latex">; zkus: NonNu
 }
 
 /** Tlačítko nápovědy a otevřené stupně. `vysledek` = jak ukázat výsledek (u výběru z možností i s písmenem). */
-export function NapovedaPanel({ example, napoveda, vyzva, vysledek, poVsem }: {
+export function NapovedaPanel({ example, napoveda, vyzva, vysledek }: {
   example: DBExample;
   napoveda: Napoveda;
   /** Po chybě: tlačítko zabliká. */
   vyzva?: boolean;
   vysledek?: ReactNode;
-  /** Co nabídnout, když je otevřené všechno (např. „Zeptej se Hexíka“). */
-  poVsem?: ReactNode;
 }) {
   const { stupne, otevreno, vse, dalsi, platno } = napoveda;
-  if (platno) return <PlatnoNapovedy id={example.id} platno={platno} vyzva={vyzva} poVsem={poVsem} />;
+  if (platno) return <PlatnoNapovedy id={example.id} platno={platno} vyzva={vyzva} />;
   const dalsiDruh = stupne[otevreno]?.druh;
   return (
     <div className="flex flex-col gap-3" data-testid="napoveda">
@@ -240,7 +238,6 @@ export function NapovedaPanel({ example, napoveda, vyzva, vysledek, poVsem }: {
           </span>
         </button>
       )}
-      {vse && poVsem}
     </div>
   );
 }

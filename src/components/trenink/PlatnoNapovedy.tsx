@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Caveat } from "next/font/google";
 import { HEX_BODY } from "@/components/HexIkona";
 import { poradiMoznosti, type KrokPlatna, type Merit } from "@/lib/platno";
@@ -46,7 +46,7 @@ const merit: Merit = (text, velikost) => {
 const ODMENA = ["plná odměna", "plná odměna", "plná odměna", "poloviční odměna", "bez odměny"];
 const STUPEN: Record<KrokPlatna["druh"], number> = { kam: 1, krok: 2, postup: 3, reseni: 4 };
 
-export default function PlatnoNapovedy({ id, platno, vyzva, poVsem }: { id: string; platno: StavPlatna; vyzva?: boolean; poVsem?: ReactNode }) {
+export default function PlatnoNapovedy({ id, platno, vyzva }: { id: string; platno: StavPlatna; vyzva?: boolean }) {
   const [znovu, setZnovu] = useState(0);
   const { scenar, krok, max, skryto } = platno;
   if (krok < 0 || skryto) {
@@ -102,7 +102,6 @@ export default function PlatnoNapovedy({ id, platno, vyzva, poVsem }: { id: stri
       </div>
       {konciPlna && <p className="-mt-1 text-[13.5px]" style={{ color: "var(--pl-tlum)" }}>Od dalšího kroku je odměna poloviční. Zkus to nejdřív bez něj.</p>}
       {k.druh === "reseni" && <p className="text-sm"><b style={{ color: "var(--pl-cervena)" }}>Na co si dát pozor:</b> {scenar.pozor}</p>}
-      {k.druh === "reseni" && poVsem}
     </section>
   );
 }

@@ -322,8 +322,8 @@ test("výrazy: plátno u výpočtu a dosazení, textová nápověda po krocích 
   await bezPreteceni(page);
 });
 
-test("slovní úlohy: cena po slevě radí hledat 100 %, rozsvítí údaje v textu, Zkus sám a 4 stupně; mobil bez přetékání", async ({ page }) => {
-  await page.goto("/nahled?ids=PRO_019");
+test("slovní úlohy: procenta radí, co je 100 % (úloha bez plátna), rozsvítí údaje v textu, Zkus sám a 4 stupně; mobil bez přetékání", async ({ page }) => {
+  await page.goto("/nahled?ids=PRO_013");
   const tl = page.getByTestId("napoveda-tlacitko");
   await expect(tl).toBeVisible({ timeout: 30_000 });
   await tl.click();
@@ -331,7 +331,7 @@ test("slovní úlohy: cena po slevě radí hledat 100 %, rozsvítí údaje v tex
   await expect(page.locator("mark.napoveda-svit")).toHaveCount(2);
   await tl.click();
   await expect(page.getByTestId("napoveda-zkus")).toBeVisible();
-  await page.getByTestId("napoveda-zkus").getByRole("button").filter({ hasText: /^600 Kč$/ }).click();
+  await page.getByTestId("napoveda-zkus").getByRole("button").filter({ hasText: /^74$/ }).click();
   await expect(page.getByTestId("napoveda-zkus")).toContainText("Ano");
   await tl.click();
   await expect(page.getByTestId("napoveda-stupen-3")).toContainText("dopočítej sám");
@@ -359,7 +359,7 @@ test("grafy a logika: posloupnost radí sledovat rozdíly, rozsvítí řadu, Zku
 });
 
 test("textové zadání se zvýrazní, místo aby ukázalo kód vzorce (5. i 9. třída, 14. 12.)", async ({ page }) => {
-  for (const id of ["P5_POC_27", "PRO_002", "t04_09", "PRO_009"]) {
+  for (const id of ["P5_POC_27", "PRO_013", "t04_09", "PRO_055"]) {
     await page.goto(`/nahled?ids=${id}`);
     const tl = page.getByTestId("napoveda-tlacitko");
     await expect(tl).toBeVisible({ timeout: 30_000 });
