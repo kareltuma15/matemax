@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><title>Návrh: nedokončené platby v adminu</title>
+<meta name="claude:search" content="Klikací návrh pro administraci MateMaxu: upozornění na nedokončenou platbu, karta na stránce Dnes, karta žáka, připravený e-mail a vyhodnocení v Číslech. Data jsou vymyšlená.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F5F6FA,#0F1420);--pl:light-dark(#fff,#182032);--ink:light-dark(#0D1B3E,#E8ECF6);--tl:light-dark(#5A6480,#A9B2C8);--li:light-dark(#E2E5EE,#2A344A);--ak:light-dark(#5B55D6,#A29EF7);--aks:light-dark(#EEEDFC,#2A2850);--mo:light-dark(#2E6DA4,#7FB1E6);--ok:light-dark(#1A7A42,#4CC27E);--oks:light-dark(#E5F5EC,#173626);--po:light-dark(#A84B07,#F0A54A);--pos:light-dark(#FFF3E0,#3A2A14);--sp:light-dark(#B4232F,#F58790);--sps:light-dark(#FDECEC,#3D1D22);--t5:#0B7A6F;--t9:#5B55D6;--stul:light-dark(#DCDDF7,#080C16);--bt:light-dark(#0D1B3E,#E8ECF6);--btt:light-dark(#fff,#0F1420)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--stul);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ak);outline-offset:2px}
+h1,h2,h3,h4,p{margin:0}
+
+/* stránka kolem telefonu */
+.str{display:grid;grid-template-columns:minmax(0,391px) minmax(0,440px);gap:56px;justify-content:center;padding:24px 20px 40px}
+.pop h1{font-size:34px;line-height:1.08;font-weight:800;text-wrap:balance;margin-bottom:10px}
+.pop h2{font-size:22px;margin:26px 0 6px;line-height:1.2}
+.pop ul{margin:12px 0 0;padding:0;list-style:none}
+.pop li{padding:10px 0;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}.pop li b{display:block}
+.mer{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:14px}.mer span{font-size:14px;display:block}.mer b{font-size:19px;line-height:1.2}
+.pre{display:flex;background:var(--pl);border-radius:14px;padding:4px;margin-bottom:12px}
+.pre button{flex:1;text-align:center;min-height:44px;border-radius:11px;font-weight:700}.pre [aria-pressed=true]{background:var(--bt);color:var(--btt)}
+.tel{position:relative;height:min(812px,calc(100dvh - 100px));min-height:560px;border-radius:32px;overflow:hidden;background:var(--bg);box-shadow:0 0 0 8px #0D1B3E,0 24px 60px rgba(13,27,62,.3);display:flex;flex-direction:column}
+
+/* lišty */
+.hl{display:flex;align-items:center;gap:8px;padding:8px 16px;background:var(--pl);border-bottom:1px solid var(--li);min-height:61px}
+.hl h3{flex:1;font-size:18px;font-weight:800;line-height:1.2}
+.ib{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:12px;border:1px solid var(--li);position:relative}.ib.bez{border:0;margin-left:-12px}
+.i{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ob{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px 24px;display:flex;flex-direction:column;gap:14px}.ob>*{flex:none}
+.ob.im{padding:0;display:block}.ob.im img{width:100%;display:block}
+.sp{display:grid;grid-template-columns:repeat(5,1fr);background:var(--pl);border-top:1px solid var(--li);padding:4px 4px 8px}
+.sp button{display:grid;justify-items:center;align-content:center;gap:2px;font-size:13px;font-weight:700;color:var(--tl);min-height:52px;position:relative;border-radius:12px}.sp [aria-current]{color:var(--ak)}
+.od{background:var(--sp);color:light-dark(#fff,#0F1420);font-size:13px;font-weight:800;border-radius:99px;padding:0 6px;line-height:19px;min-width:19px;text-align:center}
+.sp .od{position:absolute;top:2px;left:calc(50% + 5px)}.ib .od{position:absolute;top:-6px;right:-6px}
+
+/* prvky */
+.k{background:var(--pl);border:1px solid var(--li);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.k.t{padding:0;gap:0;overflow:hidden}
+.n{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.n b{font-size:16px;font-weight:800}
+.od-k{color:var(--mo);font-weight:700;font-size:14px;min-height:28px}
+.s{font-size:14px;color:var(--tl);line-height:1.4}
+.r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:56px;padding:9px 0;border-top:1px solid var(--li)}
+.n+.r{border-top:0}.k.t>.r,.k.t>div>.r{padding:10px 14px}.k.t>.r:first-child,.k.t>div:first-child>.r{border-top:0}
+.r b{display:block;font-weight:700;line-height:1.3}.r .v{text-align:right;white-space:nowrap}
+.z{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--aks);color:var(--ak);font-size:16px}.z.p{background:var(--pos);color:var(--po)}.z.o{background:var(--oks);color:var(--ok)}.z.c{background:var(--sps);color:var(--sp)}
+.sip{color:var(--tl);transition:transform .2s;width:17px;height:17px}[aria-expanded=true] .sip{transform:rotate(90deg)}
+.av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--t9);flex:none}.av.t5{background:var(--t5)}
+.tr{font-size:13px;font-weight:800;color:#fff;background:var(--t9);border-radius:5px;padding:0 6px;line-height:19px;display:inline-block;vertical-align:1px}.tr.t5{background:var(--t5)}
+.st{font-size:13px;font-weight:800;border-radius:99px;padding:1px 9px;background:var(--aks);color:var(--ak);white-space:nowrap;display:inline-block}.st.ok{background:var(--oks);color:var(--ok)}.st.po{background:var(--pos);color:var(--po)}.st.se{background:var(--bg);color:var(--tl)}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 15px;border-radius:12px;font-weight:800;font-size:15px;background:var(--bt);color:var(--btt)}.bt.q{background:var(--pl);color:var(--ink);border:1px solid var(--li)}.bt.pl{width:100%}
+.rb{display:flex;gap:8px}.rb .bt{flex:1;padding:0 8px}.rb .uz{flex:0 0 48px}
+.ci{display:flex;gap:6px;flex-wrap:wrap}.ci button{min-height:40px;padding:0 10px;border-radius:99px;border:1px solid var(--li);background:var(--pl);font-weight:700;font-size:14px}.ci [aria-pressed=true]{background:var(--bt);color:var(--btt);border-color:var(--bt)}
+.pr{height:9px;border-radius:9px;background:var(--li);overflow:hidden}.pr i{display:block;height:100%;background:var(--ak);border-radius:9px}.pr i.n1{background:var(--po)}.pr i.n3{background:var(--ok)}
+.up{color:var(--ok);font-weight:800;font-size:14px}.dn{color:var(--sp);font-weight:800;font-size:14px}
+.vel{font-size:22px;font-weight:800;line-height:1.15}
+.roz{padding:0 14px 14px}
+
+/* karta žáka */
+.pas{border-radius:12px;padding:10px 12px;background:var(--pos);color:var(--po);display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px;line-height:1.35}.pas b{font-size:16px;display:block}.pas.me{background:var(--oks);color:var(--ok)}.pas.zd{background:var(--bg);color:var(--tl)}
+.kal{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}.kal i{aspect-ratio:1;border-radius:5px;background:var(--li)}.kal i.j{background:color-mix(in srgb,var(--ok) 55%,var(--pl))}.kal i.jj{background:var(--ok)}.kal i.dn2{box-shadow:0 0 0 2px var(--pl),0 0 0 4px var(--ink)}
+.tem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;font-size:15px}.tem .pr{grid-column:1/-1}
+.osa{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;font-size:15px}.osa u{grid-column:1/-1;text-decoration:none;font-weight:800;font-size:14px;margin-top:6px}.osa time{color:var(--tl);font-size:14px}
+.kr{display:flex;gap:4px}.kr i{flex:1;height:9px;border-radius:9px;background:var(--li)}.kr i.j{background:var(--ok)}
+.pole{display:grid;gap:4px;font-weight:700;font-size:14px}.pole input,.pole select{min-height:46px;border:1px solid var(--li);border-radius:11px;padding:0 12px;background:var(--bg);font-size:16px;font-weight:600;width:100%}
+.dva{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.inf{background:var(--aks);border-radius:11px;padding:10px 12px;font-size:14px;line-height:1.45}
+.hled{min-height:46px;border:1px solid var(--li);background:var(--pl);border-radius:12px;padding:0 14px;width:100%;font-size:16px}
+.sk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.sk button{border:1px solid var(--li);background:var(--pl);border-radius:12px;padding:8px 10px;font-size:14px;color:var(--tl);font-weight:600;line-height:1.25}.sk b{display:block;font-size:19px;color:var(--ink)}.sk [aria-pressed=true]{border-color:var(--ak);box-shadow:inset 0 0 0 1px var(--ak);background:var(--aks)}
+.d7{display:flex;gap:2px;margin-top:5px}.d7 i{flex:1;max-width:14px;height:8px;border-radius:2px;background:var(--li)}.d7 i.j,.d7 i.jj{background:var(--ok)}
+
+/* vysouvací panel, hláška, přepínač */
+.zav{position:absolute;inset:0;background:rgba(8,14,34,.5);z-index:5}
+.li{position:absolute;inset:auto 0 0;background:var(--pl);border-radius:22px 22px 0 0;padding:16px 16px 20px;z-index:6;max-height:88%;overflow:auto;display:flex;flex-direction:column;gap:10px;animation:n .22s ease-out}@keyframes n{from{transform:translateY(40%)}}.li>*{flex:none}
+.li h4{font-size:19px}.li .r:first-of-type{border-top:0}
+.to{position:absolute;left:16px;right:16px;bottom:80px;background:#0D1B3E;color:#fff;border-radius:12px;padding:12px 16px;z-index:9;font-weight:600;font-size:15px;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+.pp{width:50px;height:30px;border-radius:99px;background:var(--li);position:relative}.pp::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .15s}[aria-checked=true] .pp{background:var(--ok)}[aria-checked=true] .pp::after{left:23px}
+.skryt .jm{filter:blur(6px)}
+@media(max-width:860px){.str{grid-template-columns:minmax(0,1fr);gap:26px;padding:12px 12px 32px;max-width:460px;margin:auto}.tel{height:calc(100dvh - 92px);box-shadow:0 0 0 3px #0D1B3E;border-radius:26px}.pop h1{font-size:29px}}
+@media(max-width:350px){.pre button{font-size:15px}.rb .bt{gap:3px;font-size:14px;padding:0 3px}.rb .i{width:15px;height:15px}.dva{grid-template-columns:1fr}.sk{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+.pre button{font-size:14px;line-height:1.2;padding:0 4px}
+.zamek{flex:1;background:linear-gradient(170deg,#1B2C5C,#5B55D6 75%,#8E89F0);color:#fff;padding:54px 16px 24px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.zamek time{font-size:76px;font-weight:700;line-height:1}
+.push{margin-top:auto;margin-bottom:34px;width:100%;background:rgba(255,255,255,.95);color:#0D1B3E;border-radius:20px;padding:14px;display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;animation:n .4s ease-out}
+.push .z{width:42px;height:42px;background:#0D1B3E;color:#fff}.push b{display:block;line-height:1.3}.push span{font-size:14px;line-height:1.35}
+textarea{font:inherit;font-weight:500;font-size:15px;line-height:1.45;color:inherit;width:100%;min-height:212px;border:1px solid var(--li);border-radius:11px;padding:10px 12px;background:var(--bg);resize:vertical}
+textarea:focus-visible{outline:2px solid var(--ak);outline-offset:2px}
+.np{border-color:color-mix(in srgb,var(--po) 45%,var(--li))}
+.pop ol{margin:12px 0 0;padding-left:22px}.pop ol li{border:0;padding:4px 0}
+@media(max-width:350px){.pre button{font-size:12.5px!important;padding:0 2px}}
+@media(max-width:860px){.tel{height:min(720px,calc(100dvh - 92px))}}
+</style></head><body>
+<main class="str"><div><div class="pre" id="pre"></div><div class="tel" id="tel"></div></div><div class="pop" id="pop"></div></main>
+<script>
+{
+const IK = {dnes:'<path d="M4 11l8-7 8 7v9H4z"/>',zaci:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6M16 5a3.5 3.5 0 0 1 0 6.5M18 14.500c2 .8 3.200 2.700 3.500 5.500"/>',zpravy:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 8l8 6 8-6"/>',plan:'<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 9l2 2 4-4M8 15h8"/>',vice:'<path d="M4 7h16M4 12h16M4 17h16"/>',cisla:'<path d="M5 20v-7M12 20V5M19 20v-11"/>',hl:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',zv:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',sip:'<path d="M9 5l7 7-7 7"/>',zp:'<path d="M15 5l-7 7 7 7"/>',uc:'<path d="M3 9l9-4 9 4-9 4zM7 11v5c3 2 7 2 10 0v-5"/>',kr:'<path d="M12 3l8 5v8l-8 5-8-5V8z"/>',tel:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>',cil:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',zam:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',srd:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',cesta:'<path d="M4 5h16l-6 8v6l-4 2v-8z"/>',penize:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/>',oko:'<path d="M2 12c3-5 6-7 10-7s7 2 10 7c-3 5-6 7-10 7s-7-2-10-7z"/><circle cx="12" cy="12" r="3"/>',obsah:'<path d="M5 4h11l3 3v13H5zM9 10h6M9 14h6"/>',testy:'<path d="M7 3h10v18H7zM10 8h4M10 12h4M10 16h2"/>',sys:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',plus:'<path d="M12 5v14M5 12h14"/>',ruka:'<path d="M5 12l5 5 9-11"/>'};
+
+const i = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${IK[n]}</svg>`, sip = i('sip', 'sip');
+const tr = t => `<span class="tr ${t == 5 ? 't5' : ''}">${t}.</span>`;
+// Vymyšlení žáci a platby
+const P = {
+  eliska: {j:'Eliška', t:9, co:'Pas do přijímaček', kc:299, kdy:'před 2 hodinami', cas:'14:06', komu:'Na e-mail účtu', veta:'Trénuje 5 dní v týdnu zdarma, dnes otevřená platba Pasu.',
+    predmet:'Platba v MateMaxu se nedokončila', text:'Ahoj,\n\nplatba za Pas do přijímaček se nedokončila. Nevadí, nic se nestrhlo.\n\nJestli se něco pokazilo nebo potřebuješ s něčím poradit, stačí odpovědět na tenhle e-mail. Klidně ať napíšou rodiče.\n\nKarel',
+    osa:[['14:06','Otevřená platba: Pas, 299 Kč'],['14:04','Stránka Premium'],['13:41','Trénink: procenta, 7 z 10']]},
+  adam: {j:'Adam', t:9, co:'Online test 9. 1.', kc:199, kdy:'včera 19:12', cas:'19:12', komu:'Na e-mail rodiče z přihlášky', veta:'Přihláška na online test je vyplněná, ale nezaplacená.',
+    predmet:'Přihláška na online test není dokončená', text:'Dobrý den,\n\npřihláška na online test 9. 1. se uložila, ale platba se nedokončila. Místo proto zatím není potvrzené a nic se nestrhlo.\n\nJestli se něco pokazilo nebo máte dotaz k testu, stačí odpovědět na tento e-mail.\n\nKarel Tůma',
+    osa:[['19:12','Otevřená platba: online test, 199 Kč'],['19:09','Vyplněná přihláška na test']]},
+};
+const s = {o:'push', id:'eliska', panel:null, hl:'', stav:{}};
+const $ = q => document.querySelector(q);
+const hlav = (n, zpet) => `<div class="hl">${zpet ? `<button class="ib bez" data-a="jdi:dnes" aria-label="Zpět">${i('zp')}</button>` : ''}<h3>${n}</h3><span class="ib">${i('hl')}</span><span class="ib">${i('zv')}</span></div>`;
+const ceka = () => Object.keys(P).filter(k => s.stav[k] !== 'pryc');
+const st = k => s.stav[k] == 'napsano' ? '<span class="st">napsáno</span>' : '';
+const O = {
+push: () => `<div class="zamek"><time>15:06</time><span>úterý 5. ledna</span><button class="push" data-a="zak:eliska"><span class="z">${i('penize')}</span><span><b>Nedokončená platba: Eliška (9. tř.)</b>Pas do přijímaček, 299 Kč. Hodinu po otevření nezaplaceno.</span><span class="s" style="color:#5A6480">teď</span></button></div>`,
+dnes: () => hlav('Dnes, úterý 5. 1.') + `<div class="ob">
+  <div class="k" style="flex-direction:row;align-items:center;gap:12px"><span style="width:11px;height:11px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px var(--oks)"></span><b>1 žák teď v MateMaxu</b></div>
+  ${ceka().length ? `<div class="k np" style="gap:0"><div class="n"><b>Nedokončené platby</b><span class="s">posledních 7 dní</span></div>${ceka().map(k => { const p = P[k]; return `<button class="r" data-a="zak:${k}"><span class="z p">${i('penize')}</span><span><b>${p.j} ${tr(p.t)} ${st(k)}</b><span class="s">${p.co}</span></span><span class="v s"><b style="color:var(--ink)">${p.kc} Kč</b>${p.kdy}</span></button>`; }).join('')}</div>` : ''}
+  <div class="k" style="gap:0"><div class="n"><b>Poslední nákupy</b><span class="od-k">všechny peníze</span></div><div class="r"><span class="z o">${i('ruka')}</span><span><b>Jakub ${tr(9)}</b><span class="s">Pas do přijímaček</span></span><span class="v s"><b style="color:var(--ink)">399 Kč</b>30. 12.</span></div></div>
+  <div class="k"><div class="n"><b>Analytika</b><button class="od-k" data-a="jdi:cisla">víc přehledů</button></div><p class="s">Grafy a všechno pod nimi zůstává beze změny.</p></div></div>`,
+zak: () => { const p = P[s.id], v = s.stav[s.id]; return hlav('Žák', 1) + `<div class="ob"><div class="k" style="gap:12px">
+  <div style="display:flex;gap:12px;align-items:center"><span class="av">${p.j.slice(0, 2)}</span><div><b style="font-size:21px;line-height:1.2">${p.j}</b><div style="display:flex;gap:6px;margin-top:2px;align-items:center">${tr(p.t)}<span class="st ok">aktivní</span></div></div></div>
+  ${v == 'pryc' ? '' : `<div class="pas"><span><b>Nedokončená platba, ${p.kc}&nbsp;Kč</b>${p.co}, ${p.kdy}${v == 'napsano' ? '. Napsáno dnes.' : ''}</span></div>`}
+  <p style="font-size:17px;font-weight:600;line-height:1.35">${p.veta}</p>
+  ${v ? '' : `<button class="bt pl" data-a="panel:napsat">Zeptat se na platbu</button>`}
+  <div class="rb"><button class="bt q" data-a="panel:napsat">Napsat${v ? ' znovu' : ' jiné'}</button>${v == 'pryc' ? '' : '<button class="bt q" data-a="pryc">Neřešit</button>'}</div></div>
+  <div class="k" style="gap:4px"><div class="n"><b>Co dělal</b><span class="od-k">celá osa</span></div><div class="osa">${p.osa.map(o => `<time>${o[0]}</time><span>${o[1]}</span>`).join('')}</div></div></div>`; },
+cisla: () => hlav('Cesta k platbě', 1) + `<div class="ob"><div class="k"><div class="n"><b>Od Premium k zaplacení</b><span class="s">30 dní</span></div>${[['Otevřeli stránku Premium', 24], ['Otevřeli platbu', 6], ['Zaplatili', 4]].map(x => `<div class="tem"><span>${x[0]}</span><b>${x[1]}</b><div class="pr"><i style="width:${x[1] / 24 * 100}%"></i></div></div>`).join('')}</div>
+  <div class="k t"><div class="r"><span class="z p">${i('penize')}</span><span><b>Nedokončili</b><span class="s">2 lidé, dohromady 498 Kč</span></span><span></span></div><div class="r"><span class="z">${i('zpravy')}</span><span><b>Napsáno</b><span class="s">1 člověku</span></span><span></span></div><div class="r"><span class="z o">${i('ruka')}</span><span><b>Zaplatili po e-mailu</b><span class="s">zatím nikdo</span></span><span></span></div></div></div>`,
+};
+const panel = () => { const p = P[s.id]; return `<h4>Zpráva: ${p.j}</h4><p class="s">${p.komu}</p><label class="pole">Předmět<input id="pr" value="${p.predmet}"></label><label class="pole">Text<textarea id="tx">${p.text}</textarea></label><p class="inf">V testovacím režimu přijde zpráva jen tobě. Nic se nepošle, dokud neklepneš.</p><button class="bt pl" data-a="posli">Poslat</button>`; };
+const POP = {
+push: ['Telefon', 'Hodinu po otevření platby se appka podívá, jestli přišly peníze. Když ne, dostaneš upozornění. V noci mezi 22. a 7. hodinou nechodí, ráno na tebe počká na stránce Dnes.', ['Klepni na upozornění a otevře se karta žáka.']],
+dnes: ['Dnes', 'Karta se ukáže, jen když nějaká nedokončená platba existuje. Jinak na stránce nezabírá místo.', ['Kdo mezitím zaplatí, zmizí sám.', 'Po 7 dnech zmizí i zbytek.', 'Když stejný člověk otevře platbu třikrát, je tu jednou.']],
+zak: ['Karta žáka', 'Hlavní tlačítko se změní podle situace, stejně jako u připomínky diagnostiky. Text je předepsaný a můžeš ho přepsat.', ['U Pasu a Premium jde e-mail na účet žáka.', 'U online testu jde rodiči, jeho e-mail je v přihlášce.', 'Text se jen ptá, jestli nepotřebují pomoct. Žádná sleva ani nátlak.']],
+cisla: ['Čísla', 'Po čase uvidíš, kolik lidí platbu nedokončí a jestli psaní pomáhá.', ['Započítá se jen ten, kdo zaplatí do 7 dnů po e-mailu.']],
+};
+function kresli(drz) {
+  const y = drz ? $('.ob')?.scrollTop ?? 0 : 0, akt = {push:'push', dnes:'dnes', zak:'zak', cisla:'cisla'}[s.o];
+  $('#pre').innerHTML = [['push', 'Upozornění'], ['dnes', 'Dnes'], ['zak', 'Karta žáka'], ['cisla', 'Čísla']].map(x => `<button data-a="jdi:${x[0]}" aria-pressed="${akt == x[0]}">${x[1]}</button>`).join('');
+  $('#tel').innerHTML = O[s.o]() + (s.o == 'push' ? '' : `<nav class="sp" aria-label="Hlavní sekce">${[['dnes', 'Dnes'], ['zaci', 'Žáci'], ['zpravy', 'Zprávy'], ['plan', 'Plán'], ['vice', 'Více']].map(x => `<button data-a="${x[0] == 'dnes' ? 'jdi:dnes' : 'hlas:Tahle část zůstává beze změny'}" ${({dnes:'dnes', zak:'zaci', cisla:'vice'})[s.o] == x[0] ? 'aria-current="page"' : ''}>${i(x[0])}${x[1]}</button>`).join('')}</nav>`)
+    + (s.panel ? `<div class="zav" data-a="zavri"></div><div class="li" role="dialog" aria-label="Zpráva">${panel()}</div>` : '') + (s.hl ? `<div class="to" role="status">${s.hl}</div>` : '');
+  if ($('.ob')) $('.ob').scrollTop = y;
+  const p = POP[s.o];
+  $('#pop').innerHTML = `<h1>Kdo odešel od platby</h1><p>Telefon je klikací. Žáci, částky a počty jsou vymyšlené.</p><h2>${p[0]}</h2><p>${p[1]}</p><ul>${p[2].map(x => `<li>${x}</li>`).join('')}</ul>`;
+}
+let c; const hlas = t => { s.hl = t; clearTimeout(c); c = setTimeout(() => { s.hl = ''; $('.to')?.remove(); }, 3200); };
+const A = {
+  jdi: h => { s.o = h; s.panel = null; s.hl = ''; return 0; }, zak: h => { s.id = h; s.o = 'zak'; return 0; }, panel: h => { s.panel = h; }, zavri: () => { s.panel = null; }, hlas,
+  posli: () => { s.stav[s.id] = 'napsano'; s.panel = null; hlas('Ukázka: odesláno. Na Dnes je teď štítek napsáno.'); },
+  pryc: () => { s.stav[s.id] = 'pryc'; s.o = 'dnes'; hlas(`${P[s.id].j}: nedokončená platba skrytá`); },
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; const d = b.dataset.a, k = d.indexOf(':'); kresli(A[k < 0 ? d : d.slice(0, k)](k < 0 ? '' : d.slice(k + 1)) !== 0); });
+document.addEventListener('input', e => { if (e.target.id == 'tx') P[s.id].text = e.target.value; if (e.target.id == 'pr') P[s.id].predmet = e.target.value; });
+document.addEventListener('keydown', e => { if (e.key == 'Escape' && s.panel) { s.panel = null; kresli(1); } });
+kresli();
+}
+</script></body></html>

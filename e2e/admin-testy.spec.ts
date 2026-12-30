@@ -29,8 +29,9 @@ test("Testy: formulář hlídá krátké okno, ukázání na webu se ptá, star�
   await prihlas(context);
   await page.goto("/admin/testy");
   await expect(page).toHaveURL(/\/admin\/novy\/testy/, { timeout: 30_000 });
-  await page.getByTestId("a2-test-novy").click();
   const o = page.getByTestId("a2-test-okno");
+  // Při souběhu testů může klik přijít dřív, než se tlačítko oživí: zkusit znovu, dokud se okno neotevře
+  await expect(async () => { if (!(await o.isVisible())) await page.getByTestId("a2-test-novy").click(); await expect(o).toBeVisible({ timeout: 3_000 }); }).toPass({ timeout: 30_000 });
   await expect(o.getByTestId("a2-test-cena")).toHaveValue("199");
   await expect(o.getByTestId("a2-test-souhrn")).toContainText("18:35");
   await o.getByTestId("a2-test-do").fill("11:00");

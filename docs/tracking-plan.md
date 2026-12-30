@@ -55,6 +55,7 @@ Platí od 26. 11. 2026 (admin 2.1, fáze A1). Kód plánu je v `src/lib/mereni-p
 | `video_lesson_opened` | otevření videolekce po chybě | `lekce`, `tema`, `podtema` |
 | `feature_used` | herní funkce, nejvýš 1× denně na funkci a zařízení | `f` (truhla, šatník, obchůdek, boss, mise, pokojíček, sady, kalendář) |
 | `platba_otevrena` | založená platba ve Stripe (server, jen ostré platby) | `co` (pas / mesicne / online_test), `castka` (v haléřích), `platba` (ID), `prihlaska`. Kdo do hodiny nezaplatí, má nedokončenou platbu. |
+| `platba_napsano`, `platba_neresena`, `platba_upozorneno` | co se stalo s nedokončenou platbou: Karel napsal, odložil ji, odešlo upozornění na telefon | `platba` (ID) |
 | `email_sent` | odeslaný e-mail žákovi (server) | `e` (který e-mail) |
 | `email_status_received` | webhook Resendu | `typ` (delivered, bounced, complained, opened), `e` |
 | `email_unsubscribed` | odhlášení e-mailů | |

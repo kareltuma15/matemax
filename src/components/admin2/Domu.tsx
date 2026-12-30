@@ -1,6 +1,8 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import type { Nakup } from "@/lib/admin2/nakupy";
+import type { Nedokoncena } from "@/lib/admin2/nedokoncene";
+import { kdy } from "@/lib/admin2/cas";
 import type { StavCile } from "@/lib/admin2/metriky";
 import { OBDOBI_DOMU, type Metrika, type ObdobiDomu, type PolozkaAktivity, type Rozsah } from "@/lib/admin2/domu";
 
@@ -52,6 +54,22 @@ export function TedVAppce({ zaci, anonymne, sdileni }: { zaci: { id: string; jme
       <span className="a2-avatary" aria-hidden="true">
         {zaci.slice(0, 4).map((z) => <i key={z.id} className={`t${z.trida}`}>{sdileni ? "•" : (z.jmeno[0] ?? "?").toUpperCase()}</i>)}
       </span>
+    </section>
+  );
+}
+
+/** Kdo otevřel platbu a do hodiny nezaplatil (návrh schválený 30. 12. 2026). Karta je na Dnes, jen když někdo takový je. */
+export function NedokoncenePlatby({ polozky, demo }: { polozky: (Nedokoncena & { jmeno: string; trida: 5 | 9 })[]; demo: boolean }) {
+  return (
+    <section className="a2-karta a2-karta-nedokoncene" aria-labelledby="h-nedokoncene" data-testid="a2-nedokoncene" style={{ gap: 0 }}>
+      <h2 className="a2-h2" id="h-nedokoncene" style={{ margin: "0 0 4px" }}><span style={{ fontSize: 16, textTransform: "none", letterSpacing: 0, color: "var(--a-text)" }}>Nedokončené platby</span><span style={{ whiteSpace: "nowrap" }}>7 dní</span></h2>
+      {polozky.map((p) => (
+        <Link key={p.platba} href={`/admin/novy/zaci/${p.userId}${demo ? "?demo=1" : ""}`} className="a2-akt">
+          <span className="a2-ikona-akt" style={{ background: "var(--a-pozor-slaby)" }} aria-hidden="true">🛒</span>
+          <span style={{ minWidth: 0 }}><b style={{ display: "block", fontSize: 15 }}>{p.jmeno} <span className={`a2-tr t${p.trida}`}>{p.trida}.</span></b><span className="a2-s">{p.nazev}{p.napsano ? ", napsáno" : ""}</span></span>
+          <span style={{ textAlign: "right", whiteSpace: "nowrap" }}><b style={{ display: "block", fontSize: 15 }}>{p.castka.toLocaleString("cs-CZ")} Kč</b><time className="a2-s" dateTime={p.cas}>{kdy(p.cas)}</time></span>
+        </Link>
+      ))}
     </section>
   );
 }

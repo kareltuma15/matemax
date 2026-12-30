@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><title>Návrh: nedokončené platby v adminu</title>
+<meta name="claude:search" content="Klikací návrh pro administraci MateMaxu: upozornění na nedokončenou platbu, karta na stránce Dnes, karta žáka, připravený e-mail a vyhodnocení v Číslech. Data jsou vymyšlená.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap">
+<!--STYL-->
+<style>
+.pre button{font-size:14px;line-height:1.2;padding:0 4px}
+.zamek{flex:1;background:linear-gradient(170deg,#1B2C5C,#5B55D6 75%,#8E89F0);color:#fff;padding:54px 16px 24px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.zamek time{font-size:76px;font-weight:700;line-height:1}
+.push{margin-top:auto;margin-bottom:34px;width:100%;background:rgba(255,255,255,.95);color:#0D1B3E;border-radius:20px;padding:14px;display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;animation:n .4s ease-out}
+.push .z{width:42px;height:42px;background:#0D1B3E;color:#fff}.push b{display:block;line-height:1.3}.push span{font-size:14px;line-height:1.35}
+textarea{font:inherit;font-weight:500;font-size:15px;line-height:1.45;color:inherit;width:100%;min-height:212px;border:1px solid var(--li);border-radius:11px;padding:10px 12px;background:var(--bg);resize:vertical}
+textarea:focus-visible{outline:2px solid var(--ak);outline-offset:2px}
+.np{border-color:color-mix(in srgb,var(--po) 45%,var(--li))}
+.pop ol{margin:12px 0 0;padding-left:22px}.pop ol li{border:0;padding:4px 0}
+@media(max-width:350px){.pre button{font-size:12.5px!important;padding:0 2px}}
+@media(max-width:860px){.tel{height:min(720px,calc(100dvh - 92px))}}
+</style></head><body>
+<main class="str"><div><div class="pre" id="pre"></div><div class="tel" id="tel"></div></div><div class="pop" id="pop"></div></main>
+<script>
+{
+/*IKONY*/
+const i = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${IK[n]}</svg>`, sip = i('sip', 'sip');
+const tr = t => `<span class="tr ${t == 5 ? 't5' : ''}">${t}.</span>`;
+// Vymyšlení žáci a platby
+const P = {
+  eliska: {j:'Eliška', t:9, co:'Pas do přijímaček', kc:299, kdy:'před 2 hodinami', cas:'14:06', komu:'Na e-mail účtu', veta:'Trénuje 5 dní v týdnu zdarma, dnes otevřená platba Pasu.',
+    predmet:'Platba v MateMaxu se nedokončila', text:'Ahoj,\n\nplatba za Pas do přijímaček se nedokončila. Nevadí, nic se nestrhlo.\n\nJestli se něco pokazilo nebo potřebuješ s něčím poradit, stačí odpovědět na tenhle e-mail. Klidně ať napíšou rodiče.\n\nKarel',
+    osa:[['14:06','Otevřená platba: Pas, 299 Kč'],['14:04','Stránka Premium'],['13:41','Trénink: procenta, 7 z 10']]},
+  adam: {j:'Adam', t:9, co:'Online test 9. 1.', kc:199, kdy:'včera 19:12', cas:'19:12', komu:'Na e-mail rodiče z přihlášky', veta:'Přihláška na online test je vyplněná, ale nezaplacená.',
+    predmet:'Přihláška na online test není dokončená', text:'Dobrý den,\n\npřihláška na online test 9. 1. se uložila, ale platba se nedokončila. Místo proto zatím není potvrzené a nic se nestrhlo.\n\nJestli se něco pokazilo nebo máte dotaz k testu, stačí odpovědět na tento e-mail.\n\nKarel Tůma',
+    osa:[['19:12','Otevřená platba: online test, 199 Kč'],['19:09','Vyplněná přihláška na test']]},
+};
+const s = {o:'push', id:'eliska', panel:null, hl:'', stav:{}};
+const $ = q => document.querySelector(q);
+const hlav = (n, zpet) => `<div class="hl">${zpet ? `<button class="ib bez" data-a="jdi:dnes" aria-label="Zpět">${i('zp')}</button>` : ''}<h3>${n}</h3><span class="ib">${i('hl')}</span><span class="ib">${i('zv')}</span></div>`;
+const ceka = () => Object.keys(P).filter(k => s.stav[k] !== 'pryc');
+const st = k => s.stav[k] == 'napsano' ? '<span class="st">napsáno</span>' : '';
+const O = {
+push: () => `<div class="zamek"><time>15:06</time><span>úterý 5. ledna</span><button class="push" data-a="zak:eliska"><span class="z">${i('penize')}</span><span><b>Nedokončená platba: Eliška (9. tř.)</b>Pas do přijímaček, 299 Kč. Hodinu po otevření nezaplaceno.</span><span class="s" style="color:#5A6480">teď</span></button></div>`,
+dnes: () => hlav('Dnes, úterý 5. 1.') + `<div class="ob">
+  <div class="k" style="flex-direction:row;align-items:center;gap:12px"><span style="width:11px;height:11px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px var(--oks)"></span><b>1 žák teď v MateMaxu</b></div>
+  ${ceka().length ? `<div class="k np" style="gap:0"><div class="n"><b>Nedokončené platby</b><span class="s">posledních 7 dní</span></div>${ceka().map(k => { const p = P[k]; return `<button class="r" data-a="zak:${k}"><span class="z p">${i('penize')}</span><span><b>${p.j} ${tr(p.t)} ${st(k)}</b><span class="s">${p.co}</span></span><span class="v s"><b style="color:var(--ink)">${p.kc} Kč</b>${p.kdy}</span></button>`; }).join('')}</div>` : ''}
+  <div class="k" style="gap:0"><div class="n"><b>Poslední nákupy</b><span class="od-k">všechny peníze</span></div><div class="r"><span class="z o">${i('ruka')}</span><span><b>Jakub ${tr(9)}</b><span class="s">Pas do přijímaček</span></span><span class="v s"><b style="color:var(--ink)">399 Kč</b>30. 12.</span></div></div>
+  <div class="k"><div class="n"><b>Analytika</b><button class="od-k" data-a="jdi:cisla">víc přehledů</button></div><p class="s">Grafy a všechno pod nimi zůstává beze změny.</p></div></div>`,
+zak: () => { const p = P[s.id], v = s.stav[s.id]; return hlav('Žák', 1) + `<div class="ob"><div class="k" style="gap:12px">
+  <div style="display:flex;gap:12px;align-items:center"><span class="av">${p.j.slice(0, 2)}</span><div><b style="font-size:21px;line-height:1.2">${p.j}</b><div style="display:flex;gap:6px;margin-top:2px;align-items:center">${tr(p.t)}<span class="st ok">aktivní</span></div></div></div>
+  ${v == 'pryc' ? '' : `<div class="pas"><span><b>Nedokončená platba, ${p.kc}&nbsp;Kč</b>${p.co}, ${p.kdy}${v == 'napsano' ? '. Napsáno dnes.' : ''}</span></div>`}
+  <p style="font-size:17px;font-weight:600;line-height:1.35">${p.veta}</p>
+  ${v ? '' : `<button class="bt pl" data-a="panel:napsat">Zeptat se na platbu</button>`}
+  <div class="rb"><button class="bt q" data-a="panel:napsat">Napsat${v ? ' znovu' : ' jiné'}</button>${v == 'pryc' ? '' : '<button class="bt q" data-a="pryc">Neřešit</button>'}</div></div>
+  <div class="k" style="gap:4px"><div class="n"><b>Co dělal</b><span class="od-k">celá osa</span></div><div class="osa">${p.osa.map(o => `<time>${o[0]}</time><span>${o[1]}</span>`).join('')}</div></div></div>`; },
+cisla: () => hlav('Cesta k platbě', 1) + `<div class="ob"><div class="k"><div class="n"><b>Od Premium k zaplacení</b><span class="s">30 dní</span></div>${[['Otevřeli stránku Premium', 24], ['Otevřeli platbu', 6], ['Zaplatili', 4]].map(x => `<div class="tem"><span>${x[0]}</span><b>${x[1]}</b><div class="pr"><i style="width:${x[1] / 24 * 100}%"></i></div></div>`).join('')}</div>
+  <div class="k t"><div class="r"><span class="z p">${i('penize')}</span><span><b>Nedokončili</b><span class="s">2 lidé, dohromady 498 Kč</span></span><span></span></div><div class="r"><span class="z">${i('zpravy')}</span><span><b>Napsáno</b><span class="s">1 člověku</span></span><span></span></div><div class="r"><span class="z o">${i('ruka')}</span><span><b>Zaplatili po e-mailu</b><span class="s">zatím nikdo</span></span><span></span></div></div></div>`,
+};
+const panel = () => { const p = P[s.id]; return `<h4>Zpráva: ${p.j}</h4><p class="s">${p.komu}</p><label class="pole">Předmět<input id="pr" value="${p.predmet}"></label><label class="pole">Text<textarea id="tx">${p.text}</textarea></label><p class="inf">V testovacím režimu přijde zpráva jen tobě. Nic se nepošle, dokud neklepneš.</p><button class="bt pl" data-a="posli">Poslat</button>`; };
+const POP = {
+push: ['Telefon', 'Hodinu po otevření platby se appka podívá, jestli přišly peníze. Když ne, dostaneš upozornění. V noci mezi 22. a 7. hodinou nechodí, ráno na tebe počká na stránce Dnes.', ['Klepni na upozornění a otevře se karta žáka.']],
+dnes: ['Dnes', 'Karta se ukáže, jen když nějaká nedokončená platba existuje. Jinak na stránce nezabírá místo.', ['Kdo mezitím zaplatí, zmizí sám.', 'Po 7 dnech zmizí i zbytek.', 'Když stejný člověk otevře platbu třikrát, je tu jednou.']],
+zak: ['Karta žáka', 'Hlavní tlačítko se změní podle situace, stejně jako u připomínky diagnostiky. Text je předepsaný a můžeš ho přepsat.', ['U Pasu a Premium jde e-mail na účet žáka.', 'U online testu jde rodiči, jeho e-mail je v přihlášce.', 'Text se jen ptá, jestli nepotřebují pomoct. Žádná sleva ani nátlak.']],
+cisla: ['Čísla', 'Po čase uvidíš, kolik lidí platbu nedokončí a jestli psaní pomáhá.', ['Započítá se jen ten, kdo zaplatí do 7 dnů po e-mailu.']],
+};
+function kresli(drz) {
+  const y = drz ? $('.ob')?.scrollTop ?? 0 : 0, akt = {push:'push', dnes:'dnes', zak:'zak', cisla:'cisla'}[s.o];
+  $('#pre').innerHTML = [['push', 'Upozornění'], ['dnes', 'Dnes'], ['zak', 'Karta žáka'], ['cisla', 'Čísla']].map(x => `<button data-a="jdi:${x[0]}" aria-pressed="${akt == x[0]}">${x[1]}</button>`).join('');
+  $('#tel').innerHTML = O[s.o]() + (s.o == 'push' ? '' : `<nav class="sp" aria-label="Hlavní sekce">${[['dnes', 'Dnes'], ['zaci', 'Žáci'], ['zpravy', 'Zprávy'], ['plan', 'Plán'], ['vice', 'Více']].map(x => `<button data-a="${x[0] == 'dnes' ? 'jdi:dnes' : 'hlas:Tahle část zůstává beze změny'}" ${({dnes:'dnes', zak:'zaci', cisla:'vice'})[s.o] == x[0] ? 'aria-current="page"' : ''}>${i(x[0])}${x[1]}</button>`).join('')}</nav>`)
+    + (s.panel ? `<div class="zav" data-a="zavri"></div><div class="li" role="dialog" aria-label="Zpráva">${panel()}</div>` : '') + (s.hl ? `<div class="to" role="status">${s.hl}</div>` : '');
+  if ($('.ob')) $('.ob').scrollTop = y;
+  const p = POP[s.o];
+  $('#pop').innerHTML = `<h1>Kdo odešel od platby</h1><p>Telefon je klikací. Žáci, částky a počty jsou vymyšlené.</p><h2>${p[0]}</h2><p>${p[1]}</p><ul>${p[2].map(x => `<li>${x}</li>`).join('')}</ul>`;
+}
+let c; const hlas = t => { s.hl = t; clearTimeout(c); c = setTimeout(() => { s.hl = ''; $('.to')?.remove(); }, 3200); };
+const A = {
+  jdi: h => { s.o = h; s.panel = null; s.hl = ''; return 0; }, zak: h => { s.id = h; s.o = 'zak'; return 0; }, panel: h => { s.panel = h; }, zavri: () => { s.panel = null; }, hlas,
+  posli: () => { s.stav[s.id] = 'napsano'; s.panel = null; hlas('Ukázka: odesláno. Na Dnes je teď štítek napsáno.'); },
+  pryc: () => { s.stav[s.id] = 'pryc'; s.o = 'dnes'; hlas(`${P[s.id].j}: nedokončená platba skrytá`); },
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; const d = b.dataset.a, k = d.indexOf(':'); kresli(A[k < 0 ? d : d.slice(0, k)](k < 0 ? '' : d.slice(k + 1)) !== 0); });
+document.addEventListener('input', e => { if (e.target.id == 'tx') P[s.id].text = e.target.value; if (e.target.id == 'pr') P[s.id].predmet = e.target.value; });
+document.addEventListener('keydown', e => { if (e.key == 'Escape' && s.panel) { s.panel = null; kresli(1); } });
+kresli();
+}
+</script></body></html>

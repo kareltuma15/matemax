@@ -9,7 +9,7 @@ import { supabaseAdmin } from "./supabase-admin";
 export type TypUpozorneni = "platba" | "odpoved" | "chyby" | "cron" | "novy_zak" | "trenink" | "navrat" | "online_test" | "souhrn";
 export const NAZVY_UPOZORNENI: Record<TypUpozorneni, string> = {
   novy_zak: "Nový žák (hned po registraci)", trenink: "Žák začal trénovat (pokaždé)", navrat: "Žák se vrátil po víc než 7 dnech",
-  platba: "Platba a selhaná platba (Premium, pas, online test)", online_test: "Online test (přihláška, odevzdaný arch, chyba odeslání)",
+  platba: "Platba, selhaná a nedokončená platba (Premium, pas, online test)", online_test: "Online test (přihláška, odevzdaný arch, chyba odeslání)",
   odpoved: "Odpověď, zpětná vazba, nahlášená chyba", chyby: "Nárůst chyb (3+ stejné za den)",
   cron: "Selhaná automatická úloha", souhrn: "Denní souhrn",
 };

@@ -9,6 +9,9 @@ import { NAZVY as NAZVY_EMAILU } from "@/lib/emaily/katalog";
 import type { Zak } from "./typy";
 import type { Kontext } from "./data";
 import { demoData } from "./demo";
+import { nazevPlatby } from "./nakupy";
+import { nazevKoupe } from "./nedokoncene";
+import type { CoPlati } from "@/lib/platba-zahajena";
 
 export type TypUdalosti = "trenink" | "zpravy" | "platby" | "web" | "ucet" | "admin";
 export interface PolozkaOsy { cas: string; typ: TypUdalosti; text: string }
@@ -74,6 +77,8 @@ export async function nactiOsu(z: Zak, k: Kontext): Promise<DataOsy> {
         case "feature_used": polozky.push({ cas, typ: "trenink", text: `Hexík: ${NAZEV_FUNKCE[pr.f as string] ?? pr.f}` }); break;
         case "video_lesson_opened": polozky.push({ cas, typ: "trenink", text: `Videolekce (${tema(String(pr.tema ?? ""))})` }); break;
         case "email_sent": polozky.push({ cas, typ: "zpravy", text: `E-mail: ${(NAZVY_EMAILU as Record<string, string>)[pr.e as string] ?? pr.e}` }); break;
+        case "platba_otevrena": polozky.push({ cas, typ: "platby", text: `Otevřená platba: ${nazevKoupe(pr.co as CoPlati)}, ${Math.round(Number(pr.castka ?? 0) / 100)} Kč` }); break;
+        case "pas_zaplacen": case "invoice_paid": case "online_test_zaplacen": polozky.push({ cas, typ: "platby", text: `Zaplaceno: ${nazevPlatby(e.event_name as string, pr)}, ${Math.round(Number(pr.castka ?? 0) / 100)} Kč` }); break;
         case "email_unsubscribed": polozky.push({ cas, typ: "zpravy", text: "E-maily odhlášené" }); break;
         case "diagnostic_training_started": polozky.push({ cas, typ: "trenink", text: `Trénink z výsledků diagnostiky (${tema(String(pr.tema ?? ""))})` }); break;
       }
