@@ -178,6 +178,11 @@ const SOUBORY: Record<string, () => Promise<{ default: unknown }>> = {
   grafy_logika: () => import("@/data/napovedy/grafy_logika.json"),
   p5_pocitani: () => import("@/data/napovedy/p5_pocitani.json"),
   p5_jednotky: () => import("@/data/napovedy/p5_jednotky.json"),
+  p5_slovni: () => import("@/data/napovedy/p5_slovni.json"),
+  p5_zlomky: () => import("@/data/napovedy/p5_zlomky.json"),
+  p5_obsah: () => import("@/data/napovedy/p5_obsah.json"),
+  p5_telesa: () => import("@/data/napovedy/p5_telesa.json"),
+  p5_grafy: () => import("@/data/napovedy/p5_grafy.json"),
 };
 const cache = new Map<string, Promise<NapovedyTematu>>();
 /** Načte zápisy nápověd tématu (prázdné, když téma ještě žádné nemá). */

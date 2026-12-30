@@ -47,7 +47,7 @@ na("P5_POT_03", "Když stojí dělení a násobení vedle sebe, počítej je zle
 
 { const id = "P5_POT_10"; jen(S, id, 9, (x) => 30 + x + 10 * x + 5 === 79, [4]); jen(S, id, 9, (x) => (10 * x + 2) * 3 === 106 + 10 * x, [5]); jen(S, id, 9, (x) => 601 + 10 * x - (10 * x + 8) === 503 + 10 * x, [9]);
   S.pu(id, 3, DO, "V každém příkladu je pod všemi znaky □ schovaná jedna stejná číslice. Která to je?", [["3□ + □5 = 79", 4], ["□2 · 3 = 1□6", 5], ["6□1 − □8 = 5□3", 9]],
-    ["Na místě jednotek je □ + 5 = 9, takže □ = 4. Zkouška: 34 + 45 = 79.", "Trojnásobek čísla □2 je mezi 100 a 200, na místě desítek proto může být 4, 5 nebo 6. 42 · 3 = 126, 52 · 3 = 156, 62 · 3 = 186. Stejná číslice vyšla jen u 5.", "Od čísla 6□1 odečítáme dvojciferné číslo a výsledek začíná pětkou. Číslice □ proto musí být velká. Když zkusíš 9, vyjde 691 − 98 = 593 a to sedí. Pro 8 by bylo 681 − 88 = 593 a to nesedí."], T);
+    ["Na místě jednotek je □ + 5 = 9, takže □ = 4. Zkouška: 34 + 45 = 79.", "Trojnásobek čísla □2 je mezi 100 a 200, na místě desítek proto může být 4, 5 nebo 6. 42 · 3 = 126, 52 · 3 = 156, 62 · 3 = 186. Stejná číslice vyšla jen u 5.", "Od čísla 6□1 odečítáme dvojciferné číslo a výsledek začíná pětkou. Číslice □ proto musí být velká. Když zkusíš 9, vyjde 691 − 98 = 593 a to sedí. Pro 8 by bylo 681 − 88 = 593, ale uprostřed výsledku by musela být 8."], T);
   na(id, "Začni místem jednotek. Když nestačí, zkoušej číslice jednu po druhé.", ["jedna stejná číslice"], "Která číslice patří místo □? 2□ + □1 = 54", "3", ["2", "4"], "23 + 31 = 54.", "Jednotky: □ + 1 = 4."); }
 
 // ═════════ Jednotky, čas, peníze ═════════

@@ -3140,5 +3140,151 @@
    "Otazník je 4 dílky za číslem 500, to je 4 · 50 = 200.",
    "500 + 200 = 700, u otazníku je 700."
   ]
+ },
+ "P5_POT_01": {
+  "kam": "V každém příkladu si nejdřív podtrhni závorku, potom násobení a dělení. Sčítání a odčítání přijdou nakonec.",
+  "zkus": {
+   "otazka": "Kolik je 20 − 12 : 4?",
+   "moznosti": [
+    "17",
+    "2",
+    "5"
+   ],
+   "spravna": 0,
+   "ok": "Nejdřív 12 : 4 = 3, potom 20 − 3 = 17.",
+   "chyba": "Dělení má přednost před odčítáním."
+  }
+ },
+ "P5_POT_02": {
+  "kam": "Celou závorku spočítej jako samostatný příklad. I v ní má násobení a dělení přednost.",
+  "zkus": {
+   "otazka": "Kolik je 30 − (4 · 5 − 6)?",
+   "moznosti": [
+    "4",
+    "16",
+    "36"
+   ],
+   "spravna": 1,
+   "ok": "V závorce je 20 − 6 = 14 a 30 − 14 = 16.",
+   "chyba": "Nejdřív dopočítej celou závorku, teprve pak odečítej."
+  }
+ },
+ "P5_POT_03": {
+  "kam": "Když stojí dělení a násobení vedle sebe, počítej je zleva doprava.",
+  "zkus": {
+   "otazka": "Kolik je 24 : 4 · 3?",
+   "moznosti": [
+    "2",
+    "8",
+    "18"
+   ],
+   "spravna": 2,
+   "ok": "Zleva: 24 : 4 = 6 a 6 · 3 = 18.",
+   "chyba": "Nenásob nejdřív 4 · 3, postupuj zleva."
+  }
+ },
+ "P5_POT_04": {
+  "kam": "Spočítej u každého tvrzení oba výrazy zvlášť a teprve potom je porovnej.",
+  "zkus": {
+   "otazka": "Kolik je (12 − 2) · 3?",
+   "moznosti": [
+    "30",
+    "6",
+    "36"
+   ],
+   "spravna": 0,
+   "ok": "V závorce je 10 a 10 · 3 = 30.",
+   "chyba": "Závorka má přednost před násobením."
+  }
+ },
+ "P5_POT_05": {
+  "kam": "Čísla a znaménka jsou všude stejná, liší se jen závorky. Začni vždy tím, co je v závorce.",
+  "zkus": {
+   "otazka": "Kolik je 20 : (2 + 3) · 2?",
+   "moznosti": [
+    "2",
+    "8",
+    "26"
+   ],
+   "spravna": 1,
+   "ok": "Závorka je 5, potom zleva 20 : 5 = 4 a 4 · 2 = 8.",
+   "chyba": "Po závorce počítej dělení a násobení zleva doprava."
+  }
+ },
+ "P5_POT_06": {
+  "kam": "Postupuj od výsledku pozpátku. Místo dělení násob, místo odčítání přičítej.",
+  "zkus": {
+   "otazka": "Které číslo patří místo □? □ : 3 + 1 = 6",
+   "moznosti": [
+    "21",
+    "17",
+    "15"
+   ],
+   "spravna": 2,
+   "ok": "Pozpátku: 6 − 1 = 5 a 5 · 3 = 15.",
+   "chyba": "Nejdřív odečti 1, potom násob třemi."
+  }
+ },
+ "P5_POT_07": {
+  "kam": "Hledej číslo nad druhým sloupcem. Musí jím jít vydělit 40 i 35.",
+  "svit": [
+   "všechna byla celá a kladná"
+  ],
+  "zkus": {
+   "otazka": "V jednom sloupci jsou součiny 12 a 18, nahoře není 1, 2 ani 3. Které číslo je nahoře?",
+   "moznosti": [
+    "6",
+    "4",
+    "9"
+   ],
+   "spravna": 0,
+   "ok": "Číslem 6 jde vydělit 12 i 18.",
+   "chyba": "Zkus, zda tvým číslem jde vydělit 12 i 18."
+  }
+ },
+ "P5_POT_08": {
+  "kam": "Čísla se součtem číslic 9 si vypiš po řadě od nejmenšího.",
+  "zkus": {
+   "otazka": "Kolik dvojciferných čísel má součet číslic 3?",
+   "moznosti": [
+    "2",
+    "3",
+    "4"
+   ],
+   "spravna": 1,
+   "ok": "Jsou to 12, 21 a 30.",
+   "chyba": "Nezapomeň na číslo s nulou."
+  }
+ },
+ "P5_POT_09": {
+  "kam": "Menší číslo si nakresli jako jeden díl. Kolik dílů má pak součet a kolik rozdíl?",
+  "zkus": {
+   "otazka": "Součet dvou čísel je 20, jedno je čtyřikrát větší. Které je menší?",
+   "moznosti": [
+    "5",
+    "16",
+    "4"
+   ],
+   "spravna": 2,
+   "ok": "Součet má 5 dílů a 20 : 5 = 4.",
+   "chyba": "K čtyřem dílům většího přidej ještě díl menšího."
+  }
+ },
+ "P5_POT_10": {
+  "kam": "Začni místem jednotek. Když nestačí, zkoušej číslice jednu po druhé.",
+  "svit": [
+   "jedna stejná číslice"
+  ],
+  "zkus": {
+   "otazka": "Která číslice patří místo □? 2□ + □1 = 54",
+   "moznosti": [
+    "3",
+    "2",
+    "4"
+   ],
+   "spravna": 0,
+   "ok": "23 + 31 = 54.",
+   "chyba": "Jednotky: □ + 1 = 4."
+  }
  }
 }

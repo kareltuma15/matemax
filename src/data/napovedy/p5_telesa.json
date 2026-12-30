@@ -1,0 +1,110 @@
+{
+ "P5_TET_01": {
+  "kam": "Spočítej každé patro zvlášť. Mění se počet řad i délka řady.",
+  "svit": [
+   "4 řady po 5 krychličkách",
+   "o jednu řadu méně",
+   "o jednu krychličku méně"
+  ],
+  "zkus": {
+   "otazka": "Patro má 5 řad po 6 krychličkách. Kolik krychliček má patro nad ním, když se obojí zmenší o jednu?",
+   "moznosti": [
+    "20",
+    "29",
+    "25"
+   ],
+   "spravna": 0,
+   "ok": "4 řady po 5 krychličkách je 20.",
+   "chyba": "Zmenši počet řad i počet krychliček v řadě."
+  }
+ },
+ "P5_TET_02": {
+  "kam": "Kolik samolepek přibude, když řadu prodloužíš o jednu krychličku?",
+  "svit": [
+   "I zespodu a na obou koncích",
+   "14 samolepek"
+  ],
+  "zkus": {
+   "otazka": "Kolik samolepek potřebuje jedna samostatná krychlička?",
+   "moznosti": [
+    "4",
+    "6",
+    "8"
+   ],
+   "spravna": 1,
+   "ok": "Krychle má 6 stěn.",
+   "chyba": "Nezapomeň na stěnu zespodu a na oba konce."
+  }
+ },
+ "P5_TET_03": {
+  "kam": "Po odebrání horního patra je stavba nižší. Kolik pater má pak přední vrstva?",
+  "svit": [
+   "celé horní patro",
+   "celou přední vrstvu"
+  ],
+  "zkus": {
+   "otazka": "Krychle je ze 27 krychliček. Kolik jich zbude po odebrání horního patra?",
+   "moznosti": [
+    "24",
+    "9",
+    "18"
+   ],
+   "spravna": 2,
+   "ok": "Horní patro má 9 krychliček a 27 − 9 = 18.",
+   "chyba": "V patře jsou 3 řady po 3 krychličkách."
+  }
+ },
+ "P5_TET_04": {
+  "kam": "Zjisti zvlášť, kolik kostek se vejde na délku, na šířku a na výšku.",
+  "svit": [
+   "vysoká 3 cm",
+   "hranou 2 cm"
+  ],
+  "zkus": {
+   "otazka": "Kolik celých kostek s hranou 2 cm se dá postavit na sebe do výšky 5 cm?",
+   "moznosti": [
+    "2",
+    "3",
+    "5"
+   ],
+   "spravna": 0,
+   "ok": "Dvě kostky mají 4 cm, tři už 6 cm.",
+   "chyba": "Kostky se nedají rozříznout, počítej jen celé."
+  }
+ },
+ "P5_TET_05": {
+  "kam": "Představ si, že obrazec přeložíš. Osa může vést i šikmo přes rohy čtverečků.",
+  "svit": [
+   "ze stejných čtverečků"
+  ],
+  "zkus": {
+   "otazka": "Kolik os souměrnosti má čtverec?",
+   "moznosti": [
+    "2",
+    "4",
+    "1"
+   ],
+   "spravna": 1,
+   "ok": "Dvě vedou středy stran a dvě jsou šikmé přes rohy.",
+   "chyba": "Nezapomeň na šikmé osy, vedou po úhlopříčkách."
+  }
+ },
+ "P5_TET_06": {
+  "kam": "Kostka je skrytá, když na ní něco stojí a ze všech čtyř stran má sousedy.",
+  "svit": [
+   "5 řad po 5 kostkách",
+   "3 řady po 3 kostkách"
+  ],
+  "zkus": {
+   "otazka": "Vrstva 3 krát 3 kostky je celá přikrytá deskou. Kolik jejích kostek není vidět z boku?",
+   "moznosti": [
+    "9",
+    "4",
+    "1"
+   ],
+   "spravna": 2,
+   "ok": "Z boku je vidět všech 8 krajních, skrytá je jen prostřední.",
+   "chyba": "Krajní kostky jsou z boku vidět."
+  }
+ }
+}

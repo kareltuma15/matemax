@@ -1,0 +1,333 @@
+{
+ "P5_SLT_01": {
+  "kam": "Převeď si všechno na stejnou dobu. Půl hodiny je třikrát 10 minut.",
+  "svit": [
+   "o čtvrtinu víc",
+   "Za půl hodiny"
+  ],
+  "zkus": {
+   "otazka": "Stroj zabalí za 10 minut 20 krabiček. Kolik jich zabalí za půl hodiny?",
+   "moznosti": [
+    "60",
+    "40",
+    "10"
+   ],
+   "spravna": 0,
+   "ok": "Půl hodiny je třikrát 10 minut a 3 · 20 = 60.",
+   "chyba": "Zjisti, kolikrát se 10 minut vejde do půl hodiny."
+  }
+ },
+ "P5_SLT_02": {
+  "kam": "První sud ti prozradí, kolik vody bylo i ve druhém.",
+  "svit": [
+   "dva stejné sudy",
+   "po 8 dnech je prázdný"
+  ],
+  "zkus": {
+   "otazka": "Z balíku ubude každý den 6 listů a po 5 dnech je prázdný. Kolik v něm bylo listů?",
+   "moznosti": [
+    "11",
+    "30",
+    "1"
+   ],
+   "spravna": 1,
+   "ok": "5 dní po 6 listech je 5 · 6 = 30.",
+   "chyba": "Sečti, kolik listů ubylo za všech pět dní."
+  }
+ },
+ "P5_SLT_03": {
+  "kam": "Sleduj rozdíl výšek. O kolik se zmenší za jednu hodinu?",
+  "svit": [
+   "zkrátí o 3 cm",
+   "zkrátí o 1 cm"
+  ],
+  "zkus": {
+   "otazka": "Rozdíl je 6 cm a každou hodinu se zmenší o 3 cm. Za kolik hodin zmizí?",
+   "moznosti": [
+    "za 3",
+    "za 18",
+    "za 2"
+   ],
+   "spravna": 2,
+   "ok": "Rozdíl 6 cm ubývá po 3 cm: 6 : 3 = 2.",
+   "chyba": "Zjisti, kolikrát se 3 cm vejdou do 6 cm."
+  }
+ },
+ "P5_SLT_04": {
+  "kam": "Každý má jiný úsek práce, jeden 3 hodiny, druhý 4 hodiny. Porovnej je za stejných 12 hodin.",
+  "svit": [
+   "2 židle za 3 hodiny",
+   "3 židle za 4 hodiny"
+  ],
+  "zkus": {
+   "otazka": "Pekař upeče 5 chlebů za 2 hodiny. Kolik jich upeče za 6 hodin?",
+   "moznosti": [
+    "15",
+    "30",
+    "10"
+   ],
+   "spravna": 0,
+   "ok": "2 hodiny se do 6 vejdou třikrát a 3 · 5 = 15.",
+   "chyba": "Nejdřív zjisti, kolikrát se 2 hodiny vejdou do 6 hodin."
+  }
+ },
+ "P5_SLT_05": {
+  "kam": "Rozděl práci na dvě části: nejdřív pracují obě, potom jen Eliška.",
+  "svit": [
+   "Po 10 minutách Dana odešla",
+   "zbytek sama"
+  ],
+  "zkus": {
+   "otazka": "Dva kamarádi spolu složí 5 krabic za minutu. Kolik jich ze 40 zbude po 6 minutách?",
+   "moznosti": [
+    "30",
+    "10",
+    "35"
+   ],
+   "spravna": 1,
+   "ok": "Složí 6 · 5 = 30 krabic a 40 − 30 = 10.",
+   "chyba": "Otázka je, kolik krabic ještě zbývá."
+  }
+ },
+ "P5_SLT_06": {
+  "kam": "Zjisti, kolikrát se úsek 2 km vejde do 14 km. Každý takový úsek trvá 5 minut.",
+  "svit": [
+   "Za každých 5 minut",
+   "po 14 km"
+  ],
+  "zkus": {
+   "otazka": "Turista ujde za každých 10 minut 1 km. Kolik kilometrů ujde za hodinu?",
+   "moznosti": [
+    "10",
+    "7",
+    "6"
+   ],
+   "spravna": 2,
+   "ok": "Hodina má 60 minut a 6 · 10 = 60.",
+   "chyba": "Kolikrát se 10 minut vejde do hodiny?"
+  }
+ },
+ "P5_SLT_07": {
+  "kam": "Nejdřív odečti prázdnou bednu. Pak si představ, že jsou všechny melouny malé.",
+  "svit": [
+   "Prázdná bedna váží 6 kg",
+   "2 kg",
+   "velký 5 kg"
+  ],
+  "zkus": {
+   "otazka": "Čtyři melouny váží dohromady 11 kg, malý má 2 kg, velký 5 kg. Kolik je velkých?",
+   "moznosti": [
+    "1",
+    "2",
+    "3"
+   ],
+   "spravna": 0,
+   "ok": "Čtyři malé by vážily 8 kg, chybí 3 kg, to je jeden velký.",
+   "chyba": "Zkus, kolik by vážily 4 malé, a doplň, co chybí."
+  }
+ },
+ "P5_SLT_08": {
+  "kam": "Sečti všechna tři vážení. Kolikrát v nich je každý kus ovoce?",
+  "svit": [
+   "350 gramů",
+   "280 gramů",
+   "330 gramů"
+  ],
+  "zkus": {
+   "otazka": "Míč a kniha váží 700 g, míč a kniha a pero 720 g. Kolik gramů váží pero?",
+   "moznosti": [
+    "70 g",
+    "20 g",
+    "1 420 g"
+   ],
+   "spravna": 1,
+   "ok": "Rozdíl obou vážení je jen pero: 720 − 700 = 20.",
+   "chyba": "Porovnej obě vážení. Co je ve druhém navíc?"
+  }
+ },
+ "P5_SLT_09": {
+  "kam": "Porovnej obě vážení. Čím se liší, sklenicí, nebo jen medem?",
+  "svit": [
+   "polovinu medu",
+   "950 gramů",
+   "550 gramů"
+  ],
+  "zkus": {
+   "otazka": "Plný džbán váží 900 g, s polovinou vody 600 g. Kolik gramů váží polovina vody?",
+   "moznosti": [
+    "450 g",
+    "600 g",
+    "300 g"
+   ],
+   "spravna": 2,
+   "ok": "Ubyla jen polovina vody: 900 − 600 = 300.",
+   "chyba": "Od těžšího vážení odečti lehčí."
+  }
+ },
+ "P5_SLT_10": {
+  "kam": "Známe jen kouli, začni tedy větou, ve které jsou koule a krychle.",
+  "svit": [
+   "Dvě stejné krychle",
+   "tři stejné koule",
+   "Koule váží 40 gramů"
+  ],
+  "zkus": {
+   "otazka": "Dvě krabice váží stejně jako čtyři míče, míč váží 50 g. Kolik gramů váží krabice?",
+   "moznosti": [
+    "100 g",
+    "200 g",
+    "25 g"
+   ],
+   "spravna": 0,
+   "ok": "Čtyři míče mají 200 g, jedna krabice polovinu.",
+   "chyba": "Spočítej čtyři míče a výsledek rozděl na dvě krabice."
+  }
+ },
+ "P5_SLT_11": {
+  "kam": "Porovnej oba nákupy. Co mají stejné a čím se liší?",
+  "svit": [
+   "2 jízdy na houpačkách",
+   "4 jízdy na houpačkách"
+  ],
+  "zkus": {
+   "otazka": "Rohlík a 1 jogurt stojí 20 korun, rohlík a 3 jogurty 50 korun. Kolik stojí jogurt?",
+   "moznosti": [
+    "30 korun",
+    "15 korun",
+    "10 korun"
+   ],
+   "spravna": 1,
+   "ok": "Dva jogurty navíc stojí 50 − 20 = 30 a 30 : 2 = 15.",
+   "chyba": "Rozdíl 30 korun je za dva jogurty."
+  }
+ },
+ "P5_SLT_12": {
+  "kam": "Vracej hru od konce. Co se v kole stalo naposledy, vrať jako první.",
+  "svit": [
+   "polovinu svých žetonů",
+   "6 žetonů dostane",
+   "na konci měla 20 žetonů"
+  ],
+  "zkus": {
+   "otazka": "Myslím si číslo. Vydělím ho dvěma, přičtu 3 a vyjde 10. Které číslo si myslím?",
+   "moznosti": [
+    "26",
+    "23",
+    "14"
+   ],
+   "spravna": 2,
+   "ok": "10 − 3 = 7 a 2 · 7 = 14.",
+   "chyba": "Nejdřív odečti 3, až potom násob dvěma."
+  }
+ },
+ "P5_SLT_13": {
+  "kam": "Nakresli si věk nejmladšího jako jeden díl a ostatní podle něj.",
+  "svit": [
+   "o 2 roky starší",
+   "dvakrát starší"
+  ],
+  "zkus": {
+   "otazka": "Dvě čísla mají součet 11 a druhé je o 3 větší. Které je první?",
+   "moznosti": [
+    "4",
+    "8",
+    "3"
+   ],
+   "spravna": 0,
+   "ok": "Bez trojky zbyde 8 a to jsou dva stejné díly.",
+   "chyba": "Nejdřív odečti 3, zbytek rozděl na dva stejné díly."
+  }
+ },
+ "P5_SLT_14": {
+  "kam": "Kláru samotnou do počtu před ní ani za ní nezapočítávej. Kolik lidí pak zbývá?",
+  "svit": [
+   "29 lidí",
+   "třikrát víc lidí",
+   "o 10 lidí méně"
+  ],
+  "zkus": {
+   "otazka": "Ve frontě je 9 lidí a Petr stojí přesně uprostřed. Kolik lidí je před ním?",
+   "moznosti": [
+    "5",
+    "4",
+    "9"
+   ],
+   "spravna": 1,
+   "ok": "Bez Petra je tam 8 lidí, polovina je před ním.",
+   "chyba": "Petra nepočítej, zbylé rozděl na dvě stejné části."
+  }
+ },
+ "P5_SLT_15": {
+  "kam": "Nejdřív zjisti, kolik stály všechny čtyři sešity dohromady.",
+  "svit": [
+   "zaplatila stokorunou",
+   "zpět 8 korun"
+  ],
+  "zkus": {
+   "otazka": "Za 3 rohlíky platíš dvacetikorunou a dostaneš zpět 5 korun. Kolik stojí rohlík?",
+   "moznosti": [
+    "15 korun",
+    "8 korun",
+    "5 korun"
+   ],
+   "spravna": 2,
+   "ok": "20 − 5 = 15 a 15 : 3 = 5.",
+   "chyba": "Odečti vrácené peníze a zbytek rozděl na tři rohlíky."
+  }
+ },
+ "P5_SLT_16": {
+  "kam": "Góly Zelených vezmi jako jeden díl. Kolik dílů mají Modří a kolik by měli Žlutí, kdyby dali o 5 víc?",
+  "svit": [
+   "dvakrát víc",
+   "o 5 gólů víc než Žlutí"
+  ],
+  "zkus": {
+   "otazka": "Adam má dvakrát víc známek než Bára, dohromady 30. Kolik jich má Bára?",
+   "moznosti": [
+    "10",
+    "15",
+    "20"
+   ],
+   "spravna": 0,
+   "ok": "Jsou to tři díly a 30 : 3 = 10.",
+   "chyba": "Adam má dva díly, Bára jeden, dohromady tři."
+  }
+ },
+ "P5_SLT_17": {
+  "kam": "Kresli si řadu od nejvyššího a jména postupně doplňuj.",
+  "svit": [
+   "menší než Gita",
+   "větší než Filip",
+   "hned za Filipem"
+  ],
+  "zkus": {
+   "otazka": "Pes je větší než kočka a menší než kůň. Kdo z nich je prostřední?",
+   "moznosti": [
+    "kočka",
+    "pes",
+    "kůň"
+   ],
+   "spravna": 1,
+   "ok": "Pořadí je kůň, pes, kočka.",
+   "chyba": "Seřaď zvířata od největšího."
+  }
+ },
+ "P5_SLT_18": {
+  "kam": "Zjisti, o kolik víc dětí než dospělých je v jednom týmu.",
+  "svit": [
+   "5 dětí a 2 dospělí",
+   "o 24 víc než dospělých"
+  ],
+  "zkus": {
+   "otazka": "V sáčku jsou 4 karamely a 1 lízátko. Karamel je celkem o 15 víc než lízátek. Kolik je sáčků?",
+   "moznosti": [
+    "15",
+    "3",
+    "5"
+   ],
+   "spravna": 2,
+   "ok": "V sáčku je rozdíl 3 a 15 : 3 = 5.",
+   "chyba": "Rozdíl v jednom sáčku je 4 − 1 = 3."
+  }
+ }
+}

@@ -1,0 +1,217 @@
+{
+ "P5_ZLT_01": {
+  "kam": "Nakresli si hledané číslo jako proužek rozdělený na poloviny nebo na třetiny.",
+  "zkus": {
+   "otazka": "Číslo zvětšené o třetinu je 20. Které to je číslo?",
+   "moznosti": [
+    "12",
+    "15",
+    "60"
+   ],
+   "spravna": 1,
+   "ok": "Čtyři třetiny jsou 20, jedna je 5 a tři jsou 15.",
+   "chyba": "Po zvětšení má číslo čtyři třetiny, ne tři."
+  }
+ },
+ "P5_ZLT_02": {
+  "kam": "Zlomek se vždy počítá z toho, s čím porovnáváš, tedy z délky za slovem než.",
+  "svit": [
+   "20 metrů",
+   "červený 15 metrů",
+   "zelený 12 metrů"
+  ],
+  "zkus": {
+   "otazka": "Kolik je o polovinu víc než 8?",
+   "moznosti": [
+    "16",
+    "4",
+    "12"
+   ],
+   "spravna": 2,
+   "ok": "Polovina z 8 jsou 4 a 8 + 4 = 12.",
+   "chyba": "O polovinu víc znamená přičíst polovinu."
+  }
+ },
+ "P5_ZLT_03": {
+  "kam": "Rozděl si sud na tři stejné části. Kolik částí odebrali a kolik jich zbylo?",
+  "svit": [
+   "třetinu vody",
+   "o 12 litrů víc"
+  ],
+  "zkus": {
+   "otazka": "Snědl jsem čtvrtinu koláče. O kolik čtvrtin víc zbylo, než jsem snědl?",
+   "moznosti": [
+    "o dvě",
+    "o tři",
+    "o jednu"
+   ],
+   "spravna": 0,
+   "ok": "Zbyly tři čtvrtiny a 3 − 1 = 2.",
+   "chyba": "Spočítej, kolik čtvrtin zbylo, a odečti tu snědenou."
+  }
+ },
+ "P5_ZLT_04": {
+  "kam": "Kolik čtvrtin sálu zaplnili diváci, kteří přišli později?",
+  "svit": [
+   "obsazená čtvrtina sedadel",
+   "dalších 36 diváků",
+   "tři čtvrtiny sedadel"
+  ],
+  "zkus": {
+   "otazka": "V sudu byla pětina vody. Přilili jsme 30 litrů a byly tam čtyři pětiny. Kolik litrů je pětina sudu?",
+   "moznosti": [
+    "6",
+    "10",
+    "15"
+   ],
+   "spravna": 1,
+   "ok": "Přibyly tři pětiny a 30 : 3 = 10.",
+   "chyba": "Kolik pětin přibylo? Spočítej 4 − 1."
+  }
+ },
+ "P5_ZLT_05": {
+  "kam": "Pozor, z čeho se zlomek počítá. Sleva je z původní ceny, zvýšení z nové.",
+  "svit": [
+   "o čtvrtinu původní ceny",
+   "900 korun",
+   "o třetinu"
+  ],
+  "zkus": {
+   "otazka": "Bunda zlevnila o třetinu a stojí 400 korun. Kolik stála předtím?",
+   "moznosti": [
+    "800",
+    "1 200",
+    "600"
+   ],
+   "spravna": 2,
+   "ok": "Dvě třetiny jsou 400, jedna 200 a tři 600.",
+   "chyba": "Po slevě zbyly dvě třetiny ceny."
+  }
+ },
+ "P5_ZLT_06": {
+  "kam": "Zkus si dosadit čísla. Quido může mít třeba 12 pastelek.",
+  "svit": [
+   "o třetinu víc",
+   "méně pastelek než Petra"
+  ],
+  "zkus": {
+   "otazka": "Jana má 6 korun, Karel 9. O jakou část má Jana méně než Karel?",
+   "moznosti": [
+    "o třetinu",
+    "o polovinu",
+    "o čtvrtinu"
+   ],
+   "spravna": 0,
+   "ok": "Rozdíl 3 je třetina z 9.",
+   "chyba": "Rozdíl porovnej s tím, co má Karel."
+  }
+ },
+ "P5_ZLT_07": {
+  "kam": "Dvě poloviny čtverečku dají dohromady jeden celý.",
+  "svit": [
+   "12 stejných čtverečků",
+   "jen z poloviny"
+  ],
+  "zkus": {
+   "otazka": "Z 8 čtverečků je tmavý 1 celý a 2 z poloviny. Jaká část je tmavá?",
+   "moznosti": [
+    "třetina",
+    "čtvrtina",
+    "polovina"
+   ],
+   "spravna": 1,
+   "ok": "Dohromady 2 čtverečky z 8, to je čtvrtina.",
+   "chyba": "Dvě půlky spoj v jeden čtvereček."
+  }
+ },
+ "P5_ZLT_08": {
+  "kam": "Dívej se na úsečku jako na díly dlouhé stejně jako AC.",
+  "svit": [
+   "třetinu úsečky AB",
+   "přesně uprostřed"
+  ],
+  "zkus": {
+   "otazka": "Pětina tyče měří 4 cm. Kolik měří celá tyč?",
+   "moznosti": [
+    "9 cm",
+    "16 cm",
+    "20 cm"
+   ],
+   "spravna": 2,
+   "ok": "Celá tyč má pět pětin a 5 · 4 = 20.",
+   "chyba": "Celek je pětkrát delší než pětina."
+  }
+ },
+ "P5_ZLT_09": {
+  "kam": "Nejdřív zjisti počet chlapců a dívek. Další zlomky už se počítají z nich, ne ze všech dětí.",
+  "svit": [
+   "dvě pětiny",
+   "třetina dívek",
+   "polovina chlapců"
+  ],
+  "zkus": {
+   "otazka": "Kolik jsou dvě pětiny z 30?",
+   "moznosti": [
+    "12",
+    "6",
+    "15"
+   ],
+   "spravna": 0,
+   "ok": "Pětina je 6 a 2 · 6 = 12.",
+   "chyba": "Nejdřív najdi jednu pětinu, potom ji vezmi dvakrát."
+  }
+ },
+ "P5_ZLT_10": {
+  "kam": "Celý sad je osm osmin. Kolik osmin zbývá na hrušně?",
+  "svit": [
+   "tři osminy všech stromů",
+   "jednu osminu"
+  ],
+  "zkus": {
+   "otazka": "Dvě pětiny kuliček jsou modré, zbylých 9 je bílých. Kolik je všech kuliček?",
+   "moznosti": [
+    "45",
+    "15",
+    "18"
+   ],
+   "spravna": 1,
+   "ok": "Bílé jsou tři pětiny, pětina je 9 : 3 = 3 a 5 · 3 = 15.",
+   "chyba": "Bílé jsou tři pětiny, ne jedna."
+  }
+ },
+ "P5_ZLT_11": {
+  "kam": "První krabici si rozděl na čtvrtiny. Kolik takových dílů má druhá krabice?",
+  "svit": [
+   "72 knoflíků",
+   "o čtvrtinu víc"
+  ],
+  "zkus": {
+   "otazka": "Dvě čísla mají součet 25 a druhé je o polovinu větší než první. Které je první?",
+   "moznosti": [
+    "15",
+    "5",
+    "10"
+   ],
+   "spravna": 2,
+   "ok": "Díly jsou 2 a 3, jeden díl je 5 a dva díly 10.",
+   "chyba": "První číslo má dva díly, druhé tři."
+  }
+ },
+ "P5_ZLT_12": {
+  "kam": "Druhý zlomek se počítá z toho, co ti vyšlo v prvním kroku, ne z 240.",
+  "svit": [
+   "240"
+  ],
+  "zkus": {
+   "otazka": "Třetina z 60 zvětšená o polovinu je kolik?",
+   "moznosti": [
+    "30",
+    "20",
+    "50"
+   ],
+   "spravna": 0,
+   "ok": "Třetina je 20, polovina z 20 je 10 a 20 + 10 = 30.",
+   "chyba": "Přičti polovinu z dvaceti, ne ze šedesáti."
+  }
+ }
+}

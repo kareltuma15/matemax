@@ -1,0 +1,180 @@
+{
+ "P5_OBT_01": {
+  "kam": "Všechny úsečky v obrázku jsou stejně dlouhé. Spočítej, kolik jich leží na okraji.",
+  "svit": [
+   "o 30 cm větší"
+  ],
+  "zkus": {
+   "otazka": "Obvod čtverce je o 8 cm větší než obvod rovnostranného trojúhelníku se stejnou stranou. Jak dlouhá je strana?",
+   "moznosti": [
+    "2 cm",
+    "8 cm",
+    "4 cm"
+   ],
+   "spravna": 1,
+   "ok": "Čtverec má o jednu stranu víc, ta měří 8 cm.",
+   "chyba": "O kolik stran má čtverec víc než trojúhelník?"
+  }
+ },
+ "P5_OBT_02": {
+  "kam": "Kolik mezer je ve 2 dlaždicích a kolik ve 4? Porovnej dvě krátké řady s jednou dlouhou.",
+  "svit": [
+   "48 cm",
+   "98 cm",
+   "stejně široká mezera"
+  ],
+  "zkus": {
+   "otazka": "Kolik mezer je v řadě z 6 dlaždic?",
+   "moznosti": [
+    "6",
+    "7",
+    "5"
+   ],
+   "spravna": 2,
+   "ok": "Mezera je vždy mezi dvěma dlaždicemi, je jich o jednu méně.",
+   "chyba": "Za poslední dlaždicí už mezera není."
+  }
+ },
+ "P5_OBT_03": {
+  "kam": "Doplň si každý šikmý kus na obdélník. Šikmá čára ho půlí.",
+  "svit": [
+   "obsah 4 cm²"
+  ],
+  "zkus": {
+   "otazka": "Trojúhelník zabírá polovinu obdélníku ze 6 čtverečků. Jeden čtvereček má 2 cm². Jaký má trojúhelník obsah?",
+   "moznosti": [
+    "6 cm²",
+    "12 cm²",
+    "3 cm²"
+   ],
+   "spravna": 0,
+   "ok": "Polovina jsou 3 čtverečky a 3 · 2 = 6.",
+   "chyba": "Zjisti počet čtverečků a vynásob ho obsahem jednoho."
+  }
+ },
+ "P5_OBT_04": {
+  "kam": "Nejdřív spočítej oba obrazce ve čtverečcích. Kolika čtverečkům odpovídá rozdíl 15 cm²?",
+  "svit": [
+   "o 15 cm² větší"
+  ],
+  "zkus": {
+   "otazka": "Jeden obrazec má 9 čtverečků, druhý 7. Liší se o 8 cm². Jaký obsah má čtvereček?",
+   "moznosti": [
+    "8 cm²",
+    "4 cm²",
+    "1 cm²"
+   ],
+   "spravna": 1,
+   "ok": "Rozdíl jsou 2 čtverečky a 8 : 2 = 4.",
+   "chyba": "Rozdíl obsahů rozděl na rozdíl počtu čtverečků."
+  }
+ },
+ "P5_OBT_05": {
+  "kam": "Počítej s polovinou obvodu, to je jedna delší a jedna kratší strana.",
+  "svit": [
+   "44 cm",
+   "26 cm",
+   "čtyř stejných"
+  ],
+  "zkus": {
+   "otazka": "Obdélník má obvod 20 cm a jednu stranu 4 cm. Jak dlouhá je druhá?",
+   "moznosti": [
+    "16 cm",
+    "12 cm",
+    "6 cm"
+   ],
+   "spravna": 2,
+   "ok": "Polovina obvodu je 10 a 10 − 4 = 6.",
+   "chyba": "Nejdřív vyděl obvod dvěma, potom odečti známou stranu."
+  }
+ },
+ "P5_OBT_06": {
+  "kam": "Ukaž si obě cesty prstem na obrázku. Co obejdou dohromady?",
+  "svit": [
+   "34 metrů",
+   "50 metrů",
+   "o 4 metry delší"
+  ],
+  "zkus": {
+   "otazka": "Dvě části měří dohromady 16 m a jedna je o 2 m delší. Kolik měří kratší?",
+   "moznosti": [
+    "7 m",
+    "8 m",
+    "9 m"
+   ],
+   "spravna": 0,
+   "ok": "16 − 2 = 14 a polovina je 7.",
+   "chyba": "Nejdřív odečti 2 metry navíc."
+  }
+ },
+ "P5_OBT_07": {
+  "kam": "Strana největšího čtverce je vždy stejná jako kratší strana papíru.",
+  "svit": [
+   "20 cm a 12 cm"
+  ],
+  "zkus": {
+   "otazka": "Z papíru 9 cm krát 5 cm odstřihneme největší čtverec. Jak široký pás zbude?",
+   "moznosti": [
+    "5 cm",
+    "4 cm",
+    "14 cm"
+   ],
+   "spravna": 1,
+   "ok": "Čtverec má stranu 5 cm a 9 − 5 = 4.",
+   "chyba": "Čtverec zabere z delší strany tolik, kolik měří kratší."
+  }
+ },
+ "P5_OBT_08": {
+  "kam": "Každý obrazec má stejný obvod, tolik měří drát.",
+  "svit": [
+   "každý měří 36 cm"
+  ],
+  "zkus": {
+   "otazka": "Čtverec má obvod 20 cm. Kolik měří jeho strana?",
+   "moznosti": [
+    "10 cm",
+    "4 cm",
+    "5 cm"
+   ],
+   "spravna": 2,
+   "ok": "Čtverec má 4 stejné strany a 20 : 4 = 5.",
+   "chyba": "Rozděl obvod na čtyři stejné strany."
+  }
+ },
+ "P5_OBT_09": {
+  "kam": "Sleduj okraj papíru prstem. Které strany po vystřižení zmizely a které přibyly?",
+  "svit": [
+   "jeden v rohu",
+   "druhý u levého okraje"
+  ],
+  "zkus": {
+   "otazka": "Ze čtverce s obvodem 20 cm vystřihneme v rohu čtvereček se stranou 1 cm. Jaký je obvod?",
+   "moznosti": [
+    "20 cm",
+    "16 cm",
+    "22 cm"
+   ],
+   "spravna": 0,
+   "ok": "Dvě strany po 1 cm zmizely a dvě přibyly.",
+   "chyba": "Nakresli si to: okraj jen zahne dovnitř a je stejně dlouhý."
+  }
+ },
+ "P5_OBT_10": {
+  "kam": "Pozor na rohy. Kolika stranám patří rohová dlaždice?",
+  "svit": [
+   "12 metrů",
+   "jedna řada"
+  ],
+  "zkus": {
+   "otazka": "Podél okraje čtverce 4 krát 4 čtverečky je jedna řada. Kolik v ní je čtverečků?",
+   "moznosti": [
+    "16",
+    "12",
+    "8"
+   ],
+   "spravna": 1,
+   "ok": "Celkem 16 čtverečků bez 4 uprostřed.",
+   "chyba": "Rohové čtverečky nezapočítej dvakrát."
+  }
+ }
+}
