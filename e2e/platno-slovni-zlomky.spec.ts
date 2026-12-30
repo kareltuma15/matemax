@@ -119,3 +119,8 @@ test("část ze zbytku: špatná odpověď „z celku“ vysvětlí, že se bere
   await page.getByTestId("platno-otazka").getByRole("button", { name: /z celku/ }).click();
   await expect(page.getByTestId("platno-bublina")).toContainText("ze zbývající");
 });
+
+test("úloha s více výsledky nedostane automatické plátno (vypsalo by i odpovědi na další otázky)", () => {
+  const vic = [...examples, ...examples5].filter((e) => e.odpoved.includes(";") && scenarUlohy(e));
+  expect(vic.map((e) => e.id)).toEqual([]);
+});

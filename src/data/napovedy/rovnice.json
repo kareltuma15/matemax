@@ -974,10 +974,10 @@
   }
  },
  "ROV_049": {
-  "kam": "Syn má teď s let, otec 4s. Za 6 let přičti 6 oběma, nejen synovi.",
+  "kam": "Syn má teď s let, otec 5s. Za 9 let přičti 9 oběma, nejen synovi.",
   "svit": [
-   "4× starší",
-   "Za 6 let bude 2× starší"
+   "5× starší",
+   "Za 9 let bude 3× starší"
   ],
   "zkus": {
    "otazka": "Mamince je teď 3× víc let než dceři. Za 10 let jí bude 2× víc. Kolik let je dceři teď?",
@@ -990,9 +990,9 @@
    "chyba": "Teď má mladší d let, starší několikrát víc. Za daný počet let přičti ten počet oběma."
   },
   "kroky": [
-   "Syn má s let, otec 4s. Za 6 let: syn s + 6, otec 4s + 6.",
-   "Rovnice: 4s + 6 = 2(s + 6), tedy 4s + 6 = 2s + 12.",
-   "2s = 6, s = 3. Synovi jsou 3 roky, otci 12 let."
+   "Syn má s let, otec 5s. Za 9 let: syn s + 9, otec 5s + 9.",
+   "Rovnice: 5s + 9 = 3(s + 9), tedy 5s + 9 = 3s + 27.",
+   "2s = 18, s = 9. Synovi je 9 let, otci 45 let."
   ]
  },
  "ROV_050": {
@@ -3376,6 +3376,183 @@
    "spravna": 1,
    "ok": "Ano, minus před závorkou obrátí obě znaménka.",
    "chyba": "Minus před závorkou mění znaménko u obou členů."
+  }
+ },
+ "ROV4_01": {
+  "kam": "Rozdíl věků zůstává pořád stejný. Vyjdi z doby před třemi lety.",
+  "svit": [
+   "o 24 let starší",
+   "pětkrát starší"
+  ],
+  "zkus": {
+   "otazka": "Otec je třikrát starší než syn a je o 20 let starší. Kolik let je synovi?",
+   "moznosti": [
+    "20",
+    "5",
+    "10"
+   ],
+   "spravna": 2,
+   "ok": "Rozdíl jsou dva díly, 20 : 2 = 10.",
+   "chyba": "Rozdíl mezi třemi díly a jedním dílem jsou dva díly."
+  }
+ },
+ "ROV4_02": {
+  "kam": "Odlila se jen voda, sud zůstal. Co říká rozdíl obou hmotností?",
+  "svit": [
+   "64 kg",
+   "polovinu vody",
+   "34 kg"
+  ],
+  "zkus": {
+   "otazka": "Plná láhev má 900 g, s polovinou vody 500 g. Kolik gramů má polovina vody?",
+   "moznosti": [
+    "400 g",
+    "500 g",
+    "450 g"
+   ],
+   "spravna": 0,
+   "ok": "Rozdíl 900 − 500 = 400 je právě odlitá polovina vody.",
+   "chyba": "V obou hmotnostech je započítaná i láhev, pomůže až jejich rozdíl."
+  }
+ },
+ "ROV4_03": {
+  "kam": "Sečti obě váhy dohromady a všimni si, kolik je na nich koulí a kolik krychlí.",
+  "svit": [
+   "v rovnováze"
+  ],
+  "zkus": {
+   "otazka": "Dvě tužky a dvě gumy stojí dohromady 60 korun. Kolik korun stojí jedna tužka s jednou gumou?",
+   "moznosti": [
+    "15",
+    "30",
+    "20"
+   ],
+   "spravna": 1,
+   "ok": "Je to přesně polovina nákupu.",
+   "chyba": "Od obojího je dvojice, stačí částku rozdělit na dvě poloviny."
+  }
+ },
+ "ROV4_04": {
+  "kam": "Hledej číslice se součtem 12. Pak ověř, o kolik se číslo změní, když je prohodíš.",
+  "svit": [
+   "ciferný součet 12",
+   "o 36 menší"
+  ],
+  "zkus": {
+   "otazka": "O kolik se zmenší číslo 52, když prohodíme jeho číslice?",
+   "moznosti": [
+    "3",
+    "25",
+    "27"
+   ],
+   "spravna": 2,
+   "ok": "52 − 25 = 27.",
+   "chyba": "Po prohození vznikne 25. Od původního čísla ho odečti."
+  }
+ },
+ "ROV4_05": {
+  "kam": "Zapiš výšku každé svíčky po t hodinách. První hoří rychleji, a tak druhou dožene.",
+  "svit": [
+   "o 2 cm",
+   "o 1 cm"
+  ],
+  "zkus": {
+   "otazka": "Svíčka je vysoká 20 cm a každou hodinu se zkrátí o 3 cm. Jak vysoká bude za 4 hodiny?",
+   "moznosti": [
+    "8 cm",
+    "12 cm",
+    "17 cm"
+   ],
+   "spravna": 0,
+   "ok": "Za 4 hodiny ubude 12 cm a 20 − 12 = 8.",
+   "chyba": "Nejdřív vypočítej, kolik za 4 hodiny ubude, a to odečti od výšky."
+  }
+ },
+ "ROV4_06": {
+  "kam": "Zjisti, o kolik by bylo dívek více po příchodu dalších tří. To je právě polovina počtu chlapců.",
+  "svit": [
+   "o 4 více",
+   "o polovinu více"
+  ],
+  "zkus": {
+   "otazka": "Modrých kuliček je o polovinu více než červených a je jich o 5 více. Kolik je červených?",
+   "moznosti": [
+    "5",
+    "10",
+    "15"
+   ],
+   "spravna": 1,
+   "ok": "Pět kuliček je polovina červených, červených je 10.",
+   "chyba": "Rozdíl 5 je polovina počtu červených, ne celý počet."
+  }
+ },
+ "ROV4_07": {
+  "kam": "Označ stranu čtverce s. Obdélník dostaneš, když úpravy vrátíš zpátky.",
+  "svit": [
+   "zkrátíme o 4 cm",
+   "prodloužíme o 2 cm",
+   "se stejným obsahem"
+  ],
+  "zkus": {
+   "otazka": "Délku obdélníku jsme zkrátili o 3 cm a máme 7 cm. Jak dlouhý byl před zkrácením?",
+   "moznosti": [
+    "4 cm",
+    "7 cm",
+    "10 cm"
+   ],
+   "spravna": 2,
+   "ok": "Vracíme se zpátky: 7 + 3 = 10.",
+   "chyba": "Hledáme délku před zkrácením, ta byla větší."
+  }
+ },
+ "ROV4_08": {
+  "kam": "Pozor na rychlou odpověď. Zkontroluj, jestli je bunda opravdu o tolik dražší.",
+  "svit": [
+   "dohromady 1 100 korun",
+   "o 1 000 korun dražší"
+  ],
+  "zkus": {
+   "otazka": "Dvě čísla mají součet 12 a jedno je o 10 větší než druhé. Které je menší?",
+   "moznosti": [
+    "1",
+    "2",
+    "10"
+   ],
+   "spravna": 0,
+   "ok": "1 + 11 = 12 a 11 je o 10 větší než 1.",
+   "chyba": "S dvojkou by druhé číslo bylo 12 a součet 14."
+  }
+ },
+ "ROV4_09": {
+  "kam": "Každou větu zapiš jako rovnici s neznámou x. Vybrané číslo pak do věty dosaď.",
+  "zkus": {
+   "otazka": "Jak zapíšeš „o 5 více než dvojnásobek čísla x“?",
+   "moznosti": [
+    "2 · (x + 5)",
+    "2x + 5",
+    "5x + 2"
+   ],
+   "spravna": 1,
+   "ok": "Nejdřív dvojnásobek, potom k němu přičteme 5.",
+   "chyba": "Pětka se přičítá až k hotovému dvojnásobku."
+  }
+ },
+ "ROV4_10": {
+  "kam": "Porovnej obě možnosti: o kolik víc dá každý žák a o kolik víc se vybere celkem.",
+  "svit": [
+   "60 korun chybět",
+   "150 korun přebývat"
+  ],
+  "zkus": {
+   "otazka": "Jednou 20 korun chybělo, podruhé 30 korun přebývalo. O kolik korun se podruhé vybralo více?",
+   "moznosti": [
+    "10",
+    "30",
+    "50"
+   ],
+   "spravna": 2,
+   "ok": "Nejdřív se doplnilo chybějících 20 a pak ještě 30 zbylo.",
+   "chyba": "Od chybějících 20 k přebývajícím 30 je to celkem 20 + 30."
   }
  }
 }

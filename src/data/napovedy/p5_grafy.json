@@ -1,0 +1,111 @@
+{
+ "P5_GRT_01": {
+  "kam": "Sleduj autobus zastávku po zastávce a piš si, kolik lidí z ní odjíždí.",
+  "svit": [
+   "Prázdný autobus",
+   "nastoupilo a kolik vystoupilo"
+  ],
+  "zkus": {
+   "otazka": "V tramvaji jede 12 lidí. Vystoupí 5 a nastoupí 8. Kolik lidí jede dál?",
+   "moznosti": [
+    "15",
+    "9",
+    "25"
+   ],
+   "spravna": 0,
+   "ok": "12 − 5 = 7 a 7 + 8 = 15.",
+   "chyba": "Kdo vystoupí, odečti. Kdo nastoupí, přičti."
+  }
+ },
+ "P5_GRT_02": {
+  "kam": "Začni dětmi, které v tabulce znáš. Kolik dětí a kolik košů pak zbývá?",
+  "svit": [
+   "Osm dětí",
+   "23 košů"
+  ],
+  "zkus": {
+   "otazka": "Tři děti mají dohromady 7 bonbonů, každé 2, nebo 3. Kolik dětí má 3 bonbony?",
+   "moznosti": [
+    "2",
+    "1",
+    "3"
+   ],
+   "spravna": 1,
+   "ok": "Po dvou by to bylo 6, jeden bonbon navíc má jedno dítě.",
+   "chyba": "Dej každému 2 a rozmysli si, kolik bonbonů zbylo."
+  }
+ },
+ "P5_GRT_03": {
+  "kam": "Nepočítej jen sirky, sleduj, kolik jich vždycky přibude.",
+  "svit": [
+   "ze 4 sirek",
+   "z 12 sirek",
+   "z 24 sirek"
+  ],
+  "zkus": {
+   "otazka": "V řadě 3, 5, 9, 15 přibývá 2, 4, 6. Které číslo následuje?",
+   "moznosti": [
+    "21",
+    "25",
+    "23"
+   ],
+   "spravna": 2,
+   "ok": "Teď přibude 8: 15 + 8 = 23.",
+   "chyba": "Přírůstky jsou 2, 4, 6. Jaký bude další?"
+  }
+ },
+ "P5_GRT_04": {
+  "kam": "Najdi skupinu, která se opakuje, a spočítej, kolik má korálků.",
+  "svit": [
+   "dva modré, jeden bílý, dva červené"
+  ],
+  "zkus": {
+   "otazka": "Opakuje se: žlutá, zelená, zelená. Kolik zelených je mezi prvními 10?",
+   "moznosti": [
+    "6",
+    "7",
+    "5"
+   ],
+   "spravna": 0,
+   "ok": "Tři skupiny mají 6 zelených a desátá je žlutá.",
+   "chyba": "Devět kuliček jsou tři celé skupiny. Jaká je desátá?"
+  }
+ },
+ "P5_GRT_05": {
+  "kam": "Zapiš si rozměry prvních obrazců. Kdy se změní šířka a kdy výška?",
+  "svit": [
+   "stranou 3 cm",
+   "sloupec vpravo",
+   "řadu nahoře"
+  ],
+  "zkus": {
+   "otazka": "Obdélník je 4 krát 3 čtverečky, čtvereček má stranu 2 cm. Jaký má obvod?",
+   "moznosti": [
+    "14 cm",
+    "28 cm",
+    "24 cm"
+   ],
+   "spravna": 1,
+   "ok": "Strany měří 8 a 6 cm, obvod je 2 · 14 = 28.",
+   "chyba": "Nejdřív převeď čtverečky na centimetry."
+  }
+ },
+ "P5_GRT_06": {
+  "kam": "Z grafu přečti Adama a Báru. Cyrila dopočítej z celkového počtu.",
+  "svit": [
+   "Cyrilův sloupec chybí",
+   "76 knih"
+  ],
+  "zkus": {
+   "otazka": "Dva sloupce ukazují 15 a 25, dohromady se třetím je to 60. Kolik ukazuje třetí?",
+   "moznosti": [
+    "40",
+    "35",
+    "20"
+   ],
+   "spravna": 2,
+   "ok": "15 + 25 = 40 a 60 − 40 = 20.",
+   "chyba": "Od celku odečti oba známé sloupce."
+  }
+ }
+}

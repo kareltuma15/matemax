@@ -4839,9 +4839,9 @@
  "SLO_019": {
   "kam": "Označ x gramů první slitiny, druhé je 100 − x. Měď z obou slitin dohromady se rovná mědi ve výsledku.",
   "svit": [
-   "20% Cu",
-   "80% Cu",
-   "100g s 50% Cu"
+   "20 % mědi",
+   "80 % mědi",
+   "50 % mědi"
   ],
   "zkus": {
    "otazka": "Kolik gramů mědi je ve 40 g slitiny s 20 % Cu?",
@@ -5100,9 +5100,9 @@
  "SLO_074": {
   "kam": "Za x let přibude x let otci i synovi. Napiš: otcův věk za x let = 3 · synův věk za x let.",
   "svit": [
-   "Otci 42",
-   "synovi 12",
-   "3× tolik"
+   "42 let",
+   "12 let",
+   "3× starší"
   ],
   "zkus": {
    "otazka": "Otci je 50 let, synovi 20. Za kolik let bude otec 2× starší?",
@@ -6764,6 +6764,187 @@
    "spravna": 1,
    "ok": "Ze 100 bude 200, přibylo 100.",
    "chyba": "Ze 100 bude 200. Ptáme se, kolik přibylo."
+  }
+ },
+ "VPR_16": {
+  "kam": "Chodník je po celém obvodu. Porovnej velký obdélník i s chodníkem a samotný záhon.",
+  "svit": [
+   "o 3 metry větší",
+   "široký 1 metr"
+  ],
+  "zkus": {
+   "otazka": "Záhon je dlouhý 6 metrů a z obou stran je chodník široký 1 metr. Jak dlouhý je záhon i s chodníkem?",
+   "moznosti": [
+    "7 metrů",
+    "12 metrů",
+    "8 metrů"
+   ],
+   "spravna": 2,
+   "ok": "Chodník přidá metr na začátku i na konci: 6 + 2 = 8.",
+   "chyba": "Chodník je na obou koncích záhonu, přidá tedy dva metry."
+  }
+ },
+ "VPR_17": {
+  "kam": "Vyjádři rameno pomocí x. Do obvodu ho pak započítej dvakrát.",
+  "svit": [
+   "o 7 cm kratší",
+   "36 cm"
+  ],
+  "zkus": {
+   "otazka": "Základna měří 6 cm, rameno je o 2 cm kratší než její dvojnásobek. Jak dlouhé je rameno?",
+   "moznosti": [
+    "10 cm",
+    "4 cm",
+    "14 cm"
+   ],
+   "spravna": 0,
+   "ok": "Dvojnásobek je 12 a 12 − 2 = 10.",
+   "chyba": "Nejdřív vypočítej dvojnásobek základny, potom odečti."
+  }
+ },
+ "VPR_18": {
+  "kam": "Lóže se porovnávají s balkonem, ne s přízemím. Vyjádři postupně balkon a pak lóže pomocí x.",
+  "svit": [
+   "o třetinu méně",
+   "šestina počtu míst na balkoně"
+  ],
+  "zkus": {
+   "otazka": "V přízemí je 60 míst a na balkoně o třetinu méně. Kolik míst je na balkoně?",
+   "moznosti": [
+    "20",
+    "40",
+    "57"
+   ],
+   "spravna": 1,
+   "ok": "Třetina ze 60 je 20 a 60 − 20 = 40.",
+   "chyba": "O třetinu méně znamená odečíst třetinu počtu, zůstanou dvě třetiny."
+  }
+ },
+ "VPR_19": {
+  "kam": "Zapiš zvlášť, kolik zaplatil, a zvlášť, kolik utržil. Koupených a prodaných sazenic nebylo stejně.",
+  "svit": [
+   "za 35 korun",
+   "Deset sazenic uschlo",
+   "po 60 korunách"
+  ],
+  "zkus": {
+   "otazka": "Obchodník koupil 20 sešitů po 10 korunách. Dva se poškodily, ostatní prodal po 15 korunách. Kolik korun utržil?",
+   "moznosti": [
+    "300",
+    "70",
+    "270"
+   ],
+   "spravna": 2,
+   "ok": "Prodal 18 sešitů a 18 · 15 = 270.",
+   "chyba": "Poškozené sešity neprodal, utržil jen za 18 kusů."
+  }
+ },
+ "VPR_20": {
+  "kam": "Nejdřív zapiš obě strany obdélníku pomocí x. Z nich pak skládej obvod i obsah.",
+  "svit": [
+   "prodloužíme o 3 cm",
+   "zkrátíme o 2 cm"
+  ],
+  "zkus": {
+   "otazka": "Obdélník má strany x + 1 a x − 1. Jaký má obvod?",
+   "moznosti": [
+    "4x",
+    "2x",
+    "4x + 2"
+   ],
+   "spravna": 0,
+   "ok": "Součet stran je 2x a dvakrát 2x je 4x.",
+   "chyba": "Sečti obě strany a součet vynásob dvěma, plus 1 a minus 1 se zruší."
+  }
+ },
+ "VPR_21": {
+  "kam": "Zapiš počty všech tří pomocí x. U posledního tvrzení nezapomeň, že kartiček je vždy celý počet.",
+  "svit": [
+   "o 6 více",
+   "polovinu toho, co mají Adam s Bořkem dohromady"
+  ],
+  "zkus": {
+   "otazka": "Kolik je polovina z výrazu 2x + 8?",
+   "moznosti": [
+    "x + 8",
+    "x + 4",
+    "2x + 4"
+   ],
+   "spravna": 1,
+   "ok": "Půlíme oba členy: polovina z 2x je x, polovina z 8 je 4.",
+   "chyba": "Dvěma se dělí oba členy, ne jen jeden."
+  }
+ },
+ "VPR_22": {
+  "kam": "Postupuj po krocích: cena jedné loďky, cena všech loděk, podíl jednoho kamaráda.",
+  "svit": [
+   "200 korun",
+   "150 korun",
+   "3 loďky"
+  ],
+  "zkus": {
+   "otazka": "Dvě kola stojí na x hodin dohromady 100 + 60x korun. Platí je dva lidé rovným dílem. Kolik zaplatí každý?",
+   "moznosti": [
+    "50 + 60x",
+    "100 + 30x",
+    "50 + 30x"
+   ],
+   "spravna": 2,
+   "ok": "Dělíme oba členy: 100 : 2 = 50 a 60x : 2 = 30x.",
+   "chyba": "Dělit se musí pevná částka i částka za hodiny."
+  }
+ },
+ "VPR_23": {
+  "kam": "Zapiš oba obvody pomocí x a polož je do rovnosti.",
+  "svit": [
+   "o 3 cm delší",
+   "stejný obvod"
+  ],
+  "zkus": {
+   "otazka": "Rovnostranný trojúhelník má stranu x + 2. Jaký má obvod?",
+   "moznosti": [
+    "3x + 6",
+    "3x + 2",
+    "x + 6"
+   ],
+   "spravna": 0,
+   "ok": "Tři stejné strany: 3 · (x + 2) = 3x + 6.",
+   "chyba": "Třemi se násobí celá strana, tedy x i dvojka."
+  }
+ },
+ "VPR_24": {
+  "kam": "Rodinná vstupenka je levnější. Samostatné vstupenky tedy stojí víc než 510 korun.",
+  "svit": [
+   "o 60 korun dražší",
+   "o 50 korun levnější"
+  ],
+  "zkus": {
+   "otazka": "Balíček stojí 90 korun a je o 20 korun levnější než dvě samostatné svačiny. Kolik korun stojí samostatné svačiny dohromady?",
+   "moznosti": [
+    "70",
+    "110",
+    "90"
+   ],
+   "spravna": 1,
+   "ok": "Balíček je levnější, samostatně je to 90 + 20 = 110.",
+   "chyba": "Levnější je balíček, samostatné svačiny proto stojí víc než 90 korun."
+  }
+ },
+ "VPR_25": {
+  "kam": "Porovnej horní a dolní řadu. Obě jsou stejně široké, jednou jsou v nich delší strany, podruhé kratší.",
+  "svit": [
+   "pěti shodných malých obdélníků"
+  ],
+  "zkus": {
+   "otazka": "Dvě stejné tyče mají dohromady stejnou délku jako tři tyče dlouhé 4 cm. Jak dlouhá je jedna z obou stejných tyčí?",
+   "moznosti": [
+    "8 cm",
+    "12 cm",
+    "6 cm"
+   ],
+   "spravna": 2,
+   "ok": "Tři tyče mají 12 cm a polovina je 6 cm.",
+   "chyba": "Nejdřív spočítej délku tří tyčí, potom ji rozděl na dvě."
   }
  }
 }

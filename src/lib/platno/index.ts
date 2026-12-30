@@ -19,7 +19,8 @@ const JE_MOCNINA = /\^|\\sqrt|√|[²³⁴⁵]/;
 export function scenarUlohy(ex: Pick<DBExample, "id" | "tema" | "zadani" | "moznosti" | "image" | "odpoved">): Scenar | null {
   if (ex.tema === "p5_slovni") return scenarSlovniDilky(ex.id);
   if (ex.tema === "vyrazy" && ex.moznosti?.length && !ex.image) return scenarUprav(ex.zadani, ex.odpoved, true);
-  if (ex.moznosti?.length || ex.image) return null;
+  // víc výsledků („40 ; 15 ; 10“): automatické plátno počítá s jedním číslem a vypsalo by i odpovědi na další otázky
+  if (ex.moznosti?.length || ex.image || ex.odpoved.includes(";")) return null;
   if (ex.tema === "slovni_ulohy") return scenarProcent(ex.id, ex.odpoved);
   if (ex.tema === "p5_pocitani") return scenarPoradiOperaci(ex.zadani);
   if (ex.tema === "rovnice") return scenarRovnice(ex.zadani, ex.odpoved);

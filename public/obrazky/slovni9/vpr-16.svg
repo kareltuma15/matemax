@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 170" width="248" height="170" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Obdélníkový záhon se stranami x a x + 3 metrů, kolem něj chodník široký 1 metr</title>
+  <rect width="248" height="170" fill="#ffffff"/>
+  <rect x="16" y="14" width="216" height="142" fill="#C9DDF0" stroke="#0D1B3E" stroke-width="2"/>
+  <rect x="52" y="50" width="144" height="70" fill="#ffffff" stroke="#0D1B3E" stroke-width="2"/>
+  <text x="124" y="113" font-size="15" font-weight="600" fill="#2E6DA4" text-anchor="middle">x + 3</text>
+  <text x="66" y="90" font-size="15" font-weight="600" fill="#2E6DA4" text-anchor="middle">x</text>
+  <text x="124" y="82" font-size="14" font-weight="600" fill="#0D1B3E" text-anchor="middle">záhon</text>
+  <line x1="196" y1="88" x2="232" y2="88" stroke="#2E6DA4" stroke-width="2"/>
+  <line x1="197" y1="82" x2="197" y2="94" stroke="#2E6DA4" stroke-width="2"/>
+  <line x1="231" y1="82" x2="231" y2="94" stroke="#2E6DA4" stroke-width="2"/>
+  <text x="214" y="78" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">1 m</text>
+</svg>

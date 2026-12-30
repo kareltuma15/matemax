@@ -1635,5 +1635,180 @@
    "ok": "Ano: za každou desetikorunu dvě pětikoruny, 3 · 2 = 6.",
    "chyba": "Jedna desetikoruna jsou dvě pětikoruny."
   }
+ },
+ "P5_JET_01": {
+  "kam": "Do 5 hodin chůze se přestávky nepočítají. Přičti je zvlášť.",
+  "svit": [
+   "8:35",
+   "5 hodin",
+   "25 minut",
+   "40 minut"
+  ],
+  "zkus": {
+   "otazka": "Film začal v 17:40 a s desetiminutovou přestávkou trval 1 hodinu 30 minut. V kolik skončil?",
+   "moznosti": [
+    "19:20",
+    "18:70",
+    "19:10"
+   ],
+   "spravna": 2,
+   "ok": "Přestávka je v celkové době už započítaná.",
+   "chyba": "Přičti 1 hodinu a pak 30 minut. Hodina má 60 minut."
+  }
+ },
+ "P5_JET_02": {
+  "kam": "Nakresli si čas jako úsečku a rozděl ji na rozcvičku, skok a běh.",
+  "svit": [
+   "trvá 15 minut",
+   "dvakrát déle"
+  ],
+  "zkus": {
+   "otazka": "Film začal v 18:50 a trval 80 minut. V kolik skončil?",
+   "moznosti": [
+    "20:10",
+    "19:30",
+    "20:30"
+   ],
+   "spravna": 0,
+   "ok": "Hodina je do 19:50 a dalších 20 minut do 20:10.",
+   "chyba": "80 minut je hodina a 20 minut."
+  }
+ },
+ "P5_JET_03": {
+  "kam": "Nakresli si sloupy a počítej mezery mezi nimi, ne sloupy.",
+  "svit": [
+   "Třetí sloup",
+   "sedmý v 10:20"
+  ],
+  "zkus": {
+   "otazka": "Kolik mezer je mezi druhým a pátým sloupem?",
+   "moznosti": [
+    "4",
+    "3",
+    "5"
+   ],
+   "spravna": 1,
+   "ok": "Od druhého ke třetímu, ke čtvrtému a k pátému.",
+   "chyba": "Počítej mezery, ne sloupy."
+  }
+ },
+ "P5_JET_04": {
+  "kam": "Převeď hodiny na minuty, potom porovnávej.",
+  "svit": [
+   "35 minut"
+  ],
+  "zkus": {
+   "otazka": "Kolik minut je 2 a půl hodiny?",
+   "moznosti": [
+    "250",
+    "130",
+    "150"
+   ],
+   "spravna": 2,
+   "ok": "2 · 60 = 120 a půl hodiny je 30.",
+   "chyba": "Hodina má 60 minut, půlhodina 30 minut."
+  }
+ },
+ "P5_JET_05": {
+  "kam": "Začni cenou jednoho metru. Pak hledej, kolik stojí půl metru a čtvrt metru.",
+  "svit": [
+   "Tři metry",
+   "360 korun"
+  ],
+  "zkus": {
+   "otazka": "Metr stuhy stojí 20 korun. Kolik stojí 50 centimetrů?",
+   "moznosti": [
+    "10 korun",
+    "50 korun",
+    "40 korun"
+   ],
+   "spravna": 0,
+   "ok": "50 centimetrů je půl metru a 20 : 2 = 10.",
+   "chyba": "Jakou část metru tvoří 50 centimetrů?"
+  }
+ },
+ "P5_JET_06": {
+  "kam": "Cena dárku se nezměnila. Změnil se jen počet těch, kdo platí.",
+  "svit": [
+   "Osm kamarádů",
+   "Dva z nich"
+  ],
+  "zkus": {
+   "otazka": "Pět dětí si mělo rozdělit bonbony po 4. Jedno odešlo. Kolik dostane každé ze zbylých?",
+   "moznosti": [
+    "4",
+    "5",
+    "6"
+   ],
+   "spravna": 1,
+   "ok": "Bonbonů je 5 · 4 = 20 a 20 : 4 = 5.",
+   "chyba": "Nejdřív spočítej všechny bonbony."
+  }
+ },
+ "P5_JET_07": {
+  "kam": "Nejdřív zjisti cenu pro dítě a spočítej, kolik by rodina zaplatila bez rodinné vstupenky.",
+  "svit": [
+   "dítě platí polovinu",
+   "540 korun"
+  ],
+  "zkus": {
+   "otazka": "Lístek stojí 40 korun, pět lístků v balíčku 170 korun. Kolik korun ušetříš na balíčku?",
+   "moznosti": [
+    "130",
+    "40",
+    "30"
+   ],
+   "spravna": 2,
+   "ok": "Jednotlivě 5 · 40 = 200 a 200 − 170 = 30.",
+   "chyba": "Spočítej pět lístků jednotlivě a porovnej s balíčkem."
+  }
+ },
+ "P5_JET_08": {
+  "kam": "Zkoušej po řadě: jedna pětikoruna, dvě, tři… Kdy zbytek zaplatíš dvoukorunami?",
+  "svit": [
+   "přesně 41 korun"
+  ],
+  "zkus": {
+   "otazka": "Kolik nejméně mincí potřebuješ na 11 korun, když máš jen dvoukoruny a pětikoruny?",
+   "moznosti": [
+    "4",
+    "3",
+    "5"
+   ],
+   "spravna": 0,
+   "ok": "Jedna pětikoruna a tři dvoukoruny: 5 + 6 = 11.",
+   "chyba": "Dvě pětikoruny nejdou, jedna koruna by chyběla."
+  }
+ },
+ "P5_JET_09": {
+  "kam": "Vypiš si všechny dvojice mincí. Dvojice může být i ze dvou stejných mincí.",
+  "svit": [
+   "dvě mince"
+  ],
+  "zkus": {
+   "otazka": "V kapse jsou dvě koruny a dvě pětikoruny. Kolik různých částek můžeš vytáhnout dvěma mincemi?",
+   "moznosti": [
+    "2",
+    "3",
+    "4"
+   ],
+   "spravna": 1,
+   "ok": "Částky 2, 6 a 10 korun.",
+   "chyba": "Vypiš dvojice: dvě koruny, koruna s pětikorunou, dvě pětikoruny."
+  }
+ },
+ "P5_JET_10": {
+  "kam": "V každé rovnosti převeď všechno na stejnou, menší jednotku.",
+  "zkus": {
+   "otazka": "Které číslo patří místo □? 2 m − □ cm = 150 cm",
+   "moznosti": [
+    "148",
+    "350",
+    "50"
+   ],
+   "spravna": 2,
+   "ok": "2 metry jsou 200 centimetrů a 200 − 150 = 50.",
+   "chyba": "Nejdřív převeď metry na centimetry."
+  }
  }
 }

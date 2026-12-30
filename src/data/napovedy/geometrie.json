@@ -275,7 +275,7 @@
  "GEO_047": {
   "kam": "Zkus, jestli platí Pythagorova věta: je součet druhých mocnin dvou kratších stran stejný jako druhá mocnina nejdelší?",
   "svit": [
-   "3, 4, 5"
+   "3 cm, 4 cm a 5 cm"
   ],
   "zkus": {
    "otazka": "Je trojúhelník se stranami 5, 12, 13 pravoúhlý?",
@@ -2010,7 +2010,7 @@
  "GEO_023": {
   "kam": "Pravoúhlý je, když platí Pythagorova věta: součet druhých mocnin dvou kratších stran je stejný jako druhá mocnina nejdelší.",
   "svit": [
-   "6, 8, 10"
+   "délkami stran"
   ],
   "zkus": {
    "otazka": "Je trojúhelník se stranami 4, 5, 6 pravoúhlý?",
@@ -2032,7 +2032,7 @@
  "GEO_024": {
   "kam": "Ověř Pythagorovu větu: je 5² + 7² stejně jako 8²?",
   "svit": [
-   "5, 7, 8"
+   "délkami stran"
   ],
   "zkus": {
    "otazka": "Je trojúhelník se stranami 5, 12, 13 pravoúhlý?",
@@ -2145,8 +2145,8 @@
  "GEO_051": {
   "kam": "Úhlopříčka a dvě strany obdélníku tvoří pravoúhlý trojúhelník. Úhlopříčka je přepona.",
   "svit": [
-   "úhlopříčkou 13 cm",
-   "jednou stranou 5 cm"
+   "úhlopříčku dlouhou 13 cm",
+   "jednu stranu 5 cm"
   ],
   "zkus": {
    "otazka": "Pravoúhlý trojúhelník má přeponu 10 cm a jednu odvěsnu 6 cm. Jak dlouhá je druhá odvěsna?",

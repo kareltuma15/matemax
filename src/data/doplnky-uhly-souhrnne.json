@@ -181,13 +181,25 @@
       "podtema": "mix",
       "obtiznost": 1,
       "zadani": "Obdélník má rozměry 6 cm a 4 cm. Vypočítej jeho obvod a obsah.",
-      "odpoved": "obvod 20 cm, obsah 24 cm²",
+      "odpoved": "20 ; 24",
       "reseni_kroky": [
         "Obvod = 2 · (6 + 4) = 2 · 10 = 20 cm.",
         "Obsah = 6 · 4 = 24 cm²."
       ],
       "cas_sekund": 75,
-      "sm2_interval": 1
+      "sm2_interval": 1,
+      "podulohy": [
+        {
+          "otazka": "Obvod",
+          "odpoved": "20",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "Obsah",
+          "odpoved": "24",
+          "jednotka": "cm²"
+        }
+      ]
     },
     {
       "id": "SOU_L1_03",

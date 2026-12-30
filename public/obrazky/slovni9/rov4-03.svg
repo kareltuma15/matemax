@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 150" width="260" height="150" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Dvoje váhy v rovnováze: dvě koule a krychle váží 700 g, koule a dvě krychle váží 800 g</title>
+  <rect width="260" height="150" fill="#ffffff"/>
+  <line x1="18" y1="46" x2="242" y2="46" stroke="#0D1B3E" stroke-width="2.4"/>
+  <path d="M130 46 L118 66 L142 66 Z" fill="#0D1B3E"/>
+  <circle cx="40" cy="31" r="13" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.6"/>
+  <circle cx="72" cy="31" r="13" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.6"/>
+  <rect x="91" y="18" width="26" height="26" fill="#C9DDF0" stroke="#0D1B3E" stroke-width="1.6"/>
+  <rect x="160" y="14" width="66" height="30" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.6"/>
+  <text x="193" y="34" font-size="15" font-weight="600" fill="#0D1B3E" text-anchor="middle">700 g</text>
+  <line x1="18" y1="118" x2="242" y2="118" stroke="#0D1B3E" stroke-width="2.4"/>
+  <path d="M130 118 L118 138 L142 138 Z" fill="#0D1B3E"/>
+  <circle cx="40" cy="103" r="13" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.6"/>
+  <rect x="59" y="90" width="26" height="26" fill="#C9DDF0" stroke="#0D1B3E" stroke-width="1.6"/>
+  <rect x="91" y="90" width="26" height="26" fill="#C9DDF0" stroke="#0D1B3E" stroke-width="1.6"/>
+  <rect x="160" y="86" width="66" height="30" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.6"/>
+  <text x="193" y="106" font-size="15" font-weight="600" fill="#0D1B3E" text-anchor="middle">800 g</text>
+</svg>

@@ -5300,5 +5300,182 @@
    "ok": "Dělíme 15 : 6.",
    "chyba": "Druhá odmocnina z 36 je 6, pak děl."
   }
+ },
+ "ZLS_01": {
+  "kam": "Začni od konce, od zbylých jablek, a vracej jednotlivé kroky zpátky.",
+  "svit": [
+   "polovinu všech jablek a ještě 2",
+   "polovinu zbytku a ještě 2"
+  ],
+  "zkus": {
+   "otazka": "Eva snědla polovinu bonbonů a ještě 1, zbyly jí 4. Kolik bonbonů měla?",
+   "moznosti": [
+    "10",
+    "9",
+    "8"
+   ],
+   "spravna": 0,
+   "ok": "4 + 1 = 5 je polovina, celkem jich bylo 10.",
+   "chyba": "Vrať nejdřív ten jeden bonbon, teprve potom počítej dvojnásobek."
+  }
+ },
+ "ZLS_02": {
+  "kam": "Zlomky v zadání patří k jednomu sloupci. Převeď je na části celého obdélníku.",
+  "svit": [
+   "tři shodné sloupce",
+   "čtvrtina sloupce"
+  ],
+  "zkus": {
+   "otazka": "Obdélník má tři shodné sloupce a v jednom je vybarvená třetina. Jaká část celého obdélníku to je?",
+   "moznosti": [
+    "1/3",
+    "1/9",
+    "1/6"
+   ],
+   "spravna": 1,
+   "ok": "Třetina ze třetiny je devítina.",
+   "chyba": "Vybarvená je třetina jednoho sloupce, ne celého obdélníku."
+  }
+ },
+ "ZLS_03": {
+  "kam": "Zkus si představit, že jede polovina chlapců i polovina dívek. O kolik by to bylo víc?",
+  "svit": [
+   "třetina chlapců",
+   "polovina dívek"
+  ],
+  "zkus": {
+   "otazka": "O jakou část se liší polovina a třetina stejného celku?",
+   "moznosti": [
+    "o pětinu",
+    "o polovinu",
+    "o šestinu"
+   ],
+   "spravna": 2,
+   "ok": "3/6 − 2/6 = 1/6.",
+   "chyba": "Převeď obě části na šestiny a odečti je."
+  }
+ },
+ "ZLS_04": {
+  "kam": "Třetina jednoho a čtvrtina druhého jsou stejně velké. Vezmi tuhle částku jako jeden díl.",
+  "svit": [
+   "Třetina Petrových peněz",
+   "čtvrtina Janiných peněz"
+  ],
+  "zkus": {
+   "otazka": "Polovina první tyče je stejně dlouhá jako třetina druhé. Kolik takových dílů mají obě tyče dohromady?",
+   "moznosti": [
+    "5",
+    "2",
+    "6"
+   ],
+   "spravna": 0,
+   "ok": "První má 2 díly, druhá 3 díly.",
+   "chyba": "Spočítej díly každé tyče zvlášť a sečti je."
+  }
+ },
+ "ZLS_05": {
+  "kam": "Květiny nezabírají třetinu zahrady, ale třetinu toho, co zbylo po zelenině.",
+  "svit": [
+   "Čtvrtinu zahrady",
+   "třetinu zbytku"
+  ],
+  "zkus": {
+   "otazka": "Z dortu zbyly dvě třetiny a snědla se polovina zbytku. Jaká část celého dortu se snědla?",
+   "moznosti": [
+    "polovina",
+    "třetina",
+    "šestina"
+   ],
+   "spravna": 1,
+   "ok": "Polovina ze dvou třetin je jedna třetina.",
+   "chyba": "Půlí se jen zbylé dvě třetiny, ne celý dort."
+  }
+ },
+ "ZLS_06": {
+  "kam": "U každé věty si řekni, kolik stejných dílů už máš. Pak vypočítej jeden díl.",
+  "zkus": {
+   "otazka": "Číslo zvětšené o svou třetinu je 20. Kolik třetin původního čísla to je?",
+   "moznosti": [
+    "tři",
+    "dvě",
+    "čtyři"
+   ],
+   "spravna": 2,
+   "ok": "Celek jsou tři třetiny a jedna přibyla.",
+   "chyba": "K celku, tedy ke třem třetinám, jedna přibyla."
+  }
+ },
+ "ZLS_07": {
+  "kam": "Jdi odzadu. Nejdřív vrať 10 balonků, potom si uvědom, kolik třetin poledního počtu zůstalo.",
+  "svit": [
+   "čtvrtinu všech balonků",
+   "třetinu zbylých a ještě 10 balonků"
+  ],
+  "zkus": {
+   "otazka": "Po prodeji třetiny balonků jich zbylo 40. Kolik jich bylo na začátku?",
+   "moznosti": [
+    "60",
+    "120",
+    "80"
+   ],
+   "spravna": 0,
+   "ok": "40 jsou dvě třetiny, jedna třetina je 20 a celek 60.",
+   "chyba": "Zbylých 40 balonků jsou dvě třetiny, ne jedna."
+  }
+ },
+ "ZLS_08": {
+  "kam": "Zvýšení se počítá z původní ceny, snížení z nové. Zkus si dosadit cenu 100 korun.",
+  "svit": [
+   "o čtvrtinu",
+   "nové ceny"
+  ],
+  "zkus": {
+   "otazka": "Cena vzrostla ze 60 na 80 korun. Jaká část nové ceny je zdražení?",
+   "moznosti": [
+    "třetina",
+    "čtvrtina",
+    "pětina"
+   ],
+   "spravna": 1,
+   "ok": "20 z 80 je čtvrtina.",
+   "chyba": "Zdražení 20 korun porovnej s novou cenou 80 korun."
+  }
+ },
+ "ZLS_09": {
+  "kam": "Vezmi překrytou část jako jeden díl. V celkové délce se počítá jen jednou.",
+  "svit": [
+   "třetinu délky kratšího",
+   "čtvrtinu délky delšího",
+   "60 cm"
+  ],
+  "zkus": {
+   "otazka": "Dvě prkna dlouhá 5 dm se překrývají o 1 dm. Jak daleko sahají dohromady?",
+   "moznosti": [
+    "10 dm",
+    "11 dm",
+    "9 dm"
+   ],
+   "spravna": 2,
+   "ok": "5 + 5 − 1 = 9, překrytí se počítá jen jednou.",
+   "chyba": "Překrytý kus patří oběma prknům, v součtu by byl dvakrát."
+  }
+ },
+ "ZLS_10": {
+  "kam": "Rozděl si obě sklenice na stejné malé díly. Ve džbánu pak bude nápoj z obou.",
+  "svit": [
+   "třetinu objemu",
+   "ve druhé čtvrtinu"
+  ],
+  "zkus": {
+   "otazka": "Jedna sklenice je celá ze sirupu, druhá stejná je plná vody. Jaká část směsi je sirup?",
+   "moznosti": [
+    "polovina",
+    "celá směs",
+    "čtvrtina"
+   ],
+   "spravna": 0,
+   "ok": "Sirup je jedna sklenice ze dvou.",
+   "chyba": "Celek tvoří obě sklenice dohromady, sirup je jen jedna."
+  }
  }
 }
