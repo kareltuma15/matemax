@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 184" width="240" height="184" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Trojúhelník ABC, body K a L jsou středy stran AC a BC, čtyřúhelník ABLK je vybarvený</title>
+  <rect width="240" height="184" fill="#ffffff"/>
+  <path d="M24 156 L216 156 L84 24 Z" fill="#ffffff" fill-rule="evenodd" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M24 156 L216 156 L150 90 L54 90 Z" fill="#C9DDF0" fill-rule="evenodd" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <text x="13" y="167" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">A</text>
+  <text x="227" y="167" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">B</text>
+  <text x="84" y="16" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">C</text>
+  <text x="42" y="91" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">K</text>
+  <text x="162" y="91" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">L</text>
+</svg>

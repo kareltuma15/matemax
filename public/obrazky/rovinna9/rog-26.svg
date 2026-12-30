@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 218 156" width="218" height="156" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Obdélníkový pozemek rozdělený plotem rovnoběžným s kratší stranou na dvě stejné části</title>
+  <rect width="218" height="156" fill="#ffffff"/>
+  <path d="M10 142 L208 142 L208 10 L10 10 Z" fill="#EAF3FC" fill-rule="evenodd" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M10 142 L109 142 L109 10 L10 10 Z" fill="#C9DDF0" fill-rule="evenodd" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+</svg>

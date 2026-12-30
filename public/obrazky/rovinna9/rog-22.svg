@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 176" width="236" height="176" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Obdélník ABCD, body E a F jsou středy stran BC a CD, trojúhelník AEF je vybarvený</title>
+  <rect width="236" height="176" fill="#ffffff"/>
+  <path d="M22 150 L214 150 L214 22 L22 22 Z" fill="#ffffff" fill-rule="evenodd" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M22 150 L214 86 L118 22 Z" fill="#C9DDF0" fill-rule="evenodd" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <text x="118" y="171" font-size="15" font-weight="600" fill="#2E6DA4" text-anchor="middle">12 cm</text>
+  <text x="11" y="161" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">A</text>
+  <text x="225" y="161" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">B</text>
+  <text x="225" y="21" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">C</text>
+  <text x="11" y="21" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">D</text>
+  <text x="225" y="91" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">E</text>
+  <text x="118" y="14" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">F</text>
+</svg>
