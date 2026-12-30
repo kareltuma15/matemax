@@ -1,5 +1,6 @@
 // 5. třída: 80 testových úloh ze všech osmi okruhů (leden 2027). Úroveň a stavba podle skutečných testů CERMAT 2022–2026, zadání i čísla jsou vlastní.
-// Bez dělení dvojciferným číslem, dělitelnosti, zbytku, kruhových diagramů a převodů přes víc jednotek.
+// Rozsah podle oficiálních požadavků CERMATu 2026/2027 pro osmiletá gymnázia: bez dělení dvojciferným číslem, společného násobku, krácení zlomků,
+// kruhových a obrázkových grafů, decimetrů, tun a pojmu průměr; hlídá to regulární výraz slovo.
 // Spuštění: node scripts/build-5-testove-2027-01.mjs          … jen kontrola a obrázky
 //           node scripts/build-5-testove-2027-01.mjs nahled   … přidá dávku ke schválení na /nahled
 //           node scripts/build-5-testove-2027-01.mjs zapis    … do databáze i s nápovědami (až po schválení)
@@ -14,7 +15,7 @@ import { rysovani } from "./varka-5-2027-01/rysovani.mjs";
 const DB = "src/data/databaze-5.json", rezim = process.argv[2], zapisNapoved = {};
 const zname = new Set(JSON.parse(fs.readFileSync(DB, "utf8")).examples.map((e) => e.id));
 let chyb = 0; const zle = (id, co) => { chyb++; console.log("CHYBA", id, co); };
-const slovo = /dělitel|zbytek po dělení|kruhov|Thales|π|procent/i;
+const slovo = /dělitel|zbytek po dělení|kruhov|obrázkový graf|Thales|π|procent|průměr|základním tvaru|zároveň odje|odjedou oba|decimetr|\bdm\b|\btun[ay]?\b/i;
 export const ulohy = [...Object.values(sady).flatMap((s) => s.out), ...rysovani];
 for (const e of ulohy) {
   if (rezim !== "zapis" && zname.has(e.id)) zle(e.id, "id už v databázi je");

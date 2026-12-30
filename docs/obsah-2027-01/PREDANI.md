@@ -10,6 +10,9 @@
 - Náhled: `docs/obsah-2027-01/nahled-3-paty.html` (vytváří `node scripts/nahled-5-html-2027-01.mjs`), v appce `/nahled`.
 - Úlohy: `scripts/varka-5-2027-01/`, obrázky `public/obrazky/testove5/`.
 - Kontrola: `node scripts/build-5-testove-2027-01.mjs`, dávka na /nahled: totéž s `nahled`, zápis do databáze: totéž s `zapis`.
+- **Oprava 30. 12. (Karel: „Oprav a pošli náhled“):** po porovnání s oficiálními požadavky 2027 a s celými texty 18 skutečných testů je 33 úloh z 80 změněných: 6 opravených (mimo požadavky 2027), 27 nových (mimo požadavky, bez obdoby v testech nebo moc podobné konkrétní úloze). Seznam s důvody je v `ZMENY` ve skriptu náhledu, v náhledu jsou první.
+- Stejný typ jako konkrétní skutečná úloha, ale jiný příběh a čísla (záměrně ponecháno): SLT_01, SLT_14, SLT_16, POT_07, JET_01, JET_09, OBT_06, TET_01, GRT_02, RYT_08.
+- Ostrá databáze 5. třídy zatím nebyla proti požadavkům 2027 ručně prošlá (dm, základní tvar, obrázkové grafy, dokreslování souměrnosti, dělení dvojciferným).
 - Počty: slovní 18, počítání 10, jednotky 10, zlomky 12, obsah 10, tělesa 6, grafy a řady 6, rýsování 8.
 
 ### Po schválení
@@ -21,7 +24,7 @@
 
 ### Co je ověřené
 
-- Várka pro 5. třídu: 110 kontrol v generátoru, druhý nezávislý přepočet 43 úloh, 1 329 zkoušek čtení odpovědí, všech 80 karet v prohlížeči na 320 px světle i tmavě (správná odpověď uznána, špatná ne, nic nepřetéká). U rýsování se v kartě ověřilo zobrazení, sestrojitelnost hlídá generátor. Zápis do databáze se zkouší až po schválení.
+- Várka pro 5. třídu: 134 kontrol v generátoru, změněné počítané úlohy (27) přepočítané druhým způsobem, všech 33 změněných karet v prohlížeči na 320 px světle i tmavě (správná odpověď uznána, u počítaných i špatná odmítnuta, nic nepřetéká). Šest změněných rýsovacích úloh se v kartě opravdu vyrýsovalo nástroji. Nezměněných 47 prošlo stejnou kontrolou karet dřív, u dvou rýsovacích jen zobrazení. Zápis do databáze se zkouší až po schválení.
 - 9. třída (zapsaný stav): audity, `tsc`, `eslint`, build. Celá e2e: 1 492 prošlo, 19 selhalo, 7 se nespustilo, 224 přeskočeno. Opakování těch 26 na čerstvém serveru: 25 prošlo, combo (pozdní bublina Hexíka) prošlo až samostatně, 5× z 5.
 - Pozor: během běhu celé sady nepouštět druhý Playwright bez vlastního `--output`, smaže první sadě záznamy. E2E nepouštět proti `next start`: v ostrém režimu appka zapisuje návštěvy do databáze.
 
