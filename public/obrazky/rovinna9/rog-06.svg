@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 192" width="236" height="192" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Dva svislé sloupy vysoké 9 m a 4 m, 12 m od sebe, jejich vrcholy spojuje lano</title>
+  <rect width="236" height="192" fill="#ffffff"/>
+  <line x1="9.2" y1="166" x2="226.8" y2="166" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="22" y1="166" x2="22" y2="22" stroke="#0D1B3E" stroke-width="5"/>
+  <line x1="214" y1="166" x2="214" y2="102" stroke="#0D1B3E" stroke-width="5"/>
+  <line x1="22" y1="22" x2="214" y2="102" stroke="#2E6DA4" stroke-width="2.5"/>
+  <text x="46" y="99" font-size="15" font-weight="600" fill="#2E6DA4" text-anchor="middle">9 m</text>
+  <text x="190" y="139" font-size="15" font-weight="600" fill="#2E6DA4" text-anchor="middle">4 m</text>
+  <text x="118" y="187" font-size="15" font-weight="600" fill="#2E6DA4" text-anchor="middle">12 m</text>
+</svg>

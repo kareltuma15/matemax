@@ -7,6 +7,7 @@
 import { supabaseAdmin } from "../supabase-admin";
 import { pragueDateStr } from "../date";
 import type { Aktivita, Zak } from "./typy";
+import { nazevPlatby } from "./nakupy";
 
 export type ObdobiDomu = "30" | "7" | "tyden" | "dnes";
 export const OBDOBI_DOMU: { id: ObdobiDomu; nazev: string }[] = [
@@ -132,8 +133,9 @@ export async function nactiFeed(zaci: Zak[], jm: (id: string) => string, demo: b
   for (const e of ev.data ?? []) {
     const u = e.user_id as string | null, castka = Math.round(Number((e.properties as { castka?: number } | null)?.castka ?? 0) / 100);
     if (e.event_name === "diagnostic_completed") { if (u && ids.has(u)) out.push({ cas: e.created_at as string, typ: "diagnostika", titulek: `Diagnostika hotová: ${jm(u)}`, text: `${tr(u)}. tř.`, href: `/admin/novy/zaci/${u}`, userId: u }); continue; }
-    const nazev = e.event_name === "pas_zaplacen" ? "Pas do přijímaček" : e.event_name === "online_test_zaplacen" ? "Online test" : e.event_name === "charge_refunded" ? "Vrácená platba" : "Platba Premium";
-    out.push({ cas: e.created_at as string, typ: "platba", titulek: `${nazev} ${castka ? `${castka.toLocaleString("cs-CZ")} Kč` : ""}`.trim(), text: u && ids.has(u) ? jm(u) : "", href: "/admin/novy/rust?tab=penize" });
+    const co = `${nazevPlatby(e.event_name as string, e.properties as { duvod?: string } | null)}${castka ? ` · ${castka.toLocaleString("cs-CZ")} Kč` : ""}`;
+    const znamy = u && ids.has(u);
+    out.push({ cas: e.created_at as string, typ: "platba", titulek: znamy ? `${e.event_name === "charge_refunded" ? "Vráceno" : "Nákup"}: ${jm(u)}` : co, text: znamy ? `${tr(u)}. tř. · ${co}` : "", href: znamy ? `/admin/novy/zaci/${u}` : "/admin/novy/rust?tab=penize", userId: znamy ? u : undefined });
   }
   for (const p of prihl.data ?? []) out.push({ cas: p.enrolled_at as string, typ: "test", titulek: "Přihláška na online test", text: (p.osloveni as string | null) ?? (ids.has(p.user_id as string) ? jm(p.user_id as string) : ""), href: "/admin/testy/online" });
   for (const s of odev.data ?? []) out.push({ cas: s.submitted_at as string, typ: "test", titulek: "Odevzdaný arch z online testu", text: `${((s.arch_soubory as unknown[] | null) ?? []).length} souborů`, href: "/admin/testy/online" });

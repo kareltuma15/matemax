@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 234.21 114" width="234.21" height="114" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Rovnoběžník ABCD se stranami 12 cm a 8 cm a výškou 6 cm na delší stranu</title>
+  <rect width="234.21" height="114" fill="#ffffff"/>
+  <path d="M22 88 L154 88 L212.21 22 L80.21 22 Z" fill="#EAF3FC" fill-rule="evenodd" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <line x1="80.21" y1="22" x2="80.21" y2="88" stroke="#0D1B3E" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M90.21 88 L90.21 78 L80.21 78" fill="none" stroke="#0D1B3E" stroke-width="1.4"/>
+  <text x="88" y="109" font-size="15" font-weight="600" fill="#2E6DA4" text-anchor="middle">12 cm</text>
+  <text x="202.6" y="77.2" font-size="15" font-weight="600" fill="#2E6DA4" text-anchor="middle">8 cm</text>
+  <text x="104.21" y="60" font-size="15" font-weight="600" fill="#2E6DA4" text-anchor="middle">6 cm</text>
+  <text x="11" y="99" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">A</text>
+  <text x="163" y="103" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">B</text>
+  <text x="223.21" y="23" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">C</text>
+  <text x="71.21" y="19" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">D</text>
+</svg>

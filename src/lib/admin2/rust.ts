@@ -90,7 +90,7 @@ export function zdroje(ud: Udalost[], zaci: Zak[], kampane: Record<string, strin
   // Návštěva = první zobrazená stránka anonymního člověka za den (funguje i pro data před příznakem „vstup“ z 26. 11.)
   const videno = new Set<string>();
   for (const u of ud) if (u.event_name === "page_viewed") { const o = osoba(u); if (o && o.startsWith("v:") && !videno.has(o)) { videno.add(o); get(zdroj(u)).nav.add(o); } }
-  for (const z of zaci) { const d = denZ(z.registrace); if (d < od || d > doo) continue; const x = get(z.zdroj ?? "přímo"); x.registrace++; x.zaciIds.push(z.id); if (aktivovan(z)) x.aktivovani++; if (z.premium === "stripe") x.platici++; }
+  for (const z of zaci) { const d = denZ(z.registrace); if (d < od || d > doo) continue; const x = get(z.zdroj ?? "přímo"); x.registrace++; x.zaciIds.push(z.id); if (aktivovan(z)) x.aktivovani++; if (z.premium === "stripe" || z.premium === "pas") x.platici++; }
   for (const [raw, castka] of utrata) { const x = get(raw); x.utrata = (x.utrata ?? 0) + castka; }
   return [...m.values()].filter((x) => x.nazev !== "Návrat z platby").map(({ nav, ...x }) => ({ ...x, navstevy: nav.size })).sort((a, b) => b.navstevy + b.registrace * 10 - (a.navstevy + a.registrace * 10));
 }

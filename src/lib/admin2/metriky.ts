@@ -95,7 +95,7 @@ export function lideMetriky(id: MetrikaId, zaci: Zak[], dny: DnyAktivity, od: st
       return { lide: novi.filter(aktivovan).map((z) => z.id), zaklad: novi.map((z) => z.id) };
     }
     case "platici":
-      return { lide: zaci.filter((z) => z.premium === "stripe").map((z) => z.id), zaklad: zaci.map((z) => z.id) };
+      return { lide: zaci.filter((z) => z.premium === "stripe" || z.premium === "pas").map((z) => z.id), zaklad: zaci.map((z) => z.id) };
     case "testy": {
       const s = zaci.filter((z) => z.propojeno_vysledky);
       return { lide: s.filter((z) => { const d = denZ(z.propojeno_vysledky!); return d >= od && d <= doo; }).map((z) => z.id), zaklad: s.map((z) => z.id) };
@@ -107,7 +107,7 @@ export const DEFINICE: Record<MetrikaId, { nazev: string; definice: string }> = 
   pravidelni: { nazev: "Pravidelní", definice: "Severka: žáci, kteří za 7 dní končících posledním dnem období trénovali aspoň 3 různé dny. Trénoval = dokončil trénink, test nebo diagnostiku. Bez testovacích účtů a admina. Měří se od 26. 5. 2026." },
   novi: { nazev: "Noví žáci", definice: "Žáci s registrací v období (pražský den). Bez testovacích účtů a admina." },
   aktivovani: { nazev: "Aktivace", definice: "Z nových žáků v období ti, kdo do 24 h od registrace udělali diagnostiku i první trénink." },
-  platici: { nazev: "Platí", definice: "Žáci s aktivním předplatným Premium přes Stripe (stav teď). Měsíční příjem = počet × 99 Kč. Ruční Premium se nepočítá." },
+  platici: { nazev: "Platí", definice: "Žáci, kteří za Premium zaplatili (stav teď): měsíční předplatné přes Stripe nebo Pas do přijímaček. Měsíční příjem = předplatné × 99 Kč, Pas je jedna platba. Ruční Premium se nepočítá." },
   testy: { nazev: "Z testů s účtem", definice: "Žáci, kteří v období propojili účet s Vyhodnocením testů nanečisto (Mám kód z testu). Kolik žáků bylo na testech celkem, appka zatím neví." },
 };
 
@@ -126,7 +126,7 @@ export function dlazdice(zaci: Zak[], dny: DnyAktivity, f: Filtry): Dlazdice[] {
       pred: id === "platici" ? null : pred.lide.length,
       zaklad: id === "aktivovani" || id === "novi" ? ted.zaklad.length : ted.lide.length,
       graf: graf(id), lide: ted.lide,
-      pozn: id === "platici" ? `${(ted.lide.length * CENA_PREMIUM).toLocaleString("cs-CZ")} Kč měsíčně` : id === "aktivovani" && pred.zaklad.length ? `minule ${pred.lide.length} z ${pred.zaklad.length}` : undefined,
+      pozn: id === "platici" ? `${zf.filter((z) => z.premium === "stripe").length} měsíčně, ${zf.filter((z) => z.premium === "pas").length} Pas` : id === "aktivovani" && pred.zaklad.length ? `minule ${pred.lide.length} z ${pred.zaklad.length}` : undefined,
     });
   }
   return out;
@@ -158,7 +158,7 @@ export function shrnutiZaka(z: Zak, zdrojNazev: string, nejslabsi: { nazev: stri
   casti.push(z.diagnostika ? "diagnostika hotová" : "bez diagnostiky");
   casti.push(z.dny_celkem ? `${z.dny_celkem} ${z.dny_celkem === 1 ? "den" : z.dny_celkem <= 4 ? "dny" : "dní"} s tréninkem` : "zatím netrénoval");
   if (nejslabsi && nejslabsi.n >= 10) casti.push(`nejslabší téma ${nejslabsi.nazev.toLowerCase()} (${nejslabsi.pct} %, ${nejslabsi.n} odpovědí)`);
-  if (z.premium !== "zdarma") casti.push(z.premium === "stripe" ? "platí Premium" : z.premium === "rucne" ? "má ručně udělené Premium" : "zkouší Premium");
+  if (z.premium !== "zdarma") casti.push(z.premium === "stripe" ? "platí Premium" : z.premium === "pas" ? "má Pas do přijímaček" : z.premium === "rucne" ? "má ručně udělené Premium" : "zkouší Premium");
   return casti.join(", ") + ".";
 }
 

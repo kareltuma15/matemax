@@ -7,16 +7,20 @@ import { cache } from "react";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { demoZpravy, DRUHY_SCHRANKY } from "./zpravy";
 import type { Kontext } from "./data";
+import type { Zak } from "./typy";
+import { zobraz, type pseudonymy } from "./sdileni";
+import { UDALOSTI_PLATEB, nazevPlatby } from "./nakupy";
 
 export interface Upozorneni { id: string; typ: "zprava" | "platba" | "chyba" | "system" | "zak"; text: string; href: string; cas: string; nove: boolean }
 
 const H = 3600000;
 
-export const nactiUpozorneni = cache(async (k: Kontext, zaci: { id: string; registrace: string; trida: number }[]): Promise<Upozorneni[]> => {
+export const nactiUpozorneni = cache(async (k: Kontext, zaci: Zak[], ps: ReturnType<typeof pseudonymy>): Promise<Upozorneni[]> => {
   const ted = Date.now();
   const od = new Date(ted - 7 * 24 * H).toISOString();
   const out: Omit<Upozorneni, "nove">[] = [];
   let precteno: string | null = null;
+  const kdo = (id: string | null) => { const x = id ? zaci.find((z) => z.id === id) : undefined; return x ? { jmeno: zobraz(x, k.sdileni, ps).jmeno, href: `/admin/novy/zaci/${x.id}` } : null; };
 
   if (k.demo || !supabaseAdmin) {
     for (const p of demoZpravy().schranka.filter((x) => x.stav === "nove")) out.push({ id: `s${p.id}`, typ: "zprava", text: `${DRUHY_SCHRANKY[p.druh]} ve Schránce`, href: "/admin/novy/zpravy", cas: p.created_at });
@@ -27,16 +31,17 @@ export const nactiUpozorneni = cache(async (k: Kontext, zaci: { id: string; regi
     const tichy = <T,>(p: PromiseLike<{ data: T[] | null }>) => Promise.resolve(p).then((r) => r.data ?? []).catch(() => [] as T[]);
     const [schranka, platby, chyby, crony, webhooky, nast] = await Promise.all([
       tichy(db.from("schranka").select("id, druh, created_at").eq("stav", "nove").gte("created_at", od).order("created_at", { ascending: false }).limit(20)),
-      tichy(db.from("analytics_events").select("id, event_name, properties, created_at").in("event_name", ["invoice_paid", "charge_refunded", "premium_purchased", "pas_zaplacen"]).gte("created_at", od).order("created_at", { ascending: false }).limit(20)),
+      tichy(db.from("analytics_events").select("id, user_id, event_name, properties, created_at").in("event_name", UDALOSTI_PLATEB).gte("created_at", od).order("created_at", { ascending: false }).limit(20)),
       tichy(db.from("chyby").select("otisk, zprava, cas").gte("cas", new Date(ted - 24 * H).toISOString()).order("cas", { ascending: false }).limit(500)),
       tichy(db.from("behy_cronu").select("id, uloha, zacatek").eq("ok", false).gte("zacatek", od).order("zacatek", { ascending: false }).limit(10)),
       tichy(db.from("webhooky").select("id, zdroj, typ, prijato_at").eq("stav", "chyba").gte("prijato_at", od).order("prijato_at", { ascending: false }).limit(10)),
       tichy(db.from("admin_nastaveni").select("hodnota").eq("klic", "upozorneni_precteno").limit(1)),
     ]);
     for (const p of schranka as { id: number; druh: keyof typeof DRUHY_SCHRANKY; created_at: string }[]) out.push({ id: `s${p.id}`, typ: "zprava", text: `${DRUHY_SCHRANKY[p.druh] ?? "Zpráva"} ve Schránce`, href: "/admin/novy/zpravy", cas: p.created_at });
-    for (const p of platby as { id: number; event_name: string; properties: Record<string, unknown> | null; created_at: string }[]) {
+    for (const p of platby as { id: number; user_id: string | null; event_name: string; properties: Record<string, unknown> | null; created_at: string }[]) {
       const castka = Number(p.properties?.castka ?? 0) / 100;
-      out.push({ id: `p${p.id}`, typ: "platba", text: p.event_name === "charge_refunded" ? `Vrácená platba${castka ? ` (${castka.toLocaleString("cs-CZ")} Kč)` : ""}` : p.event_name === "pas_zaplacen" ? `Pas do přijímaček${castka ? ` (${castka.toLocaleString("cs-CZ")} Kč)` : ""}` : p.event_name === "invoice_paid" ? `Zaplacená faktura${castka ? ` (${castka.toLocaleString("cs-CZ")} Kč)` : ""}` : "Nové předplatné Premium", href: "/admin/novy/zaci?segment=premium", cas: p.created_at });
+      const z = kdo(p.user_id);
+      out.push({ id: `p${p.id}`, typ: "platba", text: `${z ? `${z.jmeno}: ` : ""}${nazevPlatby(p.event_name, p.properties)}${castka ? ` (${castka.toLocaleString("cs-CZ")} Kč)` : ""}`, href: z?.href ?? "/admin/novy/rust?tab=penize", cas: p.created_at });
     }
     const podleOtisku = new Map<string, { n: number; zprava: string; cas: string }>();
     for (const c of chyby as { otisk: string; zprava: string; cas: string }[]) { const x = podleOtisku.get(c.otisk); if (x) x.n++; else podleOtisku.set(c.otisk, { n: 1, zprava: c.zprava, cas: c.cas }); }

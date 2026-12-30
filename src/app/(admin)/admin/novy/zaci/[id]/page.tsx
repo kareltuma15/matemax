@@ -85,7 +85,7 @@ export default async function KartaZaka({ params, searchParams }: { params: P; s
       { nazev: "Návrat 2. den", kdy: zak.vratil_2den ? `${posunDen(regDen, 1)}T12:00:00Z` : null, ok: zak.vratil_2den, pozn: !zak.vratil_2den && dnyMezi(regDen, dnes) >= 2 ? `nevrátil se${zak.posledni_aktivita && zak.posledni_aktivita > posunDen(regDen, 1) ? `, další trénink ${new Date(zak.posledni_aktivita + "T12:00:00").toLocaleDateString("cs-CZ")}` : ""}` : undefined },
       { nazev: "3 dny v týdnu", kdy: tri ? `${tri}T12:00:00Z` : null, ok: !!tri, pozn: tri ? undefined : `zatím ${zak.dny_7} za posledních 7 dní` },
       { nazev: "Stránka Premium", kdy: osa.premiumVidel, ok: !!osa.premiumVidel },
-      { nazev: "Platba", kdy: null, ok: zak.premium === "stripe", pozn: zak.premium === "stripe" ? "platí přes Stripe" : undefined },
+      { nazev: "Platba", kdy: null, ok: zak.premium === "stripe" || zak.premium === "pas", pozn: zak.premium === "stripe" ? "platí přes Stripe" : zak.premium === "pas" ? "Pas do přijímaček" : undefined },
     ];
     const nejblizsiTyp = typeof sp.typ === "string" ? (sp.typ as TypUdalosti) : "";
     const vyber = zak;

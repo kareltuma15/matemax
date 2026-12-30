@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 220" width="244" height="220" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Trojúhelník ABC s výškou CP, úseky AP = 5 cm a PB = 9 cm, výška 12 cm</title>
+  <rect width="244" height="220" fill="#ffffff"/>
+  <path d="M24 192 L220 192 L94 24 Z" fill="#EAF3FC" fill-rule="evenodd" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <line x1="94" y1="24" x2="94" y2="192" stroke="#0D1B3E" stroke-width="2"/>
+  <path d="M104 192 L104 182 L94 182" fill="none" stroke="#0D1B3E" stroke-width="1.4"/>
+  <text x="59" y="213" font-size="15" font-weight="600" fill="#2E6DA4" text-anchor="middle">5 cm</text>
+  <text x="157" y="213" font-size="15" font-weight="600" fill="#2E6DA4" text-anchor="middle">9 cm</text>
+  <text x="121" y="113" font-size="15" font-weight="600" fill="#2E6DA4" text-anchor="middle">12 cm</text>
+  <text x="13" y="203" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">A</text>
+  <text x="231" y="203" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">B</text>
+  <text x="94" y="16" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">C</text>
+  <text x="94" y="210" font-size="15" font-weight="700" fill="#0D1B3E" text-anchor="middle">P</text>
+</svg>

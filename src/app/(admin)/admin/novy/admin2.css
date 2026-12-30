@@ -285,3 +285,45 @@ a.a2-krok:hover { border-color: var(--a-akcent); }
 @media (min-width: 1280px) { .a2-andl.a2-andl6 { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 /* Dlouhý čip (např. název segmentu) se na úzkém telefonu zalomí místo přetečení (320 px) */
 .a2-cipy .a2-cip { max-width: 100%; white-space: normal; text-align: left; }
+
+/* Žáci (přestavba 30. 12. 2026): skupiny podle Premium nahoře, na telefonu řádky místo tabulky */
+.a2-stitek.pas { background: #FDE9C3; color: #7A4A00; }
+.a2-skupiny { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 700px) { .a2-skupiny { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); } }
+.a2-skupiny a { display: flex; align-items: baseline; gap: 6px; min-height: 48px; padding: 11px 10px; border-radius: 12px; background: var(--a-plocha); border: 1px solid var(--a-linka); min-width: 0; }
+.a2-skupiny a:hover { border-color: var(--a-akcent); }
+.a2-skupiny b { font-size: 18px; font-weight: 900; }
+.a2-skupiny span { font-size: 12.5px; font-weight: 700; color: var(--a-tlum); }
+.a2-skupiny a[data-druh="pas"] b { color: var(--a-pozor); } .a2-skupiny a[data-druh="stripe"] b { color: var(--a-ok); }
+.a2-skupiny a[aria-current="true"] { background: var(--a-akcent-slaby); border-color: var(--a-akcent); box-shadow: inset 0 0 0 1px var(--a-akcent); }
+.a2-skupiny a[aria-current="true"] span { color: var(--a-text); }
+.a2-dalsi > summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; font-size: 13.5px; }
+.a2-dalsi > summary::-webkit-details-marker { display: none; }
+.a2-dalsi[open] > summary { margin-bottom: 10px; }
+.a2-dalsi .a2-cipy + .a2-cipy { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--a-linka); }
+.a2-odkazradek { flex-direction: row !important; align-items: center; justify-content: space-between; }
+.a2-odkazradek:hover { border-color: var(--a-akcent); }
+.a2-seznamzaku .prem .a2-s { display: block; white-space: nowrap; font-size: 12px; }
+.a2-jenmobil { display: none; }
+@media (max-width: 699px) {
+  .a2-jenmobil { display: inline-flex; } .a2-jendesktop { display: none; }
+  [data-testid="a2-nakupy"] .a2-akt:nth-of-type(n+3) { display: none; } /* na telefonu dva nákupy, ať jsou hned pod tím grafy */
+  .a2-vyberlista { display: none; } .a2-vyberlista.zap { display: flex; }
+  .a2-seznamzaku { overflow: visible; }
+  .a2-seznamzaku table, .a2-seznamzaku tbody { display: block; min-width: 0; }
+  .a2-seznamzaku thead, .a2-seznamzaku .jendesk { display: none; }
+  .a2-seznamzaku tr { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "jm prem" "stav nap" "akt akt"; gap: 6px 10px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--a-linka); }
+  .a2-seznamzaku tbody tr:last-child { border-bottom: 0; }
+  .a2-seznamzaku td { display: block; padding: 0; border: 0; background: none !important; box-shadow: none !important; }
+  .a2-seznamzaku .lepi { display: none; }
+  .a2-seznamzaku .lepi2 { grid-area: jm; position: static; min-width: 0; max-width: none; font-size: 16px; }
+  .a2-seznamzaku .lepi2 a::after { content: ""; position: absolute; inset: 0; } /* klepnout jde na celý řádek */
+  .a2-seznamzaku .prem { grid-area: prem; text-align: right; }
+  .a2-seznamzaku .stav { grid-area: stav; }
+  .a2-seznamzaku .nap { grid-area: nap; font-size: 13px; color: var(--a-tlum); }
+  .a2-seznamzaku .akt { grid-area: akt; }
+  .a2-seznamzaku .a2-akt4 { display: flex; } .a2-seznamzaku .a2-akt4 i { flex: 1; width: auto; height: 8px; }
+  .a2-seznamzaku.vybirani tr { grid-template-columns: 32px minmax(0, 1fr) auto; grid-template-areas: "vyb jm prem" "vyb stav nap" "vyb akt akt"; }
+  .a2-seznamzaku.vybirani .lepi { display: block; grid-area: vyb; position: relative; z-index: 2; left: auto; width: auto; }
+}
+@media (prefers-color-scheme: dark) { .a2-stitek.pas { background: #4A3510; color: #FFD58A; } }

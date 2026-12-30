@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168.25 172.25" width="168.25" height="172.25" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Čtverec s vyznačenou úhlopříčkou a obsahem 18 cm²</title>
+  <rect width="168.25" height="172.25" fill="#ffffff"/>
+  <path d="M12 156.25 L156.25 156.25 L156.25 12 L12 12 Z" fill="#EAF3FC" fill-rule="evenodd" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <line x1="12" y1="156.25" x2="156.25" y2="12" stroke="#2E6DA4" stroke-width="2.5"/>
+  <text x="74.23" y="79.23" font-size="15" font-weight="600" fill="#2E6DA4" text-anchor="middle">?</text>
+  <text x="84.12" y="125.19" font-size="15" font-weight="600" fill="#0D1B3E" text-anchor="middle">18 cm²</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 194" width="244" height="194" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Kosočtverec se stranou 15 cm a kratší úhlopříčkou 18 cm</title>
+  <rect width="244" height="194" fill="#ffffff"/>
+  <path d="M230 95 L122 14 L14 95 L122 176 Z" fill="#EAF3FC" fill-rule="evenodd" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <line x1="230" y1="95" x2="14" y2="95" stroke="#0D1B3E" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="122" y1="14" x2="122" y2="176" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M132 95 L132 85 L122 85" fill="none" stroke="#0D1B3E" stroke-width="1.4"/>
+  <text x="191.6" y="38.7" font-size="15" font-weight="600" fill="#2E6DA4" text-anchor="middle">15 cm</text>
+  <text x="96" y="122.5" font-size="15" font-weight="600" fill="#2E6DA4" text-anchor="middle">18 cm</text>
+</svg>
