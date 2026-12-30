@@ -24,7 +24,7 @@ const NAZVY_AKCI: Record<string, string> = {
   testovaci_zmeneno: "změnil testovací účet", utrata_zapsana: "zapsal útratu za reklamu", poznamka_zapsana: "zapsal poznámku do grafu", email_odeslan_rucne: "poslal e-mail",
   export_ucty: "exportoval data", doporuceni_zmeneno: "vyřídil doporučení", ukol_zmenen: "upravil úkol", poznamka_zaka: "zapsal poznámku k žákovi", stitek_zmenen: "změnil štítky",
   nastaveni_zmeneno: "změnil nastavení", trida_zmenena: "změnil třídu", zebricek_zmenen: "upravil žebříček", reset_hesla_odeslan: "poslal odkaz na heslo", ucet_deaktivovan: "deaktivoval účet", ucet_smazan: "smazal účet", hodnoceni_ulozeno: "uložil hodnocení testu",
-  schranka_zmenena: "vyřídil položku Schránky", hromadne_odeslano: "hromadně odeslal e-mail", kolecko_dokonceno: "prošel večerní kolečko",
+  schranka_zmenena: "vyřídil položku Schránky", hromadne_odeslano: "hromadně odeslal e-mail", kolecko_dokonceno: "prošel večerní kolečko", test_zmenen: "změnil online test",
 };
 
 export default async function Nastaveni() {

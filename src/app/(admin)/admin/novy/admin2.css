@@ -327,3 +327,27 @@ a.a2-krok:hover { border-color: var(--a-akcent); }
   .a2-seznamzaku.vybirani .lepi { display: block; grid-area: vyb; position: relative; z-index: 2; left: auto; width: auto; }
 }
 @media (prefers-color-scheme: dark) { .a2-stitek.pas { background: #4A3510; color: #FFD58A; } }
+
+/* Druhé kolo (návrh schválený 30. 12. 2026): řádky s ikonou a rozbalením, formulář termínu */
+.a2-seznam { background: var(--a-plocha); border: 1px solid var(--a-linka); border-radius: 14px; overflow: hidden; }
+.a2-seznam > * + * { border-top: 1px solid var(--a-linka); }
+.a2-rada { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 58px; padding: 9px 14px; width: 100%; color: var(--a-text); text-align: left; }
+.a2-rada:hover { background: var(--a-bg); }
+.a2-rada:focus-visible { outline: 2px solid var(--a-akcent); outline-offset: -2px; }
+.a2-rada b { display: block; font-size: 15px; line-height: 1.3; overflow-wrap: anywhere; }
+.a2-rada .a2-s { display: block; }
+.a2-rada .v { display: inline-flex; align-items: center; gap: 6px; text-align: right; }
+.a2-rada .v .a2-graf { width: 72px; }
+.a2-rada-ik { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--a-akcent-slaby); color: var(--a-akcent); }
+.a2-rada-ik.ok { background: var(--a-ok-slaby); color: var(--a-ok); } .a2-rada-ik.pozor { background: var(--a-pozor-slaby); color: var(--a-pozor); } .a2-rada-ik.spatne { background: var(--a-spatne-slaby); color: var(--a-spatne); }
+.a2-rada .sip { color: var(--a-slaby); display: inline-flex; transition: transform .18s; }
+.a2-rozbal > summary { list-style: none; cursor: pointer; } .a2-rozbal > summary::-webkit-details-marker { display: none; }
+.a2-rozbal[open] > summary .sip { transform: rotate(90deg); }
+.a2-rozbal-obsah { padding: 4px 14px 14px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+@media (prefers-reduced-motion: reduce) { .a2-rada .sip { transition: none; } }
+.a2-h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0; font-size: 16px; font-weight: 800; }
+.a2-h3 a, .a2-h3 button { font: inherit; font-size: 13.5px; font-weight: 700; color: var(--a-modra); background: none; border: 0; padding: 0; min-height: 32px; display: inline-flex; align-items: center; cursor: pointer; }
+.a2-h3 > .a2-s { font-weight: 500; }
+.a2 input[type="time"] { font: inherit; font-size: 15px; min-height: 44px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--a-linka); background: var(--a-plocha); color: var(--a-text); width: 100%; box-sizing: border-box; }
+.a2-pole2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.a2-tlacitka { display: flex; flex-wrap: wrap; gap: 8px; } .a2-tlacitka > .a2-btn { flex: 1 1 auto; }

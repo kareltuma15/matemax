@@ -28,7 +28,7 @@ export const SEKCE: Sekce[] = [
   { klic: "hlas", nazev: "Hlas", href: "/admin/novy/hlas", pozn: "fáze C" },
   { klic: "chovani", nazev: "Chování", href: "/admin/novy/chovani" },
   { klic: "rust", nazev: "Růst", href: "/admin/novy/rust" },
-  { klic: "testy", nazev: "Testy", href: "/admin/testy", pozn: "starý vzhled" },
+  { klic: "testy", nazev: "Testy", href: "/admin/novy/testy" },
   { klic: "system", nazev: "Systém", href: "/admin/novy/nastaveni" },
 ];
 
