@@ -4,6 +4,7 @@ import { stripe } from "@/lib/stripe";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { casyTerminu, jePapir, posliPotvrzeniPapir, type PapirTermin } from "@/lib/online-test-papir-server";
 import { platnyEmail, posledniStart, upravOsloveni } from "@/lib/online-test-papir";
+import { zapisOtevrenouPlatbu } from "@/lib/platba-zahajena";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
@@ -142,6 +143,7 @@ export async function POST(req: Request) {
       },
     });
 
+    await zapisOtevrenouPlatbu(supabaseAdmin, { userId: user.id, co: "online_test", platba: checkout, prihlaska: enrollmentId });
     return NextResponse.json({ url: checkout.url });
   } catch (err) {
     console.error("test-checkout error:", err);

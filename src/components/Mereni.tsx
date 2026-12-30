@@ -154,7 +154,7 @@ export default function Mereni() {
     // Návrat ze Stripe bez zaplacení (zavřel platbu / karta neprošla)
     try {
       const sp = new URLSearchParams(window.location.search);
-      if (sp.get("canceled") === "1" || sp.get("platba") === "zrusena") mer("checkout_canceled", { c: sablonaCesty(pathname) });
+      if (sp.get("canceled") === "1" || sp.get("zruseno") === "1" || sp.get("platba") === "zrusena") mer("checkout_canceled", { c: sablonaCesty(pathname) });
     } catch { /* nic */ }
     if (VEREJNE.test(pathname)) pobyt.current = { cesta: sablonaCesty(pathname), od: Date.now(), scroll: 0, kliky: 0, sekce: undefined, pole: undefined, odeslano: false, formular: false };
   }, [pathname]);

@@ -50,6 +50,8 @@ export async function POST(req: NextRequest) {
     cil_cesta: typeof b.x === "string" && b.x.startsWith("/") ? sablonaCesty(b.x) : undefined,
     odpoved: e === "sample_answered" ? kratke(b.o, 20) : undefined,
     spravne: e === "sample_answered" ? b.ok === 1 : undefined,
+    // co chtěl člověk koupit (pas, mesicne)
+    plan: e === "checkout_started" ? kratke(b.plan, 20) : undefined,
     // chování na veřejné stránce (page_left): sekundy, kam až doscrolloval (%), kliky, poslední sekce a pole
     sekund: cislo(b.s, 7200),
     scroll: cislo(b.h, 100),
