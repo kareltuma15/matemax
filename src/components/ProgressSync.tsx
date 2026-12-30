@@ -7,6 +7,7 @@ import { obnovSbirku, zalohujSbirku } from "@/lib/sbirka-sync";
 import { SBIRKA_EVENT } from "@/lib/sbirka";
 import { zdrojProUcet } from "@/components/Mereni";
 import { dokonciRegistraci } from "@/lib/registrace-dokonceni";
+import { posliRozpracovany } from "@/lib/trenink-zapis";
 import { pripisUvodniPriklad } from "@/lib/uvod-priklad";
 
 /**
@@ -41,6 +42,8 @@ export default function ProgressSync() {
 
     async function run(uid: string) {
       userId = uid;
+      // Odpovědi z tréninku, který se minule nestihl zapsat (zavřená appka, výpadek internetu)
+      void posliRozpracovany();
       // Jednou za relaci prohlížeče a uživatele. Klíč maže odhlášení,
       // takže přepnutí účtu obnovu spustí znovu.
       if (sessionStorage.getItem(HYDRATED_KEY) === uid) return;
