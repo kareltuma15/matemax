@@ -93,7 +93,7 @@ export async function spocitejDoporuceni(zaci: Zak[], dny: DnyAktivity, n: Nasta
     const potlacene = potlaceneUlohy(kontroly, o);
     for (const u of statUloh(o).filter((x) => !potlacene.has(x.uloha_id) && x.priznaky.some((p) => p === "podezrela" || p === "tezka" || p === "preskakovana")).slice(0, 3)) {
       const p = u.priznaky.includes("podezrela") ? "podezrela" : u.priznaky.includes("tezka") ? "tezka" : "preskakovana";
-      pridej({ pravidlo: `uloha_${u.uloha_id}`, oblast: "obsah", titulek: `Úloha ${u.uloha_id}: ${NAZVY_PRIZNAKU[p]}`, proc: p === "podezrela" && u.spatna ? `„${u.spatna.odpoved}“ ${u.spatna.pocet}×, správně jen ${u.spravnaPocet}× (${u.pokusy} pokusů). Nejspíš chybí přijímaný tvar nebo je zadání nejasné.` : `${POPISY_PRIZNAKU[p]} Teď ${u.spravne} z ${u.pokusy} na první pokus, přeskočeno ${u.preskoceno}.`, lide: [], akce: { typ: "odkaz", text: "Zkontrolovat úlohu", href: `/admin/novy/uceni/uloha/${encodeURIComponent(u.uloha_id)}` } }, p === "podezrela" ? 1.6 : 1.1);
+      pridej({ pravidlo: `uloha_${u.uloha_id}`, oblast: "obsah", titulek: `${u.nazevTematu} (${u.trida}. tř.): ${NAZVY_PRIZNAKU[p]} úloha`, proc: p === "podezrela" && u.spatna ? `„${u.spatna.odpoved}“ ${u.spatna.pocet}×, správně jen ${u.spravnaPocet}× (${u.pokusy} pokusů). Nejspíš chybí přijímaný tvar nebo je zadání nejasné.` : `${POPISY_PRIZNAKU[p]} Teď ${u.spravne} z ${u.pokusy} na první pokus, přeskočeno ${u.preskoceno}.`, lide: [], akce: { typ: "odkaz", text: "Zkontrolovat úlohu", href: `/admin/novy/uceni/uloha/${encodeURIComponent(u.uloha_id)}` } }, p === "podezrela" ? 1.6 : 1.1);
     }
     const tezke: string[] = [];
     const podleZaka = new Map<string, typeof o>();
@@ -102,7 +102,7 @@ export async function spocitejDoporuceni(zaci: Zak[], dny: DnyAktivity, n: Nasta
     pridej({ pravidlo: "uceni_tezke", oblast: "uceni", titulek: `${tezke.length} ${tezke.length === 1 ? "žák má" : "žáci mají"} téma moc těžké`, proc: "V posledních 20 odpovědích v tématu pod 50 % správně nebo přes 30 % přeskočeno. Pomůže vysvětlení, videolekce nebo lehčí úlohy.", lide: tezke, akce: tezke.length === 1 ? { typ: "odkaz", text: "Otevřít učení žáka", href: `/admin/novy/zaci/${tezke[0]}?tab=uceni` } : { typ: "odkaz", text: "Otevřít žáky", href: `/admin/novy/zaci?ids=${tezke.join(",")}` } });
     const zap = opakovani(karty.filter((c) => pocitane.has(c.user_id)), o).zapomina;
     const zapLide = [...new Set(zap.map((x) => x.user_id))];
-    pridej({ pravidlo: "zapomina", oblast: "uceni", titulek: `${zapLide.length} ${zapLide.length === 1 ? "žák zapomíná" : "žáci zapomínají"} stejné úlohy`, proc: `Aspoň ${PRAHY_UCENI.zapominaNeuspechu}× neúspěch u stejné úlohy v opakování (${zap.slice(0, 3).map((x) => x.uloha_id).join(", ")}). Pomůže vysvětlení nebo videolekce.`, lide: zapLide, akce: { typ: "odkaz", text: "Otevřít Opakování", href: "/admin/novy/uceni?tab=opakovani" } });
+    pridej({ pravidlo: "zapomina", oblast: "uceni", titulek: `${zapLide.length} ${zapLide.length === 1 ? "žák zapomíná" : "žáci zapomínají"} stejné úlohy`, proc: `Aspoň ${PRAHY_UCENI.zapominaNeuspechu}× neúspěch u stejné úlohy v opakování. Pomůže vysvětlení nebo videolekce.`, lide: zapLide, akce: { typ: "odkaz", text: "Otevřít Opakování", href: "/admin/novy/uceni?tab=opakovani" } });
   } catch (e) { if (!(e instanceof ChybiMigraceUceni)) console.error("[doporuceni] učení", e); }
 
   // Zprávy: zpětná vazba za 7 dní

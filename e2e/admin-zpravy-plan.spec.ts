@@ -79,9 +79,12 @@ test("Plán: dlaždice týdne s křivkou za 8 týdnů, trénující po týdnech,
   test.slow();
   await prihlas(context);
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/admin/novy/plan?demo=1");
+  await page.goto("/admin/novy/plan?demo=1&tab=tyden");
   await expect(page.getByTestId("a2-plan-dlazdice").locator(".a2-andl-x")).toHaveCount(7, { timeout: 30_000 });
   await expect(page.getByTestId("a2-plan-tydny")).toBeVisible();
+  await bezPreteceni(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/admin/novy/plan?demo=1&tab=kalendar");
   await expect(page.getByTestId("a2-kalendar")).toContainText(/za \d+ (dny|dní)|zítra|dnes/);
   await page.screenshot({ path: ".shots/admin-plan-1440.png", fullPage: true });
   await bezPreteceni(page);

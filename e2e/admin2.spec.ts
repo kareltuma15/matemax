@@ -58,15 +58,13 @@ test("nový admin bez přihlášení přesměruje na přihlášení", async ({ p
 test.describe("nový admin (demo data)", () => {
   test.beforeEach(async ({ context }) => { await prihlas(context); });
 
-  test("Dnes: nákupy, odkaz na frontu akcí v Plánu, čísla, cíle, plán a vlastní navigace bez studentské lišty", async ({ page }) => {
+  test("Dnes: nákupy, odkaz na frontu akcí v Plánu, nejbližší cíl a vlastní navigace bez studentské lišty", async ({ page }) => {
     await page.goto("/admin/novy");
     await expect(page.getByTestId("admin2")).toBeVisible({ timeout: 30_000 });
     await expect(page.getByTestId("a2-demo-banner")).toBeVisible();
     await expect(page.getByRole("heading", { name: /Na co se podívat/ })).toHaveCount(0);
     await expect(page.getByTestId("a2-na-co-se-podivat")).toBeVisible();
     await expect(page.getByTestId("a2-nakupy")).toBeVisible();
-    await expect(page.getByTestId("a2-dl-pravidelni")).toBeVisible();
-    await expect(page.getByTestId("a2-dl-novi")).toBeVisible();
     await expect(page.getByTestId("a2-cil").first()).toBeVisible();
     await expect(page.getByTestId("a2-nav-zaci").locator("visible=true").first()).toBeVisible();
     await expect(page.getByText("Testovací", { exact: true })).toHaveCount(0);
@@ -74,7 +72,7 @@ test.describe("nový admin (demo data)", () => {
   });
 
   test("DA-10: číslo na dlaždici = počet lidí v seznamu, filtry se přenesou", async ({ page }) => {
-    await page.goto("/admin/novy?obdobi=30");
+    await page.goto("/admin/novy/metriky?obdobi=30");
     for (const id of ["novi", "pravidelni", "platici"]) {
       const dl = page.getByTestId(`a2-dl-${id}`);
       await expect(dl).toBeVisible({ timeout: 30_000 });
@@ -100,9 +98,11 @@ test.describe("nový admin (demo data)", () => {
     await page.getByTestId("a2-zak").first().locator("a").first().click();
     await expect(page).toHaveURL(/\/admin\/novy\/zaci\/[0-9a-f-]{36}/);
     await expect(page.getByTestId("a2-karta-hlavicka")).toBeVisible();
-    await expect(page.getByTestId("a2-shrnuti")).toContainText("Registrace");
+    await expect(page.getByTestId("a2-shrnuti")).toContainText(/trénin|Trénuje/);
+    await page.getByTestId("a2-cesta").locator("summary").click();
     await expect(page.getByTestId("a2-aktivace")).toContainText("Diagnostika");
-    await page.getByRole("link", { name: "Časová osa" }).click();
+    await page.getByRole("link", { name: "celá osa" }).click();
+    await expect(page).toHaveURL(/tab=osa/);
     await expect(page.getByTestId("a2-osa")).toBeVisible();
     await page.getByRole("navigation", { name: "Drobečková navigace" }).getByRole("link", { name: /Žáci/ }).click();
     await expect(page).toHaveURL(/segment=t9/);
@@ -117,8 +117,8 @@ test.describe("nový admin (demo data)", () => {
     const sdileni = page.getByTestId("a2-sdileni");
     await expect(async () => {
       await expect(sdileni).toBeEnabled({ timeout: 15_000 });
-      if ((await sdileni.getAttribute("aria-pressed")) !== "true") await sdileni.click();
-      await expect(sdileni).toHaveAttribute("aria-pressed", "true", { timeout: 10_000 });
+      if ((await sdileni.getAttribute("aria-checked")) !== "true") await sdileni.click();
+      await expect(sdileni).toHaveAttribute("aria-checked", "true", { timeout: 10_000 });
     }).toPass({ timeout: 45_000 });
     await expect(page.getByTestId("a2-zak").first()).toContainText(/Žák [A-Z]+/);
     const text = await page.locator("main").innerText();
@@ -128,7 +128,7 @@ test.describe("nový admin (demo data)", () => {
     await expect(page.getByTestId("a2-karta-hlavicka")).toContainText(/Žák [A-Z]+/);
     expect(await page.locator("main").innerText()).not.toMatch(/@example\.invalid/);
     await page.getByTestId("a2-sdileni").click();
-    await expect(page.getByTestId("a2-sdileni")).toHaveAttribute("aria-pressed", "false");
+    await expect(page.getByTestId("a2-sdileni")).toHaveAttribute("aria-checked", "false");
   });
 
   test("hledání (Ctrl+K) najde žáka a otevře kartu", async ({ page }) => {
@@ -142,7 +142,7 @@ test.describe("nový admin (demo data)", () => {
   });
 
   test("filtr období je v adrese a platí i v další sekci", async ({ page }) => {
-    await page.goto("/admin/novy");
+    await page.goto("/admin/novy/metriky");
     await page.getByTestId("a2-filtry").getByRole("button", { name: "30 dní" }).click();
     await expect(page).toHaveURL(/obdobi=30/);
     await page.getByTestId("a2-nav-zaci").locator("visible=true").first().click();

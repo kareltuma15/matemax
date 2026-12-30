@@ -58,10 +58,10 @@ export default async function KoleckoStranka({ searchParams }: { searchParams: S
   if (cile.length) karty.push({
     klic: `cile-${pragueDateStr()}`, druh: "cile", stitek: "Cíle sezóny", titulek: "Jak plníš cíle",
     radky: cile.map((c) => `${c.nazev}: ${c.hodnota === null ? "zatím neměříme" : `${c.hodnota} z ${c.od}–${c.az} ${c.jednotka}`} do ${new Date(c.doKdy + "T12:00:00").toLocaleDateString("cs-CZ")}${c.tempo !== null ? ` · tempem ${c.tempo}` : ""}`),
-    odkaz: { text: "Detail cílů", href: "/admin/novy#h-cile" },
+    odkaz: { text: "Detail cílů", href: "/admin/novy/plan?tab=tyden" },
   });
-  if (ukoly.length) for (const u of ukoly) karty.push({ klic: `u${u.id}`, druh: "plan", stitek: "Plán týdne", titulek: u.nazev, text: u.popis, ukolId: u.id, odkaz: { text: "Plán", href: "/admin/novy/plan" } });
-  else karty.push({ klic: `plan-${pragueDateStr()}`, druh: "plan", stitek: "Plán na zítra", titulek: "Plán týdne je prázdný", text: "Přidej si 3 úkoly na zítra v Plánu.", odkaz: { text: "Otevřít plán", href: "/admin/novy/plan" } });
+  if (ukoly.length) for (const u of ukoly) karty.push({ klic: `u${u.id}`, druh: "plan", stitek: "Plán týdne", titulek: u.nazev, text: u.popis, ukolId: u.id, odkaz: { text: "Plán", href: "/admin/novy/plan?tab=ukoly" } });
+  else karty.push({ klic: `plan-${pragueDateStr()}`, druh: "plan", stitek: "Plán na zítra", titulek: "Plán týdne je prázdný", text: "Přidej si 3 úkoly na zítra v Plánu.", odkaz: { text: "Otevřít plán", href: "/admin/novy/plan?tab=ukoly" } });
 
   return (
     <Stranka sekce="dnes" titulek="Večerní kolečko" drobky={drobky} demo={demo}>

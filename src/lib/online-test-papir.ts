@@ -45,6 +45,12 @@ export type PapirFaze =
 
 /** Poslední chvíle, kdy jde kliknout na Začít, aby psaní skončilo do konce okna (12. 12.: 18:35). */
 export const posledniStart = (c: CasyTerminu) => c.oknoDo - (c.tiskMin + c.psaniMin) * MIN;
+/** Do kdy přijde hodnocení: pondělí po testu, „pondělí 11. 1.“ (test 9. 1.). */
+export function hodnoceniDo(oknoDo: string): string {
+  const den = new Date(new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Prague" }).format(new Date(oknoDo)) + "T12:00:00Z");
+  den.setUTCDate(den.getUTCDate() + (((8 - den.getUTCDay()) % 7) || 7));
+  return `pondělí ${den.getUTCDate()}. ${den.getUTCMonth() + 1}.`;
+}
 /** Do kdy jde nahrát nebo vyměnit fotky (12. 12.: 20:15). */
 export const uzaverkaNahrani = (c: CasyTerminu) => c.oknoDo + c.nahraniMin * MIN;
 

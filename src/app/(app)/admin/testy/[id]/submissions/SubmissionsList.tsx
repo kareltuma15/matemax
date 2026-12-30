@@ -116,7 +116,7 @@ export default function SubmissionsList({ sessionId }: { sessionId: string }) {
         )}
       </div>
 
-      <Link href="/admin/testy" className="text-sm font-bold text-center py-2" style={{ color: "#94a3b8" }}>
+      <Link href="/admin/novy/testy" className="text-sm font-bold text-center py-2" style={{ color: "#94a3b8" }}>
         ← Zpět na termíny
       </Link>
     </div>

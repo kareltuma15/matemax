@@ -37,7 +37,7 @@ export async function hledej(dotaz: string): Promise<Vysledek[]> {
   }
   if (!k.demo && supabaseAdmin) {
     const { data } = await supabaseAdmin.from("admin_ukoly").select("id, nazev, stav").ilike("nazev", `%${dotaz.trim().slice(0, 60)}%`).limit(5);
-    for (const u of data ?? []) out.push({ typ: "ukol", nazev: u.nazev as string, popis: `úkol · ${u.stav}`, href: `/admin/novy/plan#ukol-${u.id}` });
+    for (const u of data ?? []) out.push({ typ: "ukol", nazev: u.nazev as string, popis: `úkol · ${u.stav}`, href: `/admin/novy/plan?tab=ukoly#ukol-${u.id}` });
   }
   let n = 0;
   for (const e of allExamples) {

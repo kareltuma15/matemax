@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { TEMA_LABELS } from "@/types";
 import { nazevDovednosti } from "@/lib/dovednosti";
 import { UDALOSTI_UCENI, jakSeUci, nactiUdalosti, type Udalost } from "@/lib/admin2/hexik";
+import { nazevUlohy } from "@/lib/admin2/uloha-nazev";
 import Stranka, { ChybaMigrace } from "@/components/admin2/Stranka";
 import { Info, Prazdne } from "@/components/admin2/Prvky";
 import { nactiZaklad } from "@/lib/admin2/stranka";
@@ -133,7 +134,7 @@ export default async function Uceni({ searchParams }: { searchParams: SP }) {
               <table className="a2-tab"><tbody>
                 {p.pozornost.map((u) => (
                   <tr key={u.uloha_id}>
-                    <td><Link href={`/admin/novy/uceni/uloha/${encodeURIComponent(u.uloha_id)}`} style={{ color: "var(--a-modra)", fontWeight: 700 }}>{u.uloha_id}</Link> <span className="a2-s">· {u.nazevTematu}</span><br />{u.priznaky.map((x) => <span key={x} className={`a2-stitek ${x === "podezrela" || x === "tezka" ? "spatne" : "pozor"}`} style={{ marginRight: 4 }} title={POPISY_PRIZNAKU[x]}>{NAZVY_PRIZNAKU[x]}</span>)}</td>
+                    <td><Link href={`/admin/novy/uceni/uloha/${encodeURIComponent(u.uloha_id)}`} style={{ color: "var(--a-modra)", fontWeight: 700 }}>{nazevUlohy(u.uloha_id)}</Link> <span className="a2-s">· {u.nazevTematu}</span><br />{u.priznaky.map((x) => <span key={x} className={`a2-stitek ${x === "podezrela" || x === "tezka" ? "spatne" : "pozor"}`} style={{ marginRight: 4 }} title={POPISY_PRIZNAKU[x]}>{NAZVY_PRIZNAKU[x]}</span>)}</td>
                     <td className="c"><BarvaPct p={u.uspesnost} /><br /><span className="a2-s">{u.pokusy} pokusů</span></td>
                   </tr>
                 ))}
@@ -167,7 +168,7 @@ export default async function Uceni({ searchParams }: { searchParams: SP }) {
           <TabulkaRazeni popis="Úlohy" testid="a2-ulohy-tab" minSirka={900} radky={u.slice(0, 300).map((x) => ({
             id: x.uloha_id,
             bunky: {
-              uloha: { v: x.uloha_id, z: <Link href={`/admin/novy/uceni/uloha/${encodeURIComponent(x.uloha_id)}`} style={{ color: "var(--a-modra)", fontWeight: 700 }} data-testid="a2-uloha">{x.uloha_id}{x.zkontrolovano ? <span className="a2-stitek ok" style={{ marginLeft: 6 }}>zkontrolováno</span> : null}</Link> },
+              uloha: { v: x.uloha_id, z: <Link href={`/admin/novy/uceni/uloha/${encodeURIComponent(x.uloha_id)}`} style={{ color: "var(--a-modra)", fontWeight: 700 }} data-testid="a2-uloha">{nazevUlohy(x.uloha_id)}{x.zkontrolovano ? <span className="a2-stitek ok" style={{ marginLeft: 6 }}>zkontrolováno</span> : null}</Link> },
               tema: { v: x.nazevTematu, z: <span className="a2-s">{x.nazevTematu}</span> },
               uroven: { v: x.uroven, z: x.uroven ?? "–" },
               pokusy: { v: x.pokusy, z: x.pokusy },
@@ -320,7 +321,7 @@ export default async function Uceni({ searchParams }: { searchParams: SP }) {
                 <b>Úlohy, kde berou nejvíc nápovědy</b>
                 {j.napoveda.ulohy.map((u) => (
                   <Link key={u.id} href={`/admin/novy/uceni/uloha/${encodeURIComponent(u.id)}`} className="a2-radek a2-mezi" style={{ color: "inherit" }} data-testid="a2-jak-uloha">
-                    <span>{u.id} <span className="a2-s">· {nazevT(u.tema, null)}</span></span>
+                    <span>{nazevUlohy(u.id)} <span className="a2-s">· {nazevT(u.tema, null)}</span></span>
                     <span className="a2-s">{u.pocet}× · průměrně {u.prumer.toLocaleString("cs-CZ")}. stupeň · správně {podil(u.spravne, u.pocet)}</span>
                   </Link>
                 ))}
@@ -378,7 +379,7 @@ export default async function Uceni({ searchParams }: { searchParams: SP }) {
           <h2 className="a2-h2"><span>Zapomínají stejné úlohy</span><Info>Žák neuspěl u stejné úlohy v opakování aspoň 4×. Pomůže vysvětlení nebo videolekce.</Info></h2>
           {!o.zapomina.length ? <Prazdne titulek="Nikdo.">Zatím žádný žák nezapomíná stejnou úlohu opakovaně.</Prazdne> : (
             <div className="a2-karta">
-              {o.zapomina.slice(0, 20).map((x) => <span key={x.user_id + x.uloha_id} className="a2-radek a2-mezi"><Link href={`/admin/novy/zaci/${x.user_id}?tab=uceni`} style={{ color: "var(--a-modra)" }}>{jm(x.user_id)}</Link><span className="a2-s"><Link href={`/admin/novy/uceni/uloha/${encodeURIComponent(x.uloha_id)}`}>{x.uloha_id}</Link> · {x.neuspechu}× neúspěch</span></span>)}
+              {o.zapomina.slice(0, 20).map((x) => <span key={x.user_id + x.uloha_id} className="a2-radek a2-mezi"><Link href={`/admin/novy/zaci/${x.user_id}?tab=uceni`} style={{ color: "var(--a-modra)" }}>{jm(x.user_id)}</Link><span className="a2-s"><Link href={`/admin/novy/uceni/uloha/${encodeURIComponent(x.uloha_id)}`}>{nazevUlohy(x.uloha_id, 32)}</Link> · {x.neuspechu}× neúspěch</span></span>)}
             </div>
           )}
         </div>

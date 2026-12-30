@@ -42,7 +42,7 @@ async function handler() {
       ];
       const r = await posliResend({
         from: "MateMax Admin <noreply@matematika-snadno.cz>", to: komu.split(",").map((x) => x.trim()), subject: `MateMax: týden ${new Date(t.od + "T12:00:00").toLocaleDateString("cs-CZ")}–${new Date(t.do + "T12:00:00").toLocaleDateString("cs-CZ")}`,
-        html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#0D1B3E">${radky.map((x) => (x ? `<p style="margin:0 0 6px">${esc(x)}</p>` : "<br>")).join("")}<p style="margin-top:16px"><a href="https://matemax.matematika-snadno.cz/admin/novy/plan" style="background:#5B55D6;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:bold">Otevřít týden v adminu</a></p></div>`,
+        html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#0D1B3E">${radky.map((x) => (x ? `<p style="margin:0 0 6px">${esc(x)}</p>` : "<br>")).join("")}<p style="margin-top:16px"><a href="https://matemax.matematika-snadno.cz/admin/novy/plan?tab=tyden" style="background:#5B55D6;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:bold">Otevřít týden v adminu</a></p></div>`,
         tags: [{ name: "email", value: "admin_tyden" }],
       }, { sablona: "admin_tyden", prijemceTyp: "admin" });
       email = r.ok;

@@ -18,12 +18,12 @@ import { dlazdicePlanu, tydnyZpet } from "@/lib/admin2/plan-prehled";
 import { dnyMezi } from "@/lib/admin2/metriky";
 
 /**
- * Plán (fáze B4, PL-03 až PL-08): týden v kostce s navrženými úkoly a shrnutím pro Clauda, úkoly (Tento týden, Později, Hotovo),
- * kronika změn s vyhodnocením (před a po) a kalendář. Roadmapa produktu přijde ve fázi C. Týden v kostce ve stylu Wixu
- * (mockup 8. 12. 2026): dlaždice proti předchozímu týdnu s křivkou za 8 týdnů a graf trénujících po týdnech.
+ * Plán ve čtyřech záložkách (návrh schválený 30. 12. 2026): Podívat se (fronta akcí), Úkoly, Týden (cíle sezóny a týden
+ * v kostce se shrnutím pro Clauda) a Kalendář (co se blíží a kronika změn s vyhodnocením před a po).
  */
 export const metadata = { title: "Plán · MateMax Admin" };
 type SP = Promise<Record<string, string | string[] | undefined>>;
+const TABY = [["podivat", "Podívat se"], ["ukoly", "Úkoly"], ["tyden", "Týden"], ["kalendar", "Kalendář"]] as const;
 type Ukol = { id: number; nazev: string; popis: string | null; stav: string; termin: string | null; tento_tyden: boolean; hotovo_at: string | null };
 const dat = (d: string) => new Date(d + "T12:00:00").toLocaleDateString("cs-CZ", { day: "numeric", month: "numeric", year: d.slice(0, 4) === pragueDateStr().slice(0, 4) ? undefined : "numeric" });
 
@@ -31,6 +31,9 @@ export default async function Plan({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const demo = sp.demo === "1";
   const k = await nactiKontext();
+  // Staré odkazy s ?novy=1 a ?pohled= vedou do Úkolů
+  const tab = typeof sp.tab === "string" && TABY.some(([x]) => x === sp.tab) ? sp.tab : sp.novy === "1" || sp.pohled ? "ukoly" : "podivat";
+  const odkaz = (zmeny: Record<string, string>) => { const q = new URLSearchParams(zmeny); if (demo) q.set("demo", "1"); return `/admin/novy/plan${q.toString() ? `?${q}` : ""}`; };
   const pohled = sp.pohled === "pozdeji" || sp.pohled === "hotovo" ? sp.pohled : "tyden";
   let ukoly: Ukol[] = [];
   if (!k.demo && !demo && supabaseAdmin) {
@@ -53,10 +56,26 @@ export default async function Plan({ searchParams }: { searchParams: SP }) {
 
   return (
     <Stranka sekce="plan" titulek="Plán" demo={demo}>
-      {z && dop && <FrontaAkci z={z} dop={dop} demo={demo} />}
-      {tyden && (
+      <nav className="a2-cipy" aria-label="Části plánu">
+        {TABY.map(([t, n]) => { const pocet = t === "podivat" ? dop?.aktivni.length ?? 0 : t === "ukoly" ? ukoly.filter((u) => u.stav !== "hotovo" && u.tento_tyden).length : 0; return <Link key={t} className="a2-cip" aria-current={tab === t ? "true" : undefined} href={odkaz(t === "podivat" ? {} : { tab: t })} data-testid={`a2-plan-${t}`}>{n}{pocet > 0 && <b> {pocet}</b>}</Link>; })}
+      </nav>
+      {tab === "podivat" && z && dop && <FrontaAkci z={z} dop={dop} demo={demo} />}
+      {tab === "tyden" && cile.length > 0 && (
+        <section className="a2-karta" data-testid="a2-cile">
+          <h2 className="a2-h3"><span>Cíle sezóny</span><Link href="/admin/novy/nastaveni/cile">upravit</Link></h2>
+          {cile.map((c) => (
+            <div key={c.nazev} className="a2-tema">
+              <span>{c.nazev} <span className="a2-s">do {dat(c.doKdy)}</span></span>
+              <b>{c.hodnota === null ? "neměříme" : `${c.hodnota} z ${c.od === c.az ? c.az : `${c.od}–${c.az}`}`}</b>
+              {c.hodnota !== null && <div className="a2-pruh"><span style={{ width: `${Math.min(100, (c.hodnota / Math.max(1, c.az)) * 100)}%` }} /></div>}
+              {c.tempo !== null && <span className="a2-s" style={{ gridColumn: "1 / -1" }}>Dnešním tempem {c.tempo} {c.jednotka}.</span>}
+            </div>
+          ))}
+        </section>
+      )}
+      {tab === "tyden" && tyden && (
         <section className="a2-sekce" data-testid="a2-tyden">
-          <h2 className="a2-h2"><span>Týden v kostce · {dat(tyden.od)}–{dat(tyden.do)}</span><Info>Poslední celý týden (pondělí až neděle) proti předchozímu. Stejné definice jako dlaždice na Dnes a pondělní report. Procentní změna až od základu 20.</Info></h2>
+          <h2 className="a2-h3"><span>Týden v kostce · {dat(tyden.od)}–{dat(tyden.do)}</span><Info>Poslední celý týden (pondělí až neděle) proti předchozímu. Stejné definice jako dlaždice na Dnes a pondělní report. Procentní změna až od základu 20.</Info></h2>
           <RadaDlazdic testid="a2-plan-dlazdice" dlazdice={dlTydne.map((d) => ({ ...d, text: d.hodnota.toLocaleString("cs-CZ") }))} />
           <div className="a2-dva">
             <div className="a2-karta" data-testid="a2-plan-tydny">
@@ -76,10 +95,9 @@ export default async function Plan({ searchParams }: { searchParams: SP }) {
         </section>
       )}
 
-      <section className="a2-sekce">
-        <h2 className="a2-h2"><span>Úkoly</span></h2>
+      {tab === "ukoly" && <section className="a2-sekce" data-testid="a2-ukoly">
         <div className="a2-cipy" role="group" aria-label="Pohled">
-          {([["tyden", "Tento týden"], ["pozdeji", "Později"], ["hotovo", "Hotovo"]] as const).map(([kk, n]) => <Link key={kk} className="a2-cip" aria-current={pohled === kk ? "true" : undefined} href={`/admin/novy/plan${kk === "tyden" ? "" : `?pohled=${kk}`}`}>{n} <b>{ukoly.filter((u) => kk === "hotovo" ? u.stav === "hotovo" : u.stav !== "hotovo" && (kk === "tyden" ? u.tento_tyden : !u.tento_tyden)).length}</b></Link>)}
+          {([["tyden", "Tento týden"], ["pozdeji", "Později"], ["hotovo", "Hotovo"]] as const).map(([kk, n]) => <Link key={kk} className="a2-cip" aria-current={pohled === kk ? "true" : undefined} href={odkaz(kk === "tyden" ? { tab: "ukoly" } : { tab: "ukoly", pohled: kk })}>{n} <b>{ukoly.filter((u) => kk === "hotovo" ? u.stav === "hotovo" : u.stav !== "hotovo" && (kk === "tyden" ? u.tento_tyden : !u.tento_tyden)).length}</b></Link>)}
         </div>
         <div className="a2-karta">
           {(k.demo || demo) && <span className="a2-s">V demu se úkoly neukládají.</span>}
@@ -87,11 +105,19 @@ export default async function Plan({ searchParams }: { searchParams: SP }) {
           {vyber.map((u) => <UkolRadek key={u.id} id={u.id} nazev={u.nazev} popis={u.popis} stav={u.stav} termin={u.termin} />)}
           {!k.demo && !demo && <NovyUkol otevrit={sp.novy === "1"} />}
         </div>
-      </section>
+      </section>}
 
-      <div className="a2-dva">
+      {tab === "kalendar" && <div className="a2-dva">
+        <section className="a2-sekce" data-testid="a2-kalendar">
+          <h2 className="a2-h3"><span>Co se blíží</span></h2>
+          {!udalosti.length ? <Prazdne titulek="Nic naplánovaného." /> : (
+            <div className="a2-karta">
+              {udalosti.map((u, i) => { const za = dnyMezi(dnes, u.datum); return <span key={i} className="a2-radek a2-mezi" style={{ flexWrap: "nowrap" }}><span style={{ minWidth: 0 }}>{u.nazev}</span><span className="a2-radek" style={{ gap: 6, flexWrap: "nowrap" }}><span className={`a2-stitek ${za <= 7 ? "pozor" : "seda"}`} style={{ whiteSpace: "nowrap" }}>{za === 0 ? "dnes" : za === 1 ? "zítra" : `za ${za} ${za <= 4 ? "dny" : "dní"}`}</span><span className="a2-s" style={{ whiteSpace: "nowrap" }}>{dat(u.datum)}</span></span></span>; })}
+            </div>
+          )}
+        </section>
         <section className="a2-sekce" data-testid="a2-kronika">
-          <h2 className="a2-h2"><span>Kronika změn</span><Link href="/admin/obsah">celá kronika</Link></h2>
+          <h2 className="a2-h3"><span>Kronika změn</span><Link href="/admin/novy/obsah#kronika">celá kronika</Link></h2>
           {zapisy.map((x) => {
             const kl = klicZapisu(x);
             const e = experimenty[kl] ?? null;
@@ -107,15 +133,7 @@ export default async function Plan({ searchParams }: { searchParams: SP }) {
             );
           })}
         </section>
-        <section className="a2-sekce" data-testid="a2-kalendar">
-          <h2 className="a2-h2"><span>Kalendář: co se blíží</span></h2>
-          {!udalosti.length ? <Prazdne titulek="Nic naplánovaného." /> : (
-            <div className="a2-karta">
-              {udalosti.map((u, i) => { const za = dnyMezi(dnes, u.datum); return <span key={i} className="a2-radek a2-mezi" style={{ flexWrap: "nowrap" }}><span style={{ minWidth: 0 }}>{u.nazev}</span><span className="a2-radek" style={{ gap: 6, flexWrap: "nowrap" }}><span className={`a2-stitek ${za <= 7 ? "pozor" : "seda"}`} style={{ whiteSpace: "nowrap" }}>{za === 0 ? "dnes" : za === 1 ? "zítra" : `za ${za} ${za <= 4 ? "dny" : "dní"}`}</span><span className="a2-s" style={{ whiteSpace: "nowrap" }}>{dat(u.datum)}</span></span></span>; })}
-            </div>
-          )}
-        </section>
-      </div>
+      </div>}
     </Stranka>
   );
 }

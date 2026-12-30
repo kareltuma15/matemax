@@ -43,7 +43,7 @@ export function demoData(): DemoData {
     if (diag) aktivita.push({ user_id: id, den: denPraha(diag), druh: "diagnostika", pocet: 1 });
     const odpovedi = serazene.length * (8 + Math.floor(r() * 10));
     // Pas a měsíční Premium jsou v ukázce vždy (3., 6. a 10. žák), ať jdou v adminu vidět a otestovat
-    const los = r(), premiumLos = i === 2 ? 0.06 : i === 5 || i === 9 ? 0.01 : los;
+    const los = r(), premiumLos = i === 2 || i === 6 ? 0.06 : i === 5 || i === 9 ? 0.01 : los;
     const regDen = denPraha(registrace);
     const druhyDen = denPraha(new Date(registrace.getTime() + 86400000));
     zaci.push({

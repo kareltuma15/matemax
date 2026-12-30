@@ -45,9 +45,9 @@ export const nactiUpozorneni = cache(async (k: Kontext, zaci: Zak[], ps: ReturnT
     }
     const podleOtisku = new Map<string, { n: number; zprava: string; cas: string }>();
     for (const c of chyby as { otisk: string; zprava: string; cas: string }[]) { const x = podleOtisku.get(c.otisk); if (x) x.n++; else podleOtisku.set(c.otisk, { n: 1, zprava: c.zprava, cas: c.cas }); }
-    for (const [otisk, c] of podleOtisku) if (c.n >= 3) out.push({ id: `c${otisk}`.slice(0, 120), typ: "chyba", text: `Chyba ${c.n}× za 24 h: ${c.zprava.slice(0, 70)}`, href: "/admin/novy/nastaveni#zdravi", cas: c.cas });
-    for (const c of crony as { id: number; uloha: string; zacatek: string }[]) out.push({ id: `cr${c.id}`, typ: "system", text: `Automatická úloha selhala: ${c.uloha}`, href: "/admin/novy/nastaveni#zdravi", cas: c.zacatek });
-    for (const w of webhooky as { id: number; zdroj: string; typ: string; prijato_at: string }[]) out.push({ id: `w${w.id}`, typ: "system", text: `Webhook ${w.zdroj === "stripe" ? "Stripe" : "Resend"} se nepovedl zpracovat (${w.typ})`, href: "/admin/novy/nastaveni#zdravi", cas: w.prijato_at });
+    for (const [otisk, c] of podleOtisku) if (c.n >= 3) out.push({ id: `c${otisk}`.slice(0, 120), typ: "chyba", text: `Chyba ${c.n}× za 24 h: ${c.zprava.slice(0, 70)}`, href: "/admin/novy/nastaveni/zdravi", cas: c.cas });
+    for (const c of crony as { id: number; uloha: string; zacatek: string }[]) out.push({ id: `cr${c.id}`, typ: "system", text: `Automatická úloha selhala: ${c.uloha}`, href: "/admin/novy/nastaveni/zdravi", cas: c.zacatek });
+    for (const w of webhooky as { id: number; zdroj: string; typ: string; prijato_at: string }[]) out.push({ id: `w${w.id}`, typ: "system", text: `Webhook ${w.zdroj === "stripe" ? "Stripe" : "Resend"} se nepovedl zpracovat (${w.typ})`, href: "/admin/novy/nastaveni/zdravi", cas: w.prijato_at });
     precteno = ((nast as { hodnota: unknown }[])[0]?.hodnota as { cas?: string } | undefined)?.cas ?? null;
   }
   for (const z of zaci) if (z.registrace >= od) out.push({ id: `z${z.id}`, typ: "zak", text: `Nový žák (${z.trida}. třída)`, href: `/admin/novy/zaci/${z.id}`, cas: z.registrace });

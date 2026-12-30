@@ -82,7 +82,7 @@ export default async function Hexik({ searchParams }: { searchParams: SP }) {
             <div className="a2-karta">
               {p.zaci.slice(0, 12).map((x) => (
                 <span key={x.id} className="a2-radek a2-mezi">
-                  <span><Link href={`/admin/novy/zaci/${x.id}`} style={{ color: "var(--a-modra)", fontWeight: 700 }}>{jm(x.id)}</Link>{tr(x.id) ? <span className={`a2-tr t${tr(x.id)}`}> {tr(x.id)}.</span> : null}
+                  <span><Link href={`/admin/novy/zaci/${x.id}`} style={{ color: "var(--a-modra)", fontWeight: 700 }}>{jm(x.id)}</Link>{tr(x.id) ? <> <span className={`a2-tr t${tr(x.id)}`}>{tr(x.id)}.</span></> : null}
                     <br /><span className="a2-s">{kc(x.zustatek)} krystalů · {x.veci} {x.veci === 1 ? "věc" : x.veci >= 2 && x.veci <= 4 ? "věci" : "věcí"} · {x.nasazeno ? "něco nasazeno" : "nic nenasazeno"} · {x.truhly} {x.truhly === 1 ? "truhla" : x.truhly >= 2 && x.truhly <= 4 ? "truhly" : "truhel"}</span></span>
                   <span className={`a2-stitek ${x.stav === "utraci" ? "ok" : x.stav === "neutraci" ? "pozor" : "seda"}`}>{x.stav === "utraci" ? "utrácí" : x.stav === "neutraci" ? "neutrácí" : "málo krystalů"}</span>
                 </span>

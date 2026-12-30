@@ -97,12 +97,13 @@ test.describe("nový admin, fáze B4 (demo data)", () => {
   test.beforeEach(async ({ context }) => { await context.addCookies([{ name: "admin2_e2e", value: "1", domain: "localhost", path: "/" }]); });
 
   test("Plán: týden v kostce, navržené úkoly, kopírování pro Clauda, kronika a kalendář", async ({ page }) => {
-    await page.goto("/admin/novy/plan?demo=1");
+    await page.goto("/admin/novy/plan?demo=1&tab=tyden");
     await expect(page.getByTestId("a2-tyden")).toBeVisible({ timeout: 30_000 });
     await expect(page.getByTestId("a2-tyden")).toContainText("Pravidelní");
     await expect(page.getByTestId("a2-kopirovat-claude")).toBeVisible();
     // Kronika ukazuje 8 nejnovějších zápisů; demo sleduje dopad jen u prvního zápisu o odměnách. Jak přibývá obsah,
     // ten zápis z výběru vypadne – vyhodnocení „Před: … po: …“ pak kontrolujeme jen, když je vidět (výpočet hlídá test výše).
+    await page.goto("/admin/novy/plan?demo=1&tab=kalendar");
     const kronika = page.getByTestId("a2-kronika");
     const zapisy = KRONIKA.zapisy.filter((x) => x.datum).sort((a, b) => (a.datum! < b.datum! ? 1 : -1)).slice(0, 8);
     await expect(kronika).toContainText(zapisy[0].popis.split(/[:(]/)[0].slice(0, 80).trim());
@@ -112,21 +113,22 @@ test.describe("nový admin, fáze B4 (demo data)", () => {
     await expect(page.getByTestId("a2-kalendar")).toContainText("Přijímačky");
   });
 
-  test("Dnes: úprava čísel, Učení: hra a krystaly, Systém: upozornění na telefon", async ({ page }) => {
-    await page.goto("/admin/novy");
+  test("Kdo je za čísly: úprava čísel, Učení: hra a krystaly, Systém: upozornění na telefon", async ({ page }) => {
+    await page.goto("/admin/novy/metriky");
     await page.getByTestId("a2-upravit-dlazdice").click();
     await expect(page.getByTestId("a2-dlazdice-editor")).toContainText("Pravidelní");
     await page.goto("/admin/novy/uceni?tab=hra");
     await expect(page.getByTestId("a2-hra")).toContainText("Využití herních prvků");
-    await page.goto("/admin/novy/nastaveni");
+    await page.goto("/admin/novy/nastaveni/telefon");
     await expect(page.getByTestId("a2-upozorneni-nastaveni")).toContainText("Denní souhrn");
     await expect(page.locator('link[rel="manifest"]')).toHaveAttribute("href", /admin-manifest/);
   });
 
   test("Systém: limity tarifů, záloha, souhlasy", async ({ page }) => {
-    await page.goto("/admin/novy/nastaveni");
+    await page.goto("/admin/novy/nastaveni/zaloha");
     await expect(page.getByTestId("a2-limity")).toContainText("Resend");
     await expect(page.getByTestId("a2-limity")).toContainText("Poslední záloha");
+    await page.goto("/admin/novy/nastaveni/zabezpeceni");
     await expect(page.getByTestId("a2-souhlasy")).toContainText("Návrh uchovávání");
   });
 

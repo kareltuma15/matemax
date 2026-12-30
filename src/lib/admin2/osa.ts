@@ -16,7 +16,7 @@ export interface Navsteva { od: string; do: string; zarizeni: string | null; min
 
 const tema = (k: string) => (TEMA_LABELS as Record<string, string>)[k] ?? k;
 const STRANKY: Record<string, string> = { "/": "úvodní stránka", "/registrace": "registrace", "/prihlaseni": "přihlášení", "/premium": "stránka Premium", "/cenik": "ceník", "/trenink": "trénink", "/diagnostika": "diagnostika", "/testy": "testy", "/sbirka": "Hexík", "/profil": "profil", "/vitej": "vítej" };
-const NAZEV_FUNKCE: Record<string, string> = { truhla: "otevřel truhlu", satnik: "šatník Hexíka", obchudek: "obchůdek", boss: "Boss týdne", mise: "denní mise", pokojicek: "pokojíček", sady: "sady", kalendar: "adventní kalendář" };
+const NAZEV_FUNKCE: Record<string, string> = { truhla: "otevřená truhla", satnik: "šatník Hexíka", obchudek: "obchůdek", boss: "Boss týdne", mise: "denní mise", pokojicek: "pokojíček", sady: "sady", kalendar: "adventní kalendář" };
 
 export interface DataOsy { navstevy: Navsteva[]; predRegistraci: PolozkaOsy[]; zarizeni: string | null; premiumVidel: string | null; nejslabsi: { nazev: string; pct: number; n: number } | null; temata: { nazev: string; n: number; ok: number }[] }
 
@@ -28,7 +28,7 @@ export async function nactiOsu(z: Zak, k: Kontext): Promise<DataOsy> {
   let premiumVidel: string | null = null;
 
   polozky.push({ cas: z.registrace, typ: "ucet", text: `Registrace (${z.trida}. třída)` });
-  if (z.email_overen && Math.abs(Date.parse(z.email_overen) - Date.parse(z.registrace)) > 60_000) polozky.push({ cas: z.email_overen, typ: "ucet", text: "Potvrdil e-mail" });
+  if (z.email_overen && Math.abs(Date.parse(z.email_overen) - Date.parse(z.registrace)) > 60_000) polozky.push({ cas: z.email_overen, typ: "ucet", text: "E-mail potvrzený" });
 
   if (k.demo) {
     for (const a of demoData().aktivita.filter((x) => x.user_id === z.id)) {
@@ -68,21 +68,21 @@ export async function nactiOsu(z: Zak, k: Kontext): Promise<DataOsy> {
         }
         case "training_completed": if (!maProc(cas)) polozky.push({ cas, typ: "trenink", text: `Trénink: ${pr.total ?? "?"} příkladů, ${pr.correct ?? "?"} správně` }); break;
         case "diagnostic_completed": polozky.push({ cas, typ: "trenink", text: "Diagnostika hotová" }); break;
-        case "mock_test_started": polozky.push({ cas, typ: "trenink", text: "Začal test na 10 minut" }); break;
+        case "mock_test_started": polozky.push({ cas, typ: "trenink", text: "Test na 10 minut začatý" }); break;
         case "warmup_completed": polozky.push({ cas, typ: "trenink", text: `Rozehřívačka (${tema(String(pr.tema ?? ""))}): ${pr.spravne ?? "?"} z ${pr.celkem ?? "?"} správně` }); break;
         case "mock_test_completed": polozky.push({ cas, typ: "trenink", text: `${pr.druh === "rychly" ? "Test na 10 minut hotový" : "Cvičný test hotový"}${pr.body !== undefined ? `: ${pr.body} bodů` : ""}` }); break;
         case "feature_used": polozky.push({ cas, typ: "trenink", text: `Hexík: ${NAZEV_FUNKCE[pr.f as string] ?? pr.f}` }); break;
-        case "video_lesson_opened": polozky.push({ cas, typ: "trenink", text: `Otevřel videolekci (${tema(String(pr.tema ?? ""))})` }); break;
+        case "video_lesson_opened": polozky.push({ cas, typ: "trenink", text: `Videolekce (${tema(String(pr.tema ?? ""))})` }); break;
         case "email_sent": polozky.push({ cas, typ: "zpravy", text: `E-mail: ${(NAZVY_EMAILU as Record<string, string>)[pr.e as string] ?? pr.e}` }); break;
-        case "email_unsubscribed": polozky.push({ cas, typ: "zpravy", text: "Odhlásil e-maily" }); break;
-        case "diagnostic_training_started": polozky.push({ cas, typ: "trenink", text: `Z výsledků diagnostiky šel trénovat (${tema(String(pr.tema ?? ""))})` }); break;
+        case "email_unsubscribed": polozky.push({ cas, typ: "zpravy", text: "E-maily odhlášené" }); break;
+        case "diagnostic_training_started": polozky.push({ cas, typ: "trenink", text: `Trénink z výsledků diagnostiky (${tema(String(pr.tema ?? ""))})` }); break;
       }
     }
     // Otevřel stránku Premium: anonymní page_viewed se spáruje přes denní otisk zařízení z app_heartbeat
     const vsechnyV = [...new Set([...vDny.values()].flatMap((s) => [...s]))];
     if (vsechnyV.length) {
       const { data: pv } = await db.from("analytics_events").select("created_at, properties").eq("event_name", "page_viewed").in("properties->>v", vsechnyV.slice(0, 100)).like("properties->>cesta", "/premium%").order("created_at").limit(20);
-      if (pv?.length) { premiumVidel = pv[0].created_at as string; for (const r of pv) polozky.push({ cas: r.created_at as string, typ: "platby", text: "Otevřel stránku Premium" }); }
+      if (pv?.length) { premiumVidel = pv[0].created_at as string; for (const r of pv) polozky.push({ cas: r.created_at as string, typ: "platby", text: "Stránka Premium" }); }
     }
     const sady = new Map<string, { rezim: string; cas: string; n: number; ok: number }>();
     for (const o of odp.data ?? []) { const kl = (o.sada_id as string) ?? (o.created_at as string); const s = sady.get(kl) ?? { rezim: o.rezim as string, cas: o.created_at as string, n: 0, ok: 0 }; s.n++; if (o.spravne) s.ok++; if ((o.created_at as string) < s.cas) s.cas = o.created_at as string; sady.set(kl, s); }
@@ -92,7 +92,7 @@ export async function nactiOsu(z: Zak, k: Kontext): Promise<DataOsy> {
     for (const p of pozn.data ?? []) polozky.push({ cas: p.created_at as string, typ: "admin", text: `Poznámka: ${p.text}` });
     const NAZ_AUDIT: Record<string, string> = { premium_udeleno: "Udělil jsi Premium", premium_odebrano: "Odebral jsi Premium", diagnostika_resetovana: "Resetoval jsi diagnostiku", email_odeslan_rucne: "Poslal jsi e-mail", trida_zmenena: "Změnil jsi třídu", zebricek_zmenen: "Upravil jsi žebříček", reset_hesla_odeslan: "Poslal jsi odkaz na heslo", ucet_deaktivovan: "Změnil jsi aktivaci účtu", testovaci_zmeneno: "Změnil jsi testovací účet", poznamka_zaka: "", stitek_zmenen: "Změnil jsi štítky" };
     for (const a of audit.data ?? []) { const t = NAZ_AUDIT[a.akce as string]; if (t) polozky.push({ cas: a.created_at as string, typ: "admin", text: t + ((a.detail as Record<string, unknown>)?.rezim === "test" ? " (test)" : "") }); }
-    if (prem.data?.stripe_subscription_id) polozky.push({ cas: prem.data.created_at as string, typ: "platby", text: "Začal platit Premium (Stripe)" });
+    if (prem.data?.stripe_subscription_id) polozky.push({ cas: prem.data.created_at as string, typ: "platby", text: "Začátek měsíčního Premium" });
     // Historie e-mailů z účtu (připomínky z appky)
     // (app_metadata.emaily.odeslano = kdy naposledy odešel který e-mail; doplní e-maily z doby před měřením email_sent)
     const odeslano = ((usr.data.user?.app_metadata as Record<string, { odeslano?: Record<string, string> }> | undefined)?.emaily?.odeslano ?? {});
@@ -104,11 +104,11 @@ export async function nactiOsu(z: Zak, k: Kontext): Promise<DataOsy> {
       for (const a of anon ?? []) {
         const pr = (a.properties ?? {}) as Record<string, unknown>;
         const zdroj = pr.utm_source ? ` (${pr.utm_source}${pr.utm_campaign ? ` · ${pr.utm_campaign}` : ""})` : pr.ref ? ` (z ${pr.ref})` : "";
-        if (a.event_name === "page_viewed") predRegistraci.push({ cas: a.created_at as string, typ: "web", text: `Otevřel ${STRANKY[pr.cesta as string] ?? pr.cesta}${pr.vstup ? zdroj : ""}` });
-        else if (a.event_name === "element_clicked") predRegistraci.push({ cas: a.created_at as string, typ: "web", text: `Klikl: ${pr.cil}` });
-        else if (a.event_name === "sample_answered") predRegistraci.push({ cas: a.created_at as string, typ: "web", text: `Zkusil ukázkový příklad (${pr.spravne ? "správně" : "špatně"})` });
+        if (a.event_name === "page_viewed") predRegistraci.push({ cas: a.created_at as string, typ: "web", text: `Stránka: ${STRANKY[pr.cesta as string] ?? pr.cesta}${pr.vstup ? zdroj : ""}` });
+        else if (a.event_name === "element_clicked") predRegistraci.push({ cas: a.created_at as string, typ: "web", text: `Klik: ${pr.cil}` });
+        else if (a.event_name === "sample_answered") predRegistraci.push({ cas: a.created_at as string, typ: "web", text: `Ukázkový příklad (${pr.spravne ? "správně" : "špatně"})` });
         else if (a.event_name === "form_error_shown") predRegistraci.push({ cas: a.created_at as string, typ: "web", text: `Chyba ve formuláři: ${pr.cil}` });
-        else if (a.event_name === "page_left" && pr.sekund) predRegistraci.push({ cas: a.created_at as string, typ: "web", text: `Odešel z ${STRANKY[pr.cesta as string] ?? pr.cesta} po ${pr.sekund} s` });
+        else if (a.event_name === "page_left" && pr.sekund) predRegistraci.push({ cas: a.created_at as string, typ: "web", text: `Odchod po ${pr.sekund} s (${STRANKY[pr.cesta as string] ?? pr.cesta})` });
       }
     }
   }
@@ -139,7 +139,7 @@ export async function nactiOsu(z: Zak, k: Kontext): Promise<DataOsy> {
   const vse = [...navstevy.filter((n) => n.polozky.length || (n.minut ?? 0) >= 2), ...skupiny.values()];
   for (const n of vse) {
     n.polozky.sort((a, b) => b.cas.localeCompare(a.cas));
-    n.nazev = n.minut !== null ? `${den(n.od)} · ${n.zarizeni ?? "zařízení neznámé"} · ${n.minut} min v appce` : `${den(n.od)}`;
+    n.nazev = n.minut !== null ? `${den(n.od)}, ${n.minut} min${n.zarizeni === "mobil" ? " na mobilu" : n.zarizeni ? " na počítači" : ""}` : `${den(n.od)}`;
   }
   vse.sort((a, b) => b.od.localeCompare(a.od));
 

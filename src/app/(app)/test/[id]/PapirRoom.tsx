@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import type { PapirRoomData } from "@/lib/online-test-papir-room";
-import { nahranoStran, POMUCKY, type ArchSoubor } from "@/lib/online-test-papir";
+import { hodnoceniDo, nahranoStran, POMUCKY, type ArchSoubor } from "@/lib/online-test-papir";
 import { FotkaChyba, pripravSoubor } from "@/lib/online-test-foto";
 
 const NAVY = "#0D1B3E", BLUE = "#2E6DA4", GOLD = "#A66300", CREAM = "#FDF0DA";
@@ -186,7 +186,7 @@ export default function PapirRoom({ data, reload }: { data: PapirRoomData; reloa
         <Karta styl={{ border: "2px solid #16a34a", textAlign: "center", alignItems: "center" }}>
           <div className="w-14 h-14 rounded-full flex items-center justify-center text-3xl font-black text-white" style={{ background: "#16a34a" }}>✓</div>
           <b className="text-lg" style={{ color: NAVY }} data-testid="papir-odeslano">{data.zkouska ? "Zkouška odeslána" : "Arch je u Karla"}</b>
-          {!data.zkouska && data.rodicEmail && <span className="text-sm" style={{ color: "#334155" }}>Hodnocení přijde na <b>{data.rodicEmail}</b> do pondělí 14. 12.</span>}
+          {!data.zkouska && data.rodicEmail && <span className="text-sm" style={{ color: "#334155" }}>Hodnocení přijde na <b>{data.rodicEmail}</b> do {hodnoceniDo(data.oknoDo)}</span>}
           <span className="text-xs" style={{ color: "#64748b" }}>
             Odesláno {nahranoStran(data.soubory)} z {strany} stran v {data.odevzdano ? cas(data.odevzdano) : ""}
             {data.vysledkyStav === "odeslano" ? " · přijato" : data.vysledkyStav === "chyba" ? " · Karel to zkontroluje" : " · předává se Karlovi"}

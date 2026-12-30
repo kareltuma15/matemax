@@ -97,12 +97,12 @@ export async function nactiAnalytiku(o: ObdobiDomu, zaci: Zak[], aktivita: Aktiv
   return {
     r,
     metriky: [
-      { id: "navstevy", nazev: "Návštěvy appky", ...navstevy, odkaz: "/admin/novy/analytika" },
+      { id: "navstevy", nazev: "Návštěvy appky", ...navstevy, odkaz: "/admin/novy/cisla/web" },
       { id: "registrace", nazev: "Nové registrace", ...registrace, odkaz: "/admin/novy/zaci?segment=novi" },
       { id: "trenovalo", nazev: "Trénovalo žáků", ...trenovalo, rada: r.poHodinach ? trenovalo.rada : radaTren, odkaz: "/admin/novy/zaci" },
-      { id: "priklady", nazev: "Vyřešené příklady", ...priklady, odkaz: "/admin/novy/uceni" },
-      { id: "trzby", nazev: "Tržby v MateMaxu", ...trzby, jednotka: "Kč", odkaz: "/admin/novy/rust?tab=penize" },
-      { id: "testy", nazev: "Přihlášky na online test", ...testy, odkaz: "/admin/testy/online" },
+      { id: "priklady", nazev: "Vyřešené příklady", ...priklady, odkaz: "/admin/novy/cisla/uceni" },
+      { id: "trzby", nazev: "Tržby v MateMaxu", ...trzby, jednotka: "Kč", odkaz: "/admin/novy/cisla/penize" },
+      { id: "testy", nazev: "Přihlášky na online test", ...testy, odkaz: "/admin/novy/testy" },
     ],
   };
 }
@@ -137,8 +137,8 @@ export async function nactiFeed(zaci: Zak[], jm: (id: string) => string, demo: b
     const znamy = u && ids.has(u);
     out.push({ cas: e.created_at as string, typ: "platba", titulek: znamy ? `${e.event_name === "charge_refunded" ? "Vráceno" : "Nákup"}: ${jm(u)}` : co, text: znamy ? `${tr(u)}. tř. · ${co}` : "", href: znamy ? `/admin/novy/zaci/${u}` : "/admin/novy/rust?tab=penize", userId: znamy ? u : undefined });
   }
-  for (const p of prihl.data ?? []) out.push({ cas: p.enrolled_at as string, typ: "test", titulek: "Přihláška na online test", text: (p.osloveni as string | null) ?? (ids.has(p.user_id as string) ? jm(p.user_id as string) : ""), href: "/admin/testy/online" });
-  for (const s of odev.data ?? []) out.push({ cas: s.submitted_at as string, typ: "test", titulek: "Odevzdaný arch z online testu", text: `${((s.arch_soubory as unknown[] | null) ?? []).length} souborů`, href: "/admin/testy/online" });
+  for (const p of prihl.data ?? []) out.push({ cas: p.enrolled_at as string, typ: "test", titulek: "Přihláška na online test", text: (p.osloveni as string | null) ?? (ids.has(p.user_id as string) ? jm(p.user_id as string) : ""), href: "/admin/novy/testy" });
+  for (const s of odev.data ?? []) out.push({ cas: s.submitted_at as string, typ: "test", titulek: "Odevzdaný arch z online testu", text: `${((s.arch_soubory as unknown[] | null) ?? []).length} souborů`, href: "/admin/novy/testy" });
   for (const z of zpr.data ?? []) out.push({ cas: z.created_at as string, typ: "zprava", titulek: "Nová zpráva", text: z.stav === "nove" ? "nepřečtená" : "", href: "/admin/novy/zpravy" });
   return out.sort((a, b) => b.cas.localeCompare(a.cas)).slice(0, limit);
 }

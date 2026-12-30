@@ -70,7 +70,7 @@ test("Hexík a hra: čísla, části sekce, žáci, nákupy, truhly a herní prv
   await expect(page.getByTestId("a2-hexik-nakupy")).toContainText("💎");
   await expect(page.getByTestId("a2-hexik-truhly")).toContainText("Šála");
   await expect(page.getByTestId("a2-hra")).toContainText("Využití herních prvků");
-  await expect(page.getByTestId("a2-nav-hexik").first()).toHaveAttribute("aria-current", "page");
+  await expect(page.getByTestId("a2-nav-cisla").first()).toHaveAttribute("aria-current", "page");
   await bezPreteceni(page);
 });
 
