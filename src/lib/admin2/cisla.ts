@@ -10,6 +10,8 @@ import { nactiOdpovedi, MERI_SE_OD, ChybiMigraceUceni } from "./uceni";
 import { prehledUceni } from "./uceni-prehled";
 import { nactiUdalosti, scroll } from "./navstevy";
 import { cestaKPlatbe, zdroje } from "./rust";
+import { osoba } from "./navstevy";
+import { nactiPripady, statistikaPlateb, MERI_SE_OD as PLATBY_OD } from "./nedokoncene";
 import { denZ, posunDen } from "./metriky";
 import type { nactiZaklad } from "./stranka";
 
@@ -66,9 +68,13 @@ async function web(z: Zaklad, o: Obdobi, ud: Awaited<ReturnType<typeof nactiUdal
   };
 }
 
-function cesta(z: Zaklad, o: Obdobi, ud: Awaited<ReturnType<typeof nactiUdalosti>>): OblastCisel {
+async function cesta(z: Zaklad, o: Obdobi, ud: Awaited<ReturnType<typeof nactiUdalosti>>): Promise<OblastCisel> {
   const v = (od: string, doo: string) => cestaKPlatbe(ud.filter((u) => { const d = denZ(u.created_at); return d >= od && d <= doo; }), z.zaci, od, doo);
   const ted = v(o.od, o.do), pred = v(o.predOd, o.predDo);
+  const vObdobi = (iso: string) => { const d = denZ(iso); return d >= o.od && d <= o.do; };
+  const pripady = (await nactiPripady(z.zaci, z.k.demo, `${posunDen(o.od, -1)}T00:00:00Z`)).pripady.filter((x) => vObdobi(x.cas));
+  const pr = statistikaPlateb(pripady.filter((x) => x.co !== "online_test")), vse = statistikaPlateb(pripady);
+  const videli = new Set(ud.filter((u) => u.event_name === "premium_viewed" && vObdobi(u.created_at)).map(osoba).filter(Boolean)).size;
   const plat = ted[ted.length - 1].pocet, ucty = ted[3].pocet;
   const q = o.dni === 7 || o.dni === 90 ? `&dni=${o.dni}` : "";
   return {
@@ -78,6 +84,12 @@ function cesta(z: Zaklad, o: Obdobi, ud: Awaited<ReturnType<typeof nactiUdalosti
     casti: [{
       nazev: "Kde se lidé ztrácejí", info: "První tři kroky jsou návštěvníci bez účtu (poznají se jen v rámci jednoho dne), od „Založili účet“ jsou to účty žáků založené v tomto období.",
       radky: ted.map((k) => ({ nazev: k.nazev, hodnota: k.pocet, text: n(k.pocet), href: k.ids.length ? `/admin/novy/zaci?ids=${k.ids.join(",")}` : undefined })),
+    }, {
+      nazev: "Od Premium k zaplacení", info: `Kdo otevřel platbu, se zapisuje od ${Number(PLATBY_OD.slice(8))}. ${Number(PLATBY_OD.slice(5, 7))}. 2026. Stránka Premium se počítá i bez účtu, jeden člověk v různých dnech víckrát.`,
+      radky: [{ nazev: "Otevřeli stránku Premium", hodnota: videli, text: n(videli) }, { nazev: "Otevřeli platbu", hodnota: pr.otevreli, text: n(pr.otevreli) }, { nazev: "Zaplatili", hodnota: pr.zaplatili, text: n(pr.zaplatili) }],
+    }, {
+      nazev: "Nedokončené platby", info: "Premium, Pas i online testy. Nedokončená je platba, která ani po hodině není zaplacená. Po e-mailu se počítá jen ten, kdo zaplatí do 7 dnů.",
+      radky: vse.otevreli ? [{ nazev: "Nedokončili", hodnota: vse.nedokoncili, text: n(vse.nedokoncili), pozn: vse.castka ? `${n(vse.castka)} Kč` : undefined }, { nazev: "Napsáno", hodnota: vse.napsano, text: n(vse.napsano) }, { nazev: "Zaplatili po e-mailu", hodnota: vse.poEmailu, text: n(vse.poEmailu) }] : [],
     }],
     dal: [
       { nazev: "Kudy lidé odpadají", popis: "Trychtýř krok za krokem se jmény", href: `/admin/novy/rust?tab=trychtyr${q}` },

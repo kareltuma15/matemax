@@ -5,11 +5,13 @@
 import type { EmailZaka } from "@/lib/emaily/katalog";
 import { cenaPasu, prodejPasu } from "@/lib/pas";
 import { denZ, dnuTreninku, dnyMezi } from "./metriky";
+import { dotazNaPlatbu, type Nedokoncena } from "./nedokoncene";
 import type { Premium, StavZaka, Zak } from "./typy";
 
-export interface DalsiKrok { popisek: string; sablona?: EmailZaka; predmet?: string; text?: string }
+export interface DalsiKrok { popisek: string; sablona?: EmailZaka; predmet?: string; text?: string; /** Nedokončená platba, ke které zpráva patří (zapíše se k ní, že je napsáno). */ platba?: string; rodic?: boolean }
 
-export function dalsiKrok(z: { premium: Premium; diagnostika: string | null; dny_celkem: number }, stav: StavZaka, videlPremium: boolean, ted: Date = new Date()): DalsiKrok | null {
+export function dalsiKrok(z: { premium: Premium; diagnostika: string | null; dny_celkem: number }, stav: StavZaka, videlPremium: boolean, ted: Date = new Date(), nedokoncena: Nedokoncena | null = null): DalsiKrok | null {
+  if (nedokoncena && !nedokoncena.napsano) return { popisek: "Zeptat se na platbu", ...dotazNaPlatbu(nedokoncena), platba: nedokoncena.platba, rodic: nedokoncena.rodic };
   if (!z.diagnostika && !z.dny_celkem) return { popisek: "Připomenout diagnostiku", sablona: "nezacal" };
   if (stav === "usina" || stav === "spi") return { popisek: "Poslat „Stýská se mi“", sablona: "styska" };
   if (z.premium === "pas") return {
