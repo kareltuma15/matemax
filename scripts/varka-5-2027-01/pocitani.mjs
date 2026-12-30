@@ -79,7 +79,7 @@ const J = okruh("p5_jednotky"), CA = "p5_cas", CE = "p5_ceny", MI = "p5_mince";
 
 { const id = "P5_JET_06"; je(J, id, "dárek", 8 * 60, 480); je(J, id, "víc", 480 / 6 - 60, 20); jen(J, id, 40, (k) => k * 60 + 120 === 480, [6]);
   J.pu(id, 3, CE, "Osm kamarádů se skládá na společný dárek. Každý má dát 60 korun. Dva z nich ale onemocněli a nedali nic, a tak se ostatní o celou cenu dárku podělili stejným dílem.", [["Kolik korun stál dárek?", 480, "korun"], ["O kolik korun dal každý z ostatních víc, než měl dát původně?", 20, "korun"]],
-    ["Dárek stál 8 · 60 = 480 korun.", "Platilo jen 8 − 2 = 6 kamarádů, každý dal 480 : 6 = 80 korun. To je o 80 − 60 = 20 korun víc."], T);
+    ["Dárek stál 8 · 60 = 480 korun.", "Platilo jen 8 − 2 = 6 kamarádů, každý dal 480 : 6 = 80 korun.", "Původně měl každý dát 60 korun. Dal tedy o 80 − 60 = 20 korun víc."], T);
   na(id, "Cena dárku se nezměnila. Změnil se jen počet těch, kdo platí.", ["Osm kamarádů", "Dva z nich"], "Pět dětí si mělo rozdělit bonbony po 4. Jedno odešlo. Kolik dostane každé ze zbylých?", "5", ["4", "6"], "Bonbonů je 5 · 4 = 20 a 20 : 4 = 5.", "Nejdřív spočítej všechny bonbony."); }
 
 { const id = "P5_JET_07"; je(J, id, "úspora", 2 * 180 + 3 * 90 - 540, 90); je(J, id, "dospělý a 4 děti", 180 + 4 * 90, 540); jen(J, id, 20, (n) => 180 + 90 * n <= 500 && 180 + 90 * (n + 1) > 500, [3]);

@@ -22,7 +22,7 @@ for (const e of ulohy) {
   const vse = [e.zadani, ...e.reseni_kroky, ...(e.podulohy ?? []).map((p) => p.otazka)].join(" ");
   if (slovo.test(vse)) zle(e.id, "mimo učivo: " + vse.match(slovo)[0]);
   for (const m of vse.matchAll(/ : (\d[\d ]*)/g)) { const d = Number(m[1].replace(/ /g, "")); if (d > 9 && !/^10+$/.test(String(d))) zle(e.id, "dělení dvojciferným číslem: " + m[0]); }
-  if (e.reseni_kroky.length < 2 || (e.reseni_kroky.length < 3 && !e.podulohy)) zle(e.id, "krátký postup");
+  if (e.reseni_kroky.length < 3) zle(e.id, "krátký postup");
   if (e.tema === "p5_rysovani") continue;
   const h = napovedy[e.id]; if (!h) { zle(e.id, "chybí nápověda"); continue; }
   for (const s of h.svit) { const i = e.zadani.indexOf(s); if (i < 0) zle(e.id, `v zadání není „${s}“`); else if (/^\d/.test(s) && /[\d,]/.test(e.zadani[i - 1] ?? "")) zle(e.id, "rozsvícení chytí kus čísla " + s); if (e.zadani.indexOf(s, i + 1) >= 0) zle(e.id, `„${s}“ je v zadání víckrát`); }

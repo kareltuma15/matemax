@@ -1,9 +1,15 @@
 # Předání: obsah, leden 2027
 
-**Stav 30. 12. pozdě večer**
+**Stav 30. 12. v noci**
 
-- **9. třída je zapsaná ve větvi a čeká na Karlovo „nasaď“.** Karel 30. 12. schválil 30 slovních úloh, úpravy 74 odpovědí, vyřazení pěti úloh i konstrukce mimo test 2027. V téhle větvi má 9. třída 1419 úloh (1398 + 30 − 9), v ostré appce zatím 1398.
-- **5. třída: 80 nových testových úloh čeká na schválení.** V databázi nejsou.
+- Karel 30. 12. schválil 80 testových úloh pro 5. třídu a řekl „můžeš nasadit“. Nasazuje se i schválená 9. třída (30 slovních, úpravy 74 odpovědí, 9 vyřazených). Úloh v tréninku: 9. třída 1419, 5. třída 807.
+- Úloha s více výsledky nedostává automatické plátno (`src/lib/platno/index.ts`): počítalo s jedním číslem a vypsalo i odpovědi na další otázky. Hlídá to `e2e/platno-slovni-zlomky.spec.ts`.
+
+## Další fáze (Karel 30. 12., nejdřív náhled ke schválení)
+
+1. **Slovní úlohy na dílky, 5. třída.** Samostatné podtéma není. Kreslenou nápovědu s dílky má 27 slovních úloh (`src/lib/platno/slovni-dilky.ts`). Navrhnout podtéma, vybrat do něj hotové úlohy a doplnit nové.
+2. **Čtvercová síť, 5. třída.** Podtéma „Obrazce ve čtvercové síti“ existuje (17 úloh: 9 lehkých, 4 střední, 4 těžké). Tři nové úlohy se sítí jsou v Testových příkladech. Doplnit střední a testové: trojúhelníky a šikmé strany, obsah doplněním na obdélník, jiná velikost čtverečku, porovnání obvodu a obsahu.
+3. Projít starší úlohy 5. třídy podle požadavků 2027 (dm, základní tvar, obrázkové grafy, dokreslování souměrnosti, dělení dvojciferným) a poslat návrh.
 
 ## Várka pro 5. třídu
 
@@ -15,7 +21,7 @@
 - Ostrá databáze 5. třídy zatím nebyla proti požadavkům 2027 ručně prošlá (dm, základní tvar, obrázkové grafy, dokreslování souměrnosti, dělení dvojciferným).
 - Počty: slovní 18, počítání 10, jednotky 10, zlomky 12, obsah 10, tělesa 6, grafy a řady 6, rýsování 8.
 
-### Po schválení
+### Po schválení (hotovo 30. 12.)
 
 1. `node scripts/build-5-testove-2027-01.mjs zapis` (úlohy i nápovědy).
 2. Nápovědy pro p5_slovni, p5_zlomky, p5_obsah, p5_telesa a p5_grafy jsou nové soubory. Doplnit je do `SOUBORY` v `src/lib/napovedy.ts`, jinak se neukážou.
@@ -27,12 +33,6 @@
 - Várka pro 5. třídu: 134 kontrol v generátoru, změněné počítané úlohy (27) přepočítané druhým způsobem, všech 33 změněných karet v prohlížeči na 320 px světle i tmavě (správná odpověď uznána, u počítaných i špatná odmítnuta, nic nepřetéká). Šest změněných rýsovacích úloh se v kartě opravdu vyrýsovalo nástroji. Nezměněných 47 prošlo stejnou kontrolou karet dřív, u dvou rýsovacích jen zobrazení. Zápis do databáze se zkouší až po schválení.
 - 9. třída (zapsaný stav): audity, `tsc`, `eslint`, build. Celá e2e: 1 492 prošlo, 19 selhalo, 7 se nespustilo, 224 přeskočeno. Opakování těch 26 na čerstvém serveru: 25 prošlo, combo (pozdní bublina Hexíka) prošlo až samostatně, 5× z 5.
 - Pozor: během běhu celé sady nepouštět druhý Playwright bez vlastního `--output`, smaže první sadě záznamy. E2E nepouštět proti `next start`: v ostrém režimu appka zapisuje návštěvy do databáze.
-
-## Nasazení 9. třídy (až po „nasaď“)
-
-1. Stáhnout `origin/main`, zkontrolovat souběh s adminem a nápovědami s plátnem.
-2. V `kronika-obsahu.json` doplnit datum u posledního záznamu (teď `null`).
-3. Zopakovat kontroly a poslat do `main`.
 
 ---
 

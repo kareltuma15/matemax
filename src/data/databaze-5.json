@@ -23205,7 +23205,8 @@
       "odpoved": "480 ; 20",
       "reseni_kroky": [
         "Dárek stál 8 · 60 = 480 korun.",
-        "Platilo jen 8 − 2 = 6 kamarádů, každý dal 480 : 6 = 80 korun. To je o 80 − 60 = 20 korun víc."
+        "Platilo jen 8 − 2 = 6 kamarádů, každý dal 480 : 6 = 80 korun.",
+        "Původně měl každý dát 60 korun. Dal tedy o 80 − 60 = 20 korun víc."
       ],
       "cas_sekund": 210,
       "sm2_interval": 1
