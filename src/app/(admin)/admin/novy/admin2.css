@@ -351,3 +351,28 @@ a.a2-krok:hover { border-color: var(--a-akcent); }
 .a2 input[type="time"] { font: inherit; font-size: 15px; min-height: 44px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--a-linka); background: var(--a-plocha); color: var(--a-text); width: 100%; box-sizing: border-box; }
 .a2-pole2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .a2-tlacitka { display: flex; flex-wrap: wrap; gap: 8px; } .a2-tlacitka > .a2-btn { flex: 1 1 auto; }
+
+/* Karta žáka bez záložek */
+.a2-karta-akce { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 52px; gap: 8px; }
+.a2-karta-akce .hl { grid-column: 1 / -1; min-height: 50px; font-size: 15px; }
+.a2-karta-akce .a2-btn { padding: 0 8px; }
+.a2-pruhpremium { border-radius: 12px; padding: 10px 14px; background: var(--a-bg); color: var(--a-tlum); font-size: 14px; line-height: 1.4; }
+.a2-pruhpremium b { display: block; font-size: 16px; color: var(--a-text); }
+.a2-pruhpremium[data-druh="pas"], .a2-pruhpremium[data-druh="zkusebni"] { background: var(--a-pozor-slaby); }
+.a2-pruhpremium[data-druh="pas"] b, .a2-pruhpremium[data-druh="zkusebni"] b { color: var(--a-pozor); }
+.a2-pruhpremium[data-druh="stripe"] { background: var(--a-ok-slaby); } .a2-pruhpremium[data-druh="stripe"] b { color: var(--a-ok); }
+.a2-pruhpremium[data-druh="rucne"] { background: var(--a-akcent-slaby); } .a2-pruhpremium[data-druh="rucne"] b { color: var(--a-akcent); }
+.a2-kal { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 4px; }
+.a2-kal i { aspect-ratio: 1; border-radius: 5px; background: var(--a-linka); }
+.a2-kal i.j { background: color-mix(in srgb, var(--a-ok) 50%, var(--a-plocha)); } .a2-kal i.jj { background: var(--a-ok); }
+.a2-kal i[data-dnes] { box-shadow: 0 0 0 2px var(--a-plocha), 0 0 0 4px var(--a-text); }
+.a2-tema { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; font-size: 15px; }
+.a2-tema .a2-pruh { grid-column: 1 / -1; }
+.a2-dalsitemata > summary { list-style: none; cursor: pointer; font-size: 13.5px; font-weight: 700; color: var(--a-modra); min-height: 36px; display: flex; align-items: center; }
+.a2-dalsitemata > summary::-webkit-details-marker { display: none; }
+.a2-dalsitemata[open] > summary { display: none; } .a2-dalsitemata[open] { display: flex; flex-direction: column; gap: 10px; } .a2-dalsitemata .a2-tema + .a2-tema { margin-top: 10px; }
+.a2-8kroku { display: flex; gap: 4px; } .a2-8kroku i { flex: 1; height: 9px; border-radius: 9px; background: var(--a-linka); } .a2-8kroku i.j { background: var(--a-ok); }
+.a2-otevreno .sip { transform: rotate(90deg); } .a2-otevreno, #k-osa { scroll-margin-top: 76px; }
+.a2-seznam .a2-rozbal-obsah .a2-karta { background: var(--a-bg); }
+.a2-seznam .a2-rozbal-obsah .a2-dva { display: flex; flex-direction: column; }
+.a2-udaje { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; margin: 0; font-size: 14px; } .a2-udaje dt { color: var(--a-tlum); } .a2-udaje dd { margin: 0; overflow-wrap: anywhere; }

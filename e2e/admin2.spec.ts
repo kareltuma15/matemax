@@ -100,9 +100,11 @@ test.describe("nový admin (demo data)", () => {
     await page.getByTestId("a2-zak").first().locator("a").first().click();
     await expect(page).toHaveURL(/\/admin\/novy\/zaci\/[0-9a-f-]{36}/);
     await expect(page.getByTestId("a2-karta-hlavicka")).toBeVisible();
-    await expect(page.getByTestId("a2-shrnuti")).toContainText("Registrace");
+    await expect(page.getByTestId("a2-shrnuti")).toContainText(/trénin|Trénuje/);
+    await page.getByTestId("a2-cesta").locator("summary").click();
     await expect(page.getByTestId("a2-aktivace")).toContainText("Diagnostika");
-    await page.getByRole("link", { name: "Časová osa" }).click();
+    await page.getByRole("link", { name: "celá osa" }).click();
+    await expect(page).toHaveURL(/tab=osa/);
     await expect(page.getByTestId("a2-osa")).toBeVisible();
     await page.getByRole("navigation", { name: "Drobečková navigace" }).getByRole("link", { name: /Žáci/ }).click();
     await expect(page).toHaveURL(/segment=t9/);

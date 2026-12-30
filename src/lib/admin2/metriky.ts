@@ -150,6 +150,9 @@ export function cileSezony(zaci: Zak[], n: Nastaveni, dnes = pragueDateStr()): S
   });
 }
 
+/** 1 den, 2 dny, 5 dní. */
+export const dnuTreninku = (n: number) => `${n} ${n === 1 ? "den" : n >= 2 && n <= 4 ? "dny" : "dní"}`;
+
 /** Jedna věta o žákovi z dat (ZA-06). */
 export function shrnutiZaka(z: Zak, zdrojNazev: string, nejslabsi: { nazev: string; pct: number; n: number } | null, dnes = pragueDateStr()): string {
   const pred = dnyMezi(denZ(z.registrace), dnes);

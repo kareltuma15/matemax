@@ -76,14 +76,14 @@ async function bezPreteceni(page: Page) {
   }
 }
 
-test("karta žáka → záložka Hexík: karta Hexíka, věty, graf, truhly, události; mobil bez přetékání", async ({ page, context }) => {
+test("karta žáka → řádek Hexík: karta Hexíka, věty, graf, truhly, události; mobil bez přetékání", async ({ page, context }) => {
   await prihlas(context);
   await page.setViewportSize({ width: 1280, height: 900 });
   // ukázkový žák s nejvíc dny tréninku, který má Sbírku (v demu ji nemá každý třetí)
   const aktivni = demoData().zaci.filter((z) => !z._testovaci && !z._admin && Number(z.id.slice(-2)) % 3 !== 0).sort((a, b) => b.dny_celkem - a.dny_celkem)[0];
   await page.goto(`/admin/novy/zaci/${aktivni.id}?tab=hexik&demo=1`);
   await expect(page.getByTestId("a2-hexik-karta")).toBeVisible({ timeout: 30_000 });
-  await expect(page.locator(".a2-zalozky a[aria-current=page]")).toHaveText("Hexík");
+  await expect(page.getByTestId("a2-rada-hexik").locator("a").first()).toHaveAttribute("aria-expanded", "true");
   await expect(page.getByTestId("a2-hexik-cisla").locator("> div")).toHaveCount(6);
   await expect(page.getByTestId("a2-hexik-karta")).toContainText("etapa");
   await expect(page.getByTestId("a2-hexik-vhled")).toContainText("Pomáhá mu hra trénovat?");
