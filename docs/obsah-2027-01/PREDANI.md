@@ -1,15 +1,20 @@
 # Předání: obsah, leden 2027
 
-**Stav 30. 12. v noci**
+**Stav 30. 12. pozdě večer**
 
-- Karel 30. 12. schválil 80 testových úloh pro 5. třídu a řekl „můžeš nasadit“. Nasazuje se i schválená 9. třída (30 slovních, úpravy 74 odpovědí, 9 vyřazených). Úloh v tréninku: 9. třída 1419, 5. třída 807.
+- NASAZENO 30. 12. (commit 8e2cd72): 80 testových úloh pro 5. třídu a schválená 9. třída (30 slovních, úpravy 74 odpovědí, vyřazení). Úloh v tréninku: 9. třída 1419, 5. třída 807. Celá e2e: 1557 prošlo, 11 selhalo při vytíženém počítači, samostatně prošlo všech 11.
+- Ve větvi navíc jen náhled nové várky, v databázi není.
 - Úloha s více výsledky nedostává automatické plátno (`src/lib/platno/index.ts`): počítalo s jedním číslem a vypsalo i odpovědi na další otázky. Hlídá to `e2e/platno-slovni-zlomky.spec.ts`.
 
-## Další fáze (Karel 30. 12., nejdřív náhled ke schválení)
+## Čeká na schválení: 40 úloh na dílky a čtvercovou síť (5. třída)
 
-1. **Slovní úlohy na dílky, 5. třída.** Samostatné podtéma není. Kreslenou nápovědu s dílky má 27 slovních úloh (`src/lib/platno/slovni-dilky.ts`). Navrhnout podtéma, vybrat do něj hotové úlohy a doplnit nové.
-2. **Čtvercová síť, 5. třída.** Podtéma „Obrazce ve čtvercové síti“ existuje (17 úloh: 9 lehkých, 4 střední, 4 těžké). Tři nové úlohy se sítí jsou v Testových příkladech. Doplnit střední a testové: trojúhelníky a šikmé strany, obsah doplněním na obdélník, jiná velikost čtverečku, porovnání obvodu a obsahu.
-3. Projít starší úlohy 5. třídy podle požadavků 2027 (dm, základní tvar, obrázkové grafy, dokreslování souměrnosti, dělení dvojciferným) a poslat návrh.
+- Náhled: `docs/obsah-2027-01/nahled-4-dilky-sit.html` (`node scripts/nahled-5-dilky-sit-2027-01.mjs`). Úlohy: `scripts/varka-5b-2027-01/`, obrázky `public/obrazky/sit5/`, zápis `node scripts/build-5-dilky-sit-2027-01.mjs zapis`.
+- Ověřeno: 69 kontrol v generátoru, 38 úloh přepočítaných druhým způsobem, porovnání příběhů s texty skutečných testů, 40 karet na 320 px světle i tmavě (u dvou úloh s výběrem A–E jen zobrazení).
+- Po schválení: v `src/lib/dovednosti.ts` nová dovednost „Úlohy na dílky“ (podtemata `p5_dilky`), propojení s Vyhodnocením beze změny formátu (`PRO_VYHODNOCENI["p5_slovni:dilky"] = { k: "p5_slovni" }`), přesun asi 18 úloh: G07_05, G07_18, G07_41, SLO_07, 23, 24, 25, 35, 38, SLV_14, 26, 27, 28, 30, 41, 42, 43, 44. Kreslená nápověda dílků (`src/lib/platno/slovni-dilky.ts`) k novým úlohám, data pásů jsou v exportu `pasy`. Seznam úloh, kronika, audity, e2e.
+
+## Potom
+
+1. Projít starší úlohy 5. třídy podle požadavků 2027 (dm, základní tvar, obrázkové grafy, dokreslování souměrnosti, dělení dvojciferným) a poslat návrh.
 
 ## Várka pro 5. třídu
 
