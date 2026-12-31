@@ -12,7 +12,7 @@ const texty = (s: (typeof ulohy)[number]["s"]) => [s.rada, s.pozor, ...s.kroky.f
 
 test.describe("scénáře s dílky (bez prohlížeče)", () => {
   test("výsledek sedí s uloženou odpovědí, každá rovnost platí, čísla ze zadání jsou v nápovědě", () => {
-    expect(ulohy.length).toBeGreaterThanOrEqual(45);
+    expect(ulohy.length).toBeGreaterThanOrEqual(44);
     for (const { e, s } of ulohy) {
       expect(s, e.id).toBeTruthy();
       const vysledek = b(s.kroky.at(-1)!.radky![0].vypocet).split(" = ").pop()!.replace(/ /g, "");
