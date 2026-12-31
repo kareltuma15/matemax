@@ -10,8 +10,8 @@ import { mer } from "@/components/Mereni";
 import { MESICNE_KC, PAS_DO_TEXT, cenaPasu, pasVPopredi, prodejPasu, usporaPasu } from "@/lib/pas";
 
 /**
- * Ceník: od 1. 1. do 15. 4. 2027 je první Pas do přijímaček, pak měsíční platba a zdarma (Karel 29. 12. 2026).
- * Před 1. 1. je první měsíční platba, po konci prodeje Pas zmizí. Ceny z lib/pas.
+ * Ceník: od 9. 1. do 15. 4. 2027 je první Pas do přijímaček, pak měsíční platba a zdarma (Karel 29. 12. 2026).
+ * Před 9. 1. je první měsíční platba, po konci prodeje Pas zmizí. Ceny z lib/pas.
  */
 type Plan = "pas" | "mesicne";
 

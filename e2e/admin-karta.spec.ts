@@ -15,7 +15,7 @@ test("další krok podle situace, cena Pasu podle data", () => {
   expect(dalsiKrok({ ...z, premium: "pas" }, "aktivni", true)?.popisek).toBe("Poděkovat za Pas");
   expect(dalsiKrok(z, "aktivni", false)).toBeNull();
   expect(dalsiKrok(z, "aktivni", true, new Date("2026-12-31T12:00:00Z"))?.text).toContain("399 Kč");
-  expect(dalsiKrok(z, "aktivni", true, new Date("2027-01-02T12:00:00Z"))?.text).toContain("299 Kč");
+  expect(dalsiKrok(z, "aktivni", true, new Date("2027-01-09T12:00:00Z"))?.text).toContain("299 Kč");
   expect(dalsiKrok(z, "aktivni", true, new Date("2027-04-20T12:00:00Z"))).toBeNull();
 });
 

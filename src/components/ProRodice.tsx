@@ -8,7 +8,7 @@ import type { Trida } from "@/types";
 /**
  * Rámeček „Pro rodiče“ (Karel 20. 11. 2026): cena a co Premium dává patří jen sem, oslovuje rodiče (vykání).
  * Dítěti appka nikde neříká „kup si“ ani „řekni rodičům“ (pravidla reklamy zaměřené na děti).
- * Od 1. 1. do 15. 4. 2027 nabízí Pas do přijímaček (Karel 29. 12. 2026), jinak měsíční Premium. Ceny z lib/pas.
+ * Od 9. 1. do 15. 4. 2027 nabízí Pas do přijímaček (Karel 29. 12. 2026), jinak měsíční Premium. Ceny z lib/pas.
  */
 export default function ProRodice({ trida, kompaktni = false }: { trida: Trida; kompaktni?: boolean }) {
   const [pas] = useState(() => (pasVPopredi() ? cenaPasu() : null));

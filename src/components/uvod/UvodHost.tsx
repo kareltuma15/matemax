@@ -210,7 +210,7 @@ export default function UvodHost({ diagDone }: { diagDone: boolean }) {
             <ul className="ce">
               <li><b>Zdarma</b><strong>0 Kč</strong><p>{t.zdarma}</p></li>
               {(!dnes || prodejPasu()) && (
-                <li><b>Pas do přijímaček</b><strong>{pas ? `${pas} Kč jednou` : "jednou platbou"}</strong><p>Premium se vším až do {PAS_DO_TEXT}. Samo se neprodlouží.{pas === 399 ? " Od 1. ledna stojí 299 Kč." : ""}</p></li>
+                <li><b>Pas do přijímaček</b><strong>{pas ? `${pas} Kč jednou` : "jednou platbou"}</strong><p>Premium se vším až do {PAS_DO_TEXT}. Samo se neprodlouží.{pas === 399 ? " Od 9. ledna stojí 299 Kč." : ""}</p></li>
               )}
               <li><b>Měsíčně</b><strong>{MESICNE_KC} Kč za měsíc</strong><p>Totéž co Pas, zrušíte kdykoli.</p></li>
             </ul>

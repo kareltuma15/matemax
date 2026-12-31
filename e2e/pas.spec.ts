@@ -2,15 +2,15 @@ import { test, expect, type BrowserContext, type Page } from "@playwright/test";
 import { PAS_DO, cenaPasu, mesicuDoKonce, pasPlati, pasVPopredi, prodejPasu, usporaPasu, dniDoKonce } from "../src/lib/pas";
 import { premiumAktivni } from "../src/lib/emaily/rodice";
 
-// Pas do přijímaček (schváleno 18. 11. 2026, rozhodnutí Karla 30. 11.): 399 Kč do 31. 12., 299 Kč od 1. 1., 199 Kč od 1. 3.,
+// Pas do přijímaček (schváleno 18. 11. 2026, rozhodnutí Karla 30. 11.): 399 Kč do 8. 1., 299 Kč od 9. 1., 199 Kč od 1. 3.,
 // platí do 30. 4. 2027, prodej do 15. 4. 2027, měsíční předplatné se při koupi pasu samo zruší.
 
 const d = (s: string) => new Date(s);
 
 test("cena podle dne koupě v pražském čase", () => {
   expect(cenaPasu(d("2026-12-01T10:00:00Z"))).toBe(399);
-  expect(cenaPasu(d("2026-12-31T22:59:00Z"))).toBe(399); // 31. 12. 23:59 Praha
-  expect(cenaPasu(d("2026-12-31T23:00:00Z"))).toBe(299); // 1. 1. 0:00 Praha
+  expect(cenaPasu(d("2027-01-08T22:59:00Z"))).toBe(399); // 8. 1. 23:59 Praha
+  expect(cenaPasu(d("2027-01-08T23:00:00Z"))).toBe(299); // 9. 1. 0:00 Praha
   expect(cenaPasu(d("2027-02-28T22:59:00Z"))).toBe(299);
   expect(cenaPasu(d("2027-02-28T23:00:00Z"))).toBe(199); // 1. 3. 0:00 Praha
   expect(cenaPasu(d("2027-04-10T10:00:00Z"))).toBe(199);
@@ -26,16 +26,17 @@ test("prodej do 15. 4., platnost do konce 30. 4. 2027", () => {
   expect(dniDoKonce(PAS_DO, d("2027-04-29T22:00:00Z"))).toBe(1);
 });
 
-test("Pas jako první nabídka: od 1. 1. do 15. 4. 2027", () => {
-  expect(pasVPopredi(d("2026-12-31T22:59:00Z"))).toBe(false);
-  expect(pasVPopredi(d("2026-12-31T23:00:00Z"))).toBe(true);
+test("Pas jako první nabídka: od 9. 1. do 15. 4. 2027", () => {
+  expect(pasVPopredi(d("2027-01-08T22:59:00Z"))).toBe(false);
+  expect(pasVPopredi(d("2027-01-08T23:00:00Z"))).toBe(true);
   expect(pasVPopredi(d("2027-04-15T21:59:00Z"))).toBe(true);
   expect(pasVPopredi(d("2027-04-15T22:00:00Z"))).toBe(false);
 });
 
 const DNY = [
   { den: "2026-12-30T10:00:00+01:00", pas: null, poradi: ["mesicne", "pas", "zdarma"], cena: 399 },
-  { den: "2027-01-01T00:05:00+01:00", pas: 299, poradi: ["pas", "mesicne", "zdarma"], cena: 299 },
+  { den: "2027-01-01T00:05:00+01:00", pas: null, poradi: ["mesicne", "pas", "zdarma"], cena: 399 },
+  { den: "2027-01-09T00:05:00+01:00", pas: 299, poradi: ["pas", "mesicne", "zdarma"], cena: 299 },
   { den: "2027-03-01T10:00:00+01:00", pas: 199, poradi: ["pas", "mesicne", "zdarma"], cena: 199 },
   { den: "2027-04-16T10:00:00+02:00", pas: null, poradi: ["mesicne", "zdarma"], cena: null },
 ];
@@ -77,7 +78,7 @@ for (const x of DNY) {
 
 test("ceník: Pas i měsíční platba vedou každá na svou platbu, chyba se ukáže u správné karty", async ({ page, context }) => {
   await falesnaRelace(context, null);
-  await page.clock.setFixedTime(new Date("2027-01-05T10:00:00+01:00"));
+  await page.clock.setFixedTime(new Date("2027-01-10T10:00:00+01:00"));
   let volano = "";
   await page.route("**/api/stripe/create-checkout", (r) => { volano += "mesicne "; return r.fulfill({ status: 500, json: { error: "Zkouška chyby" } }); });
   await page.route("**/api/stripe/pas-checkout", (r) => { volano += "pas"; return r.fulfill({ json: { url: "/premium-aktivovan?pas=1" } }); });
@@ -93,7 +94,7 @@ test("ceník: Pas i měsíční platba vedou každá na svou platbu, chyba se uk
 
 test("ceník s aktivním Pasem: žádný nákup", async ({ page, context }) => {
   await falesnaRelace(context, { user_id: "00000000-0000-4000-8000-000000000000", is_premium: true, trial_expires_at: null, premium_do: PAS_DO, stripe_subscription_id: null });
-  await page.clock.setFixedTime(new Date("2027-01-05T10:00:00+01:00"));
+  await page.clock.setFixedTime(new Date("2027-01-10T10:00:00+01:00"));
   await page.goto("/cenik");
   await expect(page.getByTestId("cenik-pas")).toContainText("✓ Pas platí do 30. 4. 2027", { timeout: 30_000 });
   await expect(page.getByRole("button", { name: /Koupit|Platit měsíčně/ })).toHaveCount(0);
