@@ -131,7 +131,7 @@ const COACHING_GUIDE = [
   {
     icon: "⏱️",
     title: "Kolik minut denně",
-    text: "Optimální je 10–15 minut denně, ne víkendový maraton. Algoritmus MateMax je navržen tak, aby 7 příkladů denně stačilo na znatelný pokrok za 3–4 týdny.",
+    text: "Optimální je 10–15 minut denně, ne víkendový maraton. Jeden trénink v MateMaxu má 5 příkladů a na konci jde přidat dalších 5.",
   },
   {
     icon: "🎯",

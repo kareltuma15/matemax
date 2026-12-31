@@ -377,7 +377,7 @@ export default function Domov({ session, trida, xp, streak, diagDone }: Props) {
                     <h2 className="text-[20px] lg:text-[26px] font-extrabold leading-tight" style={{ color: "#0D1B3E" }}>
                       {trenink.nazevTematu}{trenink.nazevDovednosti ? `: ${trenink.nazevDovednosti}` : ""}
                     </h2>
-                    <p className="text-sm lg:text-base" style={{ color: "#5F6982" }}>7 příkladů · asi 8 minut</p>
+                    <p className="text-sm lg:text-base" style={{ color: "#5F6982" }}>5 příkladů · asi 7 minut</p>
                   </div>
                 </div>
                 <p className="text-sm lg:text-base" style={{ color: "#5F6982" }}>{trenink.duvod}</p>

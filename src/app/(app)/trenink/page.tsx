@@ -77,10 +77,11 @@ import OchutnavkaKonec from "@/components/OchutnavkaKonec";
 import { nastavRezim, ukonciRezim, posledniOdpoved } from "@/lib/odpovedi-log";
 import { kartaPoNapovede, krystalyPoNapovede } from "@/lib/napovedy";
 import { merUdalost } from "@/lib/mereni-hexik";
+import { nactiRozpracovany, navazatelny, posliRozpracovany, ulozRozpracovany, zahodNeodeslany } from "@/lib/trenink-zapis";
 import { vyberPestre, rozhazTypy } from "@/lib/pestrost";
 import {
   klicUrovne, nactiUroven, ulozUroven, novyStav, vyhodnotOdpoved, chciTezsi, zeptatSe, predvybranaUroven,
-  naplanuj, testovaUloha, type StavUrovne, type Uroven, type Zmena,
+  naplanuj, naplanujSadu, testovaUloha, type StavUrovne, type Uroven, type Zmena,
 } from "@/lib/adaptivni";
 import JakTiToJde from "@/components/trenink/JakTiToJde";
 import Vysvetleni, { type ZdrojVysvetleni } from "@/components/trenink/Vysvetleni";
@@ -97,7 +98,8 @@ const PROGRESS_MILESTONES: Record<number, number> = { 10: 30, 25: 50, 50: 100, 1
 
 const CARDS_KEY = "matemax-cards";
 const DIAG_KEY  = "matemax-diag-results";
-const SESSION_SIZE = 7;
+/** Délka tréninku (Karel 30. 12. 2026: místo 7 jen 5, na konci jde přidat dalších 5). */
+const SESSION_SIZE = 5;
 const SESSION_DRAFT_KEY = "matemax-session-draft";
 
 type SessionDraft = {
@@ -286,13 +288,16 @@ function buildSession(
   podtemaFilter?: string | null,
   trida: Trida = 9,
   dovednostFilter?: string | null,
-  startUroven?: Uroven
+  startUroven?: Uroven,
+  /** Rozřazení („Nevím, vyzkoušej mě“) začíná rovnou na své úrovni, jinak je první úloha lehčí. */
+  rozrazeni = false
 ): string[] {
   if (jeAdaptivni(temaFilter, rezim, dovednostFilter, podtemaFilter)) {
     const poolA = poolAdaptivni(temaFilter, dovednostFilter, guestOnly);
     if (poolA.length > 0) {
       const u = startUroven ?? vychoziStav(temaFilter, dovednostFilter, poolA, cards).u;
-      return naplanuj(poolA, u, [], SESSION_SIZE, new Map(cards.map((c) => [c.exampleId, c]))).map((ex) => ex.id);
+      const karty = new Map(cards.map((c) => [c.exampleId, c]));
+      return (rozrazeni ? naplanuj(poolA, u, [], SESSION_SIZE, karty) : naplanujSadu(poolA, u, SESSION_SIZE, karty)).map((ex) => ex.id);
     }
   }
   // Základ losování: téma určuje třídu samo (p5_ = 5. třída); bez tématu rozhoduje třída žáka.
@@ -494,6 +499,9 @@ function TreningPageInner() {
   const sessionStartRef                 = useRef(new Date());
   // Odpovědi tohoto tréninku po tématech (souhrn do tabulky procvicovani, viz lib/vysledky.ts)
   const odpovediRef                     = useRef<{ tema: string; dovednost?: string; ok: boolean }[]>([]);
+  // Průběžný zápis (lib/trenink-zapis.ts): účet a začátek sady, pod kterým se zapisuje i nedokončený trénink
+  const uidRef                          = useRef<string | null>(null);
+  const kdyRef                          = useRef<string>("");
   // Admin „Jak se učí“: odchod z tréninku před koncem sady (po kolika úlohách a s jakou úspěšností)
   const odchodRef                       = useRef({ hotovo: false, celkem: 0, tema: null as string | null, dovednost: null as string | null });
   useEffect(() => { odchodRef.current = { hotovo: done, celkem: sessionIds.length, tema: temaFilter ?? null, dovednost: dovednostFilter ?? null }; });
@@ -505,8 +513,11 @@ function TreningPageInner() {
       zapsano = true;
       merUdalost("trenink_odchod", { odpovedi: odp.length, celkem: o.celkem, spravne: odp.filter((x) => x.ok).length, tema: o.tema, dovednost: o.dovednost });
     };
+    // Zhasnutý telefon nebo přepnutí appky: na mobilu často poslední šance, kdy se dá něco odeslat
+    const zapis = () => { if (document.hidden) void posliRozpracovany(); };
     window.addEventListener("pagehide", odejdi);
-    return () => { window.removeEventListener("pagehide", odejdi); odejdi(); };
+    document.addEventListener("visibilitychange", zapis);
+    return () => { window.removeEventListener("pagehide", odejdi); document.removeEventListener("visibilitychange", zapis); odejdi(); void posliRozpracovany(); };
   }, []);
   // Analytika obsahu (admin → Obsah: které úlohy dělají problém): [id úlohy, 1 správně / 0 špatně / 2 přeskočeno]
   const ulohyRef                        = useRef<[string, 0 | 1 | 2][]>([]);
@@ -607,7 +618,7 @@ function TreningPageInner() {
     if (naZacatku) {
       setUrovenOd(stav.u);
       clearSessionDraft();
-      const ids = buildSession(cards, temaFilter, null, !!isGuest, null, trida, dovednostFilter, stav.u);
+      const ids = buildSession(cards, temaFilter, null, !!isGuest, null, trida, dovednostFilter, stav.u, v === "zkouska");
       setSessionIds(ids);
       // Začínám: Hexík nejdřív vysvětlí, o co jde (když k dovednosti vysvětlení máme)
       if (stav.u === 0) {
@@ -706,6 +717,7 @@ function TreningPageInner() {
 
       // Try to restore a previously saved session draft
       const draft = loadSessionDraft();
+      const rozprac = navazatelny(nactiRozpracovany(), uidRef.current);
       if (
         draft &&
         !urlDoporuceni && !urlPlan && !urlBoss && (!urlDarek || !!draft.darek) &&
@@ -721,6 +733,12 @@ function TreningPageInner() {
         setSkipped(draft.skipped);
         setWrongAnswers(draft.wrongAnswers);
         if (draft.darek) setDarek(draft.darek);
+        // Pokračuje dnešní sada: odpovědi z první části se zapíšou do stejného řádku, čas běží bez pauzy
+        if (rozprac) {
+          odpovediRef.current = [...rozprac.odpovedi];
+          kdyRef.current = rozprac.kdy;
+          sessionStartRef.current = new Date(Date.now() - rozprac.sekund * 1000);
+        }
       } else if (urlBoss) {
         // Premium se načítá zvlášť: tady bezpečně ze zdarma témat, po načtení Premium se boss případně vymění (efekt níže)
         const boss = bossTydne(readTridaForSession(), localDateStr(), false);
@@ -734,7 +752,7 @@ function TreningPageInner() {
     };
 
     if (supabase) {
-      supabase.auth.getSession().then(({ data }) => finish(!data.session));
+      supabase.auth.getSession().then(({ data }) => { uidRef.current = data.session?.user.id ?? null; finish(!data.session); });
     } else {
       finish(true);
     }
@@ -831,10 +849,14 @@ function TreningPageInner() {
       const uid = data.session.user.id;
       const p = loadProgress();
       try {
-        await remoteLogSession({ user_id: uid, date: localDateStr(), xp_earned: xpEarned, correct, total: answered });
         const odpovedi = odpovediRef.current;
         odpovediRef.current = [];
-        await remoteLogProcvicovani(uid, odpovedi, sessionStartRef.current);
+        kdyRef.current = "";
+        // Když průběžný zápis selže a nic z této sady na serveru není, zapíše se postaru; částečně zapsaná se doplní příště
+        if (!(await posliRozpracovany(true)) && zahodNeodeslany()) {
+          await remoteLogSession({ user_id: uid, date: localDateStr(), xp_earned: xpEarned, correct, total: answered });
+          await remoteLogProcvicovani(uid, odpovedi, sessionStartRef.current);
+        }
         const level = getLevelFromXP(p.xp);
         await remoteSyncXP(uid, p.xp, level.key, p.freezeCount ?? 0, p.streak ?? 0);
         await remoteSyncBadges(uid, gamState.earnedBadges);
@@ -889,6 +911,10 @@ function TreningPageInner() {
       const exId = sessionIds[currentIdx];
       const example = ulohaPodleId(exId);
       if (example) odpovediRef.current.push({ tema: example.tema, ...(example.dovednost ? { dovednost: example.dovednost } : {}), ok: wasCorrect });
+      if (example && uidRef.current) {
+        if (!kdyRef.current) kdyRef.current = new Date().toISOString();
+        ulozRozpracovany({ uid: uidRef.current, kdy: kdyRef.current, sekund: Math.round((Date.now() - sessionStartRef.current.getTime()) / 1000), odpovedi: odpovediRef.current });
+      }
       if (exId) ulohyRef.current.push([exId, wasCorrect ? 1 : 0]);
       // Dárek po testu: každá odeslaná odpověď na dárkový příklad se počítá (přeskočení ne)
       let darekPo = darek;
@@ -1133,8 +1159,10 @@ function TreningPageInner() {
     setOdmenaKonec(null);
     setZpravaU(null);
     setUrovenOd(uroven?.u ?? null);
+    void posliRozpracovany();
     sessionStartRef.current = new Date();
     odpovediRef.current = [];
+    kdyRef.current = "";
     ulohyRef.current = [];
   }
 
@@ -1525,6 +1553,7 @@ function TreningPageInner() {
         celkem={sessionIds.length}
         xp={correct * 10 + Math.max(0, currentIdx - correct - skipped)}
         onZavrit={() => {
+          void posliRozpracovany();
           // Zpět na výběr dovednosti tématu (stejná stránka, proto plné načtení: stav série se jinak drží), jinak domů.
           if (temaFilter && maDovednosti(temaFilter)) window.location.assign(`/trenink?vyber=${temaFilter}`);
           else router.push("/");

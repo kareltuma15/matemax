@@ -44,7 +44,7 @@ export default function RychlyVysledek({ trida, casti, odpovedi, trvalo, isPremi
     : host && isTopicLockedForGuest(slaby)
     ? { text: zamceno ? "S účtem zdarma si z tématu vyzkoušíš 10 příkladů." : "S účtem zdarma máš celé téma.", tlacitko: "Vytvořit účet zdarma", href: `/registrace?next=${encodeURIComponent(sDarkem)}` }
     : !zamceno
-    ? { text: "Sedm příkladů, asi 8 minut.", tlacitko: "Potrénovat", href: `/trenink?tema=${slaby}` }
+    ? { text: "Pět příkladů, asi 7 minut.", tlacitko: "Potrénovat", href: `/trenink?tema=${slaby}` }
     : darek === 0
     ? { text: "10 příkladů zdarma z tohohle tématu už máš hotových. Další jsou v Premium.", tlacitko: "Podívat se na Premium", href: "/premium" }
     : { text: darek === 10 ? "Téma je v Premium, 10 příkladů si vyzkoušíš zdarma." : `Téma je v Premium, zdarma ti z něj ještě zbývá ${darek} z 10 příkladů.`, tlacitko: "Potrénovat", href: sDarkem };
