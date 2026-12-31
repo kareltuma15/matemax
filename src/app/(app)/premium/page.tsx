@@ -1,12 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { usePremium } from "@/lib/premium";
 import { useTrida } from "@/lib/trida";
 import { mer } from "@/components/Mereni";
+import { PasekPlanu } from "@/components/plan/PlanCesty";
+import { planJesteBezi, sestavPlan } from "@/lib/plan-prijimacky";
+import { nahledPlanu } from "@/lib/plan-ucet";
+import { nactiVyvoj } from "@/lib/odhad-bodu";
+import { localDateStr } from "@/lib/date";
 import { PAS_DO_TEXT, cenaPasu, dniDoKonce, prodejPasu, usporaPasu, MESICNE_KC } from "@/lib/pas";
 
 /**
@@ -27,6 +32,13 @@ export default function PremiumPage() {
   const uspora = usporaPasu(ted);
   const [plan, setPlan] = useState<"pas" | "mesicne">(() => (prodejPasu() ? "pas" : "mesicne"));
   useEffect(() => { mer("premium_viewed"); }, []);
+
+  // Plán do přijímaček má jen Pas (Karel 31. 12. 2026); pásek podle toho, co žákovi jde, bez dat obecný
+  const nahled = useMemo(() => {
+    if (!ready || !pasNaProdej || !planJesteBezi(trida, localDateStr())) return null;
+    const { odhad } = nactiVyvoj(trida);
+    return odhad.bezDat ? sestavPlan({ trida, ulozeny: null, temata: [], radky: [], dnes: localDateStr() }) : nahledPlanu(trida, odhad);
+  }, [ready, pasNaProdej, trida]);
 
   async function zaplatit(co: "pas" | "mesicne" = plan) {
     if (!supabase) { router.push("/registrace?next=/premium"); return; }
@@ -113,6 +125,7 @@ export default function PremiumPage() {
         <div className="rounded-2xl p-4 flex flex-col gap-1" style={{ background: "#E2F4E9", color: "#14753A" }} data-testid="pas-aktivni">
           <b className="text-base">Pas do přijímaček ✓</b>
           <span className="text-sm">Platí do {PAS_DO_TEXT}, ještě {dniDoKonce(pasDo, ted)} dní. Nic se neprodlužuje, nic nemusíš rušit.</span>
+          {nahled && <Link href="/plan" className="text-sm font-extrabold underline underline-offset-2 py-1.5" data-testid="pas-plan-odkaz">Otevřít plán do přijímaček</Link>}
         </div>
       ) : isPremium ? (
         <div className="flex flex-col gap-2">
@@ -122,7 +135,7 @@ export default function PremiumPage() {
               <span className="absolute -top-2.5 right-3 text-[11px] font-extrabold px-2 py-0.5 rounded-full text-white" style={{ background: "#A66300" }}>do přijímaček</span>
               <b style={{ color: "#0D1B3E" }}>Přejít na Pas do přijímaček</b>
               <span className="text-[22px] font-extrabold" style={{ color: "#0D1B3E" }}>{cena} Kč <small className="text-xs font-bold" style={{ color: "#5F6982" }}>jednou platbou</small></span>
-              <span className="text-sm" style={{ color: "#5F6982" }}>Měsíční předplatné se samo zruší ke konci zaplaceného měsíce, už se nic dalšího neplatí. Premium poběží bez přerušení do {PAS_DO_TEXT}.</span>
+              <span className="text-sm" style={{ color: "#5F6982" }}>Měsíční předplatné se samo zruší ke konci zaplaceného měsíce, už se nic dalšího neplatí. Premium poběží bez přerušení do {PAS_DO_TEXT}.{nahled ? " Navíc dostaneš plán do přijímaček týden po týdnu." : ""}</span>
               <button type="button" onClick={() => zaplatit("pas")} disabled={stav === "loading"} className="mt-1 w-full py-3 rounded-2xl text-base font-extrabold press-scale disabled:opacity-70" style={{ background: "#F5A623", color: "#0D1B3E" }}>
                 {stav === "loading" ? "Otevírám platbu…" : `Přejít na pas · ${cena} Kč`}
               </button>
@@ -139,13 +152,20 @@ export default function PremiumPage() {
                 <span className="absolute -top-2.5 right-3 text-[11px] font-extrabold px-2 py-0.5 rounded-full text-white" style={{ background: "#A66300" }}>do přijímaček</span>
                 <b style={{ color: "#0D1B3E" }}>Pas do přijímaček</b>
                 <span className="text-[22px] font-extrabold" style={{ color: "#0D1B3E" }}>{cena} Kč <small className="text-xs font-bold" style={{ color: "#5F6982" }}>jednou platbou</small></span>
-                <span className="text-sm" style={{ color: "#5F6982" }}>Platí do {PAS_DO_TEXT}. Nic se neprodlužuje.</span>
+                {nahled && (
+                  <span className="pc-pruh-krajiny block rounded-[14px] px-3 py-2.5 my-1.5" data-testid="pas-plan">
+                    <span className="block font-extrabold text-[15px]">Plán do přijímaček jen v Pasu</span>
+                    <span className="block my-2"><PasekPlanu plan={nahled} /></span>
+                    <span className="block text-sm leading-snug">Každý týden víš, co trénovat. Plán se mění podle tebe.</span>
+                  </span>
+                )}
+                <span className="text-sm" style={{ color: "#5F6982" }}>{nahled ? "Pondělní e-mail rodičům je s plánem. " : ""}Platí do {PAS_DO_TEXT}. Nic se neprodlužuje.</span>
                 {uspora && <span className="text-sm" style={{ color: "#5F6982" }} data-testid="pas-uspora">Měsíčně by to do konce dubna bylo {uspora.mesicu} × {MESICNE_KC} Kč = {uspora.mesicne} Kč.</span>}
               </button>
               <button type="button" onClick={() => setPlan("mesicne")} aria-pressed={plan === "mesicne"} className="text-left rounded-[18px] p-4 flex flex-col gap-1" style={{ border: `2px solid ${plan === "mesicne" ? "#A66300" : "#E4E6EF"}`, background: plan === "mesicne" ? "#FFFBF3" : "#fff" }} data-testid="plan-mesicne">
                 <b style={{ color: "#0D1B3E" }}>Měsíčně</b>
                 <span className="text-[22px] font-extrabold" style={{ color: "#0D1B3E" }}>{MESICNE_KC} Kč <small className="text-xs font-bold" style={{ color: "#5F6982" }}>/ měsíc</small></span>
-                <span className="text-sm" style={{ color: "#5F6982" }}>Platí se každý měsíc, zrušit jde kdykoli.</span>
+                <span className="text-sm" style={{ color: "#5F6982" }}>{nahled ? "Bez plánu do přijímaček. " : ""}Platí se každý měsíc, zrušit jde kdykoli.</span>
               </button>
             </>
           )}

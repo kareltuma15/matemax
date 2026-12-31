@@ -78,7 +78,7 @@ export default function PremiumAktivovan({ pas }: { pas: boolean }) {
 
           {showBenefits && (
             <div className="mt-3 flex flex-col gap-3">
-              {BENEFITS.map((b) => (
+              {[...(pas ? [{ icon: "🗺️", title: "Plán do přijímaček", desc: "Každý týden jasné téma, plán se mění podle tebe" }] : []), ...BENEFITS].map((b) => (
                 <div key={b.title} className="flex items-start gap-3 p-3 rounded-xl fade-in-up" style={{ background: "#f8fafc" }}>
                   <span className="text-2xl shrink-0">{b.icon}</span>
                   <div>
@@ -94,11 +94,11 @@ export default function PremiumAktivovan({ pas }: { pas: boolean }) {
         {/* CTA */}
         <div className="px-6 pb-8 flex flex-col gap-3">
           <Link
-            href="/trenink"
+            href={pas ? "/plan" : "/trenink"}
             className="w-full block text-center py-4 rounded-2xl font-black text-base text-white glow-pulse"
             style={{ background: "linear-gradient(135deg, #0D1B3E 0%, #2E6DA4 100%)" }}
           >
-            Začít trénovat →
+            {pas ? "Otevřít plán do přijímaček" : "Začít trénovat →"}
           </Link>
           <Link
             href="/"

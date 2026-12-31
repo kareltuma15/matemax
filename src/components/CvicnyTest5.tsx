@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ulohaPodleId, ulohyTridy, useUlohyTrid } from "@/lib/ulohy-tridy";
 import CekaniNaUlohy from "@/components/CekaniNaUlohy";
+import { testDoPlanu } from "@/lib/plan-ucet";
 import { klicRozdelaneho, nactiHistorii, ZAHODIT_PO_MS, type DruhTestu, type VysledekCvicnehoTestu5 } from "@/lib/testy-historie";
 import {
   sestavTest5, vyhodnotTest5, jeVyplnena, spravneCasti, bodyCasti, oznaceniCasti,
@@ -379,6 +380,7 @@ function TestSUlohami({ druh, trida }: { druh: DruhTestu; trida: Trida }) {
       }
     } catch { /* nic */ }
     smazRozpracovany(n);
+    if (druh !== "rychly") void testDoPlanu(trida, druh); // plán do přijímaček (Pas): test tohoto týdne je splněný
     if (rychly) { setTrvalo(Math.min(ubehloTed(), n.sekund * 1000)); window.history.replaceState(null, "", "/cermat-test?rychly=1&hotovo=1"); }
     setPosledni(zaznam);
     setVyprselo(casVyprsel);

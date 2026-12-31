@@ -42,7 +42,7 @@ export function premiumAktivni(pasDo?: string): ObsahEmailu {
       "Dobrý den, děkujeme za důvěru. MateMax Premium je od teď aktivní.",
       "Předplatné můžete kdykoli zrušit v MateMaxu na stránce Ceník → Spravovat předplatné.",
     ],
-    box: "🔓 Všechna témata a úrovně<br>📬 Týdenní přehled pro rodiče každé pondělí ráno",
+    box: `${pasDo ? "🗺️ Plán do přijímaček: každý týden jasné téma<br>" : ""}🔓 Všechna témata a úrovně<br>📬 Týdenní přehled pro rodiče každé pondělí ráno`,
     tlacitko: { text: "Propojit účet rodiče", href: odkaz("/rodice", "premium") },
     druhe: { text: "Otevřít MateMax", href: odkaz("/", "premium") },
     img: "premium",

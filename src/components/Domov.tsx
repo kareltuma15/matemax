@@ -37,6 +37,10 @@ import PropojenoKarta from "@/components/hexik/PropojenoKarta";
 import { KodNeplatnyHlaska, MamKodZTestu } from "@/components/hexik/KodZTestu";
 import DenniMise from "@/components/hexik/DenniMise";
 import PlanKarta from "@/components/PlanKarta";
+import { KartaPlanu, UpoutavkaPlanu } from "@/components/plan/PlanCesty";
+import { nahledPlanu, usePlanPrijimacky } from "@/lib/plan-ucet";
+import { planJesteBezi } from "@/lib/plan-prijimacky";
+import { prodejPasu } from "@/lib/pas";
 import RozehratOdkaz from "@/components/RozehratOdkaz";
 import { tridaDoporuceni } from "@/lib/doporuceni";
 import { darekZDoporuceni, nactiPouzito, pouzitoLokalne, type Pouzito } from "@/lib/ochutnavka";
@@ -129,7 +133,7 @@ interface Props {
  * Počítač: dva sloupce, vlevo hlavní akce a všechna témata s postupem, vpravo odhad s grafem, týden a Premium.
  */
 export default function Domov({ session, trida, xp, streak, diagDone }: Props) {
-  const { isPremium } = usePremium();
+  const { isPremium, pasDo, loading: premiumNacita } = usePremium();
   const meta = (session.user.user_metadata ?? {}) as Record<string, string>;
   const [noveJmeno, setNoveJmeno] = useState<string | null>(null); // právě změněné (účet v session se obnoví až po chvíli)
   const [upravaJmena, setUpravaJmena] = useState(false);
@@ -156,6 +160,7 @@ export default function Domov({ session, trida, xp, streak, diagDone }: Props) {
   const [nacteno, setNacteno] = useState(false);
   const [plan, setPlan] = useState<PlanPoTestu | null>(null);
   const [planNacten, setPlanNacten] = useState(false); // dokud nevíme, jestli má plán, místo hlavní akce je kostra
+  const [cekaDlouho, setCekaDlouho] = useState(false); // pomalá síť: nečekat, ukázat hlavní akci
   const [pouzito, setPouzito] = useState<Pouzito>({}); // kolik příkladů z dárku po testu už žák vyčerpal
   const [cekajiciOdkaz, setCekajiciOdkaz] = useState<string | null>(null);
 
@@ -164,7 +169,7 @@ export default function Domov({ session, trida, xp, streak, diagDone }: Props) {
     let zruseno = false;
     setCekajiciOdkaz(nactiOdkaz());
     // Pomalá síť: po dvou sekundách ukážeme hlavní akci i bez plánu
-    const pojistka = setTimeout(() => setPlanNacten(true), 2000);
+    const pojistka = setTimeout(() => { setPlanNacten(true); setCekaDlouho(true); }, 2000);
     nactiPlan(session.user.id).catch(() => null).then((p) => {
       if (zruseno) return;
       setPlanNacten(true);
@@ -264,6 +269,11 @@ export default function Domov({ session, trida, xp, streak, diagDone }: Props) {
   const polozky = plan && planPatri ? polozkyPlanu(plan, isPremium, pouzito) : [];
   const planBezi = polozky.some((p) => !p.hotovo && !p.vycerpano);
   const odhad = vyvoj?.odhad;
+  // Plán do přijímaček po týdnech: s Pasem hlavní karta, bez Pasu upoutávka (návrh schválil Karel 31. 12. 2026)
+  const cestaBezi = planJesteBezi(trida, localDateStr());
+  const { plan: cesta } = usePlanPrijimacky({ uid: session.user.id, trida, aktivni: !!pasDo && cestaBezi, odhad });
+  const cekaNaCestu = !cekaDlouho && (premiumNacita || (!!pasDo && cestaBezi && !cesta));
+  const upoutavka = !pasDo && !premiumNacita && cestaBezi && prodejPasu() && !novacek && odhad && !odhad.bezDat ? nahledPlanu(trida, odhad) : null;
   const maxDen = Math.max(1, ...tyden.dny.map((d) => d.pocet));
   const hlavniTlacitko = "w-full lg:w-auto lg:px-10 py-3.5 rounded-2xl text-center text-base font-extrabold mm-tlacitko";
 
@@ -336,10 +346,13 @@ export default function Domov({ session, trida, xp, streak, diagDone }: Props) {
             </Link>
           )}
 
+          {/* S Pasem je hlavní karta plán po týdnech; nováček začíná diagnostikou, podle ní se plán srovná */}
+          {cesta && !novacek && <KartaPlanu plan={cesta} />}
+
           {plan && planPatri && <PlanKarta plan={plan} polozky={polozky} />}
 
           {/* Jedna hlavní akce: plán z testu (karta výš), jinak diagnostika nebo Dnešní trénink */}
-          {planBezi ? null : !nacteno || !planNacten ? (
+          {planBezi || (cesta && !novacek) ? null : !nacteno || !planNacten || cekaNaCestu ? (
             <div className="skeleton rounded-[22px]" style={{ height: 210 }} />
           ) : novacek ? (
             <div className="mm-karta overflow-hidden lg:grid lg:grid-cols-[200px_minmax(0,1fr)]" style={{ border: "2px solid #5B55D6" }} data-testid="domov-diagnostika">
@@ -391,6 +404,9 @@ export default function Domov({ session, trida, xp, streak, diagDone }: Props) {
               </div>
             </div>
           ) : null}
+
+          {cesta && novacek && <KartaPlanu plan={cesta} />}
+          {upoutavka && <UpoutavkaPlanu plan={upoutavka} />}
 
           {/* Mapa všech témat s postupem a zámky (Karel 21. 11.: varianta B – Premium vidět hned, ne až dole).
               Telefon: dlaždice 3 vedle sebe, počítač: karty s pruhem postupu. */}
@@ -531,7 +547,8 @@ export default function Domov({ session, trida, xp, streak, diagDone }: Props) {
           <DomovHexika trida={trida} />
           <MamKodZTestu varianta="domov" />
           <NovinkyDomov trida={trida} bezBrzy />
-          <HexikRadi trida={trida} trenink={trenink} />
+          {/* S plánem neradí jiné téma, než které má žák tento týden v plánu */}
+          <HexikRadi trida={trida} trenink={cesta ? null : trenink} />
 
           {isPremium && (
             <div className="order-2 lg:order-none mm-karta p-4 lg:p-5 flex flex-col gap-2.5">

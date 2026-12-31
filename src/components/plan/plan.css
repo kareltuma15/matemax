@@ -1,0 +1,57 @@
+/* Plán do přijímaček: obrázková cesta od zimy do jara. Obloha a louka mají v tmavém režimu vlastní barvy,
+   proto jsou barvy tady ve třídách (globals.css jinak přebarvuje tmavě modrý text podle atributu style). */
+.pc { --pc-text: #0D1B3E; --pc-tlum: #33405F; --pc-stitek: #ffffffd9; --pc-lem: #fff; }
+.pc-krajina { --kraj: linear-gradient(#BFE0F7, #E9F5FC 26%, #F3F6E4 48%, #D5EDB4 70%, #A8DC8C); }
+.pc-pruh-krajiny { background: linear-gradient(120deg, #BFE0F7, #F3F6E4 55%, #A8DC8C); color: #0D1B3E; }
+[data-theme="dark"] .pc { --pc-text: #F1F5F9; --pc-tlum: #CBD5E1; --pc-stitek: #0D1B3ED9; --pc-lem: #E2E8F0; }
+[data-theme="dark"] .pc-krajina { --kraj: linear-gradient(#16305C, #1D3F63 26%, #234A4C 48%, #24533A 70%, #2C6238); }
+
+.pc-odkaz { color: #4741B8; }
+.pc-tlumeny { color: #5F6982; }
+[data-theme="dark"] .pc-odkaz { color: #BDBAFF; }
+[data-theme="dark"] .pc-tlumeny { color: #B4BED3; }
+/* Panel vedle mapy má na počítači zůstat na očích. Rám appky má overflow-x: hidden, ve kterém sticky nefunguje. */
+.overflow-x-hidden:has(.pc-mapa) { overflow-x: clip; }
+
+.pc-kroky { display: flex; gap: 6px; }
+.pc-krok { flex: 1 1 0; min-width: 0; border-radius: 12px; padding: 8px 3px; text-align: center; font-size: 13px; font-weight: 700; line-height: 1.2; background: #F1F2F8; color: #4A5470; overflow-wrap: break-word; }
+.pc-kroky[data-pocet="5"] .pc-krok { font-size: 12px; }
+.pc-krok[data-stav="hotovo"] { background: #DDF3E5; color: #14653A; }
+.pc-krok[data-stav="dalsi"] { background: #FFF1DC; color: #7A4A00; box-shadow: inset 0 0 0 2px #F5A623; }
+[data-theme="dark"] .pc-krok { background: #263351; color: #CBD5E1; }
+[data-theme="dark"] .pc-krok[data-stav="hotovo"] { background: #153D29; color: #A7E8BF; }
+[data-theme="dark"] .pc-krok[data-stav="dalsi"] { background: #3A3118; color: #FFDFA3; }
+
+.pc-pasek { display: flex; gap: 3px; }
+.pc-pasek i { flex: 1; height: 22px; border-radius: 5px; background: var(--b); }
+.pc-pasek i[data-ceka] { opacity: .34; }
+.pc-pasek i[data-ted] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #F5A623; }
+
+.pc-mapa { position: relative; overflow: hidden; background: var(--kraj) no-repeat 0 100%; }
+.pc-cara { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pc-cara path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.pc-ozdoba { position: absolute; pointer-events: none; transform: translate(-50%, -50%); }
+.pc-vlocka { position: absolute; border-radius: 50%; background: #fff; pointer-events: none; animation: pc-pad 9s linear infinite; }
+@keyframes pc-pad { 0% { opacity: 0; } 15% { opacity: .95; } 100% { transform: translateY(95px); opacity: 0; } }
+.pc-zastavka { position: absolute; width: 56px; height: 56px; margin: -28px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--b); border: 4px solid var(--pc-lem); box-shadow: 0 3px 0 #0d1b3e38; transition: transform .15s; cursor: pointer; }
+.pc-zastavka:hover { transform: scale(1.08); }
+.pc-zastavka[aria-pressed="true"] { outline: 4px solid #F5A623; }
+.pc-zastavka:focus-visible { outline: 3px solid #5B55D6; outline-offset: 3px; }
+.pc-zastavka[data-hotovo]::after { content: "✓"; position: absolute; right: -9px; top: -7px; width: 24px; height: 24px; border-radius: 50%; background: #1F8A4C; color: #fff; font-weight: 800; font-size: 14px; line-height: 1; display: grid; place-items: center; border: 2px solid #fff; }
+.pc-popis { position: absolute; transform: translateY(-50%); width: 38%; font-size: 15px; font-weight: 800; line-height: 1.2; color: var(--pc-text); pointer-events: none; }
+.pc-popis small { display: block; font-size: 13px; font-weight: 600; color: var(--pc-tlum); }
+.pc-mesic { position: absolute; font-size: 14px; font-weight: 800; color: var(--pc-text); background: var(--pc-stitek); border-radius: 9px; padding: 2px 9px; }
+.pc-cil { position: absolute; left: 50%; transform: translate(-50%, -50%); background: #F5A623; color: #0D1B3E; border: 4px solid #fff; border-radius: 18px; padding: 10px 18px; text-align: center; font-weight: 800; line-height: 1.2; white-space: nowrap; }
+.pc-hexik { position: absolute; width: 66px; height: 76px; margin: -98px 0 0 -33px; pointer-events: none; z-index: 2; transition: left 1.2s ease-in-out, top 1.2s ease-in-out; }
+.pc-hexik > span { display: block; width: 100%; height: 100%; animation: pc-skok 1.6s ease-in-out infinite; }
+@keyframes pc-skok { 50% { transform: translateY(-7px); } }
+
+/* Telefon: panel vybraného týdne drží nad spodní lištou, mapa má pod sebou místo, aby nic nezakryl */
+.pc-panel { position: fixed; left: 0; right: 0; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); z-index: 30; background: var(--surface-0); border-top: 1px solid var(--border-color); box-shadow: 0 -8px 20px #0d1b3e1c; padding: 12px 16px 14px; }
+@media (min-width: 1024px) {
+  .pc-panel { position: static; border: 1px solid var(--border-color); border-radius: 20px; box-shadow: none; padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-vlocka { display: none; }
+  .pc-hexik, .pc-hexik > span { animation: none; transition: none; }
+}

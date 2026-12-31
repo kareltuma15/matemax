@@ -17,6 +17,11 @@
   },
   "zapisy": [
     {
+      "datum": null,
+      "oblast": "testy",
+      "popis": "Plán do přijímaček jen s Pasem: cesta po týdnech až do termínu, každý týden jedno téma podle chybějících bodů, opakování a testy; pás i téma týdne v pondělním e-mailu rodičům"
+    },
+    {
       "datum": "2026-12-30",
       "oblast": "priklady5",
       "popis": "+80 testových úloh ze všech okruhů: slovní úlohy, počítání, čas a peníze, zlomky, obrazce ve čtvercové síti, tělesa, grafy a rýsování; 23 s vlastním obrázkem"

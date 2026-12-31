@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { buildReportHtml, type ReportData } from "@/lib/report-rodice";
 import { BODY_TEMAT } from "@/lib/odhad-vypocet";
+import { planProEmail } from "@/lib/plan-email";
+import { sestavPlan, zapisTydne } from "@/lib/plan-prijimacky";
 import { temaLabel } from "@/types";
 
 // Náhled pondělního e-mailu rodičům s ukázkovými daty (nikomu se nic neposílá).
@@ -31,11 +33,26 @@ function ukazka(trida: 5 | 9, varianta: "data" | "prvni" | "bez"): ReportData {
   };
 }
 
+/** Ukázkový plán: třetí týden v lednu, první týden splněný celý, druhý ze tří čtvrtin. */
+function ukazkaPlanu(d: ReportData) {
+  const trida = d.odhad.trida, temata = d.odhad.temata.map(({ tema, max, body }) => ({ tema, max, body }));
+  const radky: { datum: string; temata: { k: string; n: number }[] }[] = [];
+  let ulozeny = null as ReturnType<typeof zapisTydne>;
+  for (const [den, chybi] of [["2027-01-04", 0], ["2027-01-11", 1]] as const) {
+    const p = sestavPlan({ trida, ulozeny, temata, radky, dnes: den });
+    ulozeny = zapisTydne(p, ulozeny, den) ?? ulozeny;
+    for (const k of p.tydny[p.ted].kroky.slice(chybi)) radky.push({ datum: den, temata: [{ k: k.tema!, n: 5 }] });
+  }
+  return sestavPlan({ trida, ulozeny, temata, radky, dnes: "2027-01-18" });
+}
+
 export default function ReportPreviewPage() {
   const [trida, setTrida] = useState<5 | 9>(9);
   const [varianta, setVarianta] = useState<"data" | "prvni" | "bez">("data");
   const [obdobi, setObdobi] = useState<"tyden" | "mesic">("tyden");
-  const html = buildReportHtml({ ...ukazka(trida, varianta), obdobi });
+  const [pas, setPas] = useState(false);
+  const data = ukazka(trida, varianta);
+  const html = buildReportHtml({ ...data, obdobi, plan: pas ? planProEmail(ukazkaPlanu(data)) : null });
   const tl = (aktivni: boolean) =>
     `px-3 py-1.5 rounded-full text-sm font-bold cursor-pointer transition-colors ${aktivni ? "bg-[#0D1B3E] text-white" : "bg-white text-[#0D1B3E] border border-[#E4E6EF] hover:border-[#4741B8]"}`;
 
@@ -55,6 +72,8 @@ export default function ReportPreviewPage() {
         <span className="w-px bg-[#E4E6EF] mx-1" />
         <button type="button" className={tl(obdobi === "tyden")} onClick={() => setObdobi("tyden")}>Týdenní</button>
         <button type="button" className={tl(obdobi === "mesic")} onClick={() => setObdobi("mesic")} data-testid="report-nahled-mesicni">Měsíční</button>
+        <span className="w-px bg-[#E4E6EF] mx-1" />
+        <button type="button" aria-pressed={pas} className={tl(pas)} onClick={() => setPas(!pas)} data-testid="report-nahled-pas">S Pasem</button>
       </div>
       <div className="rounded-xl overflow-hidden border border-[#E4E6EF] bg-[#EEF0F8]" style={{ height: 1100 }}>
         <iframe title="Náhled e-mailu" className="w-full h-full border-0" sandbox="" srcDoc={html} data-testid="report-nahled" />

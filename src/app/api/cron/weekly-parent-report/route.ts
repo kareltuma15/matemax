@@ -1,12 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import type { User } from "@supabase/supabase-js";
 import { pragueDateStr } from "@/lib/date";
+import { pasPlati } from "@/lib/pas";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { odhadDitete, ulozTydenniOdhad } from "@/lib/odhad-server";
 import { buildReportHtml } from "@/lib/report-rodice";
 import { tydenSbirky, type SbirkaStav } from "@/lib/sbirka";
 import { odkazyReportu } from "@/lib/emaily/rodice";
 import { adresaOdpovedi, posliResend } from "@/lib/zpravy-log";
+import { planProEmail } from "@/lib/plan-email";
+import { planDitete } from "@/lib/plan-server";
 import { behCronu } from "@/lib/system-log";
 import { DNI_OBDOBI, normalizujFrekvenci, obdobiReportu, posilatReport, posunDen, zmenaZaMesic, type FrekvenceReportu } from "@/lib/report-frekvence";
 
@@ -97,12 +100,14 @@ async function handler() {
       const odPredchozi = posunDen(dnes, -2 * dni);
       if (obdobi === "mesic") odhad.zmena = odhad.bezDat ? null : zmenaZaMesic(odhad.tydny, odhad.celkem, dnes);
 
+      let sPasem = false;
       if (JEN_PREMIUM) {
         const { data: prem } = await supabaseAdmin
-          .from("user_premium").select("is_premium, trial_expires_at").eq("user_id", child.id).maybeSingle();
-        const p = prem as { is_premium?: boolean; trial_expires_at?: string | null } | null;
+          .from("user_premium").select("is_premium, trial_expires_at, premium_do").eq("user_id", child.id).maybeSingle();
+        const p = prem as { is_premium?: boolean; trial_expires_at?: string | null; premium_do?: string | null } | null;
         const aktivni = !!p?.is_premium && (!p.trial_expires_at || new Date(p.trial_expires_at) > new Date());
         if (!aktivni) { preskoceno++; continue; }
+        sPasem = pasPlati(p?.premium_do);
       }
 
       const { data: sessions } = await supabaseAdmin
@@ -137,8 +142,11 @@ async function handler() {
         odmeny = tydenSbirky((sb?.state ?? null) as Partial<SbirkaStav> | null, pragueDateStr(new Date(Date.now() - 86400000)));
       }
 
+      // Plán do přijímaček (jen s Pasem). Chyba plánu nesmí zastavit celý report.
+      const plan = sPasem ? await planDitete(supabaseAdmin, child, odhad, dnes).catch((e) => { console.error("[weekly-parent-report] plán", e); return null; }) : null;
+
       const childName = krestniJmeno(child);
-      const html = buildReportHtml({ obdobi, childName, weekDate, weekTotal, lastWeekTotal, streak, accuracy, odhad, odmeny, odhlasitHref: odkazyReportu(link.id).odhlasit });
+      const html = buildReportHtml({ obdobi, childName, weekDate, weekTotal, lastWeekTotal, streak, accuracy, odhad, odmeny, plan: plan && planProEmail(plan), odhlasitHref: odkazyReportu(link.id).odhlasit });
 
       if (!ODESILAT) { pripraveno++; continue; }
 

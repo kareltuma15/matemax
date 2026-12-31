@@ -6,6 +6,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { usePremium } from "@/lib/premium";
 import { useTrida } from "@/lib/trida";
+import { planJesteBezi } from "@/lib/plan-prijimacky";
+import { localDateStr } from "@/lib/date";
 import { mer } from "@/components/Mereni";
 import { MESICNE_KC, PAS_DO_TEXT, cenaPasu, pasVPopredi, prodejPasu, usporaPasu } from "@/lib/pas";
 
@@ -80,6 +82,7 @@ function CenikContent() {
   }
 
   const g5 = trida === 5;
+  const sPlanem = planJesteBezi(trida, localDateStr(ted)); // plán do přijímaček má jen Pas
   const vse = g5 ? "Všech 8 okruhů" : "Všech 9 témat";
   const karta = "rounded-[20px] bg-white p-5 flex flex-col gap-3.5";
   const nazev = "text-[19px] font-extrabold leading-tight text-[#0D1B3E]";
@@ -157,7 +160,7 @@ function CenikContent() {
             <div className={karta} style={{ border: "2.5px solid #F5A623", background: "#FFFBF3", order: pasVPopredi(ted) ? undefined : 1 }} data-testid="cenik-pas">
               <h2 className={nazev}>Pas do přijímaček</h2>
               <Cena kc={pasCena} text="jednou platbou" />
-              <Body body={[`${vse} a všechny úlohy`, "Odhad bodů a plán, co trénovat", "Každé pondělí přehled pro rodiče", `Platí do ${PAS_DO_TEXT}, samo se neprodlouží`]} />
+              <Body body={[...(sPlanem ? ["Plán do přijímaček: každý týden jasné téma"] : []), `${vse} a všechny úlohy`, "Odhad bodů a co trénovat", "Každé pondělí přehled pro rodiče", `Platí do ${PAS_DO_TEXT}, samo se neprodlouží`]} />
               {uspora && <p className="text-sm text-slate-600">Měsíčně by to do konce dubna bylo {`${uspora.mesicu}\u00a0×\u00a0${MESICNE_KC}\u00a0Kč =\u00a0${uspora.mesicne}\u00a0Kč`}.</p>}
               {pasDo ? (
                 <p className={aktivni} style={{ background: "#E2F4E9", color: "#14753A" }}>✓ Pas platí do {PAS_DO_TEXT}</p>
@@ -177,8 +180,8 @@ function CenikContent() {
             <h2 className={nazev}>Měsíčně</h2>
             <Cena kc={MESICNE_KC} text="za měsíc" />
             <Body body={pasNaProdej
-              ? ["Stejné jako Pas", "Platí se každý měsíc, zrušit jde kdykoli"]
-              : [`${vse} a všechny úlohy`, "Odhad bodů a plán, co trénovat", "Každé pondělí přehled pro rodiče", "Platí se každý měsíc, zrušit jde kdykoli"]} />
+              ? [sPlanem ? "Stejné jako Pas, jen bez plánu do přijímaček" : "Stejné jako Pas", "Platí se každý měsíc, zrušit jde kdykoli"]
+              : [`${vse} a všechny úlohy`, "Odhad bodů a co trénovat", "Každé pondělí přehled pro rodiče", "Platí se každý měsíc, zrušit jde kdykoli"]} />
             {!premiumLoading && isPremium ? (
               <>
                 {!pasDo && <p className={aktivni} style={{ background: "#E2F4E9", color: "#14753A" }}>✓ Premium aktivní</p>}

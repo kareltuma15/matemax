@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { MESICNE_KC, cenaPasu, pasVPopredi } from "@/lib/pas";
+import { planJesteBezi } from "@/lib/plan-prijimacky";
+import { localDateStr } from "@/lib/date";
 import type { Trida } from "@/types";
 
 /**
@@ -13,7 +15,9 @@ import type { Trida } from "@/types";
 export default function ProRodice({ trida, kompaktni = false }: { trida: Trida; kompaktni?: boolean }) {
   const [pas] = useState(() => (pasVPopredi() ? cenaPasu() : null));
   const g5 = trida === 5;
+  const sPlanem = !!pas && planJesteBezi(trida, localDateStr());
   const body = [
+    ...(sPlanem ? ["Plán do přijímaček: každý týden jasné téma, jen v Pasu"] : []),
     g5 ? "Všech 8 okruhů pro 5. třídu, všechny úlohy" : "Všech 9 témat, přes 1 200 úloh ve stylu CERMAT",
     "Odhad bodů u přijímaček a kde se trénink vyplatí nejvíc",
     "Každé pondělí e-mail, jak dítěti příprava jde",

@@ -5,6 +5,7 @@
  */
 import type { OdhadDitete } from "./odhad-server";
 import type { TydenSbirky } from "./sbirka";
+import type { PlanVEmailu } from "./plan-email";
 import { ADRESA_FIRMY } from "./emaily/sablona";
 
 export interface ReportData {
@@ -19,6 +20,8 @@ export interface ReportData {
   odhad: OdhadDitete;
   /** Odměny za učení z Hexíkovy Sbírky (dny tréninku, mise, truhly). null = blok se nezobrazí. */
   odmeny?: TydenSbirky | null;
+  /** Plán do přijímaček po týdnech, jen u dětí s Pasem. null = blok se nezobrazí. */
+  plan?: PlanVEmailu | null;
   appUrl?: string;
   /** Podepsaný odkaz „Odhlásit jedním klikem“ (src/lib/emaily/rodice.ts odkazyReportu). */
   odhlasitHref?: string;
@@ -113,6 +116,30 @@ function odmenyBlok(r: ReportData, jmeno: string): string {
             <table width="100%" cellpadding="0" cellspacing="0" style="background:#F1F0FF;border:1px solid #DCD9FB;border-radius:14px;"><tr><td style="padding:14px 18px;">
               <p style="margin:0 0 4px;font-size:12px;font-weight:800;color:${VIOLET};text-transform:uppercase;letter-spacing:0.05em;">🏆 Odměny za učení</p>
               <p style="margin:0;font-size:14px;color:${NAVY};line-height:1.6;">${casti.join(" · ")}. Odměny dostává ${jmeno} jen za správné odpovědi a dokončené tréninky, nic se za ně neplatí.</p>
+            </td></tr></table>
+          </td></tr>`;
+}
+
+/** Světlejší barva pro týdny, které teprve přijdou (Outlook neumí průhlednost). */
+const zesvetli = (hex: string) => "#" + [1, 3, 5].map((i) => Math.round(255 - (255 - parseInt(hex.slice(i, i + 2), 16)) * 0.34).toString(16).padStart(2, "0")).join("");
+
+/** Cesta do přijímaček: jak dopadl minulý týden, pásek všech týdnů a téma tohoto týdne. */
+function planBlok(r: ReportData, jmeno: string): string {
+  const p = r.plan;
+  if (!p) return "";
+  const { minuly, ted } = p;
+  const probehlo = r.obdobi === "mesic" || !minuly ? "" : minuly.volny
+    ? `<p style="margin:0 0 12px;font-size:14px;color:${MUTED};line-height:1.6;">Minulý týden zůstal volný, plán se podle toho sám přeskládal.</p>`
+    : `<p style="margin:0 0 12px;font-size:14px;color:${NAVY};line-height:1.6;">Minulý týden: <b>${esc(minuly.nazev)}</b>, splněno ${minuly.hotovo} z ${minuly.celkem}.</p>`;
+  const pasek = p.pasek.map((t) => `<td style="padding:0 1px;"><div style="height:18px;border-radius:4px;background:${t.ceka ? zesvetli(t.barva) : t.barva};font-size:0;line-height:0;">&nbsp;</div></td>`).join("");
+  return `<tr><td style="padding:14px 32px 22px;">
+            <p style="font-size:11px;font-weight:800;color:#8A93AA;text-transform:uppercase;letter-spacing:0.08em;margin:0 0 8px;">Cesta do přijímaček · týden ${p.tyden} z ${p.tydnu}</p>
+            ${probehlo}
+            <table width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;"><tr>${pasek}</tr></table>
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:12px;background:#F7F8FC;border:1px solid ${LINE};border-left:6px solid ${ted.barva};border-radius:12px;"><tr><td style="padding:12px 16px;">
+              <p style="margin:0;font-size:13px;color:${MUTED};">Tento týden má ${jmeno} v plánu</p>
+              <p style="margin:2px 0 0;font-size:17px;font-weight:800;color:${NAVY};">${esc(ted.nazev)}</p>
+              <p style="margin:2px 0 0;font-size:14px;color:${MUTED};">${ted.popis}</p>
             </td></tr></table>
           </td></tr>`;
 }
@@ -213,6 +240,8 @@ export function buildReportHtml(r: ReportData): string {
             </tr></table>
             <p style="margin:8px 0 0;font-size:13px;color:${MUTED};">${trendText}</p>
           </td></tr>
+
+          ${planBlok(r, jmeno)}
 
           ${o.bezDat ? "" : `<tr><td style="padding:18px 32px 22px;">
             <p style="font-size:11px;font-weight:800;color:#8A93AA;text-transform:uppercase;letter-spacing:0.08em;margin:0 0 2px;">Body podle témat</p>
