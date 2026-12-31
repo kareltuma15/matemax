@@ -265,12 +265,12 @@ export default function SessionSummary({ correct, total, skipped = 0, xpEarned, 
         {/* XP + Streak */}
         <div className="flex gap-3">
           <div className="flex-1 rounded-xl bg-indigo-50 border border-indigo-100 p-3 text-center">
-            <p className="text-xs text-indigo-400 font-medium mb-0.5">Získal jsi</p>
+            <p className="text-xs text-indigo-400 font-medium mb-0.5">Získáno</p>
             <p className="text-xl font-black text-indigo-600 count-fade-in">+{animXp} XP</p>
           </div>
           <div className="flex-1 rounded-xl bg-orange-50 border border-orange-100 p-3 text-center">
             <p className="text-xs text-orange-400 font-medium mb-0.5">Streak</p>
-            <p className="text-xl font-black text-orange-500">🔥 {animStreak} dní</p>
+            <p className="text-xl font-black text-orange-500">🔥 {animStreak} {animStreak === 1 ? "den" : animStreak >= 2 && animStreak <= 4 ? "dny" : "dní"}</p>
           </div>
         </div>
 
@@ -327,6 +327,27 @@ export default function SessionSummary({ correct, total, skipped = 0, xpEarned, 
           );
         })()}
 
+        {/* Co dál hned pod výsledkem a odměnou, ať tlačítko nezapadne pod přehledy (Karel 30. 12. 2026: trénink po pěti) */}
+        <div className="flex flex-col gap-2">
+          <button
+            onClick={onRestart}
+            className="w-full py-3.5 font-black rounded-xl text-base text-center mm-tlacitko"
+            style={{ background: "#F5A623", color: "#0D1B3E" }}
+            data-testid="jeste-pet"
+            data-track="jeste-pet"
+          >
+            Dát ještě 5 příkladů
+          </button>
+
+          <Link
+            href="/"
+            className="block w-full py-2.5 font-bold rounded-xl border text-sm text-center"
+            style={{ borderColor: "#bfdbfe", color: "#2E6DA4", background: "#eff6ff" }}
+          >
+            Pro dnešek stačí
+          </Link>
+        </div>
+
         {/* XP úroveň: kolik zbývá do další a co za ni bude */}
         <a href="/sbirka?tab=urovne" className="rounded-xl p-3.5 border flex items-center gap-3" style={{ background: "#F3F4FB", borderColor: "#E1E3F0" }} data-testid="souhrn-uroven">
           <span className="w-11 h-11 rounded-xl grid place-items-center font-black text-white shrink-0" style={{ background: "#5B55D6" }}>{urovenTed.n}</span>
@@ -342,7 +363,7 @@ export default function SessionSummary({ correct, total, skipped = 0, xpEarned, 
         {/* Topics practiced */}
         {topics.length > 0 && (
           <div>
-            <p className="text-xs text-slate-400 font-medium mb-2">Procvičoval jsi</p>
+            <p className="text-xs text-slate-400 font-medium mb-2">Procvičeno</p>
             <div className="flex flex-wrap gap-1.5">
               {topics.map((tema) => (
                 <span
@@ -405,29 +426,11 @@ export default function SessionSummary({ correct, total, skipped = 0, xpEarned, 
             className="flex items-center gap-2 text-xs font-semibold px-3 py-2 rounded-lg"
             style={{ background: "#fef2f2", color: "#dc2626", border: "1px solid #fecaca" }}
           >
-            🔄 Procvičoval jsi pouze chyby
+            🔄 Opakování chyb
           </div>
         )}
 
-        {/* Jedna hlavní cesta ven, zbytek podřadný — konec tréninku nemá být
-            další rozcestník s pěti rovnocennými tlačítky. */}
         <div className="flex flex-col gap-2 mt-1">
-          <Link
-            href="/"
-            className="block w-full py-3.5 text-white font-black rounded-xl text-base text-center press-scale"
-            style={{ background: "#0D1B3E" }}
-          >
-            Zpět na cestu →
-          </Link>
-
-          <button
-            onClick={onRestart}
-            className="w-full py-2.5 font-bold rounded-xl border text-sm transition-colors"
-            style={{ borderColor: "#bfdbfe", color: "#2E6DA4", background: "#eff6ff" }}
-          >
-            Ještě 5 minut navíc
-          </button>
-
           {onRestartChyby && correct < total && (
             <button
               onClick={onRestartChyby}

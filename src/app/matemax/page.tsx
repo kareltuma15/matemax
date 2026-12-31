@@ -14,7 +14,7 @@ const STEPS = [
     icon: "💪",
     title: "Procvičuj cíleně",
     desc: "Aplikace tě vede k slabým místům",
-    detail: "Každý den 7 příkladů vybraných algoritmem — zaměřených přesně tam, kde to potřebuješ.",
+    detail: "Každý den 5 příkladů vybraných algoritmem — zaměřených přesně tam, kde to potřebuješ.",
     color: "bg-orange-50 border-orange-200",
     accent: "#ea580c",
     num: "02",

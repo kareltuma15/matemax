@@ -199,7 +199,7 @@ test.describe("trénink v prohlížeči", () => {
     await expect(page.getByTestId("uroven-zprava")).toHaveAttribute("data-zmena", "dolu");
     await expect(page.getByTestId("uroven-cip")).toHaveAttribute("data-uroven", "1");
     const sada = await ulohy(page);
-    expect(sada).toHaveLength(7);
+    expect(sada).toHaveLength(5);
     for (const e of sada.slice(2)) expect(e.obtiznost, e.id).toBe(1);
   });
 
@@ -230,7 +230,7 @@ test.describe("trénink v prohlížeči", () => {
     await nastavUroven(page, "zlomky:*", 1);
     await page.goto("/trenink?tema=zlomky");
     await expect(page.getByTestId("uroven-cip")).toBeVisible({ timeout: 20_000 });
-    for (let i = 0; i < 7; i++) await odpovezSpatne(page);
+    for (let i = 0; i < 5; i++) await odpovezSpatne(page);
     await expect(page.getByTestId("hodnoceni-treninku")).toBeVisible({ timeout: 15_000 });
     await expect(page.getByTestId("hodnoceni-posun")).toContainText("Lehká → Začínám");
     // Okno „První trénink dokončen!“ se ukáže jen poprvé a hodnocení překryje

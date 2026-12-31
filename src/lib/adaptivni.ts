@@ -220,6 +220,16 @@ export function naplanuj<T extends U>(pool: T[], u: Uroven, uz: T[], n: number, 
   return posledni ? rozhazTypy([posledni, ...nove]).slice(1) : rozhazTypy(nove);
 }
 
+/**
+ * Celá sada na začátku tréninku: u Lehké a Střední je první úloha o úroveň lehčí (Karel 30. 12. 2026: třetina tréninků
+ * končila po první nebo druhé úloze). Začínám nemá z čeho ubrat, Těžkou si žák vybral nebo si ji vytrénoval.
+ */
+export function naplanujSadu<T extends U>(pool: T[], u: Uroven, n: number, karty: Map<string, SM2Card>, ted = Date.now()): T[] {
+  if (u !== 1 && u !== 2) return naplanuj(pool, u, [], n, karty, ted);
+  const prvni = naplanuj(ulohyUrovne(pool, dolu(u)), dolu(u), [], 1, karty, ted);
+  return [...prvni, ...naplanuj(pool, u, prvni, n - prvni.length, karty, ted)];
+}
+
 /** Testová úloha z přijímaček v tématu, která ještě v sadě nebyla (nejdřív jiného typu než poslední úloha). */
 export function testovaUloha<T extends U>(testove: T[], uz: T[]): T | null {
   const pouzite = new Set(uz.map((e) => e.id));

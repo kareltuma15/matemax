@@ -479,7 +479,7 @@ export default function ProfilPage() {
       "simulace-9-historie", "simulace-9-historie-rozbor", "simulace-9-rozpracovany", "simulace-9-pouzite", // první simulace zdarma patří k účtu
       "matemax-today",
       "matemax-streak-milestones", "matemax-freeze-used", "matemax-first-session-done",
-      "matemax-session-history", "matemax-session-draft", "matemax-progress-milestones",
+      "matemax-session-history", "matemax-session-draft", "matemax-trenink-zapis", "matemax-progress-milestones",
       "matemax-dny-server", // počty příkladů po dnech ze serveru (dnyTreninku)
       "matemax-sbirka", // krystaly a odměny: přihlášenému se obnoví ze zálohy
       "matemax-odhad-test", // poslední test nanečisto pro odhad (lib/odhad-test.ts)

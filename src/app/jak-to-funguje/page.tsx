@@ -14,7 +14,7 @@ const STEPS = [
     icon: "🏋️",
     step: "2",
     title: "Denní trénink",
-    desc: "Každý den dostaneš 7 příkladů seřazených od lehčích k těžším. Algoritmus SM-2 sleduje tvé chyby a automaticky tě vrátí k tématům, kde se zasekáváš — dokud je neovládneš.",
+    desc: "Každý den dostaneš 5 příkladů seřazených od lehčích k těžším. Algoritmus SM-2 sleduje tvé chyby a automaticky tě vrátí k tématům, kde se zasekáváš — dokud je neovládneš.",
     color: "#fff7ed",
     accent: "#ea580c",
   },
