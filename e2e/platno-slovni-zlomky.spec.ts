@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import { examples, examples5 } from "../src/data/examples";
 import { scenarUlohy } from "../src/lib/platno";
+import { ULOHY_S_DILKY } from "../src/lib/platno/slovni-dilky";
 import { scenarSlovnichZlomku } from "../src/lib/platno/slovni-zlomky";
 
 /**
@@ -121,6 +122,7 @@ test("část ze zbytku: špatná odpověď „z celku“ vysvětlí, že se bere
 });
 
 test("úloha s více výsledky nedostane automatické plátno (vypsalo by i odpovědi na další otázky)", () => {
-  const vic = [...examples, ...examples5].filter((e) => e.odpoved.includes(";") && scenarUlohy(e));
+  // výjimka: ručně psané scénáře s dílky vedou k první otázce a říkají to (hlídá e2e/platno-dilky.spec.ts)
+  const vic = [...examples, ...examples5].filter((e) => e.odpoved.includes(";") && !ULOHY_S_DILKY.includes(e.id) && scenarUlohy(e));
   expect(vic.map((e) => e.id)).toEqual([]);
 });

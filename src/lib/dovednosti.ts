@@ -99,6 +99,7 @@ export const DOVEDNOSTI: Record<string, Dovednost[]> = {
   ],
   p5_slovni: [
     { klic: "dva_udaje", nazev: "Kolik dohromady, kolik víc", popis: "Úlohy na dva a více kroků", podtemata: ["p5_dva_udaje"] },
+    { klic: "dilky", nazev: "Úlohy na dílky", popis: "Třikrát víc, o polovinu víc, o třetinu míň", podtemata: ["p5_dilky"] },
     { klic: "tempo", nazev: "Kolik za hodinu, za den", popis: "Robot, pekař, truhlář: stejně rychle", podtemata: ["p5_tempo"] },
     { klic: "vek_hmotnost", nazev: "Věk a hmotnost", popis: "Kolik let bude, kolik váží jeden kus", podtemata: ["p5_vek", "p5_hmotnosti"] },
     { klic: "logika", nazev: "Logika a úvaha", popis: "Kdo je kdo, kolik možností, číslice místo písmen", podtemata: ["p5_logika"] },
@@ -152,7 +153,7 @@ export function kdeCvicit(tema: string, klic: string): { tema: string; dovednost
   return d ? { tema: d.tema, dovednosti: d.dovednosti } : { tema, dovednosti: [klic] };
 }
 
-/** Dovednosti, které vznikly 22. 12. 2026 a Vyhodnocení testů je nezná (null = pošle se jen okruh). */
+/** Dovednosti, které vznikly od 22. 12. 2026 a Vyhodnocení testů je nezná (null = pošle se jen okruh). */
 const PRO_VYHODNOCENI: Record<string, { k: string; s?: string }> = {
   "zlomky:mocniny": { k: "vyrazy", s: "mocniny" },
   "vyrazy:zjednoduseni": { k: "vyrazy", s: "upravy" },
@@ -161,6 +162,7 @@ const PRO_VYHODNOCENI: Record<string, { k: string; s?: string }> = {
   "slovni_ulohy:promenna": { k: "slovni_ulohy" },
   "p5_slovni:logika": { k: "p5_slovni" },
   "p5_obsah:skladani": { k: "p5_obsah" },
+  "p5_slovni:dilky": { k: "p5_slovni" },
 };
 
 /** Okruh a dovednost v klíčích, na kterých jsme domluvení s Vyhodnocením testů (docs/vysledky-propojeni). */

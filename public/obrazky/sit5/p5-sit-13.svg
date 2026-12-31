@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 294 159" width="294" height="159" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Čtvercová síť, v ní tmavé písmeno U ze 7 čtverečků a světlý obdélník 4 krát 2 čtverečky</title>
+  <rect width="294" height="159" fill="#ffffff"/>
+  <rect x="12" y="12" width="270" height="135" fill="#ffffff" stroke="#0D1B3E" stroke-width="1"/>
+  <path d="M39 120 L120 120 L120 39 L93 39 L93 93 L66 93 L66 39 L39 39 Z" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M147 120 L255 120 L255 66 L147 66 Z" fill="#C9DDF0" stroke="#0D1B3E" stroke-width="1.8" stroke-linejoin="round"/>
+  <line x1="39" y1="12" x2="39" y2="147" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="66" y1="12" x2="66" y2="147" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="93" y1="12" x2="93" y2="147" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="120" y1="12" x2="120" y2="147" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="147" y1="12" x2="147" y2="147" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="174" y1="12" x2="174" y2="147" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="201" y1="12" x2="201" y2="147" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="228" y1="12" x2="228" y2="147" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="255" y1="12" x2="255" y2="147" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="39" x2="282" y2="39" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="66" x2="282" y2="66" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="93" x2="282" y2="93" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="120" x2="282" y2="120" stroke="#8AA4BF" stroke-width="0.8"/>
+  <path d="M39 120 L120 120 L120 39 L93 39 L93 93 L66 93 L66 39 L39 39 Z" fill="none" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M147 120 L255 120 L255 66 L147 66 Z" fill="none" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+</svg>

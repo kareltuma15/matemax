@@ -12,6 +12,7 @@ import slovni from "../src/data/napovedy/slovni_ulohy.json";
 import grafy from "../src/data/napovedy/grafy_logika.json";
 import pocitani5 from "../src/data/napovedy/p5_pocitani.json";
 import jednotky5 from "../src/data/napovedy/p5_jednotky.json";
+import slovni5 from "../src/data/napovedy/p5_slovni.json";
 import databaze5 from "../src/data/databaze-5.json";
 import { spatneRovnosti } from "../scripts/lib/pocty-5.mjs";
 
@@ -458,7 +459,8 @@ test.describe("automatický 1. stupeň (úlohy bez ručního zápisu, Karel 2. 1
 
   test("všechny úlohy bez ručního zápisu: 1. stupeň nikdy neobsahuje výsledek úlohy", () => {
     for (const e of [...examples, ...examples5]) {
-      if (e.tema === "zlomky") continue;
+      // ruční nápověda automatický text nahradí
+      if (e.tema === "zlomky" || e.id in slovni5) continue;
       const k = kamAutomaticky(e);
       const o = String(e.odpoved).trim();
       // čísla, která jsou součástí pravidel (100 %, 180°, 360°, 1 000 g…), nejsou prozrazený výsledek

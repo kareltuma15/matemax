@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 228 194" width="228" height="194" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Čtvercová síť, v ní pravoúhlý trojúhelník, který zabírá polovinu obdélníku 4 krát 3 čtverečky</title>
+  <rect width="228" height="194" fill="#ffffff"/>
+  <rect x="12" y="12" width="204" height="170" fill="#ffffff" stroke="#0D1B3E" stroke-width="1"/>
+  <path d="M46 148 L182 148 L46 46 Z" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.8" stroke-linejoin="round"/>
+  <line x1="46" y1="12" x2="46" y2="182" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="80" y1="12" x2="80" y2="182" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="114" y1="12" x2="114" y2="182" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="148" y1="12" x2="148" y2="182" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="182" y1="12" x2="182" y2="182" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="46" x2="216" y2="46" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="80" x2="216" y2="80" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="114" x2="216" y2="114" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="148" x2="216" y2="148" stroke="#8AA4BF" stroke-width="0.8"/>
+  <path d="M46 148 L182 148 L46 46 Z" fill="none" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+</svg>

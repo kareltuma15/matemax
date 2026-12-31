@@ -504,6 +504,7 @@
       "id": "P5_SLO_07",
       "tema": "p5_slovni",
       "podtema": "p5_hmotnosti",
+      "dovednost": "dilky",
       "obtiznost": 2,
       "zadani": "Jablko a hruška váží dohromady 340 gramů. Hruška váží o 40 gramů víc než jablko. Kolik gramů váží jablko?",
       "odpoved": "150",
@@ -3778,6 +3779,7 @@
       "id": "P5_SLO_23",
       "tema": "p5_slovni",
       "podtema": "p5_vek",
+      "dovednost": "dilky",
       "obtiznost": 2,
       "zadani": "Otec je čtyřikrát starší než jeho syn. Dohromady mají 50 let. Kolik let je synovi?",
       "odpoved": "10",
@@ -3793,6 +3795,7 @@
       "id": "P5_SLO_24",
       "tema": "p5_slovni",
       "podtema": "p5_logika",
+      "dovednost": "dilky",
       "obtiznost": 2,
       "moznosti": [
         "15",
@@ -3816,6 +3819,7 @@
       "id": "P5_SLO_25",
       "tema": "p5_slovni",
       "podtema": "p5_dva_udaje",
+      "dovednost": "dilky",
       "obtiznost": 2,
       "moznosti": [
         "8",
@@ -7333,6 +7337,7 @@
       "id": "P5_SLO_35",
       "tema": "p5_slovni",
       "podtema": "p5_dva_udaje",
+      "dovednost": "dilky",
       "obtiznost": 2,
       "zadani": "V sadu rostou jabloně a hrušně. Jabloní je 36, což je o polovinu víc než hrušní. Kolik hrušní roste v sadu?",
       "odpoved": "24",
@@ -7378,6 +7383,7 @@
       "id": "P5_SLO_38",
       "tema": "p5_slovni",
       "podtema": "p5_vek",
+      "dovednost": "dilky",
       "obtiznost": 2,
       "zadani": "Za šest let bude Markétě dvakrát tolik let, kolik je jí dnes. Kolik let je Markétě dnes?",
       "odpoved": "6",
@@ -12361,6 +12367,7 @@
       "id": "P5_SLV_14",
       "tema": "p5_slovni",
       "podtema": "p5_tempo",
+      "dovednost": "dilky",
       "obtiznost": 3,
       "zadani": "Dvě pekárny upečou za den dohromady 460 chlebů. Větší pekárna upeče denně o 60 chlebů více než menší. Kolik chlebů upeče větší pekárna za 4 dny?",
       "odpoved": "1040",
@@ -12535,6 +12542,7 @@
       "id": "P5_SLV_26",
       "tema": "p5_slovni",
       "podtema": "p5_dva_udaje",
+      "dovednost": "dilky",
       "obtiznost": 3,
       "zadani": "Matyáš a Laura mají dohromady 640 korun. Laura má o 120 korun více než Matyáš. Kolik korun má Laura?",
       "odpoved": "380",
@@ -12550,6 +12558,7 @@
       "id": "P5_SLV_27",
       "tema": "p5_slovni",
       "podtema": "p5_dva_udaje",
+      "dovednost": "dilky",
       "obtiznost": 3,
       "zadani": "Tři družstva získala v soutěži celkem 240 bodů. Modří měli dvakrát tolik co Zelení a Zelení třikrát tolik co Žlutí. Kolik bodů získali Modří?",
       "odpoved": "144",
@@ -12565,6 +12574,7 @@
       "id": "P5_SLV_28",
       "tema": "p5_slovni",
       "podtema": "p5_dva_udaje",
+      "dovednost": "dilky",
       "obtiznost": 3,
       "zadani": "Dominik utratil polovinu svých peněz za sluchátka. Ze zbytku zaplatil 150 korun za oběd a zůstalo mu 110 korun. Kolik korun měl původně?",
       "odpoved": "520",
@@ -12593,6 +12603,7 @@
       "id": "P5_SLV_30",
       "tema": "p5_slovni",
       "podtema": "p5_dva_udaje",
+      "dovednost": "dilky",
       "obtiznost": 3,
       "zadani": "Batoh stojí pětkrát tolik co penál. Zároveň je batoh o 720 korun dražší než penál. Kolik korun stojí batoh?",
       "odpoved": "900",
@@ -12748,6 +12759,7 @@
       "id": "P5_SLV_41",
       "tema": "p5_slovni",
       "podtema": "p5_hmotnosti",
+      "dovednost": "dilky",
       "obtiznost": 3,
       "zadani": "Batoh a spacák váží dohromady 2600 gramů. Batoh je o 400 gramů těžší než spacák. Kolik gramů váží spacák?",
       "odpoved": "1100",
@@ -12762,6 +12774,7 @@
       "id": "P5_SLV_42",
       "tema": "p5_slovni",
       "podtema": "p5_vek",
+      "dovednost": "dilky",
       "obtiznost": 3,
       "zadani": "Tatínkovi je 38 let a synovi Štěpánovi 10 let. Za kolik let bude tatínek přesně třikrát starší než Štěpán?",
       "odpoved": "4",
@@ -12778,6 +12791,7 @@
       "id": "P5_SLV_43",
       "tema": "p5_slovni",
       "podtema": "p5_hmotnosti",
+      "dovednost": "dilky",
       "obtiznost": 3,
       "zadani": "Plná konvice s čajem váží 1500 gramů. Když se polovina čaje vypije, váží konvice se zbytkem čaje 950 gramů. Kolik gramů váží prázdná konvice?",
       "odpoved": "400",
@@ -12793,6 +12807,7 @@
       "id": "P5_SLV_44",
       "tema": "p5_slovni",
       "podtema": "p5_vek",
+      "dovednost": "dilky",
       "obtiznost": 3,
       "zadani": "Dnes je mamince a dceři dohromady 46 let. Za 5 let bude maminka třikrát starší než dcera. Kolik let je dceři dnes?",
       "odpoved": "9",
@@ -15901,6 +15916,7 @@
       "id": "P5_G07_05",
       "tema": "p5_slovni",
       "podtema": "p5_dva_udaje",
+      "dovednost": "dilky",
       "obtiznost": 3,
       "moznosti": [
         "34",
@@ -16111,6 +16127,7 @@
       "id": "P5_G07_18",
       "tema": "p5_slovni",
       "podtema": "p5_vek",
+      "dovednost": "dilky",
       "obtiznost": 3,
       "moznosti": [
         "1",
@@ -16702,6 +16719,7 @@
       "id": "P5_G07_41",
       "tema": "p5_slovni",
       "podtema": "p5_vek",
+      "dovednost": "dilky",
       "obtiznost": 3,
       "zadani": "Dědečkovi je 72 let a vnoučkovi 12 let. Před kolika lety byl dědeček sedmkrát starší než vnouček?",
       "odpoved": "2",
@@ -25750,6 +25768,1084 @@
           }
         ]
       }
+    },
+    {
+      "id": "P5_DIL_01",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_dilky",
+      "obtiznost": 1,
+      "zadani": "Na hřišti je 24 míčů, jen fotbalové a volejbalové. Fotbalových je třikrát víc než volejbalových. Kolik je volejbalových míčů?",
+      "odpoved": "6",
+      "reseni_kroky": [
+        "Volejbalové míče nakresli jako 1 dílek. Fotbalových je třikrát víc, to jsou 3 dílky.",
+        "Dohromady jsou to 1 + 3 = 4 dílky a to je 24 míčů.",
+        "Jeden dílek je 24 : 4 = 6. Volejbalových míčů je 6. Zkouška: 3 · 6 = 18 a 18 + 6 = 24."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DIL_02",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_dilky",
+      "obtiznost": 1,
+      "zadani": "Modrá stuha je čtyřikrát delší než červená. Je delší o 15 metrů. Kolik metrů měří červená stuha?",
+      "odpoved": "5",
+      "reseni_kroky": [
+        "Červenou stuhu nakresli jako 1 dílek, modrou jako 4 dílky.",
+        "Modrá má navíc 4 − 1 = 3 dílky a to je 15 metrů.",
+        "Jeden dílek je 15 : 3 = 5. Červená stuha měří 5 metrů. Zkouška: modrá měří 4 · 5 = 20 a 20 − 5 = 15."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DIL_03",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_dilky",
+      "obtiznost": 1,
+      "zadani": "Do velkého kbelíku se vejde 12 litrů vody. To je třikrát víc než do malého. Kolik litrů se vejde do obou kbelíků dohromady?",
+      "odpoved": "16",
+      "reseni_kroky": [
+        "Malý kbelík nakresli jako 1 dílek, velký jako 3 dílky. Těch 12 litrů patří jen k velkému.",
+        "Jeden dílek je 12 : 3 = 4 litry. Tolik se vejde do malého kbelíku.",
+        "Do obou se vejde 12 + 4 = 16 litrů."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DIL_04",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_dilky",
+      "obtiznost": 1,
+      "zadani": "Adam, Bára a Cyril nasbírali dohromady 40 kaštanů. Adam a Bára jich mají stejně, Cyril má dvakrát víc než Adam. Kolik kaštanů má Cyril?",
+      "odpoved": "20",
+      "reseni_kroky": [
+        "Adam je 1 dílek, Bára také 1 dílek a Cyril 2 dílky.",
+        "Dohromady jsou to 1 + 1 + 2 = 4 dílky a to je 40 kaštanů. Jeden dílek je 40 : 4 = 10.",
+        "Cyril má 2 dílky, tedy 2 · 10 = 20 kaštanů. Zkouška: 10 + 10 + 20 = 40."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DIL_05",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_dilky",
+      "obtiznost": 1,
+      "zadani": "Provaz dlouhý 27 metrů rozřízneme na dva kusy. Jeden kus je dvakrát delší než druhý. Kolik metrů měří delší kus?",
+      "odpoved": "18",
+      "reseni_kroky": [
+        "Kratší kus nakresli jako 1 dílek, delší jako 2 dílky.",
+        "Celý provaz jsou 1 + 2 = 3 dílky. Jeden dílek je 27 : 3 = 9 metrů.",
+        "Úloha se ptá na delší kus, ten má 2 dílky: 2 · 9 = 18 metrů. Zkouška: 9 + 18 = 27."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DIL_06",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_dilky",
+      "obtiznost": 2,
+      "zadani": "Nela má o polovinu víc známek než Ota. Dohromady mají 45 známek. Kolik známek má Nela?",
+      "odpoved": "27",
+      "reseni_kroky": [
+        "Polovina se bere z Otových známek. Otu proto nakresli jako 2 dílky, aby šla polovina vyznačit.",
+        "Nela má o jeden dílek víc, tedy 3 dílky. Dohromady je to 2 + 3 = 5 dílků.",
+        "Jeden dílek je 45 : 5 = 9. Nela má 3 · 9 = 27 známek. Zkouška: Ota má 2 · 9 = 18 a 18 + 27 = 45."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DIL_07",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_dilky",
+      "obtiznost": 2,
+      "zadani": "Ve druhém autobuse jede o třetinu míň lidí než v prvním. V obou autobusech jede dohromady 75 lidí. Kolik lidí jede ve druhém autobuse?",
+      "odpoved": "30",
+      "reseni_kroky": [
+        "Třetina se bere z prvního autobusu. Nakresli ho jako 3 dílky.",
+        "Ve druhém je o jeden dílek míň, tedy 2 dílky. Dohromady je to 3 + 2 = 5 dílků.",
+        "Jeden dílek je 75 : 5 = 15. Ve druhém autobuse jede 2 · 15 = 30 lidí. Zkouška: v prvním 3 · 15 = 45 a 45 + 30 = 75."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DIL_08",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_dilky",
+      "obtiznost": 2,
+      "zadani": "V sobotu přišlo do zoo o čtvrtinu víc lidí než v pátek. Bylo to o 60 lidí víc. Kolik lidí přišlo v sobotu?",
+      "odpoved": "300",
+      "reseni_kroky": [
+        "Čtvrtina se bere z pátku. Pátek nakresli jako 4 dílky, sobotu jako 5 dílků.",
+        "Sobota má navíc jeden dílek a to je 60 lidí.",
+        "V sobotu přišlo 5 · 60 = 300 lidí. Zkouška: v pátek 4 · 60 = 240 a 240 + 60 = 300."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DIL_09",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_dilky",
+      "obtiznost": 2,
+      "zadani": "Tereza má dvakrát víc pastelek než Hugo a k tomu ještě 3. Dohromady mají 39 pastelek. Kolik pastelek má Hugo?",
+      "odpoved": "12",
+      "reseni_kroky": [
+        "Hugo je 1 dílek. Tereza jsou 2 dílky a k nim malý kousek, 3 pastelky.",
+        "Kousek navíc odlož stranou: 39 − 3 = 36. Zbyly 3 stejné dílky.",
+        "Jeden dílek je 36 : 3 = 12. Hugo má 12 pastelek. Zkouška: Tereza má 2 · 12 + 3 = 27 a 12 + 27 = 39."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DIL_10",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_dilky",
+      "obtiznost": 2,
+      "zadani": "Dan a Lukáš mají dohromady 36 kuliček. Kdyby měl Lukáš o 4 kuličky víc, měl by jich přesně třikrát víc než Dan. Kolik kuliček má Dan?",
+      "odpoved": "10",
+      "reseni_kroky": [
+        "Představ si, že Lukáš ty 4 kuličky dostal. Oba by pak měli 36 + 4 = 40 kuliček.",
+        "Teď má Dan 1 dílek a Lukáš 3 dílky, dohromady 1 + 3 = 4 dílky.",
+        "Jeden dílek je 40 : 4 = 10. Dan má 10 kuliček. Zkouška: Lukáš má 36 − 10 = 26 a 26 + 4 = 30, to je třikrát 10."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DIL_11",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_dilky",
+      "obtiznost": 2,
+      "zadani": "V první krabici je třikrát víc knih než ve druhé. Když z první přendáme 8 knih do druhé, bude v obou stejně. Kolik knih je v první krabici?",
+      "odpoved": "24",
+      "reseni_kroky": [
+        "Druhá krabice je 1 dílek, první 3 dílky. Dohromady 4 dílky.",
+        "Aby bylo v obou stejně, musí mít každá 2 dílky. Z první se tedy přendal jeden dílek a to je 8 knih.",
+        "V první krabici jsou 3 · 8 = 24 knihy. Zkouška: 24 − 8 = 16 a ve druhé 8 + 8 = 16."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DIL_12",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_dilky",
+      "obtiznost": 2,
+      "zadani": "Prut jsme rozřízli na tři kusy. Druhý kus je dvakrát delší než první a třetí je dvakrát delší než druhý. Celý prut měřil 84 cm. Kolik centimetrů měří nejdelší kus?",
+      "odpoved": "48",
+      "reseni_kroky": [
+        "První kus je 1 dílek, druhý 2 dílky. Třetí je dvakrát delší než druhý, to jsou 4 dílky.",
+        "Celý prut je 1 + 2 + 4 = 7 dílků. Jeden dílek je 84 : 7 = 12 cm.",
+        "Nejdelší je třetí kus: 4 · 12 = 48 cm. Zkouška: 12 + 24 + 48 = 84."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DIL_13",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_dilky",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Cukrárna prodala dohromady 112 zákusků. Věnečků bylo třikrát víc než větrníků a laskonek o 12 víc než větrníků. Jiné zákusky neměla.",
+      "podulohy": [
+        {
+          "otazka": "Kolik prodala větrníků?",
+          "odpoved": "20",
+          "jednotka": "větrníků"
+        },
+        {
+          "otazka": "Kolik prodala laskonek?",
+          "odpoved": "32",
+          "jednotka": "laskonek"
+        },
+        {
+          "otazka": "O kolik víc prodala věnečků než laskonek?",
+          "odpoved": "28"
+        }
+      ],
+      "odpoved": "20 ; 32 ; 28",
+      "reseni_kroky": [
+        "Větrníky jsou 1 dílek, věnečky 3 dílky, laskonky 1 dílek a k tomu 12. Bez těch 12 zbude 112 − 12 = 100 zákusků na 5 stejných dílků. Jeden dílek je 100 : 5 = 20, větrníků bylo 20.",
+        "Laskonek bylo 20 + 12 = 32.",
+        "Věnečků bylo 3 · 20 = 60, to je o 60 − 32 = 28 víc než laskonek."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DIL_14",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_dilky",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Ve sportovním klubu jsou tři družstva a v nich dohromady 84 dětí. Vlků je o polovinu víc než Rysů. Medvědů je o třetinu míň než Vlků. Rozhodni o každém tvrzení, zda je pravdivé.",
+      "tvrzeni": [
+        {
+          "text": "Rysů je stejně jako Medvědů.",
+          "pravda": true
+        },
+        {
+          "text": "Vlků je o 18 víc než Rysů.",
+          "pravda": false
+        },
+        {
+          "text": "Rysů a Medvědů je dohromady o 12 víc než Vlků.",
+          "pravda": true
+        }
+      ],
+      "odpoved": "A ; N ; A",
+      "reseni_kroky": [
+        "Rysi jsou 2 dílky, Vlci o polovinu víc, tedy 3 dílky. Medvědi mají o třetinu z Vlků míň, to jsou 2 dílky. První tvrzení platí.",
+        "Dohromady je to 2 + 3 + 2 = 7 dílků a jeden je 84 : 7 = 12 dětí. Vlci mají o jeden dílek víc než Rysi, to je 12, ne 18. Druhé tvrzení neplatí.",
+        "Rysi a Medvědi jsou dohromady 4 dílky, Vlci 3. Rozdíl je jeden dílek, 12 dětí. Třetí tvrzení platí."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DIL_15",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_dilky",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Šimon má pětkrát víc korun než Karla. Kdyby jí dal 60 korun, měli by oba stejně.",
+      "podulohy": [
+        {
+          "otazka": "O kolik korun má Šimon víc než Karla?",
+          "odpoved": "120",
+          "jednotka": "korun"
+        },
+        {
+          "otazka": "Kolik korun má Karla?",
+          "odpoved": "30",
+          "jednotka": "korun"
+        },
+        {
+          "otazka": "Kolik korun by musel Šimon Karle dát, aby měla ona dvakrát víc než on?",
+          "odpoved": "90",
+          "jednotka": "korun"
+        }
+      ],
+      "odpoved": "120 ; 30 ; 90",
+      "reseni_kroky": [
+        "Když dá Šimon 60 korun, jemu ubude 60 a Karle 60 přibude. Rozdíl mezi nimi je tedy 2 · 60 = 120 korun.",
+        "Karla je 1 dílek, Šimon 5 dílků. Rozdíl 4 dílky je 120 korun, jeden dílek je 120 : 4 = 30. Karla má 30 korun.",
+        "Šimon má 5 · 30 = 150, dohromady mají 150 + 30 = 180 korun. Aby měla Karla dvakrát víc, rozdělí se to na 3 dílky po 180 : 3 = 60. Šimonovi zůstane 60, dá jí 150 − 60 = 90 korun."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DIL_16",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_dilky",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Tři kamarádi čtou stejnou knihu. Adéla přečetla třetinu knihy a Břeťa o polovinu víc stran než Adéla. Cyril přečetl o 90 stran víc než Břeťa a tím knihu dočetl. Kolik stran má celá kniha?",
+      "moznosti": [
+        "120 stran",
+        "150 stran",
+        "270 stran",
+        "180 stran",
+        "360 stran"
+      ],
+      "spravna": 3,
+      "odpoved": "180 stran",
+      "reseni_kroky": [
+        "Celou knihu nakresli jako 6 dílků. Třetina jsou 2 dílky, ty přečetla Adéla.",
+        "Břeťa přečetl o polovinu víc, tedy 3 dílky. Do konce knihy mu chybí 6 − 3 = 3 dílky.",
+        "Cyril dočetl knihu a má o 90 stran víc než Břeťa. Ty 3 dílky jsou tedy 90 stran, jeden dílek je 90 : 3 = 30 a celá kniha 6 · 30 = 180 stran. Správně je D)."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DIL_17",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_dilky",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Kočka váží dvakrát víc než králík. Pes váží třikrát víc než kočka. Pes je o 10 kg těžší než králík.",
+      "podulohy": [
+        {
+          "otazka": "Kolik kilogramů váží králík?",
+          "odpoved": "2",
+          "jednotka": "kg"
+        },
+        {
+          "otazka": "Kolik kilogramů váží pes?",
+          "odpoved": "12",
+          "jednotka": "kg"
+        },
+        {
+          "otazka": "Kolik kilogramů váží všechna tři zvířata dohromady?",
+          "odpoved": "18",
+          "jednotka": "kg"
+        }
+      ],
+      "odpoved": "2 ; 12 ; 18",
+      "reseni_kroky": [
+        "Králík je 1 dílek, kočka 2 dílky a pes třikrát víc než kočka, to je 6 dílků. Pes má proti králíkovi navíc 6 − 1 = 5 dílků a to je 10 kg. Jeden dílek je 10 : 5 = 2 kg.",
+        "Pes váží 6 · 2 = 12 kg.",
+        "Kočka váží 2 · 2 = 4 kg. Dohromady je to 2 + 4 + 12 = 18 kg."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DIL_18",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_dilky",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Na louce se pasou ovce, krávy a kozy. Krav je o čtvrtinu míň než ovcí. Koz je polovina z počtu ovcí. Krav je o 5 víc než koz.",
+      "podulohy": [
+        {
+          "otazka": "Kolik je na louce ovcí?",
+          "odpoved": "20",
+          "jednotka": "ovcí"
+        },
+        {
+          "otazka": "Kolik zvířat se pase dohromady?",
+          "odpoved": "45",
+          "jednotka": "zvířat"
+        },
+        {
+          "otazka": "Kolik krav by muselo přibýt, aby jich bylo o čtvrtinu víc než ovcí?",
+          "odpoved": "10",
+          "jednotka": "krav"
+        }
+      ],
+      "odpoved": "20 ; 45 ; 10",
+      "reseni_kroky": [
+        "Ovce nakresli jako 4 dílky. Krav je o čtvrtinu míň, tedy 3 dílky, a koz polovina, tedy 2 dílky. Krav je o jeden dílek víc než koz a to je 5. Ovcí je 4 · 5 = 20.",
+        "Krav je 3 · 5 = 15 a koz 2 · 5 = 10. Dohromady 20 + 15 + 10 = 45 zvířat.",
+        "O čtvrtinu víc než ovcí je 5 dílků, 5 · 5 = 25 krav. Teď jich je 15, musí přibýt 25 − 15 = 10."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DIL_19",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_dilky",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Vstupenka pro dospělého stojí dvakrát víc než pro dítě. Rodina koupila 2 vstupenky pro dospělé a 3 pro děti a zaplatila 560 korun.",
+      "podulohy": [
+        {
+          "otazka": "Kolik korun stojí vstupenka pro dítě?",
+          "odpoved": "80",
+          "jednotka": "korun"
+        },
+        {
+          "otazka": "Kolik korun stojí vstupenka pro dospělého?",
+          "odpoved": "160",
+          "jednotka": "korun"
+        },
+        {
+          "otazka": "Ve skupině je stejně dospělých jako dětí. Za vstupenky zaplatili 720 korun. Kolik lidí je ve skupině?",
+          "odpoved": "6",
+          "jednotka": "lidí"
+        }
+      ],
+      "odpoved": "80 ; 160 ; 6",
+      "reseni_kroky": [
+        "Dětská vstupenka je 1 dílek, dospělá 2 dílky. Rodina zaplatila 2 · 2 + 3 = 7 dílků. Jeden dílek je 560 : 7 = 80 korun.",
+        "Dospělý zaplatí 2 · 80 = 160 korun.",
+        "Jeden dospělý a jedno dítě zaplatí 160 + 80 = 240 korun. Tři takové dvojice zaplatí 3 · 240 = 720 korun. Ve skupině je 3 · 2 = 6 lidí."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DIL_20",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_dilky",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Dva pásky papíru jsou stejně dlouhé. Z prvního odstřihneme 10 cm a z druhého 40 cm. Zbytek prvního pásku je potom třikrát delší než zbytek druhého.",
+      "podulohy": [
+        {
+          "otazka": "Kolik centimetrů měří zbytek druhého pásku?",
+          "odpoved": "15",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "Kolik centimetrů měřil každý pásek na začátku?",
+          "odpoved": "55",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "Kolik centimetrů bychom museli odstřihnout z prvního pásku, aby byl jeho zbytek jen dvakrát delší než zbytek druhého?",
+          "odpoved": "25",
+          "jednotka": "cm"
+        }
+      ],
+      "odpoved": "15 ; 55 ; 25",
+      "reseni_kroky": [
+        "Pásky byly stejné, zbytky se tedy liší o 40 − 10 = 30 cm. Zbytek druhého je 1 dílek, zbytek prvního 3 dílky, rozdíl jsou 2 dílky. Jeden dílek je 30 : 2 = 15 cm.",
+        "Druhý pásek měřil 15 + 40 = 55 cm. Zkouška u prvního: 3 · 15 + 10 = 55.",
+        "Dvakrát delší zbytek měří 2 · 15 = 30 cm. Odstřihnout musíme 55 − 30 = 25 cm."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SIT_01",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_obsah",
+      "obtiznost": 1,
+      "dovednost": "sit",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/sit5/p5-sit-01.svg",
+        "width": 228,
+        "height": 194,
+        "alt": "Čtvercová síť, v ní pravoúhlý trojúhelník, který zabírá polovinu obdélníku 4 krát 3 čtverečky"
+      },
+      "zadani": "Ve čtvercové síti je tmavý trojúhelník (viz obrázek). Každý čtvereček sítě má stranu 1 cm a obsah 1 cm². Kolik cm² je obsah trojúhelníku?",
+      "odpoved": "6",
+      "reseni_kroky": [
+        "Doplň trojúhelník na obdélník. Obdélník má na délku 4 čtverečky a na výšku 3, to je 4 · 3 = 12 čtverečků.",
+        "Šikmá čára rozdělí obdélník na dvě stejné poloviny.",
+        "Trojúhelník má 12 : 2 = 6 čtverečků, obsah je 6 cm²."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SIT_02",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_obvod",
+      "obtiznost": 1,
+      "dovednost": "sit",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/sit5/p5-sit-02.svg",
+        "width": 204,
+        "height": 204,
+        "alt": "Čtvercová síť, v ní kříž z pěti čtverečků"
+      },
+      "zadani": "Ve čtvercové síti je tmavý kříž (viz obrázek). Každý čtvereček sítě má stranu 1 cm a obsah 1 cm². Kolik centimetrů je obvod kříže?",
+      "odpoved": "12",
+      "reseni_kroky": [
+        "Obvod je délka okraje. Obejdi kříž prstem a počítej strany čtverečků.",
+        "Každé ze 4 ramen kříže má na okraji 3 strany. Prostřední čtvereček na okraji žádnou stranu nemá.",
+        "Obvod je 4 · 3 = 12 cm."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SIT_03",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_obvod",
+      "obtiznost": 1,
+      "dovednost": "sit",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/sit5/p5-sit-03.svg",
+        "width": 240,
+        "height": 168,
+        "alt": "Čtvercová síť, v ní obdélník dlouhý 4 a široký 2 čtverečky"
+      },
+      "zadani": "Ve čtvercové síti je tmavý obdélník (viz obrázek). Každý čtvereček sítě má stranu 5 cm. Kolik centimetrů je obvod obdélníku?",
+      "odpoved": "60",
+      "reseni_kroky": [
+        "Délka obdélníku jsou 4 čtverečky, tedy 4 · 5 = 20 cm.",
+        "Šířka jsou 2 čtverečky, tedy 2 · 5 = 10 cm.",
+        "Obvod je 20 + 10 + 20 + 10 = 60 cm."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SIT_04",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_obsah",
+      "obtiznost": 2,
+      "dovednost": "sit",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/sit5/p5-sit-04.svg",
+        "width": 272,
+        "height": 210,
+        "alt": "Čtvercová síť, v ní trojúhelník se základnou 6 čtverečků a výškou 4 čtverečky"
+      },
+      "zadani": "Ve čtvercové síti je tmavý trojúhelník (viz obrázek). Každý čtvereček sítě má stranu 1 cm a obsah 1 cm². Kolik cm² je obsah trojúhelníku?",
+      "odpoved": "12",
+      "reseni_kroky": [
+        "Z horního vrcholu veď čáru kolmo dolů. Rozdělí trojúhelník na dva menší, každý je polovina obdélníku.",
+        "Levý obdélník má 2 · 4 = 8 čtverečků, jeho polovina je 4. Pravý má 4 · 4 = 16 čtverečků, jeho polovina je 8.",
+        "Obsah trojúhelníku je 4 + 8 = 12 cm²."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SIT_05",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_obsah",
+      "obtiznost": 2,
+      "dovednost": "sit",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/sit5/p5-sit-05.svg",
+        "width": 288,
+        "height": 156,
+        "alt": "Čtvercová síť 8 krát 4 čtverečky, v ní kosočtverec s vrcholy uprostřed stran sítě"
+      },
+      "zadani": "Ve čtvercové síti je tmavý kosočtverec, jeho vrcholy leží na okraji sítě (viz obrázek). Každý čtvereček sítě má stranu 1 cm a obsah 1 cm². Kolik cm² je obsah kosočtverce?",
+      "odpoved": "16",
+      "reseni_kroky": [
+        "Rozděl kosočtverec svislou a vodorovnou čárou na 4 stejné trojúhelníky.",
+        "Každý trojúhelník je polovina obdélníku 4 krát 2 čtverečky. Obdélník má 4 · 2 = 8 čtverečků, trojúhelník 8 : 2 = 4.",
+        "Obsah kosočtverce je 4 · 4 = 16 cm². Je to přesně polovina celé sítě, ta má 8 · 4 = 32 čtverečků."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SIT_06",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_obsah",
+      "obtiznost": 2,
+      "dovednost": "sit",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/sit5/p5-sit-06.svg",
+        "width": 285,
+        "height": 198,
+        "alt": "Čtvercová síť, v ní šipka složená z obdélníku a trojúhelníku"
+      },
+      "zadani": "Ve čtvercové síti je tmavá šipka (viz obrázek). Každý čtvereček sítě má stranu 1 cm a obsah 1 cm². Kolik cm² je obsah šipky?",
+      "odpoved": "14",
+      "reseni_kroky": [
+        "Šipku rozděl na obdélník a trojúhelník. Obdélník má 4 · 2 = 8 čtverečků.",
+        "Trojúhelník leží v obdélníku širokém 3 a vysokém 4 čtverečky. Ten má 3 · 4 = 12 čtverečků a trojúhelník zabírá polovinu, tedy 12 : 2 = 6.",
+        "Obsah šipky je 8 + 6 = 14 cm²."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SIT_07",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_obsah",
+      "obtiznost": 2,
+      "dovednost": "sit",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/sit5/p5-sit-07.svg",
+        "width": 252,
+        "height": 176,
+        "alt": "Čtvercová síť 6 krát 4 čtverečky, 5 čtverečků je tmavých"
+      },
+      "zadani": "Část čtverečků sítě je tmavá (viz obrázek). Kolik dalších čtverečků musíme vybarvit, aby byla tmavá přesně třetina celé sítě?",
+      "odpoved": "3",
+      "reseni_kroky": [
+        "Celá síť má 6 · 4 = 24 čtverečků.",
+        "Třetina je 24 : 3 = 8 čtverečků. Tolik jich má být tmavých.",
+        "Tmavých je teď 5, musíme vybarvit ještě 8 − 5 = 3."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SIT_08",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_obvod",
+      "obtiznost": 2,
+      "dovednost": "sit",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/sit5/p5-sit-08.svg",
+        "width": 285,
+        "height": 198,
+        "alt": "Čtvercová síť, v ní obdélník A 3 krát 2, dlouhý pás B ze 6 čtverečků a schody C ze 6 čtverečků"
+      },
+      "zadani": "Obrazce A, B a C se skládají každý ze 6 čtverečků (viz obrázek). Každý čtvereček sítě má stranu 1 cm a obsah 1 cm².",
+      "podulohy": [
+        {
+          "otazka": "Kolik centimetrů je obvod obrazce A?",
+          "odpoved": "10",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "O kolik centimetrů má obrazec B větší obvod než obrazec C?",
+          "odpoved": "2",
+          "jednotka": "cm"
+        }
+      ],
+      "odpoved": "10 ; 2",
+      "reseni_kroky": [
+        "Obrazec A je obdélník se stranami 3 cm a 2 cm. Obvod je 3 + 2 + 3 + 2 = 10 cm.",
+        "Obrazec B má strany 6 cm a 1 cm, obvod je 6 + 1 + 6 + 1 = 14 cm.",
+        "Okraj schodů C je stejně dlouhý jako okraj čtverce se stranou 3 cm, tedy 4 · 3 = 12 cm. Rozdíl je 14 − 12 = 2 cm."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SIT_09",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_obvod",
+      "obtiznost": 2,
+      "dovednost": "sit",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/sit5/p5-sit-09.svg",
+        "width": 288,
+        "height": 156,
+        "alt": "Čtvercová síť, v ní obdélník dlouhý 6 a široký 2 čtverečky"
+      },
+      "zadani": "Ve čtvercové síti je tmavý obdélník (viz obrázek). Jeho obvod je 64 cm. Kolik centimetrů měří strana jednoho čtverečku sítě?",
+      "odpoved": "4",
+      "reseni_kroky": [
+        "Obejdi obdélník a počítej strany čtverečků: 6 + 2 + 6 + 2 = 16.",
+        "Obvod 64 cm se skládá ze 16 stejných stran čtverečku.",
+        "Hledej délku, která 16krát dá 64: 16 · 4 = 64. Strana čtverečku měří 4 cm."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SIT_10",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_obsah",
+      "obtiznost": 2,
+      "dovednost": "sit",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/sit5/p5-sit-10.svg",
+        "width": 216,
+        "height": 168,
+        "alt": "Čtvercová síť 4 krát 3 čtverečky, tmavých je 7 čtverečků v levém dolním rohu"
+      },
+      "zadani": "Ve čtvercové síti je tmavý obrazec (viz obrázek). Jeho obsah je 63 cm². Kolik cm² je obsah celé sítě?",
+      "odpoved": "108",
+      "reseni_kroky": [
+        "Tmavý obrazec má 4 + 2 + 1 = 7 čtverečků.",
+        "Jeden čtvereček má obsah 63 : 7 = 9 cm².",
+        "Celá síť má 4 · 3 = 12 čtverečků. Její obsah je 12 · 9 = 108 cm²."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SIT_11",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_obsah",
+      "obtiznost": 2,
+      "dovednost": "sit",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/sit5/p5-sit-11.svg",
+        "width": 272,
+        "height": 210,
+        "alt": "Čtvercová síť, v ní obdélník 6 krát 4 čtverečky, ze kterého je zdola vystřižený trojúhelník"
+      },
+      "zadani": "Z obdélníku jsme u dolního okraje vystřihli trojúhelník. Tmavá část zbyla (viz obrázek). Každý čtvereček sítě má stranu 1 cm a obsah 1 cm². Kolik cm² je obsah tmavé části?",
+      "odpoved": "18",
+      "reseni_kroky": [
+        "Celý obdélník měl 6 · 4 = 24 čtverečků.",
+        "Vystřižený trojúhelník se vejde do obdélníku 4 krát 3 čtverečky a zabírá jeho polovinu: 4 · 3 = 12 a 12 : 2 = 6.",
+        "Zbylo 24 − 6 = 18 čtverečků, obsah je 18 cm²."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SIT_12",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_obsah",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/sit5/p5-sit-12.svg",
+        "width": 297,
+        "height": 171,
+        "alt": "Čtvercová síť, v ní trojúhelník A, čtverec B postavený na vrchol a lichoběžník C"
+      },
+      "zadani": "Ve čtvercové síti jsou obrazce A, B a C (viz obrázek). Rozhodni o každém tvrzení, zda je pravdivé.",
+      "tvrzeni": [
+        {
+          "text": "Obrazec B má o třetinu menší obsah než obrazec A.",
+          "pravda": true
+        },
+        {
+          "text": "Obrazec A má dvakrát větší obsah než obrazec C.",
+          "pravda": true
+        },
+        {
+          "text": "Obrazce B a C mají dohromady stejný obsah jako obrazec A.",
+          "pravda": false
+        }
+      ],
+      "odpoved": "A ; A ; N",
+      "reseni_kroky": [
+        "Trojúhelník A je polovina obdélníku 6 · 4 = 24 čtverečků, má jich tedy 12. Čtverec B je polovina čtverce 4 · 4 = 16, má 8 čtverečků. Třetina z 12 je 4 a 12 − 4 = 8. První tvrzení platí.",
+        "Obrazec C má uprostřed 2 · 2 = 4 čtverečky a po stranách dva trojúhelníky, každý má 1 čtvereček. Dohromady 4 + 1 + 1 = 6 a 2 · 6 = 12. Druhé tvrzení platí.",
+        "B a C mají dohromady 8 + 6 = 14 čtverečků, A jich má 12. Třetí tvrzení neplatí."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SIT_13",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_obvod",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/sit5/p5-sit-13.svg",
+        "width": 294,
+        "height": 159,
+        "alt": "Čtvercová síť, v ní tmavé písmeno U ze 7 čtverečků a světlý obdélník 4 krát 2 čtverečky"
+      },
+      "zadani": "Ve čtvercové síti je tmavý obrazec ve tvaru písmene U a světlý obdélník (viz obrázek). Obvod tmavého obrazce je o 12 cm větší než obvod světlého obdélníku.",
+      "podulohy": [
+        {
+          "otazka": "Kolik centimetrů měří strana jednoho čtverečku sítě?",
+          "odpoved": "3",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "Kolik cm² je obsah světlého obdélníku?",
+          "odpoved": "72",
+          "jednotka": "cm²"
+        },
+        {
+          "otazka": "O kolik cm² má světlý obdélník větší obsah než tmavý obrazec?",
+          "odpoved": "9",
+          "jednotka": "cm²"
+        }
+      ],
+      "odpoved": "3 ; 72 ; 9",
+      "reseni_kroky": [
+        "Na okraji tmavého obrazce je 16 stran čtverečku, na okraji obdélníku 4 + 2 + 4 + 2 = 12. Rozdíl jsou 16 − 12 = 4 strany a to je 12 cm. Jedna strana měří 12 : 4 = 3 cm.",
+        "Jeden čtvereček má obsah 3 · 3 = 9 cm². Světlý obdélník má 4 · 2 = 8 čtverečků, obsah je 8 · 9 = 72 cm².",
+        "Tmavý obrazec má 7 čtverečků, tedy o 1 méně. Obsah má menší o jeden čtvereček, to je 9 cm². Zkouška: 7 · 9 = 63 a 72 − 63 = 9."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SIT_14",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_obsah",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/sit5/p5-sit-14.svg",
+        "width": 288,
+        "height": 222,
+        "alt": "Čtvercová síť se šesti obrazci: čtverec A, obrazec B ve tvaru L, trojúhelník C, obrazec D z pěti čtverečků, obdélník E a zalomený obrazec F"
+      },
+      "zadani": "Ve čtvercové síti je šest obrazců A až F (viz obrázek). Rozhodni o každém tvrzení, zda je pravdivé.",
+      "tvrzeni": [
+        {
+          "text": "Obrazce A a C mají stejný obsah.",
+          "pravda": true
+        },
+        {
+          "text": "Obrazec E má větší obvod než obrazec D.",
+          "pravda": false
+        },
+        {
+          "text": "Přesně čtyři obrazce mají stejný obsah.",
+          "pravda": true
+        }
+      ],
+      "odpoved": "A ; N ; A",
+      "reseni_kroky": [
+        "Obrazec A má 4 čtverečky. Trojúhelník C je polovina obdélníku 4 · 2 = 8 čtverečků, má tedy také 4. První tvrzení platí.",
+        "Na okraji obrazce E je 3 + 2 + 3 + 2 = 10 stran čtverečku. Obrazec D jich má na okraji také 10, obvody jsou stejné. Druhé tvrzení neplatí.",
+        "Po 4 čtverečcích mají obrazce A, B, C a F. Obrazec D jich má 5 a E má 6. Třetí tvrzení platí."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SIT_15",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_obvod",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/sit5/p5-sit-15.svg",
+        "width": 204,
+        "height": 204,
+        "alt": "Čtvercová síť, v ní obrazec ve tvaru písmene L ze 4 čtverečků"
+      },
+      "zadani": "Ve čtvercové síti je tmavý obrazec (viz obrázek). Každý čtvereček sítě má stranu 1 cm a obsah 1 cm². Obrazec překreslíme větší, každá jeho strana bude dvakrát delší.",
+      "podulohy": [
+        {
+          "otazka": "Kolik centimetrů je obvod obrazce na obrázku?",
+          "odpoved": "10",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "Kolik centimetrů bude obvod většího obrazce?",
+          "odpoved": "20",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "Kolik cm² bude obsah většího obrazce?",
+          "odpoved": "16",
+          "jednotka": "cm²"
+        }
+      ],
+      "odpoved": "10 ; 20 ; 16",
+      "reseni_kroky": [
+        "Obejdi okraj obrazce: 2 + 1 + 1 + 2 + 1 + 3 = 10 cm.",
+        "Každá strana je dvakrát delší, celý okraj také: 2 · 10 = 20 cm.",
+        "Z každého čtverečku vznikne čtverec 2 krát 2, tedy 4 čtverečky. Obrazec má 4 čtverečky, větší bude mít 4 · 4 = 16 a obsah 16 cm²."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SIT_16",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_obsah",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/sit5/p5-sit-16.svg",
+        "width": 272,
+        "height": 210,
+        "alt": "Čtvercová síť, v ní trojúhelník se základnou 6 čtverečků a výškou 4 čtverečky, horní vrchol je vpravo"
+      },
+      "zadani": "Ve čtvercové síti je tmavý trojúhelník (viz obrázek). Každý čtvereček sítě má stranu 1 cm a obsah 1 cm². Vedle nakreslíme obdélník, který je široký 2 cm a má stejný obsah jako trojúhelník.",
+      "podulohy": [
+        {
+          "otazka": "Kolik cm² je obsah trojúhelníku?",
+          "odpoved": "12",
+          "jednotka": "cm²"
+        },
+        {
+          "otazka": "Kolik centimetrů bude měřit delší strana obdélníku?",
+          "odpoved": "6",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "Kolik centimetrů bude obvod obdélníku?",
+          "odpoved": "16",
+          "jednotka": "cm"
+        }
+      ],
+      "odpoved": "12 ; 6 ; 16",
+      "reseni_kroky": [
+        "Trojúhelník se vejde do obdélníku 6 krát 4 čtverečky a zabírá jeho polovinu: 6 · 4 = 24 a 24 : 2 = 12. Obsah je 12 cm².",
+        "Obdélník má mít také 12 čtverečků. V jedné řadě jsou 2, řad bude 12 : 2 = 6. Delší strana měří 6 cm.",
+        "Obvod obdélníku je 6 + 2 + 6 + 2 = 16 cm."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SIT_17",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_obvod",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/sit5/p5-sit-17.svg",
+        "width": 204,
+        "height": 204,
+        "alt": "Čtvercová síť, v ní písmeno U ze 7 čtverečků s mezerou širokou jeden čtvereček"
+      },
+      "zadani": "Tmavý obrazec se skládá ze 7 čtverečků sítě se stranou 1 cm (viz obrázek). Vybarvíme ještě jeden čtvereček, který má s obrazcem společnou aspoň jednu celou stranu. Rozhodni, zda se obvod obrazce může změnit takto.",
+      "tvrzeni": [
+        {
+          "text": "Obvod se může zmenšit o 2 cm.",
+          "pravda": true
+        },
+        {
+          "text": "Obvod může zůstat stejný.",
+          "pravda": true
+        },
+        {
+          "text": "Obvod se může zvětšit o 3 cm.",
+          "pravda": false
+        }
+      ],
+      "odpoved": "A ; A ; N",
+      "reseni_kroky": [
+        "Vybarvi čtvereček úplně dole v mezeře. S obrazcem má společné 3 strany, ty z okraje zmizí a přibude jen 1. Obvod se zmenší o 3 − 1 = 2 cm. První tvrzení platí.",
+        "Vybarvi čtvereček v mezeře nahoře. Společné má 2 strany, ty zmizí a 2 nové přibudou. Obvod zůstane stejný. Druhé tvrzení platí.",
+        "Čtvereček zvenku má společnou jen 1 stranu, ta zmizí a 3 přibudou. Obvod se zvětší o 3 − 1 = 2 cm. O víc to nejde. Třetí tvrzení neplatí."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SIT_18",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_obsah",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/sit5/p5-sit-18.svg",
+        "width": 252,
+        "height": 252,
+        "alt": "Čtverec 6 krát 6 čtverečků rozdělený dvěma úsečkami z levého dolního rohu na dva trojúhelníky a čtyřúhelník"
+      },
+      "zadani": "Čtverec s obsahem 144 cm² je dvěma úsečkami rozdělený na tři části A, B a C. Je nakreslený ve čtvercové síti (viz obrázek).",
+      "podulohy": [
+        {
+          "otazka": "Kolik cm² je obsah části A?",
+          "odpoved": "24",
+          "jednotka": "cm²"
+        },
+        {
+          "otazka": "Kolik cm² je obsah části C?",
+          "odpoved": "48",
+          "jednotka": "cm²"
+        },
+        {
+          "otazka": "Kolik cm² je obsah části B?",
+          "odpoved": "72",
+          "jednotka": "cm²"
+        }
+      ],
+      "odpoved": "24 ; 48 ; 72",
+      "reseni_kroky": [
+        "Čtverec má 6 · 6 = 36 čtverečků. Jeden má obsah 4 cm², protože 36 · 4 = 144. Část A je polovina obdélníku 6 · 2 = 12 čtverečků, to je 6 čtverečků a 6 · 4 = 24 cm².",
+        "Část C je polovina obdélníku 4 · 6 = 24 čtverečků, to je 12 čtverečků a 12 · 4 = 48 cm².",
+        "Část B je zbytek čtverce: 144 − 24 − 48 = 72 cm²."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SIT_19",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_obsah",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/sit5/p5-sit-19.svg",
+        "width": 276,
+        "height": 192,
+        "alt": "Síť 6 krát 4 čtverečky, v ní šikmý trojúhelník se základnou 3 čtverečky a vrcholem vpravo nahoře"
+      },
+      "zadani": "V obdélníkové síti ze stejných čtverečků je tmavý trojúhelník (viz obrázek). Jakou část obsahu celého obdélníku trojúhelník zabírá?",
+      "moznosti": [
+        "polovinu",
+        "třetinu",
+        "pětinu",
+        "šestinu",
+        "čtvrtinu"
+      ],
+      "spravna": 4,
+      "odpoved": "čtvrtinu",
+      "reseni_kroky": [
+        "Celý obdélník má 6 · 4 = 24 čtverečků.",
+        "Doplň tmavý trojúhelník vpravo na velký trojúhelník. Ten je polovina obdélníku 5 · 4 = 20 čtverečků, má jich 10. Doplněná část je polovina obdélníku 2 · 4 = 8 čtverečků, má jich 4.",
+        "Tmavý trojúhelník má 10 − 4 = 6 čtverečků. Protože 24 : 4 = 6, zabírá čtvrtinu obdélníku. Správně je E)."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SIT_20",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_obvod",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/sit5/p5-sit-20.svg",
+        "width": 240,
+        "height": 240,
+        "alt": "Čtvercová síť, v ní obrazec ze dvou čtverců 4 krát 4, které se překrývají ve čtverci 2 krát 2"
+      },
+      "zadani": "Dva stejné čtverce se překrývají a tvoří jeden tmavý obrazec (viz obrázek). Každý čtvereček sítě má stranu 1 cm a obsah 1 cm².",
+      "podulohy": [
+        {
+          "otazka": "Kolik cm² je obsah tmavého obrazce?",
+          "odpoved": "28",
+          "jednotka": "cm²"
+        },
+        {
+          "otazka": "Kolik centimetrů je obvod tmavého obrazce?",
+          "odpoved": "24",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "Čtverce posuneme tak, aby se překrývaly jen v jednom rohovém čtverečku. O kolik centimetrů se obvod obrazce zvětší?",
+          "odpoved": "4",
+          "jednotka": "cm"
+        }
+      ],
+      "odpoved": "28 ; 24 ; 4",
+      "reseni_kroky": [
+        "Každý čtverec má 4 · 4 = 16 čtverečků. Překrývají se ve 2 · 2 = 4 čtverečcích, ty se počítají jen jednou. Obsah je 16 + 16 − 4 = 28 cm².",
+        "Oba čtverce mají dohromady obvod 16 + 16 = 32 cm. Uvnitř obrazce se schová obvod překryvu, 4 · 2 = 8 cm. Zbude 32 − 8 = 24 cm.",
+        "Když se překrývají v jednom čtverečku, schovají se jen 4 cm: 32 − 4 = 28. Obvod se zvětší o 28 − 24 = 4 cm."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
     }
   ]
 }

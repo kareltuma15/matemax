@@ -113,6 +113,8 @@ export interface ZadaniScenare {
   rada: string; pozor: string;
   /** Úloha s nabídkou odpovědí. */
   vyber?: boolean;
+  /** Úloha s více otázkami: scénář dovede k výsledku první z nich. */
+  viceOtazek?: boolean;
   /** Jiné kreslení stavů než dílky (procenta: pásky podle velikosti). */
   obraz?: typeof obrazDilku;
 }
@@ -148,7 +150,7 @@ export function sestavDilky(u: ZadaniScenare): Scenar {
     const predtim = posledni;
     kroky.push({
       druh: kroky[kroky.length - 1].druh, dopocitej: true,
-      text: pevne(`${k.text} ${u.ptaSe} ${l ? "Spočítej to a" : "Podívej se na obrázek a"} ${u.vyber ? "vyber správnou odpověď." : "výsledek napiš do políčka."}`),
+      text: pevne(`${k.text} ${u.ptaSe} ${l ? "Spočítej to a" : "Podívej se na obrázek a"} ${u.vyber ? "vyber správnou odpověď." : u.viceOtazek ? "výsledek napiš do prvního políčka." : "výsledek napiš do políčka."}`),
       snimky: snimky([...(k.stavy ?? []), { ...kde, dole: { t: "?", barva: "cervena" } }]),
     });
     posledni = predtim;

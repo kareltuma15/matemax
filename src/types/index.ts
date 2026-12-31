@@ -498,6 +498,7 @@ export const PODTEMA_LABELS: Record<string, string> = {
   p5_ceny:              "Ceny a množství",
   p5_mince:             "Mince",
   p5_dva_udaje:         "Dva údaje dohromady",
+  p5_dilky:             "Úlohy na dílky",
   p5_tempo:             "Tempo a práce",
   p5_hmotnosti:         "Hmotnosti a váhy",
   p5_vek:               "Věk",

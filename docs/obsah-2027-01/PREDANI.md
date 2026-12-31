@@ -1,15 +1,22 @@
 # Předání: obsah, leden 2027
 
-**Stav 30. 12. v noci**
+**Stav 30. 12. pozdě večer**
 
-- Karel 30. 12. schválil 80 testových úloh pro 5. třídu a řekl „můžeš nasadit“. Nasazuje se i schválená 9. třída (30 slovních, úpravy 74 odpovědí, 9 vyřazených). Úloh v tréninku: 9. třída 1419, 5. třída 807.
+- NASAZENO 30. 12. (commit 8e2cd72): 80 testových úloh pro 5. třídu a schválená 9. třída (30 slovních, úpravy 74 odpovědí, vyřazení). Úloh v tréninku: 9. třída 1419, 5. třída 807. Celá e2e: 1557 prošlo, 11 selhalo při vytíženém počítači, samostatně prošlo všech 11.
+- Ve větvi navíc 40 úloh na dílky a čtvercovou síť, schválené a zapsané 31. 12., čekají na „nasaď“.
 - Úloha s více výsledky nedostává automatické plátno (`src/lib/platno/index.ts`): počítalo s jedním číslem a vypsalo i odpovědi na další otázky. Hlídá to `e2e/platno-slovni-zlomky.spec.ts`.
 
-## Další fáze (Karel 30. 12., nejdřív náhled ke schválení)
+## Čeká na „nasaď“: 40 úloh na dílky a čtvercovou síť (5. třída)
 
-1. **Slovní úlohy na dílky, 5. třída.** Samostatné podtéma není. Kreslenou nápovědu s dílky má 27 slovních úloh (`src/lib/platno/slovni-dilky.ts`). Navrhnout podtéma, vybrat do něj hotové úlohy a doplnit nové.
-2. **Čtvercová síť, 5. třída.** Podtéma „Obrazce ve čtvercové síti“ existuje (17 úloh: 9 lehkých, 4 střední, 4 těžké). Tři nové úlohy se sítí jsou v Testových příkladech. Doplnit střední a testové: trojúhelníky a šikmé strany, obsah doplněním na obdélník, jiná velikost čtverečku, porovnání obvodu a obsahu.
-3. Projít starší úlohy 5. třídy podle požadavků 2027 (dm, základní tvar, obrázkové grafy, dokreslování souměrnosti, dělení dvojciferným) a poslat návrh.
+- Karel schválil 30. 12. úlohy i podtéma. Zapsáno: databáze 5. třídy 895 úloh (v tréninku 847), nápovědy, dovednost `dilky` (30 úloh: 12 nových, 18 starších s polem `dovednost: "dilky"`, podtéma jim zůstalo), do Vyhodnocení testů jde jen okruh.
+- Kreslená nápověda k 18 z 20 nových úloh (`src/lib/platno/slovni-dilky.ts`); u úloh s více otázkami vede k první z nich (`viceOtazek`). Bez kreslení: úloha s tvrzeními a úloha, která začíná rozdílem.
+- Ověřeno 31. 12. po sloučení s tréninkem po pěti příkladech: admin 250/250, zbytek 1327 prošlo, spadly 3 různé testy. Dva byla moc široká pravidla (upravená), combo na mobilu je citlivé na zátěž, samostatně 5/5.
+- **Při nasazení:** v `src/data/kronika-obsahu.json` změnit u prvního zápisu `datum: null` na den nasazení.
+- Dev server pro celou sadu pouštět s `NODE_OPTIONS=--max-old-space-size=8192`, jinak se po asi 1 100 testech zhroutí.
+
+## Potom
+
+1. Projít starší úlohy 5. třídy podle požadavků 2027 (dm, základní tvar, obrázkové grafy, dokreslování souměrnosti, dělení dvojciferným) a poslat návrh.
 
 ## Várka pro 5. třídu
 

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 156" width="288" height="156" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Čtvercová síť, v ní obdélník dlouhý 6 a široký 2 čtverečky</title>
+  <rect width="288" height="156" fill="#ffffff"/>
+  <rect x="12" y="12" width="264" height="132" fill="#ffffff" stroke="#0D1B3E" stroke-width="1"/>
+  <path d="M45 111 L243 111 L243 45 L45 45 Z" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.8" stroke-linejoin="round"/>
+  <line x1="45" y1="12" x2="45" y2="144" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="78" y1="12" x2="78" y2="144" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="111" y1="12" x2="111" y2="144" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="144" y1="12" x2="144" y2="144" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="177" y1="12" x2="177" y2="144" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="210" y1="12" x2="210" y2="144" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="243" y1="12" x2="243" y2="144" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="45" x2="276" y2="45" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="78" x2="276" y2="78" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="111" x2="276" y2="111" stroke="#8AA4BF" stroke-width="0.8"/>
+  <path d="M45 111 L243 111 L243 45 L45 45 Z" fill="none" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+</svg>

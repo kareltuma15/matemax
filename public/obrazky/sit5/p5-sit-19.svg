@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 276 192" width="276" height="192" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Síť 6 krát 4 čtverečky, v ní šikmý trojúhelník se základnou 3 čtverečky a vrcholem vpravo nahoře</title>
+  <rect width="276" height="192" fill="#ffffff"/>
+  <rect x="12" y="12" width="252" height="168" fill="#ffffff" stroke="#0D1B3E" stroke-width="1"/>
+  <path d="M12 180 L138 180 L222 12 Z" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.8" stroke-linejoin="round"/>
+  <line x1="54" y1="12" x2="54" y2="180" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="96" y1="12" x2="96" y2="180" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="138" y1="12" x2="138" y2="180" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="180" y1="12" x2="180" y2="180" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="222" y1="12" x2="222" y2="180" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="54" x2="264" y2="54" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="96" x2="264" y2="96" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="138" x2="264" y2="138" stroke="#8AA4BF" stroke-width="0.8"/>
+  <path d="M12 180 L138 180 L222 12 Z" fill="none" stroke="#0D1B3E" stroke-width="2" stroke-linejoin="round"/>
+</svg>

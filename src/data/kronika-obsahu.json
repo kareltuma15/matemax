@@ -2,7 +2,7 @@
   "_info": "Kronika novinek MateMaxu (viz src/lib/obsah.ts). Při každé změně obsahu přidej zápis a přepiš stav. datum = den nasazení naostro, null = hotové a čeká na nasazení. Test e2e/obsah.spec.ts hlídá, že stav sedí s kódem.",
   "stav": {
     "priklady9": 1419,
-    "priklady5": 807,
+    "priklady5": 847,
     "odmeny5": 89,
     "odmeny9": 90,
     "truhly": 9,
@@ -20,6 +20,11 @@
       "datum": null,
       "oblast": "testy",
       "popis": "Plán do přijímaček jen s Pasem: cesta po týdnech až do termínu, každý týden jedno téma podle chybějících bodů, opakování a testy; pás i téma týdne v pondělním e-mailu rodičům"
+    },
+    {
+      "datum": "2026-12-31",
+      "oblast": "priklady5",
+      "popis": "+40 úloh: 20 slovních úloh na dílky a 20 obrazců ve čtvercové síti, 17 z nich testových; nové podtéma Úlohy na dílky (i s 18 staršími úlohami) a kreslená nápověda k 18 novým úlohám"
     },
     {
       "datum": "2026-12-30",

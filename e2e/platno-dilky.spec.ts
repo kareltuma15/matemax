@@ -12,7 +12,7 @@ const texty = (s: (typeof ulohy)[number]["s"]) => [s.rada, s.pozor, ...s.kroky.f
 
 test.describe("scénáře s dílky (bez prohlížeče)", () => {
   test("výsledek sedí s uloženou odpovědí, každá rovnost platí, čísla ze zadání jsou v nápovědě", () => {
-    expect(ulohy.length).toBeGreaterThanOrEqual(27);
+    expect(ulohy.length).toBeGreaterThanOrEqual(45);
     for (const { e, s } of ulohy) {
       expect(s, e.id).toBeTruthy();
       const vysledek = b(s.kroky.at(-1)!.radky![0].vypocet).split(" = ").pop()!.replace(/ /g, "");
@@ -32,7 +32,7 @@ test.describe("scénáře s dílky (bez prohlížeče)", () => {
       expect(pred.dopocitej, e.id).toBe(true);
       expect(pred.druh, e.id).toBe(s.kroky.at(-3)!.druh);
       expect(pred.snimky.at(-1)!(odhad), e.id).toContain(">?</text>");
-      expect(pred.text, e.id).toContain(e.moznosti?.length ? "vyber správnou odpověď" : "napiš do políčka");
+      expect(pred.text, e.id).toContain(e.moznosti?.length ? "vyber správnou odpověď" : e.podulohy ? "napiš do prvního políčka" : "napiš do políčka");
       for (const k of s.kroky) if (k.otazka) expect(new Set(k.otazka.moznosti).size, e.id).toBe(k.otazka.moznosti.length);
       expect(s.kroky.at(-1)!.radky!.some((r) => r.poznamka?.endsWith("sedí")), `${e.id}: zkouška`).toBe(true);
     }
@@ -87,7 +87,7 @@ async function projdi(page: Page, id: string) {
 test("průchod na 320 px: násobek, součet s rozdílem, věk, váhy, části celku, úloha s nabídkou", async ({ page }) => {
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 320, height: 720 });
-  for (const id of ["P5_SLV_27", "P5_SLV_41", "P5_G07_41", "P5_SLO_12", "P5_SLV_43"]) await projdi(page, id);
+  for (const id of ["P5_SLV_27", "P5_SLV_41", "P5_G07_41", "P5_SLO_12", "P5_SLV_43", "P5_DIL_11", "P5_DIL_13"]) await projdi(page, id);
   const platno = await projdi(page, "P5_TN2_14");
   await expect(platno).toContainText("480 : 12 = 40");
   // u úlohy s nabídkou je plátno mezi zadáním a možnostmi
