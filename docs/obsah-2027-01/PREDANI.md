@@ -3,15 +3,14 @@
 **Stav 30. 12. pozdě večer**
 
 - NASAZENO 30. 12. (commit 8e2cd72): 80 testových úloh pro 5. třídu a schválená 9. třída (30 slovních, úpravy 74 odpovědí, vyřazení). Úloh v tréninku: 9. třída 1419, 5. třída 807. Celá e2e: 1557 prošlo, 11 selhalo při vytíženém počítači, samostatně prošlo všech 11.
-- Ve větvi navíc 40 úloh na dílky a čtvercovou síť, schválené a zapsané 31. 12., čekají na „nasaď“.
+- NASAZENO 31. 12.: 40 úloh na dílky a čtvercovou síť, podtéma Úlohy na dílky. 5. třída má v tréninku 847 úloh.
 - Úloha s více výsledky nedostává automatické plátno (`src/lib/platno/index.ts`): počítalo s jedním číslem a vypsalo i odpovědi na další otázky. Hlídá to `e2e/platno-slovni-zlomky.spec.ts`.
 
-## Čeká na „nasaď“: 40 úloh na dílky a čtvercovou síť (5. třída)
+## Nasazeno 31. 12.: 40 úloh na dílky a čtvercovou síť (5. třída)
 
 - Karel schválil 30. 12. úlohy i podtéma. Zapsáno: databáze 5. třídy 895 úloh (v tréninku 847), nápovědy, dovednost `dilky` (30 úloh: 12 nových, 18 starších s polem `dovednost: "dilky"`, podtéma jim zůstalo), do Vyhodnocení testů jde jen okruh.
 - Kreslená nápověda k 18 z 20 nových úloh (`src/lib/platno/slovni-dilky.ts`); u úloh s více otázkami vede k první z nich (`viceOtazek`). Bez kreslení: úloha s tvrzeními a úloha, která začíná rozdílem.
 - Ověřeno 31. 12. po sloučení s tréninkem po pěti příkladech: admin 250/250, zbytek 1327 prošlo, spadly 3 různé testy. Dva byla moc široká pravidla (upravená), combo na mobilu je citlivé na zátěž, samostatně 5/5.
-- **Při nasazení:** v `src/data/kronika-obsahu.json` změnit u prvního zápisu `datum: null` na den nasazení.
 - Dev server pro celou sadu pouštět s `NODE_OPTIONS=--max-old-space-size=8192`, jinak se po asi 1 100 testech zhroutí.
 
 ## Potom
