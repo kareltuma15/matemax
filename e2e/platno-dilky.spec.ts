@@ -89,7 +89,7 @@ test("průchod na 320 px: násobek, součet s rozdílem, věk, váhy, části ce
   await page.setViewportSize({ width: 320, height: 720 });
   for (const id of ["P5_SLV_27", "P5_SLV_41", "P5_G07_41", "P5_SLO_12", "P5_SLV_43", "P5_DIL_11", "P5_DIL_13"]) await projdi(page, id);
   const platno = await projdi(page, "P5_TN2_14");
-  await expect(platno).toContainText("480 : 12 = 40");
+  await expect(platno).toContainText("160 : 4 = 40");
   // u úlohy s nabídkou je plátno mezi zadáním a možnostmi
   const y = async (l: ReturnType<Page["locator"]>) => (await l.boundingBox())!.y;
   expect(await y(platno)).toBeLessThan(await y(page.getByRole("button", { name: /^A\s*40 korun/ })));

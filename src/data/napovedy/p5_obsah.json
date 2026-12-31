@@ -246,9 +246,9 @@
   }
  },
  "P5_SIT_05": {
-  "kam": "Rozděl kosočtverec na čtyři stejné trojúhelníky a jeden spočítej.",
+  "kam": "Rozděl tmavý čtyřúhelník na čtyři stejné trojúhelníky a jeden spočítej.",
   "svit": [
-   "tmavý kosočtverec"
+   "tmavý čtyřúhelník"
   ],
   "zkus": {
    "otazka": "Obrazec se skládá ze 4 stejných trojúhelníků, každý má 3 čtverečky. Kolik má obrazec?",

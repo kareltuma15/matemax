@@ -69,6 +69,9 @@ export const MIMO_TRENINK: SkupinaMimo[] = [
   { trida: 5, duvod: "Doplňování souměrného obrazce (CERMAT 2027 chce souměrnost jen poznat)", ids: ids(
     "P5_TEL_03 P5_TEL_07 P5_TEL_14 P5_TEL_39 P5_TEL_44 P5_G03_40 P5_G03_42 P5_G03_43",
   ) },
+  { trida: 5, duvod: "Mimo požadavky CERMATu 2027 a dvojníci (Karel schválil 31. 12.)", ids: ids(
+    "P5_RYS_08 P5_RYS_33 P5_RYN_10 P5_RYS_39 P5_RYN_08 P5_G02_17 P5_SLO_14",
+  ) },
 ];
 
 const DUVOD = new Map(MIMO_TRENINK.flatMap((g) => g.ids.map((id) => [id, g.duvod] as const)));

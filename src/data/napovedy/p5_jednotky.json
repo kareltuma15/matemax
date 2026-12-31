@@ -44,25 +44,25 @@
   ]
  },
  "P5_JED_16": {
-  "kam": "Převeď jen decimetry, centimetry už máš. Kolik centimetrů má jeden decimetr?",
+  "kam": "Převeď jen metry, centimetry už máš. Kolik centimetrů má jeden metr?",
   "svit": [
-   "8 dm 5 cm"
+   "8 m 5 cm"
   ],
   "zkus": {
-   "otazka": "Kolik centimetrů je 3 dm 4 cm?",
+   "otazka": "Kolik centimetrů je 3 m 4 cm?",
    "moznosti": [
-    "7",
     "34",
+    "340",
     "304"
    ],
-   "spravna": 1,
-   "ok": "Ano: 3 dm je 30 cm a 30 + 4 = 34.",
-   "chyba": "Decimetr má 10 centimetrů, 3 dm je 30 cm. Pak přičti 4."
+   "spravna": 2,
+   "ok": "Ano: 3 m je 300 cm a 300 + 4 = 304.",
+   "chyba": "Metr má 100 centimetrů, 3 m je 300 cm. Pak přičti 4."
   },
   "kroky": [
-   "Jeden decimetr má 10 centimetrů.",
-   "Osm decimetrů je 8 · 10 = 80 centimetrů.",
-   "K tomu přičti 5 centimetrů: 80 + 5 = 85 centimetrů."
+   "Jeden metr má 100 centimetrů.",
+   "Osm metrů je 8 · 100 = 800 centimetrů.",
+   "K tomu přičti 5 centimetrů: 800 + 5 = 805 centimetrů."
   ]
  },
  "P5_JED_17": {
@@ -89,25 +89,25 @@
   ]
  },
  "P5_JED_31": {
-  "kam": "Převeď jen metry, decimetry už máš. Kolik decimetrů má jeden metr?",
+  "kam": "Převeď jen centimetry, milimetry už máš. Kolik milimetrů má jeden centimetr?",
   "svit": [
-   "4 m 7 dm"
+   "4 cm 7 mm"
   ],
   "zkus": {
-   "otazka": "Kolik decimetrů je 2 m 5 dm?",
+   "otazka": "Kolik milimetrů je 2 cm 5 mm?",
    "moznosti": [
     "7",
     "25",
     "205"
    ],
    "spravna": 1,
-   "ok": "Ano: 2 m je 20 dm a 20 + 5 = 25.",
-   "chyba": "Metr má 10 decimetrů, 2 m je 20 dm. Pak přičti 5."
+   "ok": "Ano: 2 cm je 20 mm a 20 + 5 = 25.",
+   "chyba": "Centimetr má 10 milimetrů, 2 cm je 20 mm. Pak přičti 5."
   },
   "kroky": [
-   "Jeden metr má 10 decimetrů.",
-   "Čtyři metry jsou 4 · 10 = 40 decimetrů.",
-   "K tomu přičti 7 decimetrů: 40 + 7 = 47 decimetrů."
+   "Jeden centimetr má 10 milimetrů.",
+   "Čtyři centimetry jsou 4 · 10 = 40 milimetrů.",
+   "K tomu přičti 7 milimetrů: 40 + 7 = 47 milimetrů."
   ]
  },
  "P5_G02_15": {
@@ -203,10 +203,10 @@
   ]
  },
  "P5_JED_05": {
-  "kam": "Nejdřív zjisti, kolik metrů je jedna dvacetina kilometru. Pak porovnej s jedním metrem.",
+  "kam": "Nejdřív zjisti, kolik metrů je jedna pětina kilometru. Pak porovnej s jedním metrem.",
   "svit": [
    "jeden metr",
-   "jedna dvacetina kilometru"
+   "jedna pětina kilometru"
   ],
   "zkus": {
    "otazka": "Kolik metrů je jedna desetina kilometru?",
@@ -221,8 +221,8 @@
   },
   "kroky": [
    "Jeden kilometr má 1 000 metrů.",
-   "Jedna dvacetina kilometru je 1 000 : 20 = 50 metrů.",
-   "Metr se do 50 metrů vejde 50krát. Jeden metr je tedy 50krát kratší."
+   "Jedna pětina kilometru je 1 000 : 5 = 200 metrů.",
+   "Metr se do 200 metrů vejde 200krát. Jeden metr je tedy 200krát kratší."
   ]
  },
  "P5_JED_06": {
@@ -254,20 +254,20 @@
    "největší"
   ],
   "zkus": {
-   "otazka": "Kolik gramů je 0,3 kg?",
+   "otazka": "Kolik gramů je jedna pětina kilogramu?",
    "moznosti": [
-    "3",
-    "30",
-    "300"
+    "5",
+    "20",
+    "200"
    ],
    "spravna": 2,
-   "ok": "Ano: $0{,}3 \\cdot 1\\,000 = 300$.",
-   "chyba": "Desetina kilogramu je 100 gramů. Tady jsou tři desetiny."
+   "ok": "Ano: 1 000 : 5 = 200.",
+   "chyba": "Kilogram má 1 000 gramů. Rozděl je na pět stejných dílů."
   },
   "kroky": [
-   "Kilogramy převeď na gramy, násob tisícem: $0{,}45 \\cdot 1\\,000 = 450$ a $0{,}6 \\cdot 1\\,000 = 600$.",
-   "Čtvrtina kilogramu je $1\\,000 : 4 = 250$ gramů, tři čtvrtiny jsou $3 \\cdot 250 = 750$ gramů.",
-   "Porovnej 500 g, 450 g, 750 g, 700 g a 600 g. Nejvíc je 750 g, správně je C)."
+   "Půl kilogramu je 1 000 : 2 = 500 gramů.",
+   "Čtvrt kilogramu je 1 000 : 4 = 250 gramů, tři čtvrtiny jsou 3 · 250 = 750 gramů.",
+   "Porovnej 650 g, 500 g, 750 g, 700 g a 250 g. Nejvíc je 750 g, správně je C)."
   ]
  },
  "P5_JED_25": {
@@ -375,27 +375,27 @@
   }
  },
  "P5_G02_19": {
-  "kam": "Voda teče každou minutu, proto převeď hodiny na minuty. Na litry převeď až hotový výsledek.",
+  "kam": "Mouka se sype každou minutu, proto převeď hodiny na minuty. Na kilogramy převeď až hotový výsledek.",
   "svit": [
    "2 hodiny",
-   "každou minutu 500 mililitrů",
-   "Kolik litrů"
+   "každou minutu 500 gramů",
+   "Kolik kilogramů"
   ],
   "zkus": {
-   "otazka": "Za minutu nateče 200 ml. Kolik litrů nateče za 10 minut?",
+   "otazka": "Za minutu se nasype 200 g písku. Kolik kilogramů se nasype za 10 minut?",
    "moznosti": [
     "2",
     "20",
     "2 000"
    ],
    "spravna": 0,
-   "ok": "Ano: 10 · 200 = 2 000 ml a to jsou 2 litry.",
-   "chyba": "Vyjde 2 000 ml. Litr má 1 000 ml, kolik je to litrů?"
+   "ok": "Ano: 10 · 200 = 2 000 g a to jsou 2 kilogramy.",
+   "chyba": "Vyjde 2 000 g. Kilogram má 1 000 g, kolik je to kilogramů?"
   },
   "kroky": [
    "Převeď hodiny na minuty: 2 · 60 = 120 minut.",
-   "Každou minutu přiteče 500 ml, celkem 120 · 500 = 60 000 ml.",
-   "Litr má 1 000 ml, proto vyděl: 60 000 : 1 000 = 60 litrů."
+   "Každou minutu se nasype 500 g, celkem 120 · 500 = 60 000 g.",
+   "Kilogram má 1 000 g, proto vyděl: 60 000 : 1 000 = 60 kilogramů."
   ]
  },
  "P5_G02_20": {
@@ -418,13 +418,13 @@
   }
  },
  "P5_G02_21": {
-  "kam": "Převeď obojí na mililitry: to, co v kbelíku je, i to, co v něm má být.",
+  "kam": "Převeď obojí na gramy: to, co v misce je, i to, co v ní má být.",
   "svit": [
-   "1 litr a 250 mililitrů",
-   "přesně 2 litry"
+   "1 kilogram a 250 gramů",
+   "přesně 2 kilogramy"
   ],
   "zkus": {
-   "otazka": "V láhvi je 600 ml. Kolik mililitrů chybí do 1 litru?",
+   "otazka": "V sáčku je 600 g cukru. Kolik gramů chybí do 1 kilogramu?",
    "moznosti": [
     "40",
     "400",
@@ -432,12 +432,12 @@
    ],
    "spravna": 1,
    "ok": "Ano: 1 000 − 600 = 400.",
-   "chyba": "Litr má 1 000 ml. Odečti, co už v láhvi je."
+   "chyba": "Kilogram má 1 000 g. Odečti, co už v sáčku je."
   },
   "kroky": [
-   "V kbelíku je 1 000 + 250 = 1 250 ml.",
-   "Mají tam být 2 litry, to je 2 · 1 000 = 2 000 ml.",
-   "Dolít je potřeba 2 000 − 1 250 = 750 ml."
+   "V misce je 1 000 + 250 = 1 250 g.",
+   "Mají tam být 2 kilogramy, to je 2 · 1 000 = 2 000 g.",
+   "Přisypat je potřeba 2 000 − 1 250 = 750 g."
   ]
  },
  "P5_G07_29": {
@@ -459,26 +459,26 @@
   }
  },
  "P5_G07_30": {
-  "kam": "Spočítej, kolik mililitrů je ve všech hrncích dohromady, a litr převeď na stejnou jednotku.",
+  "kam": "Spočítej, kolik gramů je ve všech porcích dohromady, a kilogram převeď na stejnou jednotku.",
   "svit": [
-   "1 l vody",
-   "3 hrnky po 250 ml"
+   "1 kg rýže",
+   "3 porce po 250 g"
   ],
   "zkus": {
-   "otazka": "Ze 2 litrů odliješ 4 sklenice po 200 ml. Kolik ml zbude?",
+   "otazka": "Ze 2 kilogramů mouky odsypeš 4 hrnky po 200 g. Kolik gramů zbude?",
    "moznosti": [
-    "800 ml",
-    "1 200 ml",
-    "1 800 ml"
+    "800 g",
+    "1 200 g",
+    "1 800 g"
    ],
    "spravna": 1,
    "ok": "Ano: 4 · 200 = 800 a 2 000 − 800 = 1 200.",
-   "chyba": "Sklenice mají 4 · 200 = 800 ml. Kolik zbude z 2 000 ml?"
+   "chyba": "Hrnky mají 4 · 200 = 800 g. Kolik zbude z 2 000 g?"
   },
   "kroky": [
-   "Převeď litr: 1 l = 1 000 ml.",
-   "Tři hrnky jsou 3 · 250 = 750 ml.",
-   "Zbude 1 000 − 750 = 250 ml."
+   "Převeď kilogram: 1 kg = 1 000 g.",
+   "Tři porce jsou 3 · 250 = 750 g.",
+   "Zbude 1 000 − 750 = 250 g."
   ]
  },
  "P5_TN2_08": {
@@ -637,9 +637,9 @@
   ]
  },
  "P5_JED_15": {
-  "kam": "Nejdřív zjisti, kolik minut je jedna dvanáctina hodiny. Číslo nahoře ve zlomku ti řekne, kolik jich vzít.",
+  "kam": "Nejdřív zjisti, kolik minut je jedna šestina hodiny. Číslo nahoře ve zlomku ti řekne, kolik jich vzít.",
   "svit": [
-   "\\frac{5}{12}"
+   "\\frac{5}{6}"
   ],
   "zkus": {
    "otazka": "Kolik minut jsou tři desetiny hodiny?",
@@ -654,8 +654,8 @@
   },
   "kroky": [
    "Hodina má 60 minut.",
-   "Jedna dvanáctina hodiny je $60 : 12 = 5$ minut.",
-   "Pět dvanáctin je $5 \\cdot 5 = 25$ minut. Správně je B)."
+   "Jedna šestina hodiny je $60 : 6 = 10$ minut.",
+   "Pět šestin je $5 \\cdot 10 = 50$ minut. Správně je D)."
   ]
  },
  "P5_JED_38": {
@@ -1314,25 +1314,25 @@
   ]
  },
  "P5_JED_39": {
-  "kam": "Nejdřív zjisti cenu jednoho bloku. U dělení 440 : 20 si pomoz desítkami: 44 : 2.",
+  "kam": "Nejdřív zjisti cenu jednoho bloku. Dělení 88 : 4 si rozlož: nejdřív 80 : 4, potom 8 : 4.",
   "svit": [
-   "20 stejných bloků",
-   "440 korun",
+   "4 stejné bloky",
+   "88 korun",
    "7 takových bloků"
   ],
   "zkus": {
-   "otazka": "30 stejných bonbonů stojí 90 korun. Kolik korun stojí 5 bonbonů?",
+   "otazka": "3 stejné bonbony stojí 9 korun. Kolik korun stojí 5 bonbonů?",
    "moznosti": [
     "3",
     "15",
     "18"
    ],
    "spravna": 1,
-   "ok": "Ano: 90 : 30 = 3 a 5 · 3 = 15.",
-   "chyba": "Jeden bonbon stojí 90 : 30 = 3 koruny. Vezmi jich pět."
+   "ok": "Ano: 9 : 3 = 3 a 5 · 3 = 15.",
+   "chyba": "Jeden bonbon stojí 9 : 3 = 3 koruny. Vezmi jich pět."
   },
   "kroky": [
-   "Zjisti cenu jednoho bloku: 440 : 20 = 22 korun.",
+   "Zjisti cenu jednoho bloku: 88 : 4 = 22 korun.",
    "Sedm bloků je 7 · 22, po částech 7 · 20 = 140 a 7 · 2 = 14.",
    "Sečti: 140 + 14 = 154 korun. Správně je C)."
   ]
@@ -1599,21 +1599,21 @@
   ]
  },
  "P5_JED_40": {
-  "kam": "Od každého druhu je stejně. Dej vždy jednu pětikorunu a jednu desetikorunu do dvojice: jakou má hodnotu?",
+  "kam": "Od každého druhu je stejně. Dej vždy jednu dvoukorunu a jednu pětikorunu do dvojice: jakou má hodnotu?",
   "svit": [
    "stejný počet",
-   "90 korun"
+   "63 korun"
   ],
   "zkus": {
-   "otazka": "Dvoukorun a pětikorun je stejně, dohromady mají 21 korun. Kolik je dvojic?",
+   "otazka": "Korun a dvoukorun je stejně, dohromady mají 12 korun. Kolik je dvojic?",
    "moznosti": [
-    "3",
+    "4",
     "6",
-    "7"
+    "12"
    ],
    "spravna": 0,
-   "ok": "Ano: dvojice má 2 + 5 = 7 korun a 21 : 7 = 3.",
-   "chyba": "Dvojice má hodnotu 2 + 5 = 7 korun. Kolikrát se vejde do 21?"
+   "ok": "Ano: dvojice má 1 + 2 = 3 koruny a 12 : 3 = 4.",
+   "chyba": "Dvojice má hodnotu 1 + 2 = 3 koruny. Kolikrát se vejde do 12?"
   }
  },
  "P5_JED_44": {

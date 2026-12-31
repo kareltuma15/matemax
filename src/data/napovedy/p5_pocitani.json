@@ -115,7 +115,7 @@
  "P5_POC_06": {
   "kam": "Závorka tu není. Najdi ve výrazu násobení i dělení a spočítej je zvlášť. Sčítání přijde na řadu až potom.",
   "svit": [
-   "1200 : 40",
+   "1200 : 6",
    "25 \\cdot 12"
   ],
   "zkus": {
@@ -130,9 +130,9 @@
    "chyba": "Nejdřív spočítej zvlášť dělení a násobení, teprve pak výsledky sečti."
   },
   "kroky": [
-   "Dělení má přednost: $1\\,200 : 40 = 30$. Zbývá $30 + 25 \\cdot 12$.",
-   "Potom vynásob: $25 \\cdot 12 = 300$. Zbývá $30 + 300$.",
-   "Nakonec sečti: $30 + 300 = 330$."
+   "Dělení má přednost: $1\\,200 : 6 = 200$. Zbývá $200 + 25 \\cdot 12$.",
+   "Potom vynásob: $25 \\cdot 12 = 300$. Zbývá $200 + 300$.",
+   "Nakonec sečti: $200 + 300 = 500$."
   ]
  },
  "P5_POC_07": {
@@ -320,7 +320,7 @@
  "P5_POR_01": {
   "kam": "Začni v závorce. Dokud ji nespočítáš, zbytek počká. Co má potom přednost?",
   "svit": [
-   "21 - 9"
+   "21 - 14"
   ],
   "zkus": {
    "otazka": "Kolik je $(8 + 12) : 4$?",
@@ -334,9 +334,9 @@
    "chyba": "Závorka má přednost přede vším. Nejdřív spočítej ji."
   },
   "kroky": [
-   "Začni v závorce: $21 - 9 = 12$. Zbývá $84 : 12 + 15$.",
-   "Dělení má přednost: $84 : 12 = 7$. Zbývá $7 + 15$.",
-   "Nakonec sečti: $7 + 15 = 22$."
+   "Začni v závorce: $21 - 14 = 7$. Zbývá $84 : 7 + 15$.",
+   "Dělení má přednost: $84 : 7 = 12$. Zbývá $12 + 15$.",
+   "Nakonec sečti: $12 + 15 = 27$."
   ]
  },
  "P5_POR_02": {
@@ -408,7 +408,7 @@
  "P5_POR_05": {
   "kam": "Začni v závorce. Dokud ji nespočítáš, zbytek počká.",
   "svit": [
-   "42 - 17"
+   "42 - 37"
   ],
   "zkus": {
    "otazka": "Kolik je $(30 - 12) : 6$?",
@@ -422,9 +422,9 @@
    "chyba": "Závorka má přednost přede vším. Nejdřív spočítej ji."
   },
   "kroky": [
-   "Začni v závorce: $42 - 17 = 25$. Zbývá $150 : 25 \\cdot 8$.",
-   "Počítej zleva: $150 : 25 = 6$. Zbývá $6 \\cdot 8$.",
-   "Nakonec vynásob: $6 \\cdot 8 = 48$."
+   "Začni v závorce: $42 - 37 = 5$. Zbývá $150 : 5 \\cdot 8$.",
+   "Počítej zleva: $150 : 5 = 30$. Zbývá $30 \\cdot 8$.",
+   "Nakonec vynásob: $30 \\cdot 8 = 240$."
   ]
  },
  "P5_POR_06": {
@@ -675,7 +675,7 @@
  "P5_POR_17": {
   "kam": "Začni v závorce. Pozor, i v ní má násobení přednost před sčítáním.",
   "svit": [
-   "12 + 4 \\cdot 3"
+   "2 + 2 \\cdot 3"
   ],
   "zkus": {
    "otazka": "Kolik je $(4 + 2 \\cdot 3) \\cdot 2$?",
@@ -689,10 +689,10 @@
    "chyba": "I v závorce má násobení přednost před sčítáním a odčítáním."
   },
   "kroky": [
-   "V závorce má přednost násobení: $4 \\cdot 3 = 12$. Zbývá $240 : (12 + 12) - 6$.",
-   "Dokonči závorku: $12 + 12 = 24$. Zbývá $240 : 24 - 6$.",
-   "Dělení má přednost: $240 : 24 = 10$. Zbývá $10 - 6$.",
-   "Nakonec odečti: $10 - 6 = 4$."
+   "V závorce má přednost násobení: $2 \\cdot 3 = 6$. Zbývá $240 : (2 + 6) - 6$.",
+   "Dokonči závorku: $2 + 6 = 8$. Zbývá $240 : 8 - 6$.",
+   "Dělení má přednost: $240 : 8 = 30$. Zbývá $30 - 6$.",
+   "Nakonec odečti: $30 - 6 = 24$."
   ]
  },
  "P5_POR_18": {
@@ -816,7 +816,7 @@
  "P5_POR_23": {
   "kam": "Začni v závorce. Pozor, i v ní má násobení přednost před odčítáním.",
   "svit": [
-   "100 - 11 \\cdot 5"
+   "60 - 11 \\cdot 5"
   ],
   "zkus": {
    "otazka": "Kolik je $(6 + 3 \\cdot 4) : 9$?",
@@ -830,10 +830,10 @@
    "chyba": "I v závorce má násobení přednost před sčítáním a odčítáním."
   },
   "kroky": [
-   "V závorce má přednost násobení: $11 \\cdot 5 = 55$. Zbývá $450 : (100 - 55) + 28$.",
-   "Dokonči závorku: $100 - 55 = 45$. Zbývá $450 : 45 + 28$.",
-   "Dělení má přednost: $450 : 45 = 10$. Zbývá $10 + 28$.",
-   "Nakonec sečti: $10 + 28 = 38$."
+   "V závorce má přednost násobení: $11 \\cdot 5 = 55$. Zbývá $450 : (60 - 55) + 28$.",
+   "Dokonči závorku: $60 - 55 = 5$. Zbývá $450 : 5 + 28$.",
+   "Dělení má přednost: $450 : 5 = 90$. Zbývá $90 + 28$.",
+   "Nakonec sečti: $90 + 28 = 118$."
   ]
  },
  "P5_POR_24": {
@@ -886,7 +886,7 @@
  "P5_POR_26": {
   "kam": "Začni v závorce. Pozor, i v ní má násobení přednost před odčítáním.",
   "svit": [
-   "100 - 15 \\cdot 5"
+   "80 - 15 \\cdot 5"
   ],
   "zkus": {
    "otazka": "Kolik je $(2 + 4 \\cdot 2) \\cdot 5$?",
@@ -900,10 +900,10 @@
    "chyba": "I v závorce má násobení přednost před sčítáním a odčítáním."
   },
   "kroky": [
-   "V závorce má přednost násobení: $15 \\cdot 5 = 75$. Zbývá $500 - 125 : (100 - 75)$.",
-   "Dokonči závorku: $100 - 75 = 25$. Zbývá $500 - 125 : 25$.",
-   "Dělení má přednost: $125 : 25 = 5$. Zbývá $500 - 5$.",
-   "Nakonec odečti: $500 - 5 = 495$."
+   "V závorce má přednost násobení: $15 \\cdot 5 = 75$. Zbývá $500 - 125 : (80 - 75)$.",
+   "Dokonči závorku: $80 - 75 = 5$. Zbývá $500 - 125 : 5$.",
+   "Dělení má přednost: $125 : 5 = 25$. Zbývá $500 - 25$.",
+   "Nakonec odečti: $500 - 25 = 475$."
   ]
  },
  "P5_POR_27": {
@@ -978,7 +978,7 @@
  "P5_POR_30": {
   "kam": "Začni v závorce. Pozor, i v ní má násobení přednost před odčítáním.",
   "svit": [
-   "32 - 4 \\cdot 5"
+   "28 - 4 \\cdot 5"
   ],
   "zkus": {
    "otazka": "Kolik je $(20 - 4 \\cdot 3) : 2$?",
@@ -992,10 +992,10 @@
    "chyba": "I v závorce má násobení přednost před sčítáním a odčítáním."
   },
   "kroky": [
-   "V závorce má přednost násobení: $4 \\cdot 5 = 20$. Zbývá $96 : (32 - 20) \\cdot 11$.",
-   "Dokonči závorku: $32 - 20 = 12$. Zbývá $96 : 12 \\cdot 11$.",
-   "Počítej zleva: $96 : 12 = 8$. Zbývá $8 \\cdot 11$.",
-   "Nakonec vynásob: $8 \\cdot 11 = 88$."
+   "V závorce má přednost násobení: $4 \\cdot 5 = 20$. Zbývá $96 : (28 - 20) \\cdot 11$.",
+   "Dokonči závorku: $28 - 20 = 8$. Zbývá $96 : 8 \\cdot 11$.",
+   "Počítej zleva: $96 : 8 = 12$. Zbývá $12 \\cdot 11$.",
+   "Nakonec vynásob: $12 \\cdot 11 = 132$."
   ]
  },
  "P5_POR_31": {
@@ -1237,7 +1237,7 @@
  "P5_POR_41": {
   "kam": "Jsou tu závorky v závorce. Najdi tu nejvíc uvnitř (kulatou) a začni v ní. Hranatá přijde na řadu potom.",
   "svit": [
-   "12 + 3"
+   "12 - 7"
   ],
   "zkus": {
    "otazka": "Kolik je $[10 - (1 + 2) \\cdot 2] \\cdot 4$?",
@@ -1251,9 +1251,9 @@
    "chyba": "Začni kulatou závorkou uvnitř, pak dokonči hranatou."
   },
   "kroky": [
-   "Začni v závorce: $12 + 3 = 15$. Zbývá $420 - 15 \\cdot [60 : 15 + 16]$.",
-   "V hranaté závorce má přednost dělení: $60 : 15 = 4$. Zbývá $420 - 15 \\cdot [4 + 16]$.",
-   "Dokonči hranatou závorku: $4 + 16 = 20$. Zbývá $420 - 15 \\cdot 20$.",
+   "Začni v závorce: $12 - 7 = 5$. Zbývá $420 - 15 \\cdot [60 : 5 + 8]$.",
+   "V hranaté závorce má přednost dělení: $60 : 5 = 12$. Zbývá $420 - 15 \\cdot [12 + 8]$.",
+   "Dokonči hranatou závorku: $12 + 8 = 20$. Zbývá $420 - 15 \\cdot 20$.",
    "Násobení má přednost: $15 \\cdot 20 = 300$. Zbývá $420 - 300$.",
    "Nakonec odečti: $420 - 300 = 120$."
   ]
@@ -1395,11 +1395,11 @@
    "chyba": "Začni kulatou závorkou uvnitř, pak dokonči hranatou."
   },
   "kroky": [
-   "V závorce má přednost dělení: $42 : 7 = 6$. Zbývá $540 : [90 - 6 \\cdot (6 + 4)]$.",
-   "Dokonči závorku: $6 + 4 = 10$. Zbývá $540 : [90 - 6 \\cdot 10]$.",
-   "V hranaté závorce má přednost násobení: $6 \\cdot 10 = 60$. Zbývá $540 : [90 - 60]$.",
-   "Dokonči hranatou závorku: $90 - 60 = 30$. Zbývá $540 : 30$.",
-   "Nakonec vyděl: $540 : 30 = 18$."
+   "V závorce má přednost dělení: $42 : 7 = 6$. Zbývá $540 : [66 - 6 \\cdot (6 + 4)]$.",
+   "Dokonči závorku: $6 + 4 = 10$. Zbývá $540 : [66 - 6 \\cdot 10]$.",
+   "V hranaté závorce má přednost násobení: $6 \\cdot 10 = 60$. Zbývá $540 : [66 - 60]$.",
+   "Dokonči hranatou závorku: $66 - 60 = 6$. Zbývá $540 : 6$.",
+   "Nakonec vyděl: $540 : 6 = 90$."
   ]
  },
  "P5_POR_48": {
@@ -1765,8 +1765,8 @@
   },
   "kroky": [
    "Naposledy se přičítala šestka a vyšlo 14. Předtím tedy bylo $14 - 6 = 8$.",
-   "Platí $\\square : 15 = 8$. Opačná operace k dělení je násobení.",
-   "□ je $8 \\cdot 15 = 120$. Zkouška: $120 : 15 + 6 = 14$."
+   "Platí $\\square : 7 = 8$. Opačná operace k dělení je násobení.",
+   "□ je $8 \\cdot 7 = 56$. Zkouška: $56 : 7 + 6 = 14$."
   ]
  },
  "P5_POC_36": {
