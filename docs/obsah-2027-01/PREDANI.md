@@ -3,14 +3,16 @@
 **Stav 30. 12. pozdě večer**
 
 - NASAZENO 30. 12. (commit 8e2cd72): 80 testových úloh pro 5. třídu a schválená 9. třída (30 slovních, úpravy 74 odpovědí, vyřazení). Úloh v tréninku: 9. třída 1419, 5. třída 807. Celá e2e: 1557 prošlo, 11 selhalo při vytíženém počítači, samostatně prošlo všech 11.
-- Ve větvi navíc jen náhled nové várky, v databázi není.
+- Ve větvi navíc 40 úloh na dílky a čtvercovou síť, schválené a zapsané 31. 12., čekají na „nasaď“.
 - Úloha s více výsledky nedostává automatické plátno (`src/lib/platno/index.ts`): počítalo s jedním číslem a vypsalo i odpovědi na další otázky. Hlídá to `e2e/platno-slovni-zlomky.spec.ts`.
 
-## Čeká na schválení: 40 úloh na dílky a čtvercovou síť (5. třída)
+## Čeká na „nasaď“: 40 úloh na dílky a čtvercovou síť (5. třída)
 
-- Náhled: `docs/obsah-2027-01/nahled-4-dilky-sit.html` (`node scripts/nahled-5-dilky-sit-2027-01.mjs`). Úlohy: `scripts/varka-5b-2027-01/`, obrázky `public/obrazky/sit5/`, zápis `node scripts/build-5-dilky-sit-2027-01.mjs zapis`.
-- Ověřeno: 69 kontrol v generátoru, 38 úloh přepočítaných druhým způsobem, porovnání příběhů s texty skutečných testů, 40 karet na 320 px světle i tmavě (u dvou úloh s výběrem A–E jen zobrazení).
-- Po schválení: v `src/lib/dovednosti.ts` nová dovednost „Úlohy na dílky“ (podtemata `p5_dilky`), propojení s Vyhodnocením beze změny formátu (`PRO_VYHODNOCENI["p5_slovni:dilky"] = { k: "p5_slovni" }`), přesun asi 18 úloh: G07_05, G07_18, G07_41, SLO_07, 23, 24, 25, 35, 38, SLV_14, 26, 27, 28, 30, 41, 42, 43, 44. Kreslená nápověda dílků (`src/lib/platno/slovni-dilky.ts`) k novým úlohám, data pásů jsou v exportu `pasy`. Seznam úloh, kronika, audity, e2e.
+- Karel schválil 30. 12. úlohy i podtéma. Zapsáno: databáze 5. třídy 895 úloh (v tréninku 847), nápovědy, dovednost `dilky` (30 úloh: 12 nových, 18 starších s polem `dovednost: "dilky"`, podtéma jim zůstalo), do Vyhodnocení testů jde jen okruh.
+- Kreslená nápověda k 18 z 20 nových úloh (`src/lib/platno/slovni-dilky.ts`); u úloh s více otázkami vede k první z nich (`viceOtazek`). Bez kreslení: úloha s tvrzeními a úloha, která začíná rozdílem.
+- Ověřeno 31. 12. po sloučení s tréninkem po pěti příkladech: admin 250/250, zbytek 1327 prošlo, spadly 3 různé testy. Dva byla moc široká pravidla (upravená), combo na mobilu je citlivé na zátěž, samostatně 5/5.
+- **Při nasazení:** v `src/data/kronika-obsahu.json` změnit u prvního zápisu `datum: null` na den nasazení.
+- Dev server pro celou sadu pouštět s `NODE_OPTIONS=--max-old-space-size=8192`, jinak se po asi 1 100 testech zhroutí.
 
 ## Potom
 
