@@ -19,7 +19,7 @@ const pct = (n: number, z: number) => (z ? Math.round((n / z) * 100) : null);
 
 // ── Zapojení ──
 
-export const FUNKCE: [string, string][] = [["mise", "Denní mise"], ["truhla", "Truhly"], ["satnik", "Šatník Hexíka"], ["obchudek", "Obchůdek"], ["boss", "Boss týdne"], ["pokojicek", "Pokojíček"], ["sady", "Sady"], ["kalendar", "Adventní kalendář"]];
+export const FUNKCE: [string, string][] = [["uloha_dne", "Úloha dne"], ["mise", "Denní mise"], ["truhla", "Truhly"], ["satnik", "Šatník Hexíka"], ["obchudek", "Obchůdek"], ["boss", "Boss týdne"], ["pokojicek", "Pokojíček"], ["sady", "Sady"], ["kalendar", "Adventní kalendář"]];
 
 export interface CislaZapojeni { aktivnich: number; minut: number | null; odpovedi: number; spravne: number; dniTreninku: number }
 export interface DlazdiceZapojeni { id: string; nazev: string; hodnota: number | null; predchozi: number | null; format?: "procenta"; info: string }

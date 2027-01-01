@@ -90,7 +90,9 @@ for (const trida of [5, 9] as const) {
     await page.addInitScript((t) => { if (!localStorage.getItem("matemax-trida")) localStorage.setItem("matemax-trida", String(t)); }, trida);
     await page.goto("/diagnostika");
     await expect(page.getByTestId("diag-pokracovani")).toHaveCount(0);
-    await expect(page.getByText("Krok 1 z 8")).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByTestId("diag-uvod")).toContainText("asi 12 minut", { timeout: 20_000 });
+    await page.screenshot({ path: `.shots/diag-uvod-${trida}.png`, fullPage: true });
+    await page.getByTestId("diag-start").click();
     // dvě odpovědi v prvním tématu
     for (const u of [2, 3] as const) {
       const q = trida === 5 ? diag5Question("p5_pocitani", u) : null;
@@ -103,14 +105,17 @@ for (const trida of [5, 9] as const) {
         await page.getByRole("button", { name: /Pokračovat/ }).last().click();
       }
     }
-    await expect(page.getByText("Krok 2 z 8")).toBeVisible();
+    await expect(page.getByText("Téma 2 z 4")).toBeVisible();
+    await expect(page.getByTestId("diag-po-tematu")).toBeVisible();
+    await page.waitForTimeout(900);
+    await page.screenshot({ path: `.shots/diag-uloha-${trida}.png`, fullPage: true });
     await page.reload();
-    await expect(page.getByTestId("diag-pokracovani")).toContainText("Hotovo 2 z 16", { timeout: 20_000 });
-    await expect(page.getByText("Krok 2 z 8")).toBeVisible();
+    await expect(page.getByTestId("diag-pokracovani")).toContainText("Hotovo 2 z 8", { timeout: 20_000 });
+    await expect(page.getByText("Téma 2 z 4")).toBeVisible();
     await bezPreteceni(page);
     await page.screenshot({ path: `.shots/diag-pokracovani-${trida}.png` });
     await page.getByTestId("diag-znovu").click();
-    await expect(page.getByText("Krok 1 z 8")).toBeVisible();
+    await expect(page.getByText("Téma 1 z 4")).toBeVisible();
     await page.reload();
     await expect(page.getByTestId("diag-pokracovani")).toHaveCount(0);
   });
@@ -126,7 +131,7 @@ test("Domov: rozdělaná diagnostika nabídne Pokračovat", async ({ page, conte
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto("/");
   const karta = page.getByTestId("domov-diagnostika");
-  await expect(karta).toContainText("Hotovo máš 5 z 16", { timeout: 20_000 });
+  await expect(karta).toContainText("Hotovo máš 5 z 8", { timeout: 20_000 });
   await expect(page.getByTestId("diagnostika-odkaz")).toHaveText("Pokračovat");
   await karta.scrollIntoViewIfNeeded();
   await page.screenshot({ path: ".shots/diag-domov.png" });

@@ -9,7 +9,7 @@ import { perpendicularThrough, parallelThrough, distToShape, matchMarkers, match
 type Scene = { width: number; targets: { x: number; y: number }[] };
 type Q = { id: string; tema: string; obtiznost: number; spravna: number; moznosti: string[]; konstrukce_scena?: Scene };
 const pool: Q[] = JSON.parse(fs.readFileSync("src/data/diagnostika.json", "utf8")).questions;
-const TEMA = ["zlomky", "vyrazy", "rovnice", "geometrie", "slovni_ulohy", "grafy_logika", "konstrukce", "uhly"];
+const TEMA = ["zlomky", "vyrazy", "rovnice", "slovni_ulohy", "geometrie", "uhly", "grafy_logika", "konstrukce"];
 const q = (tema: string, level: number) => pool.find((e) => e.tema === tema && e.obtiznost === level)!;
 
 test("pool: 8 témat × 3 úrovně, každá otázka má právě jednu správnou možnost", () => {
@@ -56,16 +56,22 @@ async function answer(page: Page, question: Q, correct: boolean) {
   await page.getByRole("button", { name: /Pokračovat/ }).last().click();
 }
 
-async function runDiagnostic(page: Page, decide: (tema: string, phase: 1 | 2) => boolean) {
+async function runDiagnostic(page: Page, decide: (tema: string, phase: 1 | 2) => boolean, obeCasti = true) {
   test.setTimeout(120_000); // 16 otázek s animacemi karet, při paralelním běhu déle než výchozích 30 s
   // Karta „Rýsování" jinak uznává jen body sestrojené v průsečíku čar; tenhle test neprochází celé konstrukce.
   await page.addInitScript(() => { (window as unknown as { __MATEMAX_FREE_MARKERS?: boolean }).__MATEMAX_FREE_MARKERS = true; });
   await page.goto("/diagnostika");
+  await page.getByTestId("diag-start").click();
   for (const tema of TEMA) {
+    if (tema === TEMA[4]) { // po první části výsledky a nabídka druhé
+      if (!obeCasti) break;
+      await page.getByTestId("diag-zacit-druhou").click();
+    }
     const firstOk = decide(tema, 1);
     await answer(page, q(tema, 2), firstOk);
     await answer(page, q(tema, firstOk ? 3 : 1), decide(tema, 2));
   }
+  await expect(page.getByTestId("diagnostika-vysledky")).toHaveAttribute("data-cast", obeCasti ? "obe" : "1");
   await expect.poll(() => page.evaluate(() => localStorage.getItem("matemax-diag-done"))).toBe("1");
   const raw = await page.evaluate(() => localStorage.getItem("matemax-diag-results"));
   return JSON.parse(raw ?? "{}") as Record<string, { correct: number; total: number }>;
@@ -87,11 +93,8 @@ test("diagnostika: všechno špatně → 0/3 v každém tématu", async ({ page 
 // Po diagnostice vede tlačítko „první trénink" rovnou na nejslabší téma, které si žák může otevřít
 // (nepřihlášený host jen Zlomky) — ne na obecný rozcestník, kde se lidé ztráceli.
 test("diagnostika: tlačítko prvního tréninku vede rovnou na trénink tématu", async ({ page }) => {
-  await runDiagnostic(page, () => false);
-  const modalButton = page.getByRole("button", { name: /Spustit první trénink: Zlomky/ });
-  await expect(modalButton).toBeVisible();
+  await runDiagnostic(page, () => false, false);
   // výsledková obrazovka: hlavní tlačítko i „Procvičit" u slabého tématu
-  await page.getByRole("button", { name: /Zobrazit detailní výsledky/ }).click();
   // Krok T4: výsledek „Tady začneš“ s úrovní každého tématu
   await expect(page.getByTestId("tady-zacnes-zlomky")).toHaveAttribute("data-uroven", "0");
   await expect(page.getByTestId("tady-zacnes-zlomky")).toContainText("Začínám");
@@ -100,9 +103,10 @@ test("diagnostika: tlačítko prvního tréninku vede rovnou na trénink tématu
   await expect(page).toHaveURL(/\/trenink\?tema=zlomky/);
 });
 
-test("diagnostika: tlačítko v okně „Tvůj plán“ spustí trénink nejslabšího dostupného tématu", async ({ page }) => {
-  await runDiagnostic(page, () => false);
-  await page.getByRole("button", { name: /Spustit první trénink: Zlomky/ }).click();
+test("diagnostika: po první části vede hlavní tlačítko na trénink nejslabšího dostupného tématu", async ({ page }) => {
+  const r = await runDiagnostic(page, () => false, false);
+  expect(Object.keys(r).sort()).toEqual(TEMA.slice(0, 4).sort()); // zapsaná jen témata první části
+  await page.getByRole("button", { name: /Začít první trénink: Zlomky/ }).click();
   await expect(page).toHaveURL(/\/trenink\?tema=zlomky/);
   // Krok T4: trénink začne na úrovni z diagnostiky (Začínám) a na úroveň se už neptá
   await expect(page.getByTestId("uroven-cip")).toHaveAttribute("data-uroven", "0", { timeout: 20_000 });
@@ -120,13 +124,10 @@ test("rýsování: střed úsečky se dá sestrojit kružítkem a pravítkem", a
   test.setTimeout(120_000);
   const sc = pool.find((e) => e.id === "diag_konstrukce_1")!;
   expect(sc.konstrukce_scena).toBeTruthy();
-  // skupina témat před konstrukcemi se proklikne správně, ať se k úloze dostaneme
+  // ostatní témata jsou hotová, zbývá jen rýsování
   await page.addInitScript(() => { (window as unknown as { __MATEMAX_FREE_MARKERS?: boolean }).__MATEMAX_FREE_MARKERS = true; });
+  await page.addInitScript((t) => localStorage.setItem("matemax-diag-results", JSON.stringify(Object.fromEntries(t.map((x) => [x, { correct: 3, total: 3 }])))), TEMA.slice(0, 7));
   await page.goto("/diagnostika");
-  for (const tema of TEMA.slice(0, 6)) {
-    await answer(page, q(tema, 2), true);
-    await answer(page, q(tema, 3), true);
-  }
   await answer(page, q("konstrukce", 2), false); // 1. otázka konstrukcí je L2 → (špatně) → pak L1 = střed úsečky
   await page.evaluate(() => { (window as unknown as { __MATEMAX_FREE_MARKERS?: boolean }).__MATEMAX_FREE_MARKERS = false; }); // dál už žádné volné značky
   // teď je zobrazena úloha „střed úsečky" (L1)
@@ -180,8 +181,8 @@ test("geometrie: odhad od oka (10 jednotek vedle) při toleranci 4 neprojde", ()
 test("rýsování: kružítko se zastaví na stejném poloměru a střed úsečky vyjde přesně", async ({ page }) => {
   test.setTimeout(150_000);
   await page.addInitScript(() => { (window as unknown as { __MATEMAX_FREE_MARKERS?: boolean }).__MATEMAX_FREE_MARKERS = true; });
+  await page.addInitScript((t) => localStorage.setItem("matemax-diag-results", JSON.stringify(Object.fromEntries(t.map((x) => [x, { correct: 3, total: 3 }])))), TEMA.slice(0, 7));
   await page.goto("/diagnostika");
-  for (const tema of TEMA.slice(0, 6)) { await answer(page, q(tema, 2), true); await answer(page, q(tema, 3), true); }
   await answer(page, q("konstrukce", 2), false);
   await page.evaluate(() => { (window as unknown as { __MATEMAX_FREE_MARKERS?: boolean }).__MATEMAX_FREE_MARKERS = false; });
 
@@ -223,8 +224,8 @@ test("rýsování: kružítko se zastaví na stejném poloměru a střed úsečk
 test("rýsování: Nabrat délku rozevře kružítko přesně na úsečku AB a střed úsečky vyjde", async ({ page }) => {
   test.setTimeout(150_000);
   await page.addInitScript(() => { (window as unknown as { __MATEMAX_FREE_MARKERS?: boolean }).__MATEMAX_FREE_MARKERS = true; });
+  await page.addInitScript((t) => localStorage.setItem("matemax-diag-results", JSON.stringify(Object.fromEntries(t.map((x) => [x, { correct: 3, total: 3 }])))), TEMA.slice(0, 7));
   await page.goto("/diagnostika");
-  for (const tema of TEMA.slice(0, 6)) { await answer(page, q(tema, 2), true); await answer(page, q(tema, 3), true); }
   await answer(page, q("konstrukce", 2), false);
   await page.evaluate(() => { (window as unknown as { __MATEMAX_FREE_MARKERS?: boolean }).__MATEMAX_FREE_MARKERS = false; });
 

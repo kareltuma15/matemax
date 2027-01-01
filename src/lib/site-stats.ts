@@ -22,9 +22,6 @@ export const EXAMPLES_LABEL = `${EXAMPLES_TEXT}+`;
 /** Počet témat CERMAT (= kapitoly sešitu + souhrnné). */
 export const TOPICS_COUNT = 9;
 
-/** Délka vstupní diagnostiky v minutách (16 otázek s výběrem odpovědi). */
-export const DIAGNOSTIC_MINUTES = 25;
-
 /** Doporučená délka denního tréninku v minutách. */
 export const DAILY_MINUTES = 10;
 

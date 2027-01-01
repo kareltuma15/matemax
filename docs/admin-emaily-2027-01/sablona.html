@@ -1,0 +1,81 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Přehled e-mailů v adminu</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F6FA;--ink:#0D1B3E;--tl:#5A6480;--li:#E2E5EE;--ak:#5B55D6;--aks:#EEEDFC;--ok:#1F8A4C;--oks:#E5F5EC;--po:#B45309;--pos:#FFF3E0;--mo:#2E6DA4;--mos:#E4EEF7}
+*{box-sizing:border-box;margin:0}body{font-family:"DM Sans",Arial,sans-serif;background:#DCE3F5;color:var(--ink);padding:40px 32px 56px;font-size:14px;line-height:1.42;font-variant-numeric:tabular-nums}
+header{max-width:1260px;margin:0 auto 32px}h1{font-size:30px;font-weight:800;line-height:1.15;text-wrap:balance}header p{max-width:70ch;margin-top:8px;font-size:16px;color:#3E4967}
+.sl{display:flex;flex-wrap:wrap;gap:36px 32px;justify-content:center;max-width:1260px;margin:0 auto}
+figure{width:360px}figcaption{margin-bottom:14px;min-height:100px}figcaption h2{font-size:20px;font-weight:800;line-height:1.2}figcaption p{color:#3E4967;margin-top:6px;font-size:15px}
+.tel{background:var(--bg);border-radius:34px;border:8px solid var(--ink);overflow:hidden;height:760px}
+.li{background:#fff;border-bottom:1px solid var(--li);padding:13px 16px;font-size:17px;font-weight:800;display:flex;justify-content:space-between}
+.tb{display:flex;gap:16px;padding:10px 16px 0;border-bottom:1px solid var(--li);font-weight:700;color:var(--tl);font-size:13.5px;background:#fff}.tb b{color:var(--ak);border-bottom:3px solid var(--ak);padding-bottom:8px}.tb span{padding-bottom:11px}
+.o{padding:14px;display:flex;flex-direction:column;gap:12px}.k{background:#fff;border:1px solid var(--li);border-radius:14px;padding:12px 14px}.k h3{font-size:15.5px;font-weight:800}
+.r{display:flex;justify-content:space-between;gap:10px;align-items:center}.s{color:var(--tl);font-size:13px}
+.po{border-top:1px solid var(--li);padding:9px 0}.po:first-of-type{border:0}.po:last-child{padding-bottom:0}
+.c{border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;white-space:nowrap}.z{background:var(--aks);color:#413BB3}.ro{background:var(--pos);color:var(--po)}.t{background:var(--mos);color:var(--mo)}.g{background:var(--oks);color:var(--ok)}.n{background:#EEF0F5;color:var(--tl)}
+.den{display:grid;grid-template-columns:52px 1fr;gap:10px;border-top:1px solid var(--li);padding:10px 0}.den:first-of-type{border:0}.den>b{line-height:1.15;font-size:17px}.den>b small{display:block;font-size:12px;color:var(--tl);font-weight:600}.den p+p{margin-top:6px}
+.osa{position:relative;padding-left:64px;display:flex;flex-direction:column;gap:10px}.osa:before{content:"";position:absolute;left:47px;top:10px;bottom:10px;width:3px;border-radius:3px;background:linear-gradient(var(--ak) 0 78%,#C9CFDF 78%)}
+.b{position:relative}.b>i{position:absolute;left:-64px;width:40px;text-align:right;font-style:normal;font-weight:800;font-size:13px;line-height:1.1;top:3px}.b>i small{display:block;font-weight:600;color:var(--tl);font-size:11px}.b:before{content:"";position:absolute;left:-22px;top:6px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--ak)}.b.x:before{border-color:#A9B1C6}
+.b h4{font-size:14.5px;font-weight:800}
+.nah{border:1px solid var(--li);border-radius:12px;overflow:hidden;height:246px}.nah img{width:100%;display:block}
+.bt{display:block;text-align:center;border-radius:11px;padding:11px;font-weight:800;border:1px solid var(--li);background:#fff}.bt.a{background:var(--ak);color:#fff;border-color:var(--ak)}
+.tab{max-width:1260px;margin:40px auto 0;background:#fff;border-radius:22px;padding:22px 24px}.tab h2{font-size:21px;font-weight:800}.tab>p{color:#3E4967;margin:4px 0 14px}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:13px;color:var(--tl);font-weight:700;padding:8px 10px;border-bottom:2px solid var(--li)}td{padding:10px;border-bottom:1px solid var(--li);vertical-align:top}td:nth-child(2){font-weight:700}
+@media(max-width:760px){body{padding:24px 8px}h1{font-size:25px}figure{width:min(360px,100%)}figcaption{min-height:0}.tab{padding:16px 14px}thead{display:none}tr{display:block;border-bottom:1px solid var(--li);padding:10px 0}td{display:block;border:0;padding:2px 0}}
+</style></head><body>
+<header><h1>Přehled, kdy komu chodí jaký e-mail</h1><p>Pravidla jsou opsaná z appky tak, jak dnes platí. Jména žáků jsou vymyšlená, jen pro ukázku.</p></header>
+<div class="sl">
+<figure><figcaption><h2>Co půjde dnes a v dalších dnech</h2><p>Nová první záložka ve Zprávách. Seznam spočítá appka stejnými pravidly, podle kterých v 16:00 opravdu posílá.</p></figcaption><div class="tel"><div class="li">Zprávy</div><div class="tb"><b>Co kdy chodí</b><span>Schránka</span><span>Odeslané</span><span>Dopad</span></div><div class="o">
+<div class="k"><div class="r"><h3>Dnes v 16:00</h3><span class="c z">3 žáci</span></div>
+<div class="po r"><span><b>Tomáš N.</b><br><span class="s">3 dny bez tréninku</span></span><span class="c z">Stýská se mi</span></div>
+<div class="po r"><span><b>Eliška K.</b><br><span class="s">včera diagnostika, zatím netrénuje</span></span><span class="c z">Plán je hotový</span></div>
+<div class="po r"><span><b>Jakub P.</b><br><span class="s">7 dní bez tréninku</span></span><span class="c z">Hexík usnul</span></div>
+<div class="po s">Ostatní dnes nic nedostanou. <b style="color:var(--mo)">Ukázat proč</b></div></div>
+<div class="k"><h3>Nejbližší dny</h3>
+<div class="den"><b>2. 1.<small>sobota</small></b><div><p><b>Zbývá 100 dní</b>, 9. třída<br><span class="s">16:00, kdo trénoval nebo má diagnostiku</span></p><p><span class="c ro">rodiče s Premium</span></p></div></div>
+<div class="den"><b>4. 1.<small>pondělí</small></b><div><p><b>Přehled rodičům</b><br><span class="s">7:00, děti s Premium</span></p><p><b>Zbývá 100 dní</b>, 5. třída<br><span class="s">16:00</span></p></div></div>
+<div class="den"><b>9. 1.<small>sobota</small></b><div><p><b>Dnes píšeme</b><br><span class="s">ráno od 8:00, rodiče přihlášených na online test</span></p></div></div></div>
+</div></div></figure>
+
+<figure><figcaption><h2>Cesta žáka, který přestal trénovat</h2><p>Odpověď na otázku, co se stane, když dítě neprocvičuje. Klepnutím na e-mail uvidíš jeho podobu.</p></figcaption><div class="tel"><div class="li">Co kdy chodí</div><div class="o">
+<div class="k"><h3 style="margin-bottom:12px">Nový účet</h3><div class="osa" style="--x:1">
+<div class="b"><i>hned</i><h4>Uvítání od Hexíka</h4><p class="s">každému po registraci</p></div>
+<div class="b"><i>1.<small>den</small></i><h4>Plán je hotový</h4><p class="s">má diagnostiku, ale ještě netrénuje</p></div>
+<div class="b"><i>3.<small>den</small></i><h4>Hexík pořád čeká</h4><p class="s">nemá diagnostiku ani trénink</p></div></div></div>
+<div class="k"><h3 style="margin-bottom:12px">Když už dřív trénoval</h3><div class="osa">
+<div class="b x"><i>1.–2.<small>den</small></i><h4>Nic</h4><p class="s">krátká pauza je v pořádku</p></div>
+<div class="b"><i>3.<small>den</small></i><h4>Stýská se mi</h4><p class="s">série, krystaly a tlačítko na trénink</p></div>
+<div class="b"><i>7.<small>den</small></i><h4>Hexík usnul</h4><p class="s">poslední připomínka</p></div>
+<div class="b x"><i>potom</i><h4>Ticho</h4><p class="s">dokud se dítě samo nevrátí</p></div></div></div>
+<div class="k"><h3>Co platí vždy</h3><p class="s" style="margin-top:4px">Nejvýš 1 připomínka denně a 2 týdně. Kdo dnes trénoval, nedostane nic. Odhlášeným a testovacím účtům se připomínky neposílají.</p></div>
+</div></div></figure>
+
+<figure><figcaption><h2>Detail jednoho e-mailu</h2><p>Podoba, pravidlo slovy a výsledek na jednom místě. Zkušební e-mail půjde vždy jen tobě.</p></figcaption><div class="tel"><div class="li">Stýská se mi</div><div class="o">
+<div class="nah"><img src="{{email}}" alt="Náhled e-mailu Stýská se mi"></div>
+<div class="k"><div class="po r"><b>Komu</b><span>žákovi</span></div><div class="po r"><b>Kdy</b><span>16:00, 3. až 6. den pauzy</span></div><div class="po r"><b>Jak často</b><span>jednou za pauzu</span></div><div class="po r"><b>Kdo ne</b><span style="text-align:right">odhlášení, kdo dnes trénoval</span></div></div>
+<div class="k"><h3>Posledních 30 dní</h3><p class="s" style="margin-top:3px">Odesláno, kliknuto a kolik dětí se do dvou dnů vrátilo k tréninku. Čísla z logu, který už appka vede.</p></div>
+<span class="bt a">Poslat zkušební mně</span><span class="bt">Komu přišel</span></div></div></figure>
+
+<figure><figcaption><h2>U žáka: příští e-mail a proč</h2><p>Na kartě každého žáka hned vidíš, co dostal, co přijde příště a proč dnes nic nechodí.</p></figcaption><div class="tel"><div class="li">Tomáš N.</div><div class="tb"><span>Přehled</span><span>Učení</span><b>Zprávy</b><span>Platby</span></div><div class="o">
+<div class="k" style="border:2px solid var(--ak)"><span class="c z">Příští e-mail</span><h3 style="font-size:19px;margin-top:8px">Stýská se mi, pondělí 4. 1.</h3><p class="s" style="margin-top:3px">Poslední trénink byl v pátek 1. 1. Když přijde trénovat dřív, e-mail se neodešle.</p></div>
+<div class="k"><h3>Dnes nic, protože</h3><p style="margin-top:4px">dnes už trénoval</p></div>
+<div class="k"><h3>Co už dostal</h3>
+<div class="po r"><span><b>Hexík usnul</b><br><span class="s">20. prosince, druhý den trénoval</span></span><span class="c g">kliknuto</span></div>
+<div class="po r"><span><b>Stýská se mi</b><br><span class="s">16. prosince</span></span><span class="c n">doručeno</span></div>
+<div class="po r"><span><b>Uvítání</b><br><span class="s">28. listopadu</span></span><span class="c g">kliknuto</span></div></div>
+<div class="k r"><span><b>Rodič dostává přehled</b><br><span class="s">každé pondělí</span></span><span class="c ro">rodič</span></div></div></div></figure>
+
+<figure><figcaption><h2>Domů: co dnes appka udělá sama</h2><p>Jedna nová karta pro orientaci. Vidíš, co už proběhlo, co teprve přijde a jestli se něco nepovedlo.</p></figcaption><div class="tel"><div class="li">Domů</div><div class="o">
+<div class="k"><div class="r"><h3>Dnes samo</h3><span class="c g">vše v pořádku</span></div>
+<div class="po r"><span><b>7:00</b> &nbsp;Přehled rodičům</span><span class="c g">odešlo</span></div>
+<div class="po r"><span><b>16:00</b> &nbsp;E-maily žákům</span><span class="c z">půjde 3</span></div>
+<div class="po r"><span><b>16:00</b> &nbsp;Upozornění do telefonu</span><span class="c z">čeká</span></div>
+<div class="po r"><span><b>20:00</b> &nbsp;Tvůj denní souhrn</span><span class="c n">jen tobě</span></div>
+<div class="po s">Klepnutím na řádek otevřeš, komu přesně.</div></div>
+<div class="k"><h3>Když se něco pokazí</h3><p class="s" style="margin-top:3px">Řádek zčervená a napíše proč, třeba že se vrátil e-mail z neexistující adresy.</p></div>
+<div class="k"><h3>Co uklidím</h3><p class="s" style="margin-top:3px">Starou stránku E-maily a ovládání žebříčku, který už neexistuje. Náhledy šablon se přesunou do nového přehledu, ať je všechno jen na jednom místě.</p></div>
+</div></div></figure>
+</div>
+<section class="tab"><h2>Všechny automatické zprávy na jednom místě</h2><p>Takhle bude vypadat úplný seznam na počítači. Na telefonu jsou z řádků karty.</p>
+<table><thead><tr><th>Komu</th><th>Zpráva</th><th>Kdy</th><th>Podmínka</th></tr></thead><tbody>{{radky}}</tbody></table></section>
+</body></html>

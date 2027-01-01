@@ -1,4 +1,5 @@
 // Storage facade — localStorage now, Supabase once a user is logged in
+import { nactiVysledky } from "./diag-rozdelana";
 import { supabase } from "./supabase";
 import { reportDbError } from "./db-error";
 import { localDateStr, localDateDaysAgo } from "./date";
@@ -347,11 +348,11 @@ export async function hydrateFromRemote(userId: string): Promise<HydrateResult |
 
     // ── Diagnostika (aby appka nenabízela test, který už žák udělal) ─────────
     const diagRows = diagRes.data ?? [];
-    if (diagRows.length > 0 && localStorage.getItem("matemax-diag-done") !== "1") {
-      const results: Record<string, { correct: number; total: number }> = {};
-      for (const r of diagRows) {
-        results[r.tema as string] = { correct: r.correct as number, total: r.total as number };
-      }
+    const mistni = nactiVysledky();
+    // Diagnostika je po částech: druhá mohla vzniknout na jiném zařízení, proto se doplní i jednotlivá témata
+    const chybi = diagRows.filter((r) => !mistni[r.tema as string]);
+    if (chybi.length > 0) {
+      const results = { ...mistni, ...Object.fromEntries(chybi.map((r) => [r.tema as string, { correct: r.correct as number, total: r.total as number }])) };
       localStorage.setItem("matemax-diag-results", JSON.stringify(results));
       localStorage.setItem("matemax-diag-done", "1");
       result.diagRestored = true;
