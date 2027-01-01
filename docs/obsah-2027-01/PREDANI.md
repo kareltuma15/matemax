@@ -19,12 +19,12 @@
 - Testy: admin 250/250. Zbytek: 1328 prošlo, spadl test počtu scén s dílky (hranice snížena ze 45 na 44, jedna scéna patřila vyřazené úloze) a na mobilu dvakrát načtení obrázku při třech sadách najednou; samostatně prošly všechny. Nepouštět tři sady zároveň.
 - `ADMIN2_E2E=1` musí mít i dev server, jinak padá test uvítání na /vitej.
 
-## Zapsáno ve větvi, čeká na „nasaď“: 36 úloh pro 5. třídu (Karel schválil 1. 1.)
+## NASAZENO 1. 1. 2027: 36 úloh pro 5. třídu (typy ze skutečných testů)
 - Náhled `docs/obsah-2027-01/nahled-7-typy.html`, zdroj `scripts/varka-5d-2027-01/`, skripty `build-5-typy-2027-01.mjs` (kontrola, `nahled`, `zapis`) a `nahled-5-typy-2027-01.mjs`.
 - Vybráno po přečtení všech 18 čitelných testů 2022–2026: diagramy se stejnými písmeny 3, závorky 1, tabulky, číslice a mince 4, výměny a balení 3, rozestupy a proužky 4, hry o body 3, den po dni 3, dvojice a skupiny 4, váhy, směsi a nákupy 4, grafy 4, tečky na kostkách 3. Střední 10, testových 26, obrázků 14.
 - Ověřeno: 38 nezávislých kontrol, všech 36 vyřešeno v appce na 320 px, světlý i tmavý režim.
 - Zapsáno: databáze 957 úloh (v tréninku 902), nápovědy, seznam úloh, kronika s `datum: null`. Testy 1. 1.: 765 + 597 prošlo, admin 252/252, žádný pád; sestavení v pořádku.
-- Při nasazení: fetch origin/main, doplnit datum v kronice, `e2e/obsah.spec.ts`, push do main, ověřit v ostré verzi.
+- Nasazeno po Karlově „nasaď“. Před nasazením sestavení a testy obsahu (147 prošlo), potom všech 36 úloh vyřešeno přímo v ostré verzi. V tréninku 902 úloh.
 - Testy na pozadí Karlovi sekají hru: předem říct, že poběží, a na požádání hned vypnout.
 
 ## NASAZENO 1. 1. 2027: 26 úloh pro 5. třídu
