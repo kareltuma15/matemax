@@ -19,12 +19,14 @@
 - Testy: admin 250/250. Zbytek: 1328 prošlo, spadl test počtu scén s dílky (hranice snížena ze 45 na 44, jedna scéna patřila vyřazené úloze) a na mobilu dvakrát načtení obrázku při třech sadách najednou; samostatně prošly všechny. Nepouštět tři sady zároveň.
 - `ADMIN2_E2E=1` musí mít i dev server, jinak padá test uvítání na /vitej.
 
-## Čeká na schválení: 26 úloh pro 5. třídu (opravený náhled odeslán 1. 1.)
+## Zapsáno ve větvi, čeká na „nasaď“: 26 úloh pro 5. třídu (Karel schválil 1. 1.)
 
 - **Pravidlo (Karel 1. 1.): do 5. třídy jen to, co je ve skutečných testech CERMAT. Požadavky 2027 samy nestačí.** První náhled s 50 úlohami proto neplatí. Vyřazeno bez zápisu: záporná a desetinná čísla, sčítání a odčítání zlomků, km², křivá čára, rozvinutý zápis a řády, hrany jehlanu.
 - Obsah: číselná osa 12 (Karel 1. 1. chtěl rozšířit; 4 střední, 8 testových podle testů 2022, 2023, 2024 a 2026; v appce bylo 18 úloh, z toho 2 střední a 2 testové), lomená čára 6, hádanky s číslicemi 3, přímky, tělesa a útvary 5.
 - Úlohy `scripts/varka-5c-2027-01/`, kontrola `node scripts/build-5-chybi-2027-01.mjs`, náhled `node scripts/nahled-5-chybi-2027-01.mjs` → `docs/obsah-2027-01/nahled-6-chybi.html`, obrázky `public/obrazky/chybi5/`. Všechny vyzkoušené v appce na 320 px.
-- Po schválení: podtéma `p5_polohy` (Vzájemná poloha přímek) do dovednosti zaklad v p5_rysovani (`src/lib/dovednosti.ts`, `src/types/index.ts`). POL_01 a POL_02 by byly první úlohy v Rýsování bez konstrukce, ověřit trénink, cvičný test a nápovědy. Pak `zapis`, `build-seznam-uloh.mjs`, kronika, audity, e2e, build.
+- Zapsáno: databáze 921 úloh (v tréninku 866), nápovědy (nově i `p5_rysovani.json`), podtéma `p5_polohy` v dovednosti zaklad, seznam úloh, kronika s `datum: null`.
+- Testy 1. 1.: 750 + 582 prošlo, admin 250/250, žádný pád; sestavení v pořádku. Dvě skupiny po 2 workerech, admin až po nich.
+- Při nasazení: fetch origin/main, doplnit datum v kronice, `e2e/obsah.spec.ts`, push do main, ověřit v ostré verzi.
 
 ## Várka pro 5. třídu
 
