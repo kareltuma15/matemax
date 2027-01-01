@@ -17,7 +17,7 @@
   },
   "zapisy": [
     {
-      "datum": null,
+      "datum": "2027-01-01",
       "oblast": "vyzvy",
       "popis": "Úloha dne místo denní výzvy: jedna úloha na úrovni přijímaček denně pro obě třídy, za pět v týdnu sezónní truhla",
       "novinka": {
@@ -32,7 +32,7 @@
       }
     },
     {
-      "datum": null,
+      "datum": "2027-01-01",
       "oblast": "diagnostika",
       "popis": "Diagnostika ve dvou částech: po prvních 4 tématech (asi 12 minut) hned trénink, druhá část kdykoli později"
     },
