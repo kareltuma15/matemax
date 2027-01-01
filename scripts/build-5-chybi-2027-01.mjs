@@ -1,4 +1,5 @@
-// 5. třída: učivo z požadavků CERMATu 2026/2027, které v appce chybělo (leden 2027).
+// 5. třída: 14 úloh na lomenou čáru, číslice, přímky a tělesa (leden 2027).
+// Karel 1. 1. 2027: jen to, co je ve skutečných testech CERMAT. Záporná a desetinná čísla, počítání se zlomky, km², křivá čára a rozvinutý zápis vyřazeny.
 // Rozsah podle oficiálních požadavků CERMATu 2026/2027 pro osmiletá gymnázia: bez dělení dvojciferným číslem, společného násobku, krácení zlomků,
 // kruhových a obrázkových grafů, decimetrů, tun a pojmu průměr; hlídá to regulární výraz slovo.
 // Spuštění: node scripts/build-5-chybi-2027-01.mjs          … jen kontrola a obrázky
@@ -7,7 +8,6 @@
 import fs from "node:fs";
 import { sady, napovedy, pocet } from "./varka-5-2027-01/spolecne.mjs";
 import "./varka-5c-2027-01/cisla.mjs";
-import "./varka-5c-2027-01/zlomky.mjs";
 import "./varka-5c-2027-01/geometrie.mjs";
 const DB = "src/data/databaze-5.json", rezim = process.argv[2], zapisNapoved = {};
 const zname = new Set(JSON.parse(fs.readFileSync(DB, "utf8")).examples.map((e) => e.id));
@@ -35,7 +35,7 @@ process.argv[2] = rezim;
 if (chyb) { console.log(chyb, "chyb, nic nezapisuji"); process.exit(1); }
 if (rezim === "nahled") {
   const s = "src/data/nahled-batch.json", b = JSON.parse(fs.readFileSync(s, "utf8")), ids = new Set(ulohy.map((e) => e.id));
-  fs.writeFileSync(s, JSON.stringify({ nazev: "5. třída: učivo, které chybělo", examples: [...(b.examples ?? []).filter((e) => !ids.has(e.id)), ...ulohy] }, null, 2));
+  fs.writeFileSync(s, JSON.stringify({ nazev: "5. třída: doplnění podle skutečných testů", examples: [...(b.examples ?? []).filter((e) => !ids.has(e.id)), ...ulohy] }, null, 2));
 }
 if (rezim === "zapis") {
   const { pridej } = await import("./lib/pridej-ulohy.mjs"); pridej(DB, ulohy);

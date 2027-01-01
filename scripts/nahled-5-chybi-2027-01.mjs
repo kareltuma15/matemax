@@ -22,14 +22,10 @@ const dilky = ({ znam, r }) => {
 };
 const uloha = (e, i) => { const n = napovedy[e.id]; return `<article id="u${i}"><h3>${i}. úloha <small>${UROVEN[e.obtiznost]}${e.dovednost === "testove" ? ", jako v testu" : ""} · ${FORMA(e)}</small></h3>${e.image ? `<div class="obr">${fs.readFileSync("public" + e.image.url, "utf8")}</div>` : ""}<p>${t(e.zadani)}</p>${odpovedi(e)}<details><summary>Postup a nápověda</summary>${pasy[e.id] ? dilky(pasy[e.id]) : ""}<ol>${e.reseni_kroky.map((k) => `<li>${t(k)}</li>`).join("")}</ol><p class="n"><b>Kam se dívat:</b> ${t(n.kam)}</p><p class="n"><b>Zkus sám:</b> ${t(n.otazka)} (${t(n.spravne)})</p></details></article>`; };
 const SKUP = [
-  ["ZAP", "Záporná čísla", "Teploměr, výtah a číselná osa. Ve skutečných testech 2022–2026 nejsou, v požadavcích na rok 2027 ano. Počítat se zápornými čísly páťák nemusí, jen je přečíst a najít na ose."],
-  ["DES", "Desetinná čísla na ose", "Čtení čísel s desetinnou čárkou na ose a na pravítku. Také jen z požadavků, bez sčítání a násobení desetinných čísel."],
-  ["ZSJ", "Zlomky se stejným jmenovatelem", "Porovnání, sčítání a odčítání. Těžší úlohy vedou přes zbytek celku, jak to CERMAT mívá."],
-  ["KMC", "Kilometry čtvereční", "Rozloha lesa a parku, i z mapy se čtvercovou sítí."],
-  ["LOM", "Lomená a křivá čára", "Lomenou čáru mají skutečné testy z let 2023, 2025 i 2026."],
-  ["CIF", "Zápis čísla a číslice", "Řády do statisíců a hádanky s číslicemi."],
-  ["POL", "Přímky, tělesa a útvary", "Rovnoběžky a různoběžky, jehlan, kužel, válec, pětiúhelník a šestiúhelník."]];
+  ["LOM", "Lomená čára", "Ve skutečných testech 2023, 2025 a 2026, naposledy záhon ve tvaru písmene L."],
+  ["CIF", "Hádanky s číslicemi", "Jako palindromická čísla v testu 2023 nebo dvě čísla na tabuli v testu 2025."],
+  ["POL", "Přímky, tělesa a útvary", "Průsečíky různoběžek a rovnoběžek (2022), kužel, válec a jehlan (2022), krychle z tyček a kuliček (2023), šestiúhelníky (2025, 2026)."]];
 let i = 0; const casti = SKUP.map(([z, nazev, popis]) => { const u = ulohy.filter((e) => e.id.startsWith("P5_" + z)); return { z, nazev, n: u.length, html: `<h2 id="${z}">${nazev}</h2><p>${popis}</p>${u.map((e) => uloha(e, ++i)).join("")}` }; });
 if (i !== ulohy.length) throw Error("v náhledu chybí úlohy");
-const html = `<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5. třída: učivo, které chybělo</title>${styl}</head><body><main><h1>5. třída: učivo, které chybělo</h1><p>${ulohy.length} nových úloh ke schválení. V databázi zatím nejsou.</p><p>${casti.map((c) => `<a href="#${c.z}">${c.nazev} (${c.n})</a>`).join(" · ")}</p>${casti.map((c) => c.html).join("")}</main></body></html>`;
+const html = `<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5. třída: doplnění podle skutečných testů</title>${styl}</head><body><main><h1>5. třída: doplnění podle skutečných testů</h1><p>${ulohy.length} nových úloh ke schválení, všechny na učivo, které je ve skutečných testech CERMAT. V databázi zatím nejsou.</p><p>${casti.map((c) => `<a href="#${c.z}">${c.nazev} (${c.n})</a>`).join(" · ")}</p>${casti.map((c) => c.html).join("")}</main></body></html>`;
 fs.writeFileSync("docs/obsah-2027-01/nahled-6-chybi.html", html); console.log("náhled", ulohy.length, "úloh");
