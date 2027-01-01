@@ -1,5 +1,6 @@
 import type { KrokPlatna, Merit, OtazkaPlatna, RadekPlatna, Scenar, Snimek } from "./typy";
 import { SIRKA, svg, text } from "./kresleni";
+import type { Scena } from "./sceny";
 
 /**
  * Společný základ scénářů s dílky (5. třída, slovní úlohy): neznámé množství je dílek, počítá se se stejnými dílky, ne s x.
@@ -22,6 +23,8 @@ export interface Stav {
   ptame?: number;
   /** Hodnota celého spodního řádku pod svorkou (kreslí obrazPasku v procenta.ts). */
   pod?: string;
+  /** Silnice, práce nebo mřížka místo dílků (kreslí obrazSceny v sceny.ts). */
+  scena?: Scena;
 }
 export type Barva = "modra" | "cervena" | "zelena";
 export interface Plan { jmena: string[]; /** nejdelší řádek v dílcích */ sirka: number; /** hodnoty za řádky */ konce?: string[]; /** místo pro `Stav.pod` */ pod?: boolean }
@@ -125,7 +128,7 @@ export function sestavDilky(u: ZadaniScenare): Scenar {
   const kroky: KrokPlatna[] = [];
   let posledni: Stav = prazdny;
   const druh = (i: number): KrokPlatna["druh"] => (i === 0 ? "kam" : i === 1 ? "krok" : "postup");
-  const bezPopisu = (s: Stav): Stav => ({ rady: s.rady, celek: s.celek, ...(s.pod ? { pod: s.pod } : {}) });
+  const bezPopisu = (s: Stav): Stav => ({ rady: s.rady, celek: s.celek, ...(s.pod ? { pod: s.pod } : {}), ...(s.scena ? { scena: s.scena } : {}) });
   /** Pro porovnání, co je nové: popis se ukáže vždy znovu, dílky jen jednou. */
   const snimky = (stavy: Stav[]) => stavy.map((s) => { const z = posledni; posledni = s; return obraz(u.plan, s, z); });
 
