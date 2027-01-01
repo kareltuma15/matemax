@@ -6,7 +6,7 @@ import { jePapir, posliPotvrzeniPapir, type PapirTermin } from "@/lib/online-tes
 import { PAS_DO, PAS_DO_TEXT, pasPlati } from "@/lib/pas";
 import type Stripe from "stripe";
 import { obnoveniPremium, posliEmail, posliKarlovi, premiumAktivni, platbaSeNepovedla } from "@/lib/emaily/rodice";
-import { cisloZId, dokladZFaktury, dokladZPlatby } from "@/lib/emaily/doklad";
+import { dokladZFaktury, dokladZPlatby, type Doklad } from "@/lib/emaily/doklad";
 import { dokonciWebhook, prijmiWebhook } from "@/lib/zpravy-log";
 import { zapisChybu } from "@/lib/system-log";
 import { upozorniAdmina } from "@/lib/admin-push";
@@ -74,7 +74,7 @@ async function setPremium(customerId: string, isPremium: boolean, subscriptionId
 // Potvrzení přihlášení na test nanečisto. Stripe umí webhook zopakovat,
 // proto se odeslání hlídá přes confirm_sent_at. Selhání emailu nesmí shodit
 // webhook — platba už proběhla a enrollment je zaplacený.
-async function sendOnlineTestConfirmation(enrollmentId: string) {
+async function sendOnlineTestConfirmation(enrollmentId: string, doklad: Doklad | null) {
   try {
     const { data: enrollment } = await supabaseAdmin
       .from("online_test_enrollments")
@@ -90,7 +90,7 @@ async function sendOnlineTestConfirmation(enrollmentId: string) {
       .maybeSingle();
     if (!session) return;
     // Online test na papír: potvrzení jde rodiči na e-mail z přihlášky
-    if (jePapir(session as PapirTermin)) { await posliPotvrzeniPapir(enrollmentId); return; }
+    if (jePapir(session as PapirTermin)) { await posliPotvrzeniPapir(enrollmentId, doklad); return; }
 
     const { data: userRes } = await supabaseAdmin.auth.admin.getUserById(enrollment.user_id);
     const to = userRes?.user?.email;
@@ -103,7 +103,7 @@ async function sendOnlineTestConfirmation(enrollmentId: string) {
       to.split("@")[0];
 
     const ok = await sendEnrollmentConfirmation({
-      to, jmeno, title: session.title, scheduledAt: session.scheduled_at, sessionId: session.id,
+      to, jmeno, title: session.title, scheduledAt: session.scheduled_at, sessionId: session.id, doklad,
     });
     if (ok) {
       await supabaseAdmin
@@ -269,13 +269,14 @@ export async function POST(req: Request) {
             if (error) {
               console.error("webhook: online_test enrollment update failed", enrollmentId, error);
             } else {
-              await sendOnlineTestConfirmation(enrollmentId);
+              const doklad = dokladZPlatby(session, "Online test nanečisto, MateMax", await platbaZeStripe(session));
+              await sendOnlineTestConfirmation(enrollmentId, doklad);
               // Tržby a Aktivita v adminu + upozornění pro Karla
               const { data: en } = await supabaseAdmin.from("online_test_enrollments").select("user_id, osloveni, session_id").eq("id", enrollmentId).maybeSingle();
               await supabaseAdmin.from("analytics_events").insert({ user_id: en?.user_id ?? null, event_name: "online_test_zaplacen", properties: { castka: session.amount_total, mena: session.currency, platba: session.id, prihlaska: enrollmentId } });
               const { data: ts } = en ? await supabaseAdmin.from("online_test_sessions").select("trida").eq("id", en.session_id).maybeSingle() : { data: null };
               const { data: po } = await supabaseAdmin.from("online_test_enrollments").select("confirm_sent_at").eq("id", enrollmentId).maybeSingle();
-              await posliKarlovi({ kdo: `${en?.osloveni ?? "Žák"} (${ts?.trida ?? 9}. tř.)`, email: session.customer_details?.email ?? session.customer_email, co: "Online test nanečisto", castka: session.amount_total ?? 0, mena: session.currency ?? "czk", kdy: session.created * 1000, cislo: typeof session.payment_intent === "string" ? cisloZId(session.payment_intent) : null, potvrzeni: !!po?.confirm_sent_at, url: en ? `/admin/novy/testy/${en.session_id}` : "/admin/novy/testy" });
+              await posliKarlovi({ kdo: `${en?.osloveni ?? "Žák"} (${ts?.trida ?? 9}. tř.)`, email: session.customer_details?.email ?? session.customer_email, co: "Online test nanečisto", castka: session.amount_total ?? 0, mena: session.currency ?? "czk", kdy: doklad?.kdy ?? session.created * 1000, cislo: doklad?.cislo ?? null, potvrzeni: !!po?.confirm_sent_at, url: en ? `/admin/novy/testy/${en.session_id}` : "/admin/novy/testy" });
               await upozorniAdmina("online_test", `Online test: přihláška ${Math.round((session.amount_total ?? 0) / 100)} Kč`, `${en?.osloveni ?? "Žák"} (${ts?.trida ?? 9}. tř.)`, "/admin/testy/online");
             }
           } else {

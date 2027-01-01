@@ -86,7 +86,7 @@ export function nakupProKarla(n: NakupProKarla): ObsahEmailu {
     odstavce: [
       `<b>${esc(n.kdo)}</b>${n.email ? `<br>${esc(n.email)}` : ""}`,
       `${esc(n.co)}${n.plati ? `, Premium do ${esc(n.plati)}` : ""}.<br>Zaplaceno ${den(n.kdy)} v ${cas}${n.cislo ? `, číslo platby ${esc(n.cislo)}` : ""}.`,
-      `${n.co === "Online test nanečisto" ? "Potvrzení" : "Doklad"} zákazníkovi: <b>${n.potvrzeni ? "odesláno" : n.potvrzeni === null ? "chybí e-mail, není kam poslat" : "neodešlo, napiš prosím ručně"}</b>`,
+      `Doklad zákazníkovi: <b>${n.potvrzeni ? "odesláno" : n.potvrzeni === null ? "chybí e-mail, není kam poslat" : "neodešlo, napiš prosím ručně"}</b>`,
     ],
     tlacitko: { text: n.url.includes("/zaci/") ? "Otevřít kartu žáka" : "Otevřít v adminu", href: APP_URL + n.url },
     bezOdhlaseni: true,

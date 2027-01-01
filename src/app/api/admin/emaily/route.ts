@@ -7,7 +7,7 @@ import { obsahEmailu, ukazkovaData, NAZVY, KDY, PRIPOMINKY, type EmailZaka } fro
 import { sestavHtml } from "@/lib/emaily/sablona";
 import { denniBeh } from "@/lib/emaily/denni-beh";
 import { nakupProKarla, obnoveniPremium, pozvankaRodice, premiumAktivni, platbaSeNepovedla, stoDniRodici } from "@/lib/emaily/rodice";
-import { buildEnrollmentConfirmation, buildReminder24h, buildSubmissionReceived } from "@/lib/online-test-emails";
+import { buildPapirPotvrzeni, buildReminder24h, buildSubmissionReceived } from "@/lib/online-test-emails";
 
 /**
  * Admin → E-maily: náhledy všech e-mailů (ukázková data, pro 5. i 9. třídu), kdo by je dnes dostal (nanečisto,
@@ -39,7 +39,7 @@ export async function GET(req: NextRequest) {
     (() => { const o = obnoveniPremium(ukazkaDokladu); return zaznam("obnoveni", "Doklad za další měsíc", "Při každém obnovení předplatného (Stripe)", o.predmet, sestavHtml(o)); })(),
     (() => { const o = nakupProKarla({ kdo: "Eva (9. tř.)", email: "rodic.evy@example.cz", co: "Pas do přijímaček", plati: PAS_DO_TEXT, castka: 29900, mena: "czk", kdy: ukazkaDokladu.kdy, cislo: "MM-7K2F9ABC", potvrzeni: true, url: "/admin/novy/zaci/ukazka" }); return zaznam("nakup_admin", "Nový nákup (jen tobě)", "Po každém nákupu", o.predmet, sestavHtml(o)); })(),
     (() => { const o = platbaSeNepovedla("99 Kč", null); return zaznam("platba", "Platba se nepovedla", "Při prvním selhání platby (Stripe)", o.predmet, sestavHtml(o)); })(),
-    (() => { const e = buildEnrollmentConfirmation(t); return zaznam("test-potvrzeni", "Test: přihlášení potvrzeno", "Po zaplacení online testu", e.subject, e.html); })(),
+    (() => { const e = buildPapirPotvrzeni({ osloveni: "Tomáš", sessionId: "ukazka", oknoOd: "2027-01-09T09:00:00Z", oknoDo: "2027-01-09T19:00:00Z", posledniStart: "2027-01-09T17:20:00Z", doklad: { ...ukazkaDokladu, polozka: "Online test nanečisto, MateMax", castka: 19900, cislo: "MM-7K2F9ABC", dalsi: null } }); return zaznam("test-potvrzeni", "Test: přihláška potvrzena, s dokladem", "Po zaplacení online testu", e.subject, e.html); })(),
     (() => { const e = buildReminder24h(t); return zaznam("test-zitra", "Test: zítra", "Večer před testem", e.subject, e.html); })(),
     (() => { const e = buildSubmissionReceived({ ...t, photoCount: 2 }); return zaznam("test-arch", "Test: arch přijat", "Po odevzdání archu", e.subject, e.html); })(),
   ];
