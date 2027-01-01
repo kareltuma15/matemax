@@ -3542,5 +3542,124 @@
    "ok": "2 desítky jsou 20.",
    "chyba": "Číslice na místě desítek znamená desítky."
   }
+ },
+ "P5_DIA_01": {
+  "kam": "Kolikrát K je v prázdném kroužku a kolikrát K je potom na konci?",
+  "svit": [
+   "Obě písmena K"
+  ],
+  "zkus": {
+   "otazka": "3krát M a ještě jednou M je dohromady 28. Kolik je M?",
+   "moznosti": [
+    "4",
+    "25",
+    "7"
+   ],
+   "spravna": 2,
+   "ok": "Je to 4krát M a 28 : 4 = 7.",
+   "chyba": "3krát M a M jsou dohromady 4krát M."
+  }
+ },
+ "P5_DIA_02": {
+  "kam": "Porovnej obě cesty. Končí ve stejném kroužku.",
+  "svit": [
+   "ať jdeš horem, nebo dolem"
+  ],
+  "zkus": {
+   "otazka": "4krát M je o 18 větší než M. Kolik je M?",
+   "moznosti": [
+    "6",
+    "18",
+    "4"
+   ],
+   "spravna": 0,
+   "ok": "Rozdíl je 3krát M a 18 : 3 = 6.",
+   "chyba": "4krát M je o 3 taková čísla víc než jedno M."
+  }
+ },
+ "P5_DIA_03": {
+  "kam": "Zkus, kolikrát je K v každém kroužku. Kdyby to nešlo, zkoušej malá čísla.",
+  "svit": [
+   "stejné kladné číslo"
+  ],
+  "zkus": {
+   "otazka": "Od 5krát M se odečte jednou M. Co zbude?",
+   "moznosti": [
+    "5",
+    "4krát M",
+    "6krát M"
+   ],
+   "spravna": 1,
+   "ok": "Z pěti stejných čísel jedno ubude.",
+   "chyba": "Představ si pět stejných kamínků a jeden odeber."
+  }
+ },
+ "P5_ZAV_01": {
+  "kam": "Závorka může začínat u každého čísla a může obsahovat dvě, tři i všechna čísla.",
+  "svit": [
+   "jen jednu dvojici závorek"
+  ],
+  "zkus": {
+   "otazka": "Kolik je 5 · (6 − 2)?",
+   "moznosti": [
+    "28",
+    "20",
+    "15"
+   ],
+   "spravna": 1,
+   "ok": "Nejdřív závorka 6 − 2 = 4, pak 5 · 4 = 20.",
+   "chyba": "Závorka se počítá jako první."
+  }
+ },
+ "P5_TAB_01": {
+  "kam": "Začni řádkem, ve kterém znáš číslo vlevo.",
+  "svit": [
+   "součin čísla vlevo"
+  ],
+  "zkus": {
+   "otazka": "Součin je 42 a jedno číslo je 6. Jaké je druhé?",
+   "moznosti": [
+    "36",
+    "48",
+    "7"
+   ],
+   "spravna": 2,
+   "ok": "42 : 6 = 7.",
+   "chyba": "Součin je výsledek násobení, vrátíš se dělením."
+  }
+ },
+ "P5_TAB_02": {
+  "kam": "Nejdřív sečti všechna čísla od 2 do 10 a rozděl součet na tři řádky.",
+  "svit": [
+   "všechna celá čísla od 2 do 10"
+  ],
+  "zkus": {
+   "otazka": "Tři řádky mají stejný součet, dohromady 45. Jaký součet má jeden řádek?",
+   "moznosti": [
+    "15",
+    "45",
+    "9"
+   ],
+   "spravna": 0,
+   "ok": "45 : 3 = 15.",
+   "chyba": "Řádky jsou tři a všechny stejné."
+  }
+ },
+ "P5_TAB_03": {
+  "kam": "Hledej číslici 7 zvlášť na místě jednotek a zvlášť na místě desítek.",
+  "svit": [
+   "od 1 do 120"
+  ],
+  "zkus": {
+   "otazka": "Kolik čísel od 1 do 50 má na místě jednotek číslici 3?",
+   "moznosti": [
+    "1",
+    "5",
+    "10"
+   ],
+   "spravna": 1,
+   "ok": "Jsou to 3, 13, 23, 33 a 43.",
+   "chyba": "V každé desítce je takové číslo jedno."
+  }
  }
 }

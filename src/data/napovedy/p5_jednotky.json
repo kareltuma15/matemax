@@ -1810,5 +1810,73 @@
    "ok": "2 metry jsou 200 centimetrů a 200 − 150 = 50.",
    "chyba": "Nejdřív převeď metry na centimetry."
   }
+ },
+ "P5_TAB_04": {
+  "kam": "Od každé mince má Pepa jen dvě. Tři stejné tedy vytáhnout nemůže.",
+  "svit": [
+   "tři mince"
+  ],
+  "zkus": {
+   "otazka": "Máš dvě dvoukoruny a jednu pětikorunu. Vytáhneš dvě mince. Která částka vyjít nemůže?",
+   "moznosti": [
+    "4",
+    "7",
+    "10"
+   ],
+   "spravna": 2,
+   "ok": "Na 10 korun bys potřeboval dvě pětikoruny.",
+   "chyba": "Vypiš si dvojice: 2 + 2 a 2 + 5."
+  }
+ },
+ "P5_VAZ_02": {
+  "kam": "Spočítej nejdřív, kolik stojí celý sáček a kolik rozinky v něm.",
+  "svit": [
+   "600 gramů směsi"
+  ],
+  "zkus": {
+   "otazka": "100 g sýra stojí 25 korun. Kolik stojí 300 g?",
+   "moznosti": [
+    "28 korun",
+    "50 korun",
+    "75 korun"
+   ],
+   "spravna": 2,
+   "ok": "3 · 25 = 75.",
+   "chyba": "300 g je třikrát 100 g."
+  }
+ },
+ "P5_VAZ_03": {
+  "kam": "Kolik knížek Ela nekoupila a kolik peněz by na ně potřebovala?",
+  "svit": [
+   "jen 4 knížky"
+  ],
+  "zkus": {
+   "otazka": "Na 5 lízátek ti chybí 4 koruny, po koupi 3 ti zbude 12. Kolik stojí 2 lízátka?",
+   "moznosti": [
+    "16 korun",
+    "8 korun",
+    "12 korun"
+   ],
+   "spravna": 0,
+   "ok": "12 korun máš a 4 ti chybějí.",
+   "chyba": "Sečti, co ti zbylo a co ti chybí."
+  }
+ },
+ "P5_VAZ_04": {
+  "kam": "Porovnej, jak to dopadlo s 8 jogurty minule a jak by to dopadlo dnes.",
+  "svit": [
+   "8 korun chybělo"
+  ],
+  "zkus": {
+   "otazka": "Minule ti zbyly 2 koruny, dnes by ti na totéž 4 chyběly. O kolik je nákup dražší?",
+   "moznosti": [
+    "o 2 koruny",
+    "o 6 korun",
+    "o 4 koruny"
+   ],
+   "spravna": 1,
+   "ok": "2 koruny už nezbudou a 4 ještě chybějí.",
+   "chyba": "Sečti, co zbylo a co chybí."
+  }
  }
 }

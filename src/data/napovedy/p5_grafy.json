@@ -107,5 +107,73 @@
    "ok": "15 + 25 = 40 a 60 − 40 = 20.",
    "chyba": "Od celku odečti oba známé sloupce."
   }
+ },
+ "P5_GRP_01": {
+  "kam": "Graf neukazuje, kolik lidí jede. Ukazuje jen změny na zastávkách.",
+  "svit": [
+   "nastoupilo a kolik vystoupilo"
+  ],
+  "zkus": {
+   "otazka": "Jede 9 lidí, 3 vystoupí a 5 nastoupí. Kolik jich jede?",
+   "moznosti": [
+    "17",
+    "7",
+    "11"
+   ],
+   "spravna": 2,
+   "ok": "9 − 3 + 5 = 11.",
+   "chyba": "Kdo vystoupí, ubude. Kdo nastoupí, přibude."
+  }
+ },
+ "P5_GRP_02": {
+  "kam": "Vyšší sloupec neznamená víc peněz v kasičce. Počítej měsíc po měsíci.",
+  "svit": [
+   "500 korun"
+  ],
+  "zkus": {
+   "otazka": "V kasičce je 200 korun. Vložíš 150 a vybereš 50. Kolik v ní je?",
+   "moznosti": [
+    "300 korun",
+    "400 korun",
+    "100 korun"
+   ],
+   "spravna": 0,
+   "ok": "200 + 150 − 50 = 300.",
+   "chyba": "Vložené peníze přičti, vybrané odečti."
+  }
+ },
+ "P5_GRP_03": {
+  "kam": "Sloupec neukazuje přesný počet. Která čísla se zaokrouhlí na 60?",
+  "svit": [
+   "zaokrouhlil na desítky"
+  ],
+  "zkus": {
+   "otazka": "Které největší číslo se zaokrouhlí na 30?",
+   "moznosti": [
+    "39",
+    "34",
+    "30"
+   ],
+   "spravna": 1,
+   "ok": "35 už se zaokrouhlí na 40.",
+   "chyba": "Podívej se, od které číslice se zaokrouhluje nahoru."
+  }
+ },
+ "P5_GRP_04": {
+  "kam": "Mezi 1. a 4. dnem jsou tři stejné kroky. Začni jimi.",
+  "svit": [
+   "každý den o stejný počet centimetrů"
+  ],
+  "zkus": {
+   "otazka": "Od 2. do 5. dne strom vyrostl o 15 cm, každý den stejně. Kolik za den?",
+   "moznosti": [
+    "3 cm",
+    "4 cm",
+    "5 cm"
+   ],
+   "spravna": 2,
+   "ok": "Jsou to 3 kroky a 15 : 3 = 5.",
+   "chyba": "Od 2. do 5. dne jsou tři kroky, ne čtyři."
+  }
  }
 }

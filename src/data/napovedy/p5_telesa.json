@@ -140,5 +140,56 @@
    "ok": "4 dole a 1 nahoře.",
    "chyba": "Nezapomeň na špičku."
   }
+ },
+ "P5_KOS_01": {
+  "kam": "Kolik teček zmizí, když slepíš dvě krychličky k sobě?",
+  "svit": [
+   "Slepené stěny"
+  ],
+  "zkus": {
+   "otazka": "Dvě krychličky s tečkou na každé stěně slepíš. Kolik teček je vidět?",
+   "moznosti": [
+    "10",
+    "12",
+    "11"
+   ],
+   "spravna": 0,
+   "ok": "2 · 6 − 2 = 10.",
+   "chyba": "Zmizí tečka na obou slepených stěnách."
+  }
+ },
+ "P5_KOS_02": {
+  "kam": "Dívej se postupně z každé strany. Ve výřezu jsou také stěny s tečkami.",
+  "svit": [
+   "ze všech stran i zespodu"
+  ],
+  "zkus": {
+   "otazka": "Kolik stěn má na povrchu krychle slepená z 8 krychliček na jedné straně?",
+   "moznosti": [
+    "8",
+    "4",
+    "2"
+   ],
+   "spravna": 1,
+   "ok": "Jsou to dvě řady po dvou.",
+   "chyba": "Představ si okno se dvěma řadami po dvou."
+  }
+ },
+ "P5_KOS_03": {
+  "kam": "Spočítej tečky na celé kostce a mysli na ty, které slepením zmizí.",
+  "svit": [
+   "na protějších stěnách"
+  ],
+  "zkus": {
+   "otazka": "Na jedné stěně hrací kostky je 5 teček. Kolik jich je na protější?",
+   "moznosti": [
+    "5",
+    "1",
+    "2"
+   ],
+   "spravna": 2,
+   "ok": "5 + 2 = 7.",
+   "chyba": "Součet protějších stěn je 7."
+  }
  }
 }

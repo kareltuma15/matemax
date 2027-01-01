@@ -688,5 +688,311 @@
    "ok": "8 − 3 = 5.",
    "chyba": "Na začátku byly stejné, liší se jen tím, kolik ubylo."
   }
+ },
+ "P5_VYM_01": {
+  "kam": "Nejdřív vyměň zlaté za stříbrné, teprve potom stříbrné za modré.",
+  "svit": [
+   "za 3 stříbrné dostaneš 5 modrých"
+  ],
+  "zkus": {
+   "otazka": "Za 2 bonbony dostaneš 3 žvýkačky. Kolik žvýkaček je za 8 bonbonů?",
+   "moznosti": [
+    "12",
+    "9",
+    "24"
+   ],
+   "spravna": 0,
+   "ok": "8 bonbonů jsou 4 dvojice a 4 · 3 = 12.",
+   "chyba": "Rozděl bonbony na dvojice."
+  }
+ },
+ "P5_VYM_02": {
+  "kam": "Vypiš si, kolik větrníků se dá koupit, a pod to, kolik indiánků.",
+  "svit": [
+   "stejný počet"
+  ],
+  "zkus": {
+   "otazka": "Rohlíky jsou po 4, housky po 6. Kolik nejméně jich koupíš, aby jich bylo stejně?",
+   "moznosti": [
+    "24 a 24",
+    "12 a 12",
+    "10 a 10"
+   ],
+   "spravna": 1,
+   "ok": "12 je první číslo, které je v obou řadách.",
+   "chyba": "Porovnej řady 4, 8, 12… a 6, 12, 18…"
+  }
+ },
+ "P5_VYM_03": {
+  "kam": "Počítej zvlášť prkna na dlouhé laťky a zvlášť prkna na krátké laťky.",
+  "svit": [
+   "buď 3 dlouhé laťky, nebo 8 krátkých laťek"
+  ],
+  "zkus": {
+   "otazka": "Z jednoho prkna jsou 3 police. Kolik prken potřebuješ na 7 polic?",
+   "moznosti": [
+    "2",
+    "7",
+    "3"
+   ],
+   "spravna": 2,
+   "ok": "Ze 2 prken je jen 6 polic, potřebuješ třetí.",
+   "chyba": "2 prkna dají 6 polic a jedna chybí."
+  }
+ },
+ "P5_ROS_01": {
+  "kam": "Načrtni si 4 sloupky v řadě a spočítej mezery mezi nimi.",
+  "svit": [
+   "první je na začátku a poslední na konci cesty"
+  ],
+  "zkus": {
+   "otazka": "V řadě stojí 8 stromů. Kolik je mezi nimi mezer?",
+   "moznosti": [
+    "8",
+    "7",
+    "9"
+   ],
+   "spravna": 1,
+   "ok": "Mezer je o jednu méně než stromů.",
+   "chyba": "Zkus to na třech stromech: mezery jsou dvě."
+  }
+ },
+ "P5_ROS_02": {
+  "kam": "Kolem dokola je to jiné než v řadě: za posledním keříkem je zase první.",
+  "svit": [
+   "v každém rohu"
+  ],
+  "zkus": {
+   "otazka": "Kolem kulatého stolu sedí 6 dětí. Kolik je mezi nimi mezer?",
+   "moznosti": [
+    "5",
+    "7",
+    "6"
+   ],
+   "spravna": 2,
+   "ok": "Kolem dokola je mezer stejně jako dětí.",
+   "chyba": "I mezi posledním a prvním dítětem je mezera."
+  }
+ },
+ "P5_ROS_03": {
+  "kam": "Na obrázku spočítej mezery mezi kuličkami na jedné straně.",
+  "svit": [
+   "po obvodu 27 kuliček"
+  ],
+  "zkus": {
+   "otazka": "Trojúhelník má po obvodu 12 kuliček. Kolik mezer je na jedné straně?",
+   "moznosti": [
+    "4",
+    "3",
+    "6"
+   ],
+   "spravna": 0,
+   "ok": "12 : 3 = 4 mezery.",
+   "chyba": "Kolem dokola je mezer stejně jako kuliček."
+  }
+ },
+ "P5_ROS_04": {
+  "kam": "Spoj jeden žlutý a jeden modrý proužek do dvojice.",
+  "svit": [
+   "pravidelně střídají"
+  ],
+  "zkus": {
+   "otazka": "Dvojice proužků měří 9 cm. Kolik celých dvojic je na 50 cm?",
+   "moznosti": [
+    "6",
+    "5",
+    "4"
+   ],
+   "spravna": 1,
+   "ok": "5 · 9 = 45 a další by se nevešla.",
+   "chyba": "Zkus násobky devíti: 45 ano, 54 už ne."
+  }
+ },
+ "P5_HRY_01": {
+  "kam": "O kolik bodů přijdeš, když místo správné odpovědi dáš špatnou?",
+  "svit": [
+   "2 body odečtou"
+  ],
+  "zkus": {
+   "otazka": "Za výhru jsou 3 body, za prohru se 1 odečte. Jaký je mezi nimi rozdíl?",
+   "moznosti": [
+    "4 body",
+    "2 body",
+    "3 body"
+   ],
+   "spravna": 0,
+   "ok": "Nedostaneš 3 body a ještě 1 ztratíš.",
+   "chyba": "Od plus 3 k minus 1 jsou to 3 a ještě 1."
+  }
+ },
+ "P5_HRY_02": {
+  "kam": "Začni tím, kolik bodů by bylo, kdyby měli všichni stejně.",
+  "svit": [
+   "právě 2 děti po 5 bodech"
+  ],
+  "zkus": {
+   "otazka": "5 dětí má po 2 nebo 3 bodech, dohromady 12. Kolik dětí má 3 body?",
+   "moznosti": [
+    "3",
+    "2",
+    "4"
+   ],
+   "spravna": 1,
+   "ok": "Samé dvojky dají 10, chybějí 2 body.",
+   "chyba": "5 · 2 = 10. Kolik bodů ještě chybí?"
+  }
+ },
+ "P5_HRY_03": {
+  "kam": "Nejdřív odečti zaplacené žetony, potom zjisti, kolik hráč dostal za výhry.",
+  "svit": [
+   "zaplatí 1 žeton"
+  ],
+  "zkus": {
+   "otazka": "Máš 10 žetonů, zaplatíš 4 a vyhraješ jednou 3 žetony. Kolik jich máš?",
+   "moznosti": [
+    "13",
+    "17",
+    "9"
+   ],
+   "spravna": 2,
+   "ok": "10 − 4 + 3 = 9.",
+   "chyba": "Zaplacené žetony ubudou, vyhrané přibudou."
+  }
+ },
+ "P5_DNY_01": {
+  "kam": "Porovnej, o kolik víc má Ela na začátku a o kolik víc si bere každý den.",
+  "svit": [
+   "stejný den"
+  ],
+  "zkus": {
+   "otazka": "Rozdíl je 60 korun a každý den se zmenší o 5. Za kolik dní zmizí?",
+   "moznosti": [
+    "55",
+    "12",
+    "65"
+   ],
+   "spravna": 1,
+   "ok": "60 : 5 = 12 dní.",
+   "chyba": "Kolikrát se 5 vejde do 60?"
+  }
+ },
+ "P5_DNY_02": {
+  "kam": "Zjisti, kolik je květin v každé skupině a kolikrát se zalévají za 4 dny.",
+  "svit": [
+   "polovina ze zbylých"
+  ],
+  "zkus": {
+   "otazka": "Pes dostane kost každý třetí den. Kolik kostí dostane za 12 dní?",
+   "moznosti": [
+    "3",
+    "36",
+    "4"
+   ],
+   "spravna": 2,
+   "ok": "12 : 3 = 4.",
+   "chyba": "Rozděl 12 dní na trojice."
+  }
+ },
+ "P5_DNY_03": {
+  "kam": "Postupuj den po dni: v noci krát 2, ráno odečti.",
+  "svit": [
+   "každou noc zdvojnásobí"
+  ],
+  "zkus": {
+   "otazka": "Večer je v kasičce 20 korun, ráno si vezmeš 10. Kolik zbude?",
+   "moznosti": [
+    "30",
+    "10",
+    "20"
+   ],
+   "spravna": 0,
+   "ok": "V noci se 20 zdvojnásobí na 40 a 40 − 10 = 30.",
+   "chyba": "Nezapomeň, že se peníze v noci zdvojnásobí."
+  }
+ },
+ "P5_SKU_01": {
+  "kam": "Označ si hráče písmeny A až E a vypisuj dvojice. Dvojice AB a BA je stejná hra.",
+  "svit": [
+   "s každým právě jednou"
+  ],
+  "zkus": {
+   "otazka": "Tři kamarádi si podají ruce, každý s každým. Kolik je to podání?",
+   "moznosti": [
+    "3",
+    "6",
+    "9"
+   ],
+   "spravna": 0,
+   "ok": "Jsou to dvojice AB, AC a BC.",
+   "chyba": "Podání ruky AB a BA je jen jedno."
+  }
+ },
+ "P5_SKU_02": {
+  "kam": "U velkých skupin si představ, kdo v nich chybí.",
+  "svit": [
+   "Sedm dětí"
+  ],
+  "zkus": {
+   "otazka": "Ze 4 dětí vybíráme trojice. Kolik je různých trojic?",
+   "moznosti": [
+    "12",
+    "4",
+    "3"
+   ],
+   "spravna": 1,
+   "ok": "V každé trojici chybí jedno ze 4 dětí.",
+   "chyba": "Kdo může ve trojici chybět?"
+  }
+ },
+ "P5_SKU_03": {
+  "kam": "Kolikrát je v součtu 12 + 10 + 9 započítané dítě, které chodí na všechny tři sporty?",
+  "svit": [
+   "Na všechny tři sporty"
+  ],
+  "zkus": {
+   "otazka": "Na šachy chodí 6 dětí, na karty 5, z toho 2 na obojí. Kolik dětí to je?",
+   "moznosti": [
+    "11",
+    "13",
+    "9"
+   ],
+   "spravna": 2,
+   "ok": "6 + 5 − 2 = 9.",
+   "chyba": "Dvě děti jsi v součtu 6 + 5 počítal dvakrát."
+  }
+ },
+ "P5_SKU_04": {
+  "kam": "Nakresli si patra: ředitelka, pod ní učitelé, pod nimi rodiče.",
+  "svit": [
+   "Zavolá 3 učitelům"
+  ],
+  "zkus": {
+   "otazka": "2 vedoucí mají každý 6 dětí. Kolik lidí je to dohromady?",
+   "moznosti": [
+    "14",
+    "12",
+    "8"
+   ],
+   "spravna": 0,
+   "ok": "2 · 6 = 12 dětí a k tomu 2 vedoucí.",
+   "chyba": "K dětem přičti ještě vedoucí."
+  }
+ },
+ "P5_VAZ_01": {
+  "kam": "Porovnej obě vážení. Co je ve druhém navíc?",
+  "svit": [
+   "tři malá závaží"
+  ],
+  "zkus": {
+   "otazka": "Hruška a jablko váží 300 g, hruška a dvě jablka 420 g. Kolik váží jablko?",
+   "moznosti": [
+    "180 g",
+    "120 g",
+    "60 g"
+   ],
+   "spravna": 1,
+   "ok": "Navíc je jedno jablko, 420 − 300 = 120.",
+   "chyba": "Odečti od sebe obě hmotnosti."
+  }
  }
 }

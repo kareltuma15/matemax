@@ -27573,6 +27573,1177 @@
       ],
       "cas_sekund": 210,
       "sm2_interval": 1
+    },
+    {
+      "id": "P5_DIA_01",
+      "trida": 5,
+      "tema": "p5_pocitani",
+      "podtema": "p5_retezec",
+      "obtiznost": 2,
+      "dovednost": "doplnit",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-dia-01.svg",
+        "width": 300,
+        "height": 68,
+        "alt": "Řetězec: 5, šipka krát K do prázdného kroužku, šipka plus K do kroužku s číslem 24"
+      },
+      "zadani": "Obě písmena K v diagramu znamenají stejné číslo. Všechny výpočty ve směru šipek jsou správné.",
+      "podulohy": [
+        {
+          "otazka": "Které číslo patří místo písmene K?",
+          "odpoved": "4"
+        },
+        {
+          "otazka": "Které číslo patří do prázdného kroužku?",
+          "odpoved": "20"
+        }
+      ],
+      "odpoved": "4 ; 20",
+      "reseni_kroky": [
+        "V prázdném kroužku je 5krát K. Potom se ještě jednou přičte K.",
+        "Číslo 24 je tedy 6krát K. K = 24 : 6 = 4.",
+        "V prázdném kroužku je 5 · 4 = 20. Zkouška: 20 + 4 = 24."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DIA_02",
+      "trida": 5,
+      "tema": "p5_pocitani",
+      "podtema": "p5_retezec",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-dia-02.svg",
+        "width": 240,
+        "height": 176,
+        "alt": "Čtyři kroužky do čtverce, vlevo nahoře 10. Horem krát N a minus 30, dolem plus N a plus 5, obě cesty končí vpravo dole"
+      },
+      "zadani": "Všechna písmena N v diagramu znamenají stejné číslo. Všechny výpočty ve směru šipek jsou správné, ať jdeš horem, nebo dolem.",
+      "podulohy": [
+        {
+          "otazka": "Které číslo patří místo písmene N?",
+          "odpoved": "5"
+        },
+        {
+          "otazka": "Které číslo je v pravém dolním kroužku?",
+          "odpoved": "20"
+        }
+      ],
+      "odpoved": "5 ; 20",
+      "reseni_kroky": [
+        "Horem vyjde 10krát N a od toho se odečte 30.",
+        "Dolem vyjde 10 + N a ještě 5, to je N a 15.",
+        "Obě cesty dají stejné číslo. 10krát N je proto o 30 + 15 = 45 větší než jedno N.",
+        "9krát N je tedy 45 a N = 45 : 9 = 5.",
+        "Vpravo dole je 10 · 5 − 30 = 20. Zkouška dolem: 10 + 5 + 5 = 20."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DIA_03",
+      "trida": 5,
+      "tema": "p5_pocitani",
+      "podtema": "p5_retezec",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-dia-03.svg",
+        "width": 300,
+        "height": 246,
+        "alt": "Tři řetězce šipek. První: 7, plus K, krát 3, minus K, konec 35. Druhý: 60, děleno K, plus 8, krát K, konec 84. Třetí: K, krát 4, minus 18, děleno 2, konec K"
+      },
+      "zadani": "V každém diagramu znamenají všechna písmena K stejné kladné číslo. Všechny výpočty ve směru šipek jsou správné. Ke každému diagramu přiřaď číslo, které patří místo písmene K (A–F).",
+      "prirazeni": {
+        "nabidka": [
+          "3",
+          "4",
+          "6",
+          "7",
+          "9",
+          "jiné číslo"
+        ],
+        "polozky": [
+          {
+            "text": "1. diagram",
+            "spravna": 3
+          },
+          {
+            "text": "2. diagram",
+            "spravna": 0
+          },
+          {
+            "text": "3. diagram",
+            "spravna": 4
+          }
+        ]
+      },
+      "odpoved": "1–D ; 2–A ; 3–E",
+      "reseni_kroky": [
+        "V 1. diagramu je třikrát 7 a třikrát K, potom se jedno K odečte. Zbude 21 a dvakrát K, to je 35. Dvakrát K je 35 − 21 = 14, K je 7. (D)",
+        "Ve 2. diagramu zkus K = 3: 60 : 3 = 20, 20 + 8 = 28, 28 · 3 = 84. Sedí. Kdyby bylo K větší, vyšlo by na konci víc než 84. (A)",
+        "Ve 3. diagramu je před posledním krokem dvakrát K. Čtyřikrát K bez 18 je dvakrát K, takže dvakrát K je 18 a K je 9. (E)"
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_ZAV_01",
+      "trida": 5,
+      "tema": "p5_pocitani",
+      "podtema": "poradi_operaci",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Do příkladu 6 · 8 − 4 : 2 doplňujeme vždy jen jednu dvojici závorek, například (6 · 8) − 4 : 2. Zkoušíme všechny možnosti.",
+      "podulohy": [
+        {
+          "otazka": "Jaký nejmenší výsledek může vyjít?",
+          "odpoved": "12"
+        },
+        {
+          "otazka": "Jaký největší výsledek může vyjít?",
+          "odpoved": "46"
+        },
+        {
+          "otazka": "Kolik různých výsledků můžeme dostat?",
+          "odpoved": "4"
+        }
+      ],
+      "odpoved": "12 ; 46 ; 4",
+      "reseni_kroky": [
+        "Některé závorky nic nezmění, třeba (6 · 8) − 4 : 2. Vyjde 48 − 2 = 46.",
+        "(6 · 8 − 4) : 2 je 44 : 2 = 22.",
+        "6 · (8 − 4) : 2 je 6 · 4 : 2 = 12.",
+        "6 · (8 − 4 : 2) je 6 · 6 = 36.",
+        "Nejmenší výsledek je 12, největší 46. Různé výsledky jsou 4: 12, 22, 36 a 46."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_TAB_01",
+      "trida": 5,
+      "tema": "p5_pocitani",
+      "podtema": "doplnit_cislo",
+      "obtiznost": 2,
+      "dovednost": "doplnit",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-tab-01.svg",
+        "width": 148,
+        "height": 148,
+        "alt": "Tabulka násobení: vlevo 5 a prázdné pole, nahoře dvě prázdná pole, uvnitř 15, 40, 24 a otazník"
+      },
+      "zadani": "V každém šedém poli tabulky je součin čísla vlevo ve stejném řádku a čísla nahoře ve stejném sloupci (viz obrázek).",
+      "podulohy": [
+        {
+          "otazka": "Které číslo patří do prázdného bílého pole vlevo?",
+          "odpoved": "8"
+        },
+        {
+          "otazka": "Které číslo patří místo otazníku?",
+          "odpoved": "64"
+        }
+      ],
+      "odpoved": "8 ; 64",
+      "reseni_kroky": [
+        "Nahoře nad číslem 15 je číslo 15 : 5 = 3.",
+        "V druhém řádku je 24. Vlevo je tedy 24 : 3 = 8.",
+        "Nahoře nad číslem 40 je 40 : 5 = 8.",
+        "Místo otazníku patří 8 · 8 = 64."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_TAB_02",
+      "trida": 5,
+      "tema": "p5_pocitani",
+      "podtema": "doplnit_cislo",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-tab-02.svg",
+        "width": 148,
+        "height": 148,
+        "alt": "Tabulka 3 krát 3: v horním řádku 5, prázdné pole a 9, v prostředním řádku vlevo 10, ostatní pole prázdná"
+      },
+      "zadani": "Tabulka má obsahovat všechna celá čísla od 2 do 10, každé právě jednou. Součet v každém řádku i v každém sloupci má být stejný. Tři čísla už jsou doplněná (viz obrázek).",
+      "podulohy": [
+        {
+          "otazka": "Jaký je součet čísel v jednom řádku?",
+          "odpoved": "18"
+        },
+        {
+          "otazka": "Které číslo patří do prostředního pole?",
+          "odpoved": "6"
+        },
+        {
+          "otazka": "Které číslo patří do pravého dolního pole?",
+          "odpoved": "7"
+        }
+      ],
+      "odpoved": "18 ; 6 ; 7",
+      "reseni_kroky": [
+        "Součet všech čísel od 2 do 10 je 54. Jsou ve třech řádcích, v jednom řádku je 54 : 3 = 18.",
+        "V horním řádku chybí 18 − 5 − 9 = 4. V levém sloupci chybí 18 − 5 − 10 = 3.",
+        "Zbývají čísla 2, 6, 7 a 8. V prostředním řádku chybí dohromady 18 − 10 = 8, to jsou 2 a 6.",
+        "V prostředním sloupci je nahoře 4, zbývá tam 18 − 4 = 14, to jsou 6 a 8. Doprostřed tedy patří 6.",
+        "V dolním řádku je 3 a 8, vpravo dole je 18 − 3 − 8 = 7."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_TAB_03",
+      "trida": 5,
+      "tema": "p5_pocitani",
+      "podtema": "p5_logika",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Stránky knihy jsou očíslované od 1 do 120.",
+      "podulohy": [
+        {
+          "otazka": "Kolikrát je v číslech stránek napsaná číslice 7?",
+          "odpoved": "22"
+        },
+        {
+          "otazka": "Kolik číslic je v číslech všech stránek dohromady?",
+          "odpoved": "252"
+        }
+      ],
+      "odpoved": "22 ; 252",
+      "reseni_kroky": [
+        "Na místě jednotek je 7 v číslech 7, 17, 27 a tak dál až 117. Je jich 12.",
+        "Na místě desítek je 7 v číslech 70 až 79. Je jich 10. Dohromady je číslice 7 napsaná 12 + 10 = 22krát.",
+        "Jednociferných čísel je 9, dvojciferných 90 a trojciferných od 100 do 120 je 21.",
+        "Dvojciferná čísla mají 90 · 2 = 180 číslic, trojciferná 21 · 3 = 63 číslic. Celkem je to 9 + 180 + 63 = 252."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_TAB_04",
+      "trida": 5,
+      "tema": "p5_jednotky",
+      "podtema": "p5_mince",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Pepa má v kapse dvě dvoukoruny, dvě pětikoruny a dvě desetikoruny. Poslepu vytáhne tři mince a sečte je.",
+      "podulohy": [
+        {
+          "otazka": "Kolik korun může vytáhnout nejméně?",
+          "odpoved": "9"
+        },
+        {
+          "otazka": "Kolik korun může vytáhnout nejvíce?",
+          "odpoved": "25"
+        },
+        {
+          "otazka": "Kolik různých částek může dostat?",
+          "odpoved": "7"
+        }
+      ],
+      "odpoved": "9 ; 25 ; 7",
+      "reseni_kroky": [
+        "Nejméně: dvě dvoukoruny a pětikoruna, 2 + 2 + 5 = 9.",
+        "Nejvíce: dvě desetikoruny a pětikoruna, 10 + 10 + 5 = 25.",
+        "Vypiš všechny trojice podle toho, kolik je v nich dvoukorun. Se dvěma: 2 + 2 + 5 = 9 a 2 + 2 + 10 = 14.",
+        "S jednou: 2 + 5 + 5 = 12, 2 + 5 + 10 = 17 a 2 + 10 + 10 = 22.",
+        "Bez dvoukoruny: 5 + 5 + 10 = 20 a 5 + 10 + 10 = 25. Částek je celkem 7."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_VAZ_02",
+      "trida": 5,
+      "tema": "p5_jednotky",
+      "podtema": "p5_ceny",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "V obchodě míchají rozinky a ořechy. 100 gramů rozinek stojí 12 korun a 100 gramů hotové směsi 22 korun. V sáčku je 600 gramů směsi, z toho 200 gramů rozinek. Cena směsi závisí jen na ceně rozinek a ořechů. Kolik korun stojí 100 gramů ořechů?",
+      "odpoved": "27",
+      "reseni_kroky": [
+        "Sáček se 600 gramy směsi stojí 6 · 22 = 132 korun.",
+        "Je v něm 200 gramů rozinek, ty stojí 2 · 12 = 24 korun.",
+        "Ořechů je 600 − 200 = 400 gramů a stojí 132 − 24 = 108 korun.",
+        "100 gramů ořechů stojí 108 : 4 = 27 korun."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_VAZ_03",
+      "trida": 5,
+      "tema": "p5_jednotky",
+      "podtema": "p5_ceny",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "K nákupu 7 stejných knížek chybělo Ele 60 korun. Koupila proto jen 4 knížky a zbylo jí 150 korun.",
+      "podulohy": [
+        {
+          "otazka": "Kolik korun stojí jedna knížka?",
+          "odpoved": "70",
+          "jednotka": "Kč"
+        },
+        {
+          "otazka": "Kolik korun měla Ela před nákupem?",
+          "odpoved": "430",
+          "jednotka": "Kč"
+        }
+      ],
+      "odpoved": "70 ; 430",
+      "reseni_kroky": [
+        "Na 3 další knížky by Ela potřebovala těch 150 korun a ještě 60 korun, které jí chyběly.",
+        "3 knížky stojí 150 + 60 = 210 korun, jedna 210 : 3 = 70 korun.",
+        "Za 4 knížky zaplatila 4 · 70 = 280 korun a zbylo jí 150. Měla 280 + 150 = 430 korun.",
+        "Zkouška: 7 · 70 − 60 = 430."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_VAZ_04",
+      "trida": 5,
+      "tema": "p5_jednotky",
+      "podtema": "p5_ceny",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Tereza chodí každý týden nakupovat se stejnou částkou. Minule koupila 8 jogurtů a zbylo jí 16 korun. Jogurty pak podražily a na 8 kusů by jí dnes 8 korun chybělo. Koupila jich proto 7 a zbylo jí 12 korun.",
+      "podulohy": [
+        {
+          "otazka": "O kolik korun podražil jeden jogurt?",
+          "odpoved": "3",
+          "jednotka": "Kč"
+        },
+        {
+          "otazka": "Kolik korun stojí jeden jogurt dnes?",
+          "odpoved": "20",
+          "jednotka": "Kč"
+        },
+        {
+          "otazka": "S kolika korunami chodí Tereza nakupovat?",
+          "odpoved": "152",
+          "jednotka": "Kč"
+        }
+      ],
+      "odpoved": "3 ; 20 ; 152",
+      "reseni_kroky": [
+        "8 jogurtů je dnes dražších o 16 + 8 = 24 korun. Jeden podražil o 24 : 8 = 3 koruny.",
+        "Na osmý jogurt dnes měla 12 korun a 8 jí chybělo. Jeden jogurt stojí 12 + 8 = 20 korun.",
+        "Za 7 jogurtů zaplatila 7 · 20 = 140 korun a zbylo jí 12. Chodí tedy se 140 + 12 = 152 korunami.",
+        "Zkouška: minule stál jogurt 17 korun a 8 · 17 + 16 = 152."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_VYM_01",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_logika",
+      "obtiznost": 2,
+      "dovednost": "logika",
+      "zadani": "Na burze se vyměňují kartičky jen podle dvou pravidel: za 1 zlatou kartičku dostaneš 4 stříbrné a za 3 stříbrné dostaneš 5 modrých. Máš jen zlaté kartičky.",
+      "podulohy": [
+        {
+          "otazka": "Kolik modrých kartiček můžeš získat za 3 zlaté?",
+          "odpoved": "20"
+        },
+        {
+          "otazka": "Kolik nejméně zlatých kartiček potřebuješ, abys získal 30 modrých?",
+          "odpoved": "5"
+        }
+      ],
+      "odpoved": "20 ; 5",
+      "reseni_kroky": [
+        "Za 3 zlaté je 3 · 4 = 12 stříbrných. To jsou 4 trojice, protože 12 : 3 = 4.",
+        "Za 4 trojice je 4 · 5 = 20 modrých.",
+        "Na 30 modrých potřebuješ 30 : 5 = 6 trojic, to je 6 · 3 = 18 stříbrných.",
+        "4 zlaté dají jen 16 stříbrných, to nestačí. 5 zlatých jich dá 20, potřebuješ tedy 5 zlatých."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_VYM_02",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_logika",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "V cukrárně prodávají větrníky jen po 2 kusech za 70 korun a indiánky jen po 3 kusech za 90 korun. Adam koupil stejný počet větrníků a indiánků. Kolik korun nejméně zaplatil?",
+      "moznosti": [
+        "160 korun",
+        "320 korun",
+        "480 korun",
+        "390 korun",
+        "jinou částku"
+      ],
+      "spravna": 3,
+      "odpoved": "390 korun",
+      "reseni_kroky": [
+        "Větrníků může být 2, 4, 6, 8… Indiánků může být 3, 6, 9… První stejný počet je 6.",
+        "6 větrníků jsou 3 balení, 3 · 70 = 210 korun.",
+        "6 indiánků jsou 2 balení, 2 · 90 = 180 korun.",
+        "Dohromady je to 210 + 180 = 390 korun. Správně je D)."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_VYM_03",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_logika",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Truhlář nařeže z jednoho prkna buď 3 dlouhé laťky, nebo 8 krátkých laťek. Na jeden rámeček potřebuje 2 dlouhé a 2 krátké laťky.",
+      "podulohy": [
+        {
+          "otazka": "Kolik nejméně prken potřebuje na 6 rámečků?",
+          "odpoved": "6"
+        },
+        {
+          "otazka": "Kolik nejvíce rámečků může vyrobit z 10 prken?",
+          "odpoved": "10"
+        },
+        {
+          "otazka": "Kolik laťek mu přitom z těch 10 prken dohromady zbude?",
+          "odpoved": "5"
+        }
+      ],
+      "odpoved": "6 ; 10 ; 5",
+      "reseni_kroky": [
+        "Na 6 rámečků je potřeba 12 dlouhých a 12 krátkých laťek. Dlouhé jsou ze 4 prken, krátké ze 2 prken, protože z jednoho jich je jen 8. Dohromady 4 + 2 = 6 prken.",
+        "Z 10 prken zkus 10 rámečků. Potřebují 20 dlouhých laťek, to je 7 prken, a 20 krátkých, to jsou 3 prkna. 7 + 3 = 10, vyjde to přesně.",
+        "11 rámečků potřebuje 22 dlouhých, to je 8 prken, a 22 krátkých, to jsou 3 prkna. To už je 11 prken.",
+        "Truhlář tedy vyrobí nejvíce 10 rámečků.",
+        "Zbude mu 7 · 3 − 20 = 1 dlouhá a 3 · 8 − 20 = 4 krátké laťky, dohromady 5."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_ROS_01",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_logika",
+      "obtiznost": 2,
+      "dovednost": "logika",
+      "zadani": "Cesta je dlouhá 60 metrů. Po její levé straně stojí sloupky po 5 metrech, první je na začátku a poslední na konci cesty. Po pravé straně stojí 11 sloupků ve stejných rozestupech, také od začátku až do konce.",
+      "podulohy": [
+        {
+          "otazka": "Kolik sloupků stojí po levé straně?",
+          "odpoved": "13"
+        },
+        {
+          "otazka": "Kolik metrů je mezi dvěma sousedními sloupky po pravé straně?",
+          "odpoved": "6",
+          "jednotka": "m"
+        }
+      ],
+      "odpoved": "13 ; 6",
+      "reseni_kroky": [
+        "Vlevo je 60 : 5 = 12 mezer. Sloupků je o jeden víc než mezer, tedy 12 + 1 = 13.",
+        "Vpravo je 11 sloupků, mezer mezi nimi je 11 − 1 = 10.",
+        "Jedna mezera měří 60 : 10 = 6 metrů."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_ROS_02",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_logika",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Záhon má tvar obdélníku se stranami 6 metrů a 4 metry. Po celém jeho obvodu rostou keříky ve stejných rozestupech 50 centimetrů. Jeden keřík je i v každém rohu.",
+      "podulohy": [
+        {
+          "otazka": "Kolik keříků roste podél jedné delší strany i s oběma rohy?",
+          "odpoved": "13"
+        },
+        {
+          "otazka": "Kolik keříků roste po celém obvodu záhonu?",
+          "odpoved": "40"
+        },
+        {
+          "otazka": "Stejný počet keříků se stejnými rozestupy je kolem čtvercového záhonu. Kolik metrů měří jeho strana?",
+          "odpoved": "5",
+          "jednotka": "m"
+        }
+      ],
+      "odpoved": "13 ; 40 ; 5",
+      "reseni_kroky": [
+        "Na jeden metr se vejdou 2 rozestupy. Na delší straně je 6 · 2 = 12 rozestupů a o jeden keřík víc, tedy 13.",
+        "Obvod záhonu je 2 · 6 + 2 · 4 = 20 metrů, to je 20 · 2 = 40 rozestupů.",
+        "Kolem dokola je keříků stejně jako rozestupů, tedy 40. Keříky v rozích patří ke dvěma stranám, proto je nesmíš počítat dvakrát.",
+        "Čtvercový záhon má také obvod 20 metrů, jeho strana měří 20 : 4 = 5 metrů."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_ROS_03",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_logika",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-ros-03.svg",
+        "width": 130,
+        "height": 114,
+        "alt": "Trojúhelník z deseti kuliček ve čtyřech řadách"
+      },
+      "zadani": "Z kuliček skládáme trojúhelníky se třemi stejnými stranami. V trojúhelníku na obrázku je po obvodu 9 kuliček a celkem je v něm 10 kuliček. Větší trojúhelník složený stejným způsobem má po obvodu 27 kuliček.",
+      "podulohy": [
+        {
+          "otazka": "Kolik kuliček má větší trojúhelník na jedné straně i s oběma rohy?",
+          "odpoved": "10"
+        },
+        {
+          "otazka": "Kolik kuliček je ve větším trojúhelníku celkem?",
+          "odpoved": "55"
+        }
+      ],
+      "odpoved": "10 ; 55",
+      "reseni_kroky": [
+        "Kolem dokola je kuliček stejně jako mezer. Na jedné straně je 27 : 3 = 9 mezer.",
+        "Kuliček na jedné straně je o jednu víc, 9 + 1 = 10.",
+        "Trojúhelník má 10 řad, v první je 1 kulička a v každé další o jednu víc.",
+        "Celkem je to 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 + 10 = 55 kuliček."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_ROS_04",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_logika",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-ros-04.svg",
+        "width": 300,
+        "height": 74,
+        "alt": "Páska se střídajícími se žlutými proužky dlouhými 7 cm a modrými dlouhými 5 cm, začíná žlutým"
+      },
+      "zadani": "Na lepicí pásce se pravidelně střídají žluté proužky dlouhé 7 cm a modré proužky dlouhé 5 cm. Na volném konci začíná žlutý proužek. Od volného konce jsme odstřihli 100 cm pásky.",
+      "podulohy": [
+        {
+          "otazka": "Kolik celých modrých proužků je na odstřižené části?",
+          "odpoved": "8"
+        },
+        {
+          "otazka": "Kolik centimetrů měří první necelý proužek na zbylé pásce?",
+          "odpoved": "3",
+          "jednotka": "cm"
+        }
+      ],
+      "odpoved": "8 ; 3",
+      "reseni_kroky": [
+        "Žlutý a modrý proužek měří dohromady 7 + 5 = 12 cm.",
+        "Do 100 cm se vejde 8 takových dvojic, 8 · 12 = 96 cm. Je v nich 8 modrých proužků.",
+        "Do 100 cm zbývají 100 − 96 = 4 cm, ty jsou z dalšího žlutého proužku.",
+        "Na zbylé pásce z něj zůstaly 7 − 4 = 3 cm."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_HRY_01",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_logika",
+      "obtiznost": 2,
+      "dovednost": "logika",
+      "zadani": "V kvízu je 10 otázek. Za správnou odpověď se přičte 5 bodů, za špatnou se 2 body odečtou. Jana i Tonda odpověděli na všech 10 otázek.",
+      "podulohy": [
+        {
+          "otazka": "Jana měla 8 odpovědí správně. Kolik získala bodů?",
+          "odpoved": "36"
+        },
+        {
+          "otazka": "Tonda získal 29 bodů. Kolik odpovědí měl správně?",
+          "odpoved": "7"
+        }
+      ],
+      "odpoved": "36 ; 7",
+      "reseni_kroky": [
+        "Jana má za správné odpovědi 8 · 5 = 40 bodů, za 2 špatné se odečtou 2 · 2 = 4 body. Získala 40 − 4 = 36 bodů.",
+        "Kdo má všechno správně, získá 10 · 5 = 50 bodů. Každá špatná odpověď ho připraví o 5 bodů a ještě o 2 body, tedy o 7.",
+        "Tondovi chybí do 50 bodů 50 − 29 = 21 bodů. Špatné odpovědi měl 21 : 7 = 3.",
+        "Správně měl 10 − 3 = 7 odpovědí."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_HRY_02",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_logika",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Soutěž měla dvě kola a hrálo ji družstvo 8 dětí. V každém kole získalo každé dítě 5, 6, nebo 7 bodů. V prvním kole získaly právě 2 děti po 5 bodech a celé družstvo mělo 50 bodů. Ve druhém kole mělo družstvo 54 bodů.",
+      "podulohy": [
+        {
+          "otazka": "Kolik dětí získalo v prvním kole 7 bodů?",
+          "odpoved": "4"
+        },
+        {
+          "otazka": "Kolik nejvíce dětí mohlo získat ve druhém kole 6 bodů?",
+          "odpoved": "2"
+        }
+      ],
+      "odpoved": "4 ; 2",
+      "reseni_kroky": [
+        "V prvním kole mají 2 děti dohromady 10 bodů. Na zbylých 6 dětí připadá 50 − 10 = 40 bodů.",
+        "Kdyby všech 6 dětí mělo po 6 bodech, bylo by to 6 · 6 = 36 bodů. Chybějí 4 body, proto 4 děti mají o bod víc, tedy 7.",
+        "Ve druhém kole by samé sedmičky daly 8 · 7 = 56 bodů. Družstvo má o 2 body méně.",
+        "Ty 2 body chybějí buď jednomu dítěti s 5 body, nebo 2 dětem s 6 body. Po 6 bodech tedy mohly mít nejvíce 2 děti."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_HRY_03",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_logika",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Hra má 8 kol a každý hráč začíná s 12 žetony. V každém kole hráč buď zaplatí 1 žeton a hraje, nebo kolo vynechá a neplatí nic. Kdo kolo vyhraje, dostane 3 žetony. Kdo prohraje, nedostane nic.",
+      "podulohy": [
+        {
+          "otazka": "Kolik nejvíce žetonů může mít hráč na konci hry?",
+          "odpoved": "28"
+        },
+        {
+          "otazka": "Filip hrál ve všech kolech a skončil s 19 žetony. Kolik kol vyhrál?",
+          "odpoved": "5"
+        },
+        {
+          "otazka": "Ela 2 kola vynechala a skončila s 12 žetony. Kolik kol vyhrála?",
+          "odpoved": "2"
+        }
+      ],
+      "odpoved": "28 ; 5 ; 2",
+      "reseni_kroky": [
+        "Za vyhrané kolo hráč získá 3 − 1 = 2 žetony. Když vyhraje všech 8 kol, má 12 + 8 · 2 = 28 žetonů.",
+        "Filip zaplatil 8 žetonů, zbyly mu 12 − 8 = 4. Na výhrách dostal 19 − 4 = 15 žetonů, to je 15 : 3 = 5 vyhraných kol.",
+        "Ela hrála 6 kol, zbylo jí 12 − 6 = 6 žetonů. Na výhrách dostala 12 − 6 = 6 žetonů, to jsou 6 : 3 = 2 vyhraná kola."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DNY_01",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_logika",
+      "obtiznost": 2,
+      "dovednost": "logika",
+      "zadani": "Ela má v kasičce 900 korun a každý den si vezme 40 korun. Ota má v kasičce 700 korun a každý den si vezme 30 korun. Začali ve stejný den.",
+      "podulohy": [
+        {
+          "otazka": "Kolik korun bude mít Ela v kasičce po 10 dnech?",
+          "odpoved": "500",
+          "jednotka": "Kč"
+        },
+        {
+          "otazka": "Po kolika dnech budou mít v kasičkách stejně?",
+          "odpoved": "20"
+        }
+      ],
+      "odpoved": "500 ; 20",
+      "reseni_kroky": [
+        "Ela si za 10 dní vezme 10 · 40 = 400 korun, zbude jí 900 − 400 = 500 korun.",
+        "Na začátku má Ela o 900 − 700 = 200 korun víc než Ota.",
+        "Každý den se rozdíl zmenší o 40 − 30 = 10 korun.",
+        "Stejně budou mít po 200 : 10 = 20 dnech. Zkouška: 900 − 20 · 40 = 100 a 700 − 20 · 30 = 100."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DNY_02",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_tempo",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Na školní chodbě je 24 květin. Třetina z nich se zalévá každý den, polovina ze zbylých květin každý druhý den a ostatní každý čtvrtý den. Každá květina dostane vždy jednu sklenici vody. První den se zalévaly všechny.",
+      "podulohy": [
+        {
+          "otazka": "Kolik sklenic vody se spotřebuje za první 4 dny?",
+          "odpoved": "56"
+        },
+        {
+          "otazka": "Kolik sklenic vody se spotřebuje za prvních 20 dní?",
+          "odpoved": "280"
+        }
+      ],
+      "odpoved": "56 ; 280",
+      "reseni_kroky": [
+        "Každý den se zalévá 24 : 3 = 8 květin. Zbývá 16, polovina z nich je 8 a ostatních je také 8.",
+        "Za 4 dny dostane květina z první skupiny 4 sklenice, z druhé 2 sklenice a ze třetí 1 sklenici.",
+        "Skupiny spotřebují 8 · 4 = 32, 8 · 2 = 16 a 8 · 1 = 8 sklenic, dohromady 32 + 16 + 8 = 56 sklenic.",
+        "Po 4 dnech se všechno opakuje. Ve 20 dnech je 20 : 4 = 5 takových čtveřic, tedy 5 · 56 = 280 sklenic."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DNY_03",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_logika",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Kouzelná kasička každou noc zdvojnásobí peníze, které v ní jsou. Míša si z ní každé ráno vezme stejnou částku a nic do ní nepřidává. V pondělí večer bylo v kasičce 50 korun, v úterý večer 70 korun.",
+      "podulohy": [
+        {
+          "otazka": "Kolik korun si Míša bere každé ráno?",
+          "odpoved": "30",
+          "jednotka": "Kč"
+        },
+        {
+          "otazka": "Kolik korun bude v kasičce ve čtvrtek večer?",
+          "odpoved": "190",
+          "jednotka": "Kč"
+        },
+        {
+          "otazka": "Kolik korun by si Míša musel brát každé ráno, aby v kasičce bylo každý večer 50 korun?",
+          "odpoved": "50",
+          "jednotka": "Kč"
+        }
+      ],
+      "odpoved": "30 ; 190 ; 50",
+      "reseni_kroky": [
+        "Z 50 korun je po noci 2 · 50 = 100 korun. V úterý večer jich zbylo 70, Míša si vzal 100 − 70 = 30 korun.",
+        "Ve středu večer je v kasičce 2 · 70 − 30 = 110 korun.",
+        "Ve čtvrtek večer je v ní 2 · 110 − 30 = 190 korun.",
+        "Aby zůstalo každý večer 50 korun, musí si brát to, co přes noc přibylo. Přibude 50 korun, bral by si tedy 50 korun."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SKU_01",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_logika",
+      "obtiznost": 2,
+      "dovednost": "logika",
+      "zadani": "Pět kamarádů hraje piškvorky. Každý si zahraje s každým právě jednou.",
+      "podulohy": [
+        {
+          "otazka": "Kolik her se odehraje?",
+          "odpoved": "10"
+        },
+        {
+          "otazka": "Potom přijde šestý kamarád a také si zahraje s každým. Kolik her přibude?",
+          "odpoved": "5"
+        }
+      ],
+      "odpoved": "10 ; 5",
+      "reseni_kroky": [
+        "První hráč odehraje 4 hry. Druhý hraje ještě se 3 dalšími, třetí se 2 a čtvrtý s posledním.",
+        "Dohromady je to 4 + 3 + 2 + 1 = 10 her.",
+        "Šestý kamarád hraje s každým z pěti, přibude 5 her."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SKU_02",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_logika",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Sedm dětí chce jezdit na lodičkách. Zkoumají, jaké skupiny mohou vytvořit.",
+      "podulohy": [
+        {
+          "otazka": "Kolik různých dvojic mohou vytvořit?",
+          "odpoved": "21"
+        },
+        {
+          "otazka": "Kolik různých šestičlenných skupin mohou vytvořit?",
+          "odpoved": "7"
+        },
+        {
+          "otazka": "Kolik různých pětičlenných skupin mohou vytvořit?",
+          "odpoved": "21"
+        }
+      ],
+      "odpoved": "21 ; 7 ; 21",
+      "reseni_kroky": [
+        "První dítě tvoří dvojici se 6 dalšími, druhé ještě s 5 a tak dál. Dvojic je 6 + 5 + 4 + 3 + 2 + 1 = 21.",
+        "Ve skupině šesti dětí vždy jedno chybí. Chybět může kterékoli ze 7 dětí, skupin je tedy 7.",
+        "Ve skupině pěti dětí chybí dvojice dětí. Pětičlenných skupin je proto stejně jako dvojic, tedy 21."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SKU_03",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_logika",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Ve sportovním klubu se cvičí atletika, plavání a florbal. Každé dítě z klubu chodí aspoň na jeden z těchto sportů. Na atletiku chodí 12 dětí, na plavání 10 dětí a na florbal 9 dětí. Na všechny tři sporty chodí 2 děti a právě na dva sporty 5 dětí.",
+      "podulohy": [
+        {
+          "otazka": "Kolik dětí chodí jen na jeden sport?",
+          "odpoved": "15"
+        },
+        {
+          "otazka": "Kolik dětí je v klubu?",
+          "odpoved": "22"
+        }
+      ],
+      "odpoved": "15 ; 22",
+      "reseni_kroky": [
+        "Když sečteš 12 + 10 + 9 = 31, počítáš některé děti víckrát.",
+        "2 děti jsou v součtu třikrát, to je 2 · 3 = 6. Dalších 5 dětí je v součtu dvakrát, to je 5 · 2 = 10.",
+        "Jen na jeden sport chodí 31 − 6 − 10 = 15 dětí.",
+        "V klubu je 15 + 5 + 2 = 22 dětí."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_SKU_04",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_logika",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Paní ředitelka telefonuje, že se ruší výlet. Zavolá 3 učitelům. Každý z nich zavolá 4 rodičům a každý z těchto rodičů zavolá dalším 5 rodičům. Nikdo nedostane zprávu dvakrát.",
+      "podulohy": [
+        {
+          "otazka": "Kolik lidí zprávu dostalo?",
+          "odpoved": "75"
+        },
+        {
+          "otazka": "Kolik lidí někomu telefonovalo?",
+          "odpoved": "16"
+        }
+      ],
+      "odpoved": "75 ; 16",
+      "reseni_kroky": [
+        "Učitelé jsou 3. Od nich se zprávu dozví 3 · 4 = 12 rodičů.",
+        "Každý z 12 rodičů zavolá 5 dalším, to je 12 · 5 = 60 rodičů.",
+        "Zprávu dostalo 3 + 12 + 60 = 75 lidí. Paní ředitelku nepočítej, ta ji poslala.",
+        "Telefonovala ředitelka, 3 učitelé a 12 rodičů, dohromady 1 + 3 + 12 = 16 lidí."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_VAZ_01",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_hmotnosti",
+      "obtiznost": 2,
+      "dovednost": "vek_hmotnost",
+      "zadani": "Jedno velké a jedno malé závaží váží dohromady 90 gramů. Jedno velké a tři malá závaží váží dohromady 130 gramů. Všechna malá závaží jsou stejná.",
+      "podulohy": [
+        {
+          "otazka": "Kolik gramů váží jedno malé závaží?",
+          "odpoved": "20",
+          "jednotka": "g"
+        },
+        {
+          "otazka": "Kolik gramů váží jedno velké závaží?",
+          "odpoved": "70",
+          "jednotka": "g"
+        }
+      ],
+      "odpoved": "20 ; 70",
+      "reseni_kroky": [
+        "Ve druhém případě jsou navíc 2 malá závaží a hmotnost je větší o 130 − 90 = 40 gramů.",
+        "Jedno malé závaží váží 40 : 2 = 20 gramů.",
+        "Velké závaží váží 90 − 20 = 70 gramů. Zkouška: 70 + 3 · 20 = 130."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_GRP_01",
+      "trida": 5,
+      "tema": "p5_grafy",
+      "podtema": "p5_sloupcovy",
+      "obtiznost": 2,
+      "dovednost": "cteni",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-grp-01.svg",
+        "width": 296,
+        "height": 240,
+        "alt": "Sloupcový graf: kolik lidí na čtyřech zastávkách nastoupilo a kolik vystoupilo"
+      },
+      "zadani": "Autobus vyjel z 1. zastávky. Graf ukazuje, kolik lidí na každé zastávce nastoupilo a kolik vystoupilo. Řidiče nepočítáme.",
+      "podulohy": [
+        {
+          "otazka": "Kolik lidí jelo v autobuse po odjezdu z 2. zastávky?",
+          "odpoved": "16"
+        },
+        {
+          "otazka": "Kolik nejvíce lidí jelo v autobuse najednou?",
+          "odpoved": "20"
+        },
+        {
+          "otazka": "Kolik lidí zůstalo v autobuse po odjezdu ze 4. zastávky?",
+          "odpoved": "10"
+        }
+      ],
+      "odpoved": "16 ; 20 ; 10",
+      "reseni_kroky": [
+        "Z 1. zastávky odjelo 14 lidí. Na 2. zastávce 4 vystoupili a 6 nastoupilo, jelo tedy 14 − 4 + 6 = 16 lidí.",
+        "Na 3. zastávce 6 lidí vystoupilo a 10 nastoupilo, 16 − 6 + 10 = 20 lidí. To je nejvíc.",
+        "Na 4. zastávce jich 12 vystoupilo a 2 nastoupili, 20 − 12 + 2 = 10 lidí."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_GRP_02",
+      "trida": 5,
+      "tema": "p5_grafy",
+      "podtema": "p5_tvrzeni",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-grp-02.svg",
+        "width": 296,
+        "height": 240,
+        "alt": "Sloupcový graf: kolik korun Kuba od ledna do dubna vložil do kasičky a kolik z ní vybral"
+      },
+      "zadani": "Kuba měl 1. ledna v kasičce 500 korun. Graf ukazuje, kolik korun v jednotlivých měsících do kasičky vložil a kolik z ní vybral. Rozhodni o každém tvrzení, zda je pravdivé.",
+      "tvrzeni": [
+        {
+          "text": "Na konci ledna měl Kuba v kasičce 700 korun.",
+          "pravda": true
+        },
+        {
+          "text": "Nejvíce peněz měl v kasičce na konci března.",
+          "pravda": true
+        },
+        {
+          "text": "Na konci dubna měl v kasičce o 300 korun více než 1. ledna.",
+          "pravda": false
+        }
+      ],
+      "odpoved": "A ; A ; N",
+      "reseni_kroky": [
+        "V lednu Kuba vložil 300 korun a vybral 100 korun, měl tedy 500 + 300 − 100 = 700 korun. První tvrzení platí.",
+        "V únoru 700 + 200 − 250 = 650 korun, v březnu 650 + 400 − 150 = 900 korun, v dubnu 900 + 100 − 300 = 700 korun. Nejvíc je to na konci března. Druhé tvrzení platí.",
+        "Na konci dubna měl 700 korun, to je o 700 − 500 = 200 korun více než na začátku. Třetí tvrzení neplatí."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_GRP_03",
+      "trida": 5,
+      "tema": "p5_grafy",
+      "podtema": "p5_sloupcovy",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-grp-03.svg",
+        "width": 296,
+        "height": 216,
+        "alt": "Sloupcový graf zaokrouhleného počtu samolepek: pondělí 40, úterý 60, středa 60, čtvrtek 90"
+      },
+      "zadani": "Vašek si lepí samolepky do alba a žádnou nevyndává. Každý večer samolepky spočítal, jejich počet zaokrouhlil na desítky a zapsal do grafu.",
+      "podulohy": [
+        {
+          "otazka": "Kolik nejvíce samolepek mohl mít v albu ve středu večer?",
+          "odpoved": "64"
+        },
+        {
+          "otazka": "Kolik nejméně samolepek mohl nalepit během úterý?",
+          "odpoved": "11"
+        },
+        {
+          "otazka": "Kolik nejvíce samolepek mohl nalepit během středy?",
+          "odpoved": "9"
+        }
+      ],
+      "odpoved": "64 ; 11 ; 9",
+      "reseni_kroky": [
+        "Ve středu graf ukazuje 60. Na 60 se zaokrouhlují čísla 55 až 64, nejvíce tedy mohl mít 64 samolepek.",
+        "V pondělí graf ukazuje 40, to jsou čísla 35 až 44. V úterý ukazuje 60, to jsou čísla 55 až 64.",
+        "Nejméně jich v úterý nalepil, když měl v pondělí 44 a v úterý 55: 55 − 44 = 11.",
+        "Ve středu je sloupec stejný jako v úterý, ale nějaké samolepky přibýt mohly. Nejvíce 64 − 55 = 9."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_GRP_04",
+      "trida": 5,
+      "tema": "p5_grafy",
+      "podtema": "p5_chybi_udaj",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-grp-04.svg",
+        "width": 296,
+        "height": 216,
+        "alt": "Sloupcový graf výšky fazole: 1. den 10 cm, 4. den 22 cm, u ostatních dnů je otazník"
+      },
+      "zadani": "Eliška měřila každé ráno výšku fazole. V grafu jsou jen dvě měření, ostatní chybějí. Od 1. do 4. dne fazole vyrostla každý den o stejný počet centimetrů. Od 4. do 6. dne vyrostla celkem o polovinu méně než od 1. do 4. dne. Od 4. do 5. dne vyrostla dvakrát více než od 5. do 6. dne.",
+      "podulohy": [
+        {
+          "otazka": "Kolik centimetrů měřila fazole 3. den?",
+          "odpoved": "18",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "Kolik centimetrů měřila 6. den?",
+          "odpoved": "28",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "Kolik centimetrů měřila 5. den?",
+          "odpoved": "26",
+          "jednotka": "cm"
+        }
+      ],
+      "odpoved": "18 ; 28 ; 26",
+      "reseni_kroky": [
+        "Od 1. do 4. dne fazole vyrostla o 22 − 10 = 12 cm. Jsou to 3 stejné kroky, každý 12 : 3 = 4 cm.",
+        "3. den měřila 10 + 2 · 4 = 18 cm.",
+        "Od 4. do 6. dne vyrostla o polovinu méně než 12 cm, tedy o 6 cm. 6. den měřila 22 + 6 = 28 cm.",
+        "Těch 6 cm rozděl na 3 stejné díly po 2 cm: od 4. do 5. dne dva díly, tedy 4 cm, a potom jeden díl. 5. den měřila 22 + 4 = 26 cm."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_KOS_01",
+      "trida": 5,
+      "tema": "p5_telesa",
+      "podtema": "p5_krychlicky",
+      "obtiznost": 2,
+      "dovednost": "krychlicky",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-kos-01.svg",
+        "width": 204,
+        "height": 64,
+        "alt": "Řada pěti slepených krychliček"
+      },
+      "zadani": "Krychličky mají na každé stěně jednu tečku. Slepili jsme z nich řadu 5 krychliček (viz obrázek). Slepené stěny už nejsou vidět. Řadu si můžeš prohlédnout ze všech stran i zespodu.",
+      "podulohy": [
+        {
+          "otazka": "Kolik teček je na povrchu této řady?",
+          "odpoved": "22"
+        },
+        {
+          "otazka": "Kolik teček by bylo na povrchu řady z 10 krychliček?",
+          "odpoved": "42"
+        }
+      ],
+      "odpoved": "22 ; 42",
+      "reseni_kroky": [
+        "5 samostatných krychliček má 5 · 6 = 30 teček.",
+        "V řadě jsou 4 slepená místa a v každém zmizí 2 tečky. Zbude 30 − 4 · 2 = 22 teček.",
+        "Řada z 10 krychliček má 9 slepených míst, na povrchu je 10 · 6 − 9 · 2 = 42 teček."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_KOS_02",
+      "trida": 5,
+      "tema": "p5_telesa",
+      "podtema": "p5_krychlicky",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-kos-02.svg",
+        "width": 151,
+        "height": 140,
+        "alt": "Krychle ze dvou pater po čtyřech krychličkách, které vpředu nahoře vpravo chybí jedna rohová krychlička"
+      },
+      "zadani": "Těleso na obrázku je slepené ze 7 krychliček. Každá krychlička má na každé stěně jednu tečku, slepené stěny nejsou vidět. Těleso si můžeš prohlédnout ze všech stran i zespodu.",
+      "podulohy": [
+        {
+          "otazka": "Kolik teček je na povrchu tělesa?",
+          "odpoved": "24"
+        },
+        {
+          "otazka": "Do prázdného rohu přilepíme osmou krychličku. Kolik teček bude na povrchu potom?",
+          "odpoved": "24"
+        }
+      ],
+      "odpoved": "24 ; 24",
+      "reseni_kroky": [
+        "Podívej se na těleso z jedné strany, třeba zepředu. Vidíš 4 stěny krychliček, jedna z nich je jen víc vzadu.",
+        "Stejné je to ze všech 6 stran, na povrchu je tedy 6 · 4 = 24 teček.",
+        "Osmá krychlička zakryje 3 tečky, ale 3 její tečky zase přibudou. Na povrchu velké krychle je 6 · 4 = 24 teček, tedy stejně."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_KOS_03",
+      "trida": 5,
+      "tema": "p5_telesa",
+      "podtema": "p5_krychlicky",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-kos-03.svg",
+        "width": 178,
+        "height": 80,
+        "alt": "Tři kostky slepené do řady, tečky nejsou nakreslené"
+      },
+      "zadani": "Na hrací kostce jsou počty teček od 1 do 6 a součet teček na protějších stěnách je vždy 7. Kostky před slepením můžeme libovolně natočit. Počítáme všechny tečky, které zůstanou na povrchu, i zespodu.",
+      "podulohy": [
+        {
+          "otazka": "Slepíme dvě kostky k sobě. Kolik teček může být na povrchu nejvíce?",
+          "odpoved": "40"
+        },
+        {
+          "otazka": "Slepíme tři kostky do řady. Kolik teček může být na povrchu nejméně?",
+          "odpoved": "44"
+        }
+      ],
+      "odpoved": "40 ; 44",
+      "reseni_kroky": [
+        "Na jedné kostce je 1 + 2 + 3 + 4 + 5 + 6 = 21 teček.",
+        "Aby jich zbylo co nejvíce, slepíme stěny s 1 tečkou. Zbude 2 · 21 − 1 − 1 = 40 teček.",
+        "V řadě tří kostek se na prostřední kostce zakryjí dvě protější stěny, to je vždy 7 teček.",
+        "Na krajních kostkách zakryjeme stěny se 6 tečkami. Na povrchu zbude 3 · 21 − 7 − 6 − 6 = 44 teček."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
     }
   ]
 }
