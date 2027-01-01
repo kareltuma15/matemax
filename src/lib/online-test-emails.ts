@@ -3,6 +3,7 @@
 // Odesílání nikdy nevyhazuje — email je vedlejší efekt, nesmí shodit platbu
 // ani odevzdání archu. Volající dostane true/false.
 import { ADRESA_FIRMY } from "./emaily/sablona";
+import { dokladHtml, type Doklad } from "./emaily/doklad";
 import { adresaOdpovedi, posliResend } from "./zpravy-log";
 import { hodnoceniDo } from "./online-test-papir";
 
@@ -85,11 +86,14 @@ const box = (bg: string, border: string, color: string, html: string) =>
      <div style="font-size:14px;color:${color};line-height:1.6;">${html}</div>
    </div>`;
 
+/** Doklad o zaplacení do potvrzení přihlášky (stejný jako u Pasu a Premium, Karel 1. 1. 2027). Zkouška zdarma ho nemá. */
+const castDoklad = (d?: Doklad | null) => d ? dokladHtml(d) + (d.uctenka ? `<p style="margin:0 0 16px;font-size:14px;text-align:center"><a href="${d.uctenka}" style="color:#5B55D6;font-weight:700">Stáhnout účtenku ze Stripe</a></p>` : "") : "";
+
 export interface BuiltEmail { subject: string; html: string }
 
 // ── 1. Po zaplacení ────────────────────────────────────────────────────────
 export function buildEnrollmentConfirmation(opts: {
-  jmeno: string; title: string; scheduledAt: string; sessionId: string;
+  jmeno: string; title: string; scheduledAt: string; sessionId: string; doklad?: Doklad | null;
 }): BuiltEmail {
   const { jmeno, title, scheduledAt, sessionId } = opts;
   const html = shell({
@@ -101,7 +105,8 @@ export function buildEnrollmentConfirmation(opts: {
         `<strong>Kdy:</strong> ${esc(fmtDateTime(scheduledAt))}<br><strong>Kde:</strong> online, přímo v MateMaxu`) +
       p("<strong>Co si připravit:</strong>") +
       p("Den před testem ti pošlu odkaz na <strong>záznamový arch</strong> — ten si vytiskni. Připrav si pero, tužku a pravítko, přesně jako k ostrým přijímačkám.") +
-      p("V čas startu se ti v testovací místnosti odemkne zadání. Počítáš na papír, po skončení nahraješ fotky archu a do 48 hodin ti pošlu osobní hodnocení — téma po tématu."),
+      p("V čas startu se ti v testovací místnosti odemkne zadání. Počítáš na papír, po skončení nahraješ fotky archu a do 48 hodin ti pošlu osobní hodnocení — téma po tématu.") +
+      castDoklad(opts.doklad),
     ctaHref: `${APP_URL}/test/${sessionId}`,
     ctaLabel: "Otevřít testovou místnost →",
   });
@@ -170,7 +175,7 @@ export function buildSubmissionReceived(opts: {
 // ── Odesílací obálky ───────────────────────────────────────────────────────
 
 export function sendEnrollmentConfirmation(
-  o: { to: string; jmeno: string; title: string; scheduledAt: string; sessionId: string }
+  o: { to: string; jmeno: string; title: string; scheduledAt: string; sessionId: string; doklad?: Doklad | null }
 ): Promise<boolean> {
   const { subject, html } = buildEnrollmentConfirmation(o);
   return send(o.to, subject, html, "online_test_prihlaska");
@@ -208,6 +213,8 @@ export interface PapirEmailOpts {
   oknoDo: string;
   posledniStart: string;
   zkouska?: boolean;
+  /** jen u potvrzení zaplacené přihlášky */
+  doklad?: Doklad | null;
 }
 
 const fmtDen = (iso: string) => new Date(iso).toLocaleDateString("cs-CZ", { weekday: "long", day: "numeric", month: "numeric", timeZone: "Europe/Prague" });
@@ -227,7 +234,8 @@ export function buildPapirPotvrzeni(o: PapirEmailOpts): BuiltEmail {
       p(`Dobrý den, přihláška pro <strong>${esc(o.osloveni)}</strong> na online test nanečisto je ${o.zkouska ? "hotová. Je to zkouška na testu ze 14. 11., aby bylo jisté, že všechno funguje. Je zdarma." : "zaplacená. Je to stejný test, jaký se ten den píše na gymnáziu v Týně nad Vltavou."}`) +
       papirPrubeh(o) +
       p("Zadání ani arch předem neuvidíte, ukážou se až po kliknutí na Začít. Doporučujeme si do mobilu předem připravit skenovací aplikaci (Google Disk, Adobe Scan, v iPhonu Poznámky → Skenovat dokumenty).") +
-      p(o.zkouska ? "Zkouška se nehodnotí. Napište prosím Karlovi, co nešlo nebo nebylo jasné." : `Test opraví Karel a hodnocení přijde na tento e-mail do ${hodnoceniDo(o.oknoDo)}`),
+      p(o.zkouska ? "Zkouška se nehodnotí. Napište prosím Karlovi, co nešlo nebo nebylo jasné." : `Test opraví Karel a hodnocení přijde na tento e-mail do ${hodnoceniDo(o.oknoDo)}`) +
+      (o.zkouska ? "" : castDoklad(o.doklad)),
     ctaHref: `${APP_URL}/test/${o.sessionId}`,
     ctaLabel: "Otevřít testovou místnost",
   });
