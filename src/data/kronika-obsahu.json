@@ -18,6 +18,11 @@
   "zapisy": [
     {
       "datum": "2027-01-01",
+      "oblast": "priklady9",
+      "popis": "Nápověda s obrázkem krok po kroku k 66 slovním úlohám: pohyb (proti sobě, dohánění, průměrná rychlost), společná práce a úměra"
+    },
+    {
+      "datum": "2027-01-01",
       "oblast": "priklady5",
       "popis": "+36 úloh na typy, které se opakují ve skutečných testech: diagramy se stejnými písmeny, tabulky s čísly, výměny, rozestupy, hry o body, skupiny, váhy a směsi, grafy a tečky na kostkách, 26 z nich testových; i s nápovědami"
     },

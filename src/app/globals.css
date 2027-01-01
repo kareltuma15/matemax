@@ -1319,6 +1319,12 @@ html[data-vzhled="lava"], .mm-swatch[data-vz="lava"] { --vz-pozadi: radial-gradi
 /* dílky (lib/platno/dilky): stejné množství = stejně dlouhý kousek, červeně známý kousek navíc */
 .pl-dil { fill: var(--pl-fialova-bg); stroke: var(--pl-fialova); stroke-width: 2; }
 .pl-navic { fill: var(--pl-cervena-bg); stroke: var(--pl-cervena); stroke-width: 2; }
+.pl-treti { fill: var(--pl-zelena-bg); stroke: var(--pl-zelena); stroke-width: 2; }
+.pl-prazdny { fill: none; stroke: var(--pl-tlum); stroke-width: 1.2; }
+.pl-trat { fill: none; stroke: var(--pl-linka); stroke-width: 7; stroke-linecap: round; }
+.pl-jizda { fill: none; stroke: var(--pl-fialova); stroke-width: 6; }
+.pl-jizda2 { stroke: var(--pl-cervena); }
+.pl-carka { stroke-width: 3; stroke-linecap: round; }
 .pl-pryc { opacity: .4; }
 .pl-cara-zelena { fill: none; stroke: var(--pl-zelena); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .pl-objev { animation: pl-objev .45s both; animation-delay: var(--d, 0s); }
