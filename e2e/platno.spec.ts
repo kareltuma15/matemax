@@ -3,6 +3,7 @@ import { allExamples, examples } from "../src/data/examples";
 import { poradiMoznosti, scenarUlohy } from "../src/lib/platno";
 import { PROCENTA_IDS } from "../src/lib/platno/procenta";
 import { POHYB_PRACE_IDS } from "../src/lib/platno/pohyb-prace";
+import { POMER_VEK_IDS } from "../src/lib/platno/pomer-vek";
 import { checkAnswer } from "../src/lib/normalize";
 import { hodnota, prosty, spatneRovnosti, tokeny, zapis } from "../scripts/lib/pocty-5.mjs";
 
@@ -22,11 +23,11 @@ const bezPrazdnych = (t: (string | number)[]) => {
 const bezMezer = (t: string) => t.replace(/ /g, " ");
 
 test.describe("scénář pořadí operací (bez prohlížeče)", () => {
-  test("mají ho všechny úlohy „Vypočítej“ na pořadí operací v 5. třídě a v 9. třídě jen rovnice, výrazy, zlomky, procenta, pohyb a práce (e2e/platno-rovnice.spec.ts, e2e/platno-vyrazy.spec.ts, e2e/platno-zlomky.spec.ts, e2e/platno-procenta.spec.ts, e2e/platno-pohyb.spec.ts)", () => {
+  test("mají ho všechny úlohy „Vypočítej“ na pořadí operací v 5. třídě a v 9. třídě jen rovnice, výrazy, zlomky, procenta, pohyb, práce a poměr (e2e/platno-rovnice.spec.ts, e2e/platno-vyrazy.spec.ts, e2e/platno-zlomky.spec.ts, e2e/platno-procenta.spec.ts, e2e/platno-pohyb.spec.ts)", () => {
     const maji = examples5.filter((e) => e.podtema === "poradi_operaci" && /^Vypočítej: /.test(e.zadani));
     expect(maji.length).toBeGreaterThanOrEqual(69);
     for (const e of maji) expect(scenarUlohy(e), e.id).not.toBeNull();
-    for (const e of examples.filter((x) => x.tema !== "rovnice" && x.tema !== "vyrazy" && x.tema !== "zlomky" && !PROCENTA_IDS.includes(x.id) && !POHYB_PRACE_IDS.includes(x.id))) expect(scenarUlohy(e), e.id).toBeNull();
+    for (const e of examples.filter((x) => x.tema !== "rovnice" && x.tema !== "vyrazy" && x.tema !== "zlomky" && !PROCENTA_IDS.includes(x.id) && !POHYB_PRACE_IDS.includes(x.id) && !POMER_VEK_IDS.includes(x.id))) expect(scenarUlohy(e), e.id).toBeNull();
   });
 
   test("výsledek sedí s uloženou odpovědí, každá rovnost platí, výsledek úlohy je až v řešení", () => {

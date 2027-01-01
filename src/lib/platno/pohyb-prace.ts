@@ -9,29 +9,30 @@ import { obrazSceny, type Jezdec, type Scena, type Usek } from "./sceny";
  * úlohy jsou zapsané ručně podle id (ULOHY dole) a scénář platí jen tehdy, když vyjde stejně jako uložená odpověď.
  */
 const kulate = (x: number) => Number(x.toFixed(6));
-const cz = (x: number) => { const [c, d] = String(kulate(x)).split("."); return c.replace(/\B(?=(\d{3})+(?!\d))/g, " ") + (d ? `,${d}` : ""); };
-const jine = (spravna: string, ...dalsi: string[]) => [spravna, ...dalsi.filter((x, i, p) => x !== spravna && p.indexOf(x) === i)].slice(0, 3);
-const sklon = (n: number, a: string, b: string, c: string) => `${cz(n)} ${n === 1 ? a : n > 1 && n < 5 || !Number.isInteger(n) ? b : c}`;
-const hodin = (n: number) => sklon(n, "hodina", "hodiny", "hodin"), dni = (n: number) => sklon(n, "den", "dny", "dní"), dilku = (n: number) => sklon(n, "dílek", "dílky", "dílků");
-const velke = (x: string) => x[0].toUpperCase() + x.slice(1);
+export const cz = (x: number) => { const [c, d] = String(kulate(x)).split("."); return c.replace(/\B(?=(\d{3})+(?!\d))/g, " ") + (d ? `,${d}` : ""); };
+export const jine = (spravna: string, ...dalsi: string[]) => [spravna, ...dalsi.filter((x, i, p) => x !== spravna && p.indexOf(x) === i)].slice(0, 3);
+export const sklon = (n: number, a: string, b: string, c: string) => `${cz(n)} ${n === 1 ? a : n > 1 && n < 5 || !Number.isInteger(n) ? b : c}`;
+const hodin = (n: number) => sklon(n, "hodina", "hodiny", "hodin"), dni = (n: number) => sklon(n, "den", "dny", "dní");
+export const dilku = (n: number) => sklon(n, "dílek", "dílky", "dílků");
+export const velke = (x: string) => x[0].toUpperCase() + x.slice(1);
 const nsn = (a: number, b: number): number => { let x = a; while (x % b) x += a; return x; };
 /** Hodiny na hodiny a minuty: 1,2 → „1 h 12 min“. */
 const hMin = (h: number) => { const m = Math.round(h * 60), c = Math.floor(m / 60); return [c ? `${c} h` : "", m % 60 ? `${m % 60} min` : ""].filter(Boolean).join(" "); };
 const naHodinach = (h: number) => { const m = Math.round(h * 60); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`; };
 
-interface Vysledek { sc: Scenar; /** výsledek tak, jak ho plátno ukáže */ v: string }
+export interface Vysledek { sc: Scenar; /** výsledek tak, jak ho plátno ukáže */ v: string }
 type Zbytek = Omit<ZadaniScenare, "plan">;
-const slozit = (plan: Plan, z: Zbytek): Vysledek => ({ v: String(z.kroky[z.kroky.length - 1].pocet!.v), sc: sestavDilky({ obraz: obrazSceny, ...z, plan }) });
+export const slozit = (plan: Plan, z: Zbytek): Vysledek => ({ v: String(z.kroky[z.kroky.length - 1].pocet!.v), sc: sestavDilky({ obraz: obrazSceny, ...z, plan }) });
 /** Výpočet, který obrázek jen doprovází (předtím i potom), nebo ho změní na `po`. */
-const pocet = (l: string, v: string, kde: Stav, po: Stav = kde, poznamka?: string) => ({ l, v, kde, po, ...(poznamka ? { poznamka } : {}) });
+export const pocet = (l: string, v: string, kde: Stav, po: Stav = kde, poznamka?: string) => ({ l, v, kde, po, ...(poznamka ? { poznamka } : {}) });
 
 // ── pohyb ───────────────────────────────────────────────────────────────────
-const CESTA: Plan = { jmena: [], sirka: 0, pod: true };
+export const CESTA: Plan = { jmena: [], sirka: 0, pod: true };
 type Cesta = Extract<Scena, { typ: "cesta" }>;
-const silnice = (delka: number, jezdci: Jezdec[], dalsi: Partial<Cesta> = {}): Stav => ({ rady: [], scena: { typ: "cesta", delka, jezdci, ...dalsi } });
-const useky = (n: number, km: number, t?: string): Usek[] => Array.from({ length: n }, () => ({ km, t }));
-const km = (x: number) => `${cz(x)} km`;
-const svorka = (od: number, doo: number, t: string) => ({ mezera: { od, do: doo, t } });
+export const silnice = (delka: number, jezdci: Jezdec[], dalsi: Partial<Cesta> = {}): Stav => ({ rady: [], scena: { typ: "cesta", delka, jezdci, ...dalsi } });
+export const useky = (n: number, km: number, t?: string): Usek[] => Array.from({ length: n }, () => ({ km, t }));
+export const km = (x: number) => `${cz(x)} km`;
+export const svorka = (od: number, doo: number, t: string) => ({ mezera: { od, do: doo, t } });
 
 /** Dráha = rychlost · čas, čas v celých hodinách. */
 function draha(v: number, t: number, kdo = "auto"): Vysledek {
@@ -63,7 +64,7 @@ function rychlost(D: number, t: number, kdo: string): Vysledek {
 
 /** Čas = dráha : rychlost. */
 function cas(D: number, v: number, kdo: string): Vysledek {
-  const t = D / v, st = (n: number) => silnice(D, [{ jm: kdo, od: 0, useky: useky(n, v, km(v)) }], svorka(0, D, km(D)));
+  const t = D / v, zbytek = D % v, st = (n: number) => silnice(D, [{ jm: kdo, od: 0, useky: [...useky(Math.floor(n), v, km(v)), ...(n === t && zbytek ? [{ km: zbytek, t: km(zbytek) }] : [])] }], svorka(0, D, km(D)));
   return slozit(CESTA, {
     nazev: "Jak dlouho to trvá", kroky: [
       { text: `Celá cesta má ${km(D)}.`, stavy: [st(0)] },
@@ -76,7 +77,7 @@ function cas(D: number, v: number, kdo: string): Vysledek {
 }
 
 /** Čas rozdělený na stejné kousky (čtvrthodiny, půlhodiny): `D` km za `n` kousků, hledá se `m` kousků. */
-function kousky(D: number, n: number, m: number, kousek: string, casZnamy: string, casHledany: string, kdo: string, j = "km"): Vysledek {
+function kousky(D: number, n: number, m: number, kousek: string, casZnamy: string, casHledany: string, kdo: string, j = "km", pozor?: string): Vysledek {
   const jeden = kulate(D / n), v = kulate(jeden * m), delka = Math.max(D, v);
   const st = (k: number, t: string, pod: string) => silnice(delka, [{ jm: kdo, od: 0, useky: useky(k, jeden, t) }], svorka(0, k * jeden || D, pod));
   const male = m > 5 ? cz(jeden) : km(jeden);
@@ -89,16 +90,16 @@ function kousky(D: number, n: number, m: number, kousek: string, casZnamy: strin
     ],
     ptaSe: j === "km" ? "Kolik je to kilometrů?" : "Kolik kilometrů je to za hodinu?", odpoved: j === "km" ? `Za ${casHledany} je to ${km(v)}.` : `Rychlost je ${cz(v)} km/h.`,
     zkouska: [{ vypocet: `${n} · ${cz(jeden)} = ${cz(D)}`, poznamka: `kontrola: ${casZnamy}` }],
-    rada: `Spočítej nejdřív, kolik je to za ${kousek}.`, pozor: "45 minut není 0,45 hodiny. Hodina má 60 minut, ne 100.".replace(/^45 minut není 0,45 hodiny/, casZnamy.includes("30 min") ? "2 h 30 min není 2,3 hodiny" : "45 minut není 0,45 hodiny"),
+    rada: `Spočítej nejdřív, kolik je to za ${kousek}.`, pozor: pozor ?? "45 minut není 0,45 hodiny. Hodina má 60 minut, ne 100.".replace(/^45 minut není 0,45 hodiny/, casZnamy.includes("30 min") ? "2 h 30 min není 2,3 hodiny" : "45 minut není 0,45 hodiny"),
   });
 }
 
-interface CilSetkani { /** výsledek je vzdálenost od prvního */ kde?: boolean; /** čas odjezdu, výsledek je čas na hodinách */ odjezd?: number }
+interface CilSetkani { /** výsledek je vzdálenost od prvního */ kde?: boolean; /** čas odjezdu, výsledek je čas na hodinách */ odjezd?: number; /** úloha má víc otázek, plátno dovede k první */ vice?: boolean }
 /** Dva proti sobě: `v` a `w` km/h, mezi nimi `D` km. */
 function vstric(D: number, v: number, w: number, a: string, b: string, cil: CilSetkani = {}): Vysledek {
   const spolu = v + w, t = kulate(D / spolu), cele = Math.floor(t);
   const st = (h: number, pod?: [number, number, string], cara?: number) => silnice(D, [
-    { jm: a, od: 0, useky: h === t ? [{ km: v * t, t: cil.kde ? "?" : km(v * t) }] : useky(h, v, km(v)) }, { jm: b, od: D, smer: -1, useky: h === t ? [{ km: w * t, t: km(w * t) }] : useky(h, w, km(w)) },
+    { jm: a, od: 0, useky: h === t ? [{ km: v * t, t: cil.kde || cil.vice ? "?" : km(v * t) }] : useky(h, v, km(v)) }, { jm: b, od: D, smer: -1, useky: h === t ? [{ km: w * t, t: cil.vice ? "?" : km(w * t) }] : useky(h, w, km(w)) },
   ], { ...(pod ? svorka(...pod) : {}), ...(cara !== undefined ? { cara } : {}) });
   const zacatek = st(0, [0, D, km(D)]), hodina = cele < 1 || t === 1 ? zacatek : st(1, [v, D - w, "zbývá"]), setkani = st(t, undefined, v * t);
   const kroky: KrokDilku[] = [
@@ -107,7 +108,7 @@ function vstric(D: number, v: number, w: number, a: string, b: string, cil: CilS
     { text: `Každou hodinu ubude ${km(spolu)}. Zjisti, kolikrát se to vejde do celé vzdálenosti.`, pocet: pocet(`${cz(D)} : ${cz(spolu)}`, `${cz(t)} h`, hodina, setkani, "čas do setkání") },
   ];
   let ptaSe = "Za kolik hodin se potkají?", odpoved = `Potkají se za ${hodin(t)}.`;
-  const zkouska = [{ vypocet: `${cz(v * t)} + ${cz(w * t)} = ${cz(D)}`, poznamka: "kontrola: celá cesta" }];
+  const zkouska = [{ vypocet: cil.vice ? `${cz(spolu)} · ${cz(t)} = ${cz(D)}` : `${cz(v * t)} + ${cz(w * t)} = ${cz(D)}`, poznamka: "kontrola: celá cesta" }];
   if (cil.kde) {
     kroky.push({ text: `Místo setkání je tam, kam za ${hodin(t)} dojede ${a}.`, pocet: pocet(`${cz(v)} · ${cz(t)}`, km(v * t), setkani, silnice(D, [{ jm: a, od: 0, useky: [{ km: v * t, t: km(v * t) }] }, (setkani.scena as Cesta).jezdci[1]], { cara: v * t })) });
     ptaSe = "Jak daleko je to?"; odpoved = `Potkají se ${km(v * t)} od prvního města.`;
@@ -117,20 +118,20 @@ function vstric(D: number, v: number, w: number, a: string, b: string, cil: CilS
     kroky.push({ text: `Vyjeli v ${naHodinach(cil.odjezd)}. Přičti čas jízdy.`, pocet: pocet(`${naHodinach(cil.odjezd)} + ${hMin(t)}`, naHodinach(cil.odjezd + t), setkani) });
     ptaSe = "V kolik hodin se potkají?"; odpoved = `Potkají se v ${naHodinach(cil.odjezd + t)}.`;
   }
-  return slozit(CESTA, { nazev: "Proti sobě", kroky, ptaSe, odpoved, zkouska, rada: "Proti sobě: rychlosti sečti a celou vzdálenost tím vyděl.", pozor: "Když se blíží oba, rychlosti se sčítají. Odečítají se jen tehdy, když jeden druhého dohání." });
+  return slozit(CESTA, { nazev: "Proti sobě", viceOtazek: cil.vice, kroky, ptaSe, odpoved, zkouska, rada: "Proti sobě: rychlosti sečti a celou vzdálenost tím vyděl.", pozor: "Když se blíží oba, rychlosti se sčítají. Odečítají se jen tehdy, když jeden druhého dohání." });
 }
 
 /** Opačnými směry ze stejného místa. */
-function odSebe(D: number, v: number, w: number, a: string, b: string): Vysledek {
+function odSebe(D: number, v: number, w: number, a: string, b: string, vice = false): Vysledek {
   const spolu = v + w, t = D / spolu, start = w * t;
   const st = (h: number, pod: string, popis = true) => silnice(D, [{ jm: a, od: start, useky: useky(h, v, popis ? (v * 330 / D > 46 ? km(v) : cz(v)) : undefined) }, { jm: b, od: start, smer: -1, useky: useky(h, w, w * 330 / D > 46 ? km(w) : cz(w)) }], h ? svorka(start - w * h, start + v * h, pod) : {});
   return slozit(CESTA, {
-    nazev: "Od sebe", kroky: [
+    nazev: "Od sebe", viceOtazek: vice, kroky: [
       { text: "Vyrazí ze stejného místa, každý na jinou stranu.", stavy: [st(0, "")] },
       { text: "Podívej se, co se stane za první hodinu.", otazka: ["O kolik kilometrů se za hodinu vzdálí?", jine(km(spolu), km(Math.abs(v - w)), km(Math.max(v, w))), "Vzdalují se oba, proto se rychlosti sčítají.", "Vzdalují se oba, každý na svou stranu. Rychlosti sečti."], stavy: [st(1, km(spolu))], radky: [{ vypocet: `${cz(v)} + ${cz(w)} = ${km(spolu)}`, poznamka: "za 1 hodinu" }] },
       { text: `Každou hodinu přibude mezi nimi ${km(spolu)}. Má jich být ${cz(D)}.`, pocet: pocet(`${cz(D)} : ${cz(spolu)}`, `${cz(t)} h`, st(1, km(spolu)), st(t, km(D))) },
     ],
-    ptaSe: "Kolik hodin to trvá?", odpoved: `Trvá to ${hodin(t)}.`, zkouska: [{ vypocet: `${cz(v * t)} + ${cz(w * t)} = ${cz(D)}`, poznamka: "kontrola: vzdálenost" }],
+    ptaSe: "Kolik hodin to trvá?", odpoved: `Trvá to ${hodin(t)}.`, zkouska: [{ vypocet: vice ? `${cz(spolu)} · ${cz(t)} = ${cz(D)}` : `${cz(v * t)} + ${cz(w * t)} = ${cz(D)}`, poznamka: "kontrola: vzdálenost" }],
     rada: "Od sebe: rychlosti sečti a vzdálenost tím vyděl.", pozor: "Opačným směrem se rychlosti sčítají, stejně jako proti sobě.",
   });
 }
@@ -138,7 +139,7 @@ function odSebe(D: number, v: number, w: number, a: string, b: string): Vysledek
 interface Nahaneni { v: number; w: number; /** výpočet náskoku, např. „75 : 3“ */ l: string; /** jak k němu přijít */ zaDobu: string; naskok: number; pozdeji: string; a: string; b: string; cil?: "minuty" | "dráha" | "hodina"; odjezd?: number }
 /** `b` vyjede později a dohání `a`. */
 function dohani({ v, w, l, zaDobu, naskok, pozdeji, a, b, cil, odjezd }: Nahaneni): Vysledek {
-  const rozdil = w - v, t = kulate(naskok / rozdil), delka = w * Math.max(t, 1) >= naskok * 1.05 && t >= 1 ? w * t : naskok * 1.25;
+  const rozdil = w - v, t = kulate(naskok / rozdil), delka = w * Math.max(t, 1) >= naskok * 1.05 && t >= 1 ? w * t : Math.max(naskok * 1.25, w * t);
   const st = (h: number, pod?: [number, number, string], cara?: number, druhy?: string) => silnice(delka, [{ jm: a, od: 0, useky: [{ km: naskok, t: "náskok" }, ...(h ? (h === t && t < 1 ? [{ km: v * t }] : useky(h, v, km(v))) : [])] }, { jm: b, od: 0, useky: h ? (h === t && t < 1 ? [{ km: w * t, t: km(w * t) }] : useky(h, w, druhy ?? km(w))) : [] }], { ...(pod ? svorka(...pod) : {}), ...(cara !== undefined ? { cara } : {}) });
   const zacatek = st(0, [0, naskok, km(naskok)]), hodina = t > 1 ? st(1, [w, naskok + v, km(naskok - rozdil)]) : zacatek, konec = cil === "dráha" ? st(t, undefined, w * t, "?") : st(t, undefined, w * t);
   const nic = silnice(delka, [{ jm: a, od: 0, useky: [] }, { jm: b, od: 0, useky: [] }]);
@@ -151,7 +152,7 @@ function dohani({ v, w, l, zaDobu, naskok, pozdeji, a, b, cil, odjezd }: Nahanen
   let ptaSe = "Za jak dlouho náskok zmizí?", odpoved = `Dožene ho za ${hodin(t).replace("hodina", "hodinu")}.`;
   if (cil === "minuty") { kroky.push({ text: "Hodina má 60 minut.", pocet: pocet(`${cz(t)} · 60`, `${cz(t * 60)} min`, konec) }); ptaSe = "Kolik je to minut?"; odpoved = `Dojíždění trvá ${cz(t * 60)} minut.`; }
   if (cil === "dráha") { kroky.push({ text: `Místo, kde se potkají, najdeš podle druhého vozu. Jel ${hodin(t).replace("hodina", "hodinu")}.`, pocet: pocet(`${cz(w)} · ${cz(t)}`, km(w * t), konec, st(t, undefined, w * t)) }); ptaSe = "Jak daleko od začátku to je?"; odpoved = `Je to ${km(w * t)} od města A.`; }
-  if (odjezd !== undefined) { kroky.push({ text: `Druhý vlak vyjel v ${naHodinach(odjezd)}. Přičti čas jízdy.`, pocet: pocet(`${naHodinach(odjezd)} + ${cz(t)} h`, naHodinach(odjezd + t), konec) }); ptaSe = "Kolik bude hodin?"; odpoved = `Dožene ho v ${naHodinach(odjezd + t)}.`; }
+  if (odjezd !== undefined) { kroky.push({ text: `Ten druhý vyjel v ${naHodinach(odjezd)}. Přičti čas jízdy.`, pocet: pocet(`${naHodinach(odjezd)} + ${cz(t)} h`, naHodinach(odjezd + t), konec) }); ptaSe = "Kolik bude hodin?"; odpoved = `Dožene ho v ${naHodinach(odjezd + t)}.`; }
   return slozit(CESTA, {
     nazev: "Dohánění", kroky, ptaSe, odpoved, zkouska: [{ vypocet: `${cz(naskok)} + ${cz(v * t)} = ${cz(w * t)}`, poznamka: "oba ujeli stejně" }],
     rada: "Spočítej náskok a vyděl ho rozdílem rychlostí.", pozor: "Stejným směrem se rychlosti odečítají. Čas se počítá od chvíle, kdy vyjel ten druhý.",
@@ -414,22 +415,22 @@ function castPrace(T: number, n: number, jm: string, jednotka: string, zaJednu: 
 // ── lidé a dny (nepřímá úměra) ──────────────────────────────────────────────
 type Mriz = Extract<Scena, { typ: "mrizka" }>;
 const mriz = (r: number, s: number, jmR: string, jmS: string, pryc?: number): Stav => ({ rady: [], scena: { typ: "mrizka", r, s, jmR, jmS, ...(pryc ? { pryc } : {}) } as Mriz });
-interface Lide { /** sklon počtu lidí */ kdo: (n: number) => string; cas: (n: number) => string; /** jeden políček */ kus: string; j: string }
+interface Lide { /** sklon počtu lidí */ kdo: (n: number) => string; cas: (n: number) => string; /** jeden políček */ kus: string; j: string; /** co je celá mřížka (výchozí „celá práce“) */ celek?: string; /** „víc …“ (výchozí lidí) */ koho?: string; /** co se změní (výchozí „Teď nastoupí …“) */ zmena?: string }
 
 /** r lidí za s dní, kolik dní (`lidi`) nebo kolik lidí (`dny`) potom. */
 function lideADny(r: number, s: number, nove: { lidi?: number; dny?: number }, o: Lide): Vysledek {
   const P = r * s, R = nove.lidi ?? P / nove.dny!, S = nove.dny ?? P / nove.lidi!, hledaLidi = nove.dny !== undefined;
-  const puvodni = mriz(r, s, o.kdo(r), o.cas(s)), hledani = hledaLidi ? mriz(1, S, "? lidí", o.cas(S)) : mriz(R, 1, o.kdo(R), "?"), po = mriz(R, S, o.kdo(R), o.cas(S)), vic = hledaLidi ? S < s : R > r;
+  const puvodni = mriz(r, s, o.kdo(r), o.cas(s)), hledani = hledaLidi ? mriz(1, S, `? ${o.koho ?? "lidí"}`, o.cas(S)) : mriz(R, 1, o.kdo(R), "?"), po = mriz(R, S, o.kdo(R), o.cas(S)), vic = hledaLidi ? S < s : R > r;
   return slozit({ jmena: [], sirka: 0 }, {
     nazev: "Lidé a čas", kroky: [
       { text: `Každý řádek je ${o.kdo(1).replace("1 ", "")}, každý sloupec ${o.j}. Políčko je ${o.kus}.`, stavy: [puvodni] },
-      { text: "Spočítej, kolik políček má celá práce.", pocet: pocet(`${r} · ${s}`, `${P} políček`, puvodni, puvodni, "celá práce") },
-      { text: hledaLidi ? `Teď má být hotovo za ${o.cas(S)}.` : `Teď má pracovat ${o.kdo(R)}.`.replace("má pracovat", "nastoupí"), otazka: hledaLidi ? ["Bude potřeba víc lidí, nebo míň?", vic ? ["víc", "míň", "stejně"] : ["míň", "víc", "stejně"], "Práce je pořád stejná, jen se jinak rozdělí.", "Práce je pořád stejně. Za kratší dobu ji musí udělat víc lidí."] : ["Bude to trvat déle, nebo kratší dobu?", vic ? ["kratší dobu", "déle", "stejně"] : ["déle", "kratší dobu", "stejně"], "Práce je pořád stejná, jen se jinak rozdělí.", "Práce je pořád stejně. Čím víc lidí, tím dřív je hotová."], stavy: [hledani] },
-      { text: hledaLidi ? `Všech ${P} políček rozděl na ${o.cas(S)}.` : `Všech ${P} políček se teď rozdělí jinak: řádků je ${R}.`, pocet: pocet(`${P} : ${hledaLidi ? S : R}`, hledaLidi ? o.kdo(R) : o.cas(S), hledani, po) },
+      { text: `Spočítej, kolik políček má ${o.celek ?? "celá práce"}.`, pocet: pocet(`${r} · ${s}`, `${P} políček`, puvodni, puvodni, o.celek ?? "celá práce") },
+      { text: o.zmena ? o.zmena : hledaLidi ? `Teď má být hotovo za ${o.cas(S)}.` : `Teď má pracovat ${o.kdo(R)}.`.replace("má pracovat", "nastoupí"), otazka: hledaLidi ? [`Bude potřeba víc ${o.koho ?? "lidí"}, nebo míň?`, vic ? ["víc", "míň", "stejně"] : ["míň", "víc", "stejně"], "Políček je pořád stejně, jen se jinak rozdělí.", `Políček je pořád stejně. Za kratší dobu je musí zvládnout víc ${o.koho ?? "lidí"}.`] : [o.celek ? "Vystačí teď déle, nebo kratší dobu?" : "Bude to trvat déle, nebo kratší dobu?", vic ? ["kratší dobu", "déle", "stejně"] : ["déle", "kratší dobu", "stejně"], "Políček je pořád stejně, jen se jinak rozdělí.", "Políček je pořád stejně. Čím víc lidí, tím dřív dojdou."], stavy: [hledani] },
+      { text: hledaLidi ? `Všech ${P} políček rozděl na ${o.cas(S)}.` : `Všech ${P} políček se teď rozdělí jinak: ${R === 1 ? "řádek" : "řádků"} je ${R}.`, pocet: pocet(`${P} : ${hledaLidi ? S : R}`, hledaLidi ? o.kdo(R) : o.cas(S), hledani, po) },
     ],
-    ptaSe: hledaLidi ? "Kolik jich musí být?" : "Jak dlouho to bude trvat?", odpoved: hledaLidi ? `Potřeba je ${o.kdo(R)}.`.replace("Potřeba je", "Potřebný počet:") : `Bude to trvat ${o.cas(S).replace("hodina", "hodinu")}.`,
-    zkouska: [{ vypocet: `${cz(R)} · ${cz(S)} = ${P}`, poznamka: "kontrola: stejná práce" }],
-    rada: `Spočítej celou práci (${r} · ${s}) a rozděl ji znovu.`, pozor: "Víc lidí znamená kratší čas, míň lidí delší. Množství práce se nemění.",
+    ptaSe: hledaLidi ? "Kolik jich musí být?" : o.celek ? "Na jak dlouho vystačí?" : "Jak dlouho to bude trvat?", odpoved: hledaLidi ? `Potřeba je ${o.kdo(R)}.`.replace("Potřeba je", "Potřebný počet:") : `${o.celek ? "Vystačí na" : "Bude to trvat"} ${o.cas(S).replace("hodina", "hodinu")}.`,
+    zkouska: [{ vypocet: `${cz(R)} · ${cz(S)} = ${P}`, poznamka: "kontrola: stejně políček" }],
+    rada: `Spočítej všechna políčka (${r} · ${s}) a rozděl je znovu.`, pozor: `Víc ${o.koho ?? "lidí"} znamená kratší čas, míň delší. Počet políček se nemění.`,
   });
 }
 
@@ -481,8 +482,8 @@ const chleba = (): Vysledek => slozit({ jmena: [], sirka: 0 }, {
 
 // ── přímá úměra přes jednotku ───────────────────────────────────────────────
 /** `a` věcí je `A`, kolik je `b` věcí. */
-function umera(a: number, A: number, b: number, j: string, jA: string, ptaSe: string, w: { veta?: string; jedna?: string; uvod?: KrokDilku } = {}): Vysledek {
-  const x = kulate(A / a), v = kulate(x * b), t = (n: number) => `${cz(n)}${jA ? ` ${jA}` : ""}`, jm = (n: number) => `${cz(n)}${j ? ` ${j}` : ""}`;
+function umera(a: number, A: number, b: number, j: string | ((n: number) => string), jA: string, ptaSe: string, w: { veta?: string; jedna?: string; uvod?: KrokDilku } = {}): Vysledek {
+  const x = kulate(A / a), v = kulate(x * b), t = (n: number) => `${cz(n)}${jA ? ` ${jA}` : ""}`, jm = (n: number) => (typeof j === "function" ? j(n) : `${cz(n)} ${j}`);
   const st = (p: string, q: string, r?: string): Stav => ({ rady: [[{ w: a, t: p }], q ? [{ w: 1, t: q, navic: true }] : [], r ? [{ w: b, t: r }] : []] });
   return slozit({ jmena: [jm(a), jm(1), jm(b)], sirka: Math.max(a, b) * 1.02 }, {
     nazev: "Přes jeden kus", obraz: obrazPasku, kroky: [
@@ -552,8 +553,70 @@ const kratsiCesta = (): Vysledek => {
   });
 };
 
+const bDodela = (): Vysledek => {
+  const st = (a: number | null, b: number | null, plne: [number, number][] = []): Stav => ({ rady: [], scena: { typ: "prace", celkem: 12, jednotka: "za 1 h", kdo: [{ jm: "A", n: a }, { jm: "B", n: b }], plne } });
+  return slozit(PRACE, {
+    nazev: "Jak rychle pracuje druhý", kroky: [
+      { text: "A by dílo dokončil sám za 12 hodin. Rozděl ho na 12 dílků.", stavy: [st(null, null)] },
+      { text: "A pracuje 4 hodiny a pak odejde.", otazka: ["Kolik dílků za tu dobu udělá?", ["4 dílky", "8 dílků", "3 dílky"], "Za hodinu jeden dílek, za 4 hodiny čtyři.", "12 dílků za 12 hodin je 1 dílek za hodinu. Pracuje 4 hodiny."], stavy: [st(1, null), st(1, null, [[0, 4]])], radky: [{ vypocet: "4 · 1 = 4 dílky", poznamka: "udělá A" }] },
+      { text: "Všechno ostatní udělá B.", pocet: pocet("12 − 4", "8 dílků", st(1, null, [[0, 4]]), st(1, null, [[0, 4], [1, 8]]), "udělá B") },
+      { text: "B pracuje celých 8 hodin.", pocet: pocet("8 : 8", "1 dílek", st(1, null, [[0, 4], [1, 8]]), st(1, 1, [[0, 4], [1, 8]]), "B za hodinu") },
+      { text: "Celé dílo má 12 dílků, B udělá za hodinu jeden.", pocet: pocet("12 : 1", "12 h", st(1, 1, [[0, 4], [1, 8]]), st(1, 1, [[1, 12]])) },
+    ],
+    ptaSe: "Jak dlouho by dílo trvalo jen B?", odpoved: "Jen B by na dílo potřeboval 12 hodin.", zkouska: [{ vypocet: "4 · 1 + 8 · 1 = 12", poznamka: "kontrola: dílky" }],
+    rada: "Zjisti, kolik dílků zbylo na B a za jak dlouho je udělá.", pozor: "8 hodin trvala jen část díla, ne celé dílo.",
+  });
+};
+
+const nejdrivA = (): Vysledek => {
+  const st = (a: number | null, b: number | null, plne: [number, number][] = []): Stav => ({ rady: [], scena: { typ: "prace", celkem: 24, jednotka: "za 1 h", kdo: [{ jm: "pumpa A", n: a }, { jm: "pumpa B", n: b }], plne, co: "celá nádrž" } });
+  const plna: [number, number][] = [[0, 6], [0, 3], [1, 2], [0, 3], [1, 2], [0, 3], [1, 2], [0, 3]];
+  return slozit(PRACE, {
+    nazev: "Nejdřív jedna, pak obě", kroky: [
+      { text: "Rozděl si celou nádrž na 24 dílků. To číslo jde dělit 8 i 12.", stavy: [st(null, null)] },
+      { text: "Pumpa A naplní nádrž za 8 hodin, pumpa B za 12 hodin.", otazka: ["Kolik dílků naplní A za hodinu?", ["3 dílky", "8 dílků", "2 dílky"], "24 : 8 = 3. Pumpa B naplní 24 : 12 = 2.", "Všech 24 dílků rozděl na 8 hodin. Pumpa B naplní 24 : 12 = 2."], stavy: [st(3, 2)], radky: [{ vypocet: "24 : 8 = 3", poznamka: "pumpa A" }] },
+      { text: "První 2 hodiny pracuje jen A.", pocet: pocet("2 · 3", "6 dílků", st(3, 2), st(3, 2, [[0, 6]]), "naplněno") },
+      { text: "Zjisti, kolik dílků zbývá.", pocet: pocet("24 − 6", "18 dílků", st(3, 2, [[0, 6]]), st(3, 2, [[0, 6]]), "zbývá") },
+      { text: "Zbytek plní obě, za hodinu 3 + 2 = 5 dílků.", pocet: pocet("18 : 5", "3,6 h", st(3, 2, [[0, 6]]), st(3, 2, plna), "obě spolu") },
+      { text: "Úloha se ptá na celou dobu. Přičti první 2 hodiny.", pocet: pocet("2 + 3,6", "5,6 h", st(3, 2, plna)) },
+    ],
+    ptaSe: "Jak dlouho to trvá celé?", odpoved: "Nádrž se naplní za 5,6 hodiny.", zkouska: [{ vypocet: "5,6 · 3 + 3,6 · 2 = 24", poznamka: "kontrola: dílky" }],
+    rada: "Spočítej, kolik dílků naplní A za první 2 hodiny. Zbytek už plní obě.", pozor: "Nezapomeň přičíst 2 hodiny, kdy pracovala jen pumpa A.",
+  });
+};
+
+const pomerVykonu = (): Vysledek => {
+  const st = (a: number | null, b: number | null): Stav => ({ rady: [], scena: { typ: "prace", celkem: 12, jednotka: "za 1 h", kdo: [{ jm: "1. kohoutek", n: a }, { jm: "2. kohoutek", n: b }], plne: [], co: "celá nádrž" } });
+  return slozit(PRACE, {
+    nazev: "Poměr výkonů", kroky: [
+      { text: "Výkon říká, kolik se naplní za hodinu. Rozděl nádrž na 12 dílků, to jde dělit 4 i 3.", stavy: [st(null, null)] },
+      { text: "Nádrž se prvním kohoutkem plní 4 hodiny, tím dalším 3 hodiny.", otazka: ["Který naplní za hodinu víc?", ["druhý", "první", "oba stejně"], "Je dřív hotový, takže za hodinu naplní víc.", "Kdo potřebuje méně času, naplní za hodinu víc."], stavy: [st(3, null)], radky: [{ vypocet: "12 : 4 = 3", poznamka: "1. kohoutek" }] },
+      { text: "Spočítej i druhý kohoutek.", pocet: pocet("12 : 3", "4 dílky", st(3, null), st(3, 4), "2. kohoutek") },
+      { text: "První naplní za hodinu čtvrtinu nádrže, druhý třetinu. Zapiš poměr dílků, první kohoutek patří na první místo.", pocet: pocet("1/4 : 1/3", "3 : 4", st(3, 4)) },
+    ],
+    ptaSe: "V jakém poměru jsou výkony?", odpoved: "Výkony jsou v poměru 3 : 4.", zkouska: [{ vypocet: "3 · 4 = 12", poznamka: "1. kohoutek za 4 hodiny" }, { vypocet: "4 · 3 = 12", poznamka: "2. kohoutek za 3 hodiny" }],
+    rada: "Spočítej, kolik dílků naplní každý kohoutek za hodinu.", pozor: "Poměr časů je 4 : 3, ale výkony jsou obráceně: pomalejší kohoutek naplní za hodinu méně.",
+  });
+};
+
+const vlakAChodec = (): Vysledek => {
+  const st = (u: Usek[], pod: string): Stav => silnice(200, [{ jm: "vlak", od: 0, useky: u }], svorka(0, 200, pod));
+  return slozit(CESTA, {
+    nazev: "Vlak předjíždí chodce", kroky: [
+      { text: "Vlak musí chodce předjet celou svou délkou.", stavy: [st([], "200 m")] },
+      { text: "Trvá to 18 sekund. Za tu dobu vlak získá proti chodci 200 m.", otazka: ["Kolikrát se 18 sekund vejde do hodiny?", ["200krát", "18krát", "60krát"], "Hodina má 3 600 sekund a 3 600 : 18 = 200.", "Hodina má 3 600 sekund. Vyděl je 18."], stavy: [st([{ km: 200, t: "18 sekund" }], "200 m")], radky: [{ vypocet: "3 600 : 18 = 200", poznamka: "v jedné hodině" }] },
+      { text: "Za hodinu tedy vlak získá 200krát 200 metrů.", pocet: pocet("200 · 200", "40 000 m", st([{ km: 200, t: "18 sekund" }], "200 m"), st([{ km: 200, t: "1 hodina" }], "40 km"), "náskok za hodinu") },
+      { text: "Vlak je o 40 km/h rychlejší než chodec a chodec jde 4 km/h.", pocet: pocet("40 + 4", "44 km/h", st([{ km: 200, t: "1 hodina" }], "40 km")) },
+    ],
+    ptaSe: "Jak rychle jede vlak?", odpoved: "Vlak jede 44 km/h.", zkouska: [{ vypocet: "44 − 4 = 40", poznamka: "kontrola: rozdíl rychlostí" }],
+    rada: "Zjisti, o kolik je vlak rychlejší než chodec, a přičti rychlost chodce.", pozor: "Chodec jde také, proto 40 km/h je jen rozdíl rychlostí.",
+  });
+};
+
 const delnici = (n: number) => sklon(n, "dělník", "dělníci", "dělníků"), kopaci = (n: number) => sklon(n, "kopáč", "kopáči", "kopáčů"), maliri = (n: number) => sklon(n, "malíř", "malíři", "malířů"), pracovnici = (n: number) => sklon(n, "člověk", "lidé", "lidí"), cerpadla = (n: number) => sklon(n, "čerpadlo", "čerpadla", "čerpadel"), turiste = (n: number) => sklon(n, "turista", "turisté", "turistů");
 const naDny = (kdo: (n: number) => string): Lide => ({ kdo, cas: dni, kus: "práce jednoho za den", j: "den" }), naHodiny = (kdo: (n: number) => string): Lide => ({ kdo, cas: hodin, kus: "práce jednoho za hodinu", j: "hodina" });
+
+const vojaci = (n: number) => sklon(n, "voják", "vojáci", "vojáků"), kravy = (n: number) => sklon(n, "kráva", "krávy", "krav"), tkadleny = (n: number) => sklon(n, "tkadlena", "tkadleny", "tkadlen"), porce = (n: number) => sklon(n, "porce", "porce", "porcí");
 
 const ULOHY: Record<string, () => Vysledek> = {
   // dráha, rychlost, čas
@@ -564,7 +627,12 @@ const ULOHY: Record<string, () => Vysledek> = {
   SLO_038: () => kousky(160, 5, 2, "30 minut", "2 h 30 min", "1 hodina", "vlak", "km/h"),
   SLO_067: () => rozdilRychlosti(360, 3, 6, "vlak", "autobus"), SLO_006: () => tamAZpet(200, 80, 120), SLO_008: () => proud(40, 24),
   SLO_026: kolo, SLO_027: most, SLO_041: odjezdNaKole, SLO3_24: petrAJana, SLO3_26: klice, SLD1_05: vyletPesky, SLD3_03: kratsiCesta,
+  t08_01: () => kousky(18, 2, 5, "30 minut", "1 hodinu", "2,5 hodiny", "kolo", "km", "2,5 hodiny je 2 h 30 min, ne 2 h 5 min."), t08_02: () => cas(120, 80, "auto"),
+  t08_03: () => kousky(210, 7, 2, "30 minut", "3,5 hodiny", "1 hodina", "vlak", "km/h", "3,5 hodiny je 3 h 30 min. Půlhodin je v nich sedm."), t08_14: () => tamAZpet(180, 60, 90), t08_16: vlakAChodec,
   // proti sobě, od sebe, dohánění
+  SLO_009: () => vstric(300, 60, 90, "vlak A", "vlak B", { vice: true }), t08_06: () => vstric(24, 4, 2, "chodec 1", "chodec 2"), t08_11: () => vstric(350, 80, 60, "vlak A", "vlak B", { vice: true }),
+  t08_18: () => odSebe(32, 5, 3, "chodec 1", "chodec 2", true),
+  t08_09: () => dohani({ v: 5, w: 15, l: "5 · 1", zaDobu: "5 km/h celou hodinu", naskok: 5, pozdeji: "o hodinu později", a: "chodec", b: "kolo", odjezd: 9 }),
   SLO_005: () => vstric(15, 4, 6, "chodec 1", "chodec 2"), SLO_066: () => vstric(90, 25, 20, "kolo 1", "kolo 2"), SLO_053: () => vstric(360, 80, 100, "vlak 1", "vlak 2", { kde: true }),
   SLO_032: () => vstric(180, 90, 60, "auto z A", "auto z B", { odjezd: 9 }), SLO_057: () => odSebe(50, 20, 5, "kolo", "chodec"), SLO_069: () => odSebe(300, 35, 25, "loď 1", "loď 2"),
   SLO_004: () => dohani({ v: 100, w: 150, l: "100 · 1", zaDobu: "100 km/h celou hodinu", naskok: 100, pozdeji: "o hodinu později", a: "vlak 1", b: "vlak 2", odjezd: 9 }),
@@ -573,6 +641,7 @@ const ULOHY: Record<string, () => Vysledek> = {
   TN2_14: () => dohani({ v: 75, w: 100, l: "75 : 3", zaDobu: "za třetinu hodiny třetina ze 75 km", naskok: 25, pozdeji: "o 20 minut (třetinu hodiny) později", a: "náklaďák", b: "osobák", cil: "minuty" }),
   TN2_15: () => dohani({ v: 75, w: 100, l: "75 : 3", zaDobu: "za třetinu hodiny třetina ze 75 km", naskok: 25, pozdeji: "o 20 minut (třetinu hodiny) později", a: "náklaďák", b: "osobák", cil: "dráha" }),
   // společná práce
+  t08_05: () => spolu(6, 3, { a: "Adam", b: "Bořek" }), t08_12: () => spolu(6, 4, { a: "čerpadlo A", b: "čerpadlo B", co: "celá nádrž" }), t08_08: pomerVykonu, t08_15: bDodela, t08_19: nejdrivA,
   SLO_012: () => spolu(4, 6, { a: "A", b: "B" }, { minuty: true }),
   SLO_033: () => spolu(6, 4, { a: "čerpadlo A", b: "čerpadlo B", co: "celý bazén" }, { cast: [3, 4, "tři čtvrtiny"], minuty: true }),
   SLO_013: () => spolu(3, 5, { a: "kohoutek", b: "výpust", minus: true, co: "celá nádrž" }), SLO_071: () => spolu(8, 12, { a: "čerpadlo A", b: "čerpadlo B", minus: true, co: "celá nádrž" }),
@@ -581,30 +650,33 @@ const ULOHY: Record<string, () => Vysledek> = {
   SLO_011: () => castPrace(6, 1, "dělník", "den", "za den", dni), SLD1_13: () => castPrace(12, 3, "kohoutek", "minutu", "za 1 min", (n) => sklon(n, "minutu", "minuty", "minut")), G06_53: () => castPrace(8, 2, "Petr", "hodinu", "za 1 h", hodin),
   SLD1_11: () => kolikrat(18, 6, "Jeden pokoj", "Kolik pokojů to je?"), G06_54: () => kolikrat(12, 4, "Jeden trávník", "Kolik trávníků to je?"), SLO_052: kusyZaHodinu,
   // lidé a čas
+  t01_16: () => lideADny(6, 8, { lidi: 4 }, naDny(delnici)), t08_04: () => lideADny(5, 12, { lidi: 1 }, naDny(delnici)), t08_10: () => lideADny(1, 8, { dny: 2 }, naDny(tkadleny)),
+  t08_13: () => lideADny(12, 30, { lidi: 18 }, { ...naDny(vojaci), kus: "jídlo pro jednoho na den", celek: "celá zásoba", zmena: "Přišlo 6 nových, takže jich teď je 12 + 6 = 18." }), t08_17: () => lideADny(10, 12, { dny: 6 }, { ...naDny(kravy), kus: "tráva pro jednu krávu na den", celek: "celá louka", koho: "krav", zmena: "Louka má být spasená za 6 dní." }),
   SLO_014: () => lideADny(5, 8, { lidi: 4 }, naDny(delnici)), SLO_043: () => lideADny(15, 10, { dny: 6 }, naDny(delnici)), SLD1_12: () => lideADny(2, 10, { lidi: 1 }, naDny(pracovnici)),
   SLD1_14: () => lideADny(3, 4, { lidi: 6 }, naHodiny(kopaci)), G06_52: () => lideADny(1, 6, { lidi: 2 }, naHodiny(maliri)), SLD1_03: () => lideADny(4, 6, { lidi: 8 }, naDny(delnici)), SLD2_04: () => lideADny(15, 8, { dny: 5 }, naDny(kopaci)),
   SLD2_02: () => zmenaLidi(6, 10, 4, 4, naHodiny(cerpadla), "Dvě čerpadla se porouchala, zbývají čtyři.", "Jak dlouho to ještě potrvá?"), SLD3_01: () => zmenaLidi(12, 15, 3, 18, { ...naDny(turiste), kus: "voda pro jednoho na den" }, "Šest turistů přišlo, teď je jich 18.", "Na kolik dní to ještě vystačí?"),
   SLO_039: strojeKusy, SLO_049: naklady, SLO2_14: chleba,
   // přímá úměra
+  t08_07: () => umera(100, 7, 350, "km", "l", "Kolik litrů to je?"), t01_06: () => umera(4, 60, 7, "h", "", "Kolik výrobků to je?", { veta: "Za 4 hodiny je 60 výrobků. Hledáš, kolik jich bude za 7 hodin.", jedna: "1 hodinu" }),
+  t01_07: () => umera(4, 320, 6, porce, "g", "Kolik gramů mouky to je?", { jedna: "jednu porci" }), t01_13: () => umera(2, 80, 7.5, "h", "ks", "Kolik kusů to je?", { jedna: "1 hodinu" }),
   SLD1_01: () => umera(3, 84, 5, "kg", "Kč", "Kolik korun to stojí?"), G06_48: () => umera(3, 90, 5, "ks", "Kč", "Kolik korun to stojí?", { jedna: "jeden sešit" }),
   SLD1_02: () => umera(100, 6, 250, "km", "l", "Kolik litrů to je?"), SLD1_04: () => umera(12, 300, 20, "ks", "g", "Kolik gramů šunky to je?", { jedna: "jeden sendvič" }),
   SLD2_03: () => umera(75, 30, 200, "dkg", "", "Kolik koláčů to je?", { veta: "Ze 75 dkg mouky je 30 koláčů. Hledáš, kolik jich bude ze 2 kg.", uvod: { text: "Jednotky musí být stejné, proto jsou 2 kg na plátně v dekagramech.", radky: [{ vypocet: "2 · 100 = 200 dkg", poznamka: "2 kg mouky" }] } }),
 };
 
 /** Číslo a jednotka zůstanou na jednom řádku. */
-const NB = "\u00a0", JEDN = "km/h|km|kg|dkg|min|minut|minuty|hodin|hodiny|hodinu|hodina|dní|dny|den|Kč|ks|kusů|dílků|dílky|dílek|políček|sekund|otáček|litrů|dělníků|kopáčů|%|h|m|s|l|g";
+const NB = "\u00a0", JEDN = "km/h|km|kg|dkg|min|minut|minuty|hodin|hodiny|hodinu|hodina|dní|dny|den|Kč|ks|kusů|dílků|dílky|dílek|let|výrobků|porcí|porce|cm|m²|políček|sekund|otáček|litrů|dělníků|kopáčů|%|h|m|s|l|g";
 const drz = (t: string) => t.replace(/(\d) (?=\d{3}(?!\d))/g, `$1${NB}`).replace(new RegExp(`([\\d?]) (?=(?:${JEDN})(?![\\p{L}/]))`, "gu"), `$1${NB}`);
-const drzScenar = (sc: Scenar): Scenar => ({ ...sc, rada: drz(sc.rada), pozor: drz(sc.pozor), kroky: sc.kroky.map((k) => ({
+export const drzScenar = (sc: Scenar): Scenar => ({ ...sc, rada: drz(sc.rada), pozor: drz(sc.pozor), kroky: sc.kroky.map((k) => ({
   ...k, text: k.druh === "reseni" ? drz(k.text).replace(/\u00a0=\u00a0/g, ` =${NB}`) : drz(k.text),
   ...(k.otazka ? { otazka: { otazka: drz(k.otazka.otazka), moznosti: k.otazka.moznosti.map(drz), ok: drz(k.otazka.ok), chyba: drz(k.otazka.chyba) } } : {}),
 })) });
 
 /** „2 h 24 min“, „1,5 hodiny“, „10:12“, „1/4“, „5 000 otáček“ → čísla za sebou, aby šel porovnat výsledek s uloženou odpovědí. */
-const cisla = (o: string) => (o.replace(/(\d)[\s\u00a0](?=\d{3}(?!\d))/g, "$1").match(/\d+(?:,\d+)?/g) ?? []).map((x) => Number(x.replace(",", "."))).join(";");
+export const cisla = (o: string) => (o.replace(/(\d)[\s\u00a0](?=\d{3}(?!\d))/g, "$1").match(/\d+(?:,\d+)?/g) ?? []).map((x) => Number(x.replace(",", "."))).join(";");
 
-export function scenarPohybuAPrace(id: string, odpoved: string): Scenar | null {
-  const u = ULOHY[id]?.();
-  return u && cisla(u.v) === cisla(String(odpoved)) ? drzScenar(u.sc) : null;
-}
+/** Scénář platí, jen když vyjde jako uložená odpověď; u úlohy s více výsledky jako první z nich. */
+export const overeny = (u: Vysledek | undefined, odpoved: string): Scenar | null => (u && cisla(u.v) === cisla(String(odpoved).split(";")[0]) ? drzScenar(u.sc) : null);
+export const scenarPohybuAPrace = (id: string, odpoved: string): Scenar | null => overeny(ULOHY[id]?.(), odpoved);
 /** Úlohy, které mají mít plátno (hlídá test). */
 export const POHYB_PRACE_IDS = Object.keys(ULOHY);
