@@ -46,8 +46,11 @@ async function answer(page: Page, tema: string, level: 1 | 2 | 3, correct: boole
     await page.getByRole("button", { name: /Pokračovat/ }).last().click();
     return;
   }
-  await page.getByPlaceholder("Tvoje odpověď").fill(correct ? q.odpoved : "123456789");
-  await page.getByRole("button", { name: "Zkontrolovat", exact: true }).click();
+  // Karta si pole po zobrazení jednou vyčistí; když robot píše ve stejné chvíli, vyplní ho znovu
+  await expect(async () => {
+    await page.getByPlaceholder("Tvoje odpověď").fill(correct ? q.odpoved : "123456789");
+    await page.getByRole("button", { name: "Zkontrolovat", exact: true }).click({ timeout: 1500 });
+  }).toPass();
   await page.getByRole("button", { name: /Další příklad/ }).click();
 }
 
