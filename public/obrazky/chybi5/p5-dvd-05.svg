@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 298 104" width="298" height="104" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Tabulka: loď pro 2 osoby, volných 5, cena 120 Kč; loď pro 3 osoby, volné 4, cena 150 Kč; loď pro 4 osoby, volné 3, cena 160 Kč</title>
+  <rect width="298" height="104" fill="#ffffff"/>
+  <rect x="8" y="8" width="96" height="29" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.2"/>
+  <text x="56" y="27" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">loď pro</text>
+  <rect x="104" y="8" width="62" height="29" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.2"/>
+  <text x="135" y="27" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">2 osoby</text>
+  <rect x="166" y="8" width="62" height="29" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.2"/>
+  <text x="197" y="27" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">3 osoby</text>
+  <rect x="228" y="8" width="62" height="29" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.2"/>
+  <text x="259" y="27" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">4 osoby</text>
+  <rect x="8" y="37" width="96" height="29" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.2"/>
+  <text x="56" y="56" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">volných lodí</text>
+  <rect x="104" y="37" width="62" height="29" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.2"/>
+  <text x="135" y="56" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">5</text>
+  <rect x="166" y="37" width="62" height="29" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.2"/>
+  <text x="197" y="56" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">4</text>
+  <rect x="228" y="37" width="62" height="29" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.2"/>
+  <text x="259" y="56" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">3</text>
+  <rect x="8" y="66" width="96" height="29" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.2"/>
+  <text x="56" y="85" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">cena lodi</text>
+  <rect x="104" y="66" width="62" height="29" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.2"/>
+  <text x="135" y="85" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">120 Kč</text>
+  <rect x="166" y="66" width="62" height="29" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.2"/>
+  <text x="197" y="85" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">150 Kč</text>
+  <rect x="228" y="66" width="62" height="29" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.2"/>
+  <text x="259" y="85" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">160 Kč</text>
+</svg>

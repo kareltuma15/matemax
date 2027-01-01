@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 226 98" width="226" height="98" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Čtverec, ke kterému je vlevo i vpravo celou stranou připojený rovnostranný trojúhelník</title>
+  <rect width="226" height="98" fill="#ffffff"/>
+  <path d="M74 10 L74 87 L7.32 48.5 Z" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M151 10 L151 87 L217.68 48.5 Z" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M74 10 L151 10 L151 87 L74 87 Z" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>
