@@ -6,6 +6,7 @@ import { scenarSlovnichZlomku } from "../src/lib/platno/slovni-zlomky";
 import { POHYB_PRACE_IDS } from "../src/lib/platno/pohyb-prace";
 import { POMER_VEK_IDS } from "../src/lib/platno/pomer-vek";
 import { SLOVNI_ROVNICE_IDS } from "../src/lib/platno/slovni-rovnice";
+import { SLOVNI5_IDS } from "../src/lib/platno/slovni-5";
 
 /**
  * Nápověda s plátnem pro slovní úlohy se zlomky 9. třídy (Karel 21. 12. 2026): celek je pásek z dílků,
@@ -125,7 +126,7 @@ test("část ze zbytku: špatná odpověď „z celku“ vysvětlí, že se bere
 });
 
 test("úloha s více výsledky nedostane automatické plátno (vypsalo by i odpovědi na další otázky)", () => {
-  // výjimka: ručně psané scénáře s dílky vedou k první otázce a říkají to (hlídá e2e/platno-dilky.spec.ts a e2e/platno-pohyb.spec.ts)
-  const vic = [...examples, ...examples5].filter((e) => e.odpoved.includes(";") && ![...ULOHY_S_DILKY, ...POHYB_PRACE_IDS, ...POMER_VEK_IDS, ...SLOVNI_ROVNICE_IDS].includes(e.id) && scenarUlohy(e));
+  // výjimka: ručně psané scénáře s dílky vedou k první otázce a říkají to (hlídá e2e/platno-dilky.spec.ts , e2e/platno-pohyb.spec.ts a e2e/platno-slovni5.spec.ts)
+  const vic = [...examples, ...examples5].filter((e) => e.odpoved.includes(";") && ![...ULOHY_S_DILKY, ...POHYB_PRACE_IDS, ...POMER_VEK_IDS, ...SLOVNI_ROVNICE_IDS, ...SLOVNI5_IDS].includes(e.id) && scenarUlohy(e));
   expect(vic.map((e) => e.id)).toEqual([]);
 });
