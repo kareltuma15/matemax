@@ -640,5 +640,73 @@
    "ok": "Rovnostranný má stejné všechny strany.",
    "chyba": "Slovo rovnostranný znamená všechny strany stejné."
   }
+ },
+ "P5_OSK_01": {
+  "kam": "Sleduj jeden roh: které kousky z obvodu zmizí a který nový přibude?",
+  "svit": [
+   "Z každého rohu"
+  ],
+  "zkus": {
+   "otazka": "Čtverci ustřihneš roh: zmizí 3 cm a 4 cm a objeví se řez dlouhý 5 cm. O kolik se zmenší obvod?",
+   "moznosti": [
+    "o 2 cm",
+    "o 5 cm",
+    "o 7 cm"
+   ],
+   "spravna": 0,
+   "ok": "3 + 4 − 5 = 2.",
+   "chyba": "Řez patří k novému obvodu."
+  }
+ },
+ "P5_OSK_02": {
+  "kam": "Delší strana obou obdélníků je stejně dlouhá jako strana koláče.",
+  "svit": [
+   "Čtvercový koláč"
+  ],
+  "zkus": {
+   "otazka": "Obdélník má obvod 20 cm a delší stranu 7 cm. Kolik měří kratší strana?",
+   "moznosti": [
+    "6 cm",
+    "3 cm",
+    "13 cm"
+   ],
+   "spravna": 1,
+   "ok": "20 − 14 = 6 a 6 : 2 = 3.",
+   "chyba": "Nejdřív od obvodu odečti obě delší strany."
+  }
+ },
+ "P5_OSK_03": {
+  "kam": "Obtáhni si bonbon prstem a počítej, kolik stejně dlouhých stran má po obvodu.",
+  "svit": [
+   "Obvod celého bonbonu"
+  ],
+  "zkus": {
+   "otazka": "Dva čtverce se stranou 2 cm přiléhají celou stranou. Jaký mají dohromady obvod?",
+   "moznosti": [
+    "16 cm",
+    "8 cm",
+    "12 cm"
+   ],
+   "spravna": 2,
+   "ok": "Po obvodu je 6 stran po 2 cm.",
+   "chyba": "Společná strana do obvodu nepatří."
+  }
+ },
+ "P5_OSK_04": {
+  "kam": "Strana čtverce je zároveň delší strana dlaždice a tři kratší strany nad sebou.",
+  "svit": [
+   "vznikne čtverec"
+  ],
+  "zkus": {
+   "otazka": "Ze dvou stejných obdélníků je čtverec se stranou 10 cm. Kolik měří kratší strana obdélníku?",
+   "moznosti": [
+    "5 cm",
+    "10 cm",
+    "20 cm"
+   ],
+   "spravna": 0,
+   "ok": "Dvě kratší strany dají dohromady 10 cm.",
+   "chyba": "Rozděl stranu čtverce na dvě stejné části."
+  }
  }
 }

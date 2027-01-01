@@ -1878,5 +1878,56 @@
    "ok": "2 koruny už nezbudou a 4 ještě chybějí.",
    "chyba": "Sečti, co zbylo a co chybí."
   }
+ },
+ "P5_JDM_01": {
+  "kam": "V každé otázce převeď všechno na stejnou jednotku.",
+  "svit": [
+   "Dej pozor na jednotky"
+  ],
+  "zkus": {
+   "otazka": "Kolik půlmetrových kousků je ze 4 metrů stuhy?",
+   "moznosti": [
+    "8",
+    "2",
+    "4"
+   ],
+   "spravna": 0,
+   "ok": "Z každého metru dva, 4 · 2 = 8.",
+   "chyba": "Půl metru se do jednoho metru vejde dvakrát."
+  }
+ },
+ "P5_JDM_02": {
+  "kam": "Postupuj po částech: cesta tam, čekání, cesta zpátky.",
+  "svit": [
+   "o 20 minut déle"
+  ],
+  "zkus": {
+   "otazka": "Film začal v 17:50 a trval 1 hodinu a 20 minut. Kdy skončil?",
+   "moznosti": [
+    "18:70",
+    "19:10",
+    "19:30"
+   ],
+   "spravna": 1,
+   "ok": "V 18:50 a ještě 20 minut je 19:10.",
+   "chyba": "Hodina má 60 minut, ne 100."
+  }
+ },
+ "P5_JDM_03": {
+  "kam": "Nakresli si knihu jako pruh ze 4 dílů a vyznač na něm oba časy.",
+  "svit": [
+   "vytištěné tři čtvrtiny"
+  ],
+  "zkus": {
+   "otazka": "Polovina koberce je vysátá za 6 minut. Za jak dlouho bude vysátý celý?",
+   "moznosti": [
+    "za 3 minuty",
+    "za 6 minut",
+    "za 12 minut"
+   ],
+   "spravna": 2,
+   "ok": "Druhá polovina trvá stejně dlouho.",
+   "chyba": "Celý koberec jsou dvě poloviny."
+  }
  }
 }

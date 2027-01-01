@@ -28744,6 +28744,2504 @@
       ],
       "cas_sekund": 210,
       "sm2_interval": 1
+    },
+    {
+      "id": "P5_PHL_01",
+      "trida": 5,
+      "tema": "p5_telesa",
+      "podtema": "p5_krychlicky",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-phl-01.svg",
+        "width": 294,
+        "height": 142,
+        "alt": "Tři čtverce 3 krát 3 ukazují první, druhé a třetí patro shora, v každém jsou tři prázdná políčka"
+      },
+      "zadani": "Kostka sýra má tvar krychle 3 × 3 × 3 složené z malých kostiček. Myši z ní některé kostičky vykousaly. Obrázek ukazuje každé patro při pohledu shora: bílá políčka jsou prázdná. Ostatní kostičky zůstaly na svém místě.",
+      "podulohy": [
+        {
+          "otazka": "Kolik malých kostiček ze sýra zbylo?",
+          "odpoved": "18"
+        },
+        {
+          "otazka": "Na kolika místech je vidět skrz sýr shora až dolů?",
+          "odpoved": "2"
+        },
+        {
+          "otazka": "Kolik kostiček chybí v celé přední stěně sýra?",
+          "odpoved": "3"
+        }
+      ],
+      "odpoved": "18 ; 2 ; 3",
+      "reseni_kroky": [
+        "Celá krychle má 3 · 3 · 3 = 27 kostiček. V každém patře jsou 3 prázdná políčka, chybí tedy 3 · 3 = 9 kostiček a zbylo 27 − 9 = 18.",
+        "Skrz je vidět tam, kde je prázdné stejné políčko ve všech třech patrech. To je políčko vzadu vlevo a políčko uprostřed vpravo, tedy 2 místa.",
+        "Přední stěna jsou dolní řádky všech tří čtverců. V každém z nich je jedno prázdné políčko, chybí tedy 3 kostičky."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_PHL_02",
+      "trida": 5,
+      "tema": "p5_telesa",
+      "podtema": "p5_krychlicky",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-phl-02.svg",
+        "width": 159,
+        "height": 150,
+        "alt": "Schůdky z kostek se třemi stupni, široké dvě kostky, nejvyšší stupeň je vlevo"
+      },
+      "zadani": "Schůdky pro křečka jsou slepené ze stejných dřevěných kostek. Natřeli jsme je barvou ze všech stran, i zezadu a zespodu. Jedna plechovka barvy stačí na 9 čtverečků o velikosti stěny jedné kostky.",
+      "podulohy": [
+        {
+          "otazka": "Z kolika kostek jsou schůdky slepené?",
+          "odpoved": "12"
+        },
+        {
+          "otazka": "Kolik plechovek barvy je potřeba na celé schůdky?",
+          "odpoved": "4"
+        },
+        {
+          "otazka": "Kolik kostek má natřené právě 4 stěny?",
+          "odpoved": "4"
+        }
+      ],
+      "odpoved": "12 ; 4 ; 4",
+      "reseni_kroky": [
+        "Schůdky jsou široké 2 kostky. Zboku je vidět 1 + 2 + 3 = 6 kostek, všech je 2 · 6 = 12.",
+        "Natřené čtverečky: dva boky po 6, to je 12. Zezadu 3 · 2 = 6 a zespodu 3 · 2 = 6. Svislé části schodů mají 6 a vodorovné také 6. Dohromady 12 + 6 + 6 + 6 + 6 = 36.",
+        "Na 36 čtverečků je potřeba 36 : 9 = 4 plechovky.",
+        "4 natřené stěny mají kostky, které se dotýkají jen dvou dalších. Jsou to dvě nejvyšší a dvě nejnižší kostky schůdků, dohromady 4."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_PHL_03",
+      "trida": 5,
+      "tema": "p5_telesa",
+      "podtema": "p5_kvadr",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-phl-03.svg",
+        "width": 148,
+        "height": 137,
+        "alt": "Krychle 3 krát 3 krát 3 složená z malých kostek"
+      },
+      "zadani": "Do krabičky tvaru krychle se vejde přesně 27 kostek nugátu (viz obrázek). Cukrárna do ní dává i tyčinky, každá zabere místo dvou sousedních kostek. Krabička je vždy úplně plná.",
+      "podulohy": [
+        {
+          "otazka": "V krabičce je co nejvíce tyčinek. Kolik jich tam je?",
+          "odpoved": "13"
+        },
+        {
+          "otazka": "V jiné krabičce je dohromady 20 kousků. Kolik z nich jsou tyčinky?",
+          "odpoved": "7"
+        },
+        {
+          "otazka": "Kolik z těchto 20 kousků jsou kostky?",
+          "odpoved": "13"
+        }
+      ],
+      "odpoved": "13 ; 7 ; 13",
+      "reseni_kroky": [
+        "Tyčinka zabere 2 místa. 13 tyčinek zabere 13 · 2 = 26 míst a na poslední místo patří jedna kostka. Poskládat to jde, tyčinky mohou ležet i stát.",
+        "Kdyby všech 20 kousků byly kostky, zabraly by 20 míst. Chybí 27 − 20 = 7 míst.",
+        "Když kostku vyměníš za tyčinku, zaplní se o 1 místo víc. Tyčinek je tedy 7 a kostek 20 − 7 = 13."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_PHL_04",
+      "trida": 5,
+      "tema": "p5_telesa",
+      "podtema": "p5_kvadr",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-phl-04.svg",
+        "width": 274,
+        "height": 169,
+        "alt": "Kvádr s rozměry 9, 5 a 4 dílky, roh S je vpředu dole vlevo, roh C vzadu nahoře vpravo"
+      },
+      "zadani": "Kostra lampionu je z drátů, které tvoří hrany kvádru s rozměry 9 dílků, 5 dílků a 4 dílky (viz obrázek). Beruška sedí v rohu S a chce po drátech nejkratší cestou do rohu C.",
+      "podulohy": [
+        {
+          "otazka": "Kolik dílků drátu je potřeba na celou kostru?",
+          "odpoved": "72"
+        },
+        {
+          "otazka": "Kolik dílků měří beruščina cesta?",
+          "odpoved": "18"
+        },
+        {
+          "otazka": "Kolik různých nejkratších cest si může vybrat?",
+          "odpoved": "6"
+        }
+      ],
+      "odpoved": "72 ; 18 ; 6",
+      "reseni_kroky": [
+        "Kvádr má 12 hran, od každého rozměru čtyři. Drátu je potřeba 4 · 9 + 4 · 5 + 4 · 4 = 72 dílků.",
+        "Roh C je naproti rohu S. Beruška musí urazit jednou každý rozměr: 9 + 5 + 4 = 18 dílků.",
+        "Pořadí si může vybrat. Jako první má na výběr 3 dráty, potom 2 a poslední už zbude. Cest je 3 · 2 · 1 = 6."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_OSK_01",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_skladani_obrazcu",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-osk-01.svg",
+        "width": 266,
+        "height": 126,
+        "alt": "Rovnostranný trojúhelník s vybarveným šestiúhelníkem uprostřed a třemi malými bílými trojúhelníky v rozích"
+      },
+      "zadani": "Papír má tvar rovnostranného trojúhelníku s obvodem 54 cm. Z každého rohu odstřihneme stejný malý rovnostranný trojúhelník (na obrázku bílé). Zbude šestiúhelník s obvodem 39 cm.",
+      "podulohy": [
+        {
+          "otazka": "Kolik centimetrů měří strana velkého trojúhelníku?",
+          "odpoved": "18",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "Kolik centimetrů měří strana malého trojúhelníku?",
+          "odpoved": "5",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "Kolik centimetrů měří nejdelší strana šestiúhelníku?",
+          "odpoved": "8",
+          "jednotka": "cm"
+        }
+      ],
+      "odpoved": "18 ; 5 ; 8",
+      "reseni_kroky": [
+        "Strana velkého trojúhelníku měří 54 : 3 = 18 cm.",
+        "Když odstřihneme jeden roh, zmizí z obvodu dvě strany malého trojúhelníku a jedna nová přibude. Obvod se zmenší o jednu jeho stranu.",
+        "Rohy jsou tři a obvod se zmenšil o 54 − 39 = 15 cm. Strana malého trojúhelníku měří 15 : 3 = 5 cm.",
+        "Ze strany velkého trojúhelníku zbude po odstřižení na obou koncích 18 − 5 − 5 = 8 cm. To je víc než 5 cm."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_OSK_02",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_obvod",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-osk-02.svg",
+        "width": 148,
+        "height": 148,
+        "alt": "Čtverec rozdělený svislou úsečkou na užší bílý obdélník vlevo a širší šedý obdélník vpravo"
+      },
+      "zadani": "Čtvercový koláč s obvodem 48 cm rozkrojíme jedním rovným řezem na bílý a šedý obdélník (viz obrázek). Obvod bílého obdélníku je 32 cm.",
+      "podulohy": [
+        {
+          "otazka": "Kolik centimetrů měří kratší strana bílého obdélníku?",
+          "odpoved": "4",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "Kolik centimetrů měří obvod šedého obdélníku?",
+          "odpoved": "40",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "O kolik centimetrů je součet obvodů obou obdélníků větší než obvod celého koláče?",
+          "odpoved": "24",
+          "jednotka": "cm"
+        }
+      ],
+      "odpoved": "4 ; 40 ; 24",
+      "reseni_kroky": [
+        "Strana čtverce měří 48 : 4 = 12 cm. Je to zároveň delší strana bílého obdélníku.",
+        "Obě kratší strany bílého obdélníku měří dohromady 32 − 2 · 12 = 8 cm, jedna 8 : 2 = 4 cm.",
+        "Šedý obdélník má strany 12 cm a 12 − 4 = 8 cm. Jeho obvod je 2 · 12 + 2 · 8 = 40 cm.",
+        "Součet obvodů je 32 + 40 = 72 cm, to je o 72 − 48 = 24 cm víc. Je to řez počítaný dvakrát."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_OSK_03",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_obvod",
+      "obtiznost": 2,
+      "dovednost": "obvod",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-osk-03.svg",
+        "width": 226,
+        "height": 98,
+        "alt": "Čtverec, ke kterému je vlevo i vpravo celou stranou připojený rovnostranný trojúhelník"
+      },
+      "zadani": "Papírový bonbon je složený ze čtverce a ze dvou rovnostranných trojúhelníků (viz obrázek). Obvod celého bonbonu je 42 cm.",
+      "podulohy": [
+        {
+          "otazka": "Kolik centimetrů měří strana čtverce?",
+          "odpoved": "7",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "K horní straně čtverce přilepíme ještě jeden stejný trojúhelník. Kolik centimetrů bude měřit obvod nového obrazce?",
+          "odpoved": "49",
+          "jednotka": "cm"
+        }
+      ],
+      "odpoved": "7 ; 49",
+      "reseni_kroky": [
+        "Strany trojúhelníků jsou stejně dlouhé jako strana čtverce. Strany, kterými se dílky dotýkají, do obvodu nepatří.",
+        "Na obvodu jsou 2 strany čtverce a z každého trojúhelníku 2 strany, to je 2 + 2 · 2 = 6 stejných stran.",
+        "Jedna strana měří 42 : 6 = 7 cm.",
+        "Přilepením dalšího trojúhelníku jedna strana z obvodu zmizí a dvě přibudou. Nový obvod je 42 − 7 + 2 · 7 = 49 cm."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_OSK_04",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_skladani_obrazcu",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-osk-04.svg",
+        "width": 260,
+        "height": 94,
+        "alt": "Vlevo tři obdélníky nad sebou tvoří čtverec, vpravo stejné tři obdélníky leží v dlouhé řadě za sebou"
+      },
+      "zadani": "Tři stejné obdélníkové dlaždice položíme nad sebe a vznikne čtverec s obvodem 36 cm. Potom je položíme vedle sebe do jedné dlouhé řady (viz obrázek).",
+      "podulohy": [
+        {
+          "otazka": "Kolik centimetrů měří kratší strana dlaždice?",
+          "odpoved": "3",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "Kolik centimetrů měří obvod jedné dlaždice?",
+          "odpoved": "24",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "Kolik centimetrů měří obvod dlouhé řady?",
+          "odpoved": "60",
+          "jednotka": "cm"
+        }
+      ],
+      "odpoved": "3 ; 24 ; 60",
+      "reseni_kroky": [
+        "Strana čtverce měří 36 : 4 = 9 cm. To je delší strana dlaždice.",
+        "Tři kratší strany nad sebou dají také 9 cm, jedna měří 9 : 3 = 3 cm.",
+        "Obvod jedné dlaždice je 2 · 9 + 2 · 3 = 24 cm.",
+        "Dlouhá řada má strany 3 · 9 = 27 cm a 3 cm. Její obvod je 2 · 27 + 2 · 3 = 60 cm."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DVD_01",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Police dlouhá 96 cm je úplně plná knih, které v ní stojí vedle sebe. Tenká kniha zabere 1 cm, tlustá zabere 3 cm. Tenkých knih je pětkrát více než tlustých.",
+      "podulohy": [
+        {
+          "otazka": "Kolik tlustých knih je v polici?",
+          "odpoved": "12"
+        },
+        {
+          "otazka": "Kolik centimetrů zabírají všechny tenké knihy?",
+          "odpoved": "60",
+          "jednotka": "cm"
+        }
+      ],
+      "odpoved": "12 ; 60",
+      "reseni_kroky": [
+        "Na každou tlustou knihu připadá 5 tenkých. Taková skupina zabere 3 + 5 · 1 = 8 cm.",
+        "Do police se vejde 96 : 8 = 12 skupin, tlustých knih je tedy 12.",
+        "Tenkých knih je 12 · 5 = 60 a zaberou 60 cm."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DVD_02",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Truhlář vyrábí stoličky se třemi nohami a židle se čtyřmi nohami. Tento měsíc vyrobil o 6 židlí více než stoliček a použil na ně dohromady 94 nohou. Kolik vyrobil židlí?",
+      "moznosti": [
+        "10 židlí",
+        "20 židlí",
+        "26 židlí",
+        "16 židlí",
+        "jiný počet"
+      ],
+      "spravna": 3,
+      "odpoved": "16 židlí",
+      "reseni_kroky": [
+        "Odlož stranou 6 židlí, které jsou navíc. Mají 6 · 4 = 24 nohou, zbývá 94 − 24 = 70.",
+        "Teď je stoliček a židlí stejně. Jedna stolička a jedna židle mají dohromady 3 + 4 = 7 nohou.",
+        "Takových dvojic je 70 : 7 = 10. Stoliček je 10 a židlí 10 + 6 = 16. Správně je D)."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DVD_03",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 2,
+      "dovednost": "dva_udaje",
+      "zadani": "Na výletě si každé z 28 dětí koupilo jednu pohlednici. Některé děti se do obchodu vrátily a každé z nich si koupilo ještě tři. Dohromady si děti koupily 61 pohlednic. Jedna stojí 9 korun.",
+      "podulohy": [
+        {
+          "otazka": "Kolik dětí se do obchodu vrátilo?",
+          "odpoved": "11"
+        },
+        {
+          "otazka": "Kolik korun za pohlednice utratilo dítě, které se vrátilo?",
+          "odpoved": "36",
+          "jednotka": "Kč"
+        }
+      ],
+      "odpoved": "11 ; 36",
+      "reseni_kroky": [
+        "Nejdřív si děti koupily 28 pohlednic, každé jednu.",
+        "Na ty, které se vrátily, zbývá 61 − 28 = 33 pohlednic.",
+        "Každé si koupilo ještě 3, vrátilo se tedy 33 : 3 = 11 dětí.",
+        "Takové dítě má 1 + 3 = 4 pohlednice a utratilo 4 · 9 = 36 korun."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DVD_04",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "V květinářství vážou věnce. Na malý potřebují 4 větvičky, na střední 6 větviček a na velký 10 větviček.",
+      "podulohy": [
+        {
+          "otazka": "Včera spotřebovali 100 větviček. Uvázali 3 velké, 5 středních a ostatní věnce byly malé. Kolik věnců včera uvázali?",
+          "odpoved": "18"
+        },
+        {
+          "otazka": "Na zítřek mají objednaných 24 věnců. Třetina z nich bude malých, čtvrtina velkých a zbytek středních. Kolik větviček budou potřebovat?",
+          "odpoved": "152"
+        }
+      ],
+      "odpoved": "18 ; 152",
+      "reseni_kroky": [
+        "Na 3 velké věnce je potřeba 3 · 10 = 30 větviček, na 5 středních 5 · 6 = 30. Na malé zbylo 100 − 60 = 40 větviček.",
+        "Malých věnců bylo 40 : 4 = 10, všech 3 + 5 + 10 = 18.",
+        "Na zítřek bude malých 24 : 3 = 8, velkých 24 : 4 = 6 a středních 24 − 8 − 6 = 10.",
+        "Malé spotřebují 8 · 4 = 32, velké 6 · 10 = 60 a střední 10 · 6 = 60 větviček. Dohromady 32 + 60 + 60 = 152."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DVD_05",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_logika",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-dvd-05.svg",
+        "width": 298,
+        "height": 104,
+        "alt": "Tabulka: loď pro 2 osoby, volných 5, cena 120 Kč; loď pro 3 osoby, volné 4, cena 150 Kč; loď pro 4 osoby, volné 3, cena 160 Kč"
+      },
+      "zadani": "Do půjčovny lodí přišla skupina 17 osob. Tabulka ukazuje, kolik lodí je volných a kolik stojí půjčení celé lodi. V žádné půjčené lodi nesmí zůstat volné místo.",
+      "podulohy": [
+        {
+          "otazka": "Kolik korun nejméně skupina zaplatí?",
+          "odpoved": "750",
+          "jednotka": "Kč"
+        },
+        {
+          "otazka": "Kolik korun by skupina zaplatila, kdyby lodě pro 4 osoby nebyly vůbec volné?",
+          "odpoved": "930",
+          "jednotka": "Kč"
+        }
+      ],
+      "odpoved": "750 ; 930",
+      "reseni_kroky": [
+        "Porovnej cenu na jednu osobu: 120 : 2 = 60, 150 : 3 = 50 a 160 : 4 = 40 korun. Nejvýhodnější jsou největší lodě.",
+        "Tři lodě pro 4 osoby odvezou 12 osob. Zbývá 5 osob, ty pojedou v jedné lodi pro 3 a v jedné pro 2 osoby.",
+        "Skupina zaplatí 3 · 160 + 150 + 120 = 750 korun. Se dvěma loděmi pro 4 a třemi pro 3 osoby by to bylo 2 · 160 + 3 · 150 = 770 korun.",
+        "Bez velkých lodí: 4 lodě pro 3 odvezou 12 osob a zbylých 5 se do dvojic nerozdělí. Se 3 loděmi pro 3 zbývá 8 osob na 4 lodě pro 2.",
+        "To stojí 3 · 150 + 4 · 120 = 930 korun. Lodí pro 2 je jen 5, proto jiná možnost není."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DVD_06",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_logika",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "V knihovně mají pohádky na třech policích, dohromady 74 knih. Na horní a prostřední polici jich je 47. Na prostřední a dolní polici jich je 52.",
+      "podulohy": [
+        {
+          "otazka": "Kolik knih je na dolní polici?",
+          "odpoved": "27"
+        },
+        {
+          "otazka": "Kolik knih je na prostřední polici?",
+          "odpoved": "25"
+        },
+        {
+          "otazka": "O kolik více knih je na dolní polici než na horní?",
+          "odpoved": "5"
+        }
+      ],
+      "odpoved": "27 ; 25 ; 5",
+      "reseni_kroky": [
+        "Na dolní polici je všechno, co není na horní a prostřední: 74 − 47 = 27 knih.",
+        "Na prostřední a dolní je dohromady 52 knih, na prostřední tedy 52 − 27 = 25.",
+        "Na horní polici je 47 − 25 = 22 knih. Na dolní jich je o 27 − 22 = 5 více."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DVD_07",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Z jednoho hrnce čaje se dá nalít buď přesně 18 plných hrnků, nebo přesně 24 plných skleniček. Všechny hrnky jsou stejné a všechny skleničky také.",
+      "podulohy": [
+        {
+          "otazka": "Z velké várnice nalijeme 30 plných hrnků. Kolik plných skleniček by z ní bylo?",
+          "odpoved": "40"
+        },
+        {
+          "otazka": "Z jiné várnice by bylo o 25 skleniček více než hrnků. Kolik by to bylo skleniček?",
+          "odpoved": "100"
+        }
+      ],
+      "odpoved": "40 ; 100",
+      "reseni_kroky": [
+        "Obě čísla vyděl šesti: 18 : 6 = 3 a 24 : 6 = 4. Do 3 hrnků se vejde stejně čaje jako do 4 skleniček.",
+        "30 hrnků je 30 : 3 = 10 takových trojic. Skleniček by bylo 10 · 4 = 40.",
+        "Na každou trojici hrnků připadá o 1 skleničku více než hrnků. O 25 více jich je při 25 trojicích.",
+        "Skleniček by bylo 25 · 4 = 100."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_DVD_08",
+      "trida": 5,
+      "tema": "p5_slovni",
+      "podtema": "p5_dva_udaje",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Na dvou drátech sedělo dohromady 60 vlaštovek. Potom z horního drátu přelétlo 9 vlaštovek na dolní a na obou drátech jich bylo stejně.",
+      "podulohy": [
+        {
+          "otazka": "Kolik vlaštovek sedělo po přeletu na každém drátu?",
+          "odpoved": "30"
+        },
+        {
+          "otazka": "Kolik jich na začátku sedělo na horním drátu?",
+          "odpoved": "39"
+        },
+        {
+          "otazka": "O kolik vlaštovek bylo na začátku na horním drátu více než na dolním?",
+          "odpoved": "18"
+        }
+      ],
+      "odpoved": "30 ; 39 ; 18",
+      "reseni_kroky": [
+        "Přeletem žádná vlaštovka nezmizela. Na obou drátech jich je pořád 60, na každém 60 : 2 = 30.",
+        "Na horním jich bylo o 9 více: 30 + 9 = 39.",
+        "Na dolním jich bylo o 9 méně: 30 − 9 = 21.",
+        "Rozdíl na začátku byl 39 − 21 = 18 vlaštovek. Je to dvakrát 9, protože nahoře ubylo a dole přibylo."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_ZLP_01",
+      "trida": 5,
+      "tema": "p5_zlomky",
+      "podtema": "p5_o_zlomek",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Kratší strana obdélníkového obrazu je o čtvrtinu kratší než jeho delší strana. Na rám kolem celého obrazu je potřeba 140 cm lišty. Kolik centimetrů měří kratší strana obrazu?",
+      "moznosti": [
+        "28 cm",
+        "30 cm",
+        "35 cm",
+        "40 cm",
+        "jiná délka"
+      ],
+      "spravna": 1,
+      "odpoved": "30 cm",
+      "reseni_kroky": [
+        "Delší stranu si rozděl na 4 stejné díly. Kratší strana má o jeden díl méně, tedy 3 díly.",
+        "Jedna delší a jedna kratší strana měří dohromady 140 : 2 = 70 cm a je to 4 + 3 = 7 dílů.",
+        "Jeden díl měří 70 : 7 = 10 cm. Kratší strana má 3 · 10 = 30 cm. Správně je B)."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_ZLP_02",
+      "trida": 5,
+      "tema": "p5_zlomky",
+      "podtema": "p5_o_zlomek",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "V modrém sudu je o čtvrtinu méně vody než v zeleném. V červeném sudu je o polovinu více vody než v zeleném. V modrém a červeném sudu je dohromady 180 litrů.",
+      "podulohy": [
+        {
+          "otazka": "Kolik litrů vody je v zeleném sudu?",
+          "odpoved": "80",
+          "jednotka": "l"
+        },
+        {
+          "otazka": "Kolik litrů vody je v modrém sudu?",
+          "odpoved": "60",
+          "jednotka": "l"
+        },
+        {
+          "otazka": "O kolik litrů více je v červeném sudu než v modrém?",
+          "odpoved": "60",
+          "jednotka": "l"
+        }
+      ],
+      "odpoved": "80 ; 60 ; 60",
+      "reseni_kroky": [
+        "Vodu v zeleném sudu si rozděl na 4 stejné díly. V modrém jsou 3 díly. Polovina zeleného jsou 2 díly, v červeném je tedy 4 + 2 = 6 dílů.",
+        "V modrém a červeném je dohromady 3 + 6 = 9 dílů, to je 180 litrů. Jeden díl je 180 : 9 = 20 litrů.",
+        "V zeleném je 4 · 20 = 80 litrů a v modrém 3 · 20 = 60 litrů.",
+        "V červeném je 6 · 20 = 120 litrů, to je o 120 − 60 = 60 litrů více než v modrém."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_ZLP_03",
+      "trida": 5,
+      "tema": "p5_zlomky",
+      "podtema": "p5_o_zlomek",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Ela, Ivo a Max dostali každý 30 bonbonů. Ela snědla 6 svých bonbonů, Ivo snědl 12 svých bonbonů a Max zatím žádný. Ke každému začátku věty přiřaď konec (A–F), aby vznikla pravda o bonbonech, které jim zbyly.",
+      "prirazeni": {
+        "nabidka": [
+          "o třetinu více než Ivo",
+          "o čtvrtinu více než Ela",
+          "o čtvrtinu méně než Ela",
+          "o polovinu méně než Max",
+          "dvakrát více než Ivo",
+          "o třetinu více než Ela"
+        ],
+        "polozky": [
+          {
+            "text": "Ele zbylo bonbonů …",
+            "spravna": 0
+          },
+          {
+            "text": "Ivovi zbylo bonbonů …",
+            "spravna": 2
+          },
+          {
+            "text": "Maxovi zbylo bonbonů …",
+            "spravna": 1
+          }
+        ]
+      },
+      "odpoved": "1–A ; 2–C ; 3–B",
+      "reseni_kroky": [
+        "Ele zbylo 30 − 6 = 24, Ivovi 30 − 12 = 18 a Maxovi 30 bonbonů. Ela má o 24 − 18 = 6 více než Ivo. Třetina z 18 je 6, má tedy o třetinu více. (A)",
+        "Ivo má o 6 méně než Ela. Čtvrtina z 24 je 6, má tedy o čtvrtinu méně. (C)",
+        "Max má o 30 − 24 = 6 více než Ela, to je zase čtvrtina z 24. Má o čtvrtinu více. (B)"
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_JDM_01",
+      "trida": 5,
+      "tema": "p5_jednotky",
+      "podtema": "p5_prevody",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Odpověz na otázky. Dej pozor na jednotky.",
+      "podulohy": [
+        {
+          "otazka": "Kolik čtvrthodin mají tři a půl hodiny?",
+          "odpoved": "14"
+        },
+        {
+          "otazka": "Kolik gramů chybí třem čtvrtkilogramovým máslům do jednoho kilogramu?",
+          "odpoved": "250",
+          "jednotka": "g"
+        },
+        {
+          "otazka": "Z třímetrového provázku stříháme kusy dlouhé 40 centimetrů. Kolik celých kusů nastříháme?",
+          "odpoved": "7"
+        }
+      ],
+      "odpoved": "14 ; 250 ; 7",
+      "reseni_kroky": [
+        "Hodina má 4 čtvrthodiny, tři hodiny jich mají 3 · 4 = 12. Půlhodina má 2 čtvrthodiny, dohromady 12 + 2 = 14.",
+        "Jedno máslo váží 1 000 : 4 = 250 gramů, tři másla 3 · 250 = 750 gramů. Chybí 1 000 − 750 = 250 gramů.",
+        "Provázek má 3 · 100 = 300 centimetrů. 7 kusů měří 7 · 40 = 280 centimetrů, 8 kusů už 8 · 40 = 320. Nastříháme jich 7."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_JDM_02",
+      "trida": 5,
+      "tema": "p5_jednotky",
+      "podtema": "p5_cas",
+      "obtiznost": 2,
+      "dovednost": "cas",
+      "zadani": "Výletní loď vyplula v 9:10. Cesta na hrad trvala 1 hodinu a 25 minut. Tam loď hodinu čekala. Cesta zpátky proti proudu trvala o 20 minut déle než cesta tam. Čas zapisuj ve tvaru hodiny:minuty.",
+      "podulohy": [
+        {
+          "otazka": "Kolik minut trvala cesta zpátky?",
+          "odpoved": "105",
+          "jednotka": "min"
+        },
+        {
+          "otazka": "V kolik hodin se loď vrátila?",
+          "odpoved": "13:20"
+        }
+      ],
+      "odpoved": "105 ; 13:20",
+      "reseni_kroky": [
+        "Cesta tam trvala 60 + 25 = 85 minut, cesta zpátky 85 + 20 = 105 minut. To je 1 hodina a 45 minut.",
+        "K hradu loď připlula v 10:35 a zpátky vyplula o hodinu později, v 11:35.",
+        "K 11:35 přičti 1 hodinu, to je 12:35, a ještě 45 minut. Loď se vrátila v 13:20."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_JDM_03",
+      "trida": 5,
+      "tema": "p5_jednotky",
+      "podtema": "p5_cas",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Tiskárna tiskne knihu pořád stejně rychle. V 9:40 byla vytištěná čtvrtina knihy, v 10:12 byly vytištěné tři čtvrtiny. Čas zapisuj ve tvaru hodiny:minuty.",
+      "podulohy": [
+        {
+          "otazka": "Kolik minut trvá vytisknout čtvrtinu knihy?",
+          "odpoved": "16",
+          "jednotka": "min"
+        },
+        {
+          "otazka": "V kolik hodin začala tiskárna knihu tisknout?",
+          "odpoved": "9:24"
+        },
+        {
+          "otazka": "V kolik hodin bude celá kniha hotová?",
+          "odpoved": "10:28"
+        }
+      ],
+      "odpoved": "16 ; 9:24 ; 10:28",
+      "reseni_kroky": [
+        "Mezi 9:40 a 10:12 uplynulo 32 minut.",
+        "Za tu dobu přibyly od jedné čtvrtiny do tří čtvrtin přesně 2 čtvrtiny knihy. Jedna trvá 32 : 2 = 16 minut.",
+        "První čtvrtina byla hotová v 9:40, tisk tedy začal o 16 minut dřív, v 9:24.",
+        "Od tří čtvrtin chybí do konce ještě jedna čtvrtina. Kniha bude hotová 16 minut po 10:12, tedy v 10:28."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_GTV_01",
+      "trida": 5,
+      "tema": "p5_grafy",
+      "podtema": "p5_tvrzeni",
+      "obtiznost": 2,
+      "dovednost": "cteni",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-gtv-01.svg",
+        "width": 296,
+        "height": 240,
+        "alt": "Sloupcový graf: počty upečených a prodaných koláčů ve třídách 5. A až 5. D"
+      },
+      "zadani": "Čtyři třídy pekly na jarmark koláče. Graf ukazuje, kolik koláčů která třída upekla a kolik jich prodala. Rozhodni o každém tvrzení, zda je pravdivé.",
+      "tvrzeni": [
+        {
+          "text": "Všem třídám dohromady zbylo 14 koláčů.",
+          "pravda": true
+        },
+        {
+          "text": "Jen jedna třída prodala všechny své koláče.",
+          "pravda": true
+        },
+        {
+          "text": "Třída 5. C prodala polovinu svých koláčů.",
+          "pravda": false
+        }
+      ],
+      "odpoved": "A ; A ; N",
+      "reseni_kroky": [
+        "Třídě 5. A zbyly 20 − 16 = 4 koláče, třídě 5. B žádný, třídě 5. C 12 − 8 = 4 a třídě 5. D 16 − 10 = 6. Dohromady 4 + 4 + 6 = 14 koláčů. První tvrzení platí.",
+        "Stejně vysoké sloupce má jen třída 5. B. Druhé tvrzení platí.",
+        "Třída 5. C upekla 12 koláčů, polovina je 6. Prodala jich ale 8. Třetí tvrzení neplatí."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_GTV_02",
+      "trida": 5,
+      "tema": "p5_grafy",
+      "podtema": "p5_tvrzeni",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-gtv-02.svg",
+        "width": 296,
+        "height": 240,
+        "alt": "Sloupcový graf prodeje limonády a džusu od pondělí do středy, u čtvrtka jsou otazníky"
+      },
+      "zadani": "Stánek prodává limonádu za 30 korun a džus za 40 korun. Graf ukazuje, kolik se jich prodalo. Údaje za čtvrtek chybějí, víme ale, že se ten den prodalo dohromady 18 nápojů a limonád bylo dvakrát více než džusů. Rozhodni o každém tvrzení, zda je pravdivé.",
+      "tvrzeni": [
+        {
+          "text": "Ve čtvrtek se prodalo 6 džusů.",
+          "pravda": true
+        },
+        {
+          "text": "Za všechny čtyři dny se prodalo o 10 více limonád než džusů.",
+          "pravda": false
+        },
+        {
+          "text": "Nejvíce peněz stánek utržil ve středu.",
+          "pravda": false
+        }
+      ],
+      "odpoved": "A ; N ; N",
+      "reseni_kroky": [
+        "Ve čtvrtek jsou limonády dva díly a džusy jeden díl. Jeden díl je 18 : 3 = 6, džusů je 6 a limonád 12. První tvrzení platí.",
+        "Limonád se prodalo 8 + 12 + 6 + 12 = 38, džusů 6 + 4 + 10 + 6 = 26. Rozdíl je 38 − 26 = 12. Druhé tvrzení neplatí.",
+        "Ve středu stánek utržil 6 · 30 + 10 · 40 = 580 korun, ve čtvrtek 12 · 30 + 6 · 40 = 600 korun. Třetí tvrzení neplatí."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_GTV_03",
+      "trida": 5,
+      "tema": "p5_grafy",
+      "podtema": "p5_tvrzeni",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-gtv-03.svg",
+        "width": 296,
+        "height": 216,
+        "alt": "Sloupcový graf: kolik stran Tereza přečetla od pondělí do pátku"
+      },
+      "zadani": "Tereza čte knížku, která má 120 stran. Graf ukazuje, kolik stran přečetla od pondělí do pátku. Zbytek si nechala na víkend. Rozhodni o každém tvrzení, zda je pravdivé.",
+      "tvrzeni": [
+        {
+          "text": "Ve středu večer měla přečtenou polovinu knížky.",
+          "pravda": true
+        },
+        {
+          "text": "Ve čtvrtek přečetla o polovinu více stran než ve středu.",
+          "pravda": true
+        },
+        {
+          "text": "Na víkend jí zbyla pětina knížky.",
+          "pravda": false
+        }
+      ],
+      "odpoved": "A ; A ; N",
+      "reseni_kroky": [
+        "Do středy přečetla 15 + 25 + 20 = 60 stran. Polovina knížky je 120 : 2 = 60 stran. První tvrzení platí.",
+        "Ve středu přečetla 20 stran, polovina z toho je 10. O polovinu více je 20 + 10 = 30, a tolik přečetla ve čtvrtek. Druhé tvrzení platí.",
+        "Od pondělí do pátku přečetla 60 + 30 + 10 = 100 stran, zbylo jich 120 − 100 = 20. Pětina knížky je ale 120 : 5 = 24 stran. Třetí tvrzení neplatí."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_GTV_04",
+      "trida": 5,
+      "tema": "p5_grafy",
+      "podtema": "p5_sloupcovy",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-gtv-04.svg",
+        "width": 296,
+        "height": 240,
+        "alt": "Sloupcový graf: kolik kilometrů ujeli Aleš, Borek a Cilka na kole a na koloběžce"
+      },
+      "zadani": "Graf ukazuje, kolik kilometrů o prázdninách ujeli tři sourozenci na kole a na koloběžce. Vyber ke každé větě konec (A–F), se kterým bude pravdivá.",
+      "prirazeni": {
+        "nabidka": [
+          "o třetinu méně",
+          "o polovinu méně",
+          "o třetinu více",
+          "o polovinu více",
+          "dvakrát více",
+          "třikrát více"
+        ],
+        "polozky": [
+          {
+            "text": "Na kole ujel Aleš ve srovnání s Borkem …",
+            "spravna": 0
+          },
+          {
+            "text": "Na koloběžce ujela Cilka ve srovnání s Alešem …",
+            "spravna": 3
+          },
+          {
+            "text": "Na kole ujel Borek ve srovnání s Cilkou …",
+            "spravna": 5
+          }
+        ]
+      },
+      "odpoved": "1–A ; 2–D ; 3–F",
+      "reseni_kroky": [
+        "Na kole ujel Aleš 12 km a Borek 18 km. Rozdíl je 18 − 12 = 6 km a to je třetina z 18. Aleš ujel o třetinu méně. (A)",
+        "Na koloběžce ujela Cilka 12 km a Aleš 8 km. Rozdíl je 12 − 8 = 4 km a to je polovina z 8. Cilka ujela o polovinu více. (D)",
+        "Na kole ujel Borek 18 km a Cilka 6 km. 18 : 6 = 3, Borek ujel třikrát více. (F)"
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_VZR_01",
+      "trida": 5,
+      "tema": "p5_grafy",
+      "podtema": "p5_vzory",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-vzr-01.svg",
+        "width": 290,
+        "height": 130,
+        "alt": "Tři vločky ve tvaru kříže ze čtverečků, ramena mají postupně jeden, dva a tři čtverečky"
+      },
+      "zadani": "Sněhové vločky skládáme ze stejných čtverečků se stranou 2 cm. Každá další vločka má všechna čtyři ramena o jeden čtvereček delší (viz obrázek).",
+      "podulohy": [
+        {
+          "otazka": "Kolik čtverečků má 6. vločka?",
+          "odpoved": "25"
+        },
+        {
+          "otazka": "Kolik centimetrů měří obvod 3. vločky?",
+          "odpoved": "56",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "Kolikátá vločka má 81 čtverečků?",
+          "odpoved": "20"
+        }
+      ],
+      "odpoved": "25 ; 56 ; 20",
+      "reseni_kroky": [
+        "1. vločka má 1 čtvereček uprostřed a 4 ramena po 1 čtverečku. S každou další přibudou 4 čtverečky.",
+        "6. vločka má ramena po 6 čtverečcích: 4 · 6 + 1 = 25 čtverečků.",
+        "Každé rameno 3. vločky má po obvodu 3 + 3 + 1 = 7 stran čtverečku. Ramena jsou čtyři, to je 4 · 7 = 28 stran po 2 cm, obvod měří 28 · 2 = 56 cm.",
+        "Z 81 čtverečků je 1 uprostřed a 80 v ramenech. V jednom rameni jich je 80 : 4 = 20, je to 20. vločka."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_VZR_02",
+      "trida": 5,
+      "tema": "p5_grafy",
+      "podtema": "p5_vzory",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-vzr-02.svg",
+        "width": 156,
+        "height": 116,
+        "alt": "Tmavý obdélníkový bazének a kolem něj chodníček z jedné řady světlých čtvercových dlaždic"
+      },
+      "zadani": "Zahradní bazénky mají tvar obdélníku nebo čtverce. Kolem dokola každého vede chodníček široký jednu čtvercovou dlaždici. Bazének na obrázku je 3 dlaždice široký a 5 dlaždic dlouhý.",
+      "podulohy": [
+        {
+          "otazka": "Kolik dlaždic má chodníček kolem bazénku širokého 4 a dlouhého 6 dlaždic?",
+          "odpoved": "24"
+        },
+        {
+          "otazka": "Bazének je široký 3 dlaždice a chodníček má 30 dlaždic. Kolik dlaždic je bazének dlouhý?",
+          "odpoved": "10"
+        },
+        {
+          "otazka": "Kolik různých bazénků může mít chodníček ze 16 dlaždic? Otočený bazének nepočítej jako další.",
+          "odpoved": "3"
+        }
+      ],
+      "odpoved": "24 ; 10 ; 3",
+      "reseni_kroky": [
+        "Podél každé strany bazénku je tolik dlaždic, jak je strana dlouhá. K tomu patří 4 rohy.",
+        "U bazénku 4 × 6 je to 2 · 6 + 2 · 4 + 4 = 24 dlaždic.",
+        "Bez rohů zbude z 30 dlaždic 26. Podél dvou kratších stran jich je 2 · 3 = 6, na delší strany zbývá 26 − 6 = 20, jedna je dlouhá 20 : 2 = 10.",
+        "Ze 16 dlaždic zbude bez rohů 12. Šířka a délka mají dohromady 12 : 2 = 6, to jsou 1 a 5, 2 a 4, 3 a 3. Možnosti jsou 3."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_VZR_03",
+      "trida": 5,
+      "tema": "p5_grafy",
+      "podtema": "p5_vzory",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-vzr-03.svg",
+        "width": 256,
+        "height": 40,
+        "alt": "Řada deseti políček: světlé, světlé, tmavé, světlé, tmavé a znovu totéž"
+      },
+      "zadani": "Na okraji ubrusu se pořád dokola opakuje pět políček: světlé, světlé, tmavé, světlé, tmavé. Obrázek ukazuje prvních 10 políček.",
+      "podulohy": [
+        {
+          "otazka": "Kolik tmavých políček je mezi prvními 48 políčky?",
+          "odpoved": "19"
+        },
+        {
+          "otazka": "Kolikáté políčko je v pořadí 25. tmavé?",
+          "odpoved": "63"
+        },
+        {
+          "otazka": "Okraj má 12 tmavých políček a končí tmavým. Kolik má světlých políček?",
+          "odpoved": "18"
+        }
+      ],
+      "odpoved": "19 ; 63 ; 18",
+      "reseni_kroky": [
+        "V jedné pětici jsou 2 tmavá a 3 světlá políčka.",
+        "Do 48 políček se vejde 9 pětic, to je 45 políček a v nich 9 · 2 = 18 tmavých. Zbývají 3 políčka: světlé, světlé, tmavé. Tmavých je 18 + 1 = 19.",
+        "Ve 12 pěticích je 12 · 2 = 24 tmavých políček a končí 60. políčkem. 25. tmavé je třetí v další pětici, tedy 60 + 3 = 63.",
+        "12 tmavých políček je v 12 : 2 = 6 pěticích. Světlých je v nich 6 · 3 = 18."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_VZR_04",
+      "trida": 5,
+      "tema": "p5_grafy",
+      "podtema": "p5_vzory",
+      "obtiznost": 2,
+      "dovednost": "vzory",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-vzr-04.svg",
+        "width": 116,
+        "height": 116,
+        "alt": "Čtverec 5 krát 5: uprostřed tmavý čtvereček, kolem něj světlý pás a potom tmavý pás"
+      },
+      "zadani": "Kolem jednoho tmavého čtverečku přidáváme pásy ze stejně velkých čtverečků. 1. pás je světlý, 2. pás je tmavý a tak se barvy pravidelně střídají. Po každém přidání vznikne zase čtverec (viz obrázek).",
+      "podulohy": [
+        {
+          "otazka": "Kolik čtverečků má 2. pás?",
+          "odpoved": "16"
+        },
+        {
+          "otazka": "Kolik čtverečků má 4. pás?",
+          "odpoved": "32"
+        },
+        {
+          "otazka": "Kolikátý pás má 80 čtverečků?",
+          "odpoved": "10"
+        }
+      ],
+      "odpoved": "16 ; 32 ; 10",
+      "reseni_kroky": [
+        "1. pás má 8 čtverečků. S 2. pásem vznikne čtverec 5 × 5, 2. pás má 25 − 9 = 16 čtverečků.",
+        "Každý další pás má o 8 čtverečků víc než předchozí: na každé ze 4 stran přibudou 2.",
+        "3. pás má 16 + 8 = 24 a 4. pás 24 + 8 = 32 čtverečků.",
+        "Pás má vždy 8krát tolik čtverečků, kolikátý je. 80 : 8 = 10, je to 10. pás."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_RYD_01",
+      "trida": 5,
+      "tema": "p5_rysovani",
+      "podtema": "kosoctverec",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Strana kosočtverce ABCD měří 3,5 cm. Vrchol A je dán a úhlopříčka BD leží na přímce p. Označ zbylé tři vrcholy kosočtverce.",
+      "odpoved": "B a D jsou průsečíky přímky p s kružnicí se středem A a poloměrem 3,5 cm, C je druhý průsečík kružnic se středy B a D a stejným poloměrem.",
+      "reseni_kroky": [
+        "1. Vrcholy B a D jsou od A vzdálené 3,5 cm a leží na přímce p. Určí je kružnice se středem A a poloměrem 3,5 cm.",
+        "2. Také vrchol C je od B i od D vzdálený 3,5 cm. Narýsuj kružnice se středy B a D a stejným poloměrem.",
+        "3. Kružnice se protnou v bodě A a na druhé straně přímky p ve vrcholu C."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1,
+      "konstrukce_scena": {
+        "width": 330,
+        "height": 250,
+        "cm": 30,
+        "given": [
+          {
+            "t": "line",
+            "x1": 18,
+            "y1": 184,
+            "x2": 312,
+            "y2": 154
+          },
+          {
+            "t": "text",
+            "x": 300,
+            "y": 145,
+            "text": "p"
+          },
+          {
+            "t": "point",
+            "x": 159,
+            "y": 112,
+            "label": "A",
+            "dx": 7,
+            "dy": -7
+          }
+        ],
+        "radii": [
+          {
+            "label": "3,5 cm",
+            "r": 105
+          }
+        ],
+        "targets": [
+          {
+            "x": 77.295,
+            "y": 177.949
+          },
+          {
+            "x": 170.636,
+            "y": 226.037
+          },
+          {
+            "x": 252.341,
+            "y": 160.088
+          }
+        ],
+        "tolerance": 4,
+        "steps": [
+          {
+            "text": "Vrcholy B a D jsou od A vzdálené 3,5 cm a leží na přímce p. Určí je kružnice se středem A a poloměrem 3,5 cm.",
+            "draw": [
+              {
+                "t": "circle",
+                "cx": 159,
+                "cy": 112,
+                "r": 105
+              },
+              {
+                "t": "point",
+                "x": 77.3,
+                "y": 177.95,
+                "label": "B",
+                "dx": -16,
+                "dy": -7
+              },
+              {
+                "t": "point",
+                "x": 252.34,
+                "y": 160.09,
+                "label": "D",
+                "dx": -16,
+                "dy": -7
+              }
+            ]
+          },
+          {
+            "text": "Také vrchol C je od B i od D vzdálený 3,5 cm. Narýsuj kružnice se středy B a D a stejným poloměrem.",
+            "draw": [
+              {
+                "t": "arc",
+                "cx": 77.3,
+                "cy": 177.95,
+                "r": 105,
+                "a1": 297.1,
+                "a2": 411.3
+              },
+              {
+                "t": "arc",
+                "cx": 252.34,
+                "cy": 160.09,
+                "r": 105,
+                "a1": 117.1,
+                "a2": 231.3
+              }
+            ]
+          },
+          {
+            "text": "Kružnice se protnou v bodě A a na druhé straně přímky p ve vrcholu C.",
+            "draw": [
+              {
+                "t": "point",
+                "x": 170.64,
+                "y": 226.04,
+                "label": "C",
+                "dx": 7,
+                "dy": -7
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "P5_RYD_02",
+      "trida": 5,
+      "tema": "p5_rysovani",
+      "podtema": "obdelnik",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Vrchol K obdélníku KLMN je dán. Strana LM leží na přímce p. Vrchol N leží na přímce r. Označ vrcholy L, M a N.",
+      "odpoved": "L je pata kolmice z K na p, N je průsečík přímky r s rovnoběžkou s p bodem K, M je pata kolmice z N na p.",
+      "reseni_kroky": [
+        "1. Strana KL je kolmá na stranu LM. Bodem K veď kolmici k přímce p, protne ji ve vrcholu L.",
+        "2. Strana KN je rovnoběžná se stranou LM. Bodem K veď rovnoběžku s přímkou p, přímku r protne ve vrcholu N.",
+        "3. Bodem N veď kolmici k přímce p. Protne ji ve vrcholu M."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1,
+      "konstrukce_scena": {
+        "width": 330,
+        "height": 250,
+        "cm": 30,
+        "given": [
+          {
+            "t": "line",
+            "x1": 18,
+            "y1": 202,
+            "x2": 312,
+            "y2": 178
+          },
+          {
+            "t": "text",
+            "x": 300,
+            "y": 169,
+            "text": "p"
+          },
+          {
+            "t": "line",
+            "x1": 168,
+            "y1": 13,
+            "x2": 267,
+            "y2": 232
+          },
+          {
+            "t": "text",
+            "x": 246,
+            "y": 154,
+            "text": "r"
+          },
+          {
+            "t": "point",
+            "x": 78,
+            "y": 76,
+            "label": "K",
+            "dx": -16,
+            "dy": -7
+          }
+        ],
+        "targets": [
+          {
+            "x": 87.82,
+            "y": 196.3
+          },
+          {
+            "x": 202.083,
+            "y": 186.973
+          },
+          {
+            "x": 192.263,
+            "y": 66.672
+          }
+        ],
+        "tolerance": 4,
+        "steps": [
+          {
+            "text": "Strana KL je kolmá na stranu LM. Bodem K veď kolmici k přímce p, protne ji ve vrcholu L.",
+            "draw": [
+              {
+                "t": "line",
+                "x1": 78,
+                "y1": 76,
+                "x2": 87.82,
+                "y2": 196.3
+              },
+              {
+                "t": "right",
+                "x": 87.82,
+                "y": 196.3,
+                "ux": 0.9967,
+                "uy": -0.0814,
+                "vx": -0.0814,
+                "vy": -0.9967
+              },
+              {
+                "t": "point",
+                "x": 87.82,
+                "y": 196.3,
+                "label": "L",
+                "dx": -16,
+                "dy": -7
+              }
+            ]
+          },
+          {
+            "text": "Strana KN je rovnoběžná se stranou LM. Bodem K veď rovnoběžku s přímkou p, přímku r protne ve vrcholu N.",
+            "draw": [
+              {
+                "t": "line",
+                "x1": 78,
+                "y1": 76,
+                "x2": 192.26,
+                "y2": 66.67
+              },
+              {
+                "t": "point",
+                "x": 192.26,
+                "y": 66.67,
+                "label": "N",
+                "dx": 10,
+                "dy": -14
+              }
+            ]
+          },
+          {
+            "text": "Bodem N veď kolmici k přímce p. Protne ji ve vrcholu M.",
+            "draw": [
+              {
+                "t": "line",
+                "x1": 192.26,
+                "y1": 66.67,
+                "x2": 202.08,
+                "y2": 186.97
+              },
+              {
+                "t": "right",
+                "x": 202.08,
+                "y": 186.97,
+                "ux": -0.9967,
+                "uy": 0.0814,
+                "vx": -0.0814,
+                "vy": -0.9967
+              },
+              {
+                "t": "point",
+                "x": 202.08,
+                "y": 186.97,
+                "label": "M",
+                "dx": -16,
+                "dy": -7
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "P5_RYD_03",
+      "trida": 5,
+      "tema": "p5_rysovani",
+      "podtema": "ctverec",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Velký obdélník je složený ze dvou stejných čtverců, které k sobě přiléhají celou stranou. Jejich společná strana je úsečka AB. Označ všechny čtyři vrcholy velkého obdélníku.",
+      "odpoved": "Vrcholy leží na kolmicích k AB v bodech A a B, na každé jeden nahoře a jeden dole ve vzdálenosti |AB|.",
+      "reseni_kroky": [
+        "1. Jeden čtverec leží nad úsečkou AB a druhý pod ní. Ostatní strany vycházejí z bodů A a B kolmo na AB. Oběma body veď kolmice.",
+        "2. Všechny strany čtverců jsou dlouhé jako AB. Kružnice se středem A procházející bodem B určí na kolmici jeden vrchol nahoře a jeden dole.",
+        "3. Stejně najdeš další dva vrcholy kružnicí se středem B procházející bodem A."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1,
+      "konstrukce_scena": {
+        "width": 330,
+        "height": 250,
+        "cm": 30,
+        "given": [
+          {
+            "t": "segment",
+            "x1": 120,
+            "y1": 133,
+            "x2": 204,
+            "y2": 121
+          },
+          {
+            "t": "point",
+            "x": 120,
+            "y": 133,
+            "label": "A",
+            "dx": -16,
+            "dy": -7
+          },
+          {
+            "t": "point",
+            "x": 204,
+            "y": 121,
+            "label": "B",
+            "dx": 7,
+            "dy": -7
+          }
+        ],
+        "targets": [
+          {
+            "x": 108,
+            "y": 49
+          },
+          {
+            "x": 192,
+            "y": 37
+          },
+          {
+            "x": 216,
+            "y": 205
+          },
+          {
+            "x": 132,
+            "y": 217
+          }
+        ],
+        "tolerance": 4,
+        "steps": [
+          {
+            "text": "Jeden čtverec leží nad úsečkou AB a druhý pod ní. Ostatní strany vycházejí z bodů A a B kolmo na AB. Oběma body veď kolmice.",
+            "draw": [
+              {
+                "t": "line",
+                "x1": 120,
+                "y1": 133,
+                "x2": 108,
+                "y2": 49
+              },
+              {
+                "t": "line",
+                "x1": 204,
+                "y1": 121,
+                "x2": 192,
+                "y2": 37
+              },
+              {
+                "t": "right",
+                "x": 120,
+                "y": 133,
+                "ux": 0.9899,
+                "uy": -0.1414,
+                "vx": -0.1414,
+                "vy": -0.9899
+              },
+              {
+                "t": "right",
+                "x": 204,
+                "y": 121,
+                "ux": -0.9899,
+                "uy": 0.1414,
+                "vx": -0.1414,
+                "vy": -0.9899
+              }
+            ]
+          },
+          {
+            "text": "Všechny strany čtverců jsou dlouhé jako AB. Kružnice se středem A procházející bodem B určí na kolmici jeden vrchol nahoře a jeden dole.",
+            "draw": [
+              {
+                "t": "circle",
+                "cx": 120,
+                "cy": 133,
+                "r": 84.85
+              },
+              {
+                "t": "point",
+                "x": 108,
+                "y": 49
+              },
+              {
+                "t": "point",
+                "x": 132,
+                "y": 217
+              }
+            ]
+          },
+          {
+            "text": "Stejně najdeš další dva vrcholy kružnicí se středem B procházející bodem A.",
+            "draw": [
+              {
+                "t": "circle",
+                "cx": 204,
+                "cy": 121,
+                "r": 84.85
+              },
+              {
+                "t": "point",
+                "x": 192,
+                "y": 37
+              },
+              {
+                "t": "point",
+                "x": 216,
+                "y": 205
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "P5_RYD_04",
+      "trida": 5,
+      "tema": "p5_rysovani",
+      "podtema": "kosoctverec",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Vrcholy A a C kosočtverce ABCD leží na přímce p. Vrcholy A a B jsou dány. Označ vrcholy C a D.",
+      "odpoved": "C je druhý průsečík přímky p s kružnicí se středem B procházející bodem A, D je druhý průsečík kružnic se středy A a C procházejících bodem B.",
+      "reseni_kroky": [
+        "1. Všechny strany kosočtverce jsou stejně dlouhé jako AB. Vrchol C je od B stejně daleko jako A.",
+        "2. Narýsuj kružnici se středem B procházející bodem A. Přímku p protne ještě ve vrcholu C.",
+        "3. Vrchol D je stejně daleko od A i od C. Narýsuj kružnice se středy A a C procházející bodem B. Pod přímkou p se protnou ve vrcholu D."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1,
+      "konstrukce_scena": {
+        "width": 330,
+        "height": 250,
+        "cm": 30,
+        "given": [
+          {
+            "t": "line",
+            "x1": 18,
+            "y1": 172,
+            "x2": 312,
+            "y2": 148
+          },
+          {
+            "t": "text",
+            "x": 300,
+            "y": 139,
+            "text": "p"
+          },
+          {
+            "t": "point",
+            "x": 85.62,
+            "y": 166.48,
+            "label": "A",
+            "dx": -16,
+            "dy": -7
+          },
+          {
+            "t": "point",
+            "x": 156,
+            "y": 103,
+            "label": "B",
+            "dx": 7,
+            "dy": -7
+          }
+        ],
+        "targets": [
+          {
+            "x": 235.744,
+            "y": 154.225
+          },
+          {
+            "x": 165.364,
+            "y": 217.705
+          }
+        ],
+        "tolerance": 4,
+        "steps": [
+          {
+            "text": "Všechny strany kosočtverce jsou stejně dlouhé jako AB. Vrchol C je od B stejně daleko jako A.",
+            "draw": []
+          },
+          {
+            "text": "Narýsuj kružnici se středem B procházející bodem A. Přímku p protne ještě ve vrcholu C.",
+            "draw": [
+              {
+                "t": "arc",
+                "cx": 156,
+                "cy": 103,
+                "r": 94.78,
+                "a1": 8.7,
+                "a2": 162
+              },
+              {
+                "t": "point",
+                "x": 235.74,
+                "y": 154.23,
+                "label": "C",
+                "dx": -16,
+                "dy": -7
+              }
+            ]
+          },
+          {
+            "text": "Vrchol D je stejně daleko od A i od C. Narýsuj kružnice se středy A a C procházející bodem B. Pod přímkou p se protnou ve vrcholu D.",
+            "draw": [
+              {
+                "t": "arc",
+                "cx": 85.62,
+                "cy": 166.48,
+                "r": 94.78,
+                "a1": 294,
+                "a2": 416.7
+              },
+              {
+                "t": "arc",
+                "cx": 235.74,
+                "cy": 154.23,
+                "r": 94.78,
+                "a1": 114,
+                "a2": 236.7
+              },
+              {
+                "t": "point",
+                "x": 165.36,
+                "y": 217.71,
+                "label": "D",
+                "dx": 7,
+                "dy": -7
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "P5_RYD_05",
+      "trida": 5,
+      "tema": "p5_rysovani",
+      "podtema": "trojuhelnik",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Trojúhelník ABC je osově souměrný podle přímky o. Na této přímce leží jen vrchol C. Strana BC prochází bodem X. Označ vrcholy B a C.",
+      "odpoved": "B je obraz bodu A v osové souměrnosti podle přímky o, C je průsečík přímky BX s osou o.",
+      "reseni_kroky": [
+        "1. Vrchol B je obraz vrcholu A podle osy o. Bodem A veď kolmici k ose, protne ji v bodě E.",
+        "2. Od osy jsou A i B stejně daleko. Kružnice se středem E procházející bodem A určí na kolmici vrchol B.",
+        "3. Na přímce BX leží strana BC. Osu o protne ve vrcholu C."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1,
+      "konstrukce_scena": {
+        "width": 330,
+        "height": 250,
+        "cm": 30,
+        "given": [
+          {
+            "t": "line",
+            "x1": 156,
+            "y1": 235,
+            "x2": 174,
+            "y2": 16
+          },
+          {
+            "t": "text",
+            "x": 180,
+            "y": 22,
+            "text": "o"
+          },
+          {
+            "t": "point",
+            "x": 78,
+            "y": 190,
+            "label": "A",
+            "dx": 7,
+            "dy": -7
+          },
+          {
+            "t": "point",
+            "x": 198,
+            "y": 115,
+            "label": "X",
+            "dx": 7,
+            "dy": -7
+          }
+        ],
+        "targets": [
+          {
+            "x": 240.301,
+            "y": 203.34
+          },
+          {
+            "x": 170.571,
+            "y": 57.718
+          }
+        ],
+        "tolerance": 4,
+        "steps": [
+          {
+            "text": "Vrchol B je obraz vrcholu A podle osy o. Bodem A veď kolmici k ose, protne ji v bodě E.",
+            "draw": [
+              {
+                "t": "line",
+                "x1": 78,
+                "y1": 190,
+                "x2": 240.3,
+                "y2": 203.34
+              },
+              {
+                "t": "right",
+                "x": 159.15,
+                "y": 196.67,
+                "ux": -0.0819,
+                "uy": 0.9966,
+                "vx": -0.9966,
+                "vy": -0.0819
+              },
+              {
+                "t": "point",
+                "x": 159.15,
+                "y": 196.67,
+                "label": "E",
+                "dx": 7,
+                "dy": -7
+              }
+            ]
+          },
+          {
+            "text": "Od osy jsou A i B stejně daleko. Kružnice se středem E procházející bodem A určí na kolmici vrchol B.",
+            "draw": [
+              {
+                "t": "circle",
+                "cx": 159.15,
+                "cy": 196.67,
+                "r": 81.42
+              },
+              {
+                "t": "point",
+                "x": 240.3,
+                "y": 203.34,
+                "label": "B",
+                "dx": 7,
+                "dy": -7
+              }
+            ]
+          },
+          {
+            "text": "Na přímce BX leží strana BC. Osu o protne ve vrcholu C.",
+            "draw": [
+              {
+                "t": "line",
+                "x1": 240.3,
+                "y1": 203.34,
+                "x2": 198,
+                "y2": 115
+              },
+              {
+                "t": "point",
+                "x": 170.57,
+                "y": 57.72,
+                "label": "C",
+                "dx": 7,
+                "dy": -7
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "P5_RYD_06",
+      "trida": 5,
+      "tema": "p5_rysovani",
+      "podtema": "kruznice",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Bod S je střed kružnice k. Na kružnici leží všechny vrcholy čtverce a jedna úhlopříčka tohoto čtverce je kolmá k přímce p. Označ všechny vrcholy čtverce.",
+      "odpoved": "Vrcholy jsou průsečíky kružnice k s kolmicí a s rovnoběžkou k přímce p, obě procházejí bodem S.",
+      "reseni_kroky": [
+        "1. Všechny vrcholy jsou od S stejně daleko, bod S je tedy střed čtverce. Obě úhlopříčky jím procházejí.",
+        "2. Bodem S veď kolmici k přímce p. Kružnici k protne ve dvou vrcholech čtverce.",
+        "3. Úhlopříčky čtverce jsou na sebe kolmé. Druhá je proto rovnoběžná s přímkou p. Veď ji bodem S, na kružnici k určí zbylé dva vrcholy."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1,
+      "konstrukce_scena": {
+        "width": 330,
+        "height": 250,
+        "cm": 30,
+        "given": [
+          {
+            "t": "line",
+            "x1": 18,
+            "y1": 235,
+            "x2": 312,
+            "y2": 217
+          },
+          {
+            "t": "text",
+            "x": 300,
+            "y": 208,
+            "text": "p"
+          },
+          {
+            "t": "circle",
+            "cx": 165,
+            "cy": 127,
+            "r": 78
+          },
+          {
+            "t": "text",
+            "x": 240,
+            "y": 79,
+            "text": "k"
+          },
+          {
+            "t": "point",
+            "x": 165,
+            "y": 127,
+            "label": "S",
+            "dx": 7,
+            "dy": -7
+          }
+        ],
+        "targets": [
+          {
+            "x": 160.233,
+            "y": 49.146
+          },
+          {
+            "x": 242.854,
+            "y": 122.233
+          },
+          {
+            "x": 169.767,
+            "y": 204.854
+          },
+          {
+            "x": 87.146,
+            "y": 131.767
+          }
+        ],
+        "tolerance": 4,
+        "steps": [
+          {
+            "text": "Všechny vrcholy jsou od S stejně daleko, bod S je tedy střed čtverce. Obě úhlopříčky jím procházejí.",
+            "draw": []
+          },
+          {
+            "text": "Bodem S veď kolmici k přímce p. Kružnici k protne ve dvou vrcholech čtverce.",
+            "draw": [
+              {
+                "t": "line",
+                "x1": 160.23,
+                "y1": 49.15,
+                "x2": 169.77,
+                "y2": 204.85
+              },
+              {
+                "t": "point",
+                "x": 160.23,
+                "y": 49.15
+              },
+              {
+                "t": "point",
+                "x": 169.77,
+                "y": 204.85
+              }
+            ]
+          },
+          {
+            "text": "Úhlopříčky čtverce jsou na sebe kolmé. Druhá je proto rovnoběžná s přímkou p. Veď ji bodem S, na kružnici k určí zbylé dva vrcholy.",
+            "draw": [
+              {
+                "t": "line",
+                "x1": 242.85,
+                "y1": 122.23,
+                "x2": 87.15,
+                "y2": 131.77
+              },
+              {
+                "t": "right",
+                "x": 165,
+                "y": 127,
+                "ux": -0.0611,
+                "uy": -0.9981,
+                "vx": 0.9981,
+                "vy": -0.0611
+              },
+              {
+                "t": "point",
+                "x": 242.85,
+                "y": 122.23
+              },
+              {
+                "t": "point",
+                "x": 87.15,
+                "y": 131.77
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "P5_RYD_07",
+      "trida": 5,
+      "tema": "p5_rysovani",
+      "podtema": "obdelnik",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Úhlopříčka BD obdélníku ABCD měří 5 cm. Vrchol D je dán, vrcholy A a B leží na přímce p a vrchol B je vpravo od vrcholu A. Označ vrcholy A, B a C.",
+      "odpoved": "A je pata kolmice z D na p, B je pravý průsečík přímky p s kružnicí se středem D a poloměrem 5 cm, C doplní obdélník.",
+      "reseni_kroky": [
+        "1. Strana AD je kolmá na stranu AB. Bodem D veď kolmici k přímce p, protne ji ve vrcholu A.",
+        "2. Vrchol B je od D vzdálený 5 cm, to je délka úhlopříčky. Kružnice se středem D a poloměrem 5 cm protne přímku p vpravo ve vrcholu B.",
+        "3. Bodem B veď kolmici k přímce p a bodem D rovnoběžku s přímkou p. Protnou se ve vrcholu C."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1,
+      "konstrukce_scena": {
+        "width": 330,
+        "height": 250,
+        "cm": 30,
+        "given": [
+          {
+            "t": "line",
+            "x1": 18,
+            "y1": 199,
+            "x2": 312,
+            "y2": 175
+          },
+          {
+            "t": "text",
+            "x": 300,
+            "y": 166,
+            "text": "p"
+          },
+          {
+            "t": "point",
+            "x": 81,
+            "y": 100,
+            "label": "D",
+            "dx": -16,
+            "dy": -7
+          }
+        ],
+        "radii": [
+          {
+            "label": "5 cm",
+            "r": 150
+          }
+        ],
+        "targets": [
+          {
+            "x": 88.611,
+            "y": 193.236
+          },
+          {
+            "x": 205.479,
+            "y": 183.696
+          },
+          {
+            "x": 197.868,
+            "y": 90.46
+          }
+        ],
+        "tolerance": 4,
+        "steps": [
+          {
+            "text": "Strana AD je kolmá na stranu AB. Bodem D veď kolmici k přímce p, protne ji ve vrcholu A.",
+            "draw": [
+              {
+                "t": "line",
+                "x1": 81,
+                "y1": 100,
+                "x2": 88.61,
+                "y2": 193.24
+              },
+              {
+                "t": "right",
+                "x": 88.61,
+                "y": 193.24,
+                "ux": 0.9967,
+                "uy": -0.0814,
+                "vx": -0.0814,
+                "vy": -0.9967
+              },
+              {
+                "t": "point",
+                "x": 88.61,
+                "y": 193.24,
+                "label": "A",
+                "dx": -16,
+                "dy": -7
+              }
+            ]
+          },
+          {
+            "text": "Vrchol B je od D vzdálený 5 cm, to je délka úhlopříčky. Kružnice se středem D a poloměrem 5 cm protne přímku p vpravo ve vrcholu B.",
+            "draw": [
+              {
+                "t": "arc",
+                "cx": 81,
+                "cy": 100,
+                "r": 150,
+                "a1": 9.9,
+                "a2": 57.9
+              },
+              {
+                "t": "point",
+                "x": 205.48,
+                "y": 183.7,
+                "label": "B",
+                "dx": -16,
+                "dy": -7
+              }
+            ]
+          },
+          {
+            "text": "Bodem B veď kolmici k přímce p a bodem D rovnoběžku s přímkou p. Protnou se ve vrcholu C.",
+            "draw": [
+              {
+                "t": "line",
+                "x1": 205.48,
+                "y1": 183.7,
+                "x2": 197.87,
+                "y2": 90.46
+              },
+              {
+                "t": "line",
+                "x1": 81,
+                "y1": 100,
+                "x2": 197.87,
+                "y2": 90.46
+              },
+              {
+                "t": "right",
+                "x": 205.48,
+                "y": 183.7,
+                "ux": -0.9967,
+                "uy": 0.0814,
+                "vx": -0.0814,
+                "vy": -0.9967
+              },
+              {
+                "t": "point",
+                "x": 197.87,
+                "y": 90.46,
+                "label": "C",
+                "dx": -16,
+                "dy": -7
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "P5_RYD_08",
+      "trida": 5,
+      "tema": "p5_rysovani",
+      "podtema": "trojuhelnik",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Přímka p je osa souměrnosti rovnostranného trojúhelníku KLM a prochází jeho vrcholem M. Vrchol K je dán. Označ vrchol L a všechny možné vrcholy M.",
+      "odpoved": "L je obraz bodu K podle osy p, M jsou oba průsečíky přímky p s kružnicí se středem K a poloměrem |KL|.",
+      "reseni_kroky": [
+        "1. Vrchol L je obraz vrcholu K podle osy p. Bodem K veď kolmici k přímce p, protne ji v bodě E.",
+        "2. Kružnice se středem E procházející bodem K určí na druhé straně osy vrchol L.",
+        "3. Všechny strany jsou stejně dlouhé jako KL. Kružnice se středem K procházející bodem L protne přímku p ve dvou bodech. Úloha má dvě řešení."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1,
+      "konstrukce_scena": {
+        "width": 330,
+        "height": 250,
+        "cm": 30,
+        "given": [
+          {
+            "t": "line",
+            "x1": 18,
+            "y1": 142,
+            "x2": 312,
+            "y2": 118
+          },
+          {
+            "t": "text",
+            "x": 300,
+            "y": 109,
+            "text": "p"
+          },
+          {
+            "t": "point",
+            "x": 159,
+            "y": 85,
+            "label": "K",
+            "dx": 7,
+            "dy": -7
+          }
+        ],
+        "targets": [
+          {
+            "x": 166.378,
+            "y": 175.377
+          },
+          {
+            "x": 84.42,
+            "y": 136.578
+          },
+          {
+            "x": 240.958,
+            "y": 123.799
+          }
+        ],
+        "tolerance": 4,
+        "steps": [
+          {
+            "text": "Vrchol L je obraz vrcholu K podle osy p. Bodem K veď kolmici k přímce p, protne ji v bodě E.",
+            "draw": [
+              {
+                "t": "line",
+                "x1": 159,
+                "y1": 85,
+                "x2": 166.38,
+                "y2": 175.38
+              },
+              {
+                "t": "right",
+                "x": 162.69,
+                "y": 130.19,
+                "ux": 0.9967,
+                "uy": -0.0814,
+                "vx": -0.0814,
+                "vy": -0.9967
+              },
+              {
+                "t": "point",
+                "x": 162.69,
+                "y": 130.19,
+                "label": "E",
+                "dx": -16,
+                "dy": -7
+              }
+            ]
+          },
+          {
+            "text": "Kružnice se středem E procházející bodem K určí na druhé straně osy vrchol L.",
+            "draw": [
+              {
+                "t": "circle",
+                "cx": 162.69,
+                "cy": 130.19,
+                "r": 45.34
+              },
+              {
+                "t": "point",
+                "x": 166.38,
+                "y": 175.38,
+                "label": "L",
+                "dx": 7,
+                "dy": -7
+              }
+            ]
+          },
+          {
+            "text": "Všechny strany jsou stejně dlouhé jako KL. Kružnice se středem K procházející bodem L protne přímku p ve dvou bodech. Úloha má dvě řešení.",
+            "draw": [
+              {
+                "t": "circle",
+                "cx": 159,
+                "cy": 85,
+                "r": 90.68
+              },
+              {
+                "t": "point",
+                "x": 84.42,
+                "y": 136.58,
+                "label": "M",
+                "dx": -16,
+                "dy": -7
+              },
+              {
+                "t": "point",
+                "x": 240.96,
+                "y": 123.8,
+                "label": "M′",
+                "dx": -16,
+                "dy": -7
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "P5_RYD_09",
+      "trida": 5,
+      "tema": "p5_rysovani",
+      "podtema": "obdelnik",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Strana KL obdélníku KLMN leží na přímce r. Úhlopříčka KM měří 6 cm a leží na polopřímce KQ. Označ vrcholy L, M a N.",
+      "odpoved": "M leží na polopřímce KQ ve vzdálenosti 6 cm od K, L je pata kolmice z M na r, N doplní obdélník.",
+      "reseni_kroky": [
+        "1. Vrchol M leží na polopřímce KQ a od K je vzdálený 6 cm. Určí ho kružnice se středem K a poloměrem 6 cm.",
+        "2. Strana LM je kolmá na stranu KL. Bodem M veď kolmici k přímce r, protne ji ve vrcholu L.",
+        "3. Bodem K veď kolmici k přímce r a bodem M rovnoběžku s přímkou r. Protnou se ve vrcholu N."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1,
+      "konstrukce_scena": {
+        "width": 330,
+        "height": 250,
+        "cm": 30,
+        "given": [
+          {
+            "t": "line",
+            "x1": 18,
+            "y1": 208,
+            "x2": 312,
+            "y2": 190
+          },
+          {
+            "t": "text",
+            "x": 300,
+            "y": 181,
+            "text": "r"
+          },
+          {
+            "t": "ray",
+            "x1": 70.92,
+            "y1": 204.76,
+            "x2": 150,
+            "y2": 139
+          },
+          {
+            "t": "point",
+            "x": 70.92,
+            "y": 204.76,
+            "label": "K",
+            "dx": -16,
+            "dy": -7
+          },
+          {
+            "t": "point",
+            "x": 150,
+            "y": 139,
+            "label": "Q",
+            "dx": -16,
+            "dy": -7
+          }
+        ],
+        "radii": [
+          {
+            "label": "6 cm",
+            "r": 180
+          }
+        ],
+        "targets": [
+          {
+            "x": 215.823,
+            "y": 195.888
+          },
+          {
+            "x": 209.32,
+            "y": 89.671
+          },
+          {
+            "x": 64.417,
+            "y": 98.543
+          }
+        ],
+        "tolerance": 4,
+        "steps": [
+          {
+            "text": "Vrchol M leží na polopřímce KQ a od K je vzdálený 6 cm. Určí ho kružnice se středem K a poloměrem 6 cm.",
+            "draw": [
+              {
+                "t": "arc",
+                "cx": 70.92,
+                "cy": 204.76,
+                "r": 180,
+                "a1": 296.3,
+                "a2": 344.3
+              },
+              {
+                "t": "point",
+                "x": 209.32,
+                "y": 89.67,
+                "label": "M",
+                "dx": -16,
+                "dy": -7
+              }
+            ]
+          },
+          {
+            "text": "Strana LM je kolmá na stranu KL. Bodem M veď kolmici k přímce r, protne ji ve vrcholu L.",
+            "draw": [
+              {
+                "t": "line",
+                "x1": 209.32,
+                "y1": 89.67,
+                "x2": 215.82,
+                "y2": 195.89
+              },
+              {
+                "t": "right",
+                "x": 215.82,
+                "y": 195.89,
+                "ux": -0.9981,
+                "uy": 0.0611,
+                "vx": -0.0611,
+                "vy": -0.9981
+              },
+              {
+                "t": "point",
+                "x": 215.82,
+                "y": 195.89,
+                "label": "L",
+                "dx": 7,
+                "dy": -7
+              }
+            ]
+          },
+          {
+            "text": "Bodem K veď kolmici k přímce r a bodem M rovnoběžku s přímkou r. Protnou se ve vrcholu N.",
+            "draw": [
+              {
+                "t": "line",
+                "x1": 70.92,
+                "y1": 204.76,
+                "x2": 64.42,
+                "y2": 98.54
+              },
+              {
+                "t": "line",
+                "x1": 209.32,
+                "y1": 89.67,
+                "x2": 64.42,
+                "y2": 98.54
+              },
+              {
+                "t": "right",
+                "x": 70.92,
+                "y": 204.76,
+                "ux": 0.9981,
+                "uy": -0.0611,
+                "vx": -0.0611,
+                "vy": -0.9981
+              },
+              {
+                "t": "point",
+                "x": 64.42,
+                "y": 98.54,
+                "label": "N",
+                "dx": 7,
+                "dy": -7
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "P5_RYD_10",
+      "trida": 5,
+      "tema": "p5_rysovani",
+      "podtema": "ctverec",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Na přímce p stojí čtverec se stranou 3 cm. Dva jeho vrcholy leží na přímce p a jeho pravá strana prochází bodem X. Označ všechny vrcholy čtverce.",
+      "odpoved": "Pravý dolní vrchol je pata kolmice z X na p, další dva vrcholy jsou od něj 3 cm vlevo po přímce p a 3 cm po kolmici nahoru, čtvrtý doplní čtverec.",
+      "reseni_kroky": [
+        "1. Pravá strana je kolmá k přímce p. Bodem X veď kolmici k přímce p, protne ji v pravém dolním vrcholu.",
+        "2. Kružnice se středem v tomto vrcholu a poloměrem 3 cm určí na přímce p levý dolní vrchol a na kolmici pravý horní vrchol.",
+        "3. Levým dolním vrcholem veď kolmici k přímce p a pravým horním vrcholem rovnoběžku s ní. Protnou se v posledním vrcholu."
+      ],
+      "cas_sekund": 240,
+      "sm2_interval": 1,
+      "konstrukce_scena": {
+        "width": 330,
+        "height": 250,
+        "cm": 30,
+        "given": [
+          {
+            "t": "line",
+            "x1": 18,
+            "y1": 202,
+            "x2": 312,
+            "y2": 184
+          },
+          {
+            "t": "text",
+            "x": 300,
+            "y": 175,
+            "text": "p"
+          },
+          {
+            "t": "point",
+            "x": 216,
+            "y": 133,
+            "label": "X",
+            "dx": 7,
+            "dy": -7
+          }
+        ],
+        "radii": [
+          {
+            "label": "3 cm",
+            "r": 90
+          }
+        ],
+        "targets": [
+          {
+            "x": 129.638,
+            "y": 195.165
+          },
+          {
+            "x": 219.469,
+            "y": 189.665
+          },
+          {
+            "x": 213.969,
+            "y": 99.833
+          },
+          {
+            "x": 124.138,
+            "y": 105.333
+          }
+        ],
+        "tolerance": 4,
+        "steps": [
+          {
+            "text": "Pravá strana je kolmá k přímce p. Bodem X veď kolmici k přímce p, protne ji v pravém dolním vrcholu.",
+            "draw": [
+              {
+                "t": "line",
+                "x1": 216,
+                "y1": 133,
+                "x2": 219.47,
+                "y2": 189.67
+              },
+              {
+                "t": "right",
+                "x": 219.47,
+                "y": 189.67,
+                "ux": -0.9981,
+                "uy": 0.0611,
+                "vx": -0.0611,
+                "vy": -0.9981
+              },
+              {
+                "t": "point",
+                "x": 219.47,
+                "y": 189.67
+              }
+            ]
+          },
+          {
+            "text": "Kružnice se středem v tomto vrcholu a poloměrem 3 cm určí na přímce p levý dolní vrchol a na kolmici pravý horní vrchol.",
+            "draw": [
+              {
+                "t": "circle",
+                "cx": 219.47,
+                "cy": 189.67,
+                "r": 90
+              },
+              {
+                "t": "point",
+                "x": 129.64,
+                "y": 195.17
+              },
+              {
+                "t": "point",
+                "x": 213.97,
+                "y": 99.83
+              }
+            ]
+          },
+          {
+            "text": "Levým dolním vrcholem veď kolmici k přímce p a pravým horním vrcholem rovnoběžku s ní. Protnou se v posledním vrcholu.",
+            "draw": [
+              {
+                "t": "line",
+                "x1": 129.64,
+                "y1": 195.17,
+                "x2": 124.14,
+                "y2": 105.33
+              },
+              {
+                "t": "line",
+                "x1": 213.97,
+                "y1": 99.83,
+                "x2": 124.14,
+                "y2": 105.33
+              },
+              {
+                "t": "right",
+                "x": 129.64,
+                "y": 195.17,
+                "ux": 0.9981,
+                "uy": -0.0611,
+                "vx": -0.0611,
+                "vy": -0.9981
+              },
+              {
+                "t": "point",
+                "x": 124.14,
+                "y": 105.33
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

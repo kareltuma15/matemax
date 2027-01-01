@@ -175,5 +175,141 @@
    "ok": "Jsou to 3 kroky a 15 : 3 = 5.",
    "chyba": "Od 2. do 5. dne jsou tři kroky, ne čtyři."
   }
+ },
+ "P5_GTV_01": {
+  "kam": "Kolik koláčů zbylo, poznáš z rozdílu obou sloupců vedle sebe.",
+  "svit": [
+   "kolik jich prodala"
+  ],
+  "zkus": {
+   "otazka": "Upekli 18 perníků a prodali 15. Kolik jich zbylo?",
+   "moznosti": [
+    "15",
+    "3",
+    "33"
+   ],
+   "spravna": 1,
+   "ok": "18 − 15 = 3.",
+   "chyba": "Od upečených odečti prodané."
+  }
+ },
+ "P5_GTV_02": {
+  "kam": "Nejdřív dopočítej čtvrtek. Rozděl 18 nápojů na tři stejné díly.",
+  "svit": [
+   "limonád bylo dvakrát více než džusů"
+  ],
+  "zkus": {
+   "otazka": "Ve třídě je 24 dětí a dívek je dvakrát více než chlapců. Kolik je chlapců?",
+   "moznosti": [
+    "12",
+    "16",
+    "8"
+   ],
+   "spravna": 2,
+   "ok": "Jsou to 3 díly, 24 : 3 = 8.",
+   "chyba": "Chlapci jsou jeden díl, dívky dva."
+  }
+ },
+ "P5_GTV_03": {
+  "kam": "Piš si ke každému dni, kolik stran už má Tereza celkem přečteno.",
+  "svit": [
+   "120 stran"
+  ],
+  "zkus": {
+   "otazka": "Kolik je o polovinu více než 8?",
+   "moznosti": [
+    "12",
+    "4",
+    "16"
+   ],
+   "spravna": 0,
+   "ok": "Polovina z 8 je 4 a 8 + 4 = 12.",
+   "chyba": "K číslu přičti jeho polovinu."
+  }
+ },
+ "P5_GTV_04": {
+  "kam": "Rozdíl porovnávej s tím sourozencem, se kterým se srovnává.",
+  "svit": [
+   "na kole a na koloběžce"
+  ],
+  "zkus": {
+   "otazka": "Jirka má 15 kuliček, Pepa 20. O jakou část méně má Jirka než Pepa?",
+   "moznosti": [
+    "o třetinu",
+    "o čtvrtinu",
+    "o pětinu"
+   ],
+   "spravna": 1,
+   "ok": "Chybí mu 5 a to je čtvrtina z 20.",
+   "chyba": "Rozdíl 5 porovnej s Pepovými 20."
+  }
+ },
+ "P5_VZR_01": {
+  "kam": "Rozděl vločku na prostřední čtvereček a čtyři stejná ramena.",
+  "svit": [
+   "všechna čtyři ramena"
+  ],
+  "zkus": {
+   "otazka": "Hvězda má 1 korálek uprostřed a 5 ramen po 3 korálcích. Kolik má korálků?",
+   "moznosti": [
+    "16",
+    "15",
+    "20"
+   ],
+   "spravna": 0,
+   "ok": "5 · 3 + 1 = 16.",
+   "chyba": "Nezapomeň na korálek uprostřed."
+  }
+ },
+ "P5_VZR_02": {
+  "kam": "Rozděl chodníček na čtyři strany a nezapomeň na 4 rohy.",
+  "svit": [
+   "Kolem dokola"
+  ],
+  "zkus": {
+   "otazka": "Kolem jednoho čtverečku položíš dokola stejné čtverečky. Kolik jich je?",
+   "moznosti": [
+    "4",
+    "8",
+    "9"
+   ],
+   "spravna": 1,
+   "ok": "4 po stranách a 4 v rozích.",
+   "chyba": "Kromě čtyř stran jsou tam i rohy."
+  }
+ },
+ "P5_VZR_03": {
+  "kam": "Zjisti, kolikrát se celá pětice opakuje a co zůstane navíc.",
+  "svit": [
+   "pořád dokola opakuje"
+  ],
+  "zkus": {
+   "otazka": "Opakuje se trojice červená, modrá, bílá. Jakou barvu má 11. korálek?",
+   "moznosti": [
+    "červenou",
+    "bílou",
+    "modrou"
+   ],
+   "spravna": 2,
+   "ok": "Po třech trojicích je 9 korálků, 10. je červený a 11. modrý.",
+   "chyba": "Odpočítej celé trojice: 3, 6, 9."
+  }
+ },
+ "P5_VZR_04": {
+  "kam": "Spočítej čtverečky v 1. a ve 2. pásu a porovnej je.",
+  "svit": [
+   "zase čtverec"
+  ],
+  "zkus": {
+   "otazka": "Čtverec 4 × 4 má uvnitř čtverec 2 × 2. Kolik čtverečků je kolem něj?",
+   "moznosti": [
+    "12",
+    "8",
+    "16"
+   ],
+   "spravna": 0,
+   "ok": "16 − 4 = 12.",
+   "chyba": "Od celého čtverce odečti vnitřní."
+  }
  }
 }

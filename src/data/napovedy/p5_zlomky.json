@@ -213,5 +213,56 @@
    "ok": "Třetina je 20, polovina z 20 je 10 a 20 + 10 = 30.",
    "chyba": "Přičti polovinu z dvaceti, ne ze šedesáti."
   }
+ },
+ "P5_ZLP_01": {
+  "kam": "Čtvrtinu počítej z delší strany. Rozděl ji na čtyři stejné díly.",
+  "svit": [
+   "o čtvrtinu kratší"
+  ],
+  "zkus": {
+   "otazka": "Číslo zvětšené o svou polovinu je 24. Které číslo to je?",
+   "moznosti": [
+    "16",
+    "12",
+    "36"
+   ],
+   "spravna": 0,
+   "ok": "Jsou to 3 díly, 24 : 3 = 8 a 2 · 8 = 16.",
+   "chyba": "24 jsou tři poloviny hledaného čísla."
+  }
+ },
+ "P5_ZLP_02": {
+  "kam": "Čtvrtina i polovina se počítají ze zeleného sudu. Nakresli si ho jako 4 díly.",
+  "svit": [
+   "o polovinu více vody než v zeleném"
+  ],
+  "zkus": {
+   "otazka": "Ota má o třetinu méně než Jan, který má 3 díly. Kolik dílů má Ota?",
+   "moznosti": [
+    "1",
+    "2",
+    "4"
+   ],
+   "spravna": 1,
+   "ok": "Ze tří dílů jeden ubude.",
+   "chyba": "Třetina ze tří dílů je jeden díl."
+  }
+ },
+ "P5_ZLP_03": {
+  "kam": "Nejdřív spočítej, kolik komu zbylo. Rozdíl pak porovnej s číslem za slovem než.",
+  "svit": [
+   "které jim zbyly"
+  ],
+  "zkus": {
+   "otazka": "Kolik je o třetinu více než 12?",
+   "moznosti": [
+    "15",
+    "36",
+    "16"
+   ],
+   "spravna": 2,
+   "ok": "Třetina z 12 je 4 a 12 + 4 = 16.",
+   "chyba": "K číslu přičti jeho třetinu."
+  }
  }
 }

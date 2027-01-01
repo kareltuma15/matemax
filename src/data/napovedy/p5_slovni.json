@@ -994,5 +994,141 @@
    "ok": "Navíc je jedno jablko, 420 − 300 = 120.",
    "chyba": "Odečti od sebe obě hmotnosti."
   }
+ },
+ "P5_DVD_01": {
+  "kam": "Utvoř skupinu: jedna tlustá kniha a všechny tenké, které na ni připadají.",
+  "svit": [
+   "pětkrát více než tlustých"
+  ],
+  "zkus": {
+   "otazka": "Stůl zabere 2 místa, židle 1. Židlí je třikrát více než stolů. Kolik míst zabere jeden stůl se svými židlemi?",
+   "moznosti": [
+    "5",
+    "3",
+    "4"
+   ],
+   "spravna": 0,
+   "ok": "2 + 3 · 1 = 5.",
+   "chyba": "Na jeden stůl připadají tři židle."
+  }
+ },
+ "P5_DVD_02": {
+  "kam": "Dej stranou židle, které jsou navíc. Potom tvoř dvojice stolička a židle.",
+  "svit": [
+   "o 6 židlí více než stoliček"
+  ],
+  "zkus": {
+   "otazka": "Trojkolek a koloběžek se dvěma koly je stejně a mají 30 kol. Kolik je trojkolek?",
+   "moznosti": [
+    "10",
+    "6",
+    "15"
+   ],
+   "spravna": 1,
+   "ok": "Dvojice má 3 + 2 = 5 kol a 30 : 5 = 6.",
+   "chyba": "Spočítej kola jedné trojkolky a jedné koloběžky."
+  }
+ },
+ "P5_DVD_03": {
+  "kam": "Nejdřív zjisti, kolik pohlednic si děti koupily až napodruhé.",
+  "svit": [
+   "ještě tři"
+  ],
+  "zkus": {
+   "otazka": "20 dětí snědlo jeden rohlík a několik z nich ještě dva. Rohlíků bylo 32. Kolik dětí si přidalo?",
+   "moznosti": [
+    "12",
+    "10",
+    "6"
+   ],
+   "spravna": 2,
+   "ok": "32 − 20 = 12 rohlíků a 12 : 2 = 6.",
+   "chyba": "Od všech rohlíků odečti první kolo."
+  }
+ },
+ "P5_DVD_04": {
+  "kam": "Spočítej větvičky zvlášť pro každou velikost věnce.",
+  "svit": [
+   "na velký 10 větviček"
+  ],
+  "zkus": {
+   "otazka": "Z 50 korálků jsou 2 velké náhrdelníky po 15. Kolik malých po 5 je ze zbytku?",
+   "moznosti": [
+    "4",
+    "10",
+    "7"
+   ],
+   "spravna": 0,
+   "ok": "Zbývá 20 korálků a 20 : 5 = 4.",
+   "chyba": "Nejdřív odečti korálky na velké náhrdelníky."
+  }
+ },
+ "P5_DVD_05": {
+  "kam": "Spočítej, kolik stojí místo pro jednu osobu v každé lodi.",
+  "svit": [
+   "volné místo"
+  ],
+  "zkus": {
+   "otazka": "Lístek pro 5 osob stojí 200 korun, pro 2 osoby 100 korun. Ve kterém zaplatí jeden člověk méně?",
+   "moznosti": [
+    "pro 2 osoby",
+    "pro 5 osob",
+    "stejně"
+   ],
+   "spravna": 1,
+   "ok": "200 : 5 = 40, ale 100 : 2 = 50.",
+   "chyba": "Cenu vyděl počtem osob."
+  }
+ },
+ "P5_DVD_06": {
+  "kam": "Nakresli si tři police a svorkami vyznač, které dvě dávají 47 a které 52.",
+  "svit": [
+   "Na horní a prostřední polici"
+  ],
+  "zkus": {
+   "otazka": "Tři děti mají 30 známek, první dvě dohromady 18. Kolik má třetí?",
+   "moznosti": [
+    "18",
+    "15",
+    "12"
+   ],
+   "spravna": 2,
+   "ok": "30 − 18 = 12.",
+   "chyba": "Od všech odečti ty, které mají první dvě děti."
+  }
+ },
+ "P5_DVD_07": {
+  "kam": "Najdi nejmenší počet hrnků, který jde přelít přesně do skleniček.",
+  "svit": [
+   "přesně 24 plných skleniček"
+  ],
+  "zkus": {
+   "otazka": "10 velkých lžic je stejně jako 15 malých. Kolika malým se rovnají 2 velké?",
+   "moznosti": [
+    "3",
+    "5",
+    "7"
+   ],
+   "spravna": 0,
+   "ok": "Obě čísla vydělíš pěti: 2 a 3.",
+   "chyba": "Kolikrát menší je 2 než 10? Stejně zmenši 15."
+  }
+ },
+ "P5_DVD_08": {
+  "kam": "Počítej odzadu. Kolik vlaštovek bylo na každém drátu, když jich bylo stejně?",
+  "svit": [
+   "na obou drátech jich bylo stejně"
+  ],
+  "zkus": {
+   "otazka": "Adam dal Evě 4 bonbony a mají oba 10. Kolik měl Adam na začátku?",
+   "moznosti": [
+    "10",
+    "14",
+    "6"
+   ],
+   "spravna": 1,
+   "ok": "Dal 4 pryč, předtím jich měl 10 + 4 = 14.",
+   "chyba": "Vrať Adamovi bonbony, které dal Evě."
+  }
  }
 }

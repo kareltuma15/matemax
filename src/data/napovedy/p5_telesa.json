@@ -191,5 +191,73 @@
    "ok": "5 + 2 = 7.",
    "chyba": "Součet protějších stěn je 7."
   }
+ },
+ "P5_PHL_01": {
+  "kam": "Představ si patra položená na sobě. Stejné políčko je v každém z nich na stejném místě.",
+  "svit": [
+   "pohledu shora"
+  ],
+  "zkus": {
+   "otazka": "Z kolika kostiček je jedno patro krychle 4 × 4 × 4?",
+   "moznosti": [
+    "16",
+    "12",
+    "64"
+   ],
+   "spravna": 0,
+   "ok": "Patro má 4 řady po 4.",
+   "chyba": "Patro je čtverec ze 4 řad po 4 kostičkách."
+  }
+ },
+ "P5_PHL_02": {
+  "kam": "Spočítej čtverečky zvlášť z každé strany: boky, zadek, spodek a vršky a čela schodů.",
+  "svit": [
+   "ze všech stran"
+  ],
+  "zkus": {
+   "otazka": "Kostka stojí sama a je celá natřená. Přilepíš k ní druhou stejnou. Kolik stěn dvojice je vidět, když ji otáčíš?",
+   "moznosti": [
+    "12",
+    "10",
+    "11"
+   ],
+   "spravna": 1,
+   "ok": "Dvě kostky mají 12 stěn a 2 se schovaly.",
+   "chyba": "Slepením se schovají dvě stěny."
+  }
+ },
+ "P5_PHL_03": {
+  "kam": "Tyčinka zabere dvě místa, kostka jedno. Kolik míst je v celé krabičce?",
+  "svit": [
+   "místo dvou sousedních kostek"
+  ],
+  "zkus": {
+   "otazka": "5 kousků zaplní 7 míst v řadě. Kolik z nich jsou tyčinky?",
+   "moznosti": [
+    "5",
+    "3",
+    "2"
+   ],
+   "spravna": 2,
+   "ok": "5 kostek by stačilo na 5 míst, 2 místa chybějí.",
+   "chyba": "Začni pěti kostkami a vyměňuj je za tyčinky."
+  }
+ },
+ "P5_PHL_04": {
+  "kam": "Po drátech se jde jen třemi směry. Kolikrát je v kvádru stejně dlouhá hrana?",
+  "svit": [
+   "hrany kvádru"
+  ],
+  "zkus": {
+   "otazka": "Obdélník má strany 5 cm a 3 cm. Jak dlouhá je cesta po stranách do protějšího rohu?",
+   "moznosti": [
+    "8 cm",
+    "16 cm",
+    "15 cm"
+   ],
+   "spravna": 0,
+   "ok": "Jednou 5 cm a jednou 3 cm.",
+   "chyba": "Stačí projít jednu delší a jednu kratší stranu."
+  }
  }
 }
