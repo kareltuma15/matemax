@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 86" width="300" height="86" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Číselná osa od 4 do 6, každý celek je rozdělený na deset dílků, na ose jsou body K, L, M, N, O, P</title>
+  <rect width="300" height="86" fill="#ffffff"/>
+  <line x1="6" y1="52" x2="288" y2="52" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M284 47 L294 52 L284 57 Z" fill="#0D1B3E"/>
+  <line x1="22" y1="42" x2="22" y2="62" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="34.8" y1="46" x2="34.8" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="47.6" y1="46" x2="47.6" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="60.4" y1="46" x2="60.4" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="73.2" y1="46" x2="73.2" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="86" y1="46" x2="86" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="98.8" y1="46" x2="98.8" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="111.6" y1="46" x2="111.6" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="124.4" y1="46" x2="124.4" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="137.2" y1="46" x2="137.2" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="150" y1="42" x2="150" y2="62" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="162.8" y1="46" x2="162.8" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="175.6" y1="46" x2="175.6" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="188.4" y1="46" x2="188.4" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="201.2" y1="46" x2="201.2" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="214" y1="46" x2="214" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="226.8" y1="46" x2="226.8" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="239.6" y1="46" x2="239.6" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="252.4" y1="46" x2="252.4" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="265.2" y1="46" x2="265.2" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="278" y1="42" x2="278" y2="62" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="22" y="79" font-size="15" font-weight="600" fill="#0D1B3E" text-anchor="middle">4</text>
+  <text x="150" y="79" font-size="15" font-weight="600" fill="#0D1B3E" text-anchor="middle">5</text>
+  <text x="278" y="79" font-size="15" font-weight="600" fill="#0D1B3E" text-anchor="middle">6</text>
+  <circle cx="47.6" cy="52" r="5" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <text x="47.6" y="36" font-size="16" font-weight="600" fill="#2E6DA4" text-anchor="middle">K</text>
+  <circle cx="86" cy="52" r="5" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <text x="86" y="36" font-size="16" font-weight="600" fill="#2E6DA4" text-anchor="middle">L</text>
+  <circle cx="137.2" cy="52" r="5" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <text x="137.2" y="36" font-size="16" font-weight="600" fill="#2E6DA4" text-anchor="middle">M</text>
+  <circle cx="162.8" cy="52" r="5" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <text x="162.8" y="36" font-size="16" font-weight="600" fill="#2E6DA4" text-anchor="middle">N</text>
+  <circle cx="201.2" cy="52" r="5" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <text x="201.2" y="36" font-size="16" font-weight="600" fill="#2E6DA4" text-anchor="middle">O</text>
+  <circle cx="252.4" cy="52" r="5" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <text x="252.4" y="36" font-size="16" font-weight="600" fill="#2E6DA4" text-anchor="middle">P</text>
+</svg>

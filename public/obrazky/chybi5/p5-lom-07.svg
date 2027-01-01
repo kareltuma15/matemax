@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 116" width="290" height="116" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Tři lomené čáry ze svislých a vodorovných úseček, první má tři úsečky, druhá pět, třetí sedm</title>
+  <rect width="290" height="116" fill="#ffffff"/>
+  <polyline points="25,80 25,45 44.5,45 44.5,80" fill="none" stroke="#0D1B3E" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="25" cy="80" r="2.6" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <circle cx="25" cy="45" r="2.6" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <circle cx="44.5" cy="45" r="2.6" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <circle cx="44.5" cy="80" r="2.6" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <text x="34.75" y="106" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">1. obrazec</text>
+  <polyline points="95,80 95,45 114.5,45 114.5,80 134,80 134,45" fill="none" stroke="#0D1B3E" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="95" cy="80" r="2.6" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <circle cx="95" cy="45" r="2.6" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <circle cx="114.5" cy="45" r="2.6" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <circle cx="114.5" cy="80" r="2.6" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <circle cx="134" cy="80" r="2.6" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <circle cx="134" cy="45" r="2.6" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <text x="114.5" y="106" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">2. obrazec</text>
+  <polyline points="190,80 190,45 209.5,45 209.5,80 229,80 229,45 248.5,45 248.5,80" fill="none" stroke="#0D1B3E" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="190" cy="80" r="2.6" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <circle cx="190" cy="45" r="2.6" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <circle cx="209.5" cy="45" r="2.6" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <circle cx="209.5" cy="80" r="2.6" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <circle cx="229" cy="80" r="2.6" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <circle cx="229" cy="45" r="2.6" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <circle cx="248.5" cy="45" r="2.6" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <circle cx="248.5" cy="80" r="2.6" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <text x="219.25" y="106" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">3. obrazec</text>
+</svg>

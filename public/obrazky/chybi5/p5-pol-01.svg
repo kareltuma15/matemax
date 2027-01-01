@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 170" width="280" height="170" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Dvě vodorovné přímky a, b a jedna svislá přímka c, u průsečíku a, c je značka pravého úhlu</title>
+  <rect width="280" height="170" fill="#ffffff"/>
+  <line x1="15" y1="60" x2="250" y2="60" stroke="#0D1B3E" stroke-width="2"/>
+  <line x1="15" y1="125" x2="250" y2="125" stroke="#0D1B3E" stroke-width="2"/>
+  <line x1="130" y1="12" x2="130" y2="160" stroke="#0D1B3E" stroke-width="2"/>
+  <text x="262" y="64" font-size="16" font-weight="600" fill="#0D1B3E" text-anchor="middle">a</text>
+  <text x="262" y="129" font-size="16" font-weight="600" fill="#0D1B3E" text-anchor="middle">b</text>
+  <text x="144" y="24" font-size="16" font-weight="600" fill="#0D1B3E" text-anchor="middle">c</text>
+  <path d="M130 48 H142 V60" fill="none" stroke="#0D1B3E" stroke-width="1.4"/>
+</svg>

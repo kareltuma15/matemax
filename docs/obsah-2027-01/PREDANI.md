@@ -13,20 +13,22 @@
 - Ověřeno 31. 12. po sloučení s tréninkem po pěti příkladech: admin 250/250, zbytek 1327 prošlo, spadly 3 různé testy. Dva byla moc široká pravidla (upravená), combo na mobilu je citlivé na zátěž, samostatně 5/5.
 - Dev server pro celou sadu pouštět s `NODE_OPTIONS=--max-old-space-size=8192`, jinak se po asi 1 100 testech zhroutí.
 
-## Čeká na schválení: revize starších úloh 5. třídy (náhled odeslán 31. 12.)
+## Nasazeno 31. 12.: revize starších úloh 5. třídy
 
-- Přečteno všech 727 starších úloh v tréninku proti požadavkům 2027 a textům testů. Návrh: 77 úprav (76 starších a jedna z várky 31. 12.), 7 vyřadit, 2 přesunout, 642 beze změny. Do databáze se nic nezapsalo.
-- Návrh s novým zněním a přepočtem: `scripts/revize-5-2027-01/zmeny.mjs`. Kontrola: `node scripts/revize-5-2027-01/kontrola.mjs`. Náhled: `node scripts/nahled-revize-5-2027-01.mjs` → `docs/obsah-2027-01/nahled-5-revize.html`.
-- Po schválení k zápisu patří i:
-  1. ručně psané nápovědy v `src/data/napovedy/p5_pocitani.json` a `p5_jednotky.json` (24 měněných úloh je má, čísla v nich nesedí s novým zadáním),
-  2. kreslená nápověda TN2_14 v `src/lib/platno/slovni-dilky.ts` a testy `platno-dilky`, `napovedy`, `vic-odpovedi`,
-  3. kroky uvnitř `konstrukce_scena.steps` u rýsování (cíle zůstávají), zvlášť RYN_19,
-  4. popis obrázku u SKL_19 a SIT_05 (kosočtverec → čtyřúhelník), `src/data/uvod/pas.json`, `ulohy-seznam.json`, skupina v `mimo-trenink.ts`, kronika. GRA_41 je i v diagnostice.
-- V požadavcích 2027 je a v tréninku skoro nebo vůbec není: záporná čísla, čtení desetinných čísel na ose, sčítání zlomků se stejným jmenovatelem, km², lomená a křivá čára. Vhodné pro další várku.
+- Karel schválil a řekl „Nasaď, až testy projdou“. 77 úprav, 7 mimo trénink, 2 přesuny, 21 nápověd, přepracovaná kreslená nápověda úlohy s plechovkami. V tréninku 840 úloh. Ověřeno v ostré verzi.
+- Testy: admin 250/250. Zbytek: 1328 prošlo, spadl test počtu scén s dílky (hranice snížena ze 45 na 44, jedna scéna patřila vyřazené úloze) a na mobilu dvakrát načtení obrázku při třech sadách najednou; samostatně prošly všechny. Nepouštět tři sady zároveň.
+- `ADMIN2_E2E=1` musí mít i dev server, jinak padá test uvítání na /vitej.
 
-## Potom
+## Čeká na schválení: 50 úloh na učivo, které v 5. třídě chybělo (náhled odeslán 1. 1.)
 
-1. Po schválení zapsat revizi (výše), potom várka na chybějící učivo 5. třídy.
+- Záporná čísla 8, desetinná čísla na ose 8, zlomky se stejným jmenovatelem 10, km² 5, lomená a křivá čára 7, zápis čísla 6, přímky, tělesa a útvary 6. Lehkých 16, středních 18, těžkých 16 (13 testových).
+- Úlohy `scripts/varka-5c-2027-01/`, kontrola `node scripts/build-5-chybi-2027-01.mjs`, náhled `node scripts/nahled-5-chybi-2027-01.mjs` → `docs/obsah-2027-01/nahled-6-chybi.html`, obrázky `public/obrazky/chybi5/`.
+- Všech 50 vyřešeno v appce na 320 px (světlý i tmavý režim), nic nepřetéká.
+- Po schválení při zápisu:
+  1. nové dovednosti a podtémata v `src/lib/dovednosti.ts` a `src/types/index.ts`: `zaporna` (Záporná a desetinná čísla, p5_pocitani, podtéma teď p5_ciselna_osa), `stejny_jmenovatel` (p5_zlomky, podtéma p5_stejny_jmenovatel), podtéma `p5_polohy` do dovednosti zaklad v p5_rysovani. Ověřit, zda testy a Vyhodnocení testů nové dovednosti snesou.
+  2. POL_01 a POL_02 jsou první úlohy v Rýsování bez konstrukce, ověřit trénink, cvičný test a nápovědy.
+  3. klávesa minus se v 5. třídě ukáže jen u záporného výsledku a tím ho prozradí: v `src/lib/klavesnice.ts` ji dát ke všem úlohám na zápornou osu, nebo nechat.
+  4. `zapis`, `build-seznam-uloh.mjs`, kronika, audity, e2e, build.
 
 ## Várka pro 5. třídu
 

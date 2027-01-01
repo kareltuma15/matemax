@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 204" width="240" height="204" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Čtvercová síť, v ní obrazec ve tvaru písmene L</title>
+  <rect width="240" height="204" fill="#ffffff"/>
+  <rect x="12" y="12" width="216" height="180" fill="#ffffff" stroke="#0D1B3E" stroke-width="1"/>
+  <path d="M48 156 L192 156 L192 120 L120 120 L120 48 L48 48 Z" fill="#7FB77E" stroke="#0D1B3E" stroke-width="1.8" stroke-linejoin="round"/>
+  <line x1="48" y1="12" x2="48" y2="192" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="84" y1="12" x2="84" y2="192" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="120" y1="12" x2="120" y2="192" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="156" y1="12" x2="156" y2="192" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="192" y1="12" x2="192" y2="192" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="48" x2="228" y2="48" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="84" x2="228" y2="84" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="120" x2="228" y2="120" stroke="#8AA4BF" stroke-width="0.8"/>
+  <line x1="12" y1="156" x2="228" y2="156" stroke="#8AA4BF" stroke-width="0.8"/>
+</svg>
