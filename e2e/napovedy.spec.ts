@@ -289,21 +289,16 @@ test("úhly: vedlejší úhel radí 180°, rozsvítí oba úhly, Zkus sám a 4 s
   await bezPreteceni(page);
 });
 
-// rovnice s x na obou stranách mají od 21. 12. nápovědu s plátnem (e2e/platno-rovnice.spec.ts), slovní úlohy na rovnice zůstávají u textové
-test("rovnice: plátno u rovnice, textová nápověda po krocích u slovní úlohy; mobil bez přetékání", async ({ page }) => {
-  await page.goto("/nahled?ids=ROV_016");
+// plátno má rovnice i slovní úloha na rovnice (od ledna 2027, e2e/platno-rovnice.spec.ts a platno-pohyb.spec.ts)
+test("rovnice: plátno u rovnice i u slovní úlohy; mobil bez přetékání", async ({ page }) => {
   const tl = page.getByTestId("napoveda-tlacitko");
-  await expect(tl).toBeVisible({ timeout: 30_000 });
-  await tl.click();
-  await expect(page.getByTestId("platno")).toBeVisible();
-  await page.goto("/nahled?ids=ROV1_11");
-  await expect(tl).toBeVisible({ timeout: 30_000 });
-  await tl.click();
-  await expect(page.getByTestId("napoveda-stupen-1")).toBeVisible();
-  await tl.click();
-  await tl.click();
-  await expect(page.getByTestId("napoveda-stupen-3")).toBeVisible();
-  await bezPreteceni(page);
+  for (const id of ["ROV_016", "ROV1_11"]) {
+    await page.goto(`/nahled?ids=${id}`);
+    await expect(tl).toBeVisible({ timeout: 30_000 });
+    await tl.click();
+    await expect(page.getByTestId("platno")).toBeVisible();
+    await bezPreteceni(page);
+  }
 });
 
 test("výrazy: plátno u výpočtu a dosazení, textová nápověda po krocích u zákonů mocnin; mobil bez přetékání", async ({ page }) => {

@@ -12,7 +12,7 @@ const kulate = (x: number) => Number(x.toFixed(6));
 export const cz = (x: number) => { const [c, d] = String(kulate(x)).split("."); return c.replace(/\B(?=(\d{3})+(?!\d))/g, " ") + (d ? `,${d}` : ""); };
 export const jine = (spravna: string, ...dalsi: string[]) => [spravna, ...dalsi.filter((x, i, p) => x !== spravna && p.indexOf(x) === i)].slice(0, 3);
 export const sklon = (n: number, a: string, b: string, c: string) => `${cz(n)} ${n === 1 ? a : n > 1 && n < 5 || !Number.isInteger(n) ? b : c}`;
-const hodin = (n: number) => sklon(n, "hodina", "hodiny", "hodin"), dni = (n: number) => sklon(n, "den", "dny", "dní");
+export const hodin = (n: number) => sklon(n, "hodina", "hodiny", "hodin"), dni = (n: number) => sklon(n, "den", "dny", "dní");
 export const dilku = (n: number) => sklon(n, "dílek", "dílky", "dílků");
 export const velke = (x: string) => x[0].toUpperCase() + x.slice(1);
 const nsn = (a: number, b: number): number => { let x = a; while (x % b) x += a; return x; };
@@ -136,11 +136,13 @@ function odSebe(D: number, v: number, w: number, a: string, b: string, vice = fa
   });
 }
 
-interface Nahaneni { v: number; w: number; /** výpočet náskoku, např. „75 : 3“ */ l: string; /** jak k němu přijít */ zaDobu: string; naskok: number; pozdeji: string; a: string; b: string; cil?: "minuty" | "dráha" | "hodina"; odjezd?: number }
+interface Nahaneni { v: number; w: number; /** výpočet náskoku, např. „75 : 3“ */ l: string; /** jak k němu přijít */ zaDobu: string; naskok: number; pozdeji: string; a: string; b: string; cil?: "minuty" | "dráha" | "hodina"; odjezd?: number; /** čas od výjezdu prvního: text, výpočet, výsledek */ odPrvniho?: [string, string, string] }
 /** `b` vyjede později a dohání `a`. */
-function dohani({ v, w, l, zaDobu, naskok, pozdeji, a, b, cil, odjezd }: Nahaneni): Vysledek {
+export function dohani({ v, w, l, zaDobu, naskok, pozdeji, a, b, cil, odjezd, odPrvniho }: Nahaneni): Vysledek {
+  // čas nemusí vyjít na celé hodiny, poslední úsek je pak kratší
+  const jizda = (h: number, r: number, t?: string): Usek[] => [...useky(Math.floor(h), r, t), ...(h % 1 ? [{ km: r * (h % 1), ...((r * (h % 1)) / delka < 0.12 ? {} : { t: t === "?" ? "?" : km(r * (h % 1)) }) }] : [])];
   const rozdil = w - v, t = kulate(naskok / rozdil), delka = w * Math.max(t, 1) >= naskok * 1.05 && t >= 1 ? w * t : Math.max(naskok * 1.25, w * t);
-  const st = (h: number, pod?: [number, number, string], cara?: number, druhy?: string) => silnice(delka, [{ jm: a, od: 0, useky: [{ km: naskok, t: "náskok" }, ...(h ? (h === t && t < 1 ? [{ km: v * t }] : useky(h, v, km(v))) : [])] }, { jm: b, od: 0, useky: h ? (h === t && t < 1 ? [{ km: w * t, t: km(w * t) }] : useky(h, w, druhy ?? km(w))) : [] }], { ...(pod ? svorka(...pod) : {}), ...(cara !== undefined ? { cara } : {}) });
+  const st = (h: number, pod?: [number, number, string], cara?: number, druhy?: string) => silnice(delka, [{ jm: a, od: 0, useky: [{ km: naskok, t: "náskok" }, ...(h ? (h === t && t < 1 ? [{ km: v * t }] : jizda(h, v, km(v))) : [])] }, { jm: b, od: 0, useky: h ? (h === t && t < 1 ? [{ km: w * t, t: km(w * t) }] : jizda(h, w, druhy ?? km(w))) : [] }], { ...(pod ? svorka(...pod) : {}), ...(cara !== undefined ? { cara } : {}) });
   const zacatek = st(0, [0, naskok, km(naskok)]), hodina = t > 1 ? st(1, [w, naskok + v, km(naskok - rozdil)]) : zacatek, konec = cil === "dráha" ? st(t, undefined, w * t, "?") : st(t, undefined, w * t);
   const nic = silnice(delka, [{ jm: a, od: 0, useky: [] }, { jm: b, od: 0, useky: [] }]);
   const kroky: KrokDilku[] = [
@@ -152,6 +154,7 @@ function dohani({ v, w, l, zaDobu, naskok, pozdeji, a, b, cil, odjezd }: Nahanen
   let ptaSe = "Za jak dlouho náskok zmizí?", odpoved = `Dožene ho za ${hodin(t).replace("hodina", "hodinu")}.`;
   if (cil === "minuty") { kroky.push({ text: "Hodina má 60 minut.", pocet: pocet(`${cz(t)} · 60`, `${cz(t * 60)} min`, konec) }); ptaSe = "Kolik je to minut?"; odpoved = `Dojíždění trvá ${cz(t * 60)} minut.`; }
   if (cil === "dráha") { kroky.push({ text: `Místo, kde se potkají, najdeš podle druhého vozu. Jel ${hodin(t).replace("hodina", "hodinu")}.`, pocet: pocet(`${cz(w)} · ${cz(t)}`, km(w * t), konec, st(t, undefined, w * t)) }); ptaSe = "Jak daleko od začátku to je?"; odpoved = `Je to ${km(w * t)} od města A.`; }
+  if (odPrvniho) { kroky.push({ text: odPrvniho[0], pocet: pocet(odPrvniho[1], odPrvniho[2], konec) }); ptaSe = "Jak dlouho to trvá?"; odpoved = `Od výjezdu prvního to trvá ${odPrvniho[2]}.`; }
   if (odjezd !== undefined) { kroky.push({ text: `Ten druhý vyjel v ${naHodinach(odjezd)}. Přičti čas jízdy.`, pocet: pocet(`${naHodinach(odjezd)} + ${cz(t)} h`, naHodinach(odjezd + t), konec) }); ptaSe = "Kolik bude hodin?"; odpoved = `Dožene ho v ${naHodinach(odjezd + t)}.`; }
   return slozit(CESTA, {
     nazev: "Dohánění", kroky, ptaSe, odpoved, zkouska: [{ vypocet: `${cz(naskok)} + ${cz(v * t)} = ${cz(w * t)}`, poznamka: "oba ujeli stejně" }],
@@ -283,7 +286,7 @@ const klice = (): Vysledek => {
 };
 
 // ── společná práce ──────────────────────────────────────────────────────────
-const PRACE: Plan = { jmena: [], sirka: 0 };
+export const PRACE: Plan = { jmena: [], sirka: 0 };
 type Prace = Extract<Scena, { typ: "prace" }>;
 interface Dvojice { a: string; b: string; /** „h“ nebo „den“ */ cas?: "h" | "den"; /** druhý ubírá (odtok) */ minus?: boolean; /** co se dělá, např. „celá nádrž“ */ co?: string; /** na kolik dílků, když nestačí nejmenší společný násobek */ N?: number }
 
@@ -321,7 +324,7 @@ function spolu(ca: number, cb: number, d: Dvojice, cil: CilPrace = {}): Vysledek
 }
 
 /** Nejdřív oba, zbytek dokončí první sám. `celkem` = ptá se na celou dobu. */
-function zbytekSam(ca: number, cb: number, d: Dvojice, doba: number, celkem = false): Vysledek {
+export function zbytekSam(ca: number, cb: number, d: Dvojice, doba: number, celkem = false): Vysledek {
   const p = pomucky(ca, cb, d), { N, a, b, st } = p, H = p.spolu * doba, Z = N - H, t = Z / a;
   const po = st(a, b, p.po(doba)), konec = st(a, b, [...p.po(doba), [0, Z]]), bez = d.cas === "den" ? "dny" : "h", sc = (x: number) => (d.cas === "den" ? dni(x) : `${cz(x)} h`);
   const kroky: KrokDilku[] = [...p.uvod];
@@ -414,11 +417,11 @@ function castPrace(T: number, n: number, jm: string, jednotka: string, zaJednu: 
 
 // ── lidé a dny (nepřímá úměra) ──────────────────────────────────────────────
 type Mriz = Extract<Scena, { typ: "mrizka" }>;
-const mriz = (r: number, s: number, jmR: string, jmS: string, pryc?: number): Stav => ({ rady: [], scena: { typ: "mrizka", r, s, jmR, jmS, ...(pryc ? { pryc } : {}) } as Mriz });
+export const mriz = (r: number, s: number, jmR: string, jmS: string, pryc?: number): Stav => ({ rady: [], scena: { typ: "mrizka", r, s, jmR, jmS, ...(pryc ? { pryc } : {}) } as Mriz });
 interface Lide { /** sklon počtu lidí */ kdo: (n: number) => string; cas: (n: number) => string; /** jeden políček */ kus: string; j: string; /** co je celá mřížka (výchozí „celá práce“) */ celek?: string; /** „víc …“ (výchozí lidí) */ koho?: string; /** co se změní (výchozí „Teď nastoupí …“) */ zmena?: string }
 
 /** r lidí za s dní, kolik dní (`lidi`) nebo kolik lidí (`dny`) potom. */
-function lideADny(r: number, s: number, nove: { lidi?: number; dny?: number }, o: Lide): Vysledek {
+export function lideADny(r: number, s: number, nove: { lidi?: number; dny?: number }, o: Lide): Vysledek {
   const P = r * s, R = nove.lidi ?? P / nove.dny!, S = nove.dny ?? P / nove.lidi!, hledaLidi = nove.dny !== undefined;
   const puvodni = mriz(r, s, o.kdo(r), o.cas(s)), hledani = hledaLidi ? mriz(1, S, `? ${o.koho ?? "lidí"}`, o.cas(S)) : mriz(R, 1, o.kdo(R), "?"), po = mriz(R, S, o.kdo(R), o.cas(S)), vic = hledaLidi ? S < s : R > r;
   return slozit({ jmena: [], sirka: 0 }, {
@@ -613,8 +616,8 @@ const vlakAChodec = (): Vysledek => {
   });
 };
 
-const delnici = (n: number) => sklon(n, "dělník", "dělníci", "dělníků"), kopaci = (n: number) => sklon(n, "kopáč", "kopáči", "kopáčů"), maliri = (n: number) => sklon(n, "malíř", "malíři", "malířů"), pracovnici = (n: number) => sklon(n, "člověk", "lidé", "lidí"), cerpadla = (n: number) => sklon(n, "čerpadlo", "čerpadla", "čerpadel"), turiste = (n: number) => sklon(n, "turista", "turisté", "turistů");
-const naDny = (kdo: (n: number) => string): Lide => ({ kdo, cas: dni, kus: "práce jednoho za den", j: "den" }), naHodiny = (kdo: (n: number) => string): Lide => ({ kdo, cas: hodin, kus: "práce jednoho za hodinu", j: "hodina" });
+export const delnici = (n: number) => sklon(n, "dělník", "dělníci", "dělníků"), kopaci = (n: number) => sklon(n, "kopáč", "kopáči", "kopáčů"), maliri = (n: number) => sklon(n, "malíř", "malíři", "malířů"), pracovnici = (n: number) => sklon(n, "člověk", "lidé", "lidí"), cerpadla = (n: number) => sklon(n, "čerpadlo", "čerpadla", "čerpadel"), turiste = (n: number) => sklon(n, "turista", "turisté", "turistů");
+export const naDny = (kdo: (n: number) => string): Lide => ({ kdo, cas: dni, kus: "práce jednoho za den", j: "den" }), naHodiny = (kdo: (n: number) => string): Lide => ({ kdo, cas: hodin, kus: "práce jednoho za hodinu", j: "hodina" });
 
 const vojaci = (n: number) => sklon(n, "voják", "vojáci", "vojáků"), kravy = (n: number) => sklon(n, "kráva", "krávy", "krav"), tkadleny = (n: number) => sklon(n, "tkadlena", "tkadleny", "tkadlen"), porce = (n: number) => sklon(n, "porce", "porce", "porcí");
 

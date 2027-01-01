@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import { examples } from "../src/data/examples";
 import { scenarUlohy } from "../src/lib/platno";
+import { SLOVNI_ROVNICE_IDS } from "../src/lib/platno/slovni-rovnice";
 import { platiRovnice } from "../src/lib/platno/rovnice";
 
 /**
@@ -9,7 +10,7 @@ import { platiRovnice } from "../src/lib/platno/rovnice";
  */
 const odhad = (t: string, s: number) => t.length * s * 0.58;
 const b = (t: string) => t.replace(/ /g, " ");
-const ulohy = examples.filter((e) => e.tema === "rovnice").map((e) => ({ e, s: scenarUlohy(e) })).filter((u) => u.s).map((u) => ({ e: u.e, s: u.s! }));
+const ulohy = examples.filter((e) => !SLOVNI_ROVNICE_IDS.includes(e.id) && e.tema === "rovnice").map((e) => ({ e, s: scenarUlohy(e) })).filter((u) => u.s).map((u) => ({ e: u.e, s: u.s! }));
 const reseni = (odpoved: string) => {
   const o = odpoved.replace(/\$|\s/g, "").replace(/^x=/, "").replace(/[−–]/g, "-").replace(",", ".");
   return o.includes("/") ? Number(o.split("/")[0]) / Number(o.split("/")[1]) : Number(o);

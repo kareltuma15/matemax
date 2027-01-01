@@ -8,9 +8,9 @@ import { CESTA, cz, dilku, jine, km, overeny, pocet, silnice, sklon, slozit, svo
  * řádků mapa–terén, věk a součty pásky s x, pod kterými vzniká rovnice. Úlohy jsou zapsané podle id (ULOHY dole).
  */
 type Popis = Omit<ZadaniScenare, "plan">;
-const dilky = (plan: Plan, z: Popis): Vysledek => slozit(plan, { ...z, obraz: z.obraz ?? obrazDilku });
-const N = (n: number, t?: string): Dil[] => Array.from({ length: n }, () => (t ? { t } : {}));
-const let_ = (n: number) => sklon(n, "rok", "roky", "let");
+export const dilky = (plan: Plan, z: Popis): Vysledek => slozit(plan, { ...z, obraz: z.obraz ?? obrazDilku });
+export const N = (n: number, t?: string): Dil[] => Array.from({ length: n }, () => (t ? { t } : {}));
+export const let_ = (n: number) => sklon(n, "rok", "roky", "let");
 
 // ── poměr ───────────────────────────────────────────────────────────────────
 interface Pomer {
@@ -179,7 +179,7 @@ function plan(M: number, obsah: boolean): Vysledek {
 // ── věk a pásky s x ─────────────────────────────────────────────────────────
 interface Posun { mladsi: string; /** 2. pád */ mladsiho: string; starsi: string; a: number; b: number; n: number; smer: 1 | -1 }
 /** Za kolik let (před kolika lety) je starší n-krát starší: rozdíl věků se nemění. */
-function vekPosun({ mladsi, mladsiho, starsi, a, b, n, smer }: Posun): Vysledek {
+export function vekPosun({ mladsi, mladsiho, starsi, a, b, n, smer }: Posun): Vysledek {
   const r = b - a, m = n - 1, x = r / m, v = Math.abs(x - a), kdy = smer > 0 ? "v té chvíli" : "tehdy";
   const ted: Stav = { rady: [[{ w: a / x, t: cz(a) }], [{ w: a / x, t: cz(a) }, { w: m, navic: true, t: `o ${r} víc` }]] }, s = (t: string): Stav => ({ rady: [N(1, t), N(n, t)] }), rozdil = { svorka: [1, n - 1] as [number, number] };
   return dilky({ jmena: [mladsi, starsi], sirka: Math.max(n, b / x) }, {
@@ -195,26 +195,27 @@ function vekPosun({ mladsi, mladsiho, starsi, a, b, n, smer }: Posun): Vysledek 
   });
 }
 
-interface Soucet { jmena: string[]; navic: number[]; S: number; j: string; coJeX: string; druhy: [string, string[]]; celkem: string; ptaSe: string; odpoved: string; pozor: string; fj?: (n: number) => string }
+interface Soucet { jmena: string[]; navic: number[]; S: number; j: string; coJeX: string; druhy: [string, string[]]; celkem: string; ptaSe: string; odpoved: string; pozor: string; fj?: (n: number) => string; uvod?: KrokDilku; /** víc políček: ostatní čísla neprozradit */ vice?: boolean }
 /** Nejmenší = x, ostatní o něco víc, známe součet. Ptáme se na nejmenší. */
-function soucet(u: Soucet): Vysledek {
+export function soucet(u: Soucet): Vysledek {
   const p = u.jmena.length, e = u.navic.reduce((a, b) => a + b, 0), zb = u.S - e, x = zb / p, w = (n: number) => Math.max(0.35, Math.min(1.3, n / x)), t = u.fj ?? ((n: number) => `${cz(n)} ${u.j}`);
   const rady = (c: string, pryc = false, kolik = p): Dil[][] => u.navic.map((n, r) => (r < kolik ? [{ t: c }, ...(n ? [{ w: w(n), t: p === 2 && w(n) > 0.5 ? `+ ${cz(n)}` : cz(n), navic: true, pryc }] : [])] : []));
   return dilky({ jmena: u.jmena, sirka: 1 + Math.max(...u.navic.map((n) => (n ? w(n) : 0))) }, {
-    nazev: "Dohromady a o kolik víc", kroky: [
+    nazev: "Dohromady a o kolik víc", viceOtazek: u.vice, kroky: [
+      ...(u.uvod ? [u.uvod] : []),
       { text: `To nejmenší označ x: ${u.coJeX}.`, stavy: [{ rady: rady("x", false, 1) }] },
       { text: u.druhy[0], otazka: ["Jak to zapíšeš?", u.druhy[1], "„O kolik víc“ znamená přičíst.", "„O kolik víc“ není „kolikrát víc“. Přičítá se."], stavy: [{ rady: rady("x") }] },
       { text: `${u.celkem} Škrtni všechno, co je navíc.`, stavy: [{ rady: rady("x"), celek: true, dole: { t: `${p}x + ${cz(e)} = ${cz(u.S)}` } }], pocet: pocet(`${cz(u.S)} − ${cz(e)}`, t(zb), { rady: rady("x", true) }, { rady: rady("x", true) }, `to je ${p}x`), radky: [] },
       { text: `Zbylo ${p} stejných dílků: ${p}x = ${cz(zb)}.`.replace("2 stejných dílků", "2 stejné dílky").replace("3 stejných dílků", "3 stejné dílky").replace("Zbylo 2", "Zbyly 2").replace("Zbylo 3", "Zbyly 3"), pocet: pocet(`${cz(zb)} : ${p}`, t(x), { rady: rady("x", true) }, { rady: rady(cz(x)), ptame: 0 }) },
     ],
-    ptaSe: u.ptaSe, odpoved: `${u.odpoved} ${t(x)}.`, zkouska: [{ vypocet: `${u.navic.map((n) => cz(x + n)).join(" + ")} = ${cz(u.S)}`, poznamka: "kontrola: dohromady" }],
+    ptaSe: u.ptaSe, odpoved: `${u.odpoved} ${t(x)}.`, zkouska: [{ vypocet: u.vice ? `${p} · ${cz(x)} + ${cz(e)} = ${cz(u.S)}` : `${u.navic.map((n) => cz(x + n)).join(" + ")} = ${cz(u.S)}`, poznamka: "kontrola: dohromady" }],
     rada: "Nejdřív odečti, co je navíc. Zbytek jsou stejné dílky.", pozor: u.pozor,
   });
 }
 
 interface Nasobky { jmena: string[]; d: number[]; S: number; prvni: string; otazka: [string, string[], string, string]; text: string; celkem: string; ptaSe: string; odpoved: string; pozor: string; t: (n: number) => string; rovnice: string }
 /** Řádky jsou násobky x, známe součet. Ptáme se na x. */
-function nasobky(u: Nasobky): Vysledek {
+export function nasobky(u: Nasobky): Vysledek {
   const m = u.d.reduce((a, b) => a + b, 0), x = u.S / m, rady = (c: string) => u.d.map((n) => N(n, c));
   return dilky({ jmena: u.jmena, sirka: Math.max(...u.d) }, {
     nazev: "Kolikrát víc a dohromady", kroky: [
