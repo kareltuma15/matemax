@@ -5,6 +5,7 @@
 import { supabaseAdmin } from "./supabase-admin";
 import { pragueDateStr } from "./date";
 import { sendPapirPotvrzeni, sendPapirPripominka, type PapirEmailOpts } from "./online-test-emails";
+import type { Doklad } from "./emaily/doklad";
 import { upozorniAdmina } from "./admin-push";
 import {
   MIN, ARCH_DRZET_H, archKeSmazani, archZUloziste, dalsiPokus, kdyHlidatZadani, minutPsani, pocetStranPdf, posledniStart, stavMistnosti, uzaverkaNahrani, vyhodnotOdpoved,
@@ -357,14 +358,14 @@ export async function smazOdeslaneArchy(ted = Date.now(), limit = 50): Promise<{
   return r;
 }
 
-/** Potvrzení přihlášky rodiči (po platbě nebo u zkoušky hned). Hlídá se přes confirm_sent_at. */
-export async function posliPotvrzeniPapir(enrollmentId: string): Promise<boolean> {
+/** Potvrzení přihlášky rodiči (po platbě i s dokladem, u zkoušky hned a bez něj). Hlídá se přes confirm_sent_at. */
+export async function posliPotvrzeniPapir(enrollmentId: string, doklad: Doklad | null = null): Promise<boolean> {
   if (!supabaseAdmin) return false;
   const { data: e } = await supabaseAdmin.from("online_test_enrollments").select("*").eq("id", enrollmentId).maybeSingle();
   if (!e || e.confirm_sent_at || !e.rodic_email) return false;
   const { data: s } = await supabaseAdmin.from("online_test_sessions").select("*").eq("id", e.session_id).maybeSingle();
   if (!jePapir(s as PapirTermin)) return false;
-  const ok = await sendPapirPotvrzeni(e.rodic_email, emailOpts(s as PapirTermin, e.osloveni ?? ""));
+  const ok = await sendPapirPotvrzeni(e.rodic_email, { ...emailOpts(s as PapirTermin, e.osloveni ?? ""), doklad });
   if (ok) await supabaseAdmin.from("online_test_enrollments").update({ confirm_sent_at: new Date().toISOString() }).eq("id", enrollmentId);
   return ok;
 }

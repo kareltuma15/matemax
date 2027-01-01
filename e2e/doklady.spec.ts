@@ -74,3 +74,16 @@ test("částky: koruny bez haléřů, haléře jen když jsou", () => {
   expect(bezMezer(castkaText(9900, "czk"))).toBe("99 Kč");
   expect(bezMezer(castkaText(9950, "czk"))).toBe("99,50 Kč");
 });
+
+test("online test: potvrzení zaplacené přihlášky má stejný doklad, generálka zdarma ne", async () => {
+  const { buildPapirPotvrzeni, buildEnrollmentConfirmation } = await import("../src/lib/online-test-emails");
+  const d = dokladZPlatby(platba({ amount_total: 19900 }), "Online test nanečisto, MateMax", charge("card"))!;
+  const o = { osloveni: "Eva", sessionId: "x", oknoOd: "2027-01-09T09:00:00Z", oknoDo: "2027-01-09T19:00:00Z", posledniStart: "2027-01-09T17:20:00Z" };
+  for (const e of [buildPapirPotvrzeni({ ...o, doklad: d }), buildEnrollmentConfirmation({ jmeno: "Eva", title: "Test", scheduledAt: o.oknoOd, sessionId: "x", doklad: d })]) {
+    const html = bezMezer(e.html);
+    for (const x of ["Doklad o zaplacení", "Online test nanečisto, MateMax", "199 Kč", "MM-7K2F9ABC", PRODAVAJICI, "Stáhnout účtenku ze Stripe"]) expect(html).toContain(x);
+    expect(html).not.toMatch(/undefined|NaN/);
+  }
+  expect(buildPapirPotvrzeni(o).html).not.toContain("Doklad o zaplacení");
+  expect(buildPapirPotvrzeni({ ...o, zkouska: true, doklad: d }).html).not.toContain("Doklad o zaplacení");
+});
