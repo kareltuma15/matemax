@@ -13,6 +13,8 @@ export interface Dil { t?: string; w?: number; navic?: boolean; pryc?: boolean }
 export interface Stav {
   /** Řádky pod sebou, pořadí jako `jmena` v plánu. */
   rady: Dil[][];
+  /** Jiné popisky řádků v tomto kroku (výchozí jsou v plánu). */
+  jmena?: string[];
   /** Popis pod plátnem: výpočet, „?“ nebo výsledek. */
   dole?: { t: string; barva?: Barva };
   /** Modrý rám kolem všeho (dohromady). */
@@ -35,14 +37,14 @@ const n1 = (x: number) => Number(x.toFixed(1));
 /** Obrázek stavu; `z` je stav předtím (podle něj se pozná, co je nové). */
 export function obrazDilku(plan: Plan, s: Stav, z?: Stav): Snimek {
   return (merit: Merit) => {
-    const kraj = 10 + Math.max(...plan.jmena.map((j) => merit(j, 17))) + 14;
+    const kraj = 10 + Math.max(...plan.jmena.map((j) => merit(j, 17)), ...(s.jmena ?? []).map((j) => merit(j, 17))) + 14;
     const konec = plan.konce ? Math.max(...plan.konce.map((k) => merit(k, 17))) + 8 : 0;
     const U = Math.min(118, (SIRKA - 10 - kraj - konec) / plan.sirka), vyska = NAHORE + plan.jmena.length * ROZTEC + 34;
     const y = (r: number) => NAHORE + r * ROZTEC;
     let o = "", nove = 0;
     const zacatky = s.rady.map((rada) => { let x = kraj; return rada.map((d) => { const a = x; x += (d.w ?? 1) * U; return [a, x - 5] as [number, number]; }); });
     const nejdelsi = Math.max(kraj, ...zacatky.map((r) => (r.length ? r[r.length - 1][1] : kraj)));
-    plan.jmena.forEach((j, r) => { o += text(10, y(r) + 26, j, { s: 17, kotva: "start" }); });
+    (s.jmena ?? plan.jmena).forEach((j, r) => { o += text(10, y(r) + 26, j, { s: 17, kotva: "start" }); });
     s.rady.forEach((rada, r) => {
       rada.forEach((d, i) => {
         const [a, b] = zacatky[r][i], pred = z?.rady[r]?.[i];
@@ -128,7 +130,7 @@ export function sestavDilky(u: ZadaniScenare): Scenar {
   const kroky: KrokPlatna[] = [];
   let posledni: Stav = prazdny;
   const druh = (i: number): KrokPlatna["druh"] => (i === 0 ? "kam" : i === 1 ? "krok" : "postup");
-  const bezPopisu = (s: Stav): Stav => ({ rady: s.rady, celek: s.celek, ...(s.pod ? { pod: s.pod } : {}), ...(s.scena ? { scena: s.scena } : {}) });
+  const bezPopisu = (s: Stav): Stav => ({ rady: s.rady, celek: s.celek, ...(s.jmena ? { jmena: s.jmena } : {}), ...(s.pod ? { pod: s.pod } : {}), ...(s.scena ? { scena: s.scena } : {}) });
   /** Pro porovnání, co je nové: popis se ukáže vždy znovu, dílky jen jednou. */
   const snimky = (stavy: Stav[]) => stavy.map((s) => { const z = posledni; posledni = s; return obraz(u.plan, s, z); });
 

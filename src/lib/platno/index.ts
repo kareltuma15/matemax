@@ -9,6 +9,8 @@ import { scenarSlovnichZlomku } from "./slovni-zlomky";
 import { scenarUprav } from "./upravy";
 import { scenarProcent } from "./procenta";
 import { scenarPohybuAPrace } from "./pohyb-prace";
+import { scenarPomeruAVeku } from "./pomer-vek";
+import { scenarSlovnichRovnic } from "./slovni-rovnice";
 
 export type { Scenar, KrokPlatna, Merit, RadekPlatna } from "./typy";
 export { poradiMoznosti } from "./typy";
@@ -20,9 +22,15 @@ const JE_MOCNINA = /\^|\\sqrt|√|[²³⁴⁵]/;
 export function scenarUlohy(ex: Pick<DBExample, "id" | "tema" | "zadani" | "moznosti" | "image" | "odpoved">): Scenar | null {
   if (ex.tema === "p5_slovni") return scenarSlovniDilky(ex.id);
   if (ex.tema === "vyrazy" && ex.moznosti?.length && !ex.image) return scenarUprav(ex.zadani, ex.odpoved, true);
+  // rovnice ze slovního zadání a peníze; u nabídky odpovědí žák místo psaní vybírá
+  if ((ex.tema === "slovni_ulohy" || ex.tema === "rovnice") && !ex.image) {
+    const s = scenarSlovnichRovnic(ex.id, ex.odpoved);
+    if (s) return ex.moznosti?.length ? { ...s, kroky: s.kroky.map((k) => ({ ...k, text: k.text.replace("výsledek napiš do políčka", "vyber správnou odpověď") })) } : s;
+  }
+  // slovní úlohy mají i plátno pro víc výsledků: dovede k prvnímu a ostatní neprozradí
+  if (ex.tema === "slovni_ulohy" && !ex.moznosti?.length && !ex.image) return (ex.odpoved.includes(";") ? null : scenarProcent(ex.id, ex.odpoved)) ?? scenarPohybuAPrace(ex.id, ex.odpoved) ?? scenarPomeruAVeku(ex.id, ex.odpoved);
   // víc výsledků („40 ; 15 ; 10“): automatické plátno počítá s jedním číslem a vypsalo by i odpovědi na další otázky
   if (ex.moznosti?.length || ex.image || ex.odpoved.includes(";")) return null;
-  if (ex.tema === "slovni_ulohy") return scenarProcent(ex.id, ex.odpoved) ?? scenarPohybuAPrace(ex.id, ex.odpoved);
   if (ex.tema === "p5_pocitani") return scenarPoradiOperaci(ex.zadani);
   if (ex.tema === "rovnice") return scenarRovnice(ex.zadani, ex.odpoved);
   if (ex.tema === "vyrazy") return scenarVypoctu(ex.zadani, ex.odpoved) ?? scenarUprav(ex.zadani, ex.odpoved);
