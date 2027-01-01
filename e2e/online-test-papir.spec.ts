@@ -134,6 +134,13 @@ async function bezVodorovnehoPosunu(page: Page) {
   }
 }
 
+test("e-mail ke zkoušce: do kdy, zdarma a bez slibu hodnocení", () => {
+  const mail = buildPapirPotvrzeni({ osloveni: "Eva", sessionId: "x", oknoOd: "2027-01-02T11:00:00Z", oknoDo: "2027-01-08T19:00:00Z", posledniStart: "2027-01-08T17:35:00Z", zkouska: true });
+  expect(mail.html).toContain("kdykoli do");
+  expect(mail.html).toContain("Zkouška se nehodnotí");
+  expect(mail.html).not.toContain("se ten den píše");
+});
+
 test("místnost: otevřené okno → Začít s potvrzením → tisk se zadáním a archem", async ({ page, context }) => {
   await falesnaRelace(context);
   let faze: PapirRoomData["faze"] = "otevreno";

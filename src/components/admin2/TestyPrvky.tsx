@@ -3,8 +3,8 @@
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useToast } from "./Toast";
-import { CENA_ONLINE, FOTKY_MINUT, PSANI_MINUT, TISK_MINUT, chybaTerminu, posledniZacatek, type NovyTermin } from "@/lib/admin2/testy-termin";
-import { nastavWeb, posliArch, smazTermin, stahniZadani, zalozTermin, zkontrolujSpojeni, type Vysledek } from "@/app/(admin)/admin/novy/testy/akce";
+import { CENA_ONLINE, FOTKY_MINUT, ODKAZ_ZKOUSKY, PSANI_MINUT, TISK_MINUT, ZKOUSKA_KONEC, chybaTerminu, chybaZkousky, posledniZacatek, type NovyTermin } from "@/lib/admin2/testy-termin";
+import { nastavWeb, otevriZkousku, posliArch, smazTermin, stahniZadani, zalozTermin, zkontrolujSpojeni, type Vysledek } from "@/app/(admin)/admin/novy/testy/akce";
 
 function useAkce() {
   const toast = useToast();
@@ -68,6 +68,40 @@ export function NovyTerminTestu({ den, dnes, popisek, hlavni = true }: { den: st
           </div>
         </>
       )}
+    </>
+  );
+}
+
+/** Generálka: otevřít do zvoleného dne, nebo u běžící změnit konec a zkopírovat odkaz pro děti. */
+export function Zkouska({ den, dnes, bezi }: { den: string; dnes: string; bezi: boolean }) {
+  const [upravuji, setUpravuji] = useState(false);
+  const [d, setD] = useState(den);
+  const [chyba, setChyba] = useState<string | null>(null);
+  const toast = useToast();
+  const { pracuji, proved } = useAkce();
+  const odesli = () => {
+    const ch = chybaZkousky(d, Date.now());
+    if (ch) { setChyba(ch); return; }
+    proved(() => otevriZkousku(d), (v) => { if (v.ok) setUpravuji(false); else setChyba(v.zprava); });
+  };
+  return (
+    <>
+      {bezi && (
+        <>
+          <div className="a2-bublina" style={{ fontFamily: "ui-monospace, monospace", fontSize: 12, wordBreak: "break-all" }} data-testid="a2-zkouska-odkaz">{ODKAZ_ZKOUSKY}</div>
+          <span className="a2-s">Dítě se nejdřív přihlásí do MateMaxu a pak otevře tenhle odkaz. Ukáže se mu zkouška pro jeho třídu.</span>
+        </>
+      )}
+      {(!bezi || upravuji) && (
+        <label className="a2-pole">Otevřená do (konec ve {ZKOUSKA_KONEC})<input type="date" value={d} min={dnes} onChange={(e) => { setD(e.target.value); setChyba(null); }} data-testid="a2-zkouska-den" /></label>
+      )}
+      {chyba && <span role="alert" style={{ color: "var(--a-spatne)", fontWeight: 700, fontSize: 14 }}>{chyba}</span>}
+      <div className="a2-tlacitka">
+        {bezi && !upravuji && <button type="button" className="a2-btn" onClick={async () => { try { await navigator.clipboard.writeText(ODKAZ_ZKOUSKY); toast({ text: "Odkaz je zkopírovaný." }); } catch { toast({ text: "Zkopíruj odkaz ručně z rámečku." }); } }} data-testid="a2-zkouska-kopie">Zkopírovat odkaz</button>}
+        {bezi && !upravuji && <button type="button" className="a2-btn a2-sek" onClick={() => setUpravuji(true)} data-testid="a2-zkouska-zmenit">Změnit konec</button>}
+        {(!bezi || upravuji) && <button type="button" className={`a2-btn${bezi ? "" : " a2-sek"}`} disabled={pracuji} onClick={odesli} data-testid="a2-zkouska-otevrit">{pracuji ? "Otevírám…" : bezi ? "Uložit konec" : "Otevřít zkoušku"}</button>}
+        {upravuji && <button type="button" className="a2-btn a2-sek" onClick={() => { setUpravuji(false); setChyba(null); }}>Zrušit</button>}
+      </div>
     </>
   );
 }

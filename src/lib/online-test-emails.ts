@@ -214,7 +214,7 @@ const fmtDen = (iso: string) => new Date(iso).toLocaleDateString("cs-CZ", { week
 
 function papirPrubeh(o: PapirEmailOpts): string {
   return box("#F8FAFF", "#e2e8f0", "#0D1B3E",
-    `<strong>Kdy:</strong> ${esc(fmtDen(o.oknoOd))}, začít jde kdykoli od ${esc(fmtTime(o.oknoOd))} do ${esc(fmtTime(o.posledniStart))}<br>` +
+    `<strong>Kdy:</strong> ${o.zkouska ? `kdykoli do ${esc(fmtDen(o.posledniStart))} ${esc(fmtTime(o.posledniStart))}` : `${esc(fmtDen(o.oknoOd))}, začít jde kdykoli od ${esc(fmtTime(o.oknoOd))} do ${esc(fmtTime(o.posledniStart))}`}<br>` +
     `<strong>Jak:</strong> po kliknutí na Začít se ukáže zadání a záznamový arch. 15 minut na tisk, 70 minut psaní na papír, pak 15 minut na vyfocení archu.`) +
     p("<strong>Připravte:</strong> tiskárnu, propisku, tužku, rýsovací potřeby (pravítko, kružítko) a mobil na vyfocení archu. Test píše dítě samo.");
 }
@@ -224,10 +224,10 @@ export function buildPapirPotvrzeni(o: PapirEmailOpts): BuiltEmail {
     badge: o.zkouska ? "Zkouška online testu" : "Přihláška potvrzena",
     heading: "Online test nanečisto",
     bodyHtml:
-      p(`Dobrý den, přihláška pro <strong>${esc(o.osloveni)}</strong> na online test nanečisto je ${o.zkouska ? "hotová" : "zaplacená"}. Je to stejný test, jaký se ten den píše na gymnáziu v Týně nad Vltavou.`) +
+      p(`Dobrý den, přihláška pro <strong>${esc(o.osloveni)}</strong> na online test nanečisto je ${o.zkouska ? "hotová. Je to zkouška na testu ze 14. 11., aby bylo jisté, že všechno funguje. Je zdarma." : "zaplacená. Je to stejný test, jaký se ten den píše na gymnáziu v Týně nad Vltavou."}`) +
       papirPrubeh(o) +
       p("Zadání ani arch předem neuvidíte, ukážou se až po kliknutí na Začít. Doporučujeme si do mobilu předem připravit skenovací aplikaci (Google Disk, Adobe Scan, v iPhonu Poznámky → Skenovat dokumenty).") +
-      p(`Test opraví Karel a hodnocení přijde na tento e-mail do ${hodnoceniDo(o.oknoDo)}`),
+      p(o.zkouska ? "Zkouška se nehodnotí. Napište prosím Karlovi, co nešlo nebo nebylo jasné." : `Test opraví Karel a hodnocení přijde na tento e-mail do ${hodnoceniDo(o.oknoDo)}`),
     ctaHref: `${APP_URL}/test/${o.sessionId}`,
     ctaLabel: "Otevřít testovou místnost",
   });

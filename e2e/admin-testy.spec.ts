@@ -47,6 +47,27 @@ test("Testy: formulář hlídá krátké okno, ukázání na webu se ptá, star�
   await expect(page.getByTestId("a2-test-potvrzeni")).toHaveCount(0);
 });
 
+test("Generálka: otevřená ukáže odkaz a obě třídy, konec jde změnit, minulý den odmítne", async ({ page, context }) => {
+  test.slow();
+  await prihlas(context);
+  await page.goto("/admin/novy/testy");
+  const g = page.getByTestId("a2-zkouska");
+  await expect(g).toContainText("otevřená", { timeout: 30_000 });
+  await expect(g.getByTestId("a2-zkouska-odkaz")).toContainText("/testy-nanecisto?zkouska=1");
+  await expect(g.getByTestId("a2-zkouska-trida")).toHaveCount(2);
+  // Zkouška se nemíchá mezi ostré termíny a nejde pustit na web
+  await expect(page.getByTestId("a2-test")).toHaveCount(2);
+  await expect(async () => {
+    if (!(await g.getByTestId("a2-zkouska-den").isVisible())) await g.getByTestId("a2-zkouska-zmenit").click();
+    await g.getByTestId("a2-zkouska-den").fill("2026-01-01");
+    await g.getByTestId("a2-zkouska-otevrit").click();
+    await expect(g.getByRole("alert")).toContainText("nestihne", { timeout: 3_000 });
+  }).toPass({ timeout: 30_000 });
+  await g.getByTestId("a2-zkouska-den").fill(new Date(Date.now() + 3 * 86_400_000).toISOString().slice(0, 10));
+  await g.getByTestId("a2-zkouska-otevrit").click();
+  await expect(page.getByTestId("a2-toast")).toContainText("Ukázka");
+});
+
 test("Detail termínu: stavy archů a režim sdílení bez jmen a e-mailů", async ({ page, context }) => {
   test.slow();
   await prihlas(context);

@@ -7,7 +7,7 @@ import { zapisAudit } from "@/lib/admin-audit";
 import { vyzadujAdmina } from "@/lib/admin2/auth";
 import { kontext } from "@/lib/admin2/data";
 import { radekTerminu } from "@/lib/admin2/testy";
-import { chybaTerminu, type NovyTermin } from "@/lib/admin2/testy-termin";
+import { ZKOUSKA_KONEC, chybaTerminu, chybaZkousky, prahaNaIso, radekZkousky, type NovyTermin } from "@/lib/admin2/testy-termin";
 import { kontrolyZkousky, posliVysledek, stahniDefinici, type PapirTermin } from "@/lib/online-test-papir-server";
 import { pragueDateStr } from "@/lib/date";
 
@@ -42,6 +42,36 @@ export async function zalozTermin(n: NovyTermin): Promise<Vysledek> {
   await zapisAudit({ adminId: admin.id, akce: "test_zmenen", detail: { co: "zalozen", den: novy.den, tridy, cena: novy.cena } });
   refresh();
   return ano("Založeno. Na webu zatím není vidět.");
+}
+
+/**
+ * Otevře generálku pro obě třídy do zvoleného dne 20:00 a hned stáhne zadání. Když už zkouška běží, jen změní konec.
+ * Zakládá nové skryté termíny, aby v nich nezůstaly přihlášky a archy z minulé zkoušky.
+ */
+export async function otevriZkousku(den: string): Promise<Vysledek> {
+  const admin = await vyzadujAdmina();
+  const ted = Date.now(), chyba = chybaZkousky(String(den), ted);
+  if (chyba) return ne(chyba);
+  if ((await kontext()).demo) return UKAZKA;
+  if (!supabaseAdmin) return ne("Chybí připojení k databázi.");
+  const { data: bezi, error: e1 } = await supabaseAdmin.from("online_test_sessions").select("id, trida").eq("vysledky_zkouska", true).gte("okno_do", new Date(ted).toISOString());
+  if (e1) return ne(`Nepovedlo se: ${e1.message}`);
+  if (bezi?.length) {
+    const { error } = await supabaseAdmin.from("online_test_sessions").update({ okno_do: prahaNaIso(den, ZKOUSKA_KONEC) }).in("id", bezi.map((b) => b.id));
+    if (error) return ne(`Nepovedlo se: ${error.message}`);
+  }
+  const chybi = ([5, 9] as const).filter((t) => !bezi?.some((b) => b.trida === t));
+  let bezZadani = 0;
+  if (chybi.length) {
+    const { data: nove, error } = await supabaseAdmin.from("online_test_sessions").insert(chybi.map((t) => radekZkousky(den, t, ted))).select("*");
+    if (error) return ne(`Nepovedlo se: ${error.message}`);
+    const stazeno = await Promise.all(((nove ?? []) as PapirTermin[]).map((s) => stahniDefinici(s).catch(() => ({ ok: false }))));
+    bezZadani = stazeno.filter((r) => !r.ok).length;
+  }
+  await zapisAudit({ adminId: admin.id, akce: "test_zmenen", detail: { co: "zkouska_otevrena", do: den, zalozeno: chybi.length } });
+  refresh();
+  if (bezZadani) return ano("Zkouška je otevřená, ale zadání se nestáhlo. Appka to zkusí znovu do 5 minut.");
+  return ano(chybi.length ? "Zkouška je otevřená a zadání stažené." : "Konec zkoušky je změněný.");
 }
 
 /** Ukáže nebo skryje termín na webu. Ukázáním se otevřou přihlášky a platby. */
