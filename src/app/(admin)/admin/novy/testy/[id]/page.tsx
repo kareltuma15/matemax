@@ -26,11 +26,11 @@ export default async function DetailTestu({ params }: { params: Promise<{ id: st
   const [t] = await nactiTerminy(k, id);
   if (!t) notFound();
   return (
-    <Stranka sekce="testy" titulek={denTestu(t.od)} drobky={[{ nazev: "Testy", href: "/admin/novy/testy" }]}>
+    <Stranka sekce="testy" titulek={t.zkouska ? `Zkouška, ${t.trida}. třída` : denTestu(t.od)} drobky={[{ nazev: "Testy", href: "/admin/novy/testy" }]}>
       {t.bezi && <Obnovuj />}
       <section className="a2-karta" style={{ gap: 10 }} data-testid="a2-test-detail">
         <span className="a2-radek a2-mezi" style={{ flexWrap: "nowrap", alignItems: "flex-start" }}><b className="a2-t" style={{ fontSize: 18 }}>{t.nazev}</b><span className={`a2-stitek ${t.naWebu ? "ok" : t.probehl ? "seda" : "pozor"}`}>{t.naWebu ? "na webu" : "skrytý"}</span></span>
-        <span className="a2-s" style={{ fontSize: 14 }}>{t.posledniStart && t.do ? `Začít jde ${hodina(t.od)} až ${hodina(t.posledniStart)}, psaní končí nejpozději v ${hodina(t.do)}. ` : ""}{t.cena}{"\u00a0"}Kč.{t.probehl ? "" : ` ${vetaZadani(t)}`}</span>
+        <span className="a2-s" style={{ fontSize: 14 }}>{t.zkouska && t.posledniStart ? `Začít jde do: ${denTestu(t.posledniStart)} ${hodina(t.posledniStart)}. ` : t.posledniStart && t.do ? `Začít jde ${hodina(t.od)} až ${hodina(t.posledniStart)}, psaní končí nejpozději v ${hodina(t.do)}. ` : ""}{t.cena}{"\u00a0"}Kč.{t.probehl ? "" : ` ${t.zkouska && !t.zadani ? "Zadání a arch zatím chybí." : vetaZadani(t)}`}</span>
         <AkceTerminu id={t.id} naWebu={t.naWebu} probehl={t.probehl} papir={t.papir} zkouska={t.zkouska} zadani={t.zadani} lzeSmazat={!t.naWebu && !t.pocty.zaplaceno && !t.pocty.nezaplaceno} veta={vetaZadani({ ...t, naWebu: true })} />
       </section>
       <div className="a2-kpi">
