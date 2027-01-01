@@ -5,8 +5,9 @@
 import { supabaseAdmin } from "./supabase-admin";
 import { pragueDateStr } from "./date";
 import { sendPapirPotvrzeni, sendPapirPripominka, type PapirEmailOpts } from "./online-test-emails";
+import { upozorniAdmina } from "./admin-push";
 import {
-  MIN, ARCH_DRZET_H, archKeSmazani, dalsiPokus, minutPsani, posledniStart, stavMistnosti, vyhodnotOdpoved,
+  MIN, ARCH_DRZET_H, archKeSmazani, archZUloziste, dalsiPokus, kdyHlidatZadani, minutPsani, pocetStranPdf, posledniStart, stavMistnosti, uzaverkaNahrani, vyhodnotOdpoved,
   type ArchSoubor, type CasyTerminu, type VysledekProVyhodnoceni,
 } from "./online-test-papir";
 
@@ -150,6 +151,89 @@ export async function stahniChybejiciDefinice(ted = new Date()): Promise<{ staze
     else chyby++;
   }
   return { stazeno, chyby, neniPripraveno };
+}
+
+/** Stejné upozornění pošle Karlovi jen jednou (klíče už poslaných jsou v admin_nastaveni). */
+async function upozorniJednou(klicUpozorneni: string, titulek: string, text: string, url: string): Promise<boolean> {
+  if (!supabaseAdmin) return false;
+  const { data, error } = await supabaseAdmin.from("admin_nastaveni").select("hodnota").eq("klic", "online_test_hlidani").maybeSingle();
+  if (error) throw new Error(error.message);
+  const poslano = ((data?.hodnota as { poslano?: unknown } | null)?.poslano ?? []) as string[];
+  if (poslano.includes(klicUpozorneni)) return false;
+  // Nejdřív zapsat, pak poslat: při chybě zápisu by jinak upozornění chodilo každých 5 minut
+  const { error: e } = await supabaseAdmin.from("admin_nastaveni")
+    .upsert({ klic: "online_test_hlidani", hodnota: { poslano: [...poslano, klicUpozorneni].slice(-100) }, upraveno_at: new Date().toISOString() });
+  if (e) throw new Error(e.message);
+  await upozorniAdmina("online_test", titulek, text, url);
+  return true;
+}
+
+/** Den před testem od 15:00 a v den testu od 8:00: Vyhodnocení ještě neuvolnilo zadání termínu, který je na webu. */
+export async function hlidejZadani(ted = new Date(), upozorni = upozorniJednou): Promise<number> {
+  if (!supabaseAdmin) return 0;
+  const { data, error } = await supabaseAdmin.from("online_test_sessions").select("*")
+    .not("vysledky_g", "is", null).eq("vysledky_zkouska", false).eq("is_published", true).is("zadani_pdf_url", null).gte("okno_do", ted.toISOString());
+  if (error) throw new Error(error.message);
+  let n = 0;
+  for (const s of ((data ?? []) as PapirTermin[]).filter(jePapir)) {
+    const kdy = kdyHlidatZadani(ted, s.scheduled_at);
+    if (!kdy) continue;
+    const poslano = await upozorni(`zadani:${s.id}:${kdy}`, `Chybí zadání online testu, ${s.trida === 5 ? 5 : 9}. třída`,
+      `${kdy === "rano" ? "Test je dnes" : "Test je zítra"}. Uvolni zadání ve Vyhodnocení testů, MateMax si ho pak do 5 minut stáhne sám.`, `/admin/novy/testy/${s.id}`);
+    if (poslano) n++;
+  }
+  return n;
+}
+
+/**
+ * Pojistka po uzávěrce fotek (test 9. 1.: 20:15): kdo fotky nahrál, ale neklepnul na Odeslat, tomu je appka zařadí k odeslání sama.
+ * Kdo začal a nenahrál nic, na toho Karla jednou upozorní. Běží v cronu každých 5 minut, dva dny zpětně.
+ */
+export async function dohledejNeodeslane(ted = Date.now(), upozorni = upozorniJednou): Promise<{ odeslano: number; bezFotek: number; chyby: number }> {
+  const r = { odeslano: 0, bezFotek: 0, chyby: 0 };
+  if (!supabaseAdmin) return r;
+  const { data: terminy, error } = await supabaseAdmin.from("online_test_sessions").select("*").not("vysledky_g", "is", null)
+    .gte("okno_do", new Date(ted - 48 * 60 * MIN).toISOString()).lte("okno_do", new Date(ted).toISOString());
+  if (error) throw new Error(error.message);
+  for (const s of ((terminy ?? []) as PapirTermin[]).filter(jePapir)) {
+    // Dvě minuty navíc: strana, která se začala nahrávat těsně před koncem, ještě doběhne
+    if (ted <= uzaverkaNahrani(casyTerminu(s)) + 2 * MIN) continue;
+    const { data: prihlasky, error: e1 } = await supabaseAdmin.from("online_test_enrollments").select("id").eq("session_id", s.id).eq("payment_status", "paid").limit(1000);
+    if (e1) { r.chyby++; continue; }
+    const ids = (prihlasky ?? []).map((p) => p.id as string);
+    let bez = 0, doslo = 0;
+    for (let i = 0; i < ids.length; i += 100) {
+      const { data: rozepsane, error: e2 } = await supabaseAdmin.from("online_test_submissions").select("id")
+        .in("enrollment_id", ids.slice(i, i + 100)).not("zacatek_at", "is", null).is("submitted_at", null);
+      if (e2) { r.chyby++; continue; }
+      for (const { id } of (rozepsane ?? []) as { id: string }[]) {
+        const uloziste = supabaseAdmin.storage.from(BUCKET_ARCH);
+        const { data: obsah, error: e3 } = await uloziste.list(id, { limit: 200 });
+        if (e3) { r.chyby++; continue; }
+        const { soubory, nahrano } = archZUloziste(id, (obsah ?? []).map((o) => ({ nazev: o.name, velikost: Number((o.metadata as { size?: number } | null)?.size ?? 0) })));
+        if (!soubory.length || !nahrano) { bez++; continue; }
+        for (const f of soubory) {
+          if (f.typ !== "application/pdf") continue;
+          const { data: pdf } = await uloziste.download(f.cesta);
+          if (pdf) f.stran = pocetStranPdf(new TextDecoder("latin1").decode(await pdf.arrayBuffer()));
+        }
+        // Podmínka submitted_at = null hlídá, aby se nepřepsalo odevzdání, které mezitím přišlo od dítěte
+        const { data: zapsano, error: e4 } = await supabaseAdmin.from("online_test_submissions").update({
+          arch_soubory: soubory, photo_urls: soubory.map((f) => f.cesta), submitted_at: new Date(nahrano).toISOString(), status: "submitted",
+          vysledky_stav: "ceka", vysledky_pokusy: 0, vysledky_chyba: null, vysledky_dalsi_pokus: new Date(ted).toISOString(),
+        }).eq("id", id).is("submitted_at", null).select("id");
+        if (e4) { r.chyby++; continue; }
+        if (!zapsano?.length) continue;
+        // Samotné předání Vyhodnocení dělá hned potom odesliCekajici, i s opakováním
+        doslo++; r.odeslano++;
+      }
+    }
+    r.bezFotek += bez;
+    const co = s.vysledky_zkouska ? "Zkouška online testu" : "Online test", tr = `${s.trida === 5 ? 5 : 9}. třída`, url = `/admin/novy/testy/${s.id}`;
+    if (doslo) await upozorni(`doslano:${s.id}:${ted}`, `${co}, ${tr}: archy odeslané za děti`, `Nahrané fotky bez klepnutí na Odeslat: ${doslo}. Appka je předává Vyhodnocení, zkontroluj počet stran.`, url);
+    if (bez) await upozorni(`bezfotek:${s.id}`, `${co}, ${tr}: chybí fotky archu`, `Test začali, ale arch nenahráli: ${bez}. V detailu termínu najdeš e-mail rodiče.`, url);
+  }
+  return r;
 }
 
 /** Krátkodobý odkaz na PDF z neveřejného úložiště. */

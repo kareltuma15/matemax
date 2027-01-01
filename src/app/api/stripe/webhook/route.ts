@@ -5,7 +5,8 @@ import { sendEnrollmentConfirmation } from "@/lib/online-test-emails";
 import { jePapir, posliPotvrzeniPapir, type PapirTermin } from "@/lib/online-test-papir-server";
 import { PAS_DO, PAS_DO_TEXT, pasPlati } from "@/lib/pas";
 import type Stripe from "stripe";
-import { posliEmail, premiumAktivni, platbaSeNepovedla } from "@/lib/emaily/rodice";
+import { obnoveniPremium, posliEmail, posliKarlovi, premiumAktivni, platbaSeNepovedla } from "@/lib/emaily/rodice";
+import { cisloZId, dokladZFaktury, dokladZPlatby } from "@/lib/emaily/doklad";
 import { dokonciWebhook, prijmiWebhook } from "@/lib/zpravy-log";
 import { zapisChybu } from "@/lib/system-log";
 import { upozorniAdmina } from "@/lib/admin-push";
@@ -130,6 +131,26 @@ async function kdoKoupil(userId: string | null): Promise<{ kdo: string; url: str
   }
 }
 
+/** Účtenka a čas platby kartou u jednorázové platby. Když Stripe neodpoví, doklad odejde bez odkazu na účtenku. */
+async function platbaZeStripe(session: Stripe.Checkout.Session): Promise<Stripe.Charge | null> {
+  if (typeof session.payment_intent !== "string") return null;
+  try {
+    const pi = await stripe.paymentIntents.retrieve(session.payment_intent, { expand: ["latest_charge"] });
+    return pi.latest_charge && typeof pi.latest_charge === "object" ? pi.latest_charge : null;
+  } catch (err) {
+    console.error("webhook: načtení účtenky selhalo", session.id, err);
+    return null;
+  }
+}
+
+/** Byla poslední platba zákazníka kartou? Když to Stripe nepotvrdí, doklad kartu netvrdí. */
+async function platilKartou(customer: unknown): Promise<boolean> {
+  if (typeof customer !== "string") return false;
+  try {
+    return (await stripe.charges.list({ customer, limit: 1 })).data[0]?.payment_method_details?.type === "card";
+  } catch { return false; }
+}
+
 /** Pas do přijímaček po zaplacení. Selhání zápisu shodí webhook (Stripe zopakuje); e-mail a upozornění jsou vedlejší. */
 async function aktivujPas(session: Stripe.Checkout.Session) {
   const customerId = session.customer as string | null;
@@ -154,8 +175,10 @@ async function aktivujPas(session: Stripe.Checkout.Session) {
   }
   await supabaseAdmin.from("analytics_events").insert({ user_id: userId, event_name: "pas_zaplacen", properties: { castka: session.amount_total, mena: session.currency, platba: session.id } });
   const komu = session.customer_details?.email ?? session.customer_email;
-  if (komu) await posliEmail(komu, premiumAktivni(PAS_DO_TEXT), "premium", {}, { userId }).catch(() => false);
+  const doklad = dokladZPlatby(session, "Pas do přijímaček, MateMax", await platbaZeStripe(session));
+  const potvrzeni = komu ? await posliEmail(komu, premiumAktivni(PAS_DO_TEXT, doklad, !!sub), "premium", {}, { userId }).catch(() => false) : null;
   const k = await kdoKoupil(userId);
+  await posliKarlovi({ kdo: k.kdo, email: komu ?? null, co: "Pas do přijímaček", plati: PAS_DO_TEXT, castka: session.amount_total ?? 0, mena: session.currency ?? "czk", kdy: doklad?.kdy ?? session.created * 1000, cislo: doklad?.cislo ?? null, potvrzeni, url: k.url });
   await upozorniAdmina("platba", `Pas ${Math.round((session.amount_total ?? 0) / 100)} Kč: ${k.kdo}`, `Koupen Pas do přijímaček, Premium do ${PAS_DO_TEXT}.`, k.url);
 }
 
@@ -191,7 +214,14 @@ export async function POST(req: Request) {
       case "invoice.paid": {
         const inv = event.data.object as Stripe.Invoice;
         const uid = inv.customer ? await findUserId(inv.customer as string).catch(() => null) : null;
-        await zapisZaplacenouFakturu(supabaseAdmin, { userId: uid, faktura: inv.id ?? null, castka: inv.amount_paid, mena: inv.currency, duvod: inv.billing_reason ?? null });
+        const nova = await zapisZaplacenouFakturu(supabaseAdmin, { userId: uid, faktura: inv.id ?? null, castka: inv.amount_paid, mena: inv.currency, duvod: inv.billing_reason ?? null });
+        // Doklad za každé obnovení. První platbu potvrzuje checkout.session.completed, tady by přišla podruhé.
+        const doklad = nova && inv.billing_reason === "subscription_cycle" ? dokladZFaktury(inv, await platilKartou(inv.customer)) : null;
+        if (doklad) {
+          const potvrzeni = inv.customer_email ? await posliEmail(inv.customer_email, obnoveniPremium(doklad), "obnoveni", {}, { userId: uid }).catch(() => false) : null;
+          const k = await kdoKoupil(uid);
+          await posliKarlovi({ kdo: k.kdo, email: inv.customer_email, co: "Měsíční Premium", obnoveni: true, castka: doklad.castka, mena: doklad.mena, kdy: doklad.kdy, cislo: doklad.cislo, potvrzeni, url: k.url });
+        }
         break;
       }
       case "charge.refunded": {
@@ -211,8 +241,12 @@ export async function POST(req: Request) {
           );
           // Potvrzení „Vítejte v Premium“ plátci (rodiči), vedlejší efekt, nesmí shodit webhook
           const komu = session.customer_details?.email ?? session.customer_email;
-          if (komu) await posliEmail(komu, premiumAktivni(), "premium", {}, { userId: session.metadata?.supabase_user_id ?? null }).catch(() => false);
-          const k = await kdoKoupil(session.metadata?.supabase_user_id ?? (await findUserId(session.customer as string).catch(() => null)));
+          const uid = session.metadata?.supabase_user_id ?? (await findUserId(session.customer as string).catch(() => null));
+          const faktura = typeof session.invoice === "string" ? await stripe.invoices.retrieve(session.invoice).catch((err) => { console.error("webhook: načtení faktury selhalo", session.id, err); return null; }) : null;
+          const doklad = faktura ? dokladZFaktury(faktura, await platilKartou(session.customer)) : dokladZPlatby(session, "MateMax Premium na měsíc", null);
+          const potvrzeni = komu ? await posliEmail(komu, premiumAktivni(undefined, doklad), "premium", {}, { userId: uid }).catch(() => false) : null;
+          const k = await kdoKoupil(uid);
+          await posliKarlovi({ kdo: k.kdo, email: komu ?? null, co: "Měsíční Premium", castka: session.amount_total ?? 0, mena: session.currency ?? "czk", kdy: doklad?.kdy ?? session.created * 1000, cislo: doklad?.cislo ?? null, potvrzeni, url: k.url });
           // První měsíční platba do Posledních nákupů hned odsud: zpráva invoice.paid ze Stripe nemusí být zapnutá
           await zapisZaplacenouFakturu(supabaseAdmin, { userId: session.metadata?.supabase_user_id ?? (await findUserId(session.customer as string).catch(() => null)), faktura: (session.invoice as string | null) ?? null, castka: session.amount_total ?? 0, mena: session.currency, duvod: "subscription_create" });
           await upozorniAdmina("platba", `Premium ${Math.round((session.amount_total ?? 0) / 100)} Kč: ${k.kdo}`, "Koupeno měsíční Premium.", k.url);
@@ -240,6 +274,8 @@ export async function POST(req: Request) {
               const { data: en } = await supabaseAdmin.from("online_test_enrollments").select("user_id, osloveni, session_id").eq("id", enrollmentId).maybeSingle();
               await supabaseAdmin.from("analytics_events").insert({ user_id: en?.user_id ?? null, event_name: "online_test_zaplacen", properties: { castka: session.amount_total, mena: session.currency, platba: session.id, prihlaska: enrollmentId } });
               const { data: ts } = en ? await supabaseAdmin.from("online_test_sessions").select("trida").eq("id", en.session_id).maybeSingle() : { data: null };
+              const { data: po } = await supabaseAdmin.from("online_test_enrollments").select("confirm_sent_at").eq("id", enrollmentId).maybeSingle();
+              await posliKarlovi({ kdo: `${en?.osloveni ?? "Žák"} (${ts?.trida ?? 9}. tř.)`, email: session.customer_details?.email ?? session.customer_email, co: "Online test nanečisto", castka: session.amount_total ?? 0, mena: session.currency ?? "czk", kdy: session.created * 1000, cislo: typeof session.payment_intent === "string" ? cisloZId(session.payment_intent) : null, potvrzeni: !!po?.confirm_sent_at, url: en ? `/admin/novy/testy/${en.session_id}` : "/admin/novy/testy" });
               await upozorniAdmina("online_test", `Online test: přihláška ${Math.round((session.amount_total ?? 0) / 100)} Kč`, `${en?.osloveni ?? "Žák"} (${ts?.trida ?? 9}. tř.)`, "/admin/testy/online");
             }
           } else {

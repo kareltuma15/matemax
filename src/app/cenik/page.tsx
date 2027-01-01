@@ -207,7 +207,7 @@ function CenikContent() {
 
         {/* Note */}
         <p className="text-center text-sm text-slate-400 mt-6">
-          Platba kartou přes Stripe · Měsíční platbu zrušíte kdykoli · Faktura na firmu k dispozici
+          Platba kartou přes Stripe · Měsíční platbu zrušíte kdykoli · Doklad o zaplacení přijde e-mailem
         </p>
 
         {/* FAQ mini */}

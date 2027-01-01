@@ -103,6 +103,29 @@ export function archKeSmazani(o: { vysledky_stav: string | null; vysledky_odesla
   return ted - Date.parse(o.vysledky_odeslano_at) >= ARCH_DRZET_H * 60 * MIN;
 }
 
+const TYP_PRIPONY = Object.fromEntries(Object.entries(PRIPONA).map(([t, p]) => [p, t])) as Record<string, TypSouboru>;
+
+/**
+ * Pojistka po uzávěrce: dítě fotky nahrálo, ale neklepnulo na Odeslat. Z obsahu složky v úložišti sestaví arch
+ * v pořadí nahrání (název začíná časem nahrání). Kdyby jich bylo víc, než Vyhodnocení přijme, platí ty poslední.
+ */
+export function archZUloziste(slozka: string, obsah: { nazev: string; velikost: number }[]): { soubory: ArchSoubor[]; nahrano: number | null } {
+  const platne = obsah.flatMap(({ nazev, velikost }) => {
+    const m = /^(\d{13})-[a-z0-9]+\.([a-z]+)$/.exec(nazev), typ = m ? TYP_PRIPONY[m[2]] : undefined;
+    return m && typ && velikost > 0 && velikost <= MAX_SOUBOR_B ? [{ cas: Number(m[1]), nazev, typ }] : [];
+  }).sort((a, b) => a.cas - b.cas || a.nazev.localeCompare(b.nazev)).slice(-MAX_SOUBORU);
+  return { soubory: platne.map((f) => ({ cesta: `${slozka}/${f.nazev}`, typ: f.typ, stran: 1 })), nahrano: platne.at(-1)?.cas ?? null };
+}
+
+/** Kdy upozornit Karla, že chybí zadání: den před testem od 15:00 a v den testu od 8:00 (pražský čas), jinak null. */
+export function kdyHlidatZadani(ted: Date, zacatekOkna: string): "den-predem" | "rano" | null {
+  const praha = (d: Date) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Prague", dateStyle: "short", timeStyle: "short" }).format(d);
+  const [den, cas] = praha(ted).split(" "), test = praha(new Date(zacatekOkna)).split(" ")[0];
+  if (den === test) return cas >= "08:00" ? "rano" : null;
+  const zitra = new Date(Date.parse(`${den}T12:00:00Z`) + 24 * 60 * MIN).toISOString().slice(0, 10);
+  return zitra === test && cas >= "15:00" ? "den-predem" : null;
+}
+
 /** Kolik stran archu je nahráno (PDF se počítá po stranách). */
 export const nahranoStran = (soubory: Pick<ArchSoubor, "stran">[]) => soubory.reduce((s, f) => s + Math.max(1, f.stran || 1), 0);
 

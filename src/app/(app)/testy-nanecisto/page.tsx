@@ -47,6 +47,9 @@ function PaymentBanner() {
 }
 
 /** Online testy nanečisto z domova. Termíny jsou zvlášť pro 5. a 9. třídu, žák vidí jen ty své. */
+/** Odkaz na generálku (?zkouska=1) musí vydržet i přihlášení a registraci. */
+const jeZkouska = () => new URLSearchParams(window.location.search).get("zkouska") === "1";
+
 export default function TestyNanecistoPage() {
   const router = useRouter();
   const { trida, ready } = useTrida();
@@ -77,7 +80,7 @@ export default function TestyNanecistoPage() {
             headers = { Authorization: `Bearer ${data.session.access_token}` };
           }
         }
-        const zkouska = new URLSearchParams(window.location.search).get("zkouska") === "1" ? "&zkouska=1" : "";
+        const zkouska = jeZkouska() ? "&zkouska=1" : "";
         const res = await fetch(`/api/testy?trida=${g5 ? 5 : 9}${zkouska}`, { headers });
         if (!res.ok) { setError("Nepodařilo se načíst termíny."); return; }
         const j = await res.json();
@@ -93,7 +96,7 @@ export default function TestyNanecistoPage() {
 
   async function handleEnroll(sessionId: string, papir?: { osloveni: string; rodicEmail: string; souhlas: boolean }) {
     if (!loggedIn) {
-      router.push("/prihlaseni?next=/testy-nanecisto");
+      router.push(`/prihlaseni?next=${encodeURIComponent(`/testy-nanecisto${jeZkouska() ? "?zkouska=1" : ""}`)}`);
       return;
     }
     const s = sessions.find((x) => x.id === sessionId);
@@ -102,7 +105,7 @@ export default function TestyNanecistoPage() {
     setCheckingOut(sessionId);
     try {
       const { data } = await supabase.auth.getSession();
-      if (!data.session) { router.push("/prihlaseni?next=/testy-nanecisto"); return; }
+      if (!data.session) { router.push(`/prihlaseni?next=${encodeURIComponent(`/testy-nanecisto${jeZkouska() ? "?zkouska=1" : ""}`)}`); return; }
       const res = await fetch("/api/stripe/test-checkout", {
         method: "POST",
         headers: {
