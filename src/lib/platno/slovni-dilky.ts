@@ -25,7 +25,7 @@ interface Nasobek extends Zbytek {
   /** Další řádky: jak vznikne počet dílků. */
   dalsi: { text: string; otazka: Otazka }[];
   /** Kolik dílků je známé číslo. */
-  pocitam: { text: string; otazka: Otazka };
+  pocitam: { text: string; otazka: Otazka; radky?: RadekPlatna[] };
   jeden: string;
   /** Text kroku „počet dílků krát jeden dílek“, když se úloha neptá na jeden dílek. */
   krat?: string;
@@ -179,13 +179,13 @@ const SCENARE: Record<string, () => Scenar> = {
     zkouska: [sedi("60 · 2 = 120", "hosté na dvoulůžkových"), sedi("120 + 60 = 180", "všichni hosté, sedí")], pozor: "Dílky jsou hosté, ne pokoje. Nakonec musíš hosty rozdělit po dvou.",
   }),
   P5_TN2_14: () => nasobek({
-    jmena: ["Malé", "Velké"], d: [3, 9], zname: "soucet", c: 480, ptame: 0, vyber: true,
-    prvni: { text: "Plechovek je 9 a velkých je dvakrát více než malých. Cena jedné malé bude jeden dílek.", otazka: ["Kolik je kterých?", ["3 malé a 6 velkých", "6 malých a 3 velké", "4 malé a 5 velkých"], "3 + 6 = 9 a 6 je dvakrát více než 3. Malé stojí 3 dílky.", "Velkých je dvakrát více: 3 malé a 6 velkých. Malé stojí 3 dílky."] },
-    dalsi: [{ text: "Dvě velké stojí stejně jako tři malé, tedy 3 dílky.", otazka: ["Kolik dílků stojí 6 velkých?", ["9", "6", "12"], "6 velkých jsou tři dvojice a 3 · 3 = 9.", "6 velkých jsou tři dvojice a každá stojí 3 dílky: 3 · 3 = 9."] }],
-    pocitam: { text: "Všechno dohromady stálo 480 korun.", otazka: ["Kolik je to dílků?", ["12", "9", "6"], "3 + 9 = 12.", "Počítají se oba řádky: 3 + 9 = 12 dílků."] },
-    jeden: "Dvanáct stejných dílků je 480 korun.", ptaSe: "Kolik stojí jedna malá plechovka, tedy jeden dílek?", odpoved: "Malá plechovka stojí 40 korun.",
+    jmena: ["1 malá", "2 velké"], d: [1, 3], zname: "soucet", c: 160, ptame: 0, vyber: true,
+    prvni: { text: "Velkých je dvakrát více než malých. Plechovky dáme do skupin: jedna malá a dvě velké. Cena jedné malé bude jeden dílek.", otazka: ["Kolik skupin je z 9 plechovek?", ["3", "9", "6"], "Ve skupině jsou 3 plechovky a 9 : 3 = 3.", "Ve skupině jsou 1 + 2 = 3 plechovky. Skupin je 9 : 3 = 3."] },
+    dalsi: [{ text: "Teď cena dvou velkých plechovek.", otazka: ["Kolik dílků stojí 2 velké?", ["3", "2", "6"], "Dvě velké stojí stejně jako tři malé.", "V zadání stojí: dvě velké stojí stejně jako tři malé. To jsou 3 dílky."] }],
+    pocitam: { text: "Tři stejné skupiny stály 480 korun.", otazka: ["Kolik stála jedna skupina?", ["160", "480", "120"], "480 : 3 = 160.", "Skupiny jsou tři a jsou stejné: 480 : 3 = 160."], radky: [{ vypocet: "480 : 3 = 160", poznamka: "jedna skupina" }] },
+    jeden: "Jedna skupina jsou 1 + 3 = 4 stejné dílky, dohromady 160 korun.", ptaSe: "Kolik stojí jedna malá plechovka, tedy jeden dílek?", odpoved: "Malá plechovka stojí 40 korun.",
     // ptáme se na jeden dílek, ne na celý řádek
-    potom: [], zkouska: [sedi("3 · 40 = 120", "tři malé"), sedi("9 · 40 = 360", "šest velkých"), sedi("120 + 360 = 480", "dohromady, sedí")], pozor: "Nestačí vydělit 480 devíti, malá a velká plechovka nestojí stejně.",
+    potom: [], zkouska: [sedi("3 · 40 = 120", "dvě velké"), sedi("40 + 120 = 160", "jedna skupina"), sedi("3 · 160 = 480", "dohromady, sedí")], pozor: "Nestačí vydělit 480 devíti, malá a velká plechovka nestojí stejně.",
   }),
 
   P5_SLO_07: () => soucetRozdil({
@@ -323,21 +323,6 @@ const SCENARE: Record<string, () => Scenar> = {
   P5_SLO_12: () => vahy({ a: 3, b: 5, g: 200, ceho: "koulí", jedna: "jedna koule", proti: "závaží", ptaSe: "Kolik gramů váží jedna koule?", odpoved: "Jedna koule váží 100 gramů." }),
   P5_SLO_27: () => vahy({ a: 2, b: 5, g: 300, ceho: "závaží", jedna: "jedno z těch stejných závaží", proti: "kostce", ptaSe: "Kolik gramů váží jedno závaží?", odpoved: "Jedno závaží váží 100 gramů." }),
 
-  P5_SLO_14: () => {
-    const cas = { w: 3, ...p("časopis") };
-    return sestavDilky({
-      nazev: "Dílky", plan: { jmena: ["Kapesné"], sirka: 6 },
-      kroky: [
-        { text: "Polovinu kapesného dala Lenka za časopis. Pak utratila třetinu za sladkosti.", otazka: ["Z čeho byla ta třetina?", ["ze zbytku", "z celého kapesného", "z ceny časopisu"], "Dělí se to, co jí zbylo po časopisu.", "V zadání stojí: z toho, co jí zbylo. Dělí se tedy jen zbytek."], stavy: [{ rady: [[{ w: 3 }, { w: 3 }]] }, { rady: [[cas, { w: 3, t: "zbytek" }]] }] },
-        { text: "Zbytek rozdělíme na tři stejné dílky a jeden z nich padl na sladkosti.", otazka: ["Kolik dílků jí nakonec zbylo?", ["2", "3", "1"], "3 − 1 = 2 dílky.", "Jeden ze tří dílků utratila: 3 − 1 = 2."], stavy: [{ rady: [[cas, {}, {}, {}]] }, { rady: [[cas, p(""), {}, {}]], svorka: [2, 3], dole: { t: "2 dílky = 40" } }] },
-        { text: "Dva stejné dílky jsou 40 korun. Spočítáme jeden.", pocet: { l: "40 : 2", v: 20, poznamka: "jeden dílek", kde: { rady: [[cas, p(""), {}, {}]], svorka: [2, 3] }, po: { rady: [[cas, p("20"), { t: "20" }, { t: "20" }]] } } },
-        { text: "Než si koupila sladkosti, měla všechny tři dílky.", pocet: { l: "3 · 20", v: 60, poznamka: "po časopisu", kde: { rady: [[cas, ...N(3, "20")]], svorka: [1, 3] }, po: { rady: [[cas, { w: 3, t: "60" }]] } } },
-        { text: "Po časopisu jí zbylo 60 korun a to je přesně polovina kapesného.", pocet: { l: "2 · 60", v: 120, kde: { rady: [[{ w: 3, t: "60" }, { w: 3, t: "60" }]], svorka: [0, 1] }, po: { rady: [[{ w: 3, t: "60" }, { w: 3, t: "60" }]] } } },
-      ],
-      ptaSe: "Kolik korun dostala?", odpoved: "Lenka dostala 120 korun.", zkouska: [sedi("120 : 2 = 60", "časopis, zbude 60"), sedi("60 : 3 = 20", "sladkosti"), sedi("60 − 20 = 40", "zbylo, sedí")],
-      rada: "Jdi od konce: kolik měla před sladkostmi a kolik před časopisem?", pozor: "Třetina se bere ze zbytku, ne z celého kapesného.",
-    });
-  },
   P5_SLO_43: () => {
     const zbylo: Dil[] = [p(""), p(""), p(""), {}, {}], cisla: Dil[] = [p("30"), p("30"), p("30"), { t: "30" }, { t: "30" }];
     return sestavDilky({

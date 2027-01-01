@@ -3,20 +3,30 @@
 **Stav 30. 12. pozdě večer**
 
 - NASAZENO 30. 12. (commit 8e2cd72): 80 testových úloh pro 5. třídu a schválená 9. třída (30 slovních, úpravy 74 odpovědí, vyřazení). Úloh v tréninku: 9. třída 1419, 5. třída 807. Celá e2e: 1557 prošlo, 11 selhalo při vytíženém počítači, samostatně prošlo všech 11.
-- Ve větvi navíc 40 úloh na dílky a čtvercovou síť, schválené a zapsané 31. 12., čekají na „nasaď“.
+- NASAZENO 31. 12.: 40 úloh na dílky a čtvercovou síť, podtéma Úlohy na dílky. 5. třída má v tréninku 847 úloh.
 - Úloha s více výsledky nedostává automatické plátno (`src/lib/platno/index.ts`): počítalo s jedním číslem a vypsalo i odpovědi na další otázky. Hlídá to `e2e/platno-slovni-zlomky.spec.ts`.
 
-## Čeká na „nasaď“: 40 úloh na dílky a čtvercovou síť (5. třída)
+## Nasazeno 31. 12.: 40 úloh na dílky a čtvercovou síť (5. třída)
 
 - Karel schválil 30. 12. úlohy i podtéma. Zapsáno: databáze 5. třídy 895 úloh (v tréninku 847), nápovědy, dovednost `dilky` (30 úloh: 12 nových, 18 starších s polem `dovednost: "dilky"`, podtéma jim zůstalo), do Vyhodnocení testů jde jen okruh.
 - Kreslená nápověda k 18 z 20 nových úloh (`src/lib/platno/slovni-dilky.ts`); u úloh s více otázkami vede k první z nich (`viceOtazek`). Bez kreslení: úloha s tvrzeními a úloha, která začíná rozdílem.
 - Ověřeno 31. 12. po sloučení s tréninkem po pěti příkladech: admin 250/250, zbytek 1327 prošlo, spadly 3 různé testy. Dva byla moc široká pravidla (upravená), combo na mobilu je citlivé na zátěž, samostatně 5/5.
-- **Při nasazení:** v `src/data/kronika-obsahu.json` změnit u prvního zápisu `datum: null` na den nasazení.
 - Dev server pro celou sadu pouštět s `NODE_OPTIONS=--max-old-space-size=8192`, jinak se po asi 1 100 testech zhroutí.
+
+## Čeká na schválení: revize starších úloh 5. třídy (náhled odeslán 31. 12.)
+
+- Přečteno všech 727 starších úloh v tréninku proti požadavkům 2027 a textům testů. Návrh: 77 úprav (76 starších a jedna z várky 31. 12.), 7 vyřadit, 2 přesunout, 642 beze změny. Do databáze se nic nezapsalo.
+- Návrh s novým zněním a přepočtem: `scripts/revize-5-2027-01/zmeny.mjs`. Kontrola: `node scripts/revize-5-2027-01/kontrola.mjs`. Náhled: `node scripts/nahled-revize-5-2027-01.mjs` → `docs/obsah-2027-01/nahled-5-revize.html`.
+- Po schválení k zápisu patří i:
+  1. ručně psané nápovědy v `src/data/napovedy/p5_pocitani.json` a `p5_jednotky.json` (24 měněných úloh je má, čísla v nich nesedí s novým zadáním),
+  2. kreslená nápověda TN2_14 v `src/lib/platno/slovni-dilky.ts` a testy `platno-dilky`, `napovedy`, `vic-odpovedi`,
+  3. kroky uvnitř `konstrukce_scena.steps` u rýsování (cíle zůstávají), zvlášť RYN_19,
+  4. popis obrázku u SKL_19 a SIT_05 (kosočtverec → čtyřúhelník), `src/data/uvod/pas.json`, `ulohy-seznam.json`, skupina v `mimo-trenink.ts`, kronika. GRA_41 je i v diagnostice.
+- V požadavcích 2027 je a v tréninku skoro nebo vůbec není: záporná čísla, čtení desetinných čísel na ose, sčítání zlomků se stejným jmenovatelem, km², lomená a křivá čára. Vhodné pro další várku.
 
 ## Potom
 
-1. Projít starší úlohy 5. třídy podle požadavků 2027 (dm, základní tvar, obrázkové grafy, dokreslování souměrnosti, dělení dvojciferným) a poslat návrh.
+1. Po schválení zapsat revizi (výše), potom várka na chybějící učivo 5. třídy.
 
 ## Várka pro 5. třídu
 
@@ -25,7 +35,6 @@
 - Kontrola: `node scripts/build-5-testove-2027-01.mjs`, dávka na /nahled: totéž s `nahled`, zápis do databáze: totéž s `zapis`.
 - **Oprava 30. 12. (Karel: „Oprav a pošli náhled“):** po porovnání s oficiálními požadavky 2027 a s celými texty 18 skutečných testů je 33 úloh z 80 změněných: 6 opravených (mimo požadavky 2027), 27 nových (mimo požadavky, bez obdoby v testech nebo moc podobné konkrétní úloze). Seznam s důvody je v `ZMENY` ve skriptu náhledu, v náhledu jsou první.
 - Stejný typ jako konkrétní skutečná úloha, ale jiný příběh a čísla (záměrně ponecháno): SLT_01, SLT_14, SLT_16, POT_07, JET_01, JET_09, OBT_06, TET_01, GRT_02, RYT_08.
-- Ostrá databáze 5. třídy zatím nebyla proti požadavkům 2027 ručně prošlá (dm, základní tvar, obrázkové grafy, dokreslování souměrnosti, dělení dvojciferným).
 - Počty: slovní 18, počítání 10, jednotky 10, zlomky 12, obsah 10, tělesa 6, grafy a řady 6, rýsování 8.
 
 ### Po schválení (hotovo 30. 12.)
