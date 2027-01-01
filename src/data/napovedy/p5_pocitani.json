@@ -3286,5 +3286,261 @@
    "ok": "23 + 31 = 54.",
    "chyba": "Jednotky: □ + 1 = 4."
   }
+ },
+ "P5_OSA_01": {
+  "kam": "Kolik dílků je mezi čísly 120 a 200?",
+  "svit": [
+   "čísla 120 a 200"
+  ],
+  "zkus": {
+   "otazka": "Mezi 50 a 80 jsou 3 dílky. Kolik je jeden?",
+   "moznosti": [
+    "30",
+    "3",
+    "10"
+   ],
+   "spravna": 2,
+   "ok": "80 − 50 = 30 a 30 : 3 = 10.",
+   "chyba": "Nejdřív zjisti rozdíl čísel, pak ho rozděl na 3 dílky."
+  }
+ },
+ "P5_OSA_02": {
+  "kam": "Zjisti nejdřív, kolik je jeden dílek.",
+  "svit": [
+   "čísla 0 a 35"
+  ],
+  "zkus": {
+   "otazka": "Bod K je 3 dílky od nuly, bod L 6 dílků. Kolikrát je číslo L větší?",
+   "moznosti": [
+    "2krát",
+    "3krát",
+    "6krát"
+   ],
+   "spravna": 0,
+   "ok": "6 dílků je dvakrát 3 dílky.",
+   "chyba": "Porovnej počty dílků od nuly."
+  }
+ },
+ "P5_OSA_03": {
+  "kam": "Načrtni si osu. Jak daleko je od čísla 54 bod S?",
+  "svit": [
+   "na opačné straně"
+  ],
+  "zkus": {
+   "otazka": "Které číslo leží uprostřed mezi 10 a 18?",
+   "moznosti": [
+    "8",
+    "14",
+    "4"
+   ],
+   "spravna": 1,
+   "ok": "Polovina z 8 je 4 a 10 + 4 = 14.",
+   "chyba": "Polovinu vzdálenosti přičti k menšímu číslu."
+  }
+ },
+ "P5_OSA_04": {
+  "kam": "Urči jeden dílek a k bodům si připiš jejich čísla.",
+  "svit": [
+   "čísla 60 a 100"
+  ],
+  "zkus": {
+   "otazka": "Jaký je dvojnásobek čísla 45?",
+   "moznosti": [
+    "47",
+    "135",
+    "90"
+   ],
+   "spravna": 2,
+   "ok": "2 · 45 = 90.",
+   "chyba": "Dvojnásobek znamená krát 2."
+  }
+ },
+ "P5_OSA_05": {
+  "kam": "Které další číslo zjistíš hned ze zadání?",
+  "svit": [
+   "trojnásobkem čísla v bodě B"
+  ],
+  "zkus": {
+   "otazka": "Číslo 60 je trojnásobkem čísla x. Kolik je x?",
+   "moznosti": [
+    "20",
+    "180",
+    "57"
+   ],
+   "spravna": 0,
+   "ok": "60 : 3 = 20.",
+   "chyba": "Hledáš třetinu z 60."
+  }
+ },
+ "P5_OSA_06": {
+  "kam": "Kolik dílků je mezi body A a B? Dohromady dají 45.",
+  "svit": [
+   "o 45 větší"
+  ],
+  "zkus": {
+   "otazka": "Čtyři dílky jsou dohromady 32. Kolik jsou tři dílky?",
+   "moznosti": [
+    "8",
+    "24",
+    "28"
+   ],
+   "spravna": 1,
+   "ok": "Dílek je 8 a 3 · 8 = 24.",
+   "chyba": "Nejdřív vypočítej jeden dílek."
+  }
+ },
+ "P5_OSA_07": {
+  "kam": "O kolik je číslo v bodě C větší než číslo v bodě A?",
+  "svit": [
+   "součtem čísel v bodech A a B"
+  ],
+  "zkus": {
+   "otazka": "Od nuly k číslu 24 jsou 4 dílky. Kolik je jeden?",
+   "moznosti": [
+    "4",
+    "20",
+    "6"
+   ],
+   "spravna": 2,
+   "ok": "24 : 4 = 6.",
+   "chyba": "Rozděl 24 na 4 stejné dílky."
+  }
+ },
+ "P5_OSA_08": {
+  "kam": "Kde by na ose ležela nula? Nemusí být na obrázku.",
+  "svit": [
+   "dvojnásobkem čísla v bodě A"
+  ],
+  "zkus": {
+   "otazka": "Číslo 30 je dvojnásobkem čísla A. Jak daleko je od A k číslu 30?",
+   "moznosti": [
+    "15",
+    "30",
+    "60"
+   ],
+   "spravna": 0,
+   "ok": "A je 15 a 30 − 15 = 15.",
+   "chyba": "Nejdřív zjisti číslo A, je to polovina z 30."
+  }
+ },
+ "P5_OSA_09": {
+  "kam": "Pozor, osa nezačíná nulou. Jak dlouhý je celý úsek?",
+  "svit": [
+   "čísla 12 a 42"
+  ],
+  "zkus": {
+   "otazka": "Co znamená součin čísel 4 a 5?",
+   "moznosti": [
+    "4 + 5",
+    "4 · 5",
+    "5 − 4"
+   ],
+   "spravna": 1,
+   "ok": "Součin je výsledek násobení.",
+   "chyba": "Součet je plus, součin je krát."
+  }
+ },
+ "P5_OSA_10": {
+  "kam": "Načrtni si úsek od 24 do 90 a rozděl ho na dvě části.",
+  "svit": [
+   "o 10 dál"
+  ],
+  "zkus": {
+   "otazka": "Dvě části měří dohromady 20, jedna je o 4 delší. Kolik měří kratší?",
+   "moznosti": [
+    "12",
+    "6",
+    "8"
+   ],
+   "spravna": 2,
+   "ok": "20 − 4 = 16 a 16 : 2 = 8.",
+   "chyba": "Nejdřív odeber to, o co je jedna část delší."
+  }
+ },
+ "P5_OSA_11": {
+  "kam": "Zjisti nejdřív čísla v bodech A a C, osu zatím nepotřebuješ.",
+  "svit": [
+   "Součet čísel"
+  ],
+  "zkus": {
+   "otazka": "Jedno číslo je třikrát větší než druhé, dohromady dají 40. Které je menší?",
+   "moznosti": [
+    "10",
+    "30",
+    "13"
+   ],
+   "spravna": 0,
+   "ok": "40 : 4 = 10.",
+   "chyba": "Dohromady jsou to 4 stejné díly."
+  }
+ },
+ "P5_OSA_12": {
+  "kam": "Porovnej vzdálenost od A k B a od B k C.",
+  "svit": [
+   "číslo 56",
+   "číslo 80"
+  ],
+  "zkus": {
+   "otazka": "Které číslo je polovinou součtu čísel 10 a 30?",
+   "moznosti": [
+    "40",
+    "20",
+    "15"
+   ],
+   "spravna": 1,
+   "ok": "40 : 2 = 20.",
+   "chyba": "Nejdřív čísla sečti, potom vezmi polovinu."
+  }
+ },
+ "P5_CIF_03": {
+  "kam": "Rozhodni, která číslice patří na místo tisíců. Může tam být nula?",
+  "svit": [
+   "čtyřciferná čísla"
+  ],
+  "zkus": {
+   "otazka": "Jaké nejmenší trojciferné číslo složíš z číslic 0, 4, 7?",
+   "moznosti": [
+    "047",
+    "470",
+    "407"
+   ],
+   "spravna": 2,
+   "ok": "Začíná čtyřkou, nula je hned za ní.",
+   "chyba": "Trojciferné číslo nesmí začínat nulou."
+  }
+ },
+ "P5_CIF_05": {
+  "kam": "Všechny číslice závisí na číslici na místě jednotek. Zkoušej 1, 2, 3.",
+  "svit": [
+   "třikrát větší"
+  ],
+  "zkus": {
+   "otazka": "Která číslice je třikrát větší než 3?",
+   "moznosti": [
+    "6",
+    "9",
+    "12"
+   ],
+   "spravna": 1,
+   "ok": "3 · 3 = 9.",
+   "chyba": "Třikrát větší znamená krát 3."
+  }
+ },
+ "P5_CIF_06": {
+  "kam": "Sleduj zvlášť, co udělá změna stovek a co změna jednotek.",
+  "svit": [
+   "o 4 větší"
+  ],
+  "zkus": {
+   "otazka": "Číslici na místě desítek zmenšíme o 2. O kolik se zmenší číslo?",
+   "moznosti": [
+    "o 2",
+    "o 200",
+    "o 20"
+   ],
+   "spravna": 2,
+   "ok": "2 desítky jsou 20.",
+   "chyba": "Číslice na místě desítek znamená desítky."
+  }
  }
 }

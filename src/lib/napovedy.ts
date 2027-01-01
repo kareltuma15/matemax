@@ -182,6 +182,7 @@ const SOUBORY: Record<string, () => Promise<{ default: unknown }>> = {
   p5_zlomky: () => import("@/data/napovedy/p5_zlomky.json"),
   p5_obsah: () => import("@/data/napovedy/p5_obsah.json"),
   p5_telesa: () => import("@/data/napovedy/p5_telesa.json"),
+  p5_rysovani: () => import("@/data/napovedy/p5_rysovani.json"),
   p5_grafy: () => import("@/data/napovedy/p5_grafy.json"),
 };
 const cache = new Map<string, Promise<NapovedyTematu>>();

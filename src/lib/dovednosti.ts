@@ -121,7 +121,7 @@ export const DOVEDNOSTI: Record<string, Dovednost[]> = {
     { klic: "soumernost", nazev: "Osová souměrnost", popis: "Kolik os má útvar, je souměrný?", podtemata: ["p5_soumernost"] },
   ],
   p5_rysovani: [
-    { klic: "zaklad", nazev: "Úsečky, kolmice a rovnoběžky", podtemata: ["kolmice", "rovnobezka", "stred_usecky", "osa_usecky", "p5_cast_usecky", "p5_pruseciky", "p5_vzdalenost", "soumernost"], popis: "Střed úsečky, vzdálenost, průsečík" },
+    { klic: "zaklad", nazev: "Úsečky, kolmice a rovnoběžky", podtemata: ["kolmice", "rovnobezka", "stred_usecky", "osa_usecky", "p5_cast_usecky", "p5_pruseciky", "p5_vzdalenost", "p5_polohy", "soumernost"], popis: "Střed úsečky, vzdálenost, průsečík" },
     { klic: "kruznice", nazev: "Kružnice", popis: "Střed a poloměr, body na kružnici", podtemata: ["kruznice"] },
     { klic: "obrazce", nazev: "Trojúhelník, čtverec, obdélník", popis: "Rýsování podle zadaných stran", podtemata: ["trojuhelnik", "ctverec", "obdelnik", "kosoctverec", "lichobeznik"] },
   ],

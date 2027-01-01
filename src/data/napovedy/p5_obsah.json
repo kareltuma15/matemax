@@ -519,5 +519,126 @@
    "ok": "10 + 10 − 3 = 17.",
    "chyba": "Společné čtverečky odečti jen jednou."
   }
+ },
+ "P5_LOM_01": {
+  "kam": "Projdi čáru prstem od A až k D a sečti délky úseček.",
+  "svit": [
+   "ze tří úseček"
+  ],
+  "zkus": {
+   "otazka": "Lomená čára má úsečky 2 cm, 6 cm a 2 cm. Kolik měří?",
+   "moznosti": [
+    "8 cm",
+    "10 cm",
+    "24 cm"
+   ],
+   "spravna": 1,
+   "ok": "2 + 6 + 2 = 10.",
+   "chyba": "Sečti všechny tři úsečky."
+  }
+ },
+ "P5_LOM_02": {
+  "kam": "Všechny délky potřebuješ ve stejné jednotce.",
+  "svit": [
+   "Kolik milimetrů"
+  ],
+  "zkus": {
+   "otazka": "Kolik milimetrů je 6 cm 4 mm?",
+   "moznosti": [
+    "10 mm",
+    "604 mm",
+    "64 mm"
+   ],
+   "spravna": 2,
+   "ok": "60 + 4 = 64.",
+   "chyba": "1 cm je 10 mm."
+  }
+ },
+ "P5_LOM_03": {
+  "kam": "Zjisti délky postupně, začni úsečkou LM.",
+  "svit": [
+   "dvakrát delší",
+   "o 3 cm delší"
+  ],
+  "zkus": {
+   "otazka": "Úsečka měří 5 cm, druhá je třikrát delší. Kolik měří druhá?",
+   "moznosti": [
+    "15 cm",
+    "8 cm",
+    "20 cm"
+   ],
+   "spravna": 0,
+   "ok": "3 · 5 = 15.",
+   "chyba": "Třikrát delší znamená krát 3."
+  }
+ },
+ "P5_LOM_04": {
+  "kam": "Která úsečka patří do obou částí?",
+  "svit": [
+   "část ABC",
+   "část BCD"
+  ],
+  "zkus": {
+   "otazka": "Adam a Bára mají dohromady 9 let, Bára a Cyril 11, všichni tři 15. Kolik je Báře?",
+   "moznosti": [
+    "4",
+    "5",
+    "6"
+   ],
+   "spravna": 1,
+   "ok": "9 + 11 = 20 a 20 − 15 = 5.",
+   "chyba": "V součtu 9 + 11 je Bára dvakrát."
+  }
+ },
+ "P5_LOM_05": {
+  "kam": "Kolik stran čtverce tvoří silnou čáru?",
+  "svit": [
+   "měří 45 cm"
+  ],
+  "zkus": {
+   "otazka": "Čára vede po 6 stranách čtverce a měří 24 cm. Kolik měří jedna strana?",
+   "moznosti": [
+    "6 cm",
+    "18 cm",
+    "4 cm"
+   ],
+   "spravna": 2,
+   "ok": "24 : 6 = 4.",
+   "chyba": "Délku čáry rozděl na 6 stejných částí."
+  }
+ },
+ "P5_LOM_07": {
+  "kam": "Kolikrát přibyly dvě úsečky do pátého obrazce?",
+  "svit": [
+   "o 2 úsečky více"
+  ],
+  "zkus": {
+   "otazka": "První řada má 4 židle, každá další o 3 víc. Kolik jich má třetí?",
+   "moznosti": [
+    "13",
+    "10",
+    "7"
+   ],
+   "spravna": 1,
+   "ok": "4 + 2 · 3 = 10.",
+   "chyba": "Do třetí řady přibylo dvakrát po 3."
+  }
+ },
+ "P5_POL_06": {
+  "kam": "Název útvaru ti řekne, kolik má stran.",
+  "svit": [
+   "v celých centimetrech"
+  ],
+  "zkus": {
+   "otazka": "Kolik stejných stran má rovnostranný trojúhelník?",
+   "moznosti": [
+    "3",
+    "2",
+    "1"
+   ],
+   "spravna": 0,
+   "ok": "Rovnostranný má stejné všechny strany.",
+   "chyba": "Slovo rovnostranný znamená všechny strany stejné."
+  }
  }
 }

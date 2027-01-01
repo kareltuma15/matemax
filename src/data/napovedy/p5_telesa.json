@@ -106,5 +106,39 @@
    "ok": "Z boku je vidět všech 8 krajních, skrytá je jen prostřední.",
    "chyba": "Krajní kostky jsou z boku vidět."
   }
+ },
+ "P5_POL_03": {
+  "kam": "Vzpomeň si na věci kolem sebe: kostka, míč, kornout.",
+  "svit": [
+   "z nabídky"
+  ],
+  "zkus": {
+   "otazka": "Jaký tvar má plechovka?",
+   "moznosti": [
+    "válec",
+    "kužel",
+    "koule"
+   ],
+   "spravna": 0,
+   "ok": "Má dvě stejné kruhové podstavy.",
+   "chyba": "Plechovka má kruh dole i nahoře."
+  }
+ },
+ "P5_POL_05": {
+  "kam": "Kolik kuliček je na krychli a kolik na jehlan? Pak zkoušej.",
+  "svit": [
+   "přesně 41 kuliček"
+  ],
+  "zkus": {
+   "otazka": "Kolik vrcholů má jehlan se čtvercovou podstavou?",
+   "moznosti": [
+    "4",
+    "8",
+    "5"
+   ],
+   "spravna": 2,
+   "ok": "4 dole a 1 nahoře.",
+   "chyba": "Nezapomeň na špičku."
+  }
  }
 }

@@ -1,0 +1,37 @@
+{
+ "P5_POL_01": {
+  "kam": "Rovnoběžky se neprotnou, různoběžky mají jeden společný bod.",
+  "svit": [
+   "přímky a, b mají všude stejnou vzdálenost"
+  ],
+  "zkus": {
+   "otazka": "Kolik společných bodů mají dvě různoběžky?",
+   "moznosti": [
+    "žádný",
+    "jeden",
+    "dva"
+   ],
+   "spravna": 1,
+   "ok": "Tomu bodu říkáme průsečík.",
+   "chyba": "Různoběžky se protnou, ale jen jednou."
+  }
+ },
+ "P5_POL_02": {
+  "kam": "Načrtni si nejdřív dvě rovnoběžky a potom přidávej další přímky.",
+  "svit": [
+   "rovnoběžné",
+   "různoběžné"
+  ],
+  "zkus": {
+   "otazka": "Tři přímky, dvě jsou rovnoběžné a třetí obě protíná. Kolik je průsečíků?",
+   "moznosti": [
+    "1",
+    "3",
+    "2"
+   ],
+   "spravna": 2,
+   "ok": "Rovnoběžky spolu průsečík nemají.",
+   "chyba": "Třetí přímka protne každou rovnoběžku jednou."
+  }
+ }
+}

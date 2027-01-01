@@ -533,6 +533,7 @@ export const PODTEMA_LABELS: Record<string, string> = {
   p5_pruseciky:         "Průsečíky",
   p5_cast_usecky:       "Část úsečky",
   p5_vzdalenost:        "Vzdálenost od přímky",
+  p5_polohy:            "Vzájemná poloha přímek",
   zlomkova:            "Zlomková rovnice",
   linearni_se_zlomky:   "Zlomková rovnice",
   linearni_rovnice_se_zlomky: "Zlomková rovnice",

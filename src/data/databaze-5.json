@@ -26831,6 +26831,748 @@
       ],
       "cas_sekund": 210,
       "sm2_interval": 1
+    },
+    {
+      "id": "P5_OSA_01",
+      "trida": 5,
+      "tema": "p5_pocitani",
+      "podtema": "p5_ciselna_osa",
+      "obtiznost": 2,
+      "dovednost": "osa",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-osa-01.svg",
+        "width": 300,
+        "height": 86,
+        "alt": "Číselná osa s deseti dílky, čísla 120 a 200 a body A a B"
+      },
+      "zadani": "Na číselné ose je 10 stejných dílků, čísla 120 a 200 a neznámá čísla A a B (viz obrázek).",
+      "podulohy": [
+        {
+          "otazka": "Které číslo je v bodě A?",
+          "odpoved": "80"
+        },
+        {
+          "otazka": "Které číslo je v bodě B?",
+          "odpoved": "260"
+        }
+      ],
+      "odpoved": "80 ; 260",
+      "reseni_kroky": [
+        "Od 120 do 200 je to 200 − 120 = 80 a jsou tam 4 dílky. Jeden dílek je 80 : 4 = 20.",
+        "Bod A je 2 dílky vlevo od 120. V bodě A je 120 − 40 = 80.",
+        "Bod B je 3 dílky vpravo od 200. V bodě B je 200 + 60 = 260."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_OSA_02",
+      "trida": 5,
+      "tema": "p5_pocitani",
+      "podtema": "p5_ciselna_osa",
+      "obtiznost": 2,
+      "dovednost": "osa",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-osa-02.svg",
+        "width": 300,
+        "height": 86,
+        "alt": "Číselná osa s osmi dílky, čísla 0 a 35 a body A a B"
+      },
+      "zadani": "Na číselné ose je 8 stejných dílků, čísla 0 a 35 a neznámá čísla A a B (viz obrázek).",
+      "podulohy": [
+        {
+          "otazka": "Které číslo je v bodě A?",
+          "odpoved": "14"
+        },
+        {
+          "otazka": "Kolikrát je číslo v bodě B větší než číslo v bodě A?",
+          "odpoved": "4"
+        }
+      ],
+      "odpoved": "14 ; 4",
+      "reseni_kroky": [
+        "Od 0 do 35 je 5 dílků, jeden dílek je 35 : 5 = 7.",
+        "Bod A je 2 dílky od nuly, 2 · 7 = 14. V bodě A je 14.",
+        "Bod B je 8 dílků od nuly, 8 · 7 = 56. Protože 4 · 14 = 56, je číslo v bodě B 4krát větší."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_OSA_03",
+      "trida": 5,
+      "tema": "p5_pocitani",
+      "podtema": "p5_ciselna_osa",
+      "obtiznost": 2,
+      "dovednost": "osa",
+      "zadani": "Na číselné ose jsou vyznačená čísla 30 a 54. Přesně uprostřed mezi nimi leží bod S. Bod K je stejně daleko od čísla 54 jako bod S, ale na opačné straně. Které číslo je v bodě K?",
+      "odpoved": "66",
+      "reseni_kroky": [
+        "Od 30 do 54 je to 54 − 30 = 24. Do středu je polovina, 24 : 2 = 12.",
+        "Bod S leží o 12 vlevo od čísla 54.",
+        "Bod K je tedy o 12 vpravo od čísla 54. V bodě K je 54 + 12 = 66."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_OSA_04",
+      "trida": 5,
+      "tema": "p5_pocitani",
+      "podtema": "p5_ciselna_osa",
+      "obtiznost": 2,
+      "dovednost": "osa",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-osa-04.svg",
+        "width": 300,
+        "height": 86,
+        "alt": "Číselná osa s deseti dílky, čísla 60 a 100 a body A a B"
+      },
+      "zadani": "Na číselné ose jsou stejně dlouhé dílky, čísla 60 a 100 a neznámá čísla A a B (viz obrázek). Rozhodni o každém tvrzení, zda je pravdivé.",
+      "tvrzeni": [
+        {
+          "text": "Bod A leží přesně uprostřed mezi čísly 60 a 100.",
+          "pravda": true
+        },
+        {
+          "text": "Číslo v bodě B je dvojnásobkem čísla v bodě A.",
+          "pravda": false
+        },
+        {
+          "text": "Součet čísel v bodech A a B je 220.",
+          "pravda": true
+        }
+      ],
+      "odpoved": "A ; N ; A",
+      "reseni_kroky": [
+        "Mezi 60 a 100 jsou 4 dílky a bod A je 2 dílky od každého z nich. První tvrzení platí.",
+        "Jeden dílek je 40 : 4 = 10. V bodě A je 60 + 20 = 80, v bodě B je 100 + 40 = 140. Dvojnásobek čísla 80 je ale 160. Druhé tvrzení neplatí.",
+        "Součet je 80 + 140 = 220. Třetí tvrzení platí."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_OSA_05",
+      "trida": 5,
+      "tema": "p5_pocitani",
+      "podtema": "p5_ciselna_osa",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-osa-05.svg",
+        "width": 300,
+        "height": 86,
+        "alt": "Číselná osa s osmi dílky, body A, B, C, D, u bodu C je číslo 84"
+      },
+      "zadani": "Na číselné ose je 8 stejných dílků. Body A, B, C a D představují čtyři čísla (viz obrázek). V bodě C je číslo 84, které je trojnásobkem čísla v bodě B.",
+      "podulohy": [
+        {
+          "otazka": "Které číslo je v bodě A?",
+          "odpoved": "14"
+        },
+        {
+          "otazka": "Které číslo je v bodě D?",
+          "odpoved": "112"
+        }
+      ],
+      "odpoved": "14 ; 112",
+      "reseni_kroky": [
+        "Číslo v bodě B je třetina z 84, tedy 84 : 3 = 28.",
+        "Od B k C je to 84 − 28 = 56 a jsou tam 4 dílky. Jeden dílek je 56 : 4 = 14.",
+        "Bod A je jeden dílek vlevo od B: 28 − 14 = 14.",
+        "Bod D je 2 dílky vpravo od C: 84 + 28 = 112."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_OSA_06",
+      "trida": 5,
+      "tema": "p5_pocitani",
+      "podtema": "p5_ciselna_osa",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-osa-06.svg",
+        "width": 300,
+        "height": 86,
+        "alt": "Číselná osa s deseti dílky, body A, B, C, u bodu C je číslo 100"
+      },
+      "zadani": "Na číselné ose jsou všechny dílky stejně dlouhé (viz obrázek). Číslo v bodě B je o 45 větší než číslo v bodě A. V bodě C je číslo 100.",
+      "podulohy": [
+        {
+          "otazka": "Které číslo je v bodě B?",
+          "odpoved": "73"
+        },
+        {
+          "otazka": "Které číslo je v bodě A?",
+          "odpoved": "28"
+        }
+      ],
+      "odpoved": "73 ; 28",
+      "reseni_kroky": [
+        "Od A k B je 5 dílků a dohromady je to 45. Jeden dílek je 45 : 5 = 9.",
+        "Bod B je 3 dílky vlevo od C. 3 · 9 = 27, v bodě B je 100 − 27 = 73.",
+        "Číslo v bodě A je o 45 menší: 73 − 45 = 28."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_OSA_07",
+      "trida": 5,
+      "tema": "p5_pocitani",
+      "podtema": "p5_ciselna_osa",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-osa-07.svg",
+        "width": 300,
+        "height": 86,
+        "alt": "Číselná osa s dvanácti dílky, body A, B, C a číslo 42 mezi body B a C"
+      },
+      "zadani": "Na číselné ose je 12 stejných dílků. V jednom bodě je číslo 42, body A, B a C představují tři kladná čísla (viz obrázek). Číslo v bodě C je součtem čísel v bodech A a B.",
+      "podulohy": [
+        {
+          "otazka": "Kolik dílků je od bodu A k bodu, ve kterém je číslo 0?",
+          "odpoved": "2"
+        },
+        {
+          "otazka": "Které číslo je v bodě B?",
+          "odpoved": "35"
+        }
+      ],
+      "odpoved": "2 ; 35",
+      "reseni_kroky": [
+        "Číslo v bodě C je o číslo B větší než číslo v bodě A. Vzdálenost od A k C je tedy stejná jako vzdálenost od nuly k B.",
+        "Od A k C je 5 dílků, nula proto leží 5 dílků vlevo od bodu B. Bod A je 3 dílky vlevo od B, k nule od něj zbývají 5 − 3 = 2 dílky.",
+        "Od nuly k číslu 42 je 6 dílků, jeden dílek je 42 : 6 = 7.",
+        "V bodě B je 5 · 7 = 35. Zkouška: v bodě A je 14, v bodě C je 49 a 14 + 35 = 49."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_OSA_08",
+      "trida": 5,
+      "tema": "p5_pocitani",
+      "podtema": "p5_ciselna_osa",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-osa-08.svg",
+        "width": 300,
+        "height": 86,
+        "alt": "Číselná osa s devíti dílky, body A a B, hned za bodem B je číslo 63"
+      },
+      "zadani": "Na číselné ose jsou všechny dílky stejně dlouhé a je na ní vyznačené číslo 63 (viz obrázek). Číslo v bodě B je dvojnásobkem čísla v bodě A.",
+      "podulohy": [
+        {
+          "otazka": "Které číslo je v bodě A?",
+          "odpoved": "28"
+        },
+        {
+          "otazka": "Které číslo je v bodě B?",
+          "odpoved": "56"
+        }
+      ],
+      "odpoved": "28 ; 56",
+      "reseni_kroky": [
+        "Číslo B je dvakrát větší než A, od A k B je to tedy stejně daleko jako od nuly k A.",
+        "Od A k B jsou 4 dílky. Od nuly k A jsou také 4 dílky, nula leží vlevo mimo obrázek.",
+        "Od nuly k číslu 63 je 4 + 4 + 1 = 9 dílků, jeden dílek je 63 : 9 = 7.",
+        "V bodě A je 4 · 7 = 28, v bodě B je 8 · 7 = 56."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_OSA_09",
+      "trida": 5,
+      "tema": "p5_pocitani",
+      "podtema": "p5_ciselna_osa",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-osa-09.svg",
+        "width": 300,
+        "height": 86,
+        "alt": "Číselná osa s deseti dílky, na koncích čísla 12 a 42, mezi nimi body A a B"
+      },
+      "zadani": "Na číselné ose je vyznačeno 10 stejných dílků, čísla 12 a 42 a neznámá čísla A a B (viz obrázek).",
+      "podulohy": [
+        {
+          "otazka": "Které číslo je v bodě B?",
+          "odpoved": "30"
+        },
+        {
+          "otazka": "Jaký je součin čísel A a B?",
+          "odpoved": "450"
+        }
+      ],
+      "odpoved": "30 ; 450",
+      "reseni_kroky": [
+        "Od 12 do 42 je to 42 − 12 = 30 a je tam 10 dílků. Jeden dílek je 30 : 10 = 3.",
+        "Bod B je 6 dílků za číslem 12. 6 · 3 = 18, v bodě B je 12 + 18 = 30.",
+        "V bodě A je 12 + 3 = 15. Součin je 15 · 30 = 450."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_OSA_10",
+      "trida": 5,
+      "tema": "p5_pocitani",
+      "podtema": "p5_ciselna_osa",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Na číselné ose jsou vyznačená čísla 24 a 90. Lída si myslí číslo, které leží mezi nimi. Od čísla 24 je o 10 dál než od čísla 90. Které číslo si Lída myslí?",
+      "odpoved": "62",
+      "reseni_kroky": [
+        "Od 24 do 90 je to 90 − 24 = 66. Lídino číslo rozděluje tuto vzdálenost na dvě části, první je o 10 delší.",
+        "Když těch 10 odebereme, zbudou dvě stejné části: 66 − 10 = 56 a 56 : 2 = 28.",
+        "Od čísla 90 je Lídino číslo vzdálené 28, je to 90 − 28 = 62.",
+        "Zkouška: 62 − 24 = 38 a 38 je o 10 více než 28."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_OSA_11",
+      "trida": 5,
+      "tema": "p5_pocitani",
+      "podtema": "p5_ciselna_osa",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-osa-11.svg",
+        "width": 300,
+        "height": 86,
+        "alt": "Číselná osa s deseti dílky a body A, B, C, D, bez popsaných čísel"
+      },
+      "zadani": "Na číselné ose jsou všechny dílky stejně dlouhé (viz obrázek). Číslo v bodě C je trojnásobkem čísla v bodě A. Součet čísel v bodech A a C je 120.",
+      "podulohy": [
+        {
+          "otazka": "Které číslo je v bodě B?",
+          "odpoved": "60"
+        },
+        {
+          "otazka": "Které číslo je v bodě D?",
+          "odpoved": "110"
+        }
+      ],
+      "odpoved": "60 ; 110",
+      "reseni_kroky": [
+        "Číslo v bodě A je jeden díl, číslo v bodě C jsou 3 takové díly. Dohromady jsou to 4 díly, 120 : 4 = 30.",
+        "V bodě A je 30, v bodě C je 3 · 30 = 90.",
+        "Od A k C je to 90 − 30 = 60 a je tam 6 dílků. Jeden dílek je 60 : 6 = 10.",
+        "Bod B je 3 dílky za A: 30 + 30 = 60. Bod D je 2 dílky za C: 90 + 20 = 110."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_OSA_12",
+      "trida": 5,
+      "tema": "p5_pocitani",
+      "podtema": "p5_ciselna_osa",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-osa-12.svg",
+        "width": 300,
+        "height": 86,
+        "alt": "Číselná osa s osmi dílky a body A, B, C, u bodu B je číslo 56, u bodu C číslo 80"
+      },
+      "zadani": "Na číselné ose je vyznačeno 9 bodů, které oddělují 8 stejných dílků. V bodě B je číslo 56 a v bodě C číslo 80 (viz obrázek). Rozhodni o každém tvrzení, zda je pravdivé.",
+      "tvrzeni": [
+        {
+          "text": "Číslo v bodě A je o 24 menší než číslo v bodě B.",
+          "pravda": true
+        },
+        {
+          "text": "V prvním vyznačeném bodě zleva je číslo 0.",
+          "pravda": false
+        },
+        {
+          "text": "Číslo v bodě B je polovinou součtu čísel v bodech A a C.",
+          "pravda": true
+        }
+      ],
+      "odpoved": "A ; N ; A",
+      "reseni_kroky": [
+        "Od B k C jsou 3 dílky a 80 − 56 = 24. Od A k B jsou také 3 dílky, tedy také 24. První tvrzení platí.",
+        "Jeden dílek je 24 : 3 = 8. První bod je 4 dílky vlevo od B, je v něm 56 − 32 = 24. Druhé tvrzení neplatí.",
+        "V bodě A je 56 − 24 = 32. Součet je 32 + 80 = 112 a polovina je 112 : 2 = 56, to je číslo v bodě B. Třetí tvrzení platí."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_CIF_03",
+      "trida": 5,
+      "tema": "p5_pocitani",
+      "podtema": "p5_velka_cisla",
+      "obtiznost": 2,
+      "dovednost": "velka_cisla",
+      "zadani": "Ze čtyř kartiček s číslicemi 0, 3, 5 a 8 skládáme čtyřciferná čísla. Pokaždé použijeme všechny kartičky.",
+      "podulohy": [
+        {
+          "otazka": "Jaké největší číslo složíme?",
+          "odpoved": "8 530"
+        },
+        {
+          "otazka": "Jaké nejmenší číslo složíme?",
+          "odpoved": "3 058"
+        }
+      ],
+      "odpoved": "8 530 ; 3 058",
+      "reseni_kroky": [
+        "Největší číslo má číslice seřazené od největší: 8 530.",
+        "Nejmenší číslo nesmí začínat nulou, nebylo by čtyřciferné. Začne tedy číslicí 3.",
+        "Nula přijde hned na druhé místo a za ni 5 a 8. Nejmenší číslo je 3 058."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_CIF_05",
+      "trida": 5,
+      "tema": "p5_pocitani",
+      "podtema": "p5_velka_cisla",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Pěticiferné číslo má na místě tisíců nulu. Číslice na místě desetitisíců je třikrát větší než číslice na místě jednotek. Číslice na místě stovek je součtem těchto dvou číslic. Číslice na místě desítek je o 1 menší než číslice na místě jednotek. Součet všech číslic je 17. Které číslo to je?",
+      "odpoved": "60 812",
+      "reseni_kroky": [
+        "Začni číslicí na místě jednotek a zkoušej. Desetitisíce jsou její trojnásobek.",
+        "Pro 1 vyjdou číslice 3, 0, 4, 0, 1 a jejich součet je 3 + 4 + 1 = 8. To je málo.",
+        "Pro 2 vyjdou číslice 6, 0, 8, 1, 2 a jejich součet je 6 + 8 + 1 + 2 = 17. To sedí.",
+        "Pro 3 by na místě stovek mělo být 9 + 3 = 12, a to není číslice. Hledané číslo je 60 812."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_CIF_06",
+      "trida": 5,
+      "tema": "p5_pocitani",
+      "podtema": "p5_velka_cisla",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Karolína napsala trojciferné číslo bez nuly. Číslice na místě stovek je v něm o 4 větší než číslice na místě jednotek. Potom tyto dvě číslice navzájem vyměnila. O kolik se její číslo zmenšilo?",
+      "odpoved": "396",
+      "reseni_kroky": [
+        "Na místě stovek je teď číslice o 4 menší. Tím se číslo zmenšilo o 4 · 100 = 400.",
+        "Na místě jednotek je teď číslice o 4 větší. Tím se číslo zvětšilo o 4.",
+        "Číslice na místě desítek se nezměnila. Celkem se číslo zmenšilo o 400 − 4 = 396.",
+        "Zkouška na příkladu: číslo 652 se změní na 256 a 652 − 256 = 396."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_LOM_01",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_obvod",
+      "obtiznost": 1,
+      "dovednost": "obvod",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-lom-01.svg",
+        "width": 290,
+        "height": 130,
+        "alt": "Lomená čára A, B, C, D ze tří úseček s popsanými délkami"
+      },
+      "zadani": "Lomená čára ABCD se skládá ze tří úseček (viz obrázek). Kolik centimetrů měří celá?",
+      "odpoved": "12",
+      "reseni_kroky": [
+        "Lomená čára je složená z úseček AB, BC a CD.",
+        "Jejich délky jsou 4 cm, 3 cm a 5 cm.",
+        "Celá lomená čára měří 4 + 3 + 5 = 12 cm."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_LOM_02",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_obvod",
+      "obtiznost": 2,
+      "dovednost": "obvod",
+      "zadani": "Lomená čára ABCD má tři úsečky. Úsečka AB měří 3 cm 5 mm, úsečka BC měří 28 mm a úsečka CD měří 4 cm 2 mm. Kolik milimetrů měří celá lomená čára?",
+      "odpoved": "105",
+      "reseni_kroky": [
+        "Převeď všechny délky na milimetry, 1 cm je 10 mm.",
+        "AB měří 30 + 5 = 35 mm, CD měří 40 + 2 = 42 mm.",
+        "Celá lomená čára měří 35 + 28 + 42 = 105 mm."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_LOM_03",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_obvod",
+      "obtiznost": 2,
+      "dovednost": "obvod",
+      "zadani": "Lomená čára KLMN má tři úsečky. Úsečka KL měří 4 cm. Úsečka LM je dvakrát delší než KL. Úsečka MN je o 3 cm delší než LM. Kolik centimetrů měří celá lomená čára?",
+      "odpoved": "23",
+      "reseni_kroky": [
+        "Úsečka LM měří 2 · 4 = 8 cm.",
+        "Úsečka MN měří 8 + 3 = 11 cm.",
+        "Celá lomená čára měří 4 + 8 + 11 = 23 cm."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_LOM_04",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_obvod",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Lomená čára ABCD se skládá z úseček AB, BC a CD a měří 47 cm. Její část ABC měří 31 cm a její část BCD měří 34 cm. Kolik centimetrů měří úsečka BC?",
+      "odpoved": "18",
+      "reseni_kroky": [
+        "Část ABC tvoří úsečky AB a BC, část BCD tvoří úsečky BC a CD.",
+        "Když obě části sečteme, započítáme úsečku BC dvakrát: 31 + 34 = 65 cm.",
+        "Celá čára měří 47 cm a BC je v ní jen jednou. Úsečka BC měří 65 − 47 = 18 cm.",
+        "Zkouška: AB měří 31 − 18 = 13 cm, CD měří 34 − 18 = 16 cm a 13 + 18 + 16 = 47."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_LOM_05",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_obvod",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-lom-05.svg",
+        "width": 208,
+        "height": 136,
+        "alt": "Obdélník rozdělený na 5 krát 3 čtverce, po stranách čtverců vede silná lomená čára"
+      },
+      "zadani": "Obdélník je rozdělený na stejné čtverce. Silná lomená čára vede po jejich stranách a měří 45 cm (viz obrázek). Kolik centimetrů je obvod celého obdélníku?",
+      "odpoved": "80",
+      "reseni_kroky": [
+        "Projdi silnou čáru a počítej strany čtverců: 1 + 1 + 2 + 2 + 1 + 1 + 1 = 9.",
+        "Devět stran měří 45 cm, jedna strana čtverce měří 45 : 9 = 5 cm.",
+        "Obdélník má na délku 5 čtverců, tedy 5 · 5 = 25 cm, a na výšku 3 čtverce, tedy 3 · 5 = 15 cm.",
+        "Obvod je 25 + 15 + 25 + 15 = 80 cm."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_LOM_07",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_obvod",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-lom-07.svg",
+        "width": 290,
+        "height": 116,
+        "alt": "Tři lomené čáry ze svislých a vodorovných úseček, první má tři úsečky, druhá pět, třetí sedm"
+      },
+      "zadani": "Každý obrazec je lomená čára z úseček dlouhých 4 cm. První obrazec má 3 úsečky a každý další má o 2 úsečky více než předchozí (viz obrázek).",
+      "podulohy": [
+        {
+          "otazka": "Kolik centimetrů měří čára v pátém obrazci?",
+          "odpoved": "44",
+          "jednotka": "cm"
+        },
+        {
+          "otazka": "V kolikátém obrazci měří čára 92 cm?",
+          "odpoved": "11"
+        }
+      ],
+      "odpoved": "44 ; 11",
+      "reseni_kroky": [
+        "V pátém obrazci přibyly 2 úsečky čtyřikrát: 3 + 4 · 2 = 11 úseček.",
+        "Čára v něm měří 11 · 4 = 44 cm.",
+        "Čára dlouhá 92 cm má 92 : 4 = 23 úseček.",
+        "Oproti prvnímu obrazci přibylo 23 − 3 = 20 úseček, tedy 20 : 2 = 10krát dvě. Je to 11. obrazec."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_POL_06",
+      "trida": 5,
+      "tema": "p5_obsah",
+      "podtema": "p5_obvod",
+      "obtiznost": 2,
+      "dovednost": "obvod",
+      "zadani": "Všechny útvary mají strany v celých centimetrech. Rozhodni o každém tvrzení, zda je pravdivé.",
+      "tvrzeni": [
+        {
+          "text": "Pětiúhelník se všemi stranami 4 cm má stejný obvod jako čtverec se stranou 5 cm.",
+          "pravda": true
+        },
+        {
+          "text": "Šestiúhelník se všemi stranami 3 cm má větší obvod než rovnostranný trojúhelník se stranou 6 cm.",
+          "pravda": false
+        },
+        {
+          "text": "Rovnoramenný trojúhelník s rameny 7 cm a základnou 4 cm má obvod 18 cm.",
+          "pravda": true
+        }
+      ],
+      "odpoved": "A ; N ; A",
+      "reseni_kroky": [
+        "Pětiúhelník má 5 stran, obvod 5 · 4 = 20 cm. Čtverec má obvod 4 · 5 = 20 cm. První tvrzení platí.",
+        "Šestiúhelník má obvod 6 · 3 = 18 cm. Rovnostranný trojúhelník má tři stejné strany, obvod 3 · 6 = 18 cm. Obvody jsou stejné. Druhé tvrzení neplatí.",
+        "Rovnoramenný trojúhelník má dvě stejná ramena. Obvod je 7 + 7 + 4 = 18 cm. Třetí tvrzení platí."
+      ],
+      "cas_sekund": 150,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_POL_01",
+      "trida": 5,
+      "tema": "p5_rysovani",
+      "podtema": "p5_polohy",
+      "obtiznost": 1,
+      "dovednost": "zaklad",
+      "image": {
+        "kind": "static",
+        "url": "/obrazky/chybi5/p5-pol-01.svg",
+        "width": 280,
+        "height": 170,
+        "alt": "Dvě vodorovné přímky a, b a jedna svislá přímka c, u průsečíku a, c je značka pravého úhlu"
+      },
+      "zadani": "Na obrázku jsou přímky a, b a c. Přímka c svírá s přímkou a pravý úhel a přímky a, b mají všude stejnou vzdálenost. Rozhodni o každém tvrzení, zda je pravdivé.",
+      "tvrzeni": [
+        {
+          "text": "Přímky a, b jsou rovnoběžky.",
+          "pravda": true
+        },
+        {
+          "text": "Přímky b, c jsou různoběžky.",
+          "pravda": true
+        },
+        {
+          "text": "Přímka c je kolmá na přímku a, ale není kolmá na přímku b.",
+          "pravda": false
+        }
+      ],
+      "odpoved": "A ; A ; N",
+      "reseni_kroky": [
+        "Přímky, které mají všude stejnou vzdálenost, se nikdy neprotnou. Jsou to rovnoběžky. První tvrzení platí.",
+        "Přímky b, c se protínají v jednom bodě. Jsou to různoběžky. Druhé tvrzení platí.",
+        "Přímka kolmá na jednu rovnoběžku je kolmá i na druhou, c je tedy kolmá na obě. Třetí tvrzení neplatí."
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_POL_02",
+      "trida": 5,
+      "tema": "p5_rysovani",
+      "podtema": "p5_polohy",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Přímky a, b jsou rovnoběžné. Přímky c, d jsou různoběžné a každá z nich protíná obě přímky a, b. Žádné tři z těchto přímek neprocházejí jedním bodem. Kolik průsečíků mají všechny čtyři přímky dohromady?",
+      "odpoved": "5",
+      "reseni_kroky": [
+        "Přímky a, b jsou rovnoběžné, žádný průsečík nemají.",
+        "Přímka c protne a i b, to jsou 2 průsečíky. Přímka d také protne a i b, to jsou další 2 průsečíky.",
+        "Přímky c, d jsou různoběžné, mají spolu 1 průsečík. Dohromady je průsečíků 2 + 2 + 1 = 5."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_POL_03",
+      "trida": 5,
+      "tema": "p5_telesa",
+      "podtema": "p5_kvadr",
+      "obtiznost": 1,
+      "dovednost": "kvadr",
+      "zadani": "Ke každému popisu (1–3) přiřaď těleso z nabídky (A–F).",
+      "prirazeni": {
+        "nabidka": [
+          "krychle",
+          "kvádr",
+          "koule",
+          "válec",
+          "kužel",
+          "jehlan"
+        ],
+        "polozky": [
+          {
+            "text": "Má 6 stejných čtvercových stěn.",
+            "spravna": 0
+          },
+          {
+            "text": "Nemá žádnou hranu ani vrchol a kutálí se na všechny strany.",
+            "spravna": 2
+          },
+          {
+            "text": "Má jednu podstavu ve tvaru kruhu a nahoře jeden vrchol.",
+            "spravna": 4
+          }
+        ]
+      },
+      "odpoved": "1–A ; 2–C ; 3–E",
+      "reseni_kroky": [
+        "Šest stejných čtvercových stěn má krychle. Kvádr může mít stěny různě velké. (A)",
+        "Bez hran a vrcholů je koule, míč se kutálí na všechny strany. (C)",
+        "Kruhovou podstavu a špičku má kužel. Válec má podstavy dvě a jehlan má podstavu s rovnými stranami. (E)"
+      ],
+      "cas_sekund": 90,
+      "sm2_interval": 1
+    },
+    {
+      "id": "P5_POL_05",
+      "trida": 5,
+      "tema": "p5_telesa",
+      "podtema": "p5_kvadr",
+      "obtiznost": 3,
+      "dovednost": "testove",
+      "zadani": "Děti stavějí modely ze špejlí a kuliček. V každém vrcholu je jedna kulička a každá hrana je jedna špejle. Postavily několik krychlí a několik jehlanů se čtvercovou podstavou a použily na ně přesně 41 kuliček.",
+      "podulohy": [
+        {
+          "otazka": "Kolik krychlí postavily?",
+          "odpoved": "2"
+        },
+        {
+          "otazka": "Kolik špejlí na všechny modely použily?",
+          "odpoved": "64"
+        }
+      ],
+      "odpoved": "2 ; 64",
+      "reseni_kroky": [
+        "Krychle má 8 vrcholů a 12 hran. Jehlan se čtvercovou podstavou má 5 vrcholů a 8 hran.",
+        "Zkoušej počet krychlí. Na jednu je 8 kuliček, zbývá 41 − 8 = 33 a to nejde rozdělit po 5.",
+        "Na 2 krychle je 16 kuliček, zbývá 41 − 16 = 25 a to je přesně na 5 jehlanů. Pro 3, 4 nebo 5 krychlí by zbylo 17, 9 nebo 1, to po 5 také nejde.",
+        "Špejlí bylo 2 · 12 = 24 na krychle a 5 · 8 = 40 na jehlany, dohromady 24 + 40 = 64."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
     }
   ]
 }

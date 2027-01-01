@@ -2,7 +2,7 @@
   "_info": "Kronika novinek MateMaxu (viz src/lib/obsah.ts). Při každé změně obsahu přidej zápis a přepiš stav. datum = den nasazení naostro, null = hotové a čeká na nasazení. Test e2e/obsah.spec.ts hlídá, že stav sedí s kódem.",
   "stav": {
     "priklady9": 1419,
-    "priklady5": 840,
+    "priklady5": 866,
     "odmeny5": 89,
     "odmeny9": 90,
     "truhly": 9,
@@ -16,6 +16,11 @@
     "vyzvy": 30
   },
   "zapisy": [
+    {
+      "datum": null,
+      "oblast": "priklady5",
+      "popis": "+26 úloh podle skutečných testů: 12 na číselnou osu, 6 na lomenou čáru, 5 na přímky, tělesa a útvary a 3 hádanky s číslicemi, 15 z nich testových; i s nápovědami"
+    },
     {
       "datum": "2026-12-31",
       "oblast": "priklady5",
