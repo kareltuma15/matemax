@@ -4,21 +4,22 @@ import { scenarUlohy } from "../src/lib/platno";
 import { checkAnswer } from "../src/lib/normalize";
 import { POHYB_PRACE_IDS } from "../src/lib/platno/pohyb-prace";
 import { POMER_VEK_IDS } from "../src/lib/platno/pomer-vek";
+import { SLOVNI_ROVNICE_IDS } from "../src/lib/platno/slovni-rovnice";
 
 /**
- * Nápověda s plátnem pro pohyb, společnou práci, úměru, poměr, měřítko a věk (9. třída, slovní úlohy).
+ * Nápověda s plátnem pro pohyb, společnou práci, úměru, poměr, měřítko, věk, peníze a rovnice ze zadání (9. třída, slovní úlohy).
  * Testy hlídají matematiku: každý početní řádek musí sedět a výsledek z plátna musí políčko uznat.
  */
 const odhad = (t: string, s: number) => t.length * s * 0.58;
 const b = (t: string) => t.replace(/\u00a0/g, " ");
-const ulohy = [...POHYB_PRACE_IDS, ...POMER_VEK_IDS].map((id) => { const e = examples.find((x) => x.id === id)!; return { e, s: scenarUlohy(e)! }; });
+const ulohy = [...POHYB_PRACE_IDS, ...POMER_VEK_IDS, ...SLOVNI_ROVNICE_IDS].map((id) => { const e = examples.find((x) => x.id === id)!; return { e, s: scenarUlohy(e)! }; });
 
 /** Hodnota strany rovnosti. Když je v řádku čas na hodinách nebo hodiny i minuty, počítá se všechno v hodinách. */
 const hodnota = (t: string, cas: boolean, x?: number): number => {
   let js = t.replace(/(\d) (?=\d{3}(?!\d))/g, "$1").replace(/,/g, ".");
   if (cas) js = js.replace(/(\d+):(\d\d)/g, (_, h, m) => `(${Number(h)}+${Number(m)}/60)`).replace(/(\d+(?:\.\d+)?) h (\d+) min/g, "($1+$2/60)").replace(/(\d+) min/g, "($1/60)");
   if (x !== undefined) js = js.replace(/(\d)x/g, "$1·x").replace(/x/g, () => `(${x})`);
-  js = js.replace(/(\d+)\/(\d+)/g, "($1/$2)").replace(/m²|km\/h|\p{L}+/gu, "").replace(/%/g, "").replace(/−/g, "-").replace(/·/g, "*").replace(/:/g, "/");
+  js = js.replace(/(\d+)\/(\d+)/g, "($1/$2)").replace(/c?m²|km\/h|\p{L}+/gu, "").replace(/%/g, "").replace(/−/g, "-").replace(/·/g, "*").replace(/:/g, "/");
   return Function(`"use strict"; return (${js});`)() as number;
 };
 function sedi(radek: string, vysledky: number[] = []): string | null {
@@ -36,22 +37,25 @@ function sedi(radek: string, vysledky: number[] = []): string | null {
 test.describe.configure({ mode: "parallel" });
 test.describe("scénáře pohybu a práce (bez prohlížeče)", () => {
   test("všechny zapsané úlohy mají plátno; výpočty sedí a políčko uzná výsledek", () => {
-    expect(ulohy.length).toBeGreaterThanOrEqual(128);
+    expect(ulohy.length).toBeGreaterThanOrEqual(187);
     expect(ulohy.filter((u) => !u.s).map((u) => u.e?.id)).toEqual([]);
     const vady: string[] = [];
     for (const { e, s } of ulohy) {
-      const radky = s.kroky.flatMap((k) => k.radky ?? []), vysledky = radky.filter((r) => !/\dx/.test(r.vypocet)).map((r) => parseFloat(b(r.vypocet).split("=").at(-1)!.replace(/ (?=\d{3})/g, "").replace(",", ".")));
+      const radky = s.kroky.flatMap((k) => k.radky ?? []), vysledky = radky.filter((r) => !/\dx/.test(r.vypocet)).map((r) => parseFloat(b(r.vypocet).split("=").at(-1)!.replace(/ (?=\d{3})/g, "").replace(",", "."))).concat(parseFloat(String(e.odpoved).replace(",", "."))).filter((x) => !Number.isNaN(x));
       for (const r of radky) {
-        const v = sedi(r.vypocet, vysledky);
+        let v: string | null;
+        try { v = sedi(r.vypocet, vysledky); } catch { v = `nečitelný řádek ${r.vypocet}`; }
         if (v) vady.push(`${e.id}: ${v}`);
         if (r.vypocet.length > 32) vady.push(`${e.id}: dlouhý řádek ${r.vypocet}`);
       }
       const konec = b(s.kroky.at(-1)!.radky![0].vypocet).replace(/^.*=\s*/, "");
       const [prvni, ...dalsi] = String(e.odpoved).split(";").map((o) => o.trim());
       // úloha s více políčky: ostatní výsledky plátno neprozradí
-      if (dalsi.length) for (const d of dalsi) if (radky.some((r) => new RegExp(`(^|\\D)${d}($|\\D)`).test(b(r.vypocet).split("=").at(-1)!)) || s.kroky.at(-1)!.text.includes(d)) vady.push(`${e.id}: prozradí další výsledek ${d}`);
+      if (dalsi.length) for (const d of dalsi) if (d !== prvni && (radky.some((r) => new RegExp(`(^|\\D)${d}($|\\D)`).test(b(r.vypocet).split("=").at(-1)!)) || new RegExp(`(^|\\D)${d}($|\\D)`).test(b(s.kroky.at(-1)!.text).split(". ").slice(1).join(". ")))) vady.push(`${e.id}: prozradí další výsledek ${d}`);
       if (dalsi.length && !s.kroky.at(-2)!.text.includes("prvního políčka")) vady.push(`${e.id}: chybí „do prvního políčka“`);
-      if (!checkAnswer(konec, prvni)) vady.push(`${e.id}: políčko neuzná „${konec}“ (uloženo ${e.odpoved})`);
+      const vyber = e.moznosti?.filter((m) => new RegExp(`(^|\\D)${konec.replace(/^v /, "")}`).test(b(m)));
+      if (vyber?.length) { if (vyber.length !== 1 || vyber[0] !== e.odpoved) vady.push(`${e.id}: výsledek „${konec}“ neukáže na jednu možnost`); }
+      else if (!checkAnswer(konec, prvni)) vady.push(`${e.id}: políčko neuzná „${konec}“ (uloženo ${e.odpoved})`);
     }
     expect(vady).toEqual([]);
   });
@@ -61,7 +65,7 @@ test.describe("scénáře pohybu a práce (bez prohlížeče)", () => {
     for (const { e, s } of ulohy) {
       const chyba = (t: string) => vady.push(`${e.id}: ${t}`);
       if (s.kroky[0].druh !== "kam" || s.kroky.at(-1)!.druh !== "reseni") chyba("pořadí kroků");
-      if (!s.kroky.at(-2)!.dopocitej || !s.kroky.at(-2)!.text.includes("políčka")) chyba("poslední výpočet není na žákovi");
+      if (!s.kroky.at(-2)!.dopocitej || !/políčka|vyber správnou/.test(s.kroky.at(-2)!.text)) chyba("poslední výpočet není na žákovi");
       if (!s.kroky.some((k) => k.otazka)) chyba("chybí otázka na typickou chybu");
       for (const k of s.kroky) {
         if (/undefined|NaN|null/.test(k.text)) chyba(`text ${k.text}`);
@@ -107,7 +111,7 @@ const bezPreteceni = async (page: Page, co: string) => {
   expect(vad, co).toEqual([]);
 };
 
-const PRUCHODY = { "silnice": ["SLO_001", "SLO_037", "SLO_032", "SLO_006", "SLO3_24"], "dohánění a jiné": ["SLO_004", "TN2_15", "SLO_069", "SLO_008", "SLO3_26"], "práce": ["SLO_012", "SLO2_11", "SLO_013", "SLO_058", "SLD3_10"], "poměr a měřítko": ["t01_18", "t01_14", "SLO3_23", "SLD1_16", "GEO_053"], "věk a x": ["SLO_024", "SLO_021", "SLO_060", "SLO_077", "SLO_025"], "nové práce": ["t08_19", "t08_08", "t08_04", "t08_13", "t08_16"], "lidé a úměra": ["SLO_043", "SLD3_01", "SLO2_14", "SLD2_03", "G06_53"] };
+const PRUCHODY = { "rovnice ze zadání": ["ROV3_18", "SLO3_30", "ROV3_24", "ROV3_16", "TN2_13"], "peníze a směsi": ["ROV_067", "SLO2_17", "SLO_073", "SLO_064", "SLO_018"], "nabídka odpovědí": ["G05_64", "TN2_20", "SLO3_19", "SLO2_08", "t08_20"], "silnice": ["SLO_001", "SLO_037", "SLO_032", "SLO_006", "SLO3_24"], "dohánění a jiné": ["SLO_004", "TN2_15", "SLO_069", "SLO_008", "SLO3_26"], "práce": ["SLO_012", "SLO2_11", "SLO_013", "SLO_058", "SLD3_10"], "poměr a měřítko": ["t01_18", "t01_14", "SLO3_23", "SLD1_16", "GEO_053"], "věk a x": ["SLO_024", "SLO_021", "SLO_060", "SLO_077", "SLO_025"], "nové práce": ["t08_19", "t08_08", "t08_04", "t08_13", "t08_16"], "lidé a úměra": ["SLO_043", "SLD3_01", "SLO2_14", "SLD2_03", "G06_53"] };
 for (const [cast, ids] of Object.entries(PRUCHODY)) test(`průchod na 320 px: ${cast}`, async ({ page }) => {
   test.setTimeout(150_000);
   await page.setViewportSize({ width: 320, height: 720 });

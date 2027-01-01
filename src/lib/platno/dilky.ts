@@ -37,7 +37,7 @@ const n1 = (x: number) => Number(x.toFixed(1));
 /** Obrázek stavu; `z` je stav předtím (podle něj se pozná, co je nové). */
 export function obrazDilku(plan: Plan, s: Stav, z?: Stav): Snimek {
   return (merit: Merit) => {
-    const kraj = 10 + Math.max(...plan.jmena.map((j) => merit(j, 17))) + 14;
+    const kraj = 10 + Math.max(...plan.jmena.map((j) => merit(j, 17)), ...(s.jmena ?? []).map((j) => merit(j, 17))) + 14;
     const konec = plan.konce ? Math.max(...plan.konce.map((k) => merit(k, 17))) + 8 : 0;
     const U = Math.min(118, (SIRKA - 10 - kraj - konec) / plan.sirka), vyska = NAHORE + plan.jmena.length * ROZTEC + 34;
     const y = (r: number) => NAHORE + r * ROZTEC;
