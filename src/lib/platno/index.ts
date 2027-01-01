@@ -2,6 +2,7 @@ import type { DBExample } from "@/types";
 import type { Scenar } from "./typy";
 import { scenarPoradiOperaci } from "./poradi-operaci";
 import { scenarSlovniDilky } from "./slovni-dilky";
+import { scenarSlovni5 } from "./slovni-5";
 import { scenarRovnice } from "./rovnice";
 import { scenarVypoctu } from "./vypocty";
 import { scenarZlomku } from "./zlomky9";
@@ -20,7 +21,7 @@ export { poradiMoznosti } from "./typy";
 const JE_MOCNINA = /\^|\\sqrt|√|[²³⁴⁵]/;
 
 export function scenarUlohy(ex: Pick<DBExample, "id" | "tema" | "zadani" | "moznosti" | "image" | "odpoved">): Scenar | null {
-  if (ex.tema === "p5_slovni") return scenarSlovniDilky(ex.id);
+  if (ex.tema === "p5_slovni") return scenarSlovniDilky(ex.id) ?? scenarSlovni5(ex.id);
   if (ex.tema === "vyrazy" && ex.moznosti?.length && !ex.image) return scenarUprav(ex.zadani, ex.odpoved, true);
   // rovnice ze slovního zadání a peníze; u nabídky odpovědí žák místo psaní vybírá
   if ((ex.tema === "slovni_ulohy" || ex.tema === "rovnice") && !ex.image) {
