@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 246" width="300" height="246" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Tři řetězce šipek. První: 7, plus K, krát 3, minus K, konec 35. Druhý: 60, děleno K, plus 8, krát K, konec 84. Třetí: K, krát 4, minus 18, děleno 2, konec K</title>
+  <rect width="300" height="246" fill="#ffffff"/>
+  <text x="8" y="18" font-size="13" font-weight="600" fill="#2E6DA4" text-anchor="start">1. diagram</text>
+  <circle cx="23" cy="56" r="19" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="23" y="61" font-size="15" font-weight="600" fill="#0D1B3E" text-anchor="middle">7</text>
+  <circle cx="107.67" cy="56" r="19" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+  <circle cx="192.33" cy="56" r="19" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+  <circle cx="277" cy="56" r="19" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="277" y="61" font-size="15" font-weight="600" fill="#0D1B3E" text-anchor="middle">35</text>
+  <line x1="44" y1="56" x2="77.67" y2="56" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M85.67 56 L77.67 60.5 L77.67 51.5 Z" fill="#0D1B3E"/>
+  <text x="64.33" y="47" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">+ K</text>
+  <line x1="128.67" y1="56" x2="162.33" y2="56" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M170.33 56 L162.33 60.5 L162.33 51.5 Z" fill="#0D1B3E"/>
+  <text x="149" y="47" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">· 3</text>
+  <line x1="213.33" y1="56" x2="247" y2="56" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M255 56 L247 60.5 L247 51.5 Z" fill="#0D1B3E"/>
+  <text x="233.67" y="47" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">− K</text>
+  <text x="8" y="98" font-size="13" font-weight="600" fill="#2E6DA4" text-anchor="start">2. diagram</text>
+  <circle cx="23" cy="136" r="19" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="23" y="141" font-size="15" font-weight="600" fill="#0D1B3E" text-anchor="middle">60</text>
+  <circle cx="107.67" cy="136" r="19" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+  <circle cx="192.33" cy="136" r="19" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+  <circle cx="277" cy="136" r="19" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="277" y="141" font-size="15" font-weight="600" fill="#0D1B3E" text-anchor="middle">84</text>
+  <line x1="44" y1="136" x2="77.67" y2="136" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M85.67 136 L77.67 140.5 L77.67 131.5 Z" fill="#0D1B3E"/>
+  <text x="64.33" y="127" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">: K</text>
+  <line x1="128.67" y1="136" x2="162.33" y2="136" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M170.33 136 L162.33 140.5 L162.33 131.5 Z" fill="#0D1B3E"/>
+  <text x="149" y="127" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">+ 8</text>
+  <line x1="213.33" y1="136" x2="247" y2="136" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M255 136 L247 140.5 L247 131.5 Z" fill="#0D1B3E"/>
+  <text x="233.67" y="127" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">· K</text>
+  <text x="8" y="178" font-size="13" font-weight="600" fill="#2E6DA4" text-anchor="start">3. diagram</text>
+  <circle cx="23" cy="216" r="19" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="23" y="221" font-size="15" font-weight="600" fill="#0D1B3E" text-anchor="middle">K</text>
+  <circle cx="107.67" cy="216" r="19" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+  <circle cx="192.33" cy="216" r="19" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+  <circle cx="277" cy="216" r="19" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="277" y="221" font-size="15" font-weight="600" fill="#0D1B3E" text-anchor="middle">K</text>
+  <line x1="44" y1="216" x2="77.67" y2="216" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M85.67 216 L77.67 220.5 L77.67 211.5 Z" fill="#0D1B3E"/>
+  <text x="64.33" y="207" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">· 4</text>
+  <line x1="128.67" y1="216" x2="162.33" y2="216" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M170.33 216 L162.33 220.5 L162.33 211.5 Z" fill="#0D1B3E"/>
+  <text x="149" y="207" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">− 18</text>
+  <line x1="213.33" y1="216" x2="247" y2="216" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M255 216 L247 220.5 L247 211.5 Z" fill="#0D1B3E"/>
+  <text x="233.67" y="207" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">: 2</text>
+</svg>

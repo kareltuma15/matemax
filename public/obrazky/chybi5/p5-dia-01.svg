@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 68" width="300" height="68" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Řetězec: 5, šipka krát K do prázdného kroužku, šipka plus K do kroužku s číslem 24</title>
+  <rect width="300" height="68" fill="#ffffff"/>
+  <circle cx="23" cy="38" r="19" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="23" y="43" font-size="15" font-weight="600" fill="#0D1B3E" text-anchor="middle">5</text>
+  <circle cx="150" cy="38" r="19" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+  <circle cx="277" cy="38" r="19" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="277" y="43" font-size="15" font-weight="600" fill="#0D1B3E" text-anchor="middle">24</text>
+  <line x1="44" y1="38" x2="120" y2="38" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M128 38 L120 42.5 L120 33.5 Z" fill="#0D1B3E"/>
+  <text x="85.5" y="29" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">· K</text>
+  <line x1="171" y1="38" x2="247" y2="38" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M255 38 L247 42.5 L247 33.5 Z" fill="#0D1B3E"/>
+  <text x="212.5" y="29" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">+ K</text>
+</svg>

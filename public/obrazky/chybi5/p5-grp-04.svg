@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 216" width="296" height="216" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Sloupcový graf výšky fazole: 1. den 10 cm, 4. den 22 cm, u ostatních dnů je otazník</title>
+  <rect width="296" height="216" fill="#ffffff"/>
+  <text x="6" y="16" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="start">výška v cm</text>
+  <line x1="40" y1="190" x2="290" y2="190" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="34" y="194" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">0</text>
+  <line x1="40" y1="180" x2="290" y2="180" stroke="#C9D3E0" stroke-width="1"/>
+  <line x1="40" y1="170" x2="290" y2="170" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="174" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">4</text>
+  <line x1="40" y1="160" x2="290" y2="160" stroke="#C9D3E0" stroke-width="1"/>
+  <line x1="40" y1="150" x2="290" y2="150" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="154" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">8</text>
+  <line x1="40" y1="140" x2="290" y2="140" stroke="#C9D3E0" stroke-width="1"/>
+  <line x1="40" y1="130" x2="290" y2="130" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="134" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">12</text>
+  <line x1="40" y1="120" x2="290" y2="120" stroke="#C9D3E0" stroke-width="1"/>
+  <line x1="40" y1="110" x2="290" y2="110" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="114" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">16</text>
+  <line x1="40" y1="100" x2="290" y2="100" stroke="#C9D3E0" stroke-width="1"/>
+  <line x1="40" y1="90" x2="290" y2="90" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="94" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">20</text>
+  <line x1="40" y1="80" x2="290" y2="80" stroke="#C9D3E0" stroke-width="1"/>
+  <line x1="40" y1="70" x2="290" y2="70" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="74" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">24</text>
+  <line x1="40" y1="60" x2="290" y2="60" stroke="#C9D3E0" stroke-width="1"/>
+  <line x1="40" y1="50" x2="290" y2="50" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="54" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">28</text>
+  <rect x="48.83" y="140" width="24" height="50" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="60.83" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">1. den</text>
+  <text x="102.5" y="182" font-size="16" font-weight="600" fill="#2E6DA4" text-anchor="middle">?</text>
+  <text x="102.5" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">2.</text>
+  <text x="144.17" y="182" font-size="16" font-weight="600" fill="#2E6DA4" text-anchor="middle">?</text>
+  <text x="144.17" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">3.</text>
+  <rect x="173.83" y="80" width="24" height="110" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="185.83" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">4.</text>
+  <text x="227.5" y="182" font-size="16" font-weight="600" fill="#2E6DA4" text-anchor="middle">?</text>
+  <text x="227.5" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">5.</text>
+  <text x="269.17" y="182" font-size="16" font-weight="600" fill="#2E6DA4" text-anchor="middle">?</text>
+  <text x="269.17" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">6.</text>
+</svg>

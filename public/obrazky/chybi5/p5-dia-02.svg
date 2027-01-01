@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 176" width="240" height="176" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Čtyři kroužky do čtverce, vlevo nahoře 10. Horem krát N a minus 30, dolem plus N a plus 5, obě cesty končí vpravo dole</title>
+  <rect width="240" height="176" fill="#ffffff"/>
+  <circle cx="62" cy="32" r="19" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="62" y="37" font-size="15" font-weight="600" fill="#0D1B3E" text-anchor="middle">10</text>
+  <circle cx="178" cy="32" r="19" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+  <circle cx="62" cy="138" r="19" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+  <circle cx="178" cy="138" r="19" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+  <line x1="83" y1="32" x2="148" y2="32" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M156 32 L148 36.5 L148 27.5 Z" fill="#0D1B3E"/>
+  <text x="120" y="23" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">· N</text>
+  <line x1="62" y1="53" x2="62" y2="108" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M62 116 L57.5 108 L66.5 108 Z" fill="#0D1B3E"/>
+  <text x="36" y="90" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">+ N</text>
+  <line x1="178" y1="53" x2="178" y2="108" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M178 116 L173.5 108 L182.5 108 Z" fill="#0D1B3E"/>
+  <text x="206" y="90" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">− 30</text>
+  <line x1="83" y1="138" x2="148" y2="138" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M156 138 L148 142.5 L148 133.5 Z" fill="#0D1B3E"/>
+  <text x="120" y="129" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">+ 5</text>
+</svg>

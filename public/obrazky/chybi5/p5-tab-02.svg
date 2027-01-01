@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 148" width="148" height="148" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Tabulka 3 krát 3: v horním řádku 5, prázdné pole a 9, v prostředním řádku vlevo 10, ostatní pole prázdná</title>
+  <rect width="148" height="148" fill="#ffffff"/>
+  <rect x="8" y="8" width="44" height="44" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="30" y="36" font-size="17" font-weight="600" fill="#0D1B3E" text-anchor="middle">5</text>
+  <rect x="52" y="8" width="44" height="44" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="96" y="8" width="44" height="44" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="118" y="36" font-size="17" font-weight="600" fill="#0D1B3E" text-anchor="middle">9</text>
+  <rect x="8" y="52" width="44" height="44" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="30" y="80" font-size="17" font-weight="600" fill="#0D1B3E" text-anchor="middle">10</text>
+  <rect x="52" y="52" width="44" height="44" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="96" y="52" width="44" height="44" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="8" y="96" width="44" height="44" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="52" y="96" width="44" height="44" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="96" y="96" width="44" height="44" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.5"/>
+</svg>

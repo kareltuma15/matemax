@@ -19,6 +19,12 @@
 - Testy: admin 250/250. Zbytek: 1328 prošlo, spadl test počtu scén s dílky (hranice snížena ze 45 na 44, jedna scéna patřila vyřazené úloze) a na mobilu dvakrát načtení obrázku při třech sadách najednou; samostatně prošly všechny. Nepouštět tři sady zároveň.
 - `ADMIN2_E2E=1` musí mít i dev server, jinak padá test uvítání na /vitej.
 
+## Čeká na schválení: 36 úloh pro 5. třídu (typy ze skutečných testů)
+- Náhled `docs/obsah-2027-01/nahled-7-typy.html`, zdroj `scripts/varka-5d-2027-01/`, skripty `build-5-typy-2027-01.mjs` (kontrola, `nahled`, `zapis`) a `nahled-5-typy-2027-01.mjs`.
+- Vybráno po přečtení všech 18 čitelných testů 2022–2026: diagramy se stejnými písmeny 3, závorky 1, tabulky, číslice a mince 4, výměny a balení 3, rozestupy a proužky 4, hry o body 3, den po dni 3, dvojice a skupiny 4, váhy, směsi a nákupy 4, grafy 4, tečky na kostkách 3. Střední 10, testových 26, obrázků 14.
+- Ověřeno: 38 nezávislých kontrol, všech 36 vyřešeno v appce na 320 px, světlý i tmavý režim.
+- Po schválení: zapis, build-seznam, kronika (866 → 902, `datum: null`), audity, celá sada testů, sestavení. Nasadit až na „nasaď“.
+
 ## NASAZENO 1. 1. 2027: 26 úloh pro 5. třídu
 
 - **Pravidlo (Karel 1. 1.): do 5. třídy jen to, co je ve skutečných testech CERMAT. Požadavky 2027 samy nestačí.** První náhled s 50 úlohami proto neplatí. Vyřazeno bez zápisu: záporná a desetinná čísla, sčítání a odčítání zlomků, km², křivá čára, rozvinutý zápis a řády, hrany jehlanu.

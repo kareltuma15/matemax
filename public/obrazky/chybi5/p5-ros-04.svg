@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 74" width="300" height="74" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Páska se střídajícími se žlutými proužky dlouhými 7 cm a modrými dlouhými 5 cm, začíná žlutým</title>
+  <rect width="300" height="74" fill="#ffffff"/>
+  <rect x="8" y="20" width="54.6" height="26" fill="#F7D774" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="35.3" y="64" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">7 cm</text>
+  <rect x="62.6" y="20" width="39" height="26" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="82.1" y="64" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">5 cm</text>
+  <rect x="101.6" y="20" width="54.6" height="26" fill="#F7D774" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="156.2" y="20" width="39" height="26" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="195.2" y="20" width="54.6" height="26" fill="#F7D774" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="249.8" y="20" width="39" height="26" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="8" y="13" font-size="12" font-weight="600" fill="#2E6DA4" text-anchor="start">volný konec</text>
+</svg>

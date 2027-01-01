@@ -1,0 +1,471 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5. třída: typy úloh ze skutečných testů</title><style>
+:root{--p:#0D1B3E;--m:#5a6782;--l:#dbe3f0;--b:#f6f8fc;--k:#fff;--ok:#14753A;--a:#2E6DA4}
+@media(prefers-color-scheme:dark){:root{--p:#e8edf7;--m:#a4b0c8;--l:#2c3a57;--b:#0f172a;--k:#18233b;--ok:#6ee7a0;--a:#8dc1ee}}
+*{box-sizing:border-box}body{margin:0;background:var(--b);color:var(--p);font:17px/1.5 system-ui,sans-serif}main{max-width:760px;margin:0 auto;padding:20px 16px 60px}h1{font-size:1.6rem;line-height:1.2}h2{margin-top:2.5rem;padding-top:1rem;border-top:2px solid var(--l)}h3{margin:0 0 .5rem}small,.n{color:var(--m);font-weight:400}article{background:var(--k);border:1px solid var(--l);border-radius:14px;padding:16px;margin:14px 0}p{margin:.5rem 0}ol{padding-left:1.4rem;margin:.5rem 0}.m{list-style:none;padding:0}.ok{color:var(--ok);font-weight:700}.obr{background:#fff;border:1px solid var(--l);border-radius:10px;display:flex;justify-content:center;margin:8px 0;padding:4px}.obr svg{max-width:100%;height:auto}a{color:var(--a)}summary{cursor:pointer;color:var(--a);font-weight:600;padding:6px 0}.pred{color:var(--m)}.pred>span:first-child,.po>span:first-child{display:inline-block;font-size:.8rem;font-weight:700;border:1px solid currentColor;border-radius:6px;padding:0 6px;margin-right:4px}.po{border-top:1px dashed var(--l);padding-top:10px}.tab{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--l);vertical-align:top}
+.rys{display:flex;flex-wrap:wrap;gap:10px}.rys figure{margin:0;flex:1 1 260px}.rys svg{width:100%;height:auto;background:#fff;border-radius:10px}figcaption{font-size:.85rem;color:var(--m)}</style></head><body><main><h1>5. třída: typy úloh ze skutečných testů</h1><p>36 nových úloh ke schválení, všechny na učivo, které je ve skutečných testech CERMAT. V databázi zatím nejsou.</p><p><a href="#DIA">Diagramy se stejnými písmeny (3)</a> · <a href="#ZAV">Doplň závorky (1)</a> · <a href="#TAB">Tabulky s čísly, číslice a mince (4)</a> · <a href="#VYM">Výměny a balení (3)</a> · <a href="#ROS">Rozestupy a proužky (4)</a> · <a href="#HRY">Hry a soutěže o body (3)</a> · <a href="#DNY">Co se děje den po dni (3)</a> · <a href="#SKU">Dvojice a skupiny (4)</a> · <a href="#VAZ">Váhy, směsi a nákupy (4)</a> · <a href="#GRP">Grafy, ve kterých nestačí číst (4)</a> · <a href="#KOS">Tečky na slepených kostkách (3)</a></p><h2 id="DIA">Diagramy se stejnými písmeny</h2><p>Ve skutečných testech 2022, 2023, 2025 a 2026. V appce je jen 7 jednoduchých řetězců šipek.</p><article id="u1"><h3>1. úloha <small>střední · dvě otázky</small></h3><div class="obr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 68" width="300" height="68" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Řetězec: 5, šipka krát K do prázdného kroužku, šipka plus K do kroužku s číslem 24</title>
+  <rect width="300" height="68" fill="#ffffff"/>
+  <circle cx="23" cy="38" r="19" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="23" y="43" font-size="15" font-weight="600" fill="#0D1B3E" text-anchor="middle">5</text>
+  <circle cx="150" cy="38" r="19" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+  <circle cx="277" cy="38" r="19" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="277" y="43" font-size="15" font-weight="600" fill="#0D1B3E" text-anchor="middle">24</text>
+  <line x1="44" y1="38" x2="120" y2="38" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M128 38 L120 42.5 L120 33.5 Z" fill="#0D1B3E"/>
+  <text x="85.5" y="29" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">· K</text>
+  <line x1="171" y1="38" x2="247" y2="38" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M255 38 L247 42.5 L247 33.5 Z" fill="#0D1B3E"/>
+  <text x="212.5" y="29" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">+ K</text>
+</svg>
+</div><p>Obě písmena K v diagramu znamenají stejné číslo. Všechny výpočty ve směru šipek jsou správné.</p><ol><li>Které číslo patří místo písmene K? <b class="ok">4</b></li><li>Které číslo patří do prázdného kroužku? <b class="ok">20</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>V prázdném kroužku je 5krát K. Potom se ještě jednou přičte K.</li><li>Číslo 24 je tedy 6krát K. K = 24 : 6 = 4.</li><li>V prázdném kroužku je 5 · 4 = 20. Zkouška: 20 + 4 = 24.</li></ol><p class="n"><b>Kam se dívat:</b> Kolikrát K je v prázdném kroužku a kolikrát K je potom na konci?</p><p class="n"><b>Zkus sám:</b> 3krát M a ještě jednou M je dohromady 28. Kolik je M? (7)</p></details></article><article id="u2"><h3>2. úloha <small>těžká, jako v testu · dvě otázky</small></h3><div class="obr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 176" width="240" height="176" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Čtyři kroužky do čtverce, vlevo nahoře 10. Horem krát N a minus 30, dolem plus N a plus 5, obě cesty končí vpravo dole</title>
+  <rect width="240" height="176" fill="#ffffff"/>
+  <circle cx="62" cy="32" r="19" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="62" y="37" font-size="15" font-weight="600" fill="#0D1B3E" text-anchor="middle">10</text>
+  <circle cx="178" cy="32" r="19" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+  <circle cx="62" cy="138" r="19" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+  <circle cx="178" cy="138" r="19" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+  <line x1="83" y1="32" x2="148" y2="32" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M156 32 L148 36.5 L148 27.5 Z" fill="#0D1B3E"/>
+  <text x="120" y="23" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">· N</text>
+  <line x1="62" y1="53" x2="62" y2="108" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M62 116 L57.5 108 L66.5 108 Z" fill="#0D1B3E"/>
+  <text x="36" y="90" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">+ N</text>
+  <line x1="178" y1="53" x2="178" y2="108" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M178 116 L173.5 108 L182.5 108 Z" fill="#0D1B3E"/>
+  <text x="206" y="90" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">− 30</text>
+  <line x1="83" y1="138" x2="148" y2="138" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M156 138 L148 142.5 L148 133.5 Z" fill="#0D1B3E"/>
+  <text x="120" y="129" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">+ 5</text>
+</svg>
+</div><p>Všechna písmena N v diagramu znamenají stejné číslo. Všechny výpočty ve směru šipek jsou správné, ať jdeš horem, nebo dolem.</p><ol><li>Které číslo patří místo písmene N? <b class="ok">5</b></li><li>Které číslo je v pravém dolním kroužku? <b class="ok">20</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Horem vyjde 10krát N a od toho se odečte 30.</li><li>Dolem vyjde 10 + N a ještě 5, to je N a 15.</li><li>Obě cesty dají stejné číslo. 10krát N je proto o 30 + 15 = 45 větší než jedno N.</li><li>9krát N je tedy 45 a N = 45 : 9 = 5.</li><li>Vpravo dole je 10 · 5 − 30 = 20. Zkouška dolem: 10 + 5 + 5 = 20.</li></ol><p class="n"><b>Kam se dívat:</b> Porovnej obě cesty. Končí ve stejném kroužku.</p><p class="n"><b>Zkus sám:</b> 4krát M je o 18 větší než M. Kolik je M? (6)</p></details></article><article id="u3"><h3>3. úloha <small>těžká, jako v testu · přiřazování A–F</small></h3><div class="obr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 246" width="300" height="246" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Tři řetězce šipek. První: 7, plus K, krát 3, minus K, konec 35. Druhý: 60, děleno K, plus 8, krát K, konec 84. Třetí: K, krát 4, minus 18, děleno 2, konec K</title>
+  <rect width="300" height="246" fill="#ffffff"/>
+  <text x="8" y="18" font-size="13" font-weight="600" fill="#2E6DA4" text-anchor="start">1. diagram</text>
+  <circle cx="23" cy="56" r="19" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="23" y="61" font-size="15" font-weight="600" fill="#0D1B3E" text-anchor="middle">7</text>
+  <circle cx="107.67" cy="56" r="19" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+  <circle cx="192.33" cy="56" r="19" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+  <circle cx="277" cy="56" r="19" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="277" y="61" font-size="15" font-weight="600" fill="#0D1B3E" text-anchor="middle">35</text>
+  <line x1="44" y1="56" x2="77.67" y2="56" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M85.67 56 L77.67 60.5 L77.67 51.5 Z" fill="#0D1B3E"/>
+  <text x="64.33" y="47" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">+ K</text>
+  <line x1="128.67" y1="56" x2="162.33" y2="56" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M170.33 56 L162.33 60.5 L162.33 51.5 Z" fill="#0D1B3E"/>
+  <text x="149" y="47" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">· 3</text>
+  <line x1="213.33" y1="56" x2="247" y2="56" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M255 56 L247 60.5 L247 51.5 Z" fill="#0D1B3E"/>
+  <text x="233.67" y="47" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">− K</text>
+  <text x="8" y="98" font-size="13" font-weight="600" fill="#2E6DA4" text-anchor="start">2. diagram</text>
+  <circle cx="23" cy="136" r="19" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="23" y="141" font-size="15" font-weight="600" fill="#0D1B3E" text-anchor="middle">60</text>
+  <circle cx="107.67" cy="136" r="19" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+  <circle cx="192.33" cy="136" r="19" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+  <circle cx="277" cy="136" r="19" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="277" y="141" font-size="15" font-weight="600" fill="#0D1B3E" text-anchor="middle">84</text>
+  <line x1="44" y1="136" x2="77.67" y2="136" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M85.67 136 L77.67 140.5 L77.67 131.5 Z" fill="#0D1B3E"/>
+  <text x="64.33" y="127" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">: K</text>
+  <line x1="128.67" y1="136" x2="162.33" y2="136" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M170.33 136 L162.33 140.5 L162.33 131.5 Z" fill="#0D1B3E"/>
+  <text x="149" y="127" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">+ 8</text>
+  <line x1="213.33" y1="136" x2="247" y2="136" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M255 136 L247 140.5 L247 131.5 Z" fill="#0D1B3E"/>
+  <text x="233.67" y="127" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">· K</text>
+  <text x="8" y="178" font-size="13" font-weight="600" fill="#2E6DA4" text-anchor="start">3. diagram</text>
+  <circle cx="23" cy="216" r="19" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="23" y="221" font-size="15" font-weight="600" fill="#0D1B3E" text-anchor="middle">K</text>
+  <circle cx="107.67" cy="216" r="19" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+  <circle cx="192.33" cy="216" r="19" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.8"/>
+  <circle cx="277" cy="216" r="19" fill="#EAF3FC" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="277" y="221" font-size="15" font-weight="600" fill="#0D1B3E" text-anchor="middle">K</text>
+  <line x1="44" y1="216" x2="77.67" y2="216" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M85.67 216 L77.67 220.5 L77.67 211.5 Z" fill="#0D1B3E"/>
+  <text x="64.33" y="207" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">· 4</text>
+  <line x1="128.67" y1="216" x2="162.33" y2="216" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M170.33 216 L162.33 220.5 L162.33 211.5 Z" fill="#0D1B3E"/>
+  <text x="149" y="207" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">− 18</text>
+  <line x1="213.33" y1="216" x2="247" y2="216" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M255 216 L247 220.5 L247 211.5 Z" fill="#0D1B3E"/>
+  <text x="233.67" y="207" font-size="14" font-weight="600" fill="#2E6DA4" text-anchor="middle">: 2</text>
+</svg>
+</div><p>V každém diagramu znamenají všechna písmena K stejné kladné číslo. Všechny výpočty ve směru šipek jsou správné. Ke každému diagramu přiřaď číslo, které patří místo písmene K (A–F).</p><p class="n">A) 3 · B) 4 · C) 6 · D) 7 · E) 9 · F) jiné číslo</p><ol><li>1. diagram <b class="ok">D) 7</b></li><li>2. diagram <b class="ok">A) 3</b></li><li>3. diagram <b class="ok">E) 9</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>V 1. diagramu je třikrát 7 a třikrát K, potom se jedno K odečte. Zbude 21 a dvakrát K, to je 35. Dvakrát K je 35 − 21 = 14, K je 7. (D)</li><li>Ve 2. diagramu zkus K = 3: 60 : 3 = 20, 20 + 8 = 28, 28 · 3 = 84. Sedí. Kdyby bylo K větší, vyšlo by na konci víc než 84. (A)</li><li>Ve 3. diagramu je před posledním krokem dvakrát K. Čtyřikrát K bez 18 je dvakrát K, takže dvakrát K je 18 a K je 9. (E)</li></ol><p class="n"><b>Kam se dívat:</b> Zkus, kolikrát je K v každém kroužku. Kdyby to nešlo, zkoušej malá čísla.</p><p class="n"><b>Zkus sám:</b> Od 5krát M se odečte jednou M. Co zbude? (4krát M)</p></details></article><h2 id="ZAV">Doplň závorky</h2><p>Ve skutečném testu 2025: kolik různých výsledků dá jeden příklad.</p><article id="u4"><h3>4. úloha <small>těžká, jako v testu · tři otázky</small></h3><p>Do příkladu 6 · 8 − 4 : 2 doplňujeme vždy jen jednu dvojici závorek, například (6 · 8) − 4 : 2. Zkoušíme všechny možnosti.</p><ol><li>Jaký nejmenší výsledek může vyjít? <b class="ok">12</b></li><li>Jaký největší výsledek může vyjít? <b class="ok">46</b></li><li>Kolik různých výsledků můžeme dostat? <b class="ok">4</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Některé závorky nic nezmění, třeba (6 · 8) − 4 : 2. Vyjde 48 − 2 = 46.</li><li>(6 · 8 − 4) : 2 je 44 : 2 = 22.</li><li>6 · (8 − 4) : 2 je 6 · 4 : 2 = 12.</li><li>6 · (8 − 4 : 2) je 6 · 6 = 36.</li><li>Nejmenší výsledek je 12, největší 46. Různé výsledky jsou 4: 12, 22, 36 a 46.</li></ol><p class="n"><b>Kam se dívat:</b> Závorka může začínat u každého čísla a může obsahovat dvě, tři i všechna čísla.</p><p class="n"><b>Zkus sám:</b> Kolik je 5 · (6 − 2)? (20)</p></details></article><h2 id="TAB">Tabulky s čísly, číslice a mince</h2><p>Ve skutečných testech 2025 a 2026: tabulka násobení, stejné součty v řádcích i sloupcích, kolikrát se napíše číslice, jaké částky jdou složit.</p><article id="u5"><h3>5. úloha <small>střední · dvě otázky</small></h3><div class="obr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 148" width="148" height="148" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Tabulka násobení: vlevo 5 a prázdné pole, nahoře dvě prázdná pole, uvnitř 15, 40, 24 a otazník</title>
+  <rect width="148" height="148" fill="#ffffff"/>
+  <rect x="8" y="8" width="44" height="44" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="30" y="36" font-size="17" font-weight="600" fill="#0D1B3E" text-anchor="middle">·</text>
+  <rect x="52" y="8" width="44" height="44" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="96" y="8" width="44" height="44" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="8" y="52" width="44" height="44" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="30" y="80" font-size="17" font-weight="600" fill="#0D1B3E" text-anchor="middle">5</text>
+  <rect x="52" y="52" width="44" height="44" fill="#D5DEE9" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="74" y="80" font-size="17" font-weight="600" fill="#0D1B3E" text-anchor="middle">15</text>
+  <rect x="96" y="52" width="44" height="44" fill="#D5DEE9" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="118" y="80" font-size="17" font-weight="600" fill="#0D1B3E" text-anchor="middle">40</text>
+  <rect x="8" y="96" width="44" height="44" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="52" y="96" width="44" height="44" fill="#D5DEE9" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="74" y="124" font-size="17" font-weight="600" fill="#0D1B3E" text-anchor="middle">24</text>
+  <rect x="96" y="96" width="44" height="44" fill="#D5DEE9" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="118" y="124" font-size="17" font-weight="600" fill="#2E6DA4" text-anchor="middle">?</text>
+</svg>
+</div><p>V každém šedém poli tabulky je součin čísla vlevo ve stejném řádku a čísla nahoře ve stejném sloupci (viz obrázek).</p><ol><li>Které číslo patří do prázdného bílého pole vlevo? <b class="ok">8</b></li><li>Které číslo patří místo otazníku? <b class="ok">64</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Nahoře nad číslem 15 je číslo 15 : 5 = 3.</li><li>V druhém řádku je 24. Vlevo je tedy 24 : 3 = 8.</li><li>Nahoře nad číslem 40 je 40 : 5 = 8.</li><li>Místo otazníku patří 8 · 8 = 64.</li></ol><p class="n"><b>Kam se dívat:</b> Začni řádkem, ve kterém znáš číslo vlevo.</p><p class="n"><b>Zkus sám:</b> Součin je 42 a jedno číslo je 6. Jaké je druhé? (7)</p></details></article><article id="u6"><h3>6. úloha <small>těžká, jako v testu · tři otázky</small></h3><div class="obr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 148" width="148" height="148" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Tabulka 3 krát 3: v horním řádku 5, prázdné pole a 9, v prostředním řádku vlevo 10, ostatní pole prázdná</title>
+  <rect width="148" height="148" fill="#ffffff"/>
+  <rect x="8" y="8" width="44" height="44" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="30" y="36" font-size="17" font-weight="600" fill="#0D1B3E" text-anchor="middle">5</text>
+  <rect x="52" y="8" width="44" height="44" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="96" y="8" width="44" height="44" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="118" y="36" font-size="17" font-weight="600" fill="#0D1B3E" text-anchor="middle">9</text>
+  <rect x="8" y="52" width="44" height="44" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="30" y="80" font-size="17" font-weight="600" fill="#0D1B3E" text-anchor="middle">10</text>
+  <rect x="52" y="52" width="44" height="44" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="96" y="52" width="44" height="44" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="8" y="96" width="44" height="44" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="52" y="96" width="44" height="44" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="96" y="96" width="44" height="44" fill="#ffffff" stroke="#0D1B3E" stroke-width="1.5"/>
+</svg>
+</div><p>Tabulka má obsahovat všechna celá čísla od 2 do 10, každé právě jednou. Součet v každém řádku i v každém sloupci má být stejný. Tři čísla už jsou doplněná (viz obrázek).</p><ol><li>Jaký je součet čísel v jednom řádku? <b class="ok">18</b></li><li>Které číslo patří do prostředního pole? <b class="ok">6</b></li><li>Které číslo patří do pravého dolního pole? <b class="ok">7</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Součet všech čísel od 2 do 10 je 54. Jsou ve třech řádcích, v jednom řádku je 54 : 3 = 18.</li><li>V horním řádku chybí 18 − 5 − 9 = 4. V levém sloupci chybí 18 − 5 − 10 = 3.</li><li>Zbývají čísla 2, 6, 7 a 8. V prostředním řádku chybí dohromady 18 − 10 = 8, to jsou 2 a 6.</li><li>V prostředním sloupci je nahoře 4, zbývá tam 18 − 4 = 14, to jsou 6 a 8. Doprostřed tedy patří 6.</li><li>V dolním řádku je 3 a 8, vpravo dole je 18 − 3 − 8 = 7.</li></ol><p class="n"><b>Kam se dívat:</b> Nejdřív sečti všechna čísla od 2 do 10 a rozděl součet na tři řádky.</p><p class="n"><b>Zkus sám:</b> Tři řádky mají stejný součet, dohromady 45. Jaký součet má jeden řádek? (15)</p></details></article><article id="u7"><h3>7. úloha <small>těžká, jako v testu · dvě otázky</small></h3><p>Stránky knihy jsou očíslované od 1 do 120.</p><ol><li>Kolikrát je v číslech stránek napsaná číslice 7? <b class="ok">22</b></li><li>Kolik číslic je v číslech všech stránek dohromady? <b class="ok">252</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Na místě jednotek je 7 v číslech 7, 17, 27 a tak dál až 117. Je jich 12.</li><li>Na místě desítek je 7 v číslech 70 až 79. Je jich 10. Dohromady je číslice 7 napsaná 12 + 10 = 22krát.</li><li>Jednociferných čísel je 9, dvojciferných 90 a trojciferných od 100 do 120 je 21.</li><li>Dvojciferná čísla mají 90 · 2 = 180 číslic, trojciferná 21 · 3 = 63 číslic. Celkem je to 9 + 180 + 63 = 252.</li></ol><p class="n"><b>Kam se dívat:</b> Hledej číslici 7 zvlášť na místě jednotek a zvlášť na místě desítek.</p><p class="n"><b>Zkus sám:</b> Kolik čísel od 1 do 50 má na místě jednotek číslici 3? (5)</p></details></article><article id="u8"><h3>8. úloha <small>těžká, jako v testu · tři otázky</small></h3><p>Pepa má v kapse dvě dvoukoruny, dvě pětikoruny a dvě desetikoruny. Poslepu vytáhne tři mince a sečte je.</p><ol><li>Kolik korun může vytáhnout nejméně? <b class="ok">9</b></li><li>Kolik korun může vytáhnout nejvíce? <b class="ok">25</b></li><li>Kolik různých částek může dostat? <b class="ok">7</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Nejméně: dvě dvoukoruny a pětikoruna, 2 + 2 + 5 = 9.</li><li>Nejvíce: dvě desetikoruny a pětikoruna, 10 + 10 + 5 = 25.</li><li>Vypiš všechny trojice podle toho, kolik je v nich dvoukorun. Se dvěma: 2 + 2 + 5 = 9 a 2 + 2 + 10 = 14.</li><li>S jednou: 2 + 5 + 5 = 12, 2 + 5 + 10 = 17 a 2 + 10 + 10 = 22.</li><li>Bez dvoukoruny: 5 + 5 + 10 = 20 a 5 + 10 + 10 = 25. Částek je celkem 7.</li></ol><p class="n"><b>Kam se dívat:</b> Od každé mince má Pepa jen dvě. Tři stejné tedy vytáhnout nemůže.</p><p class="n"><b>Zkus sám:</b> Máš dvě dvoukoruny a jednu pětikorunu. Vytáhneš dvě mince. Která částka vyjít nemůže? (10)</p></details></article><h2 id="VYM">Výměny a balení</h2><p>Ve skutečném testu 2026 dvakrát: desky za prkna a tyče, žetony za jízdy.</p><article id="u9"><h3>9. úloha <small>střední · dvě otázky</small></h3><p>Na burze se vyměňují kartičky jen podle dvou pravidel: za 1 zlatou kartičku dostaneš 4 stříbrné a za 3 stříbrné dostaneš 5 modrých. Máš jen zlaté kartičky.</p><ol><li>Kolik modrých kartiček můžeš získat za 3 zlaté? <b class="ok">20</b></li><li>Kolik nejméně zlatých kartiček potřebuješ, abys získal 30 modrých? <b class="ok">5</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Za 3 zlaté je 3 · 4 = 12 stříbrných. To jsou 4 trojice, protože 12 : 3 = 4.</li><li>Za 4 trojice je 4 · 5 = 20 modrých.</li><li>Na 30 modrých potřebuješ 30 : 5 = 6 trojic, to je 6 · 3 = 18 stříbrných.</li><li>4 zlaté dají jen 16 stříbrných, to nestačí. 5 zlatých jich dá 20, potřebuješ tedy 5 zlatých.</li></ol><p class="n"><b>Kam se dívat:</b> Nejdřív vyměň zlaté za stříbrné, teprve potom stříbrné za modré.</p><p class="n"><b>Zkus sám:</b> Za 2 bonbony dostaneš 3 žvýkačky. Kolik žvýkaček je za 8 bonbonů? (12)</p></details></article><article id="u10"><h3>10. úloha <small>těžká, jako v testu · výběr A–E</small></h3><p>V cukrárně prodávají větrníky jen po 2 kusech za 70 korun a indiánky jen po 3 kusech za 90 korun. Adam koupil stejný počet větrníků a indiánků. Kolik korun nejméně zaplatil?</p><ul class="m"><li>A) 160 korun</li><li>B) 320 korun</li><li>C) 480 korun</li><li class="ok">D) 390 korun (správně)</li><li>E) jinou částku</li></ul><details><summary>Postup a nápověda</summary><ol><li>Větrníků může být 2, 4, 6, 8… Indiánků může být 3, 6, 9… První stejný počet je 6.</li><li>6 větrníků jsou 3 balení, 3 · 70 = 210 korun.</li><li>6 indiánků jsou 2 balení, 2 · 90 = 180 korun.</li><li>Dohromady je to 210 + 180 = 390 korun. Správně je D).</li></ol><p class="n"><b>Kam se dívat:</b> Vypiš si, kolik větrníků se dá koupit, a pod to, kolik indiánků.</p><p class="n"><b>Zkus sám:</b> Rohlíky jsou po 4, housky po 6. Kolik nejméně jich koupíš, aby jich bylo stejně? (12 a 12)</p></details></article><article id="u11"><h3>11. úloha <small>těžká, jako v testu · tři otázky</small></h3><p>Truhlář nařeže z jednoho prkna buď 3 dlouhé laťky, nebo 8 krátkých laťek. Na jeden rámeček potřebuje 2 dlouhé a 2 krátké laťky.</p><ol><li>Kolik nejméně prken potřebuje na 6 rámečků? <b class="ok">6</b></li><li>Kolik nejvíce rámečků může vyrobit z 10 prken? <b class="ok">10</b></li><li>Kolik laťek mu přitom z těch 10 prken dohromady zbude? <b class="ok">5</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Na 6 rámečků je potřeba 12 dlouhých a 12 krátkých laťek. Dlouhé jsou ze 4 prken, krátké ze 2 prken, protože z jednoho jich je jen 8. Dohromady 4 + 2 = 6 prken.</li><li>Z 10 prken zkus 10 rámečků. Potřebují 20 dlouhých laťek, to je 7 prken, a 20 krátkých, to jsou 3 prkna. 7 + 3 = 10, vyjde to přesně.</li><li>11 rámečků potřebuje 22 dlouhých, to je 8 prken, a 22 krátkých, to jsou 3 prkna. To už je 11 prken.</li><li>Truhlář tedy vyrobí nejvíce 10 rámečků.</li><li>Zbude mu 7 · 3 − 20 = 1 dlouhá a 3 · 8 − 20 = 4 krátké laťky, dohromady 5.</li></ol><p class="n"><b>Kam se dívat:</b> Počítej zvlášť prkna na dlouhé laťky a zvlášť prkna na krátké laťky.</p><p class="n"><b>Zkus sám:</b> Z jednoho prkna jsou 3 police. Kolik prken potřebuješ na 7 polic? (3)</p></details></article><h2 id="ROS">Rozestupy a proužky</h2><p>Ve skutečných testech 2025 a 2026: rostliny kolem záhonu, proužky na stuze. V appce nebyla žádná úloha s rozestupy.</p><article id="u12"><h3>12. úloha <small>střední · dvě otázky</small></h3><p>Cesta je dlouhá 60 metrů. Po její levé straně stojí sloupky po 5 metrech, první je na začátku a poslední na konci cesty. Po pravé straně stojí 11 sloupků ve stejných rozestupech, také od začátku až do konce.</p><ol><li>Kolik sloupků stojí po levé straně? <b class="ok">13</b></li><li>Kolik metrů je mezi dvěma sousedními sloupky po pravé straně? <b class="ok">6 m</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Vlevo je 60 : 5 = 12 mezer. Sloupků je o jeden víc než mezer, tedy 12 + 1 = 13.</li><li>Vpravo je 11 sloupků, mezer mezi nimi je 11 − 1 = 10.</li><li>Jedna mezera měří 60 : 10 = 6 metrů.</li></ol><p class="n"><b>Kam se dívat:</b> Načrtni si 4 sloupky v řadě a spočítej mezery mezi nimi.</p><p class="n"><b>Zkus sám:</b> V řadě stojí 8 stromů. Kolik je mezi nimi mezer? (7)</p></details></article><article id="u13"><h3>13. úloha <small>těžká, jako v testu · tři otázky</small></h3><p>Záhon má tvar obdélníku se stranami 6 metrů a 4 metry. Po celém jeho obvodu rostou keříky ve stejných rozestupech 50 centimetrů. Jeden keřík je i v každém rohu.</p><ol><li>Kolik keříků roste podél jedné delší strany i s oběma rohy? <b class="ok">13</b></li><li>Kolik keříků roste po celém obvodu záhonu? <b class="ok">40</b></li><li>Stejný počet keříků se stejnými rozestupy je kolem čtvercového záhonu. Kolik metrů měří jeho strana? <b class="ok">5 m</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Na jeden metr se vejdou 2 rozestupy. Na delší straně je 6 · 2 = 12 rozestupů a o jeden keřík víc, tedy 13.</li><li>Obvod záhonu je 2 · 6 + 2 · 4 = 20 metrů, to je 20 · 2 = 40 rozestupů.</li><li>Kolem dokola je keříků stejně jako rozestupů, tedy 40. Keříky v rozích patří ke dvěma stranám, proto je nesmíš počítat dvakrát.</li><li>Čtvercový záhon má také obvod 20 metrů, jeho strana měří 20 : 4 = 5 metrů.</li></ol><p class="n"><b>Kam se dívat:</b> Kolem dokola je to jiné než v řadě: za posledním keříkem je zase první.</p><p class="n"><b>Zkus sám:</b> Kolem kulatého stolu sedí 6 dětí. Kolik je mezi nimi mezer? (6)</p></details></article><article id="u14"><h3>14. úloha <small>těžká, jako v testu · dvě otázky</small></h3><div class="obr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 113.94" width="130" height="113.94" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Trojúhelník z deseti kuliček ve čtyřech řadách</title>
+  <rect width="130" height="113.94" fill="#ffffff"/>
+  <circle cx="65" cy="18" r="7" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <circle cx="50" cy="43.98" r="7" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <circle cx="80" cy="43.98" r="7" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <circle cx="35" cy="69.96" r="7" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <circle cx="65" cy="69.96" r="7" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <circle cx="95" cy="69.96" r="7" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <circle cx="20" cy="95.94" r="7" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <circle cx="50" cy="95.94" r="7" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <circle cx="80" cy="95.94" r="7" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <circle cx="110" cy="95.94" r="7" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+</svg>
+</div><p>Z kuliček skládáme trojúhelníky se třemi stejnými stranami. V trojúhelníku na obrázku je po obvodu 9 kuliček a celkem je v něm 10 kuliček. Větší trojúhelník složený stejným způsobem má po obvodu 27 kuliček.</p><ol><li>Kolik kuliček má větší trojúhelník na jedné straně i s oběma rohy? <b class="ok">10</b></li><li>Kolik kuliček je ve větším trojúhelníku celkem? <b class="ok">55</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Kolem dokola je kuliček stejně jako mezer. Na jedné straně je 27 : 3 = 9 mezer.</li><li>Kuliček na jedné straně je o jednu víc, 9 + 1 = 10.</li><li>Trojúhelník má 10 řad, v první je 1 kulička a v každé další o jednu víc.</li><li>Celkem je to 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 + 10 = 55 kuliček.</li></ol><p class="n"><b>Kam se dívat:</b> Na obrázku spočítej mezery mezi kuličkami na jedné straně.</p><p class="n"><b>Zkus sám:</b> Trojúhelník má po obvodu 12 kuliček. Kolik mezer je na jedné straně? (4)</p></details></article><article id="u15"><h3>15. úloha <small>těžká, jako v testu · dvě otázky</small></h3><div class="obr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 74" width="300" height="74" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Páska se střídajícími se žlutými proužky dlouhými 7 cm a modrými dlouhými 5 cm, začíná žlutým</title>
+  <rect width="300" height="74" fill="#ffffff"/>
+  <rect x="8" y="20" width="54.6" height="26" fill="#F7D774" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="35.3" y="64" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">7 cm</text>
+  <rect x="62.6" y="20" width="39" height="26" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="82.1" y="64" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="middle">5 cm</text>
+  <rect x="101.6" y="20" width="54.6" height="26" fill="#F7D774" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="156.2" y="20" width="39" height="26" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="195.2" y="20" width="54.6" height="26" fill="#F7D774" stroke="#0D1B3E" stroke-width="1.5"/>
+  <rect x="249.8" y="20" width="39" height="26" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="8" y="13" font-size="12" font-weight="600" fill="#2E6DA4" text-anchor="start">volný konec</text>
+</svg>
+</div><p>Na lepicí pásce se pravidelně střídají žluté proužky dlouhé 7 cm a modré proužky dlouhé 5 cm. Na volném konci začíná žlutý proužek. Od volného konce jsme odstřihli 100 cm pásky.</p><ol><li>Kolik celých modrých proužků je na odstřižené části? <b class="ok">8</b></li><li>Kolik centimetrů měří první necelý proužek na zbylé pásce? <b class="ok">3 cm</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Žlutý a modrý proužek měří dohromady 7 + 5 = 12 cm.</li><li>Do 100 cm se vejde 8 takových dvojic, 8 · 12 = 96 cm. Je v nich 8 modrých proužků.</li><li>Do 100 cm zbývají 100 − 96 = 4 cm, ty jsou z dalšího žlutého proužku.</li><li>Na zbylé pásce z něj zůstaly 7 − 4 = 3 cm.</li></ol><p class="n"><b>Kam se dívat:</b> Spoj jeden žlutý a jeden modrý proužek do dvojice.</p><p class="n"><b>Zkus sám:</b> Dvojice proužků měří 9 cm. Kolik celých dvojic je na 50 cm? (5)</p></details></article><h2 id="HRY">Hry a soutěže o body</h2><p>Ve skutečných testech 2022, 2025 a 2026: hra s žetony, body družstva.</p><article id="u16"><h3>16. úloha <small>střední · dvě otázky</small></h3><p>V kvízu je 10 otázek. Za správnou odpověď se přičte 5 bodů, za špatnou se 2 body odečtou. Jana i Tonda odpověděli na všech 10 otázek.</p><ol><li>Jana měla 8 odpovědí správně. Kolik získala bodů? <b class="ok">36</b></li><li>Tonda získal 29 bodů. Kolik odpovědí měl správně? <b class="ok">7</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Jana má za správné odpovědi 8 · 5 = 40 bodů, za 2 špatné se odečtou 2 · 2 = 4 body. Získala 40 − 4 = 36 bodů.</li><li>Kdo má všechno správně, získá 10 · 5 = 50 bodů. Každá špatná odpověď ho připraví o 5 bodů a ještě o 2 body, tedy o 7.</li><li>Tondovi chybí do 50 bodů 50 − 29 = 21 bodů. Špatné odpovědi měl 21 : 7 = 3.</li><li>Správně měl 10 − 3 = 7 odpovědí.</li></ol><p class="n"><b>Kam se dívat:</b> O kolik bodů přijdeš, když místo správné odpovědi dáš špatnou?</p><p class="n"><b>Zkus sám:</b> Za výhru jsou 3 body, za prohru se 1 odečte. Jaký je mezi nimi rozdíl? (4 body)</p></details></article><article id="u17"><h3>17. úloha <small>těžká, jako v testu · dvě otázky</small></h3><p>Soutěž měla dvě kola a hrálo ji družstvo 8 dětí. V každém kole získalo každé dítě 5, 6, nebo 7 bodů. V prvním kole získaly právě 2 děti po 5 bodech a celé družstvo mělo 50 bodů. Ve druhém kole mělo družstvo 54 bodů.</p><ol><li>Kolik dětí získalo v prvním kole 7 bodů? <b class="ok">4</b></li><li>Kolik nejvíce dětí mohlo získat ve druhém kole 6 bodů? <b class="ok">2</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>V prvním kole mají 2 děti dohromady 10 bodů. Na zbylých 6 dětí připadá 50 − 10 = 40 bodů.</li><li>Kdyby všech 6 dětí mělo po 6 bodech, bylo by to 6 · 6 = 36 bodů. Chybějí 4 body, proto 4 děti mají o bod víc, tedy 7.</li><li>Ve druhém kole by samé sedmičky daly 8 · 7 = 56 bodů. Družstvo má o 2 body méně.</li><li>Ty 2 body chybějí buď jednomu dítěti s 5 body, nebo 2 dětem s 6 body. Po 6 bodech tedy mohly mít nejvíce 2 děti.</li></ol><p class="n"><b>Kam se dívat:</b> Začni tím, kolik bodů by bylo, kdyby měli všichni stejně.</p><p class="n"><b>Zkus sám:</b> 5 dětí má po 2 nebo 3 bodech, dohromady 12. Kolik dětí má 3 body? (2)</p></details></article><article id="u18"><h3>18. úloha <small>těžká, jako v testu · tři otázky</small></h3><p>Hra má 8 kol a každý hráč začíná s 12 žetony. V každém kole hráč buď zaplatí 1 žeton a hraje, nebo kolo vynechá a neplatí nic. Kdo kolo vyhraje, dostane 3 žetony. Kdo prohraje, nedostane nic.</p><ol><li>Kolik nejvíce žetonů může mít hráč na konci hry? <b class="ok">28</b></li><li>Filip hrál ve všech kolech a skončil s 19 žetony. Kolik kol vyhrál? <b class="ok">5</b></li><li>Ela 2 kola vynechala a skončila s 12 žetony. Kolik kol vyhrála? <b class="ok">2</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Za vyhrané kolo hráč získá 3 − 1 = 2 žetony. Když vyhraje všech 8 kol, má 12 + 8 · 2 = 28 žetonů.</li><li>Filip zaplatil 8 žetonů, zbyly mu 12 − 8 = 4. Na výhrách dostal 19 − 4 = 15 žetonů, to je 15 : 3 = 5 vyhraných kol.</li><li>Ela hrála 6 kol, zbylo jí 12 − 6 = 6 žetonů. Na výhrách dostala 12 − 6 = 6 žetonů, to jsou 6 : 3 = 2 vyhraná kola.</li></ol><p class="n"><b>Kam se dívat:</b> Nejdřív odečti zaplacené žetony, potom zjisti, kolik hráč dostal za výhry.</p><p class="n"><b>Zkus sám:</b> Máš 10 žetonů, zaplatíš 4 a vyhraješ jednou 3 žetony. Kolik jich máš? (9)</p></details></article><h2 id="DNY">Co se děje den po dni</h2><p>Ve skutečných testech 2022 až 2026: peníze z kasičky, slepice, které nesou každý druhý den, kouzlo, které zdvojnásobuje.</p><article id="u19"><h3>19. úloha <small>střední · dvě otázky</small></h3><p>Ela má v kasičce 900 korun a každý den si vezme 40 korun. Ota má v kasičce 700 korun a každý den si vezme 30 korun. Začali ve stejný den.</p><ol><li>Kolik korun bude mít Ela v kasičce po 10 dnech? <b class="ok">500 Kč</b></li><li>Po kolika dnech budou mít v kasičkách stejně? <b class="ok">20</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Ela si za 10 dní vezme 10 · 40 = 400 korun, zbude jí 900 − 400 = 500 korun.</li><li>Na začátku má Ela o 900 − 700 = 200 korun víc než Ota.</li><li>Každý den se rozdíl zmenší o 40 − 30 = 10 korun.</li><li>Stejně budou mít po 200 : 10 = 20 dnech. Zkouška: 900 − 20 · 40 = 100 a 700 − 20 · 30 = 100.</li></ol><p class="n"><b>Kam se dívat:</b> Porovnej, o kolik víc má Ela na začátku a o kolik víc si bere každý den.</p><p class="n"><b>Zkus sám:</b> Rozdíl je 60 korun a každý den se zmenší o 5. Za kolik dní zmizí? (12)</p></details></article><article id="u20"><h3>20. úloha <small>těžká, jako v testu · dvě otázky</small></h3><p>Na školní chodbě je 24 květin. Třetina z nich se zalévá každý den, polovina ze zbylých květin každý druhý den a ostatní každý čtvrtý den. Každá květina dostane vždy jednu sklenici vody. První den se zalévaly všechny.</p><ol><li>Kolik sklenic vody se spotřebuje za první 4 dny? <b class="ok">56</b></li><li>Kolik sklenic vody se spotřebuje za prvních 20 dní? <b class="ok">280</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Každý den se zalévá 24 : 3 = 8 květin. Zbývá 16, polovina z nich je 8 a ostatních je také 8.</li><li>Za 4 dny dostane květina z první skupiny 4 sklenice, z druhé 2 sklenice a ze třetí 1 sklenici.</li><li>Skupiny spotřebují 8 · 4 = 32, 8 · 2 = 16 a 8 · 1 = 8 sklenic, dohromady 32 + 16 + 8 = 56 sklenic.</li><li>Po 4 dnech se všechno opakuje. Ve 20 dnech je 20 : 4 = 5 takových čtveřic, tedy 5 · 56 = 280 sklenic.</li></ol><p class="n"><b>Kam se dívat:</b> Zjisti, kolik je květin v každé skupině a kolikrát se zalévají za 4 dny.</p><p class="n"><b>Zkus sám:</b> Pes dostane kost každý třetí den. Kolik kostí dostane za 12 dní? (4)</p></details></article><article id="u21"><h3>21. úloha <small>těžká, jako v testu · tři otázky</small></h3><p>Kouzelná kasička každou noc zdvojnásobí peníze, které v ní jsou. Míša si z ní každé ráno vezme stejnou částku a nic do ní nepřidává. V pondělí večer bylo v kasičce 50 korun, v úterý večer 70 korun.</p><ol><li>Kolik korun si Míša bere každé ráno? <b class="ok">30 Kč</b></li><li>Kolik korun bude v kasičce ve čtvrtek večer? <b class="ok">190 Kč</b></li><li>Kolik korun by si Míša musel brát každé ráno, aby v kasičce bylo každý večer 50 korun? <b class="ok">50 Kč</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Z 50 korun je po noci 2 · 50 = 100 korun. V úterý večer jich zbylo 70, Míša si vzal 100 − 70 = 30 korun.</li><li>Ve středu večer je v kasičce 2 · 70 − 30 = 110 korun.</li><li>Ve čtvrtek večer je v ní 2 · 110 − 30 = 190 korun.</li><li>Aby zůstalo každý večer 50 korun, musí si brát to, co přes noc přibylo. Přibude 50 korun, bral by si tedy 50 korun.</li></ol><p class="n"><b>Kam se dívat:</b> Postupuj den po dni: v noci krát 2, ráno odečti.</p><p class="n"><b>Zkus sám:</b> Večer je v kasičce 20 korun, ráno si vezmeš 10. Kolik zbude? (30)</p></details></article><h2 id="SKU">Dvojice a skupiny</h2><p>Ve skutečných testech 2023: kolik je dvojic, kdo chodí na víc kroužků, jak se předává rozkaz.</p><article id="u22"><h3>22. úloha <small>střední · dvě otázky</small></h3><p>Pět kamarádů hraje piškvorky. Každý si zahraje s každým právě jednou.</p><ol><li>Kolik her se odehraje? <b class="ok">10</b></li><li>Potom přijde šestý kamarád a také si zahraje s každým. Kolik her přibude? <b class="ok">5</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>První hráč odehraje 4 hry. Druhý hraje ještě se 3 dalšími, třetí se 2 a čtvrtý s posledním.</li><li>Dohromady je to 4 + 3 + 2 + 1 = 10 her.</li><li>Šestý kamarád hraje s každým z pěti, přibude 5 her.</li></ol><p class="n"><b>Kam se dívat:</b> Označ si hráče písmeny A až E a vypisuj dvojice. Dvojice AB a BA je stejná hra.</p><p class="n"><b>Zkus sám:</b> Tři kamarádi si podají ruce, každý s každým. Kolik je to podání? (3)</p></details></article><article id="u23"><h3>23. úloha <small>těžká, jako v testu · tři otázky</small></h3><p>Sedm dětí chce jezdit na lodičkách. Zkoumají, jaké skupiny mohou vytvořit.</p><ol><li>Kolik různých dvojic mohou vytvořit? <b class="ok">21</b></li><li>Kolik různých šestičlenných skupin mohou vytvořit? <b class="ok">7</b></li><li>Kolik různých pětičlenných skupin mohou vytvořit? <b class="ok">21</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>První dítě tvoří dvojici se 6 dalšími, druhé ještě s 5 a tak dál. Dvojic je 6 + 5 + 4 + 3 + 2 + 1 = 21.</li><li>Ve skupině šesti dětí vždy jedno chybí. Chybět může kterékoli ze 7 dětí, skupin je tedy 7.</li><li>Ve skupině pěti dětí chybí dvojice dětí. Pětičlenných skupin je proto stejně jako dvojic, tedy 21.</li></ol><p class="n"><b>Kam se dívat:</b> U velkých skupin si představ, kdo v nich chybí.</p><p class="n"><b>Zkus sám:</b> Ze 4 dětí vybíráme trojice. Kolik je různých trojic? (4)</p></details></article><article id="u24"><h3>24. úloha <small>těžká, jako v testu · dvě otázky</small></h3><p>Ve sportovním klubu se cvičí atletika, plavání a florbal. Každé dítě z klubu chodí aspoň na jeden z těchto sportů. Na atletiku chodí 12 dětí, na plavání 10 dětí a na florbal 9 dětí. Na všechny tři sporty chodí 2 děti a právě na dva sporty 5 dětí.</p><ol><li>Kolik dětí chodí jen na jeden sport? <b class="ok">15</b></li><li>Kolik dětí je v klubu? <b class="ok">22</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Když sečteš 12 + 10 + 9 = 31, počítáš některé děti víckrát.</li><li>2 děti jsou v součtu třikrát, to je 2 · 3 = 6. Dalších 5 dětí je v součtu dvakrát, to je 5 · 2 = 10.</li><li>Jen na jeden sport chodí 31 − 6 − 10 = 15 dětí.</li><li>V klubu je 15 + 5 + 2 = 22 dětí.</li></ol><p class="n"><b>Kam se dívat:</b> Kolikrát je v součtu 12 + 10 + 9 započítané dítě, které chodí na všechny tři sporty?</p><p class="n"><b>Zkus sám:</b> Na šachy chodí 6 dětí, na karty 5, z toho 2 na obojí. Kolik dětí to je? (9)</p></details></article><article id="u25"><h3>25. úloha <small>těžká, jako v testu · dvě otázky</small></h3><p>Paní ředitelka telefonuje, že se ruší výlet. Zavolá 3 učitelům. Každý z nich zavolá 4 rodičům a každý z těchto rodičů zavolá dalším 5 rodičům. Nikdo nedostane zprávu dvakrát.</p><ol><li>Kolik lidí zprávu dostalo? <b class="ok">75</b></li><li>Kolik lidí někomu telefonovalo? <b class="ok">16</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Učitelé jsou 3. Od nich se zprávu dozví 3 · 4 = 12 rodičů.</li><li>Každý z 12 rodičů zavolá 5 dalším, to je 12 · 5 = 60 rodičů.</li><li>Zprávu dostalo 3 + 12 + 60 = 75 lidí. Paní ředitelku nepočítej, ta ji poslala.</li><li>Telefonovala ředitelka, 3 učitelé a 12 rodičů, dohromady 1 + 3 + 12 = 16 lidí.</li></ol><p class="n"><b>Kam se dívat:</b> Nakresli si patra: ředitelka, pod ní učitelé, pod nimi rodiče.</p><p class="n"><b>Zkus sám:</b> 2 vedoucí mají každý 6 dětí. Kolik lidí je to dohromady? (14)</p></details></article><h2 id="VAZ">Váhy, směsi a nákupy</h2><p>Ve skutečných testech 2022, 2023 a 2025: cena směsi, nákup, na který chybějí peníze, zdražení.</p><article id="u26"><h3>26. úloha <small>těžká, jako v testu · psaná odpověď</small></h3><p>V obchodě míchají rozinky a ořechy. 100 gramů rozinek stojí 12 korun a 100 gramů hotové směsi 22 korun. V sáčku je 600 gramů směsi, z toho 200 gramů rozinek. Cena směsi závisí jen na ceně rozinek a ořechů. Kolik korun stojí 100 gramů ořechů?</p><p>Odpověď: <b class="ok">27</b></p><details><summary>Postup a nápověda</summary><ol><li>Sáček se 600 gramy směsi stojí 6 · 22 = 132 korun.</li><li>Je v něm 200 gramů rozinek, ty stojí 2 · 12 = 24 korun.</li><li>Ořechů je 600 − 200 = 400 gramů a stojí 132 − 24 = 108 korun.</li><li>100 gramů ořechů stojí 108 : 4 = 27 korun.</li></ol><p class="n"><b>Kam se dívat:</b> Spočítej nejdřív, kolik stojí celý sáček a kolik rozinky v něm.</p><p class="n"><b>Zkus sám:</b> 100 g sýra stojí 25 korun. Kolik stojí 300 g? (75 korun)</p></details></article><article id="u27"><h3>27. úloha <small>těžká, jako v testu · dvě otázky</small></h3><p>K nákupu 7 stejných knížek chybělo Ele 60 korun. Koupila proto jen 4 knížky a zbylo jí 150 korun.</p><ol><li>Kolik korun stojí jedna knížka? <b class="ok">70 Kč</b></li><li>Kolik korun měla Ela před nákupem? <b class="ok">430 Kč</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Na 3 další knížky by Ela potřebovala těch 150 korun a ještě 60 korun, které jí chyběly.</li><li>3 knížky stojí 150 + 60 = 210 korun, jedna 210 : 3 = 70 korun.</li><li>Za 4 knížky zaplatila 4 · 70 = 280 korun a zbylo jí 150. Měla 280 + 150 = 430 korun.</li><li>Zkouška: 7 · 70 − 60 = 430.</li></ol><p class="n"><b>Kam se dívat:</b> Kolik knížek Ela nekoupila a kolik peněz by na ně potřebovala?</p><p class="n"><b>Zkus sám:</b> Na 5 lízátek ti chybí 4 koruny, po koupi 3 ti zbude 12. Kolik stojí 2 lízátka? (16 korun)</p></details></article><article id="u28"><h3>28. úloha <small>těžká, jako v testu · tři otázky</small></h3><p>Tereza chodí každý týden nakupovat se stejnou částkou. Minule koupila 8 jogurtů a zbylo jí 16 korun. Jogurty pak podražily a na 8 kusů by jí dnes 8 korun chybělo. Koupila jich proto 7 a zbylo jí 12 korun.</p><ol><li>O kolik korun podražil jeden jogurt? <b class="ok">3 Kč</b></li><li>Kolik korun stojí jeden jogurt dnes? <b class="ok">20 Kč</b></li><li>S kolika korunami chodí Tereza nakupovat? <b class="ok">152 Kč</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>8 jogurtů je dnes dražších o 16 + 8 = 24 korun. Jeden podražil o 24 : 8 = 3 koruny.</li><li>Na osmý jogurt dnes měla 12 korun a 8 jí chybělo. Jeden jogurt stojí 12 + 8 = 20 korun.</li><li>Za 7 jogurtů zaplatila 7 · 20 = 140 korun a zbylo jí 12. Chodí tedy se 140 + 12 = 152 korunami.</li><li>Zkouška: minule stál jogurt 17 korun a 8 · 17 + 16 = 152.</li></ol><p class="n"><b>Kam se dívat:</b> Porovnej, jak to dopadlo s 8 jogurty minule a jak by to dopadlo dnes.</p><p class="n"><b>Zkus sám:</b> Minule ti zbyly 2 koruny, dnes by ti na totéž 4 chyběly. O kolik je nákup dražší? (o 6 korun)</p></details></article><article id="u29"><h3>29. úloha <small>střední · dvě otázky</small></h3><p>Jedno velké a jedno malé závaží váží dohromady 90 gramů. Jedno velké a tři malá závaží váží dohromady 130 gramů. Všechna malá závaží jsou stejná.</p><ol><li>Kolik gramů váží jedno malé závaží? <b class="ok">20 g</b></li><li>Kolik gramů váží jedno velké závaží? <b class="ok">70 g</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Ve druhém případě jsou navíc 2 malá závaží a hmotnost je větší o 130 − 90 = 40 gramů.</li><li>Jedno malé závaží váží 40 : 2 = 20 gramů.</li><li>Velké závaží váží 90 − 20 = 70 gramů. Zkouška: 70 + 3 · 20 = 130.</li></ol><p class="n"><b>Kam se dívat:</b> Porovnej obě vážení. Co je ve druhém navíc?</p><p class="n"><b>Zkus sám:</b> Hruška a jablko váží 300 g, hruška a dvě jablka 420 g. Kolik váží jablko? (120 g)</p></details></article><h2 id="GRP">Grafy, ve kterých nestačí číst</h2><p>Ve skutečných testech 2024, 2025 a 2026: vložené a vybrané peníze, zaokrouhlené údaje, chybějící měření.</p><article id="u30"><h3>30. úloha <small>střední · tři otázky</small></h3><div class="obr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 240" width="296" height="240" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Sloupcový graf: kolik lidí na čtyřech zastávkách nastoupilo a kolik vystoupilo</title>
+  <rect width="296" height="240" fill="#ffffff"/>
+  <text x="6" y="16" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="start">počet lidí</text>
+  <line x1="40" y1="190" x2="290" y2="190" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="34" y="194" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">0</text>
+  <line x1="40" y1="170" x2="290" y2="170" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="174" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">2</text>
+  <line x1="40" y1="150" x2="290" y2="150" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="154" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">4</text>
+  <line x1="40" y1="130" x2="290" y2="130" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="134" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">6</text>
+  <line x1="40" y1="110" x2="290" y2="110" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="114" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">8</text>
+  <line x1="40" y1="90" x2="290" y2="90" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="94" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">10</text>
+  <line x1="40" y1="70" x2="290" y2="70" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="74" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">12</text>
+  <line x1="40" y1="50" x2="290" y2="50" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="54" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">14</text>
+  <rect x="47.25" y="50" width="24" height="140" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="71.25" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">1.</text>
+  <rect x="109.75" y="130" width="24" height="60" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1"/>
+  <rect x="133.75" y="150" width="24" height="40" fill="#E39A2D" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="133.75" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">2.</text>
+  <rect x="172.25" y="90" width="24" height="100" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1"/>
+  <rect x="196.25" y="130" width="24" height="60" fill="#E39A2D" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="196.25" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">3.</text>
+  <rect x="234.75" y="170" width="24" height="20" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1"/>
+  <rect x="258.75" y="70" width="24" height="120" fill="#E39A2D" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="258.75" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">4.</text>
+  <rect x="40" y="220" width="12" height="12" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="57" y="231" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="start">nastoupilo</text>
+  <rect x="165" y="220" width="12" height="12" fill="#E39A2D" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="182" y="231" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="start">vystoupilo</text>
+</svg>
+</div><p>Autobus vyjel z 1. zastávky. Graf ukazuje, kolik lidí na každé zastávce nastoupilo a kolik vystoupilo. Řidiče nepočítáme.</p><ol><li>Kolik lidí jelo v autobuse po odjezdu z 2. zastávky? <b class="ok">16</b></li><li>Kolik nejvíce lidí jelo v autobuse najednou? <b class="ok">20</b></li><li>Kolik lidí zůstalo v autobuse po odjezdu ze 4. zastávky? <b class="ok">10</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Z 1. zastávky odjelo 14 lidí. Na 2. zastávce 4 vystoupili a 6 nastoupilo, jelo tedy 14 − 4 + 6 = 16 lidí.</li><li>Na 3. zastávce 6 lidí vystoupilo a 10 nastoupilo, 16 − 6 + 10 = 20 lidí. To je nejvíc.</li><li>Na 4. zastávce jich 12 vystoupilo a 2 nastoupili, 20 − 12 + 2 = 10 lidí.</li></ol><p class="n"><b>Kam se dívat:</b> Graf neukazuje, kolik lidí jede. Ukazuje jen změny na zastávkách.</p><p class="n"><b>Zkus sám:</b> Jede 9 lidí, 3 vystoupí a 5 nastoupí. Kolik jich jede? (11)</p></details></article><article id="u31"><h3>31. úloha <small>těžká, jako v testu · ANO / NE</small></h3><div class="obr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 240" width="296" height="240" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Sloupcový graf: kolik korun Kuba od ledna do dubna vložil do kasičky a kolik z ní vybral</title>
+  <rect width="296" height="240" fill="#ffffff"/>
+  <text x="6" y="16" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="start">koruny</text>
+  <line x1="40" y1="190" x2="290" y2="190" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="34" y="194" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">0</text>
+  <line x1="40" y1="172.5" x2="290" y2="172.5" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="176.5" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">50</text>
+  <line x1="40" y1="155" x2="290" y2="155" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="159" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">100</text>
+  <line x1="40" y1="137.5" x2="290" y2="137.5" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="141.5" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">150</text>
+  <line x1="40" y1="120" x2="290" y2="120" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="124" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">200</text>
+  <line x1="40" y1="102.5" x2="290" y2="102.5" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="106.5" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">250</text>
+  <line x1="40" y1="85" x2="290" y2="85" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="89" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">300</text>
+  <line x1="40" y1="67.5" x2="290" y2="67.5" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="71.5" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">350</text>
+  <line x1="40" y1="50" x2="290" y2="50" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="54" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">400</text>
+  <rect x="47.25" y="85" width="24" height="105" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1"/>
+  <rect x="71.25" y="155" width="24" height="35" fill="#E39A2D" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="71.25" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">leden</text>
+  <rect x="109.75" y="120" width="24" height="70" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1"/>
+  <rect x="133.75" y="102.5" width="24" height="87.5" fill="#E39A2D" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="133.75" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">únor</text>
+  <rect x="172.25" y="50" width="24" height="140" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1"/>
+  <rect x="196.25" y="137.5" width="24" height="52.5" fill="#E39A2D" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="196.25" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">březen</text>
+  <rect x="234.75" y="155" width="24" height="35" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1"/>
+  <rect x="258.75" y="85" width="24" height="105" fill="#E39A2D" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="258.75" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">duben</text>
+  <rect x="40" y="220" width="12" height="12" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="57" y="231" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="start">vložil</text>
+  <rect x="165" y="220" width="12" height="12" fill="#E39A2D" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="182" y="231" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="start">vybral</text>
+</svg>
+</div><p>Kuba měl 1. ledna v kasičce 500 korun. Graf ukazuje, kolik korun v jednotlivých měsících do kasičky vložil a kolik z ní vybral. Rozhodni o každém tvrzení, zda je pravdivé.</p><ol><li>Na konci ledna měl Kuba v kasičce 700 korun. <b class="ok">ANO</b></li><li>Nejvíce peněz měl v kasičce na konci března. <b class="ok">ANO</b></li><li>Na konci dubna měl v kasičce o 300 korun více než 1. ledna. <b class="ok">NE</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>V lednu Kuba vložil 300 korun a vybral 100 korun, měl tedy 500 + 300 − 100 = 700 korun. První tvrzení platí.</li><li>V únoru 700 + 200 − 250 = 650 korun, v březnu 650 + 400 − 150 = 900 korun, v dubnu 900 + 100 − 300 = 700 korun. Nejvíc je to na konci března. Druhé tvrzení platí.</li><li>Na konci dubna měl 700 korun, to je o 700 − 500 = 200 korun více než na začátku. Třetí tvrzení neplatí.</li></ol><p class="n"><b>Kam se dívat:</b> Vyšší sloupec neznamená víc peněz v kasičce. Počítej měsíc po měsíci.</p><p class="n"><b>Zkus sám:</b> V kasičce je 200 korun. Vložíš 150 a vybereš 50. Kolik v ní je? (300 korun)</p></details></article><article id="u32"><h3>32. úloha <small>těžká, jako v testu · tři otázky</small></h3><div class="obr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 216" width="296" height="216" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Sloupcový graf zaokrouhleného počtu samolepek: pondělí 40, úterý 60, středa 60, čtvrtek 90</title>
+  <rect width="296" height="216" fill="#ffffff"/>
+  <text x="6" y="16" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="start">počet samolepek (na desítky)</text>
+  <line x1="40" y1="190" x2="290" y2="190" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="34" y="194" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">0</text>
+  <line x1="40" y1="174.44" x2="290" y2="174.44" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="178.44" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">10</text>
+  <line x1="40" y1="158.89" x2="290" y2="158.89" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="162.89" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">20</text>
+  <line x1="40" y1="143.33" x2="290" y2="143.33" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="147.33" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">30</text>
+  <line x1="40" y1="127.78" x2="290" y2="127.78" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="131.78" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">40</text>
+  <line x1="40" y1="112.22" x2="290" y2="112.22" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="116.22" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">50</text>
+  <line x1="40" y1="96.67" x2="290" y2="96.67" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="100.67" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">60</text>
+  <line x1="40" y1="81.11" x2="290" y2="81.11" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="85.11" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">70</text>
+  <line x1="40" y1="65.56" x2="290" y2="65.56" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="69.56" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">80</text>
+  <line x1="40" y1="50" x2="290" y2="50" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="54" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">90</text>
+  <rect x="59.25" y="127.78" width="24" height="62.22" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="71.25" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">po</text>
+  <rect x="121.75" y="96.67" width="24" height="93.33" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="133.75" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">út</text>
+  <rect x="184.25" y="96.67" width="24" height="93.33" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="196.25" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">st</text>
+  <rect x="246.75" y="50" width="24" height="140" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="258.75" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">čt</text>
+</svg>
+</div><p>Vašek si lepí samolepky do alba a žádnou nevyndává. Každý večer samolepky spočítal, jejich počet zaokrouhlil na desítky a zapsal do grafu.</p><ol><li>Kolik nejvíce samolepek mohl mít v albu ve středu večer? <b class="ok">64</b></li><li>Kolik nejméně samolepek mohl nalepit během úterý? <b class="ok">11</b></li><li>Kolik nejvíce samolepek mohl nalepit během středy? <b class="ok">9</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Ve středu graf ukazuje 60. Na 60 se zaokrouhlují čísla 55 až 64, nejvíce tedy mohl mít 64 samolepek.</li><li>V pondělí graf ukazuje 40, to jsou čísla 35 až 44. V úterý ukazuje 60, to jsou čísla 55 až 64.</li><li>Nejméně jich v úterý nalepil, když měl v pondělí 44 a v úterý 55: 55 − 44 = 11.</li><li>Ve středu je sloupec stejný jako v úterý, ale nějaké samolepky přibýt mohly. Nejvíce 64 − 55 = 9.</li></ol><p class="n"><b>Kam se dívat:</b> Sloupec neukazuje přesný počet. Která čísla se zaokrouhlí na 60?</p><p class="n"><b>Zkus sám:</b> Které největší číslo se zaokrouhlí na 30? (34)</p></details></article><article id="u33"><h3>33. úloha <small>těžká, jako v testu · tři otázky</small></h3><div class="obr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 216" width="296" height="216" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Sloupcový graf výšky fazole: 1. den 10 cm, 4. den 22 cm, u ostatních dnů je otazník</title>
+  <rect width="296" height="216" fill="#ffffff"/>
+  <text x="6" y="16" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="start">výška v cm</text>
+  <line x1="40" y1="190" x2="290" y2="190" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="34" y="194" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">0</text>
+  <line x1="40" y1="180" x2="290" y2="180" stroke="#C9D3E0" stroke-width="1"/>
+  <line x1="40" y1="170" x2="290" y2="170" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="174" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">4</text>
+  <line x1="40" y1="160" x2="290" y2="160" stroke="#C9D3E0" stroke-width="1"/>
+  <line x1="40" y1="150" x2="290" y2="150" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="154" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">8</text>
+  <line x1="40" y1="140" x2="290" y2="140" stroke="#C9D3E0" stroke-width="1"/>
+  <line x1="40" y1="130" x2="290" y2="130" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="134" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">12</text>
+  <line x1="40" y1="120" x2="290" y2="120" stroke="#C9D3E0" stroke-width="1"/>
+  <line x1="40" y1="110" x2="290" y2="110" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="114" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">16</text>
+  <line x1="40" y1="100" x2="290" y2="100" stroke="#C9D3E0" stroke-width="1"/>
+  <line x1="40" y1="90" x2="290" y2="90" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="94" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">20</text>
+  <line x1="40" y1="80" x2="290" y2="80" stroke="#C9D3E0" stroke-width="1"/>
+  <line x1="40" y1="70" x2="290" y2="70" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="74" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">24</text>
+  <line x1="40" y1="60" x2="290" y2="60" stroke="#C9D3E0" stroke-width="1"/>
+  <line x1="40" y1="50" x2="290" y2="50" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="54" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">28</text>
+  <rect x="48.83" y="140" width="24" height="50" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="60.83" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">1. den</text>
+  <text x="102.5" y="182" font-size="16" font-weight="600" fill="#2E6DA4" text-anchor="middle">?</text>
+  <text x="102.5" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">2.</text>
+  <text x="144.17" y="182" font-size="16" font-weight="600" fill="#2E6DA4" text-anchor="middle">?</text>
+  <text x="144.17" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">3.</text>
+  <rect x="173.83" y="80" width="24" height="110" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="185.83" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">4.</text>
+  <text x="227.5" y="182" font-size="16" font-weight="600" fill="#2E6DA4" text-anchor="middle">?</text>
+  <text x="227.5" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">5.</text>
+  <text x="269.17" y="182" font-size="16" font-weight="600" fill="#2E6DA4" text-anchor="middle">?</text>
+  <text x="269.17" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">6.</text>
+</svg>
+</div><p>Eliška měřila každé ráno výšku fazole. V grafu jsou jen dvě měření, ostatní chybějí. Od 1. do 4. dne fazole vyrostla každý den o stejný počet centimetrů. Od 4. do 6. dne vyrostla celkem o polovinu méně než od 1. do 4. dne. Od 4. do 5. dne vyrostla dvakrát více než od 5. do 6. dne.</p><ol><li>Kolik centimetrů měřila fazole 3. den? <b class="ok">18 cm</b></li><li>Kolik centimetrů měřila 6. den? <b class="ok">28 cm</b></li><li>Kolik centimetrů měřila 5. den? <b class="ok">26 cm</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Od 1. do 4. dne fazole vyrostla o 22 − 10 = 12 cm. Jsou to 3 stejné kroky, každý 12 : 3 = 4 cm.</li><li>3. den měřila 10 + 2 · 4 = 18 cm.</li><li>Od 4. do 6. dne vyrostla o polovinu méně než 12 cm, tedy o 6 cm. 6. den měřila 22 + 6 = 28 cm.</li><li>Těch 6 cm rozděl na 3 stejné díly po 2 cm: od 4. do 5. dne dva díly, tedy 4 cm, a potom jeden díl. 5. den měřila 22 + 4 = 26 cm.</li></ol><p class="n"><b>Kam se dívat:</b> Mezi 1. a 4. dnem jsou tři stejné kroky. Začni jimi.</p><p class="n"><b>Zkus sám:</b> Od 2. do 5. dne strom vyrostl o 15 cm, každý den stejně. Kolik za den? (5 cm)</p></details></article><h2 id="KOS">Tečky na slepených kostkách</h2><p>Ve skutečných testech 2025 a 2026: kolik teček zůstane na povrchu.</p><article id="u34"><h3>34. úloha <small>střední · dvě otázky</small></h3><div class="obr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 204.45 64.2" width="204.45" height="64.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Řada pěti slepených krychliček</title>
+  <rect width="204.45" height="64.2" fill="#ffffff"/>
+  <g transform="translate(10 54.2)">
+  <polygon points="0,-34 34,-34 48.45,-44.2 14.45,-44.2" fill="#F4F9FE" stroke="#F4F9FE" stroke-width="0.6"/>
+  <line x1="0" y1="-34" x2="34" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="34" y1="-34" x2="48.45" y2="-44.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="48.45" y1="-44.2" x2="14.45" y2="-44.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="14.45" y1="-44.2" x2="0" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="0,0 34,0 34,-34 0,-34" fill="#CFE3F7" stroke="#CFE3F7" stroke-width="0.6"/>
+  <line x1="0" y1="0" x2="34" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="34" y1="0" x2="34" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="34" y1="-34" x2="0" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="0" y1="-34" x2="0" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="34,-34 68,-34 82.45,-44.2 48.45,-44.2" fill="#F4F9FE" stroke="#F4F9FE" stroke-width="0.6"/>
+  <line x1="34" y1="-34" x2="68" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="68" y1="-34" x2="82.45" y2="-44.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="82.45" y1="-44.2" x2="48.45" y2="-44.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="48.45" y1="-44.2" x2="34" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="34,0 68,0 68,-34 34,-34" fill="#CFE3F7" stroke="#CFE3F7" stroke-width="0.6"/>
+  <line x1="34" y1="0" x2="68" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="68" y1="0" x2="68" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="68" y1="-34" x2="34" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="34" y1="-34" x2="34" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="68,-34 102,-34 116.45,-44.2 82.45,-44.2" fill="#F4F9FE" stroke="#F4F9FE" stroke-width="0.6"/>
+  <line x1="68" y1="-34" x2="102" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="102" y1="-34" x2="116.45" y2="-44.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="116.45" y1="-44.2" x2="82.45" y2="-44.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="82.45" y1="-44.2" x2="68" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="68,0 102,0 102,-34 68,-34" fill="#CFE3F7" stroke="#CFE3F7" stroke-width="0.6"/>
+  <line x1="68" y1="0" x2="102" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="102" y1="0" x2="102" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="102" y1="-34" x2="68" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="68" y1="-34" x2="68" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="102,-34 136,-34 150.45,-44.2 116.45,-44.2" fill="#F4F9FE" stroke="#F4F9FE" stroke-width="0.6"/>
+  <line x1="102" y1="-34" x2="136" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="136" y1="-34" x2="150.45" y2="-44.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="150.45" y1="-44.2" x2="116.45" y2="-44.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="116.45" y1="-44.2" x2="102" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="102,0 136,0 136,-34 102,-34" fill="#CFE3F7" stroke="#CFE3F7" stroke-width="0.6"/>
+  <line x1="102" y1="0" x2="136" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="136" y1="0" x2="136" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="136" y1="-34" x2="102" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="102" y1="-34" x2="102" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="136,-34 170,-34 184.45,-44.2 150.45,-44.2" fill="#F4F9FE" stroke="#F4F9FE" stroke-width="0.6"/>
+  <line x1="136" y1="-34" x2="170" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="170" y1="-34" x2="184.45" y2="-44.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="184.45" y1="-44.2" x2="150.45" y2="-44.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="150.45" y1="-44.2" x2="136" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="170,0 184.45,-10.2 184.45,-44.2 170,-34" fill="#A9CBEA" stroke="#A9CBEA" stroke-width="0.6"/>
+  <line x1="170" y1="0" x2="184.45" y2="-10.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="184.45" y1="-10.2" x2="184.45" y2="-44.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="184.45" y1="-44.2" x2="170" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="170" y1="-34" x2="170" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="136,0 170,0 170,-34 136,-34" fill="#CFE3F7" stroke="#CFE3F7" stroke-width="0.6"/>
+  <line x1="136" y1="0" x2="170" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="170" y1="0" x2="170" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="170" y1="-34" x2="136" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="136" y1="-34" x2="136" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  </g>
+</svg>
+</div><p>Krychličky mají na každé stěně jednu tečku. Slepili jsme z nich řadu 5 krychliček (viz obrázek). Slepené stěny už nejsou vidět. Řadu si můžeš prohlédnout ze všech stran i zespodu.</p><ol><li>Kolik teček je na povrchu této řady? <b class="ok">22</b></li><li>Kolik teček by bylo na povrchu řady z 10 krychliček? <b class="ok">42</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>5 samostatných krychliček má 5 · 6 = 30 teček.</li><li>V řadě jsou 4 slepená místa a v každém zmizí 2 tečky. Zbude 30 − 4 · 2 = 22 teček.</li><li>Řada z 10 krychliček má 9 slepených míst, na povrchu je 10 · 6 − 9 · 2 = 42 teček.</li></ol><p class="n"><b>Kam se dívat:</b> Kolik teček zmizí, když slepíš dvě krychličky k sobě?</p><p class="n"><b>Zkus sám:</b> Dvě krychličky s tečkou na každé stěně slepíš. Kolik teček je vidět? (10)</p></details></article><article id="u35"><h3>35. úloha <small>těžká, jako v testu · dvě otázky</small></h3><div class="obr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 151.1 139.6" width="151.1" height="139.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Krychle ze dvou pater po čtyřech krychličkách, které vpředu nahoře vpravo chybí jedna rohová krychlička</title>
+  <rect width="151.1" height="139.6" fill="#ffffff"/>
+  <g transform="translate(10 129.6)">
+  <polygon points="111.55,-13.8 131.1,-27.6 131.1,-73.6 111.55,-59.8" fill="#A9CBEA" stroke="#A9CBEA" stroke-width="0.6"/>
+  <line x1="111.55" y1="-13.8" x2="131.1" y2="-27.6" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="131.1" y1="-27.6" x2="131.1" y2="-73.6" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="131.1" y1="-73.6" x2="111.55" y2="-59.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="111.55" y1="-59.8" x2="111.55" y2="-13.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="19.55,-105.8 65.55,-105.8 85.1,-119.6 39.1,-119.6" fill="#F4F9FE" stroke="#F4F9FE" stroke-width="0.6"/>
+  <line x1="19.55" y1="-105.8" x2="65.55" y2="-105.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="65.55" y1="-105.8" x2="85.1" y2="-119.6" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="85.1" y1="-119.6" x2="39.1" y2="-119.6" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="39.1" y1="-119.6" x2="19.55" y2="-105.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="65.55,-105.8 111.55,-105.8 131.1,-119.6 85.1,-119.6" fill="#F4F9FE" stroke="#F4F9FE" stroke-width="0.6"/>
+  <line x1="65.55" y1="-105.8" x2="111.55" y2="-105.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="111.55" y1="-105.8" x2="131.1" y2="-119.6" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="131.1" y1="-119.6" x2="85.1" y2="-119.6" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="85.1" y1="-119.6" x2="65.55" y2="-105.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="111.55,-59.8 131.1,-73.6 131.1,-119.6 111.55,-105.8" fill="#A9CBEA" stroke="#A9CBEA" stroke-width="0.6"/>
+  <line x1="111.55" y1="-59.8" x2="131.1" y2="-73.6" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="131.1" y1="-73.6" x2="131.1" y2="-119.6" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="131.1" y1="-119.6" x2="111.55" y2="-105.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="111.55" y1="-105.8" x2="111.55" y2="-59.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="65.55,-59.8 111.55,-59.8 111.55,-105.8 65.55,-105.8" fill="#CFE3F7" stroke="#CFE3F7" stroke-width="0.6"/>
+  <line x1="65.55" y1="-59.8" x2="111.55" y2="-59.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="111.55" y1="-59.8" x2="111.55" y2="-105.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="111.55" y1="-105.8" x2="65.55" y2="-105.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="65.55" y1="-105.8" x2="65.55" y2="-59.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="0,0 46,0 46,-46 0,-46" fill="#CFE3F7" stroke="#CFE3F7" stroke-width="0.6"/>
+  <line x1="0" y1="0" x2="46" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="46" y1="0" x2="46" y2="-46" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="46" y1="-46" x2="0" y2="-46" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="0" y1="-46" x2="0" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="46,-46 92,-46 111.55,-59.8 65.55,-59.8" fill="#F4F9FE" stroke="#F4F9FE" stroke-width="0.6"/>
+  <line x1="46" y1="-46" x2="92" y2="-46" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="92" y1="-46" x2="111.55" y2="-59.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="111.55" y1="-59.8" x2="65.55" y2="-59.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="65.55" y1="-59.8" x2="46" y2="-46" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="92,0 111.55,-13.8 111.55,-59.8 92,-46" fill="#A9CBEA" stroke="#A9CBEA" stroke-width="0.6"/>
+  <line x1="92" y1="0" x2="111.55" y2="-13.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="111.55" y1="-13.8" x2="111.55" y2="-59.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="111.55" y1="-59.8" x2="92" y2="-46" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="92" y1="-46" x2="92" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="46,0 92,0 92,-46 46,-46" fill="#CFE3F7" stroke="#CFE3F7" stroke-width="0.6"/>
+  <line x1="46" y1="0" x2="92" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="92" y1="0" x2="92" y2="-46" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="92" y1="-46" x2="46" y2="-46" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="46" y1="-46" x2="46" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="0,-92 46,-92 65.55,-105.8 19.55,-105.8" fill="#F4F9FE" stroke="#F4F9FE" stroke-width="0.6"/>
+  <line x1="0" y1="-92" x2="46" y2="-92" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="46" y1="-92" x2="65.55" y2="-105.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="65.55" y1="-105.8" x2="19.55" y2="-105.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="19.55" y1="-105.8" x2="0" y2="-92" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="46,-46 65.55,-59.8 65.55,-105.8 46,-92" fill="#A9CBEA" stroke="#A9CBEA" stroke-width="0.6"/>
+  <line x1="46" y1="-46" x2="65.55" y2="-59.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="65.55" y1="-59.8" x2="65.55" y2="-105.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="65.55" y1="-105.8" x2="46" y2="-92" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="46" y1="-92" x2="46" y2="-46" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="0,-46 46,-46 46,-92 0,-92" fill="#CFE3F7" stroke="#CFE3F7" stroke-width="0.6"/>
+  <line x1="0" y1="-46" x2="46" y2="-46" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="46" y1="-46" x2="46" y2="-92" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="46" y1="-92" x2="0" y2="-92" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="0" y1="-92" x2="0" y2="-46" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  </g>
+</svg>
+</div><p>Těleso na obrázku je slepené ze 7 krychliček. Každá krychlička má na každé stěně jednu tečku, slepené stěny nejsou vidět. Těleso si můžeš prohlédnout ze všech stran i zespodu.</p><ol><li>Kolik teček je na povrchu tělesa? <b class="ok">24</b></li><li>Do prázdného rohu přilepíme osmou krychličku. Kolik teček bude na povrchu potom? <b class="ok">24</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Podívej se na těleso z jedné strany, třeba zepředu. Vidíš 4 stěny krychliček, jedna z nich je jen víc vzadu.</li><li>Stejné je to ze všech 6 stran, na povrchu je tedy 6 · 4 = 24 teček.</li><li>Osmá krychlička zakryje 3 tečky, ale 3 její tečky zase přibudou. Na povrchu velké krychle je 6 · 4 = 24 teček, tedy stejně.</li></ol><p class="n"><b>Kam se dívat:</b> Dívej se postupně z každé strany. Ve výřezu jsou také stěny s tečkami.</p><p class="n"><b>Zkus sám:</b> Kolik stěn má na povrchu krychle slepená z 8 krychliček na jedné straně? (4)</p></details></article><article id="u36"><h3>36. úloha <small>těžká, jako v testu · dvě otázky</small></h3><div class="obr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 177.55 79.8" width="177.55" height="79.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Tři kostky slepené do řady, tečky nejsou nakreslené</title>
+  <rect width="177.55" height="79.8" fill="#ffffff"/>
+  <g transform="translate(10 69.8)">
+  <polygon points="0,-46 46,-46 65.55,-59.8 19.55,-59.8" fill="#F4F9FE" stroke="#F4F9FE" stroke-width="0.6"/>
+  <line x1="0" y1="-46" x2="46" y2="-46" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="46" y1="-46" x2="65.55" y2="-59.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="65.55" y1="-59.8" x2="19.55" y2="-59.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="19.55" y1="-59.8" x2="0" y2="-46" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="0,0 46,0 46,-46 0,-46" fill="#CFE3F7" stroke="#CFE3F7" stroke-width="0.6"/>
+  <line x1="0" y1="0" x2="46" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="46" y1="0" x2="46" y2="-46" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="46" y1="-46" x2="0" y2="-46" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="0" y1="-46" x2="0" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="46,-46 92,-46 111.55,-59.8 65.55,-59.8" fill="#F4F9FE" stroke="#F4F9FE" stroke-width="0.6"/>
+  <line x1="46" y1="-46" x2="92" y2="-46" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="92" y1="-46" x2="111.55" y2="-59.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="111.55" y1="-59.8" x2="65.55" y2="-59.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="65.55" y1="-59.8" x2="46" y2="-46" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="46,0 92,0 92,-46 46,-46" fill="#CFE3F7" stroke="#CFE3F7" stroke-width="0.6"/>
+  <line x1="46" y1="0" x2="92" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="92" y1="0" x2="92" y2="-46" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="92" y1="-46" x2="46" y2="-46" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="46" y1="-46" x2="46" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="92,-46 138,-46 157.55,-59.8 111.55,-59.8" fill="#F4F9FE" stroke="#F4F9FE" stroke-width="0.6"/>
+  <line x1="92" y1="-46" x2="138" y2="-46" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="138" y1="-46" x2="157.55" y2="-59.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="157.55" y1="-59.8" x2="111.55" y2="-59.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="111.55" y1="-59.8" x2="92" y2="-46" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="138,0 157.55,-13.8 157.55,-59.8 138,-46" fill="#A9CBEA" stroke="#A9CBEA" stroke-width="0.6"/>
+  <line x1="138" y1="0" x2="157.55" y2="-13.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="157.55" y1="-13.8" x2="157.55" y2="-59.8" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="157.55" y1="-59.8" x2="138" y2="-46" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="138" y1="-46" x2="138" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="92,0 138,0 138,-46 92,-46" fill="#CFE3F7" stroke="#CFE3F7" stroke-width="0.6"/>
+  <line x1="92" y1="0" x2="138" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="138" y1="0" x2="138" y2="-46" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="138" y1="-46" x2="92" y2="-46" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="92" y1="-46" x2="92" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  </g>
+</svg>
+</div><p>Na hrací kostce jsou počty teček od 1 do 6 a součet teček na protějších stěnách je vždy 7. Kostky před slepením můžeme libovolně natočit. Počítáme všechny tečky, které zůstanou na povrchu, i zespodu.</p><ol><li>Slepíme dvě kostky k sobě. Kolik teček může být na povrchu nejvíce? <b class="ok">40</b></li><li>Slepíme tři kostky do řady. Kolik teček může být na povrchu nejméně? <b class="ok">44</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Na jedné kostce je 1 + 2 + 3 + 4 + 5 + 6 = 21 teček.</li><li>Aby jich zbylo co nejvíce, slepíme stěny s 1 tečkou. Zbude 2 · 21 − 1 − 1 = 40 teček.</li><li>V řadě tří kostek se na prostřední kostce zakryjí dvě protější stěny, to je vždy 7 teček.</li><li>Na krajních kostkách zakryjeme stěny se 6 tečkami. Na povrchu zbude 3 · 21 − 7 − 6 − 6 = 44 teček.</li></ol><p class="n"><b>Kam se dívat:</b> Spočítej tečky na celé kostce a mysli na ty, které slepením zmizí.</p><p class="n"><b>Zkus sám:</b> Na jedné stěně hrací kostky je 5 teček. Kolik jich je na protější? (2)</p></details></article></main></body></html>
