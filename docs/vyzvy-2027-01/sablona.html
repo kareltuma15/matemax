@@ -1,0 +1,57 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Úloha dne, Zima a kratší diagnostika</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0D1B3E;--fial:#5B55D6;--tint:#EBEAFE;--zlata:#F5A623;--seda:#5F6982;--zem:#EEF1FA;--led:#DDF1FC;--zel:#15803D}
+*{box-sizing:border-box;margin:0}body{font-family:"DM Sans",Arial,sans-serif;background:#DCE3F5;color:var(--ink);padding:40px 32px 56px;font-size:15px;line-height:1.45}
+.sloupce{display:flex;flex-wrap:wrap;gap:36px 32px;justify-content:center;max-width:1260px;margin:0 auto}
+figure{width:360px}figcaption{margin-bottom:14px;min-height:92px}figcaption h2{font-size:21px;font-weight:800;line-height:1.2;text-wrap:balance}figcaption p{color:#3E4967;margin-top:6px}
+.tel{background:var(--zem);border-radius:34px;border:8px solid var(--ink);overflow:hidden;height:724px;position:relative}
+.tel>img.cely{width:100%;display:block}.obsah{padding:16px 14px;display:flex;flex-direction:column;gap:12px}
+.hlava{background:var(--ink);color:#fff;padding:16px 16px 18px}.hlava b{font-size:20px}.hlava .r{display:flex;justify-content:space-between;align-items:center}
+.stitek{background:rgba(255,255,255,.14);border-radius:12px;padding:5px 11px;font-weight:700;font-size:14px}
+.karta{background:#fff;border-radius:22px;padding:16px}.den{border:2px solid var(--fial);position:relative;overflow:hidden}
+.den:before{content:"";position:absolute;inset:0 0 auto 0;height:104px;background:linear-gradient(180deg,#CFE9FA,#fff)}
+.den>*{position:relative}.hex{width:84px;height:84px;object-fit:contain;animation:hop 3.2s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.r{display:flex;align-items:center;gap:10px}.mezi{justify-content:space-between}
+h3{font-size:19px;font-weight:800;line-height:1.2}.m{color:var(--seda);font-size:14px}
+.tl{display:block;text-align:center;background:var(--zlata);border-radius:16px;padding:13px;font-weight:800;font-size:16px;margin-top:12px}.tl.f{background:var(--fial);color:#fff}
+.tyden{display:grid;grid-template-columns:repeat(7,1fr) 46px;gap:3px;align-items:center;margin-top:12px}
+.tyden div{text-align:center;font-size:12px;font-weight:700;color:var(--seda)}.tyden svg{width:32px;display:block;margin:0 auto 2px}.tyden img{width:42px;height:42px;object-fit:cover;border-radius:12px;margin-left:2px}
+.odm{white-space:nowrap;display:inline-flex;align-items:center;gap:5px;background:var(--tint);color:#413BB3;border-radius:999px;padding:4px 11px;font-weight:700;font-size:14px}
+.pole{display:flex;gap:8px;margin-top:14px}.pole i{flex:1;border:2px solid var(--fial);border-radius:14px;padding:11px 14px;font-style:normal;color:#8A93AA}.pole b{background:var(--fial);color:#fff;border-radius:14px;padding:13px 18px}
+.bub{background:var(--tint);border-radius:4px 18px 18px 18px;padding:11px 14px;font-size:15px}
+.pas{display:grid;grid-template-columns:52px 1fr;gap:6px 8px;align-items:center;font-size:13px;font-weight:700;margin-top:10px}.pas span{display:flex;gap:3px}.pas u{text-decoration:none;border:1.5px solid var(--fial);background:var(--tint);border-radius:7px;height:26px}.pas u+u{border-color:#C0281F;background:#FDE7E5;text-align:center;line-height:23px}
+.tema{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #E6EAF5;font-weight:600}.tema:first-child{border:0}.tema em{margin-left:auto;font-style:normal;font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px}
+.ok{background:#E0F3E6;color:var(--zel)}.cek{background:#EEF1FA;color:var(--seda)}.ted{background:var(--zlata)}
+@media(max-width:480px){body{padding:24px 6px}figure{width:min(360px,100%)}figcaption{min-height:0}}
+@media(prefers-reduced-motion:reduce){.hex{animation:none}}
+</style></head><body><div class="sloupce">
+<figure><figcaption><h2>Dnes: denní výzva</h2><p>Jen pro 9. třídu, schovaná v Tréninku. Od 2. prosince ji nikdo neotevřel.</p></figcaption><div class="tel"><img class="cely" src="{{vyzva}}" alt="Dnešní podoba denní výzvy"></div></figure>
+
+<figure><figcaption><h2>Nově: Úloha dne na Domově</h2><p>Jedna testová úloha denně pro obě třídy, hned pod dnešním tréninkem.</p></figcaption><div class="tel"><div class="hlava"><div class="r mezi"><b>Ahoj, Tome!</b><span class="stitek">💎 340</span></div></div><div class="obsah">
+<div class="karta r"><div style="flex:1"><h3>Dnešní trénink</h3><p class="m">Slovní úlohy, 5 příkladů</p></div><span class="tl" style="margin:0;padding:10px 16px">Začít</span></div>
+<div class="karta den"><div class="r"><img class="hex" src="{{ninja}}" alt=""><div><h3>Úloha dne</h3><p class="m">Pátek 8. ledna, jedna úloha<br>na úrovni přijímaček</p></div></div>
+<p style="margin-top:8px;font-weight:600">Zásoba vody pro 12 turistů vystačí na 15 dní. Po 3 dnech přišlo na tábor dalších 6 turistů…</p>
+<span class="tl f">Vyřešit úlohu dne</span>{{tyden4}}<p class="m" style="margin-top:8px">Vyřeš 5 úloh za týden a otevřeš Zimní truhlu. Chybí jedna.</p></div>
+<div class="karta r mezi"><div><h3 style="font-size:17px">Témata k přijímačkám</h3><p class="m">Mapa i Premium beze změny</p></div><span class="odm">9 témat</span></div></div></div></figure>
+
+<figure><figcaption><h2>Řešení s Hexíkem</h2><p>Bez časovače. Když to nejde, pomůže stejná obrázková nápověda jako v tréninku.</p></figcaption><div class="tel"><div class="obsah">
+<div class="r mezi"><h3>Úloha dne</h3><span class="odm">💎 20 krystalů</span></div>
+<div class="karta"><p style="font-size:17px;font-weight:600">Pětidenní pochod měřil celkem 100 kilometrů. Každý další den byla trasa o 3 kilometry kratší než den předtím. Kolik kilometrů ušli výletníci první den?</p><div class="pole"><i>Tvoje odpověď</i><b>Ověřit</b></div></div>
+<div class="karta"><div class="r mezi"><b>Nápověda</b><span class="m">Krok 1</span></div><div class="pas">{{pochod}}</div>
+<div class="r" style="align-items:flex-start;margin-top:14px"><img src="{{malina}}" alt="" style="width:54px"><p class="bub">Každý den byla trasa o 3 km kratší. O kolik byl první den delší než pátý?</p></div>
+<div class="r" style="margin-top:12px"><span class="odm">o 12 km</span><span class="odm">o 3 km</span><span class="odm">o 15 km</span></div></div></div></div></figure>
+
+<figure><figcaption><h2>Týden místo žebříčku</h2><p>Prázdný žebříček zmizí. Dítě soutěží samo se sebou a týden má konec, na který se těší.</p></figcaption><div class="tel" style="background:radial-gradient(circle at 50% 30%,#2A2C78,#14184C 60%)"><div class="obsah" style="align-items:center;text-align:center;color:#fff;padding-top:34px">
+<h3 style="font-size:27px">Pět z pěti!</h3><p style="font-size:16px">Týden úloh dne máš splněný.</p><img src="{{truhla}}" alt="Truhla" style="width:300px;margin:-4px 0;-webkit-mask:radial-gradient(closest-side,#000 62%,transparent);mask:radial-gradient(closest-side,#000 62%,transparent)">
+<div class="karta" style="color:var(--ink);width:100%">{{tyden5}}<span class="tl">Otevřít Zimní truhlu</span><p class="m" style="margin-top:10px">Uvnitř je jedna zimní věc pro Hexíka: kulich, brusle, palčáky a další.</p></div>
+<div class="karta" style="color:var(--ink);width:100%;text-align:left"><b>Zítra tě čeká</b><p class="m">Úloha z geometrie. Ty ti teď nesou nejvíc bodů.</p></div></div></div></figure>
+
+<figure><figcaption><h2>Zima se zapne 7. ledna</h2><p>Skutečný snímek z appky s posunutým datem. Nový pokojíček, truhla i oblečení jsou hotové.</p></figcaption><div class="tel"><img class="cely" src="{{zima}}" alt="Sekce Hexík v zimní sezóně"></div></figure>
+
+<figure><figcaption><h2>Diagnostika po částech</h2><p>Dnes hned na začátku hlásí 25 minut. Nově první část asi za 12 minut a potom hned trénink.</p></figcaption><div class="tel"><div class="obsah">
+<div class="karta den"><div class="r"><img class="hex" src="{{klasik}}" alt=""><div><h3>Zjistíme, kde začít</h3><p class="m">První 4 témata, 8 úloh,<br>asi 12 minut</p></div></div><span class="tl">Začít první část</span><p class="m" style="text-align:center;margin-top:9px">Zbytek doděláš jindy, nic se neztratí.</p></div>
+<div class="karta"><div class="tema">Zlomky<em class="ok">jde ti to</em></div><div class="tema">Výrazy<em class="ok">jde ti to</em></div><div class="tema">Rovnice<em class="ted">právě teď</em></div><div class="tema">Slovní úlohy<em class="cek">čeká</em></div><div class="tema" style="color:var(--seda)">Druhá část: 4 témata<em class="cek">příště</em></div></div>
+<div class="r" style="align-items:flex-start"><img src="{{klasik}}" alt="" style="width:54px"><p class="bub">Po každém tématu hned uvidíš, jak na tom jsi. Nemusíš čekat až na konec.</p></div></div></div></figure>
+</div></body></html>
