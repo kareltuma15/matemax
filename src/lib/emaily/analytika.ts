@@ -22,6 +22,7 @@ export const EMAILY_ANALYTIKY: { id: string; nazev: string; druh: DruhEmailu; ci
   { id: "sto_dni_rodic", nazev: "Zbývá 100 dní (rodiči)", druh: "rodic", cil: "dite_trenovalo" },
   { id: "pozvanka", nazev: "Pozvánka rodiči", druh: "rodic", cil: "potvrzeno" },
   { id: "premium", nazev: "Vítejte v Premium", druh: "rodic", cil: "propojil_rodice" },
+  { id: "obnoveni", nazev: "Doklad za další měsíc", druh: "rodic", cil: "doklad" },
   { id: "platba", nazev: "Platba se nepovedla", druh: "rodic", cil: "zaplaceno" },
 ];
 

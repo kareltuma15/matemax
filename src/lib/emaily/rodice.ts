@@ -2,6 +2,7 @@ import crypto from "crypto";
 import { supabaseAdmin } from "../supabase-admin";
 import { esc, odkaz, sestavHtml, sestavText, APP_URL, type ObsahEmailu } from "./sablona";
 import { adresaOdpovedi, posliResend } from "../zpravy-log";
+import { castkaText, den, dokladHtml, dokladText, type Doklad } from "./doklad";
 
 /**
  * E-maily rodičům a plátcům (krok 2, mockup e-mailů schválený Karlem 24. 11. 2026). Vykání, podpis Matematika Snadno.
@@ -29,27 +30,78 @@ export function pozvankaRodice(jmenoDitete: string, odkazPotvrzeni: string): Obs
   };
 }
 
-/** Potvrzení Premium; s datem pasDo jde o Pas do přijímaček (jednorázově, nic se neprodlužuje). */
-export function premiumAktivni(pasDo?: string): ObsahEmailu {
+/** Doklad do e-mailu: tabulka, textová verze a odkaz na účtenku ve Stripe. */
+const castDoklad = (d: Doklad | null): Partial<ObsahEmailu> => d ? { vlastniHtml: dokladHtml(d), vlastniText: dokladText(d), ...(d.uctenka ? { druhe: { text: "Stáhnout účtenku ze Stripe", href: d.uctenka } } : {}) } : {};
+
+/** Potvrzení Premium s dokladem; s datem pasDo jde o Pas do přijímaček (jednorázově, nic se neprodlužuje). Věta o zrušení měsíční platby jen tomu, kdo ji měl. */
+export function premiumAktivni(pasDo?: string, doklad: Doklad | null = null, melMesicni = true): ObsahEmailu {
   return {
-    predmet: pasDo ? "Pas do přijímaček je aktivní 👑" : "Vítejte v MateMax Premium 👑",
-    pre: pasDo ? `Premium platí do ${pasDo}, nic se neprodlužuje.` : "Co se odemklo a jak zapnout týdenní přehled.",
+    predmet: (pasDo ? "Pas do přijímaček je aktivní 👑" : "Vítejte v MateMax Premium 👑") + (doklad ? " Doklad o zaplacení" : ""),
+    pre: doklad ? `Zaplaceno ${castkaText(doklad.castka, doklad.mena)}, ${pasDo ? `Premium platí do ${pasDo}.` : doklad.dalsi ? `další platba ${den(doklad.dalsi)}.` : "Premium je aktivní."}` : pasDo ? `Premium platí do ${pasDo}, nic se neprodlužuje.` : "Co se odemklo a jak zapnout týdenní přehled.",
     nadpis: pasDo ? "Děkujeme, Pas do přijímaček je aktivní" : "Děkujeme, Premium je aktivní",
     odstavce: pasDo ? [
       `Dobrý den, děkujeme za důvěru. MateMax Premium teď platí do ${esc(pasDo)}, tedy i přes náhradní termín přijímaček.`,
-      "Platba byla jednorázová: nic se neprodlužuje a nic nemusíte rušit. Pokud jste dosud platili měsíčně, měsíční předplatné se samo zruší ke konci zaplaceného měsíce.",
+      "Platba byla jednorázová: nic se neprodlužuje a nic nemusíte rušit." + (melMesicni ? " Pokud jste dosud platili měsíčně, měsíční předplatné se samo zruší ke konci zaplaceného měsíce." : ""),
     ] : [
       "Dobrý den, děkujeme za důvěru. MateMax Premium je od teď aktivní.",
-      "Předplatné můžete kdykoli zrušit v MateMaxu na stránce Ceník → Spravovat předplatné.",
+      `${doklad?.dalsi ? `Další platba ${castkaText(doklad.castka, doklad.mena)} proběhne ${den(doklad.dalsi)}. ` : ""}Předplatné můžete kdykoli zrušit v MateMaxu na stránce Ceník → Spravovat předplatné.`,
     ],
-    box: "🔓 Všechna témata a úrovně<br>📬 Týdenní přehled pro rodiče každé pondělí ráno",
+    ...(doklad ? {} : { box: "🔓 Všechna témata a úrovně<br>📬 Týdenní přehled pro rodiče každé pondělí ráno" }),
     tlacitko: { text: "Propojit účet rodiče", href: odkaz("/rodice", "premium") },
     druhe: { text: "Otevřít MateMax", href: odkaz("/", "premium") },
+    ...castDoklad(doklad),
     img: "premium",
     rodic: true,
     bezOdhlaseni: true,
     pata: pasDo ? "Tento e-mail dostáváte, protože jste zaplatili Pas do přijímaček v MateMaxu." : "Tento e-mail dostáváte, protože jste zaplatili MateMax Premium.",
   };
+}
+
+/** Doklad za další měsíc předplatného (při každém obnovení, Karel 1. 1. 2027). */
+export function obnoveniPremium(d: Doklad): ObsahEmailu {
+  return {
+    predmet: `Doklad o zaplacení: MateMax Premium, ${castkaText(d.castka, d.mena)}`,
+    pre: d.dalsi ? `Premium běží dál do ${den(d.dalsi)}.` : "Premium běží dál.",
+    nadpis: "Platba proběhla, Premium běží dál",
+    odstavce: [
+      `Dobrý den, posíláme doklad o platbě za další měsíc MateMax Premium.${d.dalsi ? ` Další platba proběhne ${den(d.dalsi)}.` : ""}`,
+      "Předplatné můžete kdykoli zrušit v MateMaxu na stránce Ceník → Spravovat předplatné.",
+    ],
+    ...castDoklad(d),
+    rodic: true,
+    bezOdhlaseni: true,
+    pata: "Tento e-mail dostáváte, protože máte předplatné MateMax Premium.",
+  };
+}
+
+export interface NakupProKarla { kdo: string; email: string | null; co: string; castka: number; mena: string; kdy: number; cislo: string | null; potvrzeni: boolean | null; url: string; /** co se stalo; obnovení není nový nákup */ obnoveni?: boolean; /** do kdy platí Premium */ plati?: string }
+
+/** Zpráva Karlovi po každé platbě. `potvrzeni` = odešel zákazníkovi náš e-mail? (null = neměl kam) */
+export function nakupProKarla(n: NakupProKarla): ObsahEmailu {
+  const kc = castkaText(n.castka, n.mena), cas = new Date(n.kdy).toLocaleTimeString("cs-CZ", { hour: "numeric", minute: "2-digit", timeZone: "Europe/Prague" });
+  return {
+    predmet: `${n.obnoveni ? "Další platba" : "Nový nákup"}: ${n.co}, ${kc}`,
+    pre: n.kdo,
+    nadpis: `${n.obnoveni ? "Další platba" : "Nový nákup"}: ${kc}`,
+    odstavce: [
+      `<b>${esc(n.kdo)}</b>${n.email ? `<br>${esc(n.email)}` : ""}`,
+      `${esc(n.co)}${n.plati ? `, Premium do ${esc(n.plati)}` : ""}.<br>Zaplaceno ${den(n.kdy)} v ${cas}${n.cislo ? `, číslo platby ${esc(n.cislo)}` : ""}.`,
+      `${n.co === "Online test nanečisto" ? "Potvrzení" : "Doklad"} zákazníkovi: <b>${n.potvrzeni ? "odesláno" : n.potvrzeni === null ? "chybí e-mail, není kam poslat" : "neodešlo, napiš prosím ručně"}</b>`,
+    ],
+    tlacitko: { text: n.url.includes("/zaci/") ? "Otevřít kartu žáka" : "Otevřít v adminu", href: APP_URL + n.url },
+    bezOdhlaseni: true,
+    pata: "Tento e-mail chodí jen tobě po každém nákupu.",
+  };
+}
+
+export async function posliKarlovi(n: NakupProKarla): Promise<boolean> {
+  try {
+    const o = nakupProKarla(n);
+    const komu = (process.env.ADMIN_EMAILS ?? "karel.tuma15@gmail.com").split(",").map((x) => x.trim()).filter(Boolean);
+    const r = await posliResend({ from: "MateMax Admin <noreply@matematika-snadno.cz>", to: komu, subject: o.predmet, html: sestavHtml(o), text: sestavText(o), tags: [{ name: "email", value: "nakup_admin" }] }, { sablona: "nakup_admin", prijemceTyp: "admin" });
+    if (!r.ok) console.error("[emaily] nákup pro admina neodešel:", r.chyba);
+    return r.ok;
+  } catch (e) { console.error("[emaily] nákup pro admina", e); return false; }
 }
 
 export interface DataStoDni { odhad: { celkem: number; max: number; tema: string | null } | null; dnuTreninku: number }

@@ -24,7 +24,7 @@ export interface Polozka {
 }
 
 const NAZVY_DALSI: Record<string, string> = {
-  report: "Týdenní přehled rodičům", sto_dni_rodic: "Zbývá 100 dní (rodiči)", premium: "Vítejte v Premium", platba: "Platba se nepovedla", platba_dotaz: "Dotaz na nedokončenou platbu", pozvanka: "Pozvánka rodiče",
+  report: "Týdenní přehled rodičům", sto_dni_rodic: "Zbývá 100 dní (rodiči)", premium: "Vítejte v Premium", obnoveni: "Doklad za další měsíc", nakup_admin: "Nový nákup (Karlovi)", platba: "Platba se nepovedla", platba_dotaz: "Dotaz na nedokončenou platbu", pozvanka: "Pozvánka rodiče",
   vysledek_testu: "Výsledek testu nanečisto", online_test_prihlaska: "Test: přihláška potvrzena", online_test_24h: "Test: zítra začínáme",
   online_test_1h: "Test: za hodinu", online_test_arch: "Test: arch přijat", admin_test: "Test z adminu",
   push_pripominka: "Push: připomínka", push_serie: "Push: série", push_rucni: "Push: ruční", odpoved_admin: "Odpověď z adminu", vlastni: "Vlastní e-mail",
