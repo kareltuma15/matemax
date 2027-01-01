@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 196" width="260" height="196" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Odměrný válec s deseti ryskami, u třetí je číslo 180, u sedmé 420, hladina vody sahá k osmé rysce</title>
+  <rect width="260" height="196" fill="#ffffff"/>
+  <rect x="110" y="56" width="90" height="120" fill="#BFD9F0" stroke="#0D1B3E" stroke-width="0"/>
+  <line x1="110" y1="56" x2="200" y2="56" stroke="#2E6DA4" stroke-width="2.4"/>
+  <path d="M110 18 V176 H200 V18" fill="none" stroke="#0D1B3E" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="110" y1="161" x2="126" y2="161" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="110" y1="146" x2="126" y2="146" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="110" y1="131" x2="136" y2="131" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="110" y1="116" x2="126" y2="116" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="110" y1="101" x2="126" y2="101" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="110" y1="86" x2="126" y2="86" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="110" y1="71" x2="136" y2="71" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="110" y1="56" x2="126" y2="56" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="110" y1="41" x2="126" y2="41" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="110" y1="26" x2="126" y2="26" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="102" y="136" font-size="14" font-weight="600" fill="#0D1B3E" text-anchor="end">180</text>
+  <text x="102" y="76" font-size="14" font-weight="600" fill="#0D1B3E" text-anchor="end">420</text>
+</svg>

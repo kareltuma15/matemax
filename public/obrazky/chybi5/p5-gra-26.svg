@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 240" width="296" height="240" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Sloupcový graf: kolik hřibů a bedel našli děda, táta a Filip, u Filipových bedel je otazník</title>
+  <rect width="296" height="240" fill="#ffffff"/>
+  <text x="6" y="16" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="start">počet hub</text>
+  <line x1="40" y1="190" x2="290" y2="190" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="34" y="194" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">0</text>
+  <line x1="40" y1="178.33" x2="290" y2="178.33" stroke="#C9D3E0" stroke-width="1"/>
+  <line x1="40" y1="166.67" x2="290" y2="166.67" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="170.67" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">2</text>
+  <line x1="40" y1="155" x2="290" y2="155" stroke="#C9D3E0" stroke-width="1"/>
+  <line x1="40" y1="143.33" x2="290" y2="143.33" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="147.33" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">4</text>
+  <line x1="40" y1="131.67" x2="290" y2="131.67" stroke="#C9D3E0" stroke-width="1"/>
+  <line x1="40" y1="120" x2="290" y2="120" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="124" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">6</text>
+  <line x1="40" y1="108.33" x2="290" y2="108.33" stroke="#C9D3E0" stroke-width="1"/>
+  <line x1="40" y1="96.67" x2="290" y2="96.67" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="100.67" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">8</text>
+  <line x1="40" y1="85" x2="290" y2="85" stroke="#C9D3E0" stroke-width="1"/>
+  <line x1="40" y1="73.33" x2="290" y2="73.33" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="77.33" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">10</text>
+  <line x1="40" y1="61.67" x2="290" y2="61.67" stroke="#C9D3E0" stroke-width="1"/>
+  <line x1="40" y1="50" x2="290" y2="50" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="54" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">12</text>
+  <rect x="57.67" y="50" width="24" height="140" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1"/>
+  <rect x="81.67" y="120" width="24" height="70" fill="#E39A2D" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="81.67" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">děda</text>
+  <rect x="141" y="96.67" width="24" height="93.33" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1"/>
+  <rect x="165" y="108.33" width="24" height="81.67" fill="#E39A2D" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="165" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">táta</text>
+  <rect x="224.33" y="143.33" width="24" height="46.67" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="260.33" y="182" font-size="16" font-weight="600" fill="#2E6DA4" text-anchor="middle">?</text>
+  <text x="248.33" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">Filip</text>
+  <rect x="40" y="220" width="12" height="12" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="57" y="231" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="start">hřiby</text>
+  <rect x="165" y="220" width="12" height="12" fill="#E39A2D" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="182" y="231" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="start">bedly</text>
+</svg>

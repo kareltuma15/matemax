@@ -1,0 +1,275 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5. třída: nové znění devíti úloh</title><style>
+:root{--p:#0D1B3E;--m:#5a6782;--l:#dbe3f0;--b:#f6f8fc;--k:#fff;--ok:#14753A;--a:#2E6DA4}
+@media(prefers-color-scheme:dark){:root{--p:#e8edf7;--m:#a4b0c8;--l:#2c3a57;--b:#0f172a;--k:#18233b;--ok:#6ee7a0;--a:#8dc1ee}}
+*{box-sizing:border-box}body{margin:0;background:var(--b);color:var(--p);font:17px/1.5 system-ui,sans-serif}main{max-width:760px;margin:0 auto;padding:20px 16px 60px}h1{font-size:1.6rem;line-height:1.2}h2{margin-top:2.5rem;padding-top:1rem;border-top:2px solid var(--l)}h3{margin:0 0 .5rem}small,.n{color:var(--m);font-weight:400}article{background:var(--k);border:1px solid var(--l);border-radius:14px;padding:16px;margin:14px 0}p{margin:.5rem 0}ol{padding-left:1.4rem;margin:.5rem 0}.m{list-style:none;padding:0}.ok{color:var(--ok);font-weight:700}.obr{background:#fff;border:1px solid var(--l);border-radius:10px;display:flex;justify-content:center;margin:8px 0;padding:4px}.obr svg{max-width:100%;height:auto}a{color:var(--a)}summary{cursor:pointer;color:var(--a);font-weight:600;padding:6px 0}.pred{color:var(--m)}.pred>span:first-child,.po>span:first-child{display:inline-block;font-size:.8rem;font-weight:700;border:1px solid currentColor;border-radius:6px;padding:0 6px;margin-right:4px}.po{border-top:1px dashed var(--l);padding-top:10px}.tab{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--l);vertical-align:top}
+.rys{display:flex;flex-wrap:wrap;gap:10px}.rys figure{margin:0;flex:1 1 260px}.rys svg{width:100%;height:auto;background:#fff;border-radius:10px}figcaption{font-size:.85rem;color:var(--m)}</style></head><body><main><h1>5. třída: nové znění devíti úloh</h1><p>9 starších úloh s novým zadáním, čísly a obrázky. Dosavadní znění bylo moc blízko skutečným testům. U každé si můžeš rozbalit, jak zněla dosud. V appce je zatím původní znění.</p><p><a href="#c0">Číselná osa a pravidelné dílky (3)</a> · <a href="#c1">Součin, když se čísla změní (1)</a> · <a href="#c2">Graf, ve kterém chybí údaj (1)</a> · <a href="#c3">Slepené kostky a natřené stěny (2)</a> · <a href="#c4">Rýsování (2)</a></p><h2 id="c0">Číselná osa a pravidelné dílky</h2><p>Pořád jde o to zjistit, kolik je jeden dílek. Nově to jsou patníky u cesty, odměrný válec a osa se třemi body.</p><article id="u1"><h3>1. úloha <small>těžká, jako v testu · tři otázky</small></h3><details><summary>Jak zněla dosud</summary><p>Na číselné ose je vyznačeno 10 shodných úseků. Jsou na ní čísla 26 a 62 a neznámá čísla A a B. Jaký je součet čísel A a B?</p></details><div class="obr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 86" width="300" height="86" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Cesta s jedenácti patníky ve stejných vzdálenostech, čtvrtý má tabulku 135, devátý 215, písmeno D je u druhého a R u posledního</title>
+  <rect width="300" height="86" fill="#ffffff"/>
+  <line x1="6" y1="52" x2="288" y2="52" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M284 47 L294 52 L284 57 Z" fill="#0D1B3E"/>
+  <line x1="22" y1="46" x2="22" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="47.6" y1="46" x2="47.6" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="73.2" y1="46" x2="73.2" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="98.8" y1="46" x2="98.8" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="124.4" y1="46" x2="124.4" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="150" y1="46" x2="150" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="175.6" y1="46" x2="175.6" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="201.2" y1="46" x2="201.2" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="226.8" y1="46" x2="226.8" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="252.4" y1="46" x2="252.4" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="278" y1="46" x2="278" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="98.8" y="79" font-size="15" font-weight="600" fill="#0D1B3E" text-anchor="middle">135</text>
+  <text x="226.8" y="79" font-size="15" font-weight="600" fill="#0D1B3E" text-anchor="middle">215</text>
+  <circle cx="47.6" cy="52" r="5" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <text x="47.6" y="36" font-size="16" font-weight="600" fill="#2E6DA4" text-anchor="middle">D</text>
+  <circle cx="278" cy="52" r="5" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <text x="278" y="36" font-size="16" font-weight="600" fill="#2E6DA4" text-anchor="middle">R</text>
+</svg>
+</div><p>Podél rovné cesty stojí patníky, vždy stejně daleko od sebe (viz obrázek). Dva z nich mají tabulku, kolik metrů jsou od začátku cesty. U patníku D je odbočka k dětskému hřišti a u patníku R je rozhledna.</p><ol><li>Kolik metrů jsou od sebe dva sousední patníky? <b class="ok">16 m</b></li><li>Kolik metrů od začátku cesty je odbočka ke hřišti? <b class="ok">103 m</b></li><li>Kolik metrů je to od odbočky ke hřišti k rozhledně? <b class="ok">144 m</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Mezi tabulkami je 215 − 135 = 80 metrů a 5 stejných mezer. Jedna mezera měří 80 : 5 = 16 metrů.</li><li>Patník D je 2 mezery před tabulkou 135, tedy u 135 − 2 · 16 = 103 metrů.</li><li>Od patníku D k patníku R je 9 mezer, to je 9 · 16 = 144 metrů.</li></ol><p class="n"><b>Kam se dívat:</b> Spočítej mezery mezi oběma tabulkami, ne patníky.</p><p class="n"><b>Zkus sám:</b> Mezi prvním a pátým stromem aleje je 60 metrů. Jak daleko jsou od sebe sousední stromy? (15 m)</p></details></article><article id="u2"><h3>2. úloha <small>těžká, jako v testu · dvě otázky</small></h3><details><summary>Jak zněla dosud</summary><p>Na číselné ose je vyznačeno 10 shodných úseků. Jsou na ní čísla 1200 a 1500 a neznámá čísla A a B. O kolik je číslo B větší než číslo A?</p></details><div class="obr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 196" width="260" height="196" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Odměrný válec s deseti ryskami, u třetí je číslo 180, u sedmé 420, hladina vody sahá k osmé rysce</title>
+  <rect width="260" height="196" fill="#ffffff"/>
+  <rect x="110" y="56" width="90" height="120" fill="#BFD9F0" stroke="#0D1B3E" stroke-width="0"/>
+  <line x1="110" y1="56" x2="200" y2="56" stroke="#2E6DA4" stroke-width="2.4"/>
+  <path d="M110 18 V176 H200 V18" fill="none" stroke="#0D1B3E" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="110" y1="161" x2="126" y2="161" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="110" y1="146" x2="126" y2="146" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="110" y1="131" x2="136" y2="131" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="110" y1="116" x2="126" y2="116" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="110" y1="101" x2="126" y2="101" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="110" y1="86" x2="126" y2="86" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="110" y1="71" x2="136" y2="71" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="110" y1="56" x2="126" y2="56" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="110" y1="41" x2="126" y2="41" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="110" y1="26" x2="126" y2="26" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="102" y="136" font-size="14" font-weight="600" fill="#0D1B3E" text-anchor="end">180</text>
+  <text x="102" y="76" font-size="14" font-weight="600" fill="#0D1B3E" text-anchor="end">420</text>
+</svg>
+</div><p>Odměrný válec má po straně rysky ve stejných vzdálenostech. Čísla jsou jen u dvou z nich a udávají mililitry. Ve válci je voda (viz obrázek).</p><ol><li>Kolik mililitrů vody je ve válci? <b class="ok">480 ml</b></li><li>Kolik mililitrů vody se do válce ještě vejde po nejvyšší rysku? <b class="ok">120 ml</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Mezi čísly 180 a 420 je rozdíl 420 − 180 = 240 mililitrů a 4 dílky. Jeden dílek je 240 : 4 = 60 mililitrů.</li><li>Hladina je o 1 dílek nad ryskou 420. Ve válci je 420 + 60 = 480 mililitrů.</li><li>K nejvyšší rysce chybějí 2 dílky, to je 2 · 60 = 120 mililitrů.</li></ol><p class="n"><b>Kam se dívat:</b> Zjisti, kolik je jeden dílek. Pomohou ti dvě čísla na válci.</p><p class="n"><b>Zkus sám:</b> Mezi čísly 100 a 220 jsou 4 dílky. Kolik je jeden dílek? (30)</p></details></article><article id="u3"><h3>3. úloha <small>těžká, jako v testu · tři otázky</small></h3><details><summary>Jak zněla dosud</summary><p>Na číselné ose je 8 stejných dílků. Body A, B, C a D představují čtyři čísla (viz obrázek). V bodě C je číslo 84, které je trojnásobkem čísla v bodě B. Které číslo je v bodě A? Které číslo je v bodě D?</p></details><div class="obr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 86" width="300" height="86" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Číselná osa s devíti dílky, bod K je u třetí značky, bod L s číslem 50 u páté a bod M u deváté</title>
+  <rect width="300" height="86" fill="#ffffff"/>
+  <line x1="6" y1="52" x2="288" y2="52" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M284 47 L294 52 L284 57 Z" fill="#0D1B3E"/>
+  <line x1="22" y1="46" x2="22" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="50.44" y1="46" x2="50.44" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="78.89" y1="46" x2="78.89" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="107.33" y1="46" x2="107.33" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="135.78" y1="46" x2="135.78" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="164.22" y1="46" x2="164.22" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="192.67" y1="46" x2="192.67" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="221.11" y1="46" x2="221.11" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="249.56" y1="46" x2="249.56" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="278" y1="46" x2="278" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="135.78" y="79" font-size="15" font-weight="600" fill="#0D1B3E" text-anchor="middle">50</text>
+  <circle cx="78.89" cy="52" r="5" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <text x="78.89" y="36" font-size="16" font-weight="600" fill="#2E6DA4" text-anchor="middle">K</text>
+  <circle cx="135.78" cy="52" r="5" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <text x="135.78" y="36" font-size="16" font-weight="600" fill="#2E6DA4" text-anchor="middle">L</text>
+  <circle cx="249.56" cy="52" r="5" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <text x="249.56" y="36" font-size="16" font-weight="600" fill="#2E6DA4" text-anchor="middle">M</text>
+</svg>
+</div><p>Na číselné ose jsou všechny dílky stejně dlouhé. Body K, L a M označují tři čísla, v bodě L je číslo 50 (viz obrázek). Číslo v bodě M je o 72 větší než číslo v bodě K.</p><ol><li>O kolik se liší čísla u dvou sousedních značek? <b class="ok">12</b></li><li>Které číslo je v bodě K? <b class="ok">26</b></li><li>Které číslo je v bodě M? <b class="ok">98</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Od bodu K k bodu M je 6 dílků a čísla se liší o 72. Jeden dílek je 72 : 6 = 12.</li><li>Bod K je 2 dílky vlevo od bodu L: 50 − 2 · 12 = 26.</li><li>Bod M je 4 dílky vpravo od bodu L: 50 + 4 · 12 = 98.</li><li>Zkouška: 98 − 26 = 72.</li></ol><p class="n"><b>Kam se dívat:</b> Kolik dílků je mezi body K a M? Těch 72 se rozdělí právě mezi ně.</p><p class="n"><b>Zkus sám:</b> Čísla v bodech A a B se liší o 45 a je mezi nimi 5 dílků. Kolik je jeden dílek? (9)</p></details></article><h2 id="c1">Součin, když se čísla změní</h2><p>Úvaha zůstává: co se stane, když se jedno číslo zmenší a druhé zvětší. Nově v řadách židlí.</p><article id="u4"><h3>4. úloha <small>těžká, jako v testu · dvě otázky</small></h3><details><summary>Jak zněla dosud</summary><p>Vynásobením dvou kladných celých čísel jsme získali součin 240. Jedno z čísel zvětšíme třikrát a druhé zmenšíme šestkrát. Jaký součin získáme vynásobením obou změněných čísel?</p></details><p>V sále je 240 židlí v několika stejně dlouhých řadách. Na koncert je rozmístí jinak: řad bude třikrát méně, ale každá řada bude mít dvakrát více židlí než předtím.</p><ol><li>Kolik židlí bude v sále při koncertu? <b class="ok">160</b></li><li>Na besedu zůstane všech 240 židlí, ale řad má být čtyřikrát více než na začátku. Kolikrát méně židlí bude v jedné řadě? <b class="ok">4</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Kdyby se změnil jen počet řad, zbyla by třetina židlí: 240 : 3 = 80.</li><li>V každé řadě jich ale bude dvakrát více, celkem tedy 2 · 80 = 160.</li><li>Zkouška: 12 řad po 20 židlích je 240 židlí. Na koncert budou 4 řady po 40 židlích a 4 · 40 = 160.</li><li>Na besedu zůstává stejně židlí. Když je řad čtyřikrát více, musí být v každé čtyřikrát méně židlí.</li></ol><p class="n"><b>Kam se dívat:</b> Představ si změny jednu po druhé. Nejdřív jen méně řad, potom delší řady.</p><p class="n"><b>Zkus sám:</b> V krabici je 60 bonbonů v řadách. Řad ubude na polovinu a v každé bude třikrát více bonbonů. Kolik jich bude? (90)</p></details></article><h2 id="c2">Graf, ve kterém chybí údaj</h2><p>Nově sbírání hub a část „o třetinu méně“.</p><article id="u5"><h3>5. úloha <small>těžká, jako v testu · dvě otázky</small></h3><details><summary>Jak zněla dosud</summary><p>Na táboře je každé dítě zařazeno do jednoho z oddílů A, B a C. V oddíle A je dvakrát víc dětí než v oddíle C. Graf ukazuje počty chlapců a dívek v oddílech, počet dívek v oddíle C chybí. Kolik dívek je v oddíle C?</p></details><div class="obr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 240" width="296" height="240" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Sloupcový graf: kolik hřibů a bedel našli děda, táta a Filip, u Filipových bedel je otazník</title>
+  <rect width="296" height="240" fill="#ffffff"/>
+  <text x="6" y="16" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="start">počet hub</text>
+  <line x1="40" y1="190" x2="290" y2="190" stroke="#0D1B3E" stroke-width="1.8"/>
+  <text x="34" y="194" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">0</text>
+  <line x1="40" y1="178.33" x2="290" y2="178.33" stroke="#C9D3E0" stroke-width="1"/>
+  <line x1="40" y1="166.67" x2="290" y2="166.67" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="170.67" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">2</text>
+  <line x1="40" y1="155" x2="290" y2="155" stroke="#C9D3E0" stroke-width="1"/>
+  <line x1="40" y1="143.33" x2="290" y2="143.33" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="147.33" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">4</text>
+  <line x1="40" y1="131.67" x2="290" y2="131.67" stroke="#C9D3E0" stroke-width="1"/>
+  <line x1="40" y1="120" x2="290" y2="120" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="124" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">6</text>
+  <line x1="40" y1="108.33" x2="290" y2="108.33" stroke="#C9D3E0" stroke-width="1"/>
+  <line x1="40" y1="96.67" x2="290" y2="96.67" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="100.67" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">8</text>
+  <line x1="40" y1="85" x2="290" y2="85" stroke="#C9D3E0" stroke-width="1"/>
+  <line x1="40" y1="73.33" x2="290" y2="73.33" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="77.33" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">10</text>
+  <line x1="40" y1="61.67" x2="290" y2="61.67" stroke="#C9D3E0" stroke-width="1"/>
+  <line x1="40" y1="50" x2="290" y2="50" stroke="#C9D3E0" stroke-width="1"/>
+  <text x="34" y="54" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="end">12</text>
+  <rect x="57.67" y="50" width="24" height="140" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1"/>
+  <rect x="81.67" y="120" width="24" height="70" fill="#E39A2D" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="81.67" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">děda</text>
+  <rect x="141" y="96.67" width="24" height="93.33" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1"/>
+  <rect x="165" y="108.33" width="24" height="81.67" fill="#E39A2D" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="165" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">táta</text>
+  <rect x="224.33" y="143.33" width="24" height="46.67" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="260.33" y="182" font-size="16" font-weight="600" fill="#2E6DA4" text-anchor="middle">?</text>
+  <text x="248.33" y="207" font-size="12" font-weight="600" fill="#0D1B3E" text-anchor="middle">Filip</text>
+  <rect x="40" y="220" width="12" height="12" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="57" y="231" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="start">hřiby</text>
+  <rect x="165" y="220" width="12" height="12" fill="#E39A2D" stroke="#0D1B3E" stroke-width="1"/>
+  <text x="182" y="231" font-size="13" font-weight="600" fill="#0D1B3E" text-anchor="start">bedly</text>
+</svg>
+</div><p>Děda, táta a Filip se vrátili z lesa jen s hřiby a bedlami. Graf ukazuje, kolik jich kdo našel. Počet Filipových bedel v něm chybí. Filip našel o třetinu méně hub než táta.</p><ol><li>Kolik bedel našel Filip? <b class="ok">6</b></li><li>Kolik hub našli všichni tři dohromady? <b class="ok">43</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Táta našel 8 hřibů a 7 bedel, to je 8 + 7 = 15 hub.</li><li>Třetina z 15 je 15 : 3 = 5. Filip našel 15 − 5 = 10 hub.</li><li>Z nich byly 4 hřiby, bedel tedy bylo 10 − 4 = 6.</li><li>Děda našel 12 + 6 = 18 hub. Dohromady jich je 18 + 15 + 10 = 43.</li></ol><p class="n"><b>Kam se dívat:</b> Nejdřív spočítej, kolik hub má dohromady táta. Hřiby i bedly.</p><p class="n"><b>Zkus sám:</b> Eva má 12 korálků a Jana o třetinu méně. Kolik jich má Jana? (8)</p></details></article><h2 id="c3">Slepené kostky a natřené stěny</h2><p>Místo písmen z krychliček je tu rámeček s otvorem a prostorová hvězda.</p><article id="u6"><h3>6. úloha <small>těžká, jako v testu · tři otázky</small></h3><details><summary>Jak zněla dosud</summary><p>Písmeno L slepené z pěti stejných bílých krychliček jsme celé zvenku obarvili modře (i zespodu). Potom se písmeno rozpadlo na jednotlivé krychličky. Původně slepené stěny zůstaly bílé. Kolik krychliček má právě 4 stěny modré?</p></details><div class="obr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136.45 132.2" width="136.45" height="132.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Čtvercový rámeček z osmi kostek, uprostřed je prázdný otvor</title>
+  <rect width="136.45" height="132.2" fill="#ffffff"/>
+  <g transform="translate(10 122.2)">
+  <polygon points="0,0 34,0 34,-34 0,-34" fill="#CFE3F7" stroke="#CFE3F7" stroke-width="0.6"/>
+  <line x1="0" y1="0" x2="34" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="34" y1="0" x2="34" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="34" y1="-34" x2="0" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="0" y1="-34" x2="0" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="34,-34 68,-34 82.45,-44.2 48.45,-44.2" fill="#F4F9FE" stroke="#F4F9FE" stroke-width="0.6"/>
+  <line x1="34" y1="-34" x2="68" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="68" y1="-34" x2="82.45" y2="-44.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="82.45" y1="-44.2" x2="48.45" y2="-44.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="48.45" y1="-44.2" x2="34" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="34,0 68,0 68,-34 34,-34" fill="#CFE3F7" stroke="#CFE3F7" stroke-width="0.6"/>
+  <line x1="34" y1="0" x2="68" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="68" y1="0" x2="68" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="68" y1="-34" x2="34" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="34" y1="-34" x2="34" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="102,0 116.45,-10.2 116.45,-44.2 102,-34" fill="#A9CBEA" stroke="#A9CBEA" stroke-width="0.6"/>
+  <line x1="102" y1="0" x2="116.45" y2="-10.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="116.45" y1="-10.2" x2="116.45" y2="-44.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="116.45" y1="-44.2" x2="102" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="102" y1="-34" x2="102" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="68,0 102,0 102,-34 68,-34" fill="#CFE3F7" stroke="#CFE3F7" stroke-width="0.6"/>
+  <line x1="68" y1="0" x2="102" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="102" y1="0" x2="102" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="102" y1="-34" x2="68" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="68" y1="-34" x2="68" y2="0" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="34,-34 48.45,-44.2 48.45,-78.2 34,-68" fill="#A9CBEA" stroke="#A9CBEA" stroke-width="0.6"/>
+  <line x1="34" y1="-34" x2="48.45" y2="-44.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="48.45" y1="-44.2" x2="48.45" y2="-78.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="48.45" y1="-78.2" x2="34" y2="-68" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="34" y1="-68" x2="34" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="0,-34 34,-34 34,-68 0,-68" fill="#CFE3F7" stroke="#CFE3F7" stroke-width="0.6"/>
+  <line x1="0" y1="-34" x2="34" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="34" y1="-34" x2="34" y2="-68" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="34" y1="-68" x2="0" y2="-68" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="0" y1="-68" x2="0" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="102,-34 116.45,-44.2 116.45,-78.2 102,-68" fill="#A9CBEA" stroke="#A9CBEA" stroke-width="0.6"/>
+  <line x1="102" y1="-34" x2="116.45" y2="-44.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="116.45" y1="-44.2" x2="116.45" y2="-78.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="116.45" y1="-78.2" x2="102" y2="-68" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="102" y1="-68" x2="102" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="68,-34 102,-34 102,-68 68,-68" fill="#CFE3F7" stroke="#CFE3F7" stroke-width="0.6"/>
+  <line x1="68" y1="-34" x2="102" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="102" y1="-34" x2="102" y2="-68" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="102" y1="-68" x2="68" y2="-68" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="68" y1="-68" x2="68" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="0,-102 34,-102 48.45,-112.2 14.45,-112.2" fill="#F4F9FE" stroke="#F4F9FE" stroke-width="0.6"/>
+  <line x1="0" y1="-102" x2="34" y2="-102" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="34" y1="-102" x2="48.45" y2="-112.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="48.45" y1="-112.2" x2="14.45" y2="-112.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="14.45" y1="-112.2" x2="0" y2="-102" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="0,-68 34,-68 34,-102 0,-102" fill="#CFE3F7" stroke="#CFE3F7" stroke-width="0.6"/>
+  <line x1="0" y1="-68" x2="34" y2="-68" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="34" y1="-68" x2="34" y2="-102" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="34" y1="-102" x2="0" y2="-102" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="0" y1="-102" x2="0" y2="-68" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="34,-102 68,-102 82.45,-112.2 48.45,-112.2" fill="#F4F9FE" stroke="#F4F9FE" stroke-width="0.6"/>
+  <line x1="34" y1="-102" x2="68" y2="-102" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="68" y1="-102" x2="82.45" y2="-112.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="82.45" y1="-112.2" x2="48.45" y2="-112.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="48.45" y1="-112.2" x2="34" y2="-102" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="34,-68 68,-68 68,-102 34,-102" fill="#CFE3F7" stroke="#CFE3F7" stroke-width="0.6"/>
+  <line x1="34" y1="-68" x2="68" y2="-68" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="68" y1="-68" x2="68" y2="-102" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="68" y1="-102" x2="34" y2="-102" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="34" y1="-102" x2="34" y2="-68" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="68,-102 102,-102 116.45,-112.2 82.45,-112.2" fill="#F4F9FE" stroke="#F4F9FE" stroke-width="0.6"/>
+  <line x1="68" y1="-102" x2="102" y2="-102" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="102" y1="-102" x2="116.45" y2="-112.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="116.45" y1="-112.2" x2="82.45" y2="-112.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="82.45" y1="-112.2" x2="68" y2="-102" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="102,-68 116.45,-78.2 116.45,-112.2 102,-102" fill="#A9CBEA" stroke="#A9CBEA" stroke-width="0.6"/>
+  <line x1="102" y1="-68" x2="116.45" y2="-78.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="116.45" y1="-78.2" x2="116.45" y2="-112.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="116.45" y1="-112.2" x2="102" y2="-102" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="102" y1="-102" x2="102" y2="-68" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="68,-68 102,-68 102,-102 68,-102" fill="#CFE3F7" stroke="#CFE3F7" stroke-width="0.6"/>
+  <line x1="68" y1="-68" x2="102" y2="-68" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="102" y1="-68" x2="102" y2="-102" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="102" y1="-102" x2="68" y2="-102" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="68" y1="-102" x2="68" y2="-68" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  </g>
+</svg>
+</div><p>Rámeček na fotku je slepený z 8 stejných dřevěných kostek. Uprostřed má otvor, kterým je vidět skrz (viz obrázek). Rámeček jsme natřeli všude, kam se dostal štětec, i zezadu a uvnitř otvoru.</p><ol><li>Kolik natřených stěn má rohová kostka rámečku? <b class="ok">4</b></li><li>Kolik natřených stěn mají všechny kostky dohromady? <b class="ok">32</b></li><li>Kolik by jich bylo dohromady, kdybychom před natíráním vlepili do otvoru ještě jednu stejnou kostku? <b class="ok">30</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Kostka má 6 stěn. Rohová je přilepená ke dvěma dalším, natřené má 6 − 2 = 4 stěny.</li><li>Také každá kostka mezi dvěma rohy je přilepená ke dvěma dalším. Všech 8 kostek má 4 natřené stěny, to je 8 · 4 = 32.</li><li>Bez otvoru je vepředu 9 čtverečků, vzadu 9 a po obvodu 4 · 3 = 12. Dohromady 9 + 9 + 12 = 30.</li><li>Natřených stěn by ubylo, protože čtyři stěny uvnitř otvoru by se schovaly a přibyly by jen dvě: přední a zadní.</li></ol><p class="n"><b>Kam se dívat:</b> U každé kostky zjisti, ke kolika dalším je přilepená. Ty stěny natřené nejsou.</p><p class="n"><b>Zkus sám:</b> Tři kostky jsou slepené v řadě. Kolik natřených stěn má prostřední? (4)</p></details></article><article id="u7"><h3>7. úloha <small>těžká, jako v testu · tři otázky</small></h3><details><summary>Jak zněla dosud</summary><p>Písmeno T slepené z pěti stejných bílých krychliček jsme celé zvenku obarvili modře (i zespodu). Potom se písmeno rozpadlo na jednotlivé krychličky. Původně slepené stěny zůstaly bílé. Kolik krychliček má stejný počet modrých a bílých stěn?</p></details><div class="obr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136.45 132.2" width="136.45" height="132.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Prostorový kříž: z prostřední kostky vybíhá po jedné kostce na všechny strany</title>
+  <rect width="136.45" height="132.2" fill="#ffffff"/>
+  <g transform="translate(-4.45 132.4)">
+  <polygon points="62.9,-88.4 96.9,-88.4 111.35,-98.6 77.35,-98.6" fill="#F4F9FE" stroke="#F4F9FE" stroke-width="0.6"/>
+  <line x1="62.9" y1="-88.4" x2="96.9" y2="-88.4" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="96.9" y1="-88.4" x2="111.35" y2="-98.6" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="111.35" y1="-98.6" x2="77.35" y2="-98.6" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="77.35" y1="-98.6" x2="62.9" y2="-88.4" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="96.9,-54.4 111.35,-64.6 111.35,-98.6 96.9,-88.4" fill="#A9CBEA" stroke="#A9CBEA" stroke-width="0.6"/>
+  <line x1="96.9" y1="-54.4" x2="111.35" y2="-64.6" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="111.35" y1="-64.6" x2="111.35" y2="-98.6" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="111.35" y1="-98.6" x2="96.9" y2="-88.4" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="96.9" y1="-88.4" x2="96.9" y2="-54.4" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="82.45,-10.2 96.9,-20.4 96.9,-54.4 82.45,-44.2" fill="#A9CBEA" stroke="#A9CBEA" stroke-width="0.6"/>
+  <line x1="82.45" y1="-10.2" x2="96.9" y2="-20.4" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="96.9" y1="-20.4" x2="96.9" y2="-54.4" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="96.9" y1="-54.4" x2="82.45" y2="-44.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="82.45" y1="-44.2" x2="82.45" y2="-10.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="48.45,-10.2 82.45,-10.2 82.45,-44.2 48.45,-44.2" fill="#CFE3F7" stroke="#CFE3F7" stroke-width="0.6"/>
+  <line x1="48.45" y1="-10.2" x2="82.45" y2="-10.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="82.45" y1="-10.2" x2="82.45" y2="-44.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="82.45" y1="-44.2" x2="48.45" y2="-44.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="48.45" y1="-44.2" x2="48.45" y2="-10.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="14.45,-78.2 48.45,-78.2 62.9,-88.4 28.9,-88.4" fill="#F4F9FE" stroke="#F4F9FE" stroke-width="0.6"/>
+  <line x1="14.45" y1="-78.2" x2="48.45" y2="-78.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="48.45" y1="-78.2" x2="62.9" y2="-88.4" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="62.9" y1="-88.4" x2="28.9" y2="-88.4" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="28.9" y1="-88.4" x2="14.45" y2="-78.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="14.45,-44.2 48.45,-44.2 48.45,-78.2 14.45,-78.2" fill="#CFE3F7" stroke="#CFE3F7" stroke-width="0.6"/>
+  <line x1="14.45" y1="-44.2" x2="48.45" y2="-44.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="48.45" y1="-44.2" x2="48.45" y2="-78.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="48.45" y1="-78.2" x2="14.45" y2="-78.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="14.45" y1="-78.2" x2="14.45" y2="-44.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="82.45,-78.2 116.45,-78.2 130.9,-88.4 96.9,-88.4" fill="#F4F9FE" stroke="#F4F9FE" stroke-width="0.6"/>
+  <line x1="82.45" y1="-78.2" x2="116.45" y2="-78.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="116.45" y1="-78.2" x2="130.9" y2="-88.4" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="130.9" y1="-88.4" x2="96.9" y2="-88.4" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="96.9" y1="-88.4" x2="82.45" y2="-78.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="116.45,-44.2 130.9,-54.4 130.9,-88.4 116.45,-78.2" fill="#A9CBEA" stroke="#A9CBEA" stroke-width="0.6"/>
+  <line x1="116.45" y1="-44.2" x2="130.9" y2="-54.4" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="130.9" y1="-54.4" x2="130.9" y2="-88.4" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="130.9" y1="-88.4" x2="116.45" y2="-78.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="116.45" y1="-78.2" x2="116.45" y2="-44.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="82.45,-44.2 116.45,-44.2 116.45,-78.2 82.45,-78.2" fill="#CFE3F7" stroke="#CFE3F7" stroke-width="0.6"/>
+  <line x1="82.45" y1="-44.2" x2="116.45" y2="-44.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="116.45" y1="-44.2" x2="116.45" y2="-78.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="116.45" y1="-78.2" x2="82.45" y2="-78.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="82.45" y1="-78.2" x2="82.45" y2="-44.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="48.45,-112.2 82.45,-112.2 96.9,-122.4 62.9,-122.4" fill="#F4F9FE" stroke="#F4F9FE" stroke-width="0.6"/>
+  <line x1="48.45" y1="-112.2" x2="82.45" y2="-112.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="82.45" y1="-112.2" x2="96.9" y2="-122.4" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="96.9" y1="-122.4" x2="62.9" y2="-122.4" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="62.9" y1="-122.4" x2="48.45" y2="-112.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="82.45,-78.2 96.9,-88.4 96.9,-122.4 82.45,-112.2" fill="#A9CBEA" stroke="#A9CBEA" stroke-width="0.6"/>
+  <line x1="82.45" y1="-78.2" x2="96.9" y2="-88.4" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="96.9" y1="-88.4" x2="96.9" y2="-122.4" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="96.9" y1="-122.4" x2="82.45" y2="-112.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="82.45" y1="-112.2" x2="82.45" y2="-78.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="48.45,-78.2 82.45,-78.2 82.45,-112.2 48.45,-112.2" fill="#CFE3F7" stroke="#CFE3F7" stroke-width="0.6"/>
+  <line x1="48.45" y1="-78.2" x2="82.45" y2="-78.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="82.45" y1="-78.2" x2="82.45" y2="-112.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="82.45" y1="-112.2" x2="48.45" y2="-112.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="48.45" y1="-112.2" x2="48.45" y2="-78.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="34,-68 68,-68 82.45,-78.2 48.45,-78.2" fill="#F4F9FE" stroke="#F4F9FE" stroke-width="0.6"/>
+  <line x1="34" y1="-68" x2="68" y2="-68" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="68" y1="-68" x2="82.45" y2="-78.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="82.45" y1="-78.2" x2="48.45" y2="-78.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="48.45" y1="-78.2" x2="34" y2="-68" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="68,-34 82.45,-44.2 82.45,-78.2 68,-68" fill="#A9CBEA" stroke="#A9CBEA" stroke-width="0.6"/>
+  <line x1="68" y1="-34" x2="82.45" y2="-44.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="82.45" y1="-44.2" x2="82.45" y2="-78.2" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="82.45" y1="-78.2" x2="68" y2="-68" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="68" y1="-68" x2="68" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="34,-34 68,-34 68,-68 34,-68" fill="#CFE3F7" stroke="#CFE3F7" stroke-width="0.6"/>
+  <line x1="34" y1="-34" x2="68" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="68" y1="-34" x2="68" y2="-68" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="68" y1="-68" x2="34" y2="-68" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="34" y1="-68" x2="34" y2="-34" stroke="#0D1B3E" stroke-width="1.3" stroke-linecap="round"/>
+  </g>
+</svg>
+</div><p>Na každou stěnu jedné dřevěné kostky jsme přilepili další stejnou kostku. Vznikla hvězda jako na obrázku, dolní a zadní kostka na něm nejsou celé vidět. Hvězdu jsme celou pozlatili.</p><ol><li>Z kolika kostek je hvězda slepená? <b class="ok">7</b></li><li>Kolik pozlacených stěn mají všechny kostky dohromady? <b class="ok">30</b></li><li>Kolik stejných kostek musíme ještě přidat, aby vznikla krychle 3 × 3 × 3? <b class="ok">20</b></li></ol><details><summary>Postup a nápověda</summary><ol><li>Kostka má 6 stěn, na každé je jedna přilepená. Hvězda má 1 + 6 = 7 kostek.</li><li>Prostřední kostka je celá schovaná. Každá ze 6 ostatních je přilepená jednou stěnou a 5 stěn má pozlacených, to je 6 · 5 = 30.</li><li>Krychle 3 × 3 × 3 má 3 · 3 · 3 = 27 kostek. Chybí 27 − 7 = 20.</li></ol><p class="n"><b>Kam se dívat:</b> Prostřední kostku ve hvězdě skoro nevidíš. Z kolika stran je zakrytá?</p><p class="n"><b>Zkus sám:</b> Na dvě protější stěny kostky přilepíš po jedné kostce. Kolik stěn prostřední kostky zůstane volných? (4)</p></details></article><h2 id="c4">Rýsování</h2><p>Cvičí totéž: kružnice jako místo bodů stejně daleko od středu a rovnostranný trojúhelník s vrcholem na přímce.</p><article id="u8"><h3>8. úloha <small>střední · rýsování</small></h3><details><summary>Jak zněla dosud</summary><p>Bod S je střed strany QR trojúhelníku PQR. Vrchol Q leží na přímce q a vrcholy P a Q leží na téže kružnici se středem S. Body P a S jsou dány. Označ všechny možné vrcholy Q.</p></details><p>Bod S je střed úsečky AB. Bod C leží na přímce q a je od bodu S stejně daleko jako bod A. Označ bod B a všechny možné body C.</p><div class="rys"><figure><svg viewBox="0 0 330 250" role="img" aria-label="zadání"><line x1="-2628" y1="1024" x2="2664" y2="-704" stroke="#0D1B3E" stroke-width="2" fill="none"/><text x="288" y="55" font-size="15" font-style="italic" fill="#0D1B3E">q</text><circle cx="102" cy="76" r="3.4" fill="#0D1B3E"/><text x="109" y="69" font-size="15" font-weight="700" fill="#0D1B3E">A</text><circle cx="156" cy="130" r="3.4" fill="#0D1B3E"/><text x="140" y="145" font-size="15" font-weight="700" fill="#0D1B3E">S</text></svg><figcaption>Zadání</figcaption></figure><figure><svg viewBox="0 0 330 250" role="img" aria-label="řešení"><line x1="-870" y1="-896" x2="1074" y2="1048" stroke="#C2410C" stroke-width="1.4" fill="none"/><circle cx="156" cy="130" r="76.37" stroke="#C2410C" stroke-width="1.4" fill="none"/><circle cx="210" cy="184" r="3.4" fill="#C2410C"/><text x="217" y="177" font-size="15" font-weight="700" fill="#C2410C">B</text><circle cx="80.25" cy="139.67" r="3.4" fill="#C2410C"/><text x="64.25" y="132.67" font-size="15" font-weight="700" fill="#C2410C">C</text><circle cx="222.86" cy="93.11" r="3.4" fill="#C2410C"/><text x="206.86" y="86.11" font-size="15" font-weight="700" fill="#C2410C">C′</text><line x1="-2628" y1="1024" x2="2664" y2="-704" stroke="#0D1B3E" stroke-width="2" fill="none"/><text x="288" y="55" font-size="15" font-style="italic" fill="#0D1B3E">q</text><circle cx="102" cy="76" r="3.4" fill="#0D1B3E"/><text x="109" y="69" font-size="15" font-weight="700" fill="#0D1B3E">A</text><circle cx="156" cy="130" r="3.4" fill="#0D1B3E"/><text x="140" y="145" font-size="15" font-weight="700" fill="#0D1B3E">S</text></svg><figcaption>Řešení</figcaption></figure></div><details><summary>Postup</summary><ol><li>Narýsuj přímku AS. Bod B na ní leží na druhé straně bodu S, stejně daleko jako bod A.</li><li>Narýsuj kružnici se středem S procházející bodem A. Přímku AS protne ještě v bodě B.</li><li>Také body C jsou od S stejně daleko jako A. Jsou to průsečíky kružnice s přímkou q a jsou dva.</li></ol></details></article><article id="u9"><h3>9. úloha <small>těžká, jako v testu · rýsování</small></h3><details><summary>Jak zněla dosud</summary><p>Bod S je střed kružnice k. Bod P je vrchol rovnostranného trojúhelníku PQR. Vrchol Q leží na přímce m a zároveň na kružnici k, vrchol R leží uvnitř kružnice k. Označ vrcholy Q a R.</p></details><p>Všechny strany trojúhelníku KLM měří 4 cm. Vrchol K je dán. Vrchol L leží na přímce m vpravo od bodu K. Přímka m prochází mezi vrcholy K a M. Označ vrcholy L a M.</p><div class="rys"><figure><svg viewBox="0 0 330 250" role="img" aria-label="zadání"><line x1="-2628" y1="442" x2="2664" y2="-98" stroke="#0D1B3E" stroke-width="2" fill="none"/><text x="300" y="133" font-size="15" font-style="italic" fill="#0D1B3E">m</text><circle cx="120" cy="82" r="3.4" fill="#0D1B3E"/><text x="127" y="75" font-size="15" font-weight="700" fill="#0D1B3E">K</text></svg><figcaption>Zadání</figcaption></figure><figure><svg viewBox="0 0 330 250" role="img" aria-label="řešení"><circle cx="120" cy="82" r="120" stroke="#C2410C" stroke-width="1.4" fill="none"/><circle cx="217.74" cy="151.62" r="3.4" fill="#C2410C"/><text x="224.74" y="166.62" font-size="15" font-weight="700" fill="#C2410C">L</text><circle cx="217.74" cy="151.62" r="120" stroke="#C2410C" stroke-width="1.4" fill="none"/><circle cx="108.58" cy="201.46" r="3.4" fill="#C2410C"/><text x="92.58" y="194.46" font-size="15" font-weight="700" fill="#C2410C">M</text><line x1="120" y1="82" x2="217.74" y2="151.62" stroke="#C2410C" stroke-width="1.4" fill="none"/><line x1="217.74" y1="151.62" x2="108.58" y2="201.46" stroke="#C2410C" stroke-width="1.4" fill="none"/><line x1="108.58" y1="201.46" x2="120" y2="82" stroke="#C2410C" stroke-width="1.4" fill="none"/><line x1="-2628" y1="442" x2="2664" y2="-98" stroke="#0D1B3E" stroke-width="2" fill="none"/><text x="300" y="133" font-size="15" font-style="italic" fill="#0D1B3E">m</text><circle cx="120" cy="82" r="3.4" fill="#0D1B3E"/><text x="127" y="75" font-size="15" font-weight="700" fill="#0D1B3E">K</text></svg><figcaption>Řešení</figcaption></figure></div><details><summary>Postup</summary><ol><li>Vrchol L je od K vzdálený 4 cm a leží na přímce m. Narýsuj kružnici se středem K a poloměrem 4 cm, přímku m protne vpravo ve vrcholu L.</li><li>Vrchol M je 4 cm od K i od L. Narýsuj ještě kružnici se středem L a poloměrem 4 cm.</li><li>Kružnice se protnou ve dvou bodech. Vrchol M je ten, který leží na druhé straně přímky m než vrchol K.</li></ol></details></article></main></body></html>
