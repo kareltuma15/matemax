@@ -76,10 +76,10 @@ export default function TreninkTemata({ trida, isPremium, onOpenTopic, onStartMi
 
   const zkratky: { ikona: string; nazev: string; popis: string; barva: string; tint: string; onClick?: () => void; href?: string }[] = [
     ...(chyby > 0 ? [{ ikona: "🔄", nazev: "Opakovat chyby", popis: `${chyby} ${chyby === 1 ? "úloha" : chyby <= 4 ? "úlohy" : "úloh"} k opravě`, barva: "#B4232F", tint: "#FDECEC", onClick: onStartMistakes }] : []),
+    { ikona: "📅", nazev: "Úloha dne", popis: "Jedna denně, jako u přijímaček", barva: "#0F7F76", tint: "#DDF3F0", href: "/uloha-dne" },
     { ikona: "🎲", nazev: g5 ? "Mix ze všech okruhů" : "Mix ze všech témat", popis: "Příklady napříč", barva: "#5B55D6", tint: "#EBEAFE", onClick: onStartMix },
     ...(!g5 ? [
       { ikona: "⚡", nazev: "Rychlý mód", popis: "Na čas, bez nápověd", barva: "#A66300", tint: "#FDF0DA", href: "/rychly-mod" },
-      { ikona: "🏆", nazev: "Denní výzva", popis: "Jednou denně, body navíc", barva: "#0F7F76", tint: "#DDF3F0", href: "/vyzva" },
     ] : []),
   ];
 

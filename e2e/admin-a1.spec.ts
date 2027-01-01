@@ -82,7 +82,7 @@ test.describe("log odpovědí", () => {
     for (const k of ["PracticeCard", "MoznostiCard", "VicOdpovediCard", "ComparisonCard", "ConstructionCard", "ConstructionMarkCard"]) {
       expect(fs.readFileSync(`src/components/${k}.tsx`, "utf8"), k).toContain("useZaznamOdpovedi(example, onResultRodic, onSkipRodic)");
     }
-    for (const s of ["src/app/(app)/trenink/page.tsx", "src/app/(app)/diagnostika/page.tsx", "src/components/Diagnostika5.tsx", "src/app/(app)/cermat-test/page.tsx", "src/app/(app)/rychly-mod/page.tsx", "src/app/(app)/vyzva/page.tsx"]) {
+    for (const s of ["src/app/(app)/trenink/page.tsx", "src/components/diagnostika/DiagnostikaPrubeh.tsx", "src/app/(app)/cermat-test/page.tsx", "src/app/(app)/rychly-mod/page.tsx", "src/components/uloha-dne/UlohaDne.tsx"]) {
       expect(fs.readFileSync(s, "utf8"), s).toContain("nastavRezim(");
     }
   });
@@ -105,10 +105,9 @@ test.describe("žebříček: přezdívka místo jména", () => {
     expect(prezdivkaUctu("3f2b1c9a-1111-4222-8333-444455556666", { prezdivka: "Matikář 9", first_name: "Tomáš" })).toBe("Matikář 9");
   });
 
-  test("rozhraní žebříčku neposílá ID účtů a zapisuje jen server", () => {
-    const lb = fs.readFileSync("src/app/api/weekly-challenge/leaderboard/route.ts", "utf8");
-    expect(lb).not.toMatch(/user_id: row\.user_id/);
-    expect(fs.readFileSync("src/lib/weekly-challenge.ts", "utf8")).not.toContain("user_id");
+  test("žebříček už nemá veřejné rozhraní a tabulku čte jen server", () => {
+    // Žebříček nahradila 1. 1. 2027 Úloha dne: veřejné rozhraní s výsledky dětí už neexistuje
+    expect(fs.existsSync("src/app/api/weekly-challenge")).toBe(false);
     const sql = fs.readFileSync("supabase/migrations/20261126_admin_a1.sql", "utf8");
     expect(sql).toContain('DROP POLICY IF EXISTS "weekly_lb_select_all"');
   });

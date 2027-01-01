@@ -13,9 +13,29 @@
     "diagnostika": 2,
     "videolekce": 2,
     "vysvetleni": 10,
-    "vyzvy": 30
+    "vyzvy": 280
   },
   "zapisy": [
+    {
+      "datum": "2027-01-01",
+      "oblast": "vyzvy",
+      "popis": "Úloha dne místo denní výzvy: jedna úloha na úrovni přijímaček denně pro obě třídy, za pět v týdnu sezónní truhla",
+      "novinka": {
+        "nadpis": "Úloha dne",
+        "text": "Každý den jedna úloha jako u přijímaček. Za pět v týdnu otevřeš truhlu.",
+        "vizual": "test",
+        "odkaz": "/uloha-dne",
+        "test": {
+          "cislo": "1",
+          "popisek": "úloha denně"
+        }
+      }
+    },
+    {
+      "datum": "2027-01-01",
+      "oblast": "diagnostika",
+      "popis": "Diagnostika ve dvou částech: po prvních 4 tématech (asi 12 minut) hned trénink, druhá část kdykoli později"
+    },
     {
       "datum": "2027-01-01",
       "oblast": "priklady5",

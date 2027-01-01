@@ -190,6 +190,13 @@ body {
 [data-theme="dark"] .tema-tint      { background: color-mix(in srgb, var(--tema-barva) 32%, var(--surface-0)); }
 [data-theme="dark"] .tema-tint-fill { fill: color-mix(in srgb, var(--tema-barva) 32%, var(--surface-0)); }
 [data-theme="dark"] .tema-text      { color: color-mix(in srgb, var(--tema-barva) 40%, #fff); }
+/* Karta s nebem nahoře (Úloha dne, úvod diagnostiky); v tmavém režimu noční nebe a světlé písmo */
+.mm-nebe { background: linear-gradient(180deg, #CFE9FA 0, #fff 110px); }
+[data-theme="dark"] .mm-nebe { background: linear-gradient(180deg, #23406B 0, var(--surface-0) 110px); }
+[data-theme="dark"] .mm-nebe [style*="rgb(62, 73, 103)"],
+[data-theme="dark"] .mm-nebe [style*="#3E4967"],
+[data-theme="dark"] .mm-nebe [style*="rgb(95, 105, 130)"],
+[data-theme="dark"] .mm-nebe [style*="#5F6982"] { color: #CBD5E1 !important; }
 [data-theme="dark"] .tema-tlacitko  { border-color: color-mix(in srgb, var(--tema-barva) 40%, #fff); color: color-mix(in srgb, var(--tema-barva) 40%, #fff); }
 
 /* ── Dark mode Tailwind overrides ──────────────────────────────

@@ -11,7 +11,8 @@
  */
 import { examples, examples5 } from "@/data/examples";
 import gamData from "@/data/matemax-gamification-system.json";
-import vyzvy from "@/data/daily-challenges.json";
+import ulohaDne5 from "@/data/uloha-dne/5.json";
+import ulohaDne9 from "@/data/uloha-dne/9.json";
 import diagnostika9 from "@/data/diagnostika.json";
 import { DIAG5_IDS } from "@/data/diagnostika-5";
 import { VIDEOLEKCE } from "@/data/videolekce";
@@ -36,7 +37,7 @@ export const OBLASTI: Oblast[] = [
   { id: "testy", nazev: "Cvičné testy", limit: 60 },
   { id: "diagnostika", nazev: "Diagnostika", limit: 60 },
   { id: "videolekce", nazev: "Videolekce po chybě", limit: 30 },
-  { id: "vyzvy", nazev: "Denní a týdenní výzva", limit: 90 },
+  { id: "vyzvy", nazev: "Úloha dne", limit: 90 },
 ];
 
 /** Cvičné testy v appce. Nejdou spočítat z dat, proto jsou vyjmenované tady (a hlídá je kronika). */
@@ -79,7 +80,7 @@ export function pocty(): Record<string, number> {
     videolekce: VIDEOLEKCE.length,
     // Hexík vysvětluje po krocích (lib/vysvetleni.ts): stejný účel jako videolekce, nabízí se po chybách
     vysvetleni: VYSVETLENI.length,
-    vyzvy: (vyzvy as unknown[]).length,
+    vyzvy: ulohaDne5.length + ulohaDne9.length,
   };
 }
 
@@ -242,9 +243,9 @@ export function navrhUkolu(c: Cerstvost): NavrhUkolu {
     case "videolekce": return u("MateMax: další videolekce po chybě", "Videolekce zatím pokrývají jen část témat.",
       ["Vybrat téma s nejvíc chybami žáků", "Připojit existující video z YouTube kanálu nebo navrhnout nové", "Zápis do kroniky"],
       "Nová videolekce se nabízí po chybě a je v kronice.", 3);
-    case "vyzvy": return u("MateMax: obnovit denní a týdenní výzvu", "Výzvy se dlouho neměnily.",
-      ["Projít úlohy výzev a navázat je na herní systém", "Navrhnout nové s mockupem", "Karel schválí", "Zápis do kroniky"],
-      "Výzvy jsou obnovené a v kronice.", 4);
+    case "vyzvy": return u("MateMax: oživit Úlohu dne", "Úloha dne se dlouho neměnila.",
+      ["Zkontrolovat v datech, kolik dětí ji řeší a dokončí týden", "Navrhnout nové úlohy nebo odměnu s mockupem", "Karel schválí", "Zápis do kroniky"],
+      "Úloha dne je obnovená a v kronice.", 4);
   }
 }
 

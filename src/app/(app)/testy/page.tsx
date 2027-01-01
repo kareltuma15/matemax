@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useTrida } from "@/lib/trida";
+import { MINUT_CASTI, nactiStavDiag, type StavDiag } from "@/lib/diag-rozdelana";
 import { supabase } from "@/lib/supabase";
 import { nactiZTestu, obnovZTestu } from "@/lib/odhad-test";
 import type { TestOdhadu } from "@/lib/odhad-vypocet";
@@ -54,6 +55,7 @@ const TESTY_NANECISTO_WEB = "https://www.matematika-snadno.cz/prijimacky-nanecis
 export default function TestyPage() {
   const { trida, ready } = useTrida();
   const [diagHotova, setDiagHotova] = useState(false);
+  const [diag, setDiag] = useState<StavDiag | null>(null);
   const [kratky, setKratky] = useState<VysledekCvicnehoTestu5 | null>(null);
   const [rychly, setRychly] = useState<VysledekCvicnehoTestu5 | null>(null);
   const [rozdelany, setRozdelany] = useState(false);
@@ -73,7 +75,7 @@ export default function TestyPage() {
   }, [trida, ready]);
   useEffect(() => {
     try {
-      setDiagHotova(localStorage.getItem("matemax-diag-done") === "1");
+      setDiagHotova(localStorage.getItem("matemax-diag-done") === "1"); setDiag(nactiStavDiag(trida));
       setCely5((trida === 5 ? nactiHistorii5() : nactiHistorii9())[0] ?? null);
       setRychly(nactiHistoriiRychleho(trida)[0] ?? null); setRozdelany(jeRozdelanyRychly(trida));
       setKratky(nactiHistoriiKratkeho(trida)[0] ?? null);
@@ -83,6 +85,8 @@ export default function TestyPage() {
   if (!ready) return null;
   const g5 = trida === 5;
 
+  // Hotová jen první část: nabídnout druhou
+  const druha = diagHotova && !!diag && diag.cast === 2 && !diag.vse;
   const nahrazena = !diagHotova && !!test;
   const diagnostika: Polozka = {
     krok: "Zjisti, kde jsi",
@@ -91,13 +95,13 @@ export default function TestyPage() {
     popis: g5
       ? "Krátký test ze všech osmi okruhů. Ukáže, čím začít."
       : "Pár příkladů z každého tématu. Zjistí, kde máš mezery, a appka podle toho vybere trénink.",
-    fakta: g5 ? ["asi 25 minut", "všech 8 okruhů", "výsledek: čím začít"] : ["16 příkladů", "všech 8 témat", "výsledek: kde máš mezery"],
+    fakta: [`2 části po ${MINUT_CASTI} minutách`, g5 ? "všech 8 okruhů" : "všech 8 témat", "výsledek: čím začít"],
     stitek: "Zdarma",
     barva: "#5B55D6",
     tint: "#EBEAFE",
     href: "/diagnostika",
-    tlacitko: diagHotova ? "Udělat znovu" : nahrazena ? "Přesto udělat diagnostiku" : "Spustit diagnostiku",
-    stav: diagHotova ? "✓ Hotovo" : nahrazena
+    tlacitko: druha ? "Udělat druhou část" : diagHotova ? "Udělat znovu" : nahrazena ? "Přesto udělat diagnostiku" : "Spustit diagnostiku",
+    stav: druha ? "✓ První část hotová" : diagHotova ? "✓ Hotovo" : nahrazena
       ? `✓ Nahradil ji tvůj test nanečisto ${kratkeDatum(test!.d)}${test!.celkem ? `: ${test!.celkem.pts} z ${test!.celkem.max} bodů` : ""}`
       : undefined,
     testid: "testy-diagnostika",

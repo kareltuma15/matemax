@@ -67,7 +67,7 @@ test.describe("stránky jen pro 9. třídu", () => {
   test("žák 9. třídy (i bez volby) vidí stránky beze změny", async ({ page }) => {
     await page.goto("/diagnostika");
     await expect(page.getByTestId("pro-5-pripravujeme")).toHaveCount(0);
-    await expect(page.getByText(/Krok 1 z 8|Vstupní diagnostický test/).first()).toBeVisible();
+    await expect(page.getByText(/Zjistíme, kde začít/).first()).toBeVisible();
     await page.addInitScript(() => localStorage.setItem("matemax-trida", "9"));
     await page.goto("/cermat-test");
     await expect(page.getByTestId("pro-5-pripravujeme")).toHaveCount(0);

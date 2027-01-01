@@ -102,7 +102,8 @@ for (const sirka of [320, 375]) {
     await expect(page.getByTestId("domov-premium")).toHaveCount(0);
     // Rámeček je v horní části Domova (dřív byla karta až pod misemi a Bossem)
     const y = (await rodice.boundingBox())!.y;
-    expect(y).toBeLessThan(1400);
+    // 1. 1. 2027 přibyla nad mapu témat schválená Úloha dne; na 320 px se texty lámou, proto vyšší mez
+    expect(y).toBeLessThan(sirka === 320 ? 1500 : 1400);
     // Cena nikde mimo rámeček Pro rodiče
     const mimo = await page.evaluate(() => {
       const kopie = document.body.cloneNode(true) as HTMLElement;
