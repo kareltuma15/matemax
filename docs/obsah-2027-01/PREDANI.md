@@ -135,8 +135,9 @@ Na úzkém displeji se jednotka „cm²“ může zalomit mezi c a m². Chyba je
 3. 9. třída: zlomky a konstrukce.
 4. 5. třída: rýsování, hlavně kružnice.
 
-## ČEKÁ NA SCHVÁLENÍ (1. 1. 2027 večer): 40 úloh pro 5. třídu (rýsování a další typy)
-- Náhled `docs/obsah-2027-01/nahled-8-rysovani.html`, zdroj `scripts/varka-5e-2027-01/`, skripty `build-5-dalsi-2027-01.mjs` (kontrola, `nahled`, `zapis`) a `nahled-5-dalsi-2027-01.mjs`. Nic není v databázi.
+## SCHVÁLENO A ZAPSÁNO 1. 1. 2027, ČEKÁ NA „NASAĎ“: 40 úloh pro 5. třídu (rýsování a další typy)
+- Náhled `docs/obsah-2027-01/nahled-8-rysovani.html`, zdroj `scripts/varka-5e-2027-01/`, skripty `build-5-dalsi-2027-01.mjs` (kontrola, `nahled`, `zapis`) a `nahled-5-dalsi-2027-01.mjs`.
+- Zapsáno: databáze 997 úloh (v tréninku 942), nápovědy, seznam úloh, kronika s `datum: null` (doplnit při nasazení). Testy: 778 + 609 prošlo, admin 252/252; combo na mobilu spadlo při zátěži, samostatně 3/3. Kontroly obsahu a sestavení v pořádku.
 - Rýsování 10, tělesa 4, obvody 4, grafy 4, vzory 4, slovní úlohy 8, části „o čtvrtinu“ 3, převody a čas 3. Testových 35, středních 5, obrázků 17.
 - Ověřeno: 45 nezávislých kontrol, geometrie všech konstrukcí, všech 40 vyřešeno v appce na 320 px (světlý i tmavý režim), konstrukce skutečnými nástroji karty.
 - První verze náhledu byla moc blízko skutečným testům (stejná stavba příběhu, značení konstrukcí), přepracováno 35 úloh. PŘED každým náhledem porovnat znění po pěticích slov s texty skutečných testů a přečíst předlohu, ze které typ vychází.
