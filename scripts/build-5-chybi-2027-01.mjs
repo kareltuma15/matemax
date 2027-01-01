@@ -1,4 +1,4 @@
-// 5. třída: 14 úloh na lomenou čáru, číslice, přímky a tělesa (leden 2027).
+// 5. třída: 26 úloh na číselnou osu, lomenou čáru, číslice, přímky a tělesa (leden 2027).
 // Karel 1. 1. 2027: jen to, co je ve skutečných testech CERMAT. Záporná a desetinná čísla, počítání se zlomky, km², křivá čára a rozvinutý zápis vyřazeny.
 // Rozsah podle oficiálních požadavků CERMATu 2026/2027 pro osmiletá gymnázia: bez dělení dvojciferným číslem, společného násobku, krácení zlomků,
 // kruhových a obrázkových grafů, decimetrů, tun a pojmu průměr; hlídá to regulární výraz slovo.
@@ -7,6 +7,7 @@
 //           node scripts/build-5-chybi-2027-01.mjs zapis    … do databáze i s nápovědami (až po schválení)
 import fs from "node:fs";
 import { sady, napovedy, pocet } from "./varka-5-2027-01/spolecne.mjs";
+import "./varka-5c-2027-01/osa.mjs";
 import "./varka-5c-2027-01/cisla.mjs";
 import "./varka-5c-2027-01/geometrie.mjs";
 const DB = "src/data/databaze-5.json", rezim = process.argv[2], zapisNapoved = {};

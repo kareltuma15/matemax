@@ -22,6 +22,7 @@ const dilky = ({ znam, r }) => {
 };
 const uloha = (e, i) => { const n = napovedy[e.id]; return `<article id="u${i}"><h3>${i}. úloha <small>${UROVEN[e.obtiznost]}${e.dovednost === "testove" ? ", jako v testu" : ""} · ${FORMA(e)}</small></h3>${e.image ? `<div class="obr">${fs.readFileSync("public" + e.image.url, "utf8")}</div>` : ""}<p>${t(e.zadani)}</p>${odpovedi(e)}<details><summary>Postup a nápověda</summary>${pasy[e.id] ? dilky(pasy[e.id]) : ""}<ol>${e.reseni_kroky.map((k) => `<li>${t(k)}</li>`).join("")}</ol><p class="n"><b>Kam se dívat:</b> ${t(n.kam)}</p><p class="n"><b>Zkus sám:</b> ${t(n.otazka)} (${t(n.spravne)})</p></details></article>`; };
 const SKUP = [
+  ["OSA", "Číselná osa", "Ve skutečných testech 2022, 2023, 2024 a 2026. V appce je 18 úloh, ale většinou jen „které číslo je u otazníku“. Tyhle mají navíc vztah mezi body, jako v testu."],
   ["LOM", "Lomená čára", "Ve skutečných testech 2023, 2025 a 2026, naposledy záhon ve tvaru písmene L."],
   ["CIF", "Hádanky s číslicemi", "Jako palindromická čísla v testu 2023 nebo dvě čísla na tabuli v testu 2025."],
   ["POL", "Přímky, tělesa a útvary", "Průsečíky různoběžek a rovnoběžek (2022), kužel, válec a jehlan (2022), krychle z tyček a kuliček (2023), šestiúhelníky (2025, 2026)."]];

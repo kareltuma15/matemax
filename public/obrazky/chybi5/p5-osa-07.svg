@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 86" width="300" height="86" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Číselná osa s dvanácti dílky, body A, B, C a číslo 42 mezi body B a C</title>
+  <rect width="300" height="86" fill="#ffffff"/>
+  <line x1="6" y1="52" x2="288" y2="52" stroke="#0D1B3E" stroke-width="1.8"/>
+  <path d="M284 47 L294 52 L284 57 Z" fill="#0D1B3E"/>
+  <line x1="22" y1="46" x2="22" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="43.33" y1="46" x2="43.33" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="64.67" y1="46" x2="64.67" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="86" y1="46" x2="86" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="107.33" y1="46" x2="107.33" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="128.67" y1="46" x2="128.67" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="150" y1="46" x2="150" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="171.33" y1="46" x2="171.33" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="192.67" y1="46" x2="192.67" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="214" y1="46" x2="214" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="235.33" y1="46" x2="235.33" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="256.67" y1="46" x2="256.67" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <line x1="278" y1="46" x2="278" y2="58" stroke="#0D1B3E" stroke-width="1.5"/>
+  <text x="192.67" y="79" font-size="15" font-weight="600" fill="#0D1B3E" text-anchor="middle">42</text>
+  <circle cx="107.33" cy="52" r="5" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <text x="107.33" y="36" font-size="16" font-weight="600" fill="#2E6DA4" text-anchor="middle">A</text>
+  <circle cx="171.33" cy="52" r="5" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <text x="171.33" y="36" font-size="16" font-weight="600" fill="#2E6DA4" text-anchor="middle">B</text>
+  <circle cx="214" cy="52" r="5" fill="#2E6DA4" stroke="#0D1B3E" stroke-width="1.2"/>
+  <text x="214" y="36" font-size="16" font-weight="600" fill="#2E6DA4" text-anchor="middle">C</text>
+</svg>

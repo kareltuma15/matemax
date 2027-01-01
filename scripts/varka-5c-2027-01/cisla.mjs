@@ -1,8 +1,6 @@
-// Chybějící učivo 5. třídy: záporná čísla, desetinná čísla na ose, zápis čísla. Bez počítání se zápornými a desetinnými čísly, to požadavky CERMATu 2027 nechtějí.
-import { okruh, na, je, jen, line, pis, rect, SVETLA, NAVY, BLUE, ROZ, PRI } from "./nastroje.mjs";
-import { osa, teplomery, svg } from "./kresleni.mjs";
-const S = okruh("p5_pocitani"), OSA = "p5_ciselna_osa", CIF = "p5_velka_cisla", T = { testove: true }, D = { dovednost: "zaporna" }, DD = { dovednost: "zaporna" };
-const m = (x) => String(x).replace("-", "−").replace(".", ",");
+// Hádanky s číslicemi pro 5. třídu.
+import { okruh, na, je } from "./nastroje.mjs";
+const S = okruh("p5_pocitani"), CIF = "p5_velka_cisla", T = { testove: true };
 
 // ── zápis čísla v desítkové soustavě ──
 const Z = { dovednost: "velka_cisla" };

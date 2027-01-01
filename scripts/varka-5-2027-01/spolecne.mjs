@@ -4,7 +4,7 @@ import { zapisSvg, SVETLA, TMAVA } from "../lib/obrazky-siti.mjs";
 import { NAVY, BLUE, f, text, line } from "../lib/svg.mjs";
 export { SVETLA, TMAVA, NAVY, BLUE, f, text, line };
 export const T = { testove: true }, napovedy = {}, sady = {};
-export const okruh = (tema) => (sady[tema] = sada(tema, { trida: 5 }));
+export const okruh = (tema) => (sady[tema] ??= sada(tema, { trida: 5 }));
 export const pocet = { kontrol: 0 };
 /** Nápověda: kam se dívat, co rozsvítit, Zkus sám (otázka, správně, dvě chybně, ok, chyba). */
 export const na = (id, kam, svit, otazka, spravne, spatne, ok, chyba) => { napovedy[id] = { kam, svit, otazka, spravne, spatne, ok, chyba }; };
