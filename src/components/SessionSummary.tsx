@@ -7,6 +7,7 @@ import { DBExample, TEMA_LABELS } from "@/types";
 import { ulohaPodleId } from "@/lib/ulohy-tridy";
 import MathText from "./MathText";
 import BossKarta from "./hexik/BossKarta";
+import NabidkaUpozorneni from "./NabidkaUpozorneni";
 import { useTrida } from "@/lib/trida";
 import { loadProgress } from "@/lib/progress";
 import { urovenZXP, dalsiVelkaOdmena } from "@/lib/urovne";
@@ -160,7 +161,7 @@ async function buildShareBlob(pct: number, correct: number, total: number, strea
   if (streak > 0) {
     ctx.font = `700 44px -apple-system, BlinkMacSystemFont, Arial, sans-serif`;
     ctx.fillStyle = "#fbbf24";
-    ctx.fillText(`${streak} dni streak`, W / 2, 795);
+    ctx.fillText(`${streak} ${streak === 1 ? "den" : streak <= 4 ? "dny" : "dní"} v řadě`, W / 2, 795);
   }
 
   ctx.font = `400 32px -apple-system, BlinkMacSystemFont, Arial, sans-serif`;
@@ -269,7 +270,7 @@ export default function SessionSummary({ correct, total, skipped = 0, xpEarned, 
             <p className="text-xl font-black text-indigo-600 count-fade-in">+{animXp} XP</p>
           </div>
           <div className="flex-1 rounded-xl bg-orange-50 border border-orange-100 p-3 text-center">
-            <p className="text-xs text-orange-400 font-medium mb-0.5">Streak</p>
+            <p className="text-xs text-orange-400 font-medium mb-0.5">V řadě</p>
             <p className="text-xl font-black text-orange-500">🔥 {animStreak} {animStreak === 1 ? "den" : animStreak >= 2 && animStreak <= 4 ? "dny" : "dní"}</p>
           </div>
         </div>
@@ -347,6 +348,8 @@ export default function SessionSummary({ correct, total, skipped = 0, xpEarned, 
             Pro dnešek stačí
           </Link>
         </div>
+
+        <NabidkaUpozorneni trida={trida} kde="trenink" />
 
         {/* XP úroveň: kolik zbývá do další a co za ni bude */}
         <a href="/sbirka?tab=urovne" className="rounded-xl p-3.5 border flex items-center gap-3" style={{ background: "#F3F4FB", borderColor: "#E1E3F0" }} data-testid="souhrn-uroven">

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { ODKAZ_ZASADY } from "@/lib/souhlasy";
+import { naIphonu, registrace, umiUpozorneni, zapniUpozorneni } from "@/lib/upozorneni-zarizeni";
 
 /** Stav soukromí z /api/ucet/soukromi (lib/soukromi-server.ts). */
 export interface StavSoukromi { vek15: boolean | null; souhlasRodice: boolean; smiOslovovat: boolean; novinky: boolean; pripominkyOdhlaseny: boolean; zarizeniSUpozornenim: number }
@@ -48,15 +49,12 @@ function Prepinac({ id, zapnuto, zakazano, onZmena, popis }: { id: string; zapnu
 
 type StavZarizeni = "nacitam" | "nepodporuje" | "zakazano" | "zapnuto" | "vypnuto" | "pracuje";
 
-/** Registrace service workeru bez čekání (ready by bez service workeru visel). */
-async function registrace() { try { return (await navigator.serviceWorker?.getRegistration()) ?? null; } catch { return null; } }
-
 /** Upozornění na tomhle zařízení: zapnutí přihlásí odběr, vypnutí smaže adresu zařízení z databáze a odběr zruší. */
 function useUpozorneniZarizeni(zmen: (telo: Record<string, unknown>) => Promise<boolean>) {
   const [stav, setStav] = useState<StavZarizeni>("nacitam");
   useEffect(() => {
     void (async () => {
-      if (typeof window === "undefined" || !("Notification" in window) || !("serviceWorker" in navigator) || !("PushManager" in window)) { setStav("nepodporuje"); return; }
+      if (!umiUpozorneni()) { setStav("nepodporuje"); return; }
       if (Notification.permission === "denied") { setStav("zakazano"); return; }
       const sub = await (await registrace())?.pushManager.getSubscription().catch(() => null);
       setStav(sub && Notification.permission === "granted" ? "zapnuto" : "vypnuto");
@@ -66,14 +64,7 @@ function useUpozorneniZarizeni(zmen: (telo: Record<string, unknown>) => Promise<
     setStav("pracuje");
     try {
       if (zapnout) {
-        const perm = await Notification.requestPermission();
-        if (perm !== "granted") { setStav(perm === "denied" ? "zakazano" : "vypnuto"); return; }
-        const reg = (await registrace()) ?? (await navigator.serviceWorker.ready);
-        const klic = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
-        if (!klic) { setStav("vypnuto"); return; }
-        const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: klic });
-        const r = await fetch("/api/push-subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ subscription: sub.toJSON() }) });
-        setStav(r.ok ? "zapnuto" : "vypnuto");
+        setStav(await zapniUpozorneni());
       } else {
         const sub = await (await registrace())?.pushManager.getSubscription().catch(() => null);
         if (sub && !(await zmen({ akce: "push_vypnout", endpoint: sub.endpoint }))) { setStav("zapnuto"); return; }
@@ -84,8 +75,6 @@ function useUpozorneniZarizeni(zmen: (telo: Record<string, unknown>) => Promise<
   }, [zmen]);
   return { stav, prepni };
 }
-
-const naIphonu = () => typeof navigator !== "undefined" && /iPhone|iPad|iPod/.test(navigator.userAgent);
 
 /**
  * Profil → E-maily a upozornění (Karel 3. a 4. 12. 2026): tipy a novinky, připomínky tréninku, upozornění na tomto zařízení.
@@ -137,7 +126,7 @@ export default function SoukromiUctu() {
             <p className="text-xs text-slate-400 leading-snug">
               {push.stav === "nepodporuje"
                 ? naIphonu() ? "Na iPhonu jen z aplikace na ploše: v Safari Sdílet → Přidat na plochu" : "Tenhle prohlížeč upozornění neumí"
-                : push.stav === "zakazano" ? "Zakázáno v nastavení prohlížeče" : "Hexík ti připomene denní trénink"}
+                : push.stav === "zakazano" ? "Zakázáno v nastavení prohlížeče" : "Série, než skončí, a Úloha dne. Nejvýš jednou denně"}
             </p>
           </div>
         </div>

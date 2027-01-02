@@ -72,6 +72,6 @@ export async function POST(req: NextRequest) {
   }
 
   // Upozornění pro Karla na telefon (admin, žák nic nepozná)
-  await upozorniAdmina("odpoved", "Nová zpětná vazba", `Hodnocení ${rating} z 5`, "/admin/novy/zpravy?druh=zpetna_vazba");
+  await upozorniAdmina("odpoved", "Nová zpětná vazba", `Hodnocení ${rating} z 5`, "/admin/novy/zpravy?druh=zpetna_vazba", `Nová zpětná vazba, hodnocení ${rating} z 5`);
   return NextResponse.json({ ok: true });
 }

@@ -161,7 +161,7 @@ test.describe("co kdy chodí: admin s demo daty", () => {
     await bezPreteceni(page);
     await page.goto("/admin/novy");
     await expect(page.getByTestId("a2-dnes-samo")).toContainText("E-maily žákům", { timeout: 30_000 });
-    await expect(page.getByTestId("a2-dnes-samo")).toContainText("Upozornění do telefonu");
+    await expect(page.getByTestId("a2-dnes-samo")).toContainText("Do telefonu: série");
     await bezPreteceni(page);
   });
 

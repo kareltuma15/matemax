@@ -170,7 +170,7 @@ async function aktivujPas(session: Stripe.Checkout.Session) {
       if (["active", "trialing", "past_due"].includes(s.status) && !s.cancel_at_period_end) await stripe.subscriptions.update(sub, { cancel_at_period_end: true });
     } catch (err) {
       console.error("webhook: zrušení měsíčního předplatného po koupi pasu selhalo", sub, err);
-      await upozorniAdmina("platba", "Pas: zruš měsíční předplatné ručně", "Po koupi pasu se nepodařilo zrušit měsíční předplatné ve Stripe.", "/admin/novy/rust?tab=penize");
+      await upozorniAdmina("platba", "Pas: zruš měsíční předplatné ručně", "Po koupi pasu se nepodařilo zrušit měsíční předplatné ve Stripe.", "/admin/novy/rust?tab=penize", "Po koupi Pasu je potřeba ručně zrušit měsíční předplatné ve Stripe");
     }
   }
   await supabaseAdmin.from("analytics_events").insert({ user_id: userId, event_name: "pas_zaplacen", properties: { castka: session.amount_total, mena: session.currency, platba: session.id } });
@@ -179,7 +179,7 @@ async function aktivujPas(session: Stripe.Checkout.Session) {
   const potvrzeni = komu ? await posliEmail(komu, premiumAktivni(PAS_DO_TEXT, doklad, !!sub), "premium", {}, { userId }).catch(() => false) : null;
   const k = await kdoKoupil(userId);
   await posliKarlovi({ kdo: k.kdo, email: komu ?? null, co: "Pas do přijímaček", plati: PAS_DO_TEXT, castka: session.amount_total ?? 0, mena: session.currency ?? "czk", kdy: doklad?.kdy ?? session.created * 1000, cislo: doklad?.cislo ?? null, potvrzeni, url: k.url });
-  await upozorniAdmina("platba", `Pas ${Math.round((session.amount_total ?? 0) / 100)} Kč: ${k.kdo}`, `Koupen Pas do přijímaček, Premium do ${PAS_DO_TEXT}.`, k.url);
+  await upozorniAdmina("platba", `Pas ${Math.round((session.amount_total ?? 0) / 100)} Kč: ${k.kdo}`, `Koupen Pas do přijímaček, Premium do ${PAS_DO_TEXT}.`, k.url, `Pas do přijímaček, ${Math.round((session.amount_total ?? 0) / 100)} Kč`);
 }
 
 export async function POST(req: Request) {
@@ -249,7 +249,7 @@ export async function POST(req: Request) {
           await posliKarlovi({ kdo: k.kdo, email: komu ?? null, co: "Měsíční Premium", castka: session.amount_total ?? 0, mena: session.currency ?? "czk", kdy: doklad?.kdy ?? session.created * 1000, cislo: doklad?.cislo ?? null, potvrzeni, url: k.url });
           // První měsíční platba do Posledních nákupů hned odsud: zpráva invoice.paid ze Stripe nemusí být zapnutá
           await zapisZaplacenouFakturu(supabaseAdmin, { userId: session.metadata?.supabase_user_id ?? (await findUserId(session.customer as string).catch(() => null)), faktura: (session.invoice as string | null) ?? null, castka: session.amount_total ?? 0, mena: session.currency, duvod: "subscription_create" });
-          await upozorniAdmina("platba", `Premium ${Math.round((session.amount_total ?? 0) / 100)} Kč: ${k.kdo}`, "Koupeno měsíční Premium.", k.url);
+          await upozorniAdmina("platba", `Premium ${Math.round((session.amount_total ?? 0) / 100)} Kč: ${k.kdo}`, "Koupeno měsíční Premium.", k.url, `Měsíční Premium, ${Math.round((session.amount_total ?? 0) / 100)} Kč`);
         }
         // Pas do přijímaček: Premium do 30. 4. 2027, měsíční předplatné se zruší ke konci zaplaceného měsíce
         if (session.mode === "payment" && session.metadata?.type === "pas" && session.payment_status === "paid") {
@@ -277,7 +277,7 @@ export async function POST(req: Request) {
               const { data: ts } = en ? await supabaseAdmin.from("online_test_sessions").select("trida").eq("id", en.session_id).maybeSingle() : { data: null };
               const { data: po } = await supabaseAdmin.from("online_test_enrollments").select("confirm_sent_at").eq("id", enrollmentId).maybeSingle();
               await posliKarlovi({ kdo: `${en?.osloveni ?? "Žák"} (${ts?.trida ?? 9}. tř.)`, email: session.customer_details?.email ?? session.customer_email, co: "Online test nanečisto", castka: session.amount_total ?? 0, mena: session.currency ?? "czk", kdy: doklad?.kdy ?? session.created * 1000, cislo: doklad?.cislo ?? null, potvrzeni: !!po?.confirm_sent_at, url: en ? `/admin/novy/testy/${en.session_id}` : "/admin/novy/testy" });
-              await upozorniAdmina("online_test", `Online test: přihláška ${Math.round((session.amount_total ?? 0) / 100)} Kč`, `${en?.osloveni ?? "Žák"} (${ts?.trida ?? 9}. tř.)`, "/admin/testy/online");
+              await upozorniAdmina("online_test", `Online test: přihláška ${Math.round((session.amount_total ?? 0) / 100)} Kč`, `${en?.osloveni ?? "Žák"} (${ts?.trida ?? 9}. tř.)`, "/admin/testy/online", `Přihláška na online test, ${ts?.trida ?? 9}. třída, ${Math.round((session.amount_total ?? 0) / 100)} Kč`);
             }
           } else {
             console.error("webhook: online_test checkout without enrollment_id", session.id);
@@ -306,7 +306,7 @@ export async function POST(req: Request) {
         // O stavu rozhodují události customer.subscription.updated/deleted.
         const invoice = event.data.object as Stripe.Invoice;
         console.warn("webhook: selhala platba faktury", invoice.id, "zákazník", invoice.customer);
-        if (invoice.attempt_count === 1) await upozorniAdmina("platba", "Platba se nepovedla", "Platba za Premium neprošla, Stripe ji zkusí znovu.", "/admin/novy/rust?tab=penize");
+        if (invoice.attempt_count === 1) await upozorniAdmina("platba", "Platba se nepovedla", "Platba za Premium neprošla, Stripe ji zkusí znovu.", "/admin/novy/rust?tab=penize", "Platba za Premium neprošla, Stripe ji zkusí znovu");
         // Náš e-mail jen při prvním selhání (Stripe pak zkouší znovu a případně posílá vlastní upozornění)
         if (invoice.attempt_count === 1 && invoice.customer_email) {
           const castka = typeof invoice.amount_due === "number"

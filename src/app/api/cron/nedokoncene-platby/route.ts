@@ -22,7 +22,7 @@ async function prace(): Promise<{ ok: true; odeslano: number }> {
   for (const n of await nactiNedokoncene(zaci, { demo: false })) {
     if (n.upozorneno || Date.now() - Date.parse(n.cas) > 86_400_000) continue;
     const z = podleId.get(n.userId)!;
-    const doruceno = await upozorniAdmina("platba", `Nedokončená platba: ${z.jmeno ?? "Žák"} (${z.trida}. tř.)`, `${n.nazev}, ${n.castka} Kč. Platba otevřená před víc než hodinou, zatím nezaplaceno.`, `/admin/novy/zaci/${n.userId}`);
+    const doruceno = await upozorniAdmina("platba", `Nedokončená platba: ${z.jmeno ?? "Žák"} (${z.trida}. tř.)`, `${n.nazev}, ${n.castka} Kč. Platba otevřená před víc než hodinou, zatím nezaplaceno.`, `/admin/novy/zaci/${n.userId}`, `Nedokončená platba: ${n.nazev}, ${n.castka} Kč`);
     if (!doruceno) continue;
     await supabaseAdmin.from("analytics_events").insert({ user_id: n.userId, event_name: "platba_upozorneno", properties: { platba: n.platba } });
     odeslano++;

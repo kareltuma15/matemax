@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import Stranka from "@/components/admin2/Stranka";
 import NastaveniForm from "@/components/admin2/NastaveniForm";
 import UpozorneniNastaveni from "@/components/admin2/UpozorneniNastaveni";
+import TelegramNastaveni from "@/components/admin2/TelegramNastaveni";
+import { maTelegram } from "@/lib/admin-telegram";
 import { NAZVY_UPOZORNENI, nactiUpozorneniNastaveni } from "@/lib/admin-push";
 import { nactiKontext, nactiZaklad } from "@/lib/admin2/stranka";
 import { nactiNastaveni } from "@/lib/admin2/nastaveni";
@@ -151,6 +153,7 @@ export default async function CastSystemu({ params }: { params: Promise<{ cast: 
     <Stranka sekce="system" titulek={CASTI[cast]} drobky={[{ nazev: "Systém", href: "/admin/novy/nastaveni" }]} bezFaktoru>
       <div className={cast === "zabezpeceni" ? undefined : "a2-uzke"} data-testid={`a2-system-${cast}`}>
         {up && <UpozorneniNastaveni typy={up.typy} nazvy={NAZVY_UPOZORNENI} ticheOd={up.ticheOd} ticheDo={up.ticheDo} souhrnHodina={up.souhrnHodina} zarizeni={up.odbery.map((o) => ({ endpoint: o.endpoint, zarizeni: o.zarizeni, od: o.od }))} demo={k.demo} />}
+        {up && <TelegramNastaveni pripraveno={k.demo || maTelegram()} demo={k.demo} skupiny={Object.fromEntries(Object.entries(k.demo ? { platba: { nazev: "MateMax Platba" }, novy_zak: { nazev: "MateMax Nový žák" } } : up.telegram ?? {}).map(([z, s]) => [z, s?.nazev]))} />}
         {(cast === "cile" || cast === "kampane" || cast === "emaily") && <NastaveniForm vychozi={n} cast={cast} />}
         {cast === "zdravi" && <Zdravi />}
         {cast === "zaloha" && <Zaloha />}

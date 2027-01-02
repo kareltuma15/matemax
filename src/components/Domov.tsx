@@ -5,7 +5,7 @@ import Link from "next/link";
 import type { Session } from "@supabase/supabase-js";
 import HeaderClient from "@/components/HeaderClient";
 import BottomNav from "@/components/BottomNav";
-import PushSubscribeNudge from "@/components/PushSubscribeNudge";
+import NabidkaUpozorneni from "@/components/NabidkaUpozorneni";
 import { HexIkona, HlavickaZnacky } from "@/components/HexIkona";
 import { supabase } from "@/lib/supabase";
 import { reportDbError } from "@/lib/db-error";
@@ -559,7 +559,7 @@ export default function Domov({ session, trida, xp, streak, diagDone }: Props) {
             </div>
           )}
 
-          <div className="order-2 lg:order-none empty:hidden"><PushSubscribeNudge streak={streak} userId={session.user.id} /></div>
+          <div className="order-2 lg:order-none empty:hidden"><NabidkaUpozorneni trida={trida} kde="domov" /></div>
         </div>
       </main>
       <BottomNav />

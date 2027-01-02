@@ -29,7 +29,7 @@ html:has(.mmu) { scroll-padding-top: 68px; overflow-anchor: none; }
   button { cursor: pointer; }
   :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
   .tma :focus-visible, header :focus-visible { outline-color: var(--lav); }
-  header { position: sticky; top: 0; z-index: 20; height: 68px; display: flex; align-items: center; gap: 32px; padding: 0 var(--okraj); background: var(--navy); color: #fff; }
+  header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; height: 68px; display: flex; align-items: center; gap: 32px; padding: 0 var(--okraj); background: var(--navy); color: #fff; }
   .logo { display: flex; gap: 10px; align-items: center; font-weight: 700; font-size: 20px; text-decoration: none; letter-spacing: -.02em; }
   .logo b { width: 36px; height: 36px; border-radius: 9px; background: #fff; color: var(--navy); display: grid; place-items: center; font-size: 16px; }
   header nav { display: flex; gap: 26px; margin-right: auto; font-weight: 500; font-size: 16px; }

@@ -20,6 +20,7 @@ export const KOMU: Record<Komu, { nazev: string; trida: string }> = {
 };
 
 const PRIPOMINKA_NE = "odhlášení, nepotvrzený e-mail, testovací účty a kdo ten den trénoval";
+const PUSH_NE = "kdo nemá upozornění zapnutá, kdo ten den trénoval a komu ten den jde e-mail";
 const z = (id: string, komu: Komu, nazev: string, kdy: string, podminka: string, casto: string, kdoNe: string, x: Partial<AutomatickaZprava> = {}): AutomatickaZprava =>
   ({ id, komu, nazev, kdy, podminka, casto, kdoNe, kanal: "email", sablony: [id], nahled: true, ...x });
 
@@ -32,7 +33,9 @@ export const AUTOMATICKE_ZPRAVY: AutomatickaZprava[] = [
   z("spi", "zak", "Hexík usnul", "16:00, 7. až 13. den bez tréninku", "poslední připomínka, potom ticho", "jednou za pauzu", PRIPOMINKA_NE),
   z("sto_dni", "zak", "Zbývá 100 dní", "jednou v 16:00: 9. třída 2. 1., 5. třída 4. 1.", "trénoval nebo má diagnostiku a Hexík mu nespí", "jednou", "odhlášení, testovací účty a komu Hexík usnul"),
   z("advent", "zak", "Adventní kalendář", "1. prosince v 16:00", "trénoval v posledních 30 dnech", "jednou za sezónu", "odhlášení a testovací účty"),
-  z("push_zak", "zak", "Upozornění do telefonu", "každý den v 16:00", "zapnutá upozornění a ten den ještě netrénoval", "nejvýš jednou denně", "kdo nemá upozornění zapnutá nebo ten den trénoval", { kanal: "push", sablony: ["push_pripominka", "push_serie"], nahled: false }),
+  z("push_serie", "zak", "Série v ohrožení", "každý den v 18:00, do telefonu", "aspoň 2 dny v řadě a dnes ještě bez tréninku", "nejvýš jedno upozornění denně", PUSH_NE, { kanal: "push", nahled: false }),
+  z("push_uloha", "zak", "Úloha dne", "pondělí, středa a pátek v 16:00, do telefonu", "série neběží, trénink v posledních 7 dnech a úloha ještě nevyřešená", "nejvýš jedno upozornění denně", PUSH_NE, { kanal: "push", sablony: ["push_uloha", "push_pripominka"], nahled: false }),
+  z("push_test", "zak", "Online test je otevřený", "v den testu, když se otevře, do telefonu", "zaplacená přihláška a test ještě nezačatý", "jednou za test", "kdo nemá upozornění zapnutá", { kanal: "push", nahled: false }),
   z("smazani", "zak", "Účet bude smazán", "30 dní předem, kontrola každé pondělí", "tři roky bez aktivity", "jednou", "kdo se za poslední tři roky přihlásil", { sablony: ["smazani_upozorneni"] }),
   z("pozvanka", "rodic", "Potvrzení odběru přehledu", "hned, když dítě zadá e-mail rodiče", "bez potvrzení přehled nechodí", "jednou za zadání", "nikdo"),
   z("report", "rodic", "Přehled o dítěti", "pondělí 7:00", "dítě s Premium; rodič si volí týdně, měsíčně nebo vůbec", "podle volby rodiče", "odhlášení, nepotvrzený odběr a rodiče dětí bez Premium"),
@@ -48,5 +51,5 @@ export const AUTOMATICKE_ZPRAVY: AutomatickaZprava[] = [
 ];
 
 export const automatickaZprava = (id: string) => AUTOMATICKE_ZPRAVY.find((x) => x.id === id) ?? null;
-/** Zpráva podle klíče v logu (odeslaná „push_serie“ patří k „push_zak“). */
+/** Zpráva podle klíče v logu (starší „push_pripominka“ patří k Úloze dne). */
 export const zpravaPodleSablony = (s: string) => AUTOMATICKE_ZPRAVY.find((x) => x.sablony.includes(s)) ?? null;

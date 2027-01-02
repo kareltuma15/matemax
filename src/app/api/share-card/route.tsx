@@ -27,7 +27,7 @@ export async function GET(request: NextRequest) {
     ? `${name ? `${name} — ` : ""}${xp > 0 ? `+${xp} XP · ` : ""}Matematika přijímačky`
     : name
     ? `${name} cvičí každý den matematiku ${fire}`
-    : `Denní streak na MateMax ${fire}`;
+    : `Dny v řadě na MateMax ${fire}`;
 
   return new ImageResponse(
     (

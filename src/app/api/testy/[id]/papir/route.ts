@@ -115,7 +115,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
       const v = await posliVysledek(sub.id as string).catch((e) => { console.error("papir: odeslání do Vyhodnocení", e); return null; });
       const { data: e } = await supabaseAdmin!.from("online_test_enrollments").select("osloveni").eq("id", enr.id).maybeSingle();
       const kdo = `${(e?.osloveni as string | null) ?? "Žák"} (${s.trida ?? 9}. tř.)`;
-      await upozorniAdmina("online_test", sub.submitted_at ? `Online test: nová fotka od ${kdo}` : `Online test: arch od ${kdo}`, `${soubory.length} ${soubory.length === 1 ? "soubor" : soubory.length <= 4 ? "soubory" : "souborů"}${v?.stav === "odeslano" ? ", Vyhodnocení přijalo" : v?.stav === "chyba" ? `, chyba: ${v.chyba}` : ", předává se Vyhodnocení"}`, "/admin/testy/online");
+      await upozorniAdmina("online_test", sub.submitted_at ? `Online test: nová fotka od ${kdo}` : `Online test: arch od ${kdo}`, `${soubory.length} ${soubory.length === 1 ? "soubor" : soubory.length <= 4 ? "soubory" : "souborů"}${v?.stav === "odeslano" ? ", Vyhodnocení přijalo" : v?.stav === "chyba" ? `, chyba: ${v.chyba}` : ", předává se Vyhodnocení"}`, "/admin/testy/online", `${sub.submitted_at ? "Nová fotka archu" : "Odevzdaný arch"}, ${s.trida ?? 9}. třída`);
     });
     return NextResponse.json({ ok: true });
   }

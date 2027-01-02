@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { supabase } from "@/lib/supabase";
+import { zPlochy } from "@/lib/upozorneni-zarizeni";
 import { NAZVY_ODKAZU, NAZVY_PRVKU, NAZVY_SEKCI, povoleneParametry, sablonaCesty, zdrojZOdkazuVysledku, VYSLEDKY_DOMENA, type UdalostKlienta } from "@/lib/mereni-plan";
 
 /** „Nepočítat toto zařízení“ (admin): Karlovy telefony a počítače se neměří. Nastaví se i samo po přihlášení admina. */
@@ -11,7 +12,7 @@ const nemerit = () => { try { return localStorage.getItem(NEMERIT_KEY) === "1"; 
 
 /**
  * Měření návštěvnosti bez cookies podle plánu měření (src/lib/mereni-plan.ts, docs/tracking-plan.md).
- *  - page_viewed: šablona trasy + povolené parametry (téma, dovednost…), jestli je žák přihlášený a jestli je to vstup do webu,
+ *  - page_viewed: šablona trasy + povolené parametry (téma, dovednost…), jestli je žák přihlášený, jestli má MateMax otevřený z plochy a jestli je to vstup do webu,
  *  - element_clicked: jen prvky s lidským názvem (data-track z plánu, nebo odkaz na známou stránku + sekce úvodu),
  *  - rage_clicked: 3 rychlé kliky na stejné místo (něco nefunguje),
  *  - page_left: čas, scroll, poslední sekce, počet kliků a poslední pole formuláře (u kterého lidé odcházejí),
@@ -67,7 +68,7 @@ export function mer(e: UdalostKlienta, data: Record<string, string | number | un
     const z = zdroj();
     const telo = JSON.stringify({
       e, p: sablonaCesty(window.location.pathname), r: document.referrer || undefined,
-      us: z.us, um: z.um, uc: z.uc, pr: prihlasen ? 1 : 0,
+      us: z.us, um: z.um, uc: z.uc, pr: prihlasen ? 1 : 0, pl: zPlochy() ? 1 : undefined,
       ...data,
     });
     if (navigator.sendBeacon) navigator.sendBeacon("/api/t", new Blob([telo], { type: "text/plain" }));

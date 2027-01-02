@@ -1413,3 +1413,9 @@ details[open] > summary .rychly-sipka { transform: rotate(180deg); }
 /* Čísla úloh a odpovědi v testech na čas: v tmavém režimu byl bílý text na bílém */
 [data-theme="dark"] .test-volba:not([data-vybrano]):not([data-stav="1"]):not([data-stav="2"]) { background: var(--surface-1) !important; border-color: #4A5A78 !important; color: #fff !important; }
 [data-theme="dark"] .test-volba[data-vybrano] { background: #5B55D6 !important; border-color: #A5A0F0 !important; color: #fff !important; }
+
+/* Appka na ploše iPhonu (schváleno 2. 1. 2027): obsah jde až pod hodiny a výřez displeje, proto dostane nahoře pruh.
+   V prohlížeči a na Androidu je horní okraj nula, takže se tam nic nemění. */
+body { padding-top: env(safe-area-inset-top, 0px); }
+body::before { content: ""; position: fixed; inset: 0 0 auto 0; height: env(safe-area-inset-top, 0px); background: #0D1B3E; z-index: 45; }
+body .sticky.top-0 { top: env(safe-area-inset-top, 0px); }

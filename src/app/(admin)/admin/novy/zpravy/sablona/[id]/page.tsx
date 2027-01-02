@@ -5,6 +5,7 @@ import { NahledEmailu, PoslatZkusebni } from "@/components/admin2/NahledEmailu";
 import { nactiZaklad } from "@/lib/admin2/stranka";
 import { bezMigrace } from "@/lib/admin2/data";
 import { automatickaZprava, KOMU } from "@/lib/admin2/automaticke-zpravy";
+import { UKAZKY_PUSH } from "@/lib/push-zakum";
 import { ChybiMigraceB, dopadSablon, nactiZpravy } from "@/lib/admin2/zpravy";
 import { isoPred } from "@/lib/admin2/metriky";
 import { nahledZpravy } from "@/lib/emaily/nahledy";
@@ -52,6 +53,12 @@ export default async function DetailZpravy({ params, searchParams }: { params: P
                 <span className="a2-s">Jména a čísla jsou ukázková, skutečný e-mail má údaje žáka.</span>
               </div>
             </>
+          ) : UKAZKY_PUSH[a.id] ? (
+            <div className="a2-karta" data-testid="a2-ck-push">
+              <b>Upozornění do telefonu</b>
+              {UKAZKY_PUSH[a.id].map((u) => <div key={u.titulek} className="a2-push"><span className="a2-radek a2-mezi" style={{ flexWrap: "nowrap", alignItems: "baseline" }}><b>{u.titulek}</b><span className="a2-s" style={{ flex: "none" }}>{u.kdy}</span></span><span>{u.text}</span></div>)}
+              <span className="a2-s">Čísla a téma jsou ukázkové, appka doplní skutečné.</span>
+            </div>
           ) : <div className="a2-karta"><b>Upozornění do telefonu</b><span className="a2-s">{a.komu === "zak" ? "Krátký text s výzvou k tréninku. Po klepnutí se otevře trénink." : "Přijde na zařízení, která máš zapnutá v Systému."}</span></div>}
         </div>
 
