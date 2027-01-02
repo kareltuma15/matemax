@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Stranka, { ChybaMigrace } from "@/components/admin2/Stranka";
 import Schranka, { type PolozkaKarty } from "@/components/admin2/Schranka";
-import { Info, Prazdne } from "@/components/admin2/Prvky";
+import { Prazdne, zaku } from "@/components/admin2/Prvky";
 import { nactiZaklad } from "@/lib/admin2/stranka";
 import { bezMigrace } from "@/lib/admin2/data";
 import { zobraz } from "@/lib/admin2/sdileni";
@@ -14,22 +14,25 @@ import { Legenda, SloupceDnu } from "@/components/admin2/Grafy";
 import TabulkaRazeni from "@/components/admin2/TabulkaRazeni";
 import RadaDlazdic from "@/components/admin2/RadaDlazdic";
 import { prehledZprav } from "@/lib/admin2/zpravy-prehled";
+import { CoKdyChodi } from "@/components/admin2/CoKdy";
+import { nactiCoKdy, nactiOdhlaseni } from "@/lib/admin2/co-kdy";
+import { zpravaPodleSablony } from "@/lib/admin2/automaticke-zpravy";
 
 /**
  * Zprávy (fáze B2, ZP-01 až ZP-08, ZP-13): Schránka, odeslané zprávy se stavy a šablony s dopadem. Odeslané a Šablony ve stylu
  * Wixu (mockup 8. 12. 2026): dlaždice 30 dní proti předchozím 30, zprávy po dnech, tabulky k řazení.
- * Stará sekce E-maily (náhledy šablon, denní běh nanečisto) zůstává dostupná odkazem.
+ * Co kdy chodí (návrh schválený 1. 1. 2027): kdo co dostane a proč, další dny, všechny automatické zprávy; nahradilo starou stránku E-maily.
  */
 export const metadata = { title: "Zprávy · MateMax Admin" };
 type SP = Promise<Record<string, string | string[] | undefined>>;
 
-const TABY = [["schranka", "Schránka"], ["odeslane", "Odeslané"], ["sablony", "Šablony a dopad"]] as const;
+const TABY = [["kdy", "Co kdy chodí"], ["schranka", "Schránka"], ["odeslane", "Odeslané"], ["sablony", "Dopad"]] as const;
 const FILTRY_ODESLANE = [["vse", "Vše"], ["zak", "Žákům"], ["rodic", "Rodičům"], ["push", "Push"], ["problemy", "Problémy"]] as const;
 
 export default async function Zpravy({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const demo = sp.demo === "1";
-  const tab = TABY.some(([k]) => k === sp.tab) ? (sp.tab as string) : "schranka";
+  const tab = TABY.some(([k]) => k === sp.tab) ? (sp.tab as string) : sp.druh || sp.stav ? "schranka" : "kdy"; // upozornění v telefonu vedou rovnou do Schránky
   const z = await bezMigrace(() => nactiZaklad(demo));
   if (!z) return <Stranka sekce="zpravy" titulek="Zprávy" demo={demo}><ChybaMigrace /></Stranka>;
 
@@ -54,7 +57,7 @@ export default async function Zpravy({ searchParams }: { searchParams: SP }) {
   try {
     const [schranka, zz] = await Promise.all([
       nactiSchranku(z.k, { stav: "vse" }),
-      tab === "schranka" ? Promise.resolve({ zpravy: [] as Zprava[], stavy: new Map<string, StavRadek[]>() }) : nactiZpravy(z.k, { od: isoPred(61) }),
+      tab === "schranka" || tab === "kdy" ? Promise.resolve({ zpravy: [] as Zprava[], stavy: new Map<string, StavRadek[]>() }) : nactiZpravy(z.k, { od: isoPred(61) }),
     ]);
     data = { schranka, ...zz };
   } catch (e) {
@@ -66,7 +69,7 @@ export default async function Zpravy({ searchParams }: { searchParams: SP }) {
   const dnes = pragueDateStr();
   const od30 = posunDen(dnes, -29);
   const zpravy = zpravy60.filter((m) => pragueDateStr(new Date(m.odeslano_at)) >= od30);
-  const prehled = tab === "schranka" ? null : prehledZprav(zpravy60, stavy, z.dny, dnes);
+  const prehled = tab === "schranka" || tab === "kdy" ? null : prehledZprav(zpravy60, stavy, z.dny, dnes);
   const dlazdiceZprav = prehled ? (
     <RadaDlazdic testid="a2-zp-dlazdice" dlazdice={prehled.dlazdice.map((d) => ({ ...d, text: d.format === "procenta" ? `${d.hodnota} %` : d.hodnota.toLocaleString("cs-CZ") }))} />
   ) : null;
@@ -74,7 +77,9 @@ export default async function Zpravy({ searchParams }: { searchParams: SP }) {
   let telo: React.ReactNode = null;
   {
 
-    if (tab === "schranka") {
+    if (tab === "kdy") {
+      telo = <CoKdyChodi d={await nactiCoKdy(z)} jmeno={jmeno} demo={demo} />;
+    } else if (tab === "schranka") {
       const stav = sp.stav === "vyrizeno" ? "vyrizeno" : "nove";
       const druh = typeof sp.druh === "string" && sp.druh in DRUHY_SCHRANKY ? sp.druh : null;
       const vybrane = schranka.filter((p) => p.stav === stav && (!druh || p.druh === druh));
@@ -94,7 +99,7 @@ export default async function Zpravy({ searchParams }: { searchParams: SP }) {
       telo = (
         <>
           <div className="a2-cipy" role="group" aria-label="Stav">
-            <Link className="a2-cip" aria-current={stav === "nove" ? "true" : undefined} href={odkaz({ stav: null, druh: null })}>Nové <b>{pocetNovych}</b></Link>
+            <Link className="a2-cip" aria-current={stav === "nove" ? "true" : undefined} href={odkaz({ tab: "schranka", stav: null, druh: null })}>Nové <b>{pocetNovych}</b></Link>
             <Link className="a2-cip" aria-current={stav === "vyrizeno" ? "true" : undefined} href={odkaz({ stav: "vyrizeno", druh: null })}>Vyřízené</Link>
             {(["odpoved", "zpetna_vazba", "chyba_ulohy"] as const).map((d) => <Link key={d} className="a2-cip" aria-current={druh === d ? "true" : undefined} href={odkaz({ druh: druh === d ? null : d })}>{DRUHY_SCHRANKY[d]} <b>{pocty(d)}</b></Link>)}
           </div>
@@ -106,12 +111,14 @@ export default async function Zpravy({ searchParams }: { searchParams: SP }) {
     } else if (tab === "odeslane") {
       const filtr = FILTRY_ODESLANE.some(([k]) => k === sp.filtr) ? (sp.filtr as string) : "vse";
       const bezTestu = sp.testy !== "1";
-      const vyber = zpravy.filter((m) => (!bezTestu || !m.testovaci) && (filtr === "vse" || (filtr === "push" ? m.kanal === "push" : filtr === "problemy" ? kroky(m, stavy.get(m.id) ?? []).problem : m.prijemce_typ === filtr && m.kanal === "email")));
+      const jen = typeof sp.sablona === "string" && sp.sablona ? sp.sablona.split(",") : null;
+      const vyber = zpravy.filter((m) => (!bezTestu || !m.testovaci) && (!jen || jen.includes(m.sablona)) && (filtr === "vse" || (filtr === "push" ? m.kanal === "push" : filtr === "problemy" ? kroky(m, stavy.get(m.id) ?? []).problem : m.prijemce_typ === filtr && m.kanal === "email")));
       const dor = dorucitelnost(zpravy);
       telo = (
         <>
           <div className="a2-cipy" role="group" aria-label="Filtr zpráv">
             {FILTRY_ODESLANE.map(([k, n]) => <Link key={k} className="a2-cip" aria-current={filtr === k ? "true" : undefined} href={odkaz({ filtr: k === "vse" ? null : k })}>{n}{k === "problemy" ? <b>{zpravy.filter((m) => kroky(m, stavy.get(m.id) ?? []).problem).length}</b> : null}</Link>)}
+            {jen && <Link className="a2-cip" aria-current="true" href={odkaz({ sablona: null })} data-testid="a2-jen-sablona">Jen {zpravaPodleSablony(jen[0])?.nazev ?? nazevSablony(jen[0])} ✕</Link>}
             <Link className="a2-cip" aria-pressed={!bezTestu} href={odkaz({ testy: bezTestu ? "1" : null })}>{bezTestu ? "Ukázat testovací" : "Skrýt testovací"}</Link>
           </div>
           {dlazdiceZprav}
@@ -123,7 +130,7 @@ export default async function Zpravy({ searchParams }: { searchParams: SP }) {
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             <section className="a2-sekce">
               <h2 className="a2-h2">Za 30 dní · {vyber.length}</h2>
-              {vyber.length === 0 ? <Prazdne titulek="Žádné zprávy.">Log zpráv běží od 27. 11. Starší e-maily jsou jen v sekci E-maily (starý vzhled).</Prazdne> : (
+              {vyber.length === 0 ? <Prazdne titulek="Žádné zprávy.">Log zpráv běží od 27. 11. Starší e-maily jsou na časové ose u žáka.</Prazdne> : (
                 <TabulkaRazeni popis="Odeslané zprávy" testid="a2-odeslane" minSirka={640} radky={vyber.slice(0, 300).map((m) => {
                   const kr = kroky(m, stavy.get(m.id) ?? []);
                   const posledni = (stavy.get(m.id) ?? []).at(-1);
@@ -153,13 +160,12 @@ export default async function Zpravy({ searchParams }: { searchParams: SP }) {
                 <span className="a2-s">Vráceno {dor.vraceno} · spam {dor.spam} · potlačeno {dor.potlaceno} · neodešlo {dor.selhalo} (z {dor.celkem} e-mailů)</span>
                 <span className="a2-s">Vrácená adresa a spam: appka tomu žákovi další připomínky neposílá.</span>
               </div>
-              <Link className="a2-btn a2-sek" href="/admin/emaily">Náhledy šablon a denní běh (starý vzhled)</Link>
             </section>
           </div>
         </>
       );
     } else {
-      const dopad = dopadSablon(zpravy, stavy, z.dny);
+      const dopad = dopadSablon(zpravy, stavy, z.dny), odhl = await nactiOdhlaseni(z.k);
       telo = (
         <>
           {dlazdiceZprav}
@@ -188,6 +194,7 @@ export default async function Zpravy({ searchParams }: { searchParams: SP }) {
               { klic: "odpovedi", nazev: "Odpovědi", cislo: true }, { klic: "problemy", nazev: "Problémy", cislo: true }, { klic: "trenovali", nazev: "Trénovali do 48 h", cislo: true }, { klic: "lide", nazev: "Žáci", cislo: true },
             ]} />
           )}
+          <div className="a2-karta" data-testid="a2-odhlaseni"><span className="a2-t">Odhlášení za 30 dní</span><span className="a2-s">Připomínky si odhlásilo {zaku(odhl.zaci)}{odhl.po ? `, nejčastěji po e-mailu „${odhl.po}“` : ""}. Přehled pro rodiče: {odhl.rodice}.</span></div>
           <Link className="a2-btn a2-akc" href="/admin/novy/zpravy/hromadne" style={{ alignSelf: "flex-start" }}>Hromadné odeslání</Link>
         </>
       );
@@ -197,7 +204,7 @@ export default async function Zpravy({ searchParams }: { searchParams: SP }) {
   return (
     <Stranka sekce="zpravy" titulek="Zprávy" demo={demo}>
       <nav className="a2-zalozky" aria-label="Části Zpráv">
-        {TABY.map(([k, n]) => <Link key={k} href={odkaz({ tab: k === "schranka" ? null : k, stav: null, druh: null, filtr: null })} aria-current={tab === k ? "page" : undefined} data-testid={`a2-tab-${k}`}>{n}{k === "schranka" && pocetNovych ? ` (${pocetNovych})` : ""}</Link>)}
+        {TABY.map(([k, n]) => <Link key={k} href={odkaz({ tab: k === "kdy" ? null : k, stav: null, druh: null, filtr: null, sablona: null })} aria-current={tab === k ? "page" : undefined} data-testid={`a2-tab-${k}`}>{n}{k === "schranka" && pocetNovych ? ` (${pocetNovych})` : ""}</Link>)}
       </nav>
       {chybi ? <Prazdne titulek="Chybí migrace pro Zprávy.">V Supabase → SQL Editor spusť supabase/migrations/20261128_admin_b1.sql. Do té doby můžeš zapnout demo data.</Prazdne> : telo}
     </Stranka>

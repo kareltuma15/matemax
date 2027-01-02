@@ -140,6 +140,6 @@ export async function nactiFeed(zaci: Zak[], jm: (id: string) => string, demo: b
   }
   for (const p of prihl.data ?? []) out.push({ cas: p.enrolled_at as string, typ: "test", titulek: "Přihláška na online test", text: (p.osloveni as string | null) ?? (ids.has(p.user_id as string) ? jm(p.user_id as string) : ""), href: "/admin/novy/testy" });
   for (const s of odev.data ?? []) out.push({ cas: s.submitted_at as string, typ: "test", titulek: "Odevzdaný arch z online testu", text: `${((s.arch_soubory as unknown[] | null) ?? []).length} souborů`, href: "/admin/novy/testy" });
-  for (const z of zpr.data ?? []) out.push({ cas: z.created_at as string, typ: "zprava", titulek: "Nová zpráva", text: z.stav === "nove" ? "nepřečtená" : "", href: "/admin/novy/zpravy" });
+  for (const z of zpr.data ?? []) out.push({ cas: z.created_at as string, typ: "zprava", titulek: "Nová zpráva", text: z.stav === "nove" ? "nepřečtená" : "", href: "/admin/novy/zpravy?tab=schranka" });
   return out.sort((a, b) => b.cas.localeCompare(a.cas)).slice(0, limit);
 }

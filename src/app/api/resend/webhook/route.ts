@@ -82,7 +82,7 @@ async function prijataOdpoved(d: Data): Promise<void> {
     zprava_id: zprava?.id ?? null, zdroj_id: d.email_id, detail: { prilohy: (e?.attachments ?? []).length },
   }]);
   if (vl.chyba) throw new Error(vl.chyba);
-  if (vl.vlozeno) await upozorniAdmina("odpoved", "Nová odpověď na e-mail", "Někdo odpověděl na e-mail z MateMaxu.", "/admin/novy/zpravy");
+  if (vl.vlozeno) await upozorniAdmina("odpoved", "Nová odpověď na e-mail", "Někdo odpověděl na e-mail z MateMaxu.", "/admin/novy/zpravy?tab=schranka");
   if (zprava) await zapisStav({ zpravaId: zprava.id }, "odpovezeno", new Date().toISOString());
   // Kopie Karlovi, ať se nic neztratí (přeposlání přes Resend, beze změny obsahu)
   await resend.emails.receiving.forward({ emailId: d.email_id, to: KOPIE_ODPOVEDI, from: "MateMax odpovědi <noreply@matematika-snadno.cz>" }).catch(() => {});

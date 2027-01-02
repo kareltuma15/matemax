@@ -23,7 +23,7 @@ export const nactiUpozorneni = cache(async (k: Kontext, zaci: Zak[], ps: ReturnT
   const kdo = (id: string | null) => { const x = id ? zaci.find((z) => z.id === id) : undefined; return x ? { jmeno: zobraz(x, k.sdileni, ps).jmeno, href: `/admin/novy/zaci/${x.id}` } : null; };
 
   if (k.demo || !supabaseAdmin) {
-    for (const p of demoZpravy().schranka.filter((x) => x.stav === "nove")) out.push({ id: `s${p.id}`, typ: "zprava", text: `${DRUHY_SCHRANKY[p.druh]} ve Schránce`, href: "/admin/novy/zpravy", cas: p.created_at });
+    for (const p of demoZpravy().schranka.filter((x) => x.stav === "nove")) out.push({ id: `s${p.id}`, typ: "zprava", text: `${DRUHY_SCHRANKY[p.druh]} ve Schránce`, href: "/admin/novy/zpravy?tab=schranka", cas: p.created_at });
     out.push({ id: "demo-platba", typ: "platba", text: "Nová platba Premium (99 Kč)", href: "/admin/novy/zaci?segment=premium", cas: new Date(ted - 30 * H).toISOString() });
     precteno = new Date(ted - 20 * H).toISOString();
   } else {
@@ -37,7 +37,7 @@ export const nactiUpozorneni = cache(async (k: Kontext, zaci: Zak[], ps: ReturnT
       tichy(db.from("webhooky").select("id, zdroj, typ, prijato_at").eq("stav", "chyba").gte("prijato_at", od).order("prijato_at", { ascending: false }).limit(10)),
       tichy(db.from("admin_nastaveni").select("hodnota").eq("klic", "upozorneni_precteno").limit(1)),
     ]);
-    for (const p of schranka as { id: number; druh: keyof typeof DRUHY_SCHRANKY; created_at: string }[]) out.push({ id: `s${p.id}`, typ: "zprava", text: `${DRUHY_SCHRANKY[p.druh] ?? "Zpráva"} ve Schránce`, href: "/admin/novy/zpravy", cas: p.created_at });
+    for (const p of schranka as { id: number; druh: keyof typeof DRUHY_SCHRANKY; created_at: string }[]) out.push({ id: `s${p.id}`, typ: "zprava", text: `${DRUHY_SCHRANKY[p.druh] ?? "Zpráva"} ve Schránce`, href: "/admin/novy/zpravy?tab=schranka", cas: p.created_at });
     for (const p of platby as { id: number; user_id: string | null; event_name: string; properties: Record<string, unknown> | null; created_at: string }[]) {
       const castka = Number(p.properties?.castka ?? 0) / 100;
       const z = kdo(p.user_id);

@@ -4,6 +4,7 @@
  * Kontakt z Wixu přijde ve fázi D. Testy nanečisto z Vyhodnocení (vysledky_testy).
  */
 import { supabaseAdmin } from "@/lib/supabase-admin";
+import { normalizujFrekvenci } from "@/lib/report-frekvence";
 import type { Kontext } from "./data";
 import type { Zak } from "./typy";
 
@@ -32,7 +33,7 @@ export async function nactiRodice(k: Kontext, zaci: Zak[]): Promise<Rodic[]> {
     if (!pocitane.has(o.child_user_id)) continue;
     const email = o.parent_email.toLowerCase();
     const f = frekvence.get(email);
-    const r = m.get(email) ?? { email, deti: [], overeno: false, od: o.created_at, report: f === "vypnuto" ? "vypnuto" : f === "mesicne" ? "mesicne" : f === "tydne" || !f ? "tydne" : "neznamo" } as Rodic;
+    const r = m.get(email) ?? { email, deti: [], overeno: false, od: o.created_at, report: ({ weekly: "tydne", monthly: "mesicne", vypnuto: "vypnuto" } as const)[normalizujFrekvenci(f)] } as Rodic;
     if (!r.deti.includes(o.child_user_id)) r.deti.push(o.child_user_id);
     r.overeno = r.overeno || !!o.verified;
     if (o.created_at < r.od) r.od = o.created_at;

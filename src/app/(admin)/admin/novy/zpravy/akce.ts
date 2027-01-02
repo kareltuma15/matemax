@@ -13,6 +13,7 @@ import { esc, sestavHtml, sestavText, type ObsahEmailu } from "@/lib/emaily/sabl
 import { adresaOdpovedi, posliResend } from "@/lib/zpravy-log";
 import { NAZVY, obsahEmailu, type EmailZaka } from "@/lib/emaily/katalog";
 import { posliEmailZakovi } from "@/lib/emaily/odeslat";
+import { nahledZpravy } from "@/lib/emaily/nahledy";
 import { pragueDateStr } from "@/lib/date";
 import { vylouceniZLogu } from "@/lib/admin2/zpravy";
 
@@ -57,6 +58,17 @@ export async function polozkaNaUkol(id: number): Promise<void> {
   await db().from("schranka").update({ stav: "vyrizeno", vyrizeno_at: new Date().toISOString() }).eq("id", id);
   await zapisAudit({ adminId: admin.id, akce: "ukol_zmenen", cilUserId: (p.user_id as string | null) ?? null, detail: { akce: "ze_schranky", id } });
   refresh();
+}
+
+/** Zkušební podoba automatického e-mailu z detailu zprávy: vždy jen na adresu admina, i při zapnutém ostrém režimu. */
+export async function posliZkusebni(id: string, trida: 5 | 9): Promise<{ ok: boolean; zprava: string }> {
+  const admin = await vyzadujAdmina();
+  if (await jeE2e()) return { ok: true, zprava: "Testovací režim: nic se neposlalo." };
+  const n = nahledZpravy(id, trida === 5 ? 5 : 9);
+  if (!n || !admin.email) throw new Error("Tahle zpráva nemá e-mailovou podobu.");
+  const r = await posliResend({ from: "MateMax Admin (TEST) <noreply@matematika-snadno.cz>", to: admin.email, subject: `TEST: ${n.predmet}`, html: n.html, text: n.text, tags: [{ name: "email", value: "admin_test" }] }, { sablona: "admin_test", prijemceTyp: "admin", testovaci: true });
+  await zapisAudit({ adminId: admin.id, akce: "email_odeslan_rucne", detail: { sablona: id, rezim: "test" } });
+  return { ok: r.ok, zprava: r.ok ? "Zkušební e-mail je na cestě k tobě." : "Zkušební e-mail se nepodařilo odeslat." };
 }
 
 // ── Hromadné odeslání (ZP-12) ──

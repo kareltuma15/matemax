@@ -407,3 +407,36 @@ a.a2-krok:hover { border-color: var(--a-akcent); }
 .a2-akce-tl { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; }
 .a2-volby { display: grid; gap: 1px; background: var(--a-linka); border: 1px solid var(--a-linka); border-radius: 12px; overflow: hidden; } .a2-volby button { font: inherit; font-size: 14px; font-weight: 600; text-align: left; border: 0; background: var(--a-plocha); color: var(--a-text); padding: 11px 14px; min-height: 44px; cursor: pointer; } .a2-volby button:hover { background: var(--a-bg); } .a2-volby button[aria-pressed="true"] { background: var(--a-akcent-slaby); color: var(--a-akcent); } .a2-volby button:focus-visible { outline: 2px solid var(--a-akcent); outline-offset: -2px; }
 .a2-uzke { max-width: 720px; display: flex; flex-direction: column; gap: 14px; }
+
+/* Zprávy → Co kdy chodí, detail zprávy, příští e-mail žáka a Dnes samo (návrh schválený 1. 1. 2027) */
+.a2-stitek.modra { background: color-mix(in srgb, var(--a-modra) 14%, var(--a-plocha)); color: var(--a-modra); }
+.a2-ck-odkaz, .a2-ck-jmena a, .a2-ck-dalsi > summary b { color: var(--a-modra) !important; font-weight: 700; }
+.a2-ck-radek { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--a-linka); }
+.a2-ck-radek .a2-s { display: block; } .a2-ck-radek b { overflow-wrap: anywhere; }
+.a2-ck-radek b a, .a2-ck-den .co b a, .a2-ck-cesta b a { display: inline-block; padding: 3px 0; } .a2-ck-radek a.a2-stitek { color: var(--a-akcent); min-height: 32px; white-space: normal; text-align: right; max-width: 150px; }
+.a2-ck-dalsi > summary, .a2-ck-skupina > summary { cursor: pointer; list-style: none; min-height: 40px; display: flex; flex-wrap: wrap; gap: 0 5px; align-items: center; font-size: 13.5px; color: var(--a-tlum); }
+.a2-ck-dalsi > summary::-webkit-details-marker, .a2-ck-skupina > summary::-webkit-details-marker { display: none; }
+.a2-ck-skupina { border-top: 1px solid var(--a-linka); } .a2-ck-skupina > summary { flex-wrap: nowrap; justify-content: space-between; color: var(--a-text); font-size: 14px; }
+.a2-ck-jmena { display: flex; flex-wrap: wrap; gap: 2px 12px; padding: 0 0 10px; font-size: 13.5px; color: var(--a-tlum); } .a2-ck-jmena a { padding: 4px 0; }
+.a2-ck-den { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-top: 1px solid var(--a-linka); } .a2-h3 + .a2-ck-den { border-top: 0; }
+.a2-ck-den .kdy b { display: block; font-size: 16px; } .a2-ck-den .co { display: flex; flex-direction: column; gap: 8px; } .a2-ck-den .co > span > .a2-s { display: block; } .a2-ck-den .co .a2-stitek { margin-top: 4px; }
+.a2-ck-cesta { list-style: none; margin: 6px 0 0; padding: 0; } .a2-ck-cesta li { display: grid; grid-template-columns: 46px 16px minmax(0, 1fr); gap: 10px; padding-bottom: 14px; position: relative; } .a2-ck-cesta li:last-child { padding-bottom: 0; }
+.a2-ck-cesta .kdy { text-align: right; font-size: 13.5px; line-height: 1.25; } .a2-ck-cesta .kdy small { display: block; color: var(--a-tlum); font-size: 12px; } .a2-ck-cesta .a2-s { display: block; }
+.a2-ck-cesta i { width: 16px; height: 16px; border-radius: 50%; border: 3px solid var(--a-akcent); background: var(--a-plocha); position: relative; z-index: 1; margin-top: 3px; } .a2-ck-cesta li.nic i { border-color: var(--a-slaby); }
+.a2-ck-cesta li:not(:last-child)::after { content: ""; position: absolute; left: 63px; top: 10px; bottom: -6px; width: 2px; background: var(--a-linka); }
+.a2-ck-tab { display: flex; flex-direction: column; } .a2-ck-tab .hl { display: none; }
+.a2-ck-tab > a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 10px; padding: 10px 0; border-top: 1px solid var(--a-linka); font-size: 14px; } .a2-ck-tab > a > span:first-child { grid-column: 2; grid-row: 1; } .a2-ck-tab > a > b { grid-column: 1; grid-row: 1; font-size: 15px; } .a2-ck-tab > a > .kdy, .a2-ck-tab > a > .a2-s { grid-column: 1 / -1; }
+.a2-ck-tab > a:hover b { color: var(--a-akcent); }
+@media (min-width: 900px) {
+  .a2-ck-tab > a, .a2-ck-tab .hl { display: grid; grid-template-columns: 62px minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 1.5fr); gap: 14px; align-items: baseline; padding: 10px 8px; }
+  .a2-ck-tab .hl { font-size: 12.5px; font-weight: 700; color: var(--a-tlum); }
+  .a2-ck-tab > a > span:first-child, .a2-ck-tab > a > b, .a2-ck-tab > a > .kdy, .a2-ck-tab > a > .a2-s { grid-column: auto; grid-row: auto; }
+  .a2-ck-tab > a:hover { background: var(--a-bg); }
+}
+.a2-ck-tab > a:focus-visible, .a2-ck-samo:focus-visible { outline: 2px solid var(--a-akcent); outline-offset: -2px; }
+.a2-ck-pristi { border: 2px solid var(--a-akcent); }
+.a2-ck-samo { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: 44px; padding: 6px 0; border-top: 1px solid var(--a-linka); font-size: 14.5px; } .a2-ck-samo .a2-s { display: block; } .a2-ck-samo[data-stav="chyba"] > span:nth-child(2) { color: var(--a-spatne); font-weight: 700; } .a2-ck-samo[data-stav="chyba"] .a2-s { font-weight: 500; }
+.a2-ck-detail { display: flex; flex-direction: column; gap: 14px; } @media (min-width: 1024px) { .a2-ck-detail { display: grid; grid-template-columns: minmax(0, 620px) minmax(0, 420px); align-items: start; gap: 20px; } }
+.a2-ck-nahled { width: 100%; border: 1px solid var(--a-linka); border-radius: 12px; background: #fff; pointer-events: none; color-scheme: light; }
+.a2-ck-pravidlo { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); font-size: 14px; } .a2-ck-pravidlo dt, .a2-ck-pravidlo dd { margin: 0; padding: 9px 0; border-top: 1px solid var(--a-linka); } .a2-ck-pravidlo dt { font-weight: 700; padding-right: 14px; } .a2-ck-pravidlo dd { text-align: right; } .a2-ck-pravidlo dt:first-of-type, .a2-ck-pravidlo dd:first-of-type { border-top: 0; }
+.a2-ck-cisla { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 10px; } .a2-ck-cisla > div { display: flex; flex-direction: column-reverse; } .a2-ck-cisla dt { font-size: 12.5px; color: var(--a-tlum); } .a2-ck-cisla dd { margin: 0; font-size: 20px; font-weight: 900; }
