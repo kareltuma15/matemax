@@ -5,14 +5,14 @@ import Link from "next/link";
 import type { Session } from "@supabase/supabase-js";
 import HeaderClient from "@/components/HeaderClient";
 import BottomNav from "@/components/BottomNav";
-import PushSubscribeNudge from "@/components/PushSubscribeNudge";
+import NabidkaUpozorneni from "@/components/NabidkaUpozorneni";
 import { HexIkona, HlavickaZnacky } from "@/components/HexIkona";
 import { supabase } from "@/lib/supabase";
 import { reportDbError } from "@/lib/db-error";
 import { usePremium } from "@/lib/premium";
 import { navrhJmena, vokativ } from "@/lib/vokativ";
 import { OtazkaNaJmeno, UpravaJmena } from "@/components/JmenoZaka";
-import { hotovoUloh, nactiRozdelanou } from "@/lib/diag-rozdelana";
+import { MINUT_CASTI, nactiStavDiag, ULOH_V_CASTI } from "@/lib/diag-rozdelana";
 import { getDaysUntilCermat } from "@/lib/cermat-date";
 import { urovenZXP, dalsiVelkaOdmena } from "@/lib/urovne";
 import { krystaly } from "@/lib/sbirka";
@@ -27,6 +27,7 @@ import { predstahniUlohy } from "@/lib/ulohy-tridy";
 import { dnesniTrenink, type DnesniTrenink } from "@/lib/dnesni-trenink";
 import { nactiOdkaz, nactiPlan, jeSplneny, oznacSplneny, polozkyPlanu, type PlanPoTestu } from "@/lib/plan-po-testu";
 import { odmenaZaDoporuceni, zkontrolujUroven } from "@/lib/sbirka-trenink";
+import UlohaDneKarta from "@/components/uloha-dne/UlohaDneKarta";
 import BossKarta from "@/components/hexik/BossKarta";
 import HexikUvod from "@/components/hexik/HexikUvod";
 import HexikRadi from "@/components/hexik/HexikRadi";
@@ -133,7 +134,8 @@ export default function Domov({ session, trida, xp, streak, diagDone }: Props) {
   const meta = (session.user.user_metadata ?? {}) as Record<string, string>;
   const [noveJmeno, setNoveJmeno] = useState<string | null>(null); // právě změněné (účet v session se obnoví až po chvíli)
   const [upravaJmena, setUpravaJmena] = useState(false);
-  const [diagHotovo, setDiagHotovo] = useState(0); // kolik úloh rozdělané diagnostiky už je hotových
+  const [diagHotovo, setDiagHotovo] = useState(0); // kolik úloh rozdělané části diagnostiky už je hotových
+  const [druhaCast, setDruhaCast] = useState(false); // první část diagnostiky hotová, druhá čeká
   const jmeno = noveJmeno || meta.first_name || (meta.full_name ?? meta.name ?? "").split(" ")[0] || emailNaJmeno(session.user.email ?? "");
   const dni = trida === 5 ? dnyDo(TERMIN_5) : getDaysUntilCermat();
   const uroven = urovenZXP(xp);
@@ -190,8 +192,9 @@ export default function Domov({ session, trida, xp, streak, diagDone }: Props) {
   useEffect(() => {
     function nacti() {
       setDiagHotova((d) => d || localStorage.getItem("matemax-diag-done") === "1");
-      const rozdelana = nactiRozdelanou(trida);
-      setDiagHotovo(rozdelana ? hotovoUloh(rozdelana) : 0);
+      const diag = nactiStavDiag(trida);
+      setDiagHotovo(diag.hotovo);
+      setDruhaCast(diag.cast === 2 && !diag.vse);
       setTrenink(dnesniTrenink(trida, isPremium));
       setVyvoj(nactiVyvoj(trida));
       setTyden(tentoTyden());
@@ -351,10 +354,8 @@ export default function Domov({ session, trida, xp, streak, diagDone }: Props) {
                 <h2 className="text-[21px] lg:text-[26px] font-extrabold leading-tight" style={{ color: "#0D1B3E" }}>{diagHotovo > 0 ? "Dokonči diagnostiku" : "Vstupní diagnostika"}</h2>
                 <p className="text-sm lg:text-base" style={{ color: "#5F6982" }}>
                   {diagHotovo > 0
-                    ? `Hotovo máš ${diagHotovo} z 16. Pokračuješ další úlohou, nic se neztratilo.`
-                    : g5
-                    ? "Dvě úlohy z každého z osmi okruhů, asi 25 minut. Podle nich ti ukážeme, čím začít."
-                    : "Dva příklady z každého tématu, asi 25 minut. Zjistí, kde máš mezery, a podle toho ti appka vybere trénink."}
+                    ? `Hotovo máš ${diagHotovo} z ${ULOH_V_CASTI}. Pokračuješ další úlohou, nic se neztratilo.`
+                    : `První 4 témata, ${ULOH_V_CASTI} úloh, asi ${MINUT_CASTI} minut. Hned potom ti podle nich připravíme trénink, zbytek doděláš jindy.`}
                 </p>
                 <div className="flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-5">
                   <Link href="/diagnostika" data-testid={g5 ? "diagnostika-5-odkaz" : "diagnostika-odkaz"} className={hlavniTlacitko} style={{ background: "#F5A623", color: "#0D1B3E" }}>
@@ -391,6 +392,9 @@ export default function Domov({ session, trida, xp, streak, diagDone }: Props) {
               </div>
             </div>
           ) : null}
+
+          {/* Úloha dne hned pod hlavní akcí (Karel 1. 1. 2027). Nováček má nejdřív jen diagnostiku. */}
+          {nacteno && planNacten && !novacek && <UlohaDneKarta trida={trida} />}
 
           {/* Mapa všech témat s postupem a zámky (Karel 21. 11.: varianta B – Premium vidět hned, ne až dole).
               Telefon: dlaždice 3 vedle sebe, počítač: karty s pruhem postupu. */}
@@ -447,6 +451,18 @@ export default function Domov({ session, trida, xp, streak, diagDone }: Props) {
             <div className="lg:hidden" data-testid="domov-pro-rodice">
               <ProRodice trida={trida} kompaktni />
             </div>
+          )}
+
+          {/* Druhá část diagnostiky: malá nabídka, dokud ji žák neudělá */}
+          {nacteno && planNacten && !novacek && druhaCast && (
+            <Link href="/diagnostika" className="mm-karta mm-klik p-4 flex items-center gap-3" data-testid="domov-druha-cast">
+              <span className="text-2xl" aria-hidden>🧭</span>
+              <span className="flex-1 min-w-0">
+                <b className="block" style={{ color: "#0D1B3E" }}>{diagHotovo > 0 ? "Dokonči druhou část diagnostiky" : "Druhá část diagnostiky"}</b>
+                <span className="block text-sm" style={{ color: "#5F6982" }}>{diagHotovo > 0 ? `Hotovo máš ${diagHotovo} z ${ULOH_V_CASTI} úloh.` : `Zbývající 4 témata, asi ${MINUT_CASTI} minut.`}</span>
+              </span>
+              <span className="mm-sipka text-2xl" style={{ color: "#4741B8" }} aria-hidden>›</span>
+            </Link>
           )}
 
           {/* Mise a Boss vedle sebe (na telefonu zůstávají dole, jako dřív) */}
@@ -543,7 +559,7 @@ export default function Domov({ session, trida, xp, streak, diagDone }: Props) {
             </div>
           )}
 
-          <div className="order-2 lg:order-none empty:hidden"><PushSubscribeNudge streak={streak} userId={session.user.id} /></div>
+          <div className="order-2 lg:order-none empty:hidden"><NabidkaUpozorneni trida={trida} kde="domov" /></div>
         </div>
       </main>
       <BottomNav />

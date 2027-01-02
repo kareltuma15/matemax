@@ -60,6 +60,6 @@ export async function POST(req: NextRequest) {
   const meta = (user.user_metadata ?? {}) as Record<string, unknown>;
   const jmenoZaka = (typeof meta.first_name === "string" && meta.first_name) || (typeof meta.full_name === "string" && meta.full_name.split(" ")[0]) || null; // jméno se ptá až uvítání po registraci
   const tridaZaka = meta.trida === 5 || meta.trida === "5" ? 5 : 9;
-  await upozorniAdmina("novy_zak", jmenoZaka ? `Nový žák: ${jmenoZaka} (${tridaZaka}. tř.)` : `Nový žák (${tridaZaka}. tř.)`, `Registrace právě teď${odkud ? ` · odkud: ${String(odkud).slice(0, 60)}` : ""}.`, `/admin/novy/zaci/${user.id}`);
+  await upozorniAdmina("novy_zak", jmenoZaka ? `Nový žák: ${jmenoZaka} (${tridaZaka}. tř.)` : `Nový žák (${tridaZaka}. tř.)`, `Registrace právě teď${odkud ? ` · odkud: ${String(odkud).slice(0, 60)}` : ""}.`, `/admin/novy/zaci/${user.id}`, `Nový žák, ${tridaZaka}. třída`);
   return NextResponse.json({ ok: true, ...vysledek });
 }

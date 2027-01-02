@@ -45,7 +45,7 @@ export default function StreakMilestoneModal({ streak, xpBonus, onClose }: Props
       >
         <p className="text-7xl mb-4 leading-none">{cfg.emoji}</p>
         <p className="text-3xl font-black mb-1" style={{ color: cfg.color }}>
-          {streak} dní streak!
+          {streak} dní v řadě!
         </p>
         <p className="text-base font-bold text-slate-700 mb-2">{cfg.headline}</p>
         <p className="text-sm text-slate-500 mb-5 leading-relaxed">

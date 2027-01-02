@@ -470,6 +470,8 @@ export interface SbirkaStav {
   odznaky?: Record<string, number>;
   /** Den, kdy žák naposledy dostal krystaly za rozehřívačku (lib/rozehrivacka.ts). */
   rozehrato?: string;
+  /** Úloha dne (lib/uloha-dne.ts): dokončené dny (posledních 21) a pondělí týdnů, za které už je otevřená truhla. */
+  ulohaDne?: { dny: string[]; truhly: string[] };
   /** Příklady, které žák pokazil a později vyřešil správně. */
   napraveno?: number;
   /** Vybavení Hexíkova pokojíčku z Obchůdku (lib/vybaveni.ts): koupené věci a co stojí na kterém místě. */
@@ -805,6 +807,10 @@ export function slucSbirku(a: SbirkaStav, b: SbirkaStav): SbirkaStav {
     tydny5: [...new Set([...(a.tydny5 ?? []), ...(b.tydny5 ?? [])])].sort(),
     maxSerieDni: Math.max(a.maxSerieDni ?? 0, b.maxSerieDni ?? 0),
     ...(a.rozehrato || b.rozehrato ? { rozehrato: pozdeji(a.rozehrato ?? null, b.rozehrato ?? null)! } : {}),
+    ...(a.ulohaDne || b.ulohaDne ? { ulohaDne: {
+      dny: [...new Set([...(a.ulohaDne?.dny ?? []), ...(b.ulohaDne?.dny ?? [])])].sort().slice(-21),
+      truhly: [...new Set([...(a.ulohaDne?.truhly ?? []), ...(b.ulohaDne?.truhly ?? [])])].sort().slice(-10),
+    } } : {}),
     ...(a.advent || b.advent ? { advent: slucAdvent(a.advent, b.advent) } : {}),
     ...(a.vybaveni || b.vybaveni ? { vybaveni: { mam: [...new Set([...(a.vybaveni?.mam ?? []), ...(b.vybaveni?.mam ?? [])])], nasazeno: { ...(a.vybaveni?.nasazeno ?? {}), ...(b.vybaveni?.nasazeno ?? {}), ...(novejsi.vybaveni?.nasazeno ?? {}) } } } : {}),
     t: Math.max(a.t, b.t),

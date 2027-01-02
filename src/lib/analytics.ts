@@ -36,7 +36,7 @@ export async function trackEvent(
  * Použití herní funkce (admin → Analytika → Zapojení): jednou za den a funkci na zařízení,
  * ať se v tabulce nehromadí stovky řádků za každé klepnutí. Jen přihlášený žák.
  */
-export type Funkce = "truhla" | "satnik" | "obchudek" | "boss" | "mise" | "pokojicek" | "sady" | "kalendar";
+export type Funkce = "truhla" | "satnik" | "obchudek" | "boss" | "mise" | "pokojicek" | "sady" | "kalendar" | "uloha_dne";
 export function merFunkci(f: Funkce): void {
   if (!supabase || typeof window === "undefined") return;
   try {

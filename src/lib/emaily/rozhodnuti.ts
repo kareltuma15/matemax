@@ -73,30 +73,41 @@ export function serie(treninky: string[]): number {
   return n;
 }
 
-export function coPoslat(v: VstupRozhodnuti): EmailZaka | null {
+/** Proč žák dnes něco dostane, nebo nedostane. Klíč slouží k seskupení v adminu, text je pro Karla. */
+export type KlicDuvodu = "posle" | "odhlaseno" | "testovaci" | "nepotvrzeno" | "sezona" | "dnes_uz" | "strop" | "trenoval" | "pauza" | "uz_prislo" | "ticho" | "ceka";
+export interface Rozhodnuti { posle: EmailZaka | null; klic: KlicDuvodu; duvod: string }
+
+const dni = (n: number) => `${n} ${n === 1 ? "den" : n >= 2 && n <= 4 ? "dny" : "dní"}`;
+
+/** Jediné místo s pravidly připomínek: podle něj se v 16:00 posílá i kreslí přehled v adminu (Zprávy → Co kdy chodí). */
+export function rozhodni(v: VstupRozhodnuti): Rozhodnuti {
   const { stav, dnes } = v;
-  if (stav.odhlaseno || v.testovaci || !v.emailPotvrzen) return null;
-  if (v.registrace < ZACATEK_SEZONY) return null;
+  const ne = (klic: KlicDuvodu, duvod: string): Rozhodnuti => ({ posle: null, klic, duvod });
+  const ano = (posle: EmailZaka, duvod: string): Rozhodnuti => ({ posle, klic: "posle", duvod });
+  if (v.testovaci) return ne("testovaci", "testovací účet");
+  if (stav.odhlaseno) return ne("odhlaseno", "připomínky má odhlášené");
+  if (!v.emailPotvrzen) return ne("nepotvrzeno", "e-mail ještě není potvrzený");
+  if (v.registrace < ZACATEK_SEZONY) return ne("sezona", "účet z minulé sezóny");
 
   const tyden = Date.parse(v.ted) - 7 * 86400000;
   const nedavne = (stav.historie ?? []).filter((t) => Date.parse(t) > tyden);
   // Nikdy dva e-maily za jeden den (ani adventní)
-  if (nedavne.some((t) => Date.parse(t) > Date.parse(v.ted) - 20 * 3600000)) return null;
+  if (nedavne.some((t) => Date.parse(t) > Date.parse(v.ted) - 20 * 3600000)) return ne("dnes_uz", "jedna připomínka už přišla");
 
   const dny = [...new Set(v.treninky)].sort();
   const posledni = dny[dny.length - 1];
   const odeslanoDen = (id: EmailZaka) => stav.odeslano?.[id]?.slice(0, 10) ?? null;
 
   // Adventní kalendář: jednorázová novinka, má přednost a nepodléhá týdennímu stropu
-  if (dnes === ADVENT_DEN && !odeslanoDen("advent") && posledni && rozdilDni(posledni, dnes) <= 30) return "advent";
+  if (dnes === ADVENT_DEN && !odeslanoDen("advent") && posledni && rozdilDni(posledni, dnes) <= 30) return ano("advent", "adventní kalendář začíná");
 
   // 100 dní do přijímaček: jednorázově, stejně jako advent má přednost a nepodléhá týdennímu stropu
   if (dnes === STO_DNI[v.trida] && !odeslanoDen("sto_dni") && (posledni || v.diagnostika)) {
     const usnul = odeslanoDen("spi");
-    if (!usnul || (posledni && posledni >= usnul)) return "sto_dni";
+    if (!usnul || (posledni && posledni >= usnul)) return ano("sto_dni", "do přijímaček zbývá 100 dní");
   }
 
-  if (nedavne.length >= MAX_ZA_TYDEN) return null;
+  if (nedavne.length >= MAX_ZA_TYDEN) return ne("strop", "tento týden už přišly 2 připomínky");
 
   // Plán z testu nanečisto: v den, kdy výsledek dorazí (nebo do tří dnů, když ten den něco jiného odešlo či žák trénoval).
   // Jednou za test: opakovaně poslaný výsledek téhož testu další e-mail nespustí.
@@ -104,24 +115,31 @@ export function coPoslat(v: VstupRozhodnuti): EmailZaka | null {
   if (pt && pt.test >= PLAN_TEST_OD && !pt.zacal && posledni !== dnes) {
     const odPrichodu = rozdilDni(pt.prislo, dnes);
     const uzOdeslano = odeslanoDen("plan_test");
-    if (odPrichodu >= 0 && odPrichodu <= 3 && rozdilDni(pt.test, dnes) <= 21 && (!uzOdeslano || uzOdeslano < pt.test)) return "plan_test";
+    if (odPrichodu >= 0 && odPrichodu <= 3 && rozdilDni(pt.test, dnes) <= 21 && (!uzOdeslano || uzOdeslano < pt.test)) return ano("plan_test", "dorazil výsledek testu nanečisto");
   }
 
   if (!posledni) {
     if (v.diagnostika) {
       const poDiag = rozdilDni(v.diagnostika, dnes);
-      if (poDiag >= 1 && poDiag <= 7 && !odeslanoDen("plan")) return "plan";
-      return null;
+      if (odeslanoDen("plan")) return ne("uz_prislo", "e-mail o plánu už přišel, trénink zatím žádný");
+      if (poDiag >= 1 && poDiag <= 7) return ano("plan", `${dni(poDiag)} po diagnostice, zatím bez tréninku`);
+      return poDiag < 1 ? ne("ceka", "diagnostika je z dneška") : ne("ticho", "od diagnostiky uběhl víc než týden");
     }
     const poRegistraci = rozdilDni(v.registrace, dnes);
-    if (poRegistraci >= 3 && poRegistraci <= 7 && !odeslanoDen("nezacal")) return "nezacal";
-    return null;
+    if (odeslanoDen("nezacal")) return ne("uz_prislo", "e-mail o prvním příkladu už přišel, trénink zatím žádný");
+    if (poRegistraci >= 3 && poRegistraci <= 7) return ano("nezacal", `${dni(poRegistraci)} po registraci, zatím bez tréninku i diagnostiky`);
+    return poRegistraci < 3 ? ne("ceka", "účet je nový, první připomínka je až třetí den") : ne("ticho", "od registrace uběhl víc než týden");
   }
 
-  if (posledni >= dnes) return null;
+  if (posledni >= dnes) return ne("trenoval", "ten den už trénink byl");
   const pauza = rozdilDni(posledni, dnes);
   const poPauze = (id: EmailZaka) => { const d = odeslanoDen(id); return !!d && d > posledni; };
-  if (pauza >= 7 && pauza <= 13 && !poPauze("spi")) return "spi";
-  if (pauza >= 3 && pauza <= 6 && !poPauze("styska") && !poPauze("spi")) return "styska";
-  return null;
+  if (pauza < 3) return ne("pauza", "pauza kratší než 3 dny");
+  if (pauza > 13) return ne("ticho", "pauza delší než 13 dní, píše se až po návratu");
+  if (poPauze("spi")) return ne("ticho", "Hexík usnul, čeká se na návrat");
+  if (pauza >= 7) return ano("spi", `${dni(pauza)} bez tréninku`);
+  if (poPauze("styska")) return ne("uz_prislo", "za tuhle pauzu už e-mail přišel");
+  return ano("styska", `${dni(pauza)} bez tréninku`);
 }
+
+export const coPoslat = (v: VstupRozhodnuti): EmailZaka | null => rozhodni(v).posle;

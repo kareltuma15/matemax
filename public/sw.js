@@ -77,8 +77,9 @@ self.addEventListener("push", (e) => {
     self.registration.showNotification(data.title, {
       body: data.body,
       icon: "/api/icon?size=192",
-      badge: "/api/icon?size=96",
-      tag: "matemax-reminder",
+      badge: "/api/icon?size=96&znacka=1",
+      // Žákům stačí poslední připomínka (stejná značka), v adminu má každé upozornění svou, aby se nepřepisovala
+      tag: data.tag || "matemax-reminder",
       data: { url: data.url, z: data.z },
     }).then(() => nahlasStav(data.z, "zobrazeno"))
   );

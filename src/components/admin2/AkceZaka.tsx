@@ -14,8 +14,8 @@ import type { DalsiKrok } from "@/lib/admin2/dalsi-krok";
 type Okno = null | "email" | "premium" | "poznamka" | "ucet" | "smazat";
 const SABLONY: [EmailZaka, string][] = [["nezacal", "Připomínka: ještě nezačal"], ["plan", "Plán po diagnostice"], ["styska", "Stýská se mi (3 dny)"], ["spi", "Poslední připomínka"], ["uvitani", "Uvítání"]];
 
-export default function AkceZaka({ id, jmeno, trida, premium, premiumDo, naostro, testovaci, deaktivovan, zebricekSkryty, prezdivka, demo, otevrit, krok }: {
-  id: string; jmeno: string; trida: 5 | 9; premium: string; premiumDo: string | null; naostro: boolean; testovaci: boolean; deaktivovan: boolean; zebricekSkryty: boolean; prezdivka: string; demo: boolean; otevrit?: Okno; krok: DalsiKrok | null;
+export default function AkceZaka({ id, jmeno, trida, premium, premiumDo, naostro, testovaci, deaktivovan, prezdivka, demo, otevrit, krok }: {
+  id: string; jmeno: string; trida: 5 | 9; premium: string; premiumDo: string | null; naostro: boolean; testovaci: boolean; deaktivovan: boolean; prezdivka: string; demo: boolean; otevrit?: Okno; krok: DalsiKrok | null;
 }) {
   const toast = useToast();
   const router = useRouter();
@@ -100,10 +100,9 @@ export default function AkceZaka({ id, jmeno, trida, premium, premiumDo, naostro
           <button type="button" className="a2-btn a2-sek" onClick={() => setOkno("poznamka")}>Přidat poznámku nebo úkol</button>
           <div className="a2-radek"><span className="a2-s" style={{ flex: 1 }}>Třída: {trida}.</span><button type="button" className="a2-btn a2-sek a2-male" disabled={pending} onClick={() => proved(() => A.zmenTridu(id, trida === 5 ? 9 : 5), `Změněno na ${trida === 5 ? 9 : 5}. třídu`, () => A.zmenTridu(id, trida))}>Změnit na {trida === 5 ? 9 : 5}. třídu</button></div>
           <form className="a2-radek" onSubmit={(e) => { e.preventDefault(); proved(() => A.zmenPrezdivku(id, prez), "Přezdívka změněna"); }}>
-            <label className="a2-pole" style={{ flex: 1 }}>Přezdívka v žebříčku<input type="text" id="karta-prezdivka" value={prez} onChange={(e) => setPrez(e.target.value)} maxLength={20} /></label>
+            <label className="a2-pole" style={{ flex: 1 }}>Přezdívka<input type="text" id="karta-prezdivka" value={prez} onChange={(e) => setPrez(e.target.value)} maxLength={20} /></label>
             <button type="submit" className="a2-btn a2-sek a2-male" style={{ alignSelf: "flex-end" }} disabled={pending}>Uložit</button>
           </form>
-          <div className="a2-radek"><span className="a2-s" style={{ flex: 1 }}>Žebříček výzvy: {zebricekSkryty ? "skrytý ostatním" : "viditelný"}</span><button type="button" className="a2-btn a2-sek a2-male" disabled={pending} onClick={() => proved(() => A.skrytZebricek(id, !zebricekSkryty), zebricekSkryty ? "Zase v žebříčku" : "Žebříček: skryto", () => A.skrytZebricek(id, zebricekSkryty))}>{zebricekSkryty ? "Vrátit do žebříčku" : "Vyřadit ze žebříčku"}</button></div>
           <div className="a2-radek"><span className="a2-s" style={{ flex: 1 }}>Diagnostika</span><button type="button" className="a2-btn a2-sek a2-male" disabled={pending} onClick={() => proved(() => A.resetDiagnostiky(id), "Diagnostika resetována")}>Reset diagnostiky</button></div>
           <div className="a2-radek"><span className="a2-s" style={{ flex: 1 }}>Testovací účet se nikde nepočítá</span><button type="button" className="a2-btn a2-sek a2-male" disabled={pending} onClick={() => proved(() => A.oznacTestovaci(id, !testovaci), testovaci ? "Už není testovací" : "Účet je testovací", () => A.oznacTestovaci(id, testovaci))}>{testovaci ? "Zrušit testovací" : "Označit jako testovací"}</button></div>
           <div className="a2-radek"><span className="a2-s" style={{ flex: 1 }}>Odkaz na nové heslo (odejde žákovi)</span>{resetPotvrd

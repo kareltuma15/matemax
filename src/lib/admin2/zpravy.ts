@@ -12,6 +12,7 @@ import { pragueDateStr } from "@/lib/date";
 import type { Kontext } from "./data";
 import type { Zak } from "./typy";
 import { denZ, posunDen, type DnyAktivity } from "./metriky";
+import { zpravaPodleSablony } from "./automaticke-zpravy";
 
 export interface Zprava {
   id: string; kanal: "email" | "push" | "vzkaz"; sablona: string; predmet: string | null; prijemce_typ: "zak" | "rodic" | "admin" | "jiny";
@@ -26,10 +27,14 @@ export interface Polozka {
 const NAZVY_DALSI: Record<string, string> = {
   report: "Týdenní přehled rodičům", sto_dni_rodic: "Zbývá 100 dní (rodiči)", premium: "Vítejte v Premium", obnoveni: "Doklad za další měsíc", nakup_admin: "Nový nákup (Karlovi)", platba: "Platba se nepovedla", platba_dotaz: "Dotaz na nedokončenou platbu", pozvanka: "Pozvánka rodiče",
   vysledek_testu: "Výsledek testu nanečisto", online_test_prihlaska: "Test: přihláška potvrzena", online_test_24h: "Test: zítra začínáme",
+  online_test_papir_prihlaska: "Online test: přihláška potvrzena", online_test_papir_den: "Online test: dnes píšeme", smazani_upozorneni: "Účet bude smazán", vlastni_admin: "Vlastní e-mail z adminu", admin_tyden: "Týdenní report analytiky (tobě)",
   online_test_1h: "Test: za hodinu", online_test_arch: "Test: arch přijat", admin_test: "Test z adminu",
-  push_pripominka: "Push: připomínka", push_serie: "Push: série", push_rucni: "Push: ruční", odpoved_admin: "Odpověď z adminu", vlastni: "Vlastní e-mail",
+  push_pripominka: "Push: připomínka", push_serie: "Push: série", push_uloha: "Push: Úloha dne", push_test: "Push: online test otevřený", push_rucni: "Push: ruční", odpoved_admin: "Odpověď z adminu", vlastni: "Vlastní e-mail",
 };
 export function nazevSablony(s: string): string {
+  // Stejné názvy jako v seznamu automatických zpráv (Co kdy chodí); u push zůstává, o jaký text šlo
+  const a = zpravaPodleSablony(s);
+  if (a?.kanal === "email") return s === "sto_dni_rodic" ? "Zbývá 100 dní (rodiči)" : a.nazev;
   return (NAZVY_EMAILU as Record<string, string>)[s] ?? NAZVY_DALSI[s] ?? s;
 }
 export const nazevStavu = (s: string) => STAVY[s]?.nazev ?? s;

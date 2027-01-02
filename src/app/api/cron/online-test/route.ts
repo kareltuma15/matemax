@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { behCronu } from "@/lib/system-log";
+import { posliPushTestu } from "@/lib/push-zakum-server";
 import { dohledejNeodeslane, hlidejZadani, odesliCekajici, posliPripominkyDne, smazOdeslaneArchy, stahniChybejiciDefinice } from "@/lib/online-test-papir-server";
 
 /**
@@ -19,9 +20,10 @@ async function prace() {
   const dohledano = await zkus(dohledejNeodeslane(), { odeslano: 0, bezFotek: 0, chyby: 0 });
   const vysledky = await odesliCekajici();
   const pripominky = await posliPripominkyDne();
+  const push = await zkus(posliPushTestu(), 0); // „Test je otevřený“ do telefonu přihlášeným
   const chybiZadani = await zkus(hlidejZadani(), 0);
   const archy = await smazOdeslaneArchy();
-  return { ok: true, definice, vysledky, pripominky, chybiZadani, dohledano, archy, chybyHlidani };
+  return { ok: true, definice, vysledky, pripominky, push, chybiZadani, dohledano, archy, chybyHlidani };
 }
 
 /** Do přehledu běhů (Systém → Zdraví) se zapíše jen běh, který něco udělal nebo selhal, ne 288 prázdných běhů denně. */
@@ -29,7 +31,7 @@ async function handler() {
   let vysledek: Awaited<ReturnType<typeof prace>> | null = null;
   let chyba: unknown = null;
   try { vysledek = await prace(); } catch (e) { chyba = e; }
-  const neco = !vysledek || vysledek.definice.stazeno + vysledek.definice.chyby + vysledek.vysledky.odeslano + vysledek.vysledky.ceka + vysledek.vysledky.chyba + vysledek.pripominky.odeslano + vysledek.chybiZadani + vysledek.dohledano.odeslano + vysledek.dohledano.chyby + vysledek.chybyHlidani.length + vysledek.archy.smazano + vysledek.archy.chyby > 0;
+  const neco = !vysledek || vysledek.definice.stazeno + vysledek.definice.chyby + vysledek.vysledky.odeslano + vysledek.vysledky.ceka + vysledek.vysledky.chyba + vysledek.pripominky.odeslano + vysledek.push + vysledek.chybiZadani + vysledek.dohledano.odeslano + vysledek.dohledano.chyby + vysledek.chybyHlidani.length + vysledek.archy.smazano + vysledek.archy.chyby > 0;
   if (!neco) return NextResponse.json(vysledek);
   return behCronu("online-test", async () => {
     if (chyba) throw chyba;

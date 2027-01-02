@@ -10,6 +10,7 @@ import type { Zak } from "./typy";
 import type { Kontext } from "./data";
 import { demoData } from "./demo";
 import { nazevPlatby } from "./nakupy";
+import { nazevDiagUdalosti } from "@/lib/diag-rozdelana";
 import { nazevKoupe } from "./nedokoncene";
 import type { CoPlati } from "@/lib/platba-zahajena";
 
@@ -70,8 +71,9 @@ export async function nactiOsu(z: Zak, k: Kontext): Promise<DataOsy> {
           break;
         }
         case "training_completed": if (!maProc(cas)) polozky.push({ cas, typ: "trenink", text: `Trénink: ${pr.total ?? "?"} příkladů, ${pr.correct ?? "?"} správně` }); break;
-        case "diagnostic_completed": polozky.push({ cas, typ: "trenink", text: "Diagnostika hotová" }); break;
+        case "diagnostic_completed": polozky.push({ cas, typ: "trenink", text: nazevDiagUdalosti(pr) }); break;
         case "mock_test_started": polozky.push({ cas, typ: "trenink", text: "Test na 10 minut začatý" }); break;
+        case "daily_task_completed": polozky.push({ cas, typ: "trenink", text: `Úloha dne (${tema(String(pr.tema ?? ""))}): ${pr.spravne ? "správně" : "špatně"}` }); break;
         case "warmup_completed": polozky.push({ cas, typ: "trenink", text: `Rozehřívačka (${tema(String(pr.tema ?? ""))}): ${pr.spravne ?? "?"} z ${pr.celkem ?? "?"} správně` }); break;
         case "mock_test_completed": polozky.push({ cas, typ: "trenink", text: `${pr.druh === "rychly" ? "Test na 10 minut hotový" : "Cvičný test hotový"}${pr.body !== undefined ? `: ${pr.body} bodů` : ""}` }); break;
         case "feature_used": polozky.push({ cas, typ: "trenink", text: `Hexík: ${NAZEV_FUNKCE[pr.f as string] ?? pr.f}` }); break;

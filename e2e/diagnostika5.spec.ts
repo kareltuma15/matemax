@@ -46,8 +46,11 @@ async function answer(page: Page, tema: string, level: 1 | 2 | 3, correct: boole
     await page.getByRole("button", { name: /Pokračovat/ }).last().click();
     return;
   }
-  await page.getByPlaceholder("Tvoje odpověď").fill(correct ? q.odpoved : "123456789");
-  await page.getByRole("button", { name: "Zkontrolovat", exact: true }).click();
+  // Karta si pole po zobrazení jednou vyčistí; když robot píše ve stejné chvíli, vyplní ho znovu
+  await expect(async () => {
+    await page.getByPlaceholder("Tvoje odpověď").fill(correct ? q.odpoved : "123456789");
+    await page.getByRole("button", { name: "Zkontrolovat", exact: true }).click({ timeout: 1500 });
+  }).toPass();
   await page.getByRole("button", { name: /Další příklad/ }).click();
 }
 
@@ -58,13 +61,14 @@ async function run(page: Page, decide: (tema: string, faze: 1 | 2) => boolean) {
     (window as unknown as { __MATEMAX_FREE_MARKERS?: boolean }).__MATEMAX_FREE_MARKERS = true;
   });
   await page.goto("/diagnostika");
-  await expect(page.getByTestId("diagnostika-5")).toBeVisible();
+  await page.getByTestId("diag-start").click();
   for (const tema of TEMATA_ORDER_5) {
+    if (tema === TEMATA_ORDER_5[4]) await page.getByTestId("diag-zacit-druhou").click();
     const prvni = decide(tema, 1);
     await answer(page, tema, 2, prvni);
     await answer(page, tema, prvni ? 3 : 1, decide(tema, 2));
   }
-  await expect(page.getByTestId("diagnostika-5-vysledky")).toBeVisible();
+  await expect(page.getByTestId("diagnostika-vysledky")).toHaveAttribute("data-cast", "obe");
   await expect.poll(() => page.evaluate(() => localStorage.getItem("matemax-diag-done"))).toBe("1");
   const raw = await page.evaluate(() => localStorage.getItem("matemax-diag-results"));
   return JSON.parse(raw ?? "{}") as Record<string, { correct: number; total: number }>;
@@ -97,7 +101,13 @@ test("diagnostika 5. třídy: výsledky se přidají k výsledkům 9. třídy a 
 test("diagnostika 5. třídy: po dokončení se při návratu ukážou výsledky a jde je opakovat", async ({ page }) => {
   await run(page, () => true);
   await page.goto("/diagnostika");
-  await expect(page.getByTestId("diagnostika-5-vysledky")).toBeVisible();
+  await expect(page.getByTestId("diagnostika-vysledky")).toHaveAttribute("data-cast", "obe");
   await page.getByRole("button", { name: /Opakovat diagnostiku/ }).click();
-  await expect(page.getByTestId("diagnostika-5")).toBeVisible();
+  await expect(page.getByTestId("diagnostika")).toHaveAttribute("data-tema", "p5_pocitani");
+  // Staré výsledky zůstanou, dokud téma neudělá znovu, a po návratu pokračuje v opakování
+  await answer(page, "p5_pocitani", 2, false);
+  await answer(page, "p5_pocitani", 1, false);
+  await page.reload();
+  await expect(page.getByTestId("diagnostika")).toHaveAttribute("data-tema", "p5_jednotky");
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("matemax-diag-results")!).p5_pocitani.correct)).toBe(3);
 });

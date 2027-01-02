@@ -165,7 +165,7 @@ async function upozorniJednou(klicUpozorneni: string, titulek: string, text: str
   const { error: e } = await supabaseAdmin.from("admin_nastaveni")
     .upsert({ klic: "online_test_hlidani", hodnota: { poslano: [...poslano, klicUpozorneni].slice(-100) }, upraveno_at: new Date().toISOString() });
   if (e) throw new Error(e.message);
-  await upozorniAdmina("online_test", titulek, text, url);
+  await upozorniAdmina("online_test", titulek, text, url, titulek); // titulky hlídání jsou bez jmen
   return true;
 }
 

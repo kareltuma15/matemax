@@ -367,7 +367,7 @@ export async function spocitejAnalytiku(f: FiltryAnalytiky) {
   };
   const zapCur = zapoj(denVCur, vCur), zapPrev = zapoj(denVPrev, vPrev);
   const aktCurSet = trenovaliV(denVCur);
-  const FUNKCE: [string, string][] = [["mise", "Denní mise"], ["truhla", "Truhly"], ["satnik", "Šatník Hexíka"], ["obchudek", "Obchůdek"], ["boss", "Boss týdne"], ["pokojicek", "Pokojíček"], ["sady", "Sady"], ["kalendar", "Adventní kalendář"]];
+  const FUNKCE: [string, string][] = [["uloha_dne", "Úloha dne"], ["mise", "Denní mise"], ["truhla", "Truhly"], ["satnik", "Šatník Hexíka"], ["obchudek", "Obchůdek"], ["boss", "Boss týdne"], ["pokojicek", "Pokojíček"], ["sady", "Sady"], ["kalendar", "Adventní kalendář"]];
   const funkceUziti = FUNKCE.map(([k, nazev]) => {
     const uz = new Set(ev.filter((e) => e.event_name === "feature_used" && s(e.properties?.f) === k && e.user_id && aktCurSet.has(e.user_id) && vCur(cas(e))).map((e) => e.user_id!));
     return { k, nazev, zaku: uz.size, podil: aktCurSet.size ? Math.round((uz.size / aktCurSet.size) * 100) : 0 };

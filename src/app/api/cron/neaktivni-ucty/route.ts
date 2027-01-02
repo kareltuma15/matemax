@@ -2,8 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { behCronu } from "@/lib/system-log";
 import { posliResend, adresaOdpovedi } from "@/lib/zpravy-log";
-import { sestavHtml, sestavText, APP_URL, type ObsahEmailu } from "@/lib/emaily/sablona";
-import { neaktivniUcty, NEAKTIVNI_LET, UPOZORNIT_DNI_PREDEM, type AktivitaUctu } from "@/lib/ochrana";
+import { sestavHtml, sestavText } from "@/lib/emaily/sablona";
+import { emailUpozorneni } from "@/lib/emaily/smazani";
+import { neaktivniUcty, type AktivitaUctu } from "@/lib/ochrana";
 import { smazUcetKompletne } from "@/lib/smazani-uctu";
 import { pragueDateStr } from "@/lib/date";
 import { jeAdminEmail } from "@/lib/admin-auth";
@@ -16,19 +17,6 @@ import { jeAdminEmail } from "@/lib/admin-auth";
  */
 export const maxDuration = 300;
 const OD = "Hexík z MateMaxu <noreply@matematika-snadno.cz>";
-
-function emailUpozorneni(): ObsahEmailu {
-  return {
-    predmet: "Tvůj účet v MateMaxu bude smazán",
-    pre: `Do MateMaxu ses nepřihlásil(a) skoro ${NEAKTIVNI_LET} roky.`,
-    nadpis: "Chceš si účet nechat?",
-    odstavce: [
-      `Do MateMaxu ses nepřihlásil(a) skoro ${NEAKTIVNI_LET} roky. Údaje o účtech, které nikdo nepoužívá, mažeme, proto tvůj účet i s pokrokem za ${UPOZORNIT_DNI_PREDEM} dní smažeme.`,
-      "Jestli si ho chceš nechat, stačí se do MateMaxu přihlásit. Pak se nic nesmaže.",
-    ],
-    tlacitko: { text: "Přihlásit se", href: `${APP_URL}/prihlaseni` },
-  };
-}
 
 async function handler() {
   if (!supabaseAdmin) return NextResponse.json({ error: "Chybí service role" }, { status: 500 });

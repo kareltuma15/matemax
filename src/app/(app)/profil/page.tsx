@@ -31,7 +31,6 @@ import PozadiZive from "@/components/hexik/PozadiZive";
 import DomovHexika from "@/components/hexik/DomovHexika";
 import { useSbirka } from "@/lib/use-sbirka";
 import { nasazena, etapaHexika, slotyHexika, krystaly, ETAPY_HEXIKA } from "@/lib/sbirka";
-import { chybaPrezdivky, vychoziPrezdivka } from "@/lib/prezdivka";
 import SoukromiUctu from "@/components/SoukromiUctu";
 import SmazatUcet from "@/components/SmazatUcet";
 
@@ -238,8 +237,6 @@ export default function ProfilPage() {
   const [showPersonaForm, setShowPersonaForm] = useState(false);
   const [firstNameInput, setFirstNameInput] = useState("");
   const [lastNameInput, setLastNameInput]   = useState("");
-  // Přezdívka v žebříčku týdenní výzvy (ostatní žáci nevidí jméno, SY-13)
-  const [prezdivkaInput, setPrezdivkaInput] = useState("");
   const [selectedEmoji, setSelectedEmoji]   = useState("");
   const [personaSaving, setPersonaSaving]   = useState(false);
   const [personaMsg, setPersonaMsg]         = useState<{ ok: boolean; text: string } | null>(null);
@@ -297,7 +294,6 @@ export default function ProfilPage() {
         setLastNameInput(ln || fullName.split(" ").slice(1).join(" "));
         setSelectedEmoji(meta?.avatar_emoji ?? "");
         const uid = data.session?.user.id;
-        setPrezdivkaInput(meta?.prezdivka ?? (uid ? vychoziPrezdivka(uid) : ""));
         const cil = Number((data.session?.user.user_metadata as Record<string, unknown> | undefined)?.cil_body);
         if (cil > 0) setCilUctu(cil);
       });
@@ -446,9 +442,6 @@ export default function ProfilPage() {
   async function handleSavePersona(e: React.FormEvent) {
     e.preventDefault();
     if (!supabase) return;
-    const prezdivka = prezdivkaInput.trim().replace(/\s+/g, " ");
-    const chybaP = prezdivka ? chybaPrezdivky(prezdivka, [firstNameInput, lastNameInput]) : null;
-    if (chybaP) { setPersonaMsg({ ok: false, text: chybaP }); return; }
     setPersonaSaving(true);
     const fullName = `${firstNameInput.trim()} ${lastNameInput.trim()}`.trim();
     const { error } = await supabase.auth.updateUser({
@@ -457,7 +450,6 @@ export default function ProfilPage() {
         last_name: lastNameInput.trim() || null,
         full_name: fullName || null,
         avatar_emoji: selectedEmoji || null,
-        prezdivka: prezdivka || null,
       },
     });
     setPersonaSaving(false);
@@ -666,7 +658,7 @@ export default function ProfilPage() {
           <div className="flex-1 min-w-0">
             <p className="text-sm font-black" style={{ color: "#c2410c" }}>Dnes je den 2 — pokračuj!</p>
             <p className="text-xs text-orange-600 mt-0.5 leading-relaxed">
-              Včera jsi trénoval poprvé. Stačí 10 minut a streak začne hořet.
+              Včera jsi trénoval poprvé. Stačí 10 minut a začne ti série.
             </p>
           </div>
           <button
@@ -714,7 +706,7 @@ export default function ProfilPage() {
             <div className="grid grid-cols-3 gap-2">
               <div className="bg-white rounded-2xl border border-slate-200 p-3 text-center card-hover">
                 <p className="text-2xl font-black text-orange-500"><CountUp end={streak} /></p>
-                <p className="text-[10px] text-slate-400 mt-0.5 leading-tight">🔥 Streak<br />dní</p>
+                <p className="text-[10px] text-slate-400 mt-0.5 leading-tight">🔥 Dní<br />v řadě</p>
                 {freezeCount > 0 && (
                   <p className="text-[10px] font-semibold mt-0.5" style={{ color: "#0369a1" }}>🧊 ×{freezeCount}</p>
                 )}
@@ -992,7 +984,7 @@ export default function ProfilPage() {
             </div>
           </div>
 
-          {/* Přezdívka a avatar */}
+          {/* Jméno a avatar */}
           <div>
             <button
               type="button"
@@ -1055,21 +1047,6 @@ export default function ProfilPage() {
                       className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-indigo-400 transition-colors"
                     />
                   </div>
-                </div>
-
-                {/* Přezdívka v žebříčku */}
-                <div className="flex flex-col gap-1">
-                  <label htmlFor="profil-prezdivka" className="text-xs font-medium text-slate-500">Přezdívka v žebříčku výzvy</label>
-                  <input
-                    id="profil-prezdivka"
-                    type="text"
-                    value={prezdivkaInput}
-                    onChange={(e) => setPrezdivkaInput(e.target.value)}
-                    maxLength={20}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-indigo-400 transition-colors"
-                    data-testid="profil-prezdivka"
-                  />
-                  <span className="text-[11px] text-slate-400">Ostatní žáci uvidí jen přezdívku, nikdy tvoje jméno ani e-mail.</span>
                 </div>
 
                 {personaMsg && (

@@ -190,6 +190,13 @@ body {
 [data-theme="dark"] .tema-tint      { background: color-mix(in srgb, var(--tema-barva) 32%, var(--surface-0)); }
 [data-theme="dark"] .tema-tint-fill { fill: color-mix(in srgb, var(--tema-barva) 32%, var(--surface-0)); }
 [data-theme="dark"] .tema-text      { color: color-mix(in srgb, var(--tema-barva) 40%, #fff); }
+/* Karta s nebem nahoře (Úloha dne, úvod diagnostiky); v tmavém režimu noční nebe a světlé písmo */
+.mm-nebe { background: linear-gradient(180deg, #CFE9FA 0, #fff 110px); }
+[data-theme="dark"] .mm-nebe { background: linear-gradient(180deg, #23406B 0, var(--surface-0) 110px); }
+[data-theme="dark"] .mm-nebe [style*="rgb(62, 73, 103)"],
+[data-theme="dark"] .mm-nebe [style*="#3E4967"],
+[data-theme="dark"] .mm-nebe [style*="rgb(95, 105, 130)"],
+[data-theme="dark"] .mm-nebe [style*="#5F6982"] { color: #CBD5E1 !important; }
 [data-theme="dark"] .tema-tlacitko  { border-color: color-mix(in srgb, var(--tema-barva) 40%, #fff); color: color-mix(in srgb, var(--tema-barva) 40%, #fff); }
 
 /* ── Dark mode Tailwind overrides ──────────────────────────────
@@ -1350,7 +1357,7 @@ html[data-vzhled="lava"], .mm-swatch[data-vz="lava"] { --vz-pozadi: radial-gradi
 .platno-moznost[data-stav="ne"] { border-color: var(--pl-cervena); background: var(--pl-cervena-bg); opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .pl-objev, .pl-hop, .pl-kresli, .pl-jede { animation: none; } }
 
-/* Starý admin (/admin/testy, /admin/obsah, /admin/navstevnost, /admin/emaily…) je kreslený jen pro světlý vzhled:
+/* Starý admin (/admin/testy, /admin/obsah, /admin/navstevnost…) je kreslený jen pro světlý vzhled:
    bílé boxy s barvou písma z proměnných. V tmavém režimu appky by byl text bílý na bílém (Karel 1. 12. 2026),
    proto se uvnitř vrací světlé hodnoty proměnných. */
 .admin-svetle {
@@ -1406,3 +1413,9 @@ details[open] > summary .rychly-sipka { transform: rotate(180deg); }
 /* Čísla úloh a odpovědi v testech na čas: v tmavém režimu byl bílý text na bílém */
 [data-theme="dark"] .test-volba:not([data-vybrano]):not([data-stav="1"]):not([data-stav="2"]) { background: var(--surface-1) !important; border-color: #4A5A78 !important; color: #fff !important; }
 [data-theme="dark"] .test-volba[data-vybrano] { background: #5B55D6 !important; border-color: #A5A0F0 !important; color: #fff !important; }
+
+/* Appka na ploše iPhonu (schváleno 2. 1. 2027): obsah jde až pod hodiny a výřez displeje, proto dostane nahoře pruh.
+   V prohlížeči a na Androidu je horní okraj nula, takže se tam nic nemění. */
+body { padding-top: env(safe-area-inset-top, 0px); }
+body::before { content: ""; position: fixed; inset: 0 0 auto 0; height: env(safe-area-inset-top, 0px); background: #0D1B3E; z-index: 45; }
+body .sticky.top-0 { top: env(safe-area-inset-top, 0px); }

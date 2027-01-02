@@ -61,6 +61,9 @@ export async function POST(req: NextRequest) {
     vstup: b.vs === 1 ? true : undefined,
     prihlasen: b.pr === 1,
     zarizeni: /mobi|android|iphone/i.test(ua) ? "mobil" : "pocitac",
+    // otevřeno z plochy telefonu (ne v prohlížeči) a jaký telefon: rozhodnutí o obchodech s aplikacemi (Karel 2. 1. 2027)
+    plocha: b.pl === 1 ? true : undefined,
+    telefon: /iphone|ipad|ipod/i.test(ua) ? "ios" : /android/i.test(ua) ? "android" : undefined,
     v: denniOtisk(req),
   };
   const { error } = await supabaseAdmin.from("analytics_events").insert({ user_id: null, event_name: e, properties });

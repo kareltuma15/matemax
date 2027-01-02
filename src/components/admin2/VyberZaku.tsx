@@ -100,7 +100,7 @@ export default function VyberZaku({ zaci, naostro, exportHref, demo }: { zaci: K
           {rezim === "email" && (
             <form className="a2-sekce" onSubmit={(e) => { e.preventDefault(); start(async () => { try { const r = await posliSablonu(ids, sablona, potvrzeno); toast({ text: r.zprava }); setRezim(null); setPotvrzeno(false); } catch (er) { toast({ text: er instanceof Error ? er.message : "Chyba" }); } }); }}>
               <label className="a2-pole">Šablona<select id="hromadne-sablona" value={sablona} onChange={(e) => setSablona(e.target.value as EmailZaka)}>{SABLONY.map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></label>
-              <a className="a2-s" href={`/admin/emaily`} style={{ color: "var(--a-modra)" }}>Náhled šablon v sekci E-maily</a>
+              <a className="a2-s" href="/admin/novy/zpravy" style={{ color: "var(--a-modra)" }}>Podoby e-mailů ve Zprávách</a>
               {naostro ? (
                 <label className="a2-check"><input type="checkbox" checked={potvrzeno} onChange={(e) => setPotvrzeno(e.target.checked)} /><span><b>Ostrý režim:</b> odeslat {vybrane.size} {vybrane.size === 1 ? "žákovi" : "žákům"} (nejvýš 50, odhlášení se přeskočí). Nejde vzít zpět.</span></label>
               ) : <span className="a2-s">Testovací režim: přijde jedna ukázka na tvou adresu s „TEST“ v předmětu, žákům nic.</span>}
