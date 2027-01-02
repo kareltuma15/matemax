@@ -14,7 +14,7 @@ async function handler(nanecisto: boolean) {
     console.log(`[emaily-zakum] ${dnes} ${nanecisto ? "nanečisto" : "ostře"}: ${polozky.map((p) => `${p.posle}=${p.vysledek ?? "-"}`).join(", ") || "nikdo"}`);
     // Rodiče zvlášť: chyba u nich nesmí shodit výsledek běhu pro žáky
     const rodice = await stoDniRodicum(nanecisto).catch((e) => { console.error("[emaily-zakum] rodiče selhali:", e); return { posle: 0, vysledky: ["chyba"] }; });
-    return NextResponse.json({ ok: true, dnes, nanecisto, rodice, pocet: polozky.length, polozky: polozky.map((p) => ({ uid: p.uid, trida: p.trida, posle: p.posle, vysledek: p.vysledek })) });
+    return NextResponse.json({ ok: true, dnes, nanecisto, rodice, pocet: polozky.length, chyb: polozky.filter((p) => p.vysledek?.startsWith("chyba")).length, polozky: polozky.map((p) => ({ uid: p.uid, trida: p.trida, posle: p.posle, vysledek: p.vysledek })) });
   } catch (e) {
     console.error("[emaily-zakum] selhalo:", e);
     return NextResponse.json({ error: e instanceof Error ? e.message : String(e) }, { status: 500 });

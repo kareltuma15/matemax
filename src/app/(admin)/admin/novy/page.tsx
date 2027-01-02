@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import Stranka, { ChybaMigrace } from "@/components/admin2/Stranka";
 import { zaku } from "@/components/admin2/Prvky";
@@ -10,6 +11,8 @@ import { pragueDateStr } from "@/lib/date";
 import { nactiNakupy } from "@/lib/admin2/nakupy";
 import { nactiNedokoncene } from "@/lib/admin2/nedokoncene";
 import { Analytika, AktivitaFeed, CilKarta, Nakupy, NedokoncenePlatby, TedVAppce } from "@/components/admin2/Domu";
+import { nactiDnesSamo } from "@/lib/admin2/co-kdy";
+import { DnesSamoKarta } from "@/components/admin2/CoKdy";
 import { nactiAnalytiku, nactiFeed, obdobiZ, type ObdobiDomu } from "@/lib/admin2/domu";
 
 /**
@@ -43,6 +46,13 @@ async function online(demo: boolean, idsZaku: Set<string>): Promise<{ zaci: stri
   return { zaci, anonymne };
 }
 
+/** Co appka dnes dělá sama (návrh schválený 1. 1. 2027). Načítá se zvlášť, ať nezdržuje zbytek stránky. */
+async function DnesSamo({ demo }: { demo: boolean }) {
+  const z = await nactiZaklad(demo);
+  const d = await nactiDnesSamo(z).catch((e) => { console.error("[admin2] dnes samo", e); return null; });
+  return d && <DnesSamoKarta {...d} demo={demo} />;
+}
+
 export default async function Dnes({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const demo = sp.demo === "1";
@@ -71,6 +81,7 @@ export default async function Dnes({ searchParams }: { searchParams: SP }) {
             <Analytika obdobi={an} r={analytika.r} metriky={analytika.metriky} adresa={adresaAn} />
           </div>
           <div className="a2-sekce">
+            <Suspense fallback={<div className="a2-kostra" style={{ height: 190 }} />}><DnesSamo demo={demo} /></Suspense>
             {aktivni.length > 0 && (
               <Link href={"/admin/novy/plan"} className="a2-karta a2-odkazradek" data-testid="a2-na-co-se-podivat">
                 <span><b>Na co se podívat</b><span className="a2-s"> v Plánu</span></span><span className="a2-odz">{aktivni.length}</span>

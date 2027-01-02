@@ -1357,7 +1357,7 @@ html[data-vzhled="lava"], .mm-swatch[data-vz="lava"] { --vz-pozadi: radial-gradi
 .platno-moznost[data-stav="ne"] { border-color: var(--pl-cervena); background: var(--pl-cervena-bg); opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .pl-objev, .pl-hop, .pl-kresli, .pl-jede { animation: none; } }
 
-/* Starý admin (/admin/testy, /admin/obsah, /admin/navstevnost, /admin/emaily…) je kreslený jen pro světlý vzhled:
+/* Starý admin (/admin/testy, /admin/obsah, /admin/navstevnost…) je kreslený jen pro světlý vzhled:
    bílé boxy s barvou písma z proměnných. V tmavém režimu appky by byl text bílý na bílém (Karel 1. 12. 2026),
    proto se uvnitř vrací světlé hodnoty proměnných. */
 .admin-svetle {

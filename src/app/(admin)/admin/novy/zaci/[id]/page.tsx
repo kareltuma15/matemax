@@ -24,6 +24,8 @@ import { pragueDateStr } from "@/lib/date";
 import type { Zak } from "@/lib/admin2/typy";
 import { DRUHY_SCHRANKY, kroky as krokyZpravy, nazevSablony, nazevStavu, platbyZaka, zpravyZaka } from "@/lib/admin2/zpravy";
 import { kdy } from "@/lib/admin2/cas";
+import { pristiEmailZaka } from "@/lib/admin2/co-kdy";
+import { PristiEmailZaka } from "@/components/admin2/CoKdy";
 import { ZalozkaRodina, ZalozkaTesty, ZalozkaUceni } from "@/components/admin2/KartaUceni";
 import ZalozkaHexik from "@/components/admin2/ZalozkaHexik";
 import NeresitPlatbu from "@/components/admin2/NeresitPlatbu";
@@ -102,13 +104,13 @@ export default async function KartaZaka({ params, searchParams }: { params: P; s
       supabaseAdmin.from("admin_ukoly").select("id, nazev, popis, stav, termin").contains("zaci", [id]).neq("stav", "hotovo").limit(10).then((r) => r.data ?? []),
       supabaseAdmin.from("admin_poznamky").select("id, text, created_at").eq("user_id", id).order("created_at", { ascending: false }).limit(5).then((r) => r.data ?? []),
     ]);
-    const zebricekSkryty = !!appMeta.zebricek_skryty;
     const prezdivka = prezdivkaUctu(id, meta);
     const zacal = zak.dny_celkem > 0 || !!zak.diagnostika;
-    const [zpr, testy, platby, odhad, hexik, nedokoncene] = await Promise.all([
+    const [zpr, testy, platby, odhad, hexik, nedokoncene, pristi] = await Promise.all([
       zpravyZaka(z.k, id), nactiTesty(z.k, id), platbyZaka(z.k, id), zacal ? odhadZaka(z.k, zak) : null,
       rada === "hexik" ? nactiHexikZaka(z.k, id, vyber.trida, new Set(dnyZaka), dnes) : null,
       vyloucen ? [] : nactiNedokoncene(z.zaci, z.k, id),
+      rada === "zpravy" && !vyloucen ? pristiEmailZaka(z, vyber).catch((e) => { console.error("[admin2] příští e-mail", e); return null; }) : null,
     ]);
     const zaklad = `/admin/novy/zaci/${id}`;
     const temata = osa.temata.filter((t) => t.n > 0).map((t) => ({ nazev: t.nazev, pct: Math.round((t.ok / t.n) * 100), n: t.n }));
@@ -163,7 +165,7 @@ export default async function KartaZaka({ params, searchParams }: { params: P; s
               ))}
               <PruhPremium zak={vyber} platby={platby} videl={osa.premiumVidel ?? nedokoncene.find((n) => n.co !== "online_test")?.cas ?? null} />
               <p style={{ margin: 0, fontSize: 16, fontWeight: 600, lineHeight: 1.4 }} data-testid="a2-shrnuti">{vetaZaka(vyber, osa.nejslabsi?.nazev ?? null, dnes)}</p>
-              <AkceZaka id={id} jmeno={zz.jmeno} trida={vyber.trida} premium={vyber.premium} premiumDo={vyber.premium_do} naostro={z.nastaveni.emailyNaostro} testovaci={!!appMeta.testovaci} deaktivovan={deaktivovan} zebricekSkryty={zebricekSkryty} prezdivka={(meta.prezdivka as string) ?? ""} demo={z.k.demo} otevrit={sp.akce === "email" ? "email" : sp.akce === "premium" ? "premium" : undefined} krok={krok} />
+              <AkceZaka id={id} jmeno={zz.jmeno} trida={vyber.trida} premium={vyber.premium} premiumDo={vyber.premium_do} naostro={z.nastaveni.emailyNaostro} testovaci={!!appMeta.testovaci} deaktivovan={deaktivovan} prezdivka={(meta.prezdivka as string) ?? ""} demo={z.k.demo} otevrit={sp.akce === "email" ? "email" : sp.akce === "premium" ? "premium" : undefined} krok={krok} />
             </section>
             {!zacal ? <KamDosel kroky={aktivace} /> : (
               <>
@@ -188,11 +190,12 @@ export default async function KartaZaka({ params, searchParams }: { params: P; s
               <RadaTab klic="uceni" otevreno={rada === "uceni"} zaklad={zaklad} ikona="uceni" nazev="Učení podrobně" popis={u !== null ? `${u} % správně z ${vyber.odpovedi} odpovědí` : "Zatím žádné odpovědi"}><ZalozkaUceni k={z.k} zak={vyber} dny={z.dny} pseudonym={z.ps.get(id) ?? "Žák"} /></RadaTab>
               <RadaTab klic="zpravy" otevreno={rada === "zpravy"} zaklad={zaklad} ikona="zpravy" ton={noveOdZaka ? "pozor" : ""} nazev="Zprávy" popis={`${zpr.zpravy.length ? `${zpr.zpravy.length} ${zpr.zpravy.length === 1 ? "odeslaná" : zpr.zpravy.length < 5 ? "odeslané" : "odeslaných"}` : "Zatím žádná"}${noveOdZaka ? `, ${noveOdZaka} ${noveOdZaka === 1 ? "nová" : noveOdZaka < 5 ? "nové" : "nových"} od žáka` : ""}`}>
                 <div className="a2-sekce" data-testid="a2-zpravy-zaka">
+                  <PristiEmailZaka p={pristi} demo={demo} />
                   {zpr.chybi ? <Prazdne titulek="Chybí migrace pro Zprávy.">Spusť supabase/migrations/20261128_admin_b1.sql.</Prazdne> : (
                     <>
                       {zpr.schranka.length > 0 && (
                         <>
-                          <h2 className="a2-h3"><span>Od žáka</span><Link href="/admin/novy/zpravy">Schránka</Link></h2>
+                          <h2 className="a2-h3"><span>Od žáka</span><Link href="/admin/novy/zpravy?tab=schranka">Schránka</Link></h2>
                           {zpr.schranka.map((p) => <div key={p.id} className={`a2-karta${p.stav === "nove" ? " a2-nova" : ""}`}><div className="a2-radek a2-mezi"><b>{DRUHY_SCHRANKY[p.druh]}</b><span className="a2-s">{kdy(p.created_at)}{p.stav === "vyrizeno" ? " · vyřízeno" : ""}</span></div>{p.text && <div className="a2-bublina">{p.text}</div>}</div>)}
                         </>
                       )}
@@ -231,7 +234,7 @@ export default async function KartaZaka({ params, searchParams }: { params: P; s
                   {!z.k.sdileni && <><dt>E-mail</dt><dd>{zz.email}</dd></>}
                   <dt>Registrace</dt><dd>{cas(vyber.registrace)}, {zdroj}{vyber.odkud ? `, podle dotazníku ${vyber.odkud}` : ""}</dd>
                   <dt>Zařízení</dt><dd>{osa.zarizeni === "mobil" ? "mobil" : osa.zarizeni ? "počítač" : "neznámé"}</dd>
-                  <dt>Přezdívka</dt><dd>{prezdivka}{zebricekSkryty ? " (v žebříčku skrytá)" : ""}</dd>
+                  <dt>Přezdívka</dt><dd>{prezdivka}</dd>
                   <dt>Podmínky</dt><dd>{vyber.souhlas_podminky ? `souhlas ${new Date(vyber.souhlas_podminky).toLocaleDateString("cs-CZ")}` : "registrace před 27. 11. 2026, neevidováno"}</dd>
                   <dt>E-mail rodiče</dt><dd>{skryjEmail(vyber.rodic_email, z.k.sdileni) ?? "nemá"}</dd>
                 </dl>

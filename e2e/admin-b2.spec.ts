@@ -36,7 +36,7 @@ test.describe("nový admin, fáze B2 (demo data)", () => {
   });
 
   test("Schránka: nové položky, vyřízení, odpověď v testovacím režimu, odznak v navigaci", async ({ page }) => {
-    await page.goto("/admin/novy/zpravy");
+    await page.goto("/admin/novy/zpravy?tab=schranka");
     await expect(page.getByTestId("a2-schranka")).toBeVisible({ timeout: 30_000 });
     const pocet = await page.getByTestId("a2-polozka").count();
     expect(pocet).toBeGreaterThanOrEqual(3);
@@ -95,7 +95,7 @@ test.describe("nový admin, fáze B2 (demo data)", () => {
   for (const sirka of [320, 375]) {
     test(`mobil ${sirka} px: Zprávy, hromadné a kolečko bez přetečení`, async ({ page }) => {
       await page.setViewportSize({ width: sirka, height: 800 });
-      for (const url of ["/admin/novy/zpravy", "/admin/novy/zpravy?tab=odeslane", "/admin/novy/zpravy?tab=sablony", "/admin/novy/zpravy/hromadne?segment=netrenuji&sablona=styska", "/admin/novy/kolecko"]) {
+      for (const url of ["/admin/novy/zpravy", "/admin/novy/zpravy?tab=schranka", "/admin/novy/zpravy?tab=odeslane", "/admin/novy/zpravy?tab=sablony", "/admin/novy/zpravy/hromadne?segment=netrenuji&sablona=styska", "/admin/novy/kolecko"]) {
         await page.goto(url);
         await expect(page.getByTestId("admin2")).toBeVisible({ timeout: 30_000 });
         await bezPreteceni(page);

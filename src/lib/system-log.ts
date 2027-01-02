@@ -50,7 +50,7 @@ export async function behCronu(uloha: string, handler: () => Promise<Response>):
     let vysledek: unknown = null;
     try { vysledek = await res.clone().json(); } catch { vysledek = null; }
     const ok = res.ok && !(vysledek && typeof vysledek === "object" && "error" in (vysledek as object));
-    if (vysledek && JSON.stringify(vysledek).length > 2000) vysledek = { zkraceno: true };
+    if (vysledek && JSON.stringify(vysledek).length > 2000) vysledek = { zkraceno: true, ...Object.fromEntries(Object.entries(vysledek as object).filter(([, v]) => typeof v === "number")) }; // počty zůstanou, podle nich admin ukazuje, kolik toho odešlo
     await dokonci(ok, vysledek, ok ? undefined : `HTTP ${res.status}`);
     if (!ok) { await zapisChybu({ zdroj: "cron", zprava: `Cron ${uloha} skončil chybou (HTTP ${res.status})`, cesta: `/api/cron/${uloha}` }); await upozorniAdmina("cron", "Automatická úloha selhala", uloha, "/admin/novy/nastaveni/zdravi"); }
     return res;

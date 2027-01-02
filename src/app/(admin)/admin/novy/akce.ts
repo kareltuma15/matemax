@@ -266,18 +266,6 @@ export async function zmenTridu(userId: string, trida: 5 | 9): Promise<5 | 9> {
   return puvodni;
 }
 
-/** Žebříček (SY-13): skrýt žáka ostatním, nebo vrátit. */
-export async function skrytZebricek(userId: string, skryt: boolean): Promise<void> {
-  const admin = await vyzadujAdmina();
-  if (await jeE2e()) return undefined as never; // testy s demo daty nic nezapisují
-  kontrolaId(userId);
-  await db().from("weekly_leaderboard").update({ skryty: skryt }).eq("user_id", userId);
-  const { data } = await db().auth.admin.getUserById(userId);
-  if (data.user) await db().auth.admin.updateUserById(userId, { app_metadata: { ...data.user.app_metadata, zebricek_skryty: skryt } });
-  await zapisAudit({ adminId: admin.id, akce: "zebricek_zmenen", cilUserId: userId, detail: { skryt } });
-  refresh();
-}
-
 export async function zmenPrezdivku(userId: string, prezdivka: string): Promise<void> {
   const admin = await vyzadujAdmina();
   if (await jeE2e()) return undefined as never; // testy s demo daty nic nezapisují
