@@ -4689,20 +4689,31 @@
     },
     {
       "id": "P5_POC_41",
+      "trida": 5,
       "tema": "p5_pocitani",
       "podtema": "p5_logika",
       "obtiznost": 3,
-      "latex": true,
-      "zadani": "Vynásobením dvou kladných celých čísel jsme získali součin 240. Jedno z čísel zvětšíme třikrát a druhé zmenšíme šestkrát. Jaký součin získáme vynásobením obou změněných čísel?",
-      "odpoved": "120",
+      "dovednost": "testove",
+      "zadani": "V sále je 240 židlí v několika stejně dlouhých řadách. Na koncert je rozmístí jinak: řad bude třikrát méně, ale každá řada bude mít dvakrát více židlí než předtím.",
+      "podulohy": [
+        {
+          "otazka": "Kolik židlí bude v sále při koncertu?",
+          "odpoved": "160"
+        },
+        {
+          "otazka": "Na besedu zůstane všech 240 židlí, ale řad má být čtyřikrát více než na začátku. Kolikrát méně židlí bude v jedné řadě?",
+          "odpoved": "4"
+        }
+      ],
+      "odpoved": "160 ; 4",
       "reseni_kroky": [
-        "Zvětšení jednoho čísla třikrát znamená násobení třemi a zmenšení druhého šestkrát znamená dělení šesti, takže součin se vynásobí třemi a vydělí šesti.",
-        "Vynásobit třemi a vydělit šesti je totéž jako vydělit dvěma. Nový součin je poloviční: $240 : 2 = 120$.",
-        "Zkouška: čísla 20 a 12 mají součin 240; po změně jsou 60 a 2 a $60 \\cdot 2 = 120$."
+        "Kdyby se změnil jen počet řad, zbyla by třetina židlí: 240 : 3 = 80.",
+        "V každé řadě jich ale bude dvakrát více, celkem tedy 2 · 80 = 160.",
+        "Zkouška: 12 řad po 20 židlích je 240 židlí. Na koncert budou 4 řady po 40 židlích a 4 · 40 = 160.",
+        "Na besedu zůstává stejně židlí. Když je řad čtyřikrát více, musí být v každé čtyřikrát méně židlí."
       ],
       "cas_sekund": 210,
-      "sm2_interval": 1,
-      "dovednost": "testove"
+      "sm2_interval": 1
     },
     {
       "id": "P5_POC_42",
@@ -5282,14 +5293,16 @@
     },
     {
       "id": "P5_RYS_19",
+      "trida": 5,
       "tema": "p5_rysovani",
       "podtema": "kruznice",
       "obtiznost": 2,
-      "zadani": "Bod S je střed strany QR trojúhelníku PQR. Vrchol Q leží na přímce q a vrcholy P a Q leží na téže kružnici se středem S. Body P a S jsou dány. Označ všechny možné vrcholy Q.",
-      "odpoved": "Dva body — průsečíky přímky q s kružnicí se středem S procházející bodem P.",
+      "zadani": "Bod S je střed úsečky AB. Bod C leží na přímce q a je od bodu S stejně daleko jako bod A. Označ bod B a všechny možné body C.",
+      "odpoved": "B je druhý průsečík přímky AS s kružnicí se středem S procházející bodem A, body C jsou oba průsečíky této kružnice s přímkou q.",
       "reseni_kroky": [
-        "1. Bod Q leží na kružnici se středem S, která prochází bodem P. Nástrojem „Nabrat délku“ klepni na S a P a narýsuj tuto kružnici.",
-        "2. Bod Q leží také na přímce q. Kružnice protne přímku q ve dvou bodech a oba vyhovují."
+        "1. Narýsuj přímku AS. Bod B na ní leží na druhé straně bodu S, stejně daleko jako bod A.",
+        "2. Narýsuj kružnici se středem S procházející bodem A. Přímku AS protne ještě v bodě B.",
+        "3. Také body C jsou od S stejně daleko jako A. Jsou to průsečíky kružnice s přímkou q a jsou dva."
       ],
       "cas_sekund": 180,
       "sm2_interval": 1,
@@ -5300,75 +5313,99 @@
         "given": [
           {
             "t": "line",
-            "x1": 25,
-            "y1": 235,
-            "x2": 305,
-            "y2": 35
+            "x1": 18,
+            "y1": 160,
+            "x2": 312,
+            "y2": 64
           },
           {
             "t": "text",
-            "x": 290,
-            "y": 56,
+            "x": 288,
+            "y": 55,
             "text": "q"
           },
           {
             "t": "point",
-            "x": 150,
-            "y": 35,
-            "label": "P",
-            "dx": 8,
-            "dy": 4
+            "x": 102,
+            "y": 76,
+            "label": "A",
+            "dx": 7,
+            "dy": -7
           },
           {
             "t": "point",
-            "x": 150,
-            "y": 125,
+            "x": 156,
+            "y": 130,
             "label": "S",
-            "dx": -20,
-            "dy": -8
+            "dx": -16,
+            "dy": 15
           }
         ],
         "targets": [
           {
-            "x": 87.857,
-            "y": 190.102
+            "x": 210,
+            "y": 184
           },
           {
-            "x": 231.737,
-            "y": 87.33
+            "x": 80.248,
+            "y": 139.674
+          },
+          {
+            "x": 222.864,
+            "y": 93.106
           }
         ],
         "tolerance": 4,
         "steps": [
           {
-            "text": "Bod Q leží na kružnici se středem S, která prochází bodem P. Nástrojem „Nabrat délku“ klepni na S a P a narýsuj tuto kružnici.",
+            "text": "Narýsuj přímku AS. Bod B na ní leží na druhé straně bodu S, stejně daleko jako bod A.",
             "draw": [
               {
-                "t": "circle",
-                "cx": 150,
-                "cy": 125,
-                "r": 90
+                "t": "line",
+                "x1": 102,
+                "y1": 76,
+                "x2": 210,
+                "y2": 184
               }
             ]
           },
           {
-            "text": "Bod Q leží také na přímce q. Kružnice protne přímku q ve dvou bodech a oba vyhovují.",
+            "text": "Narýsuj kružnici se středem S procházející bodem A. Přímku AS protne ještě v bodě B.",
             "draw": [
               {
-                "t": "point",
-                "x": 87.86,
-                "y": 190.1,
-                "label": "Q",
-                "dx": -18,
-                "dy": 14
+                "t": "circle",
+                "cx": 156,
+                "cy": 130,
+                "r": 76.37
               },
               {
                 "t": "point",
-                "x": 231.74,
-                "y": 87.33,
-                "label": "Q",
-                "dx": 8,
-                "dy": 18
+                "x": 210,
+                "y": 184,
+                "label": "B",
+                "dx": 7,
+                "dy": -7
+              }
+            ]
+          },
+          {
+            "text": "Také body C jsou od S stejně daleko jako A. Jsou to průsečíky kružnice s přímkou q a jsou dva.",
+            "draw": [
+              {
+                "t": "point",
+                "x": 80.25,
+                "y": 139.67,
+                "label": "C",
+                "dx": -16,
+                "dy": -7
+              },
+              {
+                "t": "point",
+                "x": 222.86,
+                "y": 93.11,
+                "label": "C′",
+                "dx": -16,
+                "dy": -7
               }
             ]
           }
@@ -6131,15 +6168,17 @@
     },
     {
       "id": "P5_RYS_26",
+      "trida": 5,
       "tema": "p5_rysovani",
       "podtema": "trojuhelnik",
       "obtiznost": 3,
-      "zadani": "Bod S je střed kružnice k. Bod P je vrchol rovnostranného trojúhelníku PQR. Vrchol Q leží na přímce m a zároveň na kružnici k, vrchol R leží uvnitř kružnice k. Označ vrcholy Q a R.",
-      "odpoved": "Q je ten průsečík přímky m s kružnicí k, pro který leží jeden z průsečíků kružnic k(P; |PQ|) a l(Q; |PQ|) uvnitř kružnice k; ten průsečík je vrchol R.",
+      "dovednost": "testove",
+      "zadani": "Všechny strany trojúhelníku KLM měří 4 cm. Vrchol K je dán. Vrchol L leží na přímce m vpravo od bodu K. Přímka m prochází mezi vrcholy K a M. Označ vrcholy L a M.",
+      "odpoved": "L je pravý průsečík přímky m s kružnicí se středem K a poloměrem 4 cm, M je průsečík kružnic se středy K a L a poloměrem 4 cm na druhé straně přímky m.",
       "reseni_kroky": [
-        "1. Vrchol Q leží na přímce m i na kružnici k, takže je to jeden z jejich průsečíků. Průsečíky jsou dva, zatím oba označ nástrojem „Označit bod“ (zkusíš, který vyhovuje).",
-        "2. V rovnostranném trojúhelníku jsou všechny strany stejně dlouhé. Nástrojem „Nabrat délku“ klepni na P a Q a narýsuj kružnice se středy P a Q a tímto poloměrem. Jejich průsečíky jsou možné polohy vrcholu R.",
-        "3. Pro jeden z bodů Q leží právě jeden průsečík R uvnitř kružnice k — to je řešení. Pro druhý bod Q leží oba průsečíky mimo kružnici k, ten nevyhovuje."
+        "1. Vrchol L je od K vzdálený 4 cm a leží na přímce m. Narýsuj kružnici se středem K a poloměrem 4 cm, přímku m protne vpravo ve vrcholu L.",
+        "2. Vrchol M je 4 cm od K i od L. Narýsuj ještě kružnici se středem L a poloměrem 4 cm.",
+        "3. Kružnice se protnou ve dvou bodech. Vrchol M je ten, který leží na druhé straně přímky m než vrchol K."
       ],
       "cas_sekund": 240,
       "sm2_interval": 1,
@@ -6149,113 +6188,111 @@
         "cm": 30,
         "given": [
           {
-            "t": "circle",
-            "cx": 165,
-            "cy": 125,
-            "r": 90
-          },
-          {
             "t": "line",
-            "x1": 173.53,
-            "y1": 243.75,
-            "x2": 46.25,
-            "y2": 116.47
-          },
-          {
-            "t": "point",
-            "x": 165,
-            "y": 125,
-            "label": "S",
-            "dx": 8,
-            "dy": 18
-          },
-          {
-            "t": "point",
-            "x": 30,
-            "y": 40,
-            "label": "P",
-            "dx": 8,
-            "dy": -8
+            "x1": 18,
+            "y1": 172,
+            "x2": 312,
+            "y2": 142
           },
           {
             "t": "text",
-            "x": 40,
-            "y": 88.22703842524301,
+            "x": 300,
+            "y": 133,
             "text": "m"
+          },
+          {
+            "t": "point",
+            "x": 120,
+            "y": 82,
+            "label": "K",
+            "dx": 7,
+            "dy": -7
+          }
+        ],
+        "radii": [
+          {
+            "label": "4 cm",
+            "r": 120
           }
         ],
         "targets": [
           {
-            "x": 78.067,
-            "y": 148.294
+            "x": 217.741,
+            "y": 151.618
           },
           {
-            "x": 147.818,
-            "y": 52.52
+            "x": 108.579,
+            "y": 201.455
           }
         ],
         "tolerance": 4,
         "steps": [
           {
-            "text": "Vrchol Q leží na přímce m i na kružnici k, takže je to jeden z jejich průsečíků. Průsečíky jsou dva, zatím oba označ nástrojem „Označit bod“ (zkusíš, který vyhovuje).",
+            "text": "Vrchol L je od K vzdálený 4 cm a leží na přímce m. Narýsuj kružnici se středem K a poloměrem 4 cm, přímku m protne vpravo ve vrcholu L.",
             "draw": [
               {
-                "t": "point",
-                "x": 141.71,
-                "y": 211.93
+                "t": "circle",
+                "cx": 120,
+                "cy": 82,
+                "r": 120
               },
               {
                 "t": "point",
-                "x": 78.07,
-                "y": 148.29
+                "x": 217.74,
+                "y": 151.62,
+                "label": "L",
+                "dx": 7,
+                "dy": 15
               }
             ]
           },
           {
-            "text": "V rovnostranném trojúhelníku jsou všechny strany stejně dlouhé. Nástrojem „Nabrat délku“ klepni na P a Q a narýsuj kružnice se středy P a Q a tímto poloměrem. Jejich průsečíky jsou možné polohy vrcholu R.",
+            "text": "Vrchol M je 4 cm od K i od L. Narýsuj ještě kružnici se středem L a poloměrem 4 cm.",
             "draw": [
               {
-                "t": "arc",
-                "cx": 30,
-                "cy": 40,
-                "r": 118.48,
-                "a1": -17.9,
-                "a2": 150.1
-              },
-              {
-                "t": "arc",
-                "cx": 78.07,
-                "cy": 148.29,
-                "r": 118.48,
-                "a1": 162.1,
-                "a2": 330.1
+                "t": "circle",
+                "cx": 217.74,
+                "cy": 151.62,
+                "r": 120
               }
             ]
           },
           {
-            "text": "Pro jeden z bodů Q leží právě jeden průsečík R uvnitř kružnice k — to je řešení. Pro druhý bod Q leží oba průsečíky mimo kružnici k, ten nevyhovuje.",
+            "text": "Kružnice se protnou ve dvou bodech. Vrchol M je ten, který leží na druhé straně přímky m než vrchol K.",
             "draw": [
               {
                 "t": "point",
-                "x": 78.07,
-                "y": 148.29,
-                "label": "Q",
-                "dx": 8,
-                "dy": -6
+                "x": 108.58,
+                "y": 201.46,
+                "label": "M",
+                "dx": -16,
+                "dy": -7
               },
               {
-                "t": "point",
-                "x": 147.82,
-                "y": 52.52,
-                "label": "R",
-                "dx": 8,
-                "dy": 18
+                "t": "segment",
+                "x1": 120,
+                "y1": 82,
+                "x2": 217.74,
+                "y2": 151.62
+              },
+              {
+                "t": "segment",
+                "x1": 217.74,
+                "y1": 151.62,
+                "x2": 108.58,
+                "y2": 201.46
+              },
+              {
+                "t": "segment",
+                "x1": 108.58,
+                "y1": 201.46,
+                "x2": 120,
+                "y2": 82
               }
             ]
           }
         ]
-      },
-      "dovednost": "testove"
+      }
     },
     {
       "id": "P5_RYS_27",
@@ -6631,26 +6668,38 @@
     },
     {
       "id": "P5_GRA_26",
+      "trida": 5,
       "tema": "p5_grafy",
       "podtema": "p5_chybi_udaj",
       "obtiznost": 3,
+      "dovednost": "testove",
       "image": {
         "kind": "static",
-        "url": "/obrazky/p5/gra2-oddily.svg",
-        "width": 340,
-        "height": 218,
-        "alt": "Sloupcový graf dětí v oddílech: oddíl A 10 chlapců a 8 dívek, oddíl B 6 chlapců a 9 dívek, oddíl C 4 chlapci a chybějící počet dívek"
+        "url": "/obrazky/chybi5/p5-gra-26.svg",
+        "width": 296,
+        "height": 240,
+        "alt": "Sloupcový graf: kolik hřibů a bedel našli děda, táta a Filip, u Filipových bedel je otazník"
       },
-      "zadani": "Na táboře je každé dítě zařazeno do jednoho z oddílů A, B a C. V oddíle A je dvakrát víc dětí než v oddíle C. Graf ukazuje počty chlapců a dívek v oddílech, počet dívek v oddíle C chybí. Kolik dívek je v oddíle C?",
-      "odpoved": "5",
+      "zadani": "Děda, táta a Filip se vrátili z lesa jen s hřiby a bedlami. Graf ukazuje, kolik jich kdo našel. Počet Filipových bedel v něm chybí. Filip našel o třetinu méně hub než táta.",
+      "podulohy": [
+        {
+          "otazka": "Kolik bedel našel Filip?",
+          "odpoved": "6"
+        },
+        {
+          "otazka": "Kolik hub našli všichni tři dohromady?",
+          "odpoved": "43"
+        }
+      ],
+      "odpoved": "6 ; 43",
       "reseni_kroky": [
-        "V oddíle A je 10 chlapců a 8 dívek, dohromady 18 dětí.",
-        "V oddíle C je dvakrát méně dětí než v A, tedy 18 : 2 = 9 dětí.",
-        "Chlapců je v oddíle C 4, takže dívek je 9 − 4 = 5."
+        "Táta našel 8 hřibů a 7 bedel, to je 8 + 7 = 15 hub.",
+        "Třetina z 15 je 15 : 3 = 5. Filip našel 15 − 5 = 10 hub.",
+        "Z nich byly 4 hřiby, bedel tedy bylo 10 − 4 = 6.",
+        "Děda našel 12 + 6 = 18 hub. Dohromady jich je 18 + 15 + 10 = 43."
       ],
       "cas_sekund": 210,
-      "sm2_interval": 1,
-      "dovednost": "testove"
+      "sm2_interval": 1
     },
     {
       "id": "P5_GRA_27",
@@ -6824,46 +6873,79 @@
     },
     {
       "id": "P5_TEL_21",
+      "trida": 5,
       "tema": "p5_telesa",
       "podtema": "p5_krychlicky",
       "obtiznost": 3,
+      "dovednost": "testove",
       "image": {
         "kind": "static",
-        "url": "/obrazky/p5/tel2-pismeno-l.svg",
-        "width": 105,
-        "height": 162,
-        "alt": "Písmeno L z pěti krychliček: sloupec čtyř krychliček a jedna krychlička vpravo dole"
+        "url": "/obrazky/chybi5/p5-tel-21.svg",
+        "width": 136,
+        "height": 132,
+        "alt": "Čtvercový rámeček z osmi kostek, uprostřed je prázdný otvor"
       },
-      "zadani": "Písmeno L slepené z pěti stejných bílých krychliček jsme celé zvenku obarvili modře (i zespodu). Potom se písmeno rozpadlo na jednotlivé krychličky. Původně slepené stěny zůstaly bílé. Kolik krychliček má právě 4 stěny modré?",
-      "odpoved": "3",
-      "reseni_kroky": [
-        "Krychlička má 6 stěn. Modré jsou ty stěny, které nesousedily s jinou krychličkou, takže modrých stěn je 6 minus počet sousedů.",
-        "Obě krajní krychličky L mají jednoho souseda, tedy 5 modrých stěn. Zbylé tři krychličky (dvě uprostřed svislého sloupce a ta v rohu) mají dva sousedy, tedy 4 modré stěny.",
-        "Právě 4 modré stěny mají 3 krychličky."
+      "zadani": "Rámeček na fotku je slepený z 8 stejných dřevěných kostek. Uprostřed má otvor, kterým je vidět skrz (viz obrázek). Rámeček jsme natřeli všude, kam se dostal štětec, i zezadu a uvnitř otvoru.",
+      "podulohy": [
+        {
+          "otazka": "Kolik natřených stěn má rohová kostka rámečku?",
+          "odpoved": "4"
+        },
+        {
+          "otazka": "Kolik natřených stěn mají všechny kostky dohromady?",
+          "odpoved": "32"
+        },
+        {
+          "otazka": "Kolik by jich bylo dohromady, kdybychom před natíráním vlepili do otvoru ještě jednu stejnou kostku?",
+          "odpoved": "30"
+        }
       ],
-      "cas_sekund": 180,
+      "odpoved": "4 ; 32 ; 30",
+      "reseni_kroky": [
+        "Kostka má 6 stěn. Rohová je přilepená ke dvěma dalším, natřené má 6 − 2 = 4 stěny.",
+        "Také každá kostka mezi dvěma rohy je přilepená ke dvěma dalším. Všech 8 kostek má 4 natřené stěny, to je 8 · 4 = 32.",
+        "Bez otvoru je vepředu 9 čtverečků, vzadu 9 a po obvodu 4 · 3 = 12. Dohromady 9 + 9 + 12 = 30.",
+        "Natřených stěn by ubylo, protože čtyři stěny uvnitř otvoru by se schovaly a přibyly by jen dvě: přední a zadní."
+      ],
+      "cas_sekund": 210,
       "sm2_interval": 1
     },
     {
       "id": "P5_TEL_22",
+      "trida": 5,
       "tema": "p5_telesa",
       "podtema": "p5_krychlicky",
       "obtiznost": 3,
+      "dovednost": "testove",
       "image": {
         "kind": "static",
-        "url": "/obrazky/p5/tel2-pismeno-t.svg",
-        "width": 135,
+        "url": "/obrazky/chybi5/p5-tel-22.svg",
+        "width": 136,
         "height": 132,
-        "alt": "Písmeno T z pěti krychliček: vodorovná řada tří krychliček a pod prostřední dvě krychličky"
+        "alt": "Prostorový kříž: z prostřední kostky vybíhá po jedné kostce na všechny strany"
       },
-      "zadani": "Písmeno T slepené z pěti stejných bílých krychliček jsme celé zvenku obarvili modře (i zespodu). Potom se písmeno rozpadlo na jednotlivé krychličky. Původně slepené stěny zůstaly bílé. Kolik krychliček má stejný počet modrých a bílých stěn?",
-      "odpoved": "1",
-      "reseni_kroky": [
-        "Stejný počet modrých a bílých stěn znamená 3 modré a 3 bílé stěny, tedy krychlička má 3 sousedy.",
-        "Tři sousedy má jen prostřední krychlička horní řady (vlevo, vpravo a dole). Ostatní mají jednoho nebo dva sousedy.",
-        "Taková krychlička je jedna."
+      "zadani": "Na každou stěnu jedné dřevěné kostky jsme přilepili další stejnou kostku. Vznikla hvězda jako na obrázku, dolní a zadní kostka na něm nejsou celé vidět. Hvězdu jsme celou pozlatili.",
+      "podulohy": [
+        {
+          "otazka": "Z kolika kostek je hvězda slepená?",
+          "odpoved": "7"
+        },
+        {
+          "otazka": "Kolik pozlacených stěn mají všechny kostky dohromady?",
+          "odpoved": "30"
+        },
+        {
+          "otazka": "Kolik stejných kostek musíme ještě přidat, aby vznikla krychle 3 × 3 × 3?",
+          "odpoved": "20"
+        }
       ],
-      "cas_sekund": 180,
+      "odpoved": "7 ; 30 ; 20",
+      "reseni_kroky": [
+        "Kostka má 6 stěn, na každé je jedna přilepená. Hvězda má 1 + 6 = 7 kostek.",
+        "Prostřední kostka je celá schovaná. Každá ze 6 ostatních je přilepená jednou stěnou a 5 stěn má pozlacených, to je 6 · 5 = 30.",
+        "Krychle 3 × 3 × 3 má 3 · 3 · 3 = 27 kostek. Chybí 27 − 7 = 20."
+      ],
+      "cas_sekund": 210,
       "sm2_interval": 1
     },
     {
@@ -13341,26 +13423,39 @@
     },
     {
       "id": "P5_POC_60",
+      "trida": 5,
       "tema": "p5_pocitani",
       "podtema": "p5_ciselna_osa",
       "obtiznost": 3,
+      "dovednost": "testove",
       "image": {
         "kind": "static",
-        "url": "/obrazky/p5/poc-osa6.svg",
-        "width": 400,
-        "height": 100,
-        "alt": "Číselná osa s 10 shodnými úseky, čísla 1200 u 2. dílku a 1500 u 8. dílku, písmena A u 0. dílku a B u 5. dílku"
+        "url": "/obrazky/chybi5/p5-poc-60.svg",
+        "width": 260,
+        "height": 196,
+        "alt": "Odměrný válec s deseti ryskami, u třetí je číslo 180, u sedmé 420, hladina vody sahá k osmé rysce"
       },
-      "zadani": "Na číselné ose je vyznačeno 10 shodných úseků. Jsou na ní čísla 1200 a 1500 a neznámá čísla A a B. O kolik je číslo B větší než číslo A?",
-      "odpoved": "250",
-      "reseni_kroky": [
-        "Mezi 1200 a 1500 je rozdíl 300 a 6 úseků, jeden úsek je 300 : 6 = 50.",
-        "Mezi A a B je 5 úseků, takže B je o 5 · 50 = 250 větší než A.",
-        "(Pro kontrolu: A = 1100, B = 1350, 1350 − 1100 = 250.)"
+      "zadani": "Odměrný válec má po straně rysky ve stejných vzdálenostech. Čísla jsou jen u dvou z nich a udávají mililitry. Ve válci je voda (viz obrázek).",
+      "podulohy": [
+        {
+          "otazka": "Kolik mililitrů vody je ve válci?",
+          "odpoved": "480",
+          "jednotka": "ml"
+        },
+        {
+          "otazka": "Kolik mililitrů vody se do válce ještě vejde po nejvyšší rysku?",
+          "odpoved": "120",
+          "jednotka": "ml"
+        }
       ],
-      "cas_sekund": 180,
-      "sm2_interval": 1,
-      "dovednost": "testove"
+      "odpoved": "480 ; 120",
+      "reseni_kroky": [
+        "Mezi čísly 180 a 420 je rozdíl 420 − 180 = 240 mililitrů a 4 dílky. Jeden dílek je 240 : 4 = 60 mililitrů.",
+        "Hladina je o 1 dílek nad ryskou 420. Ve válci je 420 + 60 = 480 mililitrů.",
+        "K nejvyšší rysce chybějí 2 dílky, to je 2 · 60 = 120 mililitrů."
+      ],
+      "cas_sekund": 210,
+      "sm2_interval": 1
     },
     {
       "id": "P5_G02_01",

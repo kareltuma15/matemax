@@ -259,5 +259,39 @@
    "ok": "Jednou 5 cm a jednou 3 cm.",
    "chyba": "Stačí projít jednu delší a jednu kratší stranu."
   }
+ },
+ "P5_TEL_21": {
+  "kam": "U každé kostky zjisti, ke kolika dalším je přilepená. Ty stěny natřené nejsou.",
+  "svit": [
+   "uvnitř otvoru"
+  ],
+  "zkus": {
+   "otazka": "Tři kostky jsou slepené v řadě. Kolik natřených stěn má prostřední?",
+   "moznosti": [
+    "4",
+    "5",
+    "2"
+   ],
+   "spravna": 0,
+   "ok": "Je přilepená ke dvěma: 6 − 2 = 4.",
+   "chyba": "Prostřední kostka má dva sousedy."
+  }
+ },
+ "P5_TEL_22": {
+  "kam": "Prostřední kostku ve hvězdě skoro nevidíš. Z kolika stran je zakrytá?",
+  "svit": [
+   "každou stěnu"
+  ],
+  "zkus": {
+   "otazka": "Na dvě protější stěny kostky přilepíš po jedné kostce. Kolik stěn prostřední kostky zůstane volných?",
+   "moznosti": [
+    "2",
+    "4",
+    "5"
+   ],
+   "spravna": 1,
+   "ok": "6 − 2 = 4.",
+   "chyba": "Každá přilepená kostka zakryje jednu stěnu."
+  }
  }
 }

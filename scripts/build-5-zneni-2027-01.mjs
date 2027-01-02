@@ -1,4 +1,4 @@
-// 5. třída: nové znění devíti starších úloh, které byly moc blízko skutečným testům (leden 2027).
+// 5. třída: nové znění sedmi starších úloh, které byly moc blízko skutečným testům (leden 2027).
 // Karel 1. 1. 2027: jen to, co je ve skutečných testech CERMAT. Čísla a příběhy jsou vlastní.
 // Rozsah podle oficiálních požadavků CERMATu 2026/2027 pro osmiletá gymnázia: bez dělení dvojciferným číslem, společného násobku, krácení zlomků,
 // kruhových a obrázkových grafů, decimetrů, tun a pojmu průměr; hlídá to regulární výraz slovo.
@@ -36,7 +36,7 @@ process.argv[2] = rezim;
 if (chyb) { console.log(chyb, "chyb, nic nezapisuji"); process.exit(1); }
 if (rezim === "nahled") {
   const s = "src/data/nahled-batch.json", b = JSON.parse(fs.readFileSync(s, "utf8")), ids = new Set(ulohy.map((e) => e.id));
-  fs.writeFileSync(s, JSON.stringify({ nazev: "5. třída: nové znění devíti úloh", examples: [...(b.examples ?? []).filter((e) => !ids.has(e.id)), ...ulohy] }, null, 2));
+  fs.writeFileSync(s, JSON.stringify({ nazev: "5. třída: nové znění sedmi úloh", examples: [...(b.examples ?? []).filter((e) => !ids.has(e.id)), ...ulohy] }, null, 2));
 }
 if (rezim === "zapis") {
   const { pridej } = await import("./lib/pridej-ulohy.mjs"); pridej(DB, ulohy);

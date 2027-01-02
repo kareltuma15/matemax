@@ -2462,20 +2462,20 @@
   }
  },
  "P5_POC_41": {
-  "kam": "Co se stane se součinem, když jedno číslo zvětšíš třikrát? A když potom druhé zmenšíš šestkrát?",
+  "kam": "Představ si změny jednu po druhé. Nejdřív jen méně řad, potom delší řady.",
   "svit": [
-   "240"
+   "řad bude třikrát méně"
   ],
   "zkus": {
-   "otazka": "Součin je 100. Jedno číslo zvětšíš dvakrát a druhé zmenšíš čtyřikrát. Kolik bude součin?",
+   "otazka": "V krabici je 60 bonbonů v řadách. Řad ubude na polovinu a v každé bude třikrát více bonbonů. Kolik jich bude?",
    "moznosti": [
-    "25",
-    "50",
-    "200"
+    "30",
+    "180",
+    "90"
    ],
-   "spravna": 1,
-   "ok": "Ano: $100 \\cdot 2 = 200$ a $200 : 4 = 50$.",
-   "chyba": "Součin vynásob dvěma a pak vyděl čtyřmi."
+   "spravna": 2,
+   "ok": "60 : 2 = 30 a 30 · 3 = 90.",
+   "chyba": "Nejdřív vezmi polovinu, potom ji ztrojnásob."
   }
  },
  "P5_POC_42": {
@@ -2870,21 +2870,20 @@
   }
  },
  "P5_POC_60": {
-  "kam": "Nejdřív zjisti, kolik je jeden dílek. Vezmi dvě čísla, která na ose znáš, a spočítej dílky mezi nimi. Samotná čísla A a B ani znát nemusíš, stačí dílky mezi nimi.",
+  "kam": "Zjisti, kolik je jeden dílek. Pomohou ti dvě čísla na válci.",
   "svit": [
-   "čísla 1200 a 1500",
-   "O kolik je číslo B větší"
+   "jen u dvou z nich"
   ],
   "zkus": {
-   "otazka": "Jeden dílek je 20. Mezi body A a B je 6 dílků. O kolik je B větší než A?",
+   "otazka": "Mezi čísly 100 a 220 jsou 4 dílky. Kolik je jeden dílek?",
    "moznosti": [
-    "20",
-    "26",
+    "30",
+    "55",
     "120"
    ],
-   "spravna": 2,
-   "ok": "Ano: 6 · 20 = 120.",
-   "chyba": "Počet dílků mezi A a B vynásob velikostí dílku."
+   "spravna": 0,
+   "ok": "220 − 100 = 120 a 120 : 4 = 30.",
+   "chyba": "Nejdřív rozdíl 220 − 100 = 120, pak ho vyděl čtyřmi."
   }
  },
  "P5_G03_09": {

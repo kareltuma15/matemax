@@ -311,5 +311,22 @@
    "ok": "16 − 4 = 12.",
    "chyba": "Od celého čtverce odečti vnitřní."
   }
+ },
+ "P5_GRA_26": {
+  "kam": "Nejdřív spočítej, kolik hub má dohromady táta. Hřiby i bedly.",
+  "svit": [
+   "o třetinu méně hub než táta"
+  ],
+  "zkus": {
+   "otazka": "Eva má 12 korálků a Jana o třetinu méně. Kolik jich má Jana?",
+   "moznosti": [
+    "8",
+    "4",
+    "9"
+   ],
+   "spravna": 0,
+   "ok": "Třetina z 12 jsou 4 a 12 − 4 = 8.",
+   "chyba": "Třetinu od 12 odečti."
+  }
  }
 }
