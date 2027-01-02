@@ -135,12 +135,15 @@ Na úzkém displeji se jednotka „cm²“ může zalomit mezi c a m². Chyba je
 3. 9. třída: zlomky a konstrukce.
 4. 5. třída: rýsování, hlavně kružnice.
 
-## ČEKÁ NA SCHVÁLENÍ (1. 1. 2027 pozdě večer): nové znění 9 starších úloh 5. třídy
+## ZAPSÁNO 2. 1. 2027, ČEKÁ NA „NASAĎ“: nové znění 7 starších úloh 5. třídy
+
+- Karel: dvě číselné osy (P5_POC_59, P5_OSA_05) nechat v původním znění, „je to přesně tak v CERMATu“. Ostatních sedm zapsáno, kronika s `datum: null` (doplnit při nasazení).
+- Testy obsahu na spojené verzi: 333 prošlo, 2 různé spadly: text na kartě Úlohy dne (opraveno v `src/data/uloha-dne/5.json`; při změně zadání vždy zkontrolovat) a nápověda s dílky na mobilu při zátěži (samostatně 3/3).
 
 - Dosavadní znění bylo slovy i čísly moc blízko skutečným testům. Id, okruh a obtížnost zůstávají, zadání, čísla, obrázky, postupy a nápovědy jsou nové. Počet úloh se nemění (942 v tréninku).
 - Náhled: `docs/obsah-2027-01/nahled-9-zneni.html` (skript `scripts/nahled-5-zneni-2027-01.mjs`), zdroj `scripts/varka-5f-2027-01`, sestavení `scripts/build-5-zneni-2027-01.mjs` (kontrola / `nahled` / `zapis`).
 - Ověřeno: výpočty, geometrie, podobnost s testy (zbývají jen běžné geometrické obraty), všech 9 vyřešeno v appce na 320 px ve světlém i tmavém režimu. Stránka `/nahled` bere u existujících id verzi z databáze, pro zkoušku je potřeba dočasné jiné id.
-- Po schválení: `zapis`, upravit `e2e/napovedy.spec.ts` (úloha P5_POC_59 čeká v nápovědě text „jeden dílek“, nově tam je „mezery“), smazat 6 nahrazených obrázků, kontroly, testy, kronika.
+- Náhled ukazuje ještě všech devět, obrázky původních úloh zůstaly v repu.
 
 ## NASAZENO 1. 1. 2027 večer: 40 úloh pro 5. třídu (rýsování a další typy)
 - Náhled `docs/obsah-2027-01/nahled-8-rysovani.html`, zdroj `scripts/varka-5e-2027-01/`, skripty `build-5-dalsi-2027-01.mjs` (kontrola, `nahled`, `zapis`) a `nahled-5-dalsi-2027-01.mjs`.
