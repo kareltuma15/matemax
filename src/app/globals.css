@@ -1419,3 +1419,6 @@ details[open] > summary .rychly-sipka { transform: rotate(180deg); }
 body { padding-top: env(safe-area-inset-top, 0px); }
 body::before { content: ""; position: fixed; inset: 0 0 auto 0; height: env(safe-area-inset-top, 0px); background: #0D1B3E; z-index: 45; }
 body .sticky.top-0 { top: env(safe-area-inset-top, 0px); }
+
+/* Tmavý režim: vybraná záložka v dolní liště a štítky na stránce Testy měly bílý text na světlém podkladu (2. 1. 2027) */
+[data-theme="dark"] { --lista-aktivni: #34447A; --lista-aktivni-text: #FFFFFF; --lista-text: #A9B4D0; --stitek: #33425F; --stitek-text: #EEF1FB; }

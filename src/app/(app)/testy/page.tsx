@@ -217,7 +217,7 @@ export default function TestyPage() {
                 )}
                 {p.fakta.length > 0 && <ul className="flex flex-wrap gap-1.5">
                   {p.fakta.map((f) => (
-                    <li key={f} className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: "#F3F4F9", color: "#0D1B3E" }}>{f}</li>
+                    <li key={f} className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: "var(--stitek, #F3F4F9)", color: "var(--stitek-text, #0D1B3E)" }}>{f}</li>
                   ))}
                 </ul>}
                 {p.stav && <p className="text-sm font-bold" style={{ color: p.stav.startsWith("✓") ? "#14753A" : p.barva }}>{p.stav}</p>}

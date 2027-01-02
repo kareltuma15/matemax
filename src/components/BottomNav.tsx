@@ -101,7 +101,7 @@ export default function BottomNav() {
               href={href}
               aria-current={active ? "page" : undefined}
               className="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-bold press-scale"
-              style={active ? { background: "#EEF0F8", color: "#0D1B3E" } : { color: "#8A93AA" }}
+              style={active ? { background: "var(--lista-aktivni, #EEF0F8)", color: "var(--lista-aktivni-text, #0D1B3E)" } : { color: "var(--lista-text, #8A93AA)" }}
             >
               <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d={ikona} />

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MateMax na ploše telefonu</title>
+<meta name="claude:search" content="Klikací návrh, jak doladit MateMax přidaný na plochu telefonu: nová ikona s Hexíkem ve třech variantách, úvodní obrazovka, návod pro iPhone a Android a opravy tmavého režimu.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1230);--ink:light-dark(#0d1b3e,#eef0ff);--tl:light-dark(#4b5675,#b3bbdb);--li:light-dark(#dfe2ef,#2a3561);--pl:light-dark(#eef0fb,#151e46);--ak:light-dark(#5b55d6,#a7a2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "DM Sans",Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid #f5a623;outline-offset:3px}
+header,section{padding:clamp(36px,6vw,72px) max(5vw,16px,(100vw - 1080px)/2)}
+h1,h2,h3,p,ol{margin:0}h1{font-size:clamp(34px,5.4vw,54px);line-height:1.04;font-weight:800;text-wrap:balance}h2{font-size:clamp(27px,3.6vw,38px);line-height:1.1;font-weight:800;text-wrap:balance}h3{font-size:19px;font-weight:800}
+p{max-width:62ch}.uv{margin-top:12px;color:var(--tl)}
+header{background:linear-gradient(160deg,#16275a,#0d1b3e);color:#fff;display:grid;grid-template-columns:1fr auto;gap:clamp(28px,6vw,80px);align-items:center}
+header p{margin-top:16px;color:#c9d2f2}
+.pop{margin-top:26px;font-weight:700;color:#fff}
+.vol{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
+.vol button{background:#ffffff14;border:2px solid transparent;border-radius:20px;padding:10px;display:grid;gap:8px;justify-items:center;font-size:14px;font-weight:700;width:104px;color:#fff}
+.vol button[aria-pressed=true]{border-color:#f5a623;background:#ffffff26}
+.ik{display:block;width:64px;height:64px;border-radius:22.5%;object-fit:cover}
+/* telefon */
+.tel{width:min(300px,78vw);aspect-ratio:393/852;border-radius:46px;background:#05070f;padding:9px;box-shadow:0 30px 60px #0006,0 0 0 1.5px #ffffff30;position:relative;flex:none}
+.disp{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#0d1b3e;container-type:inline-size}
+.vrstva{position:absolute;inset:0;transition:opacity .28s,transform .38s cubic-bezier(.2,.8,.2,1)}
+.plocha{background:radial-gradient(120% 70% at 20% 0,#f9c6a0,transparent 60%),radial-gradient(110% 70% at 100% 30%,#9db7ff,transparent 62%),linear-gradient(180deg,#e7b5c8,#5b6bb8)}
+.hod{position:absolute;top:3.4cqw;left:9cqw;font-size:4.6cqw;font-weight:700;color:#fff;z-index:3}.ostrov{position:absolute;top:3cqw;left:50%;translate:-50%;width:30cqw;height:8.6cqw;border-radius:99px;background:#000;z-index:3}
+.mriz{position:absolute;inset:22cqw 7cqw auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6cqw 5cqw}
+.mriz>*{display:grid;justify-items:center;gap:1.4cqw;font-size:3.1cqw;font-weight:500;color:#fff;background:none;border:0;padding:0;text-shadow:0 1px 3px #0007}
+.mriz i,.mriz img{display:block;width:16.5cqw;height:16.5cqw;border-radius:22.5%;object-fit:cover}
+.mm{position:relative}.mm img{box-shadow:0 0 0 1cqw #fff8;animation:puls 2.2s ease-in-out infinite}@keyframes puls{50%{box-shadow:0 0 0 2.4cqw #fff3}}
+.stara{display:grid!important;place-items:center;background:#0d1b3e;color:#fff;font-weight:800;font-size:7cqw;font-style:normal;border-radius:0!important;text-shadow:none}
+.uvod{background:#0d1b3e;display:grid;place-content:center;justify-items:center;gap:6cqw;opacity:0;pointer-events:none;transform:scale(.3)}
+.uvod img{width:52cqw}.uvod b{font-size:11cqw;font-weight:800;letter-spacing:-.02em;color:#fff}.uvod b span{color:#8fb8ff}
+.appka{opacity:0;pointer-events:none}.appka img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.appka button{position:absolute;inset:0;background:none;border:0;width:100%}
+[data-stav=uvod] .uvod{opacity:1;transform:none}[data-stav=uvod] .uvod img{animation:skok .7s .15s cubic-bezier(.3,1.5,.5,1) both}@keyframes skok{0%{transform:translateY(30%) scale(.7)}60%{transform:translateY(-8%)}}
+[data-stav=appka] .appka{opacity:1;pointer-events:auto}[data-stav=appka] .uvod{transform:none}
+.cara{position:absolute;bottom:2cqw;left:50%;translate:-50%;width:34cqw;height:1.3cqw;border-radius:9px;background:#0d1b3ecc;z-index:4}[data-stav=uvod] .cara,[data-stav=plocha] .cara{background:#ffffffd9}
+.pod{margin-top:14px;text-align:center;font-size:15px;color:#c9d2f2}
+.pod button{background:none;border:0;padding:8px;text-decoration:underline;text-underline-offset:3px;color:#fff;font-weight:700}
+/* ikony */
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,36px);margin-top:30px}
+.tri figure{margin:0}.tri .velka{width:100%;max-width:210px;aspect-ratio:1;border-radius:22.5%;display:block}
+.rada{display:flex;align-items:end;gap:12px;margin:14px 0 10px}.rada img:first-child{width:60px;height:60px;border-radius:22.5%}.rada img:last-child{width:29px;height:29px;border-radius:22.5%}
+.tri p{color:var(--tl);font-size:16px}.dop{color:var(--ak);font-weight:800;font-size:15px}
+/* návod */
+.alt{background:var(--pl)}
+.prep{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.prep button{border:1.5px solid var(--li);background:var(--bg);border-radius:12px;padding:10px 16px;font-weight:700;font-size:16px}.prep button[aria-pressed=true]{background:#5b55d6;border-color:#5b55d6;color:#fff}
+.navod{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,6vw,72px);align-items:center;margin-top:26px}
+.kroky{list-style:none;padding:0;display:grid;gap:8px}.kroky button{width:100%;text-align:left;background:none;border:0;border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start}
+.kroky button[aria-current=step]{background:var(--bg);box-shadow:0 6px 22px #0d1b3e1c}
+.kroky i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--li)}.kroky [aria-current=step] i{background:#f5a623;color:#0d1b3e}
+.kroky b{display:block}.kroky span{color:var(--tl);font-size:16px}
+.okno{position:absolute;inset:0;background:#eef0fa;color:#0d1b3e;font-size:4cqw}
+.okno .obr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.lis{position:absolute;left:4cqw;right:4cqw;bottom:8cqw;height:13cqw;border-radius:99px;background:#fffffff2;box-shadow:0 2px 14px #0003;display:grid;grid-template-columns:10cqw 1fr 10cqw;align-items:center;padding:0 2.5cqw;font-size:3.9cqw;font-weight:500;text-align:center}
+.lis2{position:absolute;left:0;right:0;bottom:0;height:20cqw;background:#f7f8fc;border-top:1px solid #d5d9e6;display:flex;justify-content:space-around;align-items:start;padding-top:3cqw}
+.lis2 svg{width:7cqw}
+.hor{position:absolute;top:0;left:0;right:0;height:27cqw;background:#fff;padding:13cqw 4cqw 0;display:flex;gap:3cqw;align-items:center;font-size:3.9cqw}.hor u{flex:1;text-decoration:none;background:#eceff7;border-radius:99px;padding:2cqw 4cqw}
+.cil{position:relative}.cil::after{content:"";position:absolute;inset:-1.8cqw;border:.9cqw solid #f5a623;border-radius:99px;animation:cil 1.5s ease-in-out infinite}@keyframes cil{50%{transform:scale(1.12);opacity:.55}}
+.cil.hr::after{border-radius:4cqw;inset:0}
+.menu{position:absolute;right:4cqw;bottom:24cqw;width:62cqw;border-radius:6cqw;background:#fffffffa;box-shadow:0 8px 34px #0005;padding:2cqw 0;font-weight:500}
+.list{position:absolute;left:0;right:0;bottom:0;border-radius:7cqw 7cqw 0 0;background:#f2f3f8;padding:6cqw 4cqw 10cqw;box-shadow:0 -10px 40px #0005}
+.menu div,.list>div{display:flex;align-items:center;gap:4cqw;padding:3.4cqw 5cqw}.list>div{background:#fff}.list>div:first-of-type{border-radius:4cqw 4cqw 0 0}.list>div:last-of-type{border-radius:0 0 4cqw 4cqw}.menu svg,.list svg{width:5.6cqw;flex:none}
+.dial{position:absolute;left:5cqw;right:5cqw;top:50%;translate:0 -50%;border-radius:7cqw;background:#fff;padding:6cqw;box-shadow:0 14px 50px #0006;display:grid;gap:4cqw}.dial .r{display:flex;gap:4cqw;align-items:center;font-weight:700;font-size:4.6cqw}.dial .r img{width:15cqw;border-radius:22.5%}.dial .r small{display:block;font-weight:400;font-size:3.5cqw;color:#5f6982}
+.dial .t{justify-self:end;background:#0a6cff;color:#fff;font-weight:700;border-radius:99px;padding:2.4cqw 6cqw}
+.kar{position:absolute;left:4cqw;right:4cqw;bottom:25cqw;border-radius:6cqw;background:#eef0ff;padding:4cqw;display:grid;grid-template-columns:15cqw 1fr;gap:3cqw;box-shadow:0 10px 36px #0d1b3e40}.kar img{width:100%}.kar b{font-size:4.4cqw;line-height:1.2;display:block}.kar em{font-style:normal;justify-self:start;display:inline-block;margin-top:2.6cqw;background:#5b55d6;color:#fff;font-weight:800;border-radius:3cqw;padding:2.6cqw 4cqw}
+.stmav{position:absolute;inset:0;background:#0d1b3e66}
+/* tmavý */
+.dva{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,3vw,32px);margin-top:28px;max-width:760px}.dva figure{margin:0}.dva img{width:100%;display:block;border-radius:18px;box-shadow:0 0 0 1px var(--li)}.dva figcaption{font-weight:800;margin-bottom:10px}
+.sez{margin-top:22px;padding:0;list-style:none;display:grid;gap:0;max-width:780px}.sez li{padding:16px 0;border-top:1px solid var(--li);display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:8px 24px}.sez b{font-weight:800}.sez span{color:var(--tl)}
+@media(max-width:820px){header,.navod{grid-template-columns:1fr}header .tw,.navod .tel{justify-self:center}.vol button{width:96px}}
+@media(max-width:560px){.tri{grid-template-columns:1fr;gap:26px}.tri figure{display:grid;grid-template-columns:108px 1fr;gap:0 18px;align-items:start}.tri .velka{grid-row:1/4}.rada{margin:0 0 8px}.rada img:first-child{width:48px;height:48px}.sez li{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div>
+<h1>MateMax na ploše, který vypadá jako opravdová appka</h1>
+<p>Klepni v telefonu na ikonu MateMaxu. Uvidíš, co uvidí žák: ikonu s Hexíkem, úvodní obrazovku a pak Domov.</p>
+<p class="pop">Vyzkoušej si ikony</p>
+<div class="vol" id="vol"><button data-i="a" aria-pressed="true"><img class="ik" src="{{a}}" alt="">Modrá</button><button data-i="b" aria-pressed="false"><img class="ik" src="{{b}}" alt="">Zlatá</button><button data-i="c" aria-pressed="false"><img class="ik" src="{{c}}" alt="">Obličej</button><button data-i="d" aria-pressed="false"><span class="ik stara" style="font-size:26px;border-radius:22.5%!important">M²</span>Dnešní</button></div>
+</div><div class="tw"><div class="tel"><div class="disp" id="tel" data-stav="plocha"><div class="vrstva plocha"><span class="hod">16:02</span><span class="ostrov"></span><div class="mriz" id="mriz"></div></div><div class="vrstva uvod" id="uvod"><img src="{{mava}}" alt=""><b>Mate<span>Max</span></b></div><div class="vrstva appka"><img src="{{domov}}" alt="Domov MateMaxu otevřený z plochy"><button id="zpet" aria-label="Zpátky na plochu"></button></div><span class="cara"></span></div></div><p class="pod" id="pod" aria-live="polite">Klepni na MateMax</p></div></header>
+
+<section><h2>Která ikona?</h2><p class="uv">Dnes je na ploše jen M² na modré, bez Hexíka. Každá varianta je tu i ve velikosti, v jaké ji žák opravdu uvidí.</p>
+<div class="tri">
+<figure><img class="velka" src="{{a}}" alt="Hexík na tmavě modré"><div class="rada"><img src="{{a}}" alt=""><img src="{{a}}" alt=""></div><div><h3>Modrá</h3><p class="dop">Doporučuju</p><p>Hexík z modré nejvíc vystoupí a ikona plynule přejde do úvodní obrazovky.</p></div></figure>
+<figure><img class="velka" src="{{b}}" alt="Hexík na zlaté"><div class="rada"><img src="{{b}}" alt=""><img src="{{b}}" alt=""></div><div><h3>Zlatá</h3><p>Nejvíc svítí mezi ostatními ikonami. Úvodní obrazovka by po ní byla skok do modré.</p></div></figure>
+<figure><img class="velka" src="{{c}}" alt="Hexíkův obličej zblízka"><div class="rada"><img src="{{c}}" alt=""><img src="{{c}}" alt=""></div><div><h3>Obličej</h3><p>Oči jsou čitelné i v nejmenší velikosti, ale ztratí se šestiúhelník. Navíc je fialová jako ikona tvého adminu.</p></div></figure>
+</div></section>
+
+<section class="alt"><h2>Jak si ho žák přidá</h2><p class="uv">Hexík pozná, jaký má žák telefon, a ukáže jen jeho postup. Klepej na kroky.</p>
+<div class="prep" id="prep"><button data-p="novy" aria-pressed="true">iPhone</button><button data-p="stary" aria-pressed="false">Starší iPhone</button><button data-p="android" aria-pressed="false">Android</button></div>
+<div class="navod"><div class="tel"><div class="disp" id="nt"></div></div><ol class="kroky" id="kroky"></ol></div></section>
+
+<section><h2>Kde to žákovi nabídneme</h2><ul class="sez">
+<li><b>Po tréninku</b><span>iPhone uvidí návod místo otázky na připomínky, jako už teď, jen s obrázky a správným místem tlačítka. Android se nejdřív zeptá na připomínky a appku na plochu nabídne až po pátém tréninku.</span></li>
+<li><b>V profilu</b><span>Trvalý řádek „MateMax na plochu“. Kdo ho už na ploše má, řádek neuvidí.</span></li>
+<li><b>Nikdy navíc</b><span>Kdo dá „Teď ne“, uvidí nabídku nejdřív za 14 dní a nejvýš dvakrát. Žádná okna přes celou obrazovku.</span></li>
+</ul></section>
+
+<section class="alt"><h2>Tmavý režim bude zase čitelný</h2><p class="uv">Skutečné snímky stránky Testy. Štítky byly prázdné a vybraná záložka dole zmizela.</p>
+<div class="dva"><figure><figcaption>Dnes</figcaption><img src="{{tpred}}" alt="Testy v tmavém režimu s prázdnými štítky"></figure><figure><figcaption>Po opravě</figcaption><img src="{{tpo}}" alt="Testy v tmavém režimu s čitelnými štítky"></figure></div>
+</section>
+
+<section><h2>Co je dobré vědět předem</h2><ul class="sez">
+<li><b>Kdo už ikonu má</b><span>Na iPhonu mu nejspíš zůstane ta stará, dokud MateMax z plochy neodebere a nepřidá znovu. Platí to i pro tebe.</span></li>
+<li><b>Úvodní obrazovka</b><span>Android ji složí sám z ikony a barvy. Pro iPhone ji připravím zvlášť pro každou velikost displeje a ověříme ji na tvém telefonu.</span></li>
+<li><b>Podržení ikony na Androidu</b><span>Nabídne Úlohu dne a Trénink místo dnešního Trénovat a Profil.</span></li>
+<li><b>Co se nemění</b><span>Stránky, obsah, ceny ani Premium.</span></li>
+</ul></section>
+<script>
+const $=(s)=>document.querySelector(s),IK={a:"{{a}}",b:"{{b}}",c:"{{c}}"},tel=$("#tel"),klid=matchMedia("(prefers-reduced-motion:reduce)").matches;let ik="a",cas;
+const jine=[["#34c759","Zprávy"],["#fff","Fotky"],["#5ac8fa","Počasí"],["#1c1c1e","Hodiny"],["#ff9500","Kalkulačka"],["#0a84ff","Mapy"],["#ff375f","Hudba"]];
+function plocha(){const m=ik==="d"?'<i class="stara" style="font-style:normal;border-radius:22.5%!important">M²</i>':'<img src="'+IK[ik]+'" alt="">';$("#mriz").innerHTML=jine.slice(0,5).map(([b,n])=>'<span aria-hidden="true"><i style="background:'+b+'"></i>'+n+"</span>").join("")+'<button class="mm" id="mm" aria-label="Otevřít MateMax">'+m+"MateMax</button>"+jine.slice(5).map(([b,n])=>'<span aria-hidden="true"><i style="background:'+b+'"></i>'+n+"</span>").join("");$("#mm").onclick=otevri}
+function stav(s){tel.dataset.stav=s;$("#pod").innerHTML=s==="plocha"?"Klepni na MateMax":s==="uvod"?"Úvodní obrazovka":'<button>Zpátky na plochu</button>';const b=$("#pod button");if(b)b.onclick=()=>stav("plocha")}
+function otevri(){clearTimeout(cas);$("#uvod").style.visibility=ik==="d"?"hidden":"";if(ik==="d")return stav("appka");stav("uvod");cas=setTimeout(()=>stav("appka"),klid?900:1500)}
+$("#zpet").onclick=()=>stav("plocha");
+$("#vol").onclick=(e)=>{const b=e.target.closest("button");if(!b)return;clearTimeout(cas);ik=b.dataset.i;for(const x of $("#vol").children)x.setAttribute("aria-pressed",x===b);stav("plocha");plocha()};
+const sv=(d)=>'<svg viewBox="0 0 24 24" fill="none" stroke="#0a6cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>',SD="M12 15V3M8 7l4-4 4 4M8 11H6v10h12V11h-2",PL="M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2zM12 8v8M8 12h8",ZA="M6 3h12v18l-6-4-6 4z",KO="M8 8h12v12H8zM4 16V4h12",ST="M15 5l-7 7 7 7";
+const obr='<img class="obr" src="{{domov}}" alt="">',lis=(c)=>'<div class="lis"><span>‹</span><span>matemax.matematika-snadno.cz</span><span class="'+(c?"cil":"")+'" style="font-weight:800;letter-spacing:.05em">•••</span></div>',
+list='<div class="stmav"></div><div class="list"><div>'+sv(KO)+'Kopírovat</div><div>'+sv(ZA)+'Přidat záložku</div><div class="cil hr">'+sv(PL)+"<b>Přidat na plochu</b></div></div>",
+dial=(t,x)=>'<div class="stmav"></div><div class="dial"><div class="r"><img src="'+IK.a+'" alt=""><span>MateMax<small>'+x+'</small></span></div><span class="t cil">'+t+"</span></div>";
+const P={novy:[["Klepni na tři tečky","Jsou vpravo v dolní liště Safari.",()=>obr+lis(1)],["Vyber Sdílet","Nabídka se otevře hned nad lištou.",()=>obr+lis()+'<div class="menu"><div class="cil hr">'+sv(SD)+"<b>Sdílet</b></div><div>"+sv(ZA)+"Přidat záložku</div></div>"],["Přidat na plochu","Možná bude potřeba sjet v seznamu níž.",()=>obr+list],["Potvrď Přidat","Pak MateMax otevři z plochy a přihlas se.",()=>obr+dial("Přidat","matemax.matematika-snadno.cz")]],
+stary:[["Klepni na Sdílet","Čtvereček se šipkou uprostřed dolní lišty.",()=>obr+'<div class="lis2">'+sv(ST)+sv("M9 5l7 7-7 7")+'<span class="cil">'+sv(SD)+"</span>"+sv(ZA)+sv(KO)+"</div>"],["Přidat na plochu","Možná bude potřeba sjet v seznamu níž.",()=>obr+list],["Potvrď Přidat","Pak MateMax otevři z plochy a přihlas se.",()=>obr+dial("Přidat","matemax.matematika-snadno.cz")]],
+android:[["Klepni na tlačítko u Hexíka","Návod není potřeba, Chrome to umí jedním klepnutím.",()=>obr+'<div class="kar"><img src="{{cely}}" alt=""><div><b>Dej si mě na plochu!</b>Příště mě otevřeš jedním klepnutím.<br><em class="cil hr">Přidat na plochu</em></div></div>'],["Potvrď Instalovat","Hotovo, ikona se objeví na ploše.",()=>obr+dial("Instalovat","matemax.matematika-snadno.cz")]]};
+let p="novy",k=0;function navod(){$("#nt").innerHTML='<div class="okno">'+P[p][k][2]()+"</div>";$("#kroky").innerHTML=P[p].map(([a,b],i)=>'<li><button data-k="'+i+'"'+(i===k?' aria-current="step"':"")+"><i>"+(i+1)+"</i><div><b>"+a+"</b><span>"+b+"</span></div></button></li>").join("")}
+$("#kroky").onclick=(e)=>{const b=e.target.closest("button");if(b){k=+b.dataset.k;navod();$('#kroky [data-k="'+k+'"]').focus({preventScroll:true})}};
+$("#prep").onclick=(e)=>{const b=e.target.closest("button");if(!b)return;p=b.dataset.p;k=0;for(const x of $("#prep").children)x.setAttribute("aria-pressed",x===b);navod()};
+plocha();navod();
+</script></body></html>
