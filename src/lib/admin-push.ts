@@ -5,6 +5,7 @@
  * Nikdy neshodí to, z čeho se volá (webhook, cron, zápis chyby): všechno v try/catch.
  */
 import { supabaseAdmin } from "./supabase-admin";
+import { maTelegram, posliTelegram, ZVUK_TYPU, type NastaveniTelegram } from "./admin-telegram";
 
 export type TypUpozorneni = "platba" | "odpoved" | "chyby" | "cron" | "novy_zak" | "trenink" | "navrat" | "online_test" | "souhrn";
 export const NAZVY_UPOZORNENI: Record<TypUpozorneni, string> = {
@@ -20,6 +21,8 @@ export interface NastaveniUpozorneni {
   ticheDo: number; // hodina, do kdy nic nechodí
   souhrnHodina: number;
   odbery: { endpoint: string; keys: { p256dh: string; auth: string }; zarizeni: string; od: string }[];
+  /** Skupiny v Telegramu podle zvuku. Co má skupinu, chodí tam a ne z adminu. */
+  telegram?: NastaveniTelegram;
 }
 
 export const VYCHOZI_UPOZORNENI: NastaveniUpozorneni = {
@@ -46,18 +49,25 @@ export const jeTicho = (n: Pick<NastaveniUpozorneni, "ticheOd" | "ticheDo">, h: 
 /**
  * Pošle upozornění na všechna zařízení admina. Respektuje zapnuté typy a tiché hodiny (kromě testu).
  * Odběry, které zanikly (410/404), smaže. Vrací počet doručených.
+ * `bezJmena` je text pro Telegram: nikdy v něm nesmí být jméno, e-mail ani ID žáka. Bez něj jde jen obecná věta.
+ * Když Telegram neodpoví, přijde upozornění postaru z adminu.
  */
-export async function upozorniAdmina(typ: TypUpozorneni | "test", titulek: string, text: string, url = "/admin/novy"): Promise<number> {
+export async function upozorniAdmina(typ: TypUpozorneni | "test", titulek: string, text: string, url = "/admin/novy", bezJmena?: string): Promise<number> {
   try {
-    if (!process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || !process.env.VAPID_PRIVATE_KEY) return 0;
     // Jen z produkce: vývojový server a testy míří na stejnou databázi a nesmí Karlovi posílat upozornění
     if (typ !== "test" && (process.env.NODE_ENV !== "production" || (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production"))) return 0;
     const n = await nactiUpozorneniNastaveni();
-    if (!n.odbery.length) return 0;
     if (typ !== "test" && (!n.typy[typ] || jeTicho(n, hodinaPraha()))) return 0;
+    const zvuk = typ === "test" ? null : ZVUK_TYPU[typ], skupina = zvuk && n.telegram?.[zvuk];
+    if (zvuk && skupina && maTelegram()) {
+      const r = await posliTelegram(zvuk, skupina, bezJmena, url);
+      if (r.presun) await ulozUpozorneniNastaveni({ ...n, telegram: { ...n.telegram, [zvuk]: { ...skupina, chatId: r.presun } } });
+      if (r.ok) return 1;
+    }
+    if (!n.odbery.length || !process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || !process.env.VAPID_PRIVATE_KEY) return 0;
     const webpush = (await import("web-push")).default;
     webpush.setVapidDetails("mailto:noreply@matematika-snadno.cz", process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY, process.env.VAPID_PRIVATE_KEY);
-    const payload = JSON.stringify({ title: titulek.slice(0, 80), body: text.slice(0, 180), url });
+    const payload = JSON.stringify({ title: titulek.slice(0, 80), body: text.slice(0, 180), url, tag: crypto.randomUUID() }); // vlastní značka: nové upozornění nepřepíše předchozí
     const vysledky = await Promise.allSettled(n.odbery.map((o) => webpush.sendNotification({ endpoint: o.endpoint, keys: o.keys }, payload)));
     const mrtve = new Set(n.odbery.filter((_, i) => { const r = vysledky[i]; return r.status === "rejected" && [404, 410].includes((r.reason as { statusCode?: number })?.statusCode ?? 0); }).map((o) => o.endpoint));
     if (mrtve.size) await ulozUpozorneniNastaveni({ ...n, odbery: n.odbery.filter((o) => !mrtve.has(o.endpoint)) });

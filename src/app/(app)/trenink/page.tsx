@@ -42,6 +42,7 @@ import ComparisonCard from "@/components/ComparisonCard";
 import MoznostiCard from "@/components/MoznostiCard";
 import VicOdpovediCard from "@/components/VicOdpovediCard";
 import SessionSummary, { WrongAnswer } from "@/components/SessionSummary";
+import { zapocitejTrenink } from "@/lib/upozorneni-zarizeni";
 import XPProgressBar from "@/components/XPProgressBar";
 import SerieHlava from "@/components/SerieHlava";
 import UpgradeCard from "@/components/UpgradeCard";
@@ -839,6 +840,7 @@ function TreningPageInner() {
 
     // First session check (localStorage flag)
     const isFirstSession = !localStorage.getItem("matemax-first-session-done");
+    zapocitejTrenink(!isFirstSession); // nabídka připomínek po druhém tréninku
     if (isFirstSession) {
       localStorage.setItem("matemax-first-session-done", "1");
       setShowFirstSession(true);
@@ -1563,7 +1565,7 @@ function TreningPageInner() {
       {/* Režim série jen jedním malým řádkem, a jen když není běžný trénink tématu */}
       {(freezeUsedToday || rezimFilter === "chyby" || rezimFilter === "sm2" || (isWeakTopic && !temaFilter)) && (
         <p className="mb-3 text-xs font-semibold text-slate-500">
-          {freezeUsedToday ? "🧊 Streak zmrazen, použil se štít. " : ""}
+          {freezeUsedToday ? "🧊 Štít ti zachránil sérii. " : ""}
           {rezimFilter === "chyby" ? "🔄 Opakuješ chyby" : rezimFilter === "sm2" ? "📅 Opakování na dnešek" : isWeakTopic && !temaFilter ? "🎯 Procvičuješ slabé téma z diagnostiky" : ""}
         </p>
       )}

@@ -75,7 +75,7 @@ function getCoachingInsight(data: DashboardData): { icon: string; title: string;
   if (streak >= 14) {
     return {
       icon: "🏆",
-      title: `Úžasný streak — ${streak} dní v řadě!`,
+      title: `Úžasná série: ${streak} dní v řadě!`,
       text: "Dítě cvičí velmi pravidelně. Pochvalte ho — pozitivní zpětná vazba je silnější motivátor než tlak. Zvažte malou odměnu za dosažení 30 dní.",
       color: "#fef3c7",
     };
@@ -84,7 +84,7 @@ function getCoachingInsight(data: DashboardData): { icon: string; title: string;
     return {
       icon: "🔥",
       title: `${streak} dní v řadě — skvělá pravidelnost`,
-      text: "Pravidelný trénink funguje. Dítě si buduje návyk. Připomeňte mu streak — děti jsou na čísla hrdé a nechci sérii přerušit.",
+      text: "Pravidelný trénink funguje. Dítě si buduje návyk. Připomeňte dítěti jeho sérii. Děti na ni bývají hrdé a nechtějí ji přerušit.",
       color: "#fef9c3",
     };
   }
@@ -334,7 +334,7 @@ export default function RodiceDashboard() {
               <p className="text-white font-extrabold text-lg leading-tight">{childName ?? childEmail ?? "Dítě"}</p>
               <p className="text-emerald-200 text-xs mt-0.5">{LEVEL_LABELS[currentLevel] ?? currentLevel} · {totalXp} XP celkem</p>
               <div className="flex items-center gap-3 mt-1">
-                <span className="text-xs text-emerald-300">🔥 {streak} dní streak</span>
+                <span className="text-xs text-emerald-300">🔥 {streak} {streak === 1 ? "den" : streak >= 2 && streak <= 4 ? "dny" : "dní"} v řadě</span>
                 <span className="text-xs text-emerald-300">📚 {weekTotal} příkladů</span>
               </div>
               {lastSession && (

@@ -29,7 +29,7 @@ const NAZVY_DALSI: Record<string, string> = {
   vysledek_testu: "Výsledek testu nanečisto", online_test_prihlaska: "Test: přihláška potvrzena", online_test_24h: "Test: zítra začínáme",
   online_test_papir_prihlaska: "Online test: přihláška potvrzena", online_test_papir_den: "Online test: dnes píšeme", smazani_upozorneni: "Účet bude smazán", vlastni_admin: "Vlastní e-mail z adminu", admin_tyden: "Týdenní report analytiky (tobě)",
   online_test_1h: "Test: za hodinu", online_test_arch: "Test: arch přijat", admin_test: "Test z adminu",
-  push_pripominka: "Push: připomínka", push_serie: "Push: série", push_rucni: "Push: ruční", odpoved_admin: "Odpověď z adminu", vlastni: "Vlastní e-mail",
+  push_pripominka: "Push: připomínka", push_serie: "Push: série", push_uloha: "Push: Úloha dne", push_test: "Push: online test otevřený", push_rucni: "Push: ruční", odpoved_admin: "Odpověď z adminu", vlastni: "Vlastní e-mail",
 };
 export function nazevSablony(s: string): string {
   // Stejné názvy jako v seznamu automatických zpráv (Co kdy chodí); u push zůstává, o jaký text šlo

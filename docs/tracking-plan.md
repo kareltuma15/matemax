@@ -22,7 +22,7 @@ Platí od 26. 11. 2026 (admin 2.1, fáze A1). Kód plánu je v `src/lib/mereni-p
 
 | Událost | Kdy | Vlastnosti |
 |---|---|---|
-| `page_viewed` | otevření stránky (mimo admin a náhledy) | `cesta`, povolené parametry, `ref` (sloučená doména), utm, `vstup` (první stránka v záložce), `navrat_z_platby`, `prihlasen`, `zarizeni`, `v` |
+| `page_viewed` | otevření stránky (mimo admin a náhledy) | `cesta`, povolené parametry, `ref` (sloučená doména), utm, `vstup` (první stránka v záložce), `navrat_z_platby`, `prihlasen`, `zarizeni`, `plocha` (MateMax otevřený z plochy telefonu), `telefon` (ios / android), `v` |
 | `page_left` | odchod z veřejné stránky (úvod, registrace, přihlášení, ceník…) | `cesta`, `sekund`, `scroll` (%), `kliku`, `sekce` (poslední viděná), `posledni_pole` (poslední pole formuláře) |
 | `element_clicked` | klik na pojmenovaný prvek | `cil` (lidský název), `cil_cesta` (šablona cíle odkazu) |
 | `rage_clicked` | 3 kliky do 1 s na stejné místo | `cil` (název prvku nebo sekce) |

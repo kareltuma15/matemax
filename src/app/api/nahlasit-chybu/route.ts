@@ -37,6 +37,6 @@ export async function POST(req: NextRequest) {
     detail: { duvod, ...(odpoved ? { odpoved } : {}) }, zdroj_id: userId ? `${userId}:${uloha}:${den}`.slice(0, 120) : null,
   }]);
   if (chyba) return NextResponse.json({ error: "Nepodařilo se uložit" }, { status: 500 });
-  await upozorniAdmina("odpoved", "Nahlášená chyba v úloze", `Úloha ${uloha}`, "/admin/novy/zpravy?druh=chyba_ulohy");
+  await upozorniAdmina("odpoved", "Nahlášená chyba v úloze", `Úloha ${uloha}`, "/admin/novy/zpravy?druh=chyba_ulohy", "Nahlášená chyba v úloze");
   return NextResponse.json({ ok: true });
 }

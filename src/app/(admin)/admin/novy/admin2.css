@@ -23,7 +23,7 @@
 
 /* Horní lišta */
 .a2-hlavni { display: flex; flex-direction: column; min-width: 0; }
-.a2-lista { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 8px; padding: 10px max(16px, env(safe-area-inset-left, 0px)); background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--a-linka); }
+.a2-lista { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; display: flex; align-items: center; gap: 8px; padding: 10px max(16px, env(safe-area-inset-left, 0px)); background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--a-linka); }
 .a2-lista h1 { font-size: 17px; font-weight: 800; margin: 0; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .a2-drobky { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--a-tlum); flex: 1; min-width: 0; }
 .a2-drobky a { color: var(--a-modra); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; }
@@ -440,3 +440,10 @@ a.a2-krok:hover { border-color: var(--a-akcent); }
 .a2-ck-nahled { width: 100%; border: 1px solid var(--a-linka); border-radius: 12px; background: #fff; pointer-events: none; color-scheme: light; }
 .a2-ck-pravidlo { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); font-size: 14px; } .a2-ck-pravidlo dt, .a2-ck-pravidlo dd { margin: 0; padding: 9px 0; border-top: 1px solid var(--a-linka); } .a2-ck-pravidlo dt { font-weight: 700; padding-right: 14px; } .a2-ck-pravidlo dd { text-align: right; } .a2-ck-pravidlo dt:first-of-type, .a2-ck-pravidlo dd:first-of-type { border-top: 0; }
 .a2-ck-cisla { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 10px; } .a2-ck-cisla > div { display: flex; flex-direction: column-reverse; } .a2-ck-cisla dt { font-size: 12.5px; color: var(--a-tlum); } .a2-ck-cisla dd { margin: 0; font-size: 20px; font-weight: 900; }
+
+/* Upozornění žákům v detailu zprávy a zvuky přes Telegram (schváleno 2. 1. 2027) */
+.a2-push { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 14px; background: var(--a-bg); font-size: 14px; line-height: 1.4; }
+.a2-tg-skupina { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--a-linka); }
+.a2-tg-hraj { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--a-linka); background: var(--a-bg); color: inherit; font-size: 17px; line-height: 1; cursor: pointer; }
+.a2-tg-hraj:focus-visible { outline: 2px solid var(--a-akcent); outline-offset: 2px; }
+.a2-tg-kroky { margin: 0; padding-left: 20px; display: grid; gap: 7px; font-size: 14px; line-height: 1.45; }

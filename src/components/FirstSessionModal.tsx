@@ -11,7 +11,7 @@ interface Props {
 }
 
 const MESSAGES = [
-  "Výborný začátek! Vrať se zítra a streak začne hořet 🔥",
+  "Výborný začátek! Vrať se zítra a začne ti série 🔥",
   "Skvělý první trénink! Zítra to půjde ještě líp 💪",
   "Perfektní! Věda říká: denní procvičování 10× zlepší výsledky 🧠",
 ];

@@ -167,7 +167,7 @@ export async function nactiDnesSamo(z: Zaklad): Promise<{ radky: RadekSamo[]; vP
     predBehem ? vstupy(z) : Promise.resolve([] as VstupZaka[]),
     nactiRodice(z.k, z.zaci), dnyTestu(z.k, dnes),
     db ? nactiUpozorneniNastaveni() : Promise.resolve({ ...VYCHOZI_UPOZORNENI, odbery: [{}] }),
-    db?.from("behy_cronu").select("uloha, zacatek, konec, ok, vysledek, chyba").in("uloha", ["emaily-zakum", "daily-push", "weekly-parent-report", "admin-souhrn"]).gte("zacatek", zacatekDne).order("zacatek", { ascending: false }).limit(200),
+    db?.from("behy_cronu").select("uloha, zacatek, konec, ok, vysledek, chyba").in("uloha", ["emaily-zakum", "daily-push", "push-serie", "weekly-parent-report", "admin-souhrn"]).gte("zacatek", zacatekDne).order("zacatek", { ascending: false }).limit(200),
     db?.from("zpravy").select("odeslano_at, chyba, stav").eq("kanal", "email").eq("testovaci", false).in("stav", ["vraceno", "selhalo", "spam"]).gte("odeslano_at", zacatekDne).limit(200),
     db?.from("zpravy").select("odeslano_at").eq("sablona", "online_test_papir_den").gte("odeslano_at", zacatekDne).limit(1000),
   ]);
@@ -193,7 +193,8 @@ export async function nactiDnesSamo(z: Zaklad): Promise<{ radky: RadekSamo[]; vP
       return { odeslo: cislo(v.pocet) - chyb, neodeslo: chyb };
     }, predBehem ? (pujde ? `půjde ${pujde}` : "dnes nikomu") : "čeká"),
   });
-  radky.push({ cas: hodinaPrahy(dnes), nazev: "Upozornění do telefonu", href: `${zp}?tab=odeslane&filtr=push`, ...stavUlohy(beh("daily-push"), utc(15), T, (v) => ({ odeslo: cislo(v.sent), neodeslo: cislo(v.failed) - cislo(v.removed) })) });
+  for (const [uloha, h, nazev] of [["daily-push", 15, "Do telefonu: Úloha dne"], ["push-serie", 17, "Do telefonu: série"]] as const)
+    radky.push({ cas: hodinaPrahy(dnes, h), nazev, href: `${zp}?tab=odeslane&filtr=push`, ...stavUlohy(beh(uloha), utc(h), T, (v) => ({ odeslo: cislo(v.sent), neodeslo: cislo(v.failed) - cislo(v.removed) })) });
   if (nast.typy.souhrn && nast.odbery.length) {
     const s = behy.find((x) => x.uloha === "admin-souhrn" && !(x.vysledek && "preskoceno" in x.vysledek));
     const hod = Number(ted.toLocaleString("en-GB", { hour: "2-digit", hour12: false, timeZone: "Europe/Prague" })) % 24;

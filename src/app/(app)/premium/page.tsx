@@ -53,7 +53,7 @@ export default function PremiumPage() {
     [g5 ? "3 okruhy na vyzkoušení" : "3 témata na vyzkoušení", true],
     ["Testové příklady ve všech tématech", false],
     ["Týdenní report pro rodiče", false],
-    ["XP, streak a odznaky", true],
+    ["XP, dny v řadě a odznaky", true],
     ["Všechny odznaky a výzvy", false],
   ];
   const karta = "bg-white rounded-[18px] p-4 flex flex-col gap-1.5";
